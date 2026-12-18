@@ -382,21 +382,37 @@ def table_entries(rows: Mapping[str, Mapping[str, object]]
     """``(lines, left out, duplicated keys)`` of one table.  A field the row
     leaves empty (``None``) is no entry at all and is not counted as left
     out; *left out* counts the entries held but not sayable (a tuple, a
-    mapping, a special character)."""
+    special character).  A mapping field is written one level down, each
+    coordinate as a dotted field (``primitives.abstract_concrete``), so a
+    reading inside a mapping field can be verified by ``FIND`` like a direct
+    field."""
     lines: List[str] = []
     keys: Dict[str, int] = {}
     left = 0
+
+    def put(row: str, field: str, value: object) -> None:
+        nonlocal left
+        line = entry_line(row, field, value)
+        if line is None:
+            left += 1
+            return
+        key = line.split("=", 1)[0]
+        keys[key] = keys.get(key, 0) + 1
+        lines.append(line)
+
     for row in rows:
         for f, v in rows[row].items():
             if v is None:
                 continue
-            line = entry_line(str(row), str(f), v)
-            if line is None:
-                left += 1
+            if isinstance(v, Mapping):
+                for k in sorted(v, key=str):
+                    inner = v[k]
+                    if isinstance(inner, str) and \
+                            re.fullmatch(r"-?\d+/\d+", inner):
+                        inner = Fraction(inner)
+                    put(str(row), f"{f}.{k}", inner)
                 continue
-            key = line.split("=", 1)[0]
-            keys[key] = keys.get(key, 0) + 1
-            lines.append(line)
+            put(str(row), str(f), v)
     dup = sum(1 for n in keys.values() if n > 1)
     return lines, left, dup
 

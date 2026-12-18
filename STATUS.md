@@ -11,6 +11,10 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 360 review, `WORK.yaml` row `machine-reading`: the Phase 360 commit is reviewed before its push; `plan_check` passes the passed session's seed files, the study ledger names ordering and extremum plans by intent, and the row-name check uses the carried read's own rule; the typed ladder's 7 tests pass and the live ledger reads 55 of 55 said, admitted and lies refused with no failures. No held check or Lean verification is claimed).*
+
+*Last altered 18 December 2026 (Phase 360, `WORK.yaml` row `machine-reading`: the typed planner's ordering and extremum plans are said as GLM-BAT chains in `FOLD_MACHINE_STUDY.md` §7.7 -- 12 ordering plans (two register lookups and the exact comparative writing `winner=<word>` or `equal`, with a mapping coordinate read as a dotted register line) and 2 extremum plans (118 lookups and the `top` fold) admitted with no carried step, 1,496 machine steps for each extremum, a lie at the last step refused at its step, a lookup lie halted at exit 2, and the gate on and off leaves all 225 questions of the six sets unchanged; 7 focused tests pass; the remaining plan kinds (linear, Bezout, factorise, substrate facts) stay unsaid; no held check ran, no stored measurement was retaken and no Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 356, `WORK.yaml` row `source-tiers`: the guard read in the units of its decision is built in `GUARD_UNITS_STUDY.md`: on the live written test (24,394 sentences, 529,046 positions) all three declared readings keep precision under the down-weighting, the best `units_winner` 55.53% at 9.98% coverage against the whole corpus's 52.13% at 10.76% beside the confirmed reading's 55.65% at 9.90%, while the plain down-weighting loses (51.58%); 5 of 5 marks G1-G5 met with 4 focused tests, the stored measurements are untouched, and no held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 355, `WORK.yaml` row `source-tiers`: the other corpus readers are read by tier in `TIER_READERS_STUDY.md`: on the control corpus each reader changes as declared when the supplied documents are added, and on the live corpus (6,396 documents, 2,936 written) all 14 declared probes change under `similar` and the word address, 9,507 of 11,892 shared words change address, 9,119 context sets grow and 541 change another way, and the respeller's vocabulary loses 13,554 known words; 5 of 5 marks R1-R5 met with 5 focused tests, the readers are unchanged, no held check ran, the stored measurements are untouched, and no Lean verification is claimed).*
@@ -979,11 +983,17 @@ that need deeper investigation and fixing/testing.
    rows belong to a declared set is still the planner's (a membership file,
    `@<set>.<row>=member;`, would let the machine read it). A question read is
    membership, not position. The number-word junctions (`NUMBER_JUNCTIONS`)
-   are a short declared list. The typed planner's other plan kinds (ordering
-   and extremum, linear, Bezout, factorise, substrate facts) are not yet said
-   as GLM-BAT.
+   are a short declared list. Since Phase 360 the typed planner's ordering
+   and extremum plans are said as GLM-BAT too: 12 ordering plans (two
+   register lookups and the exact comparative writing `winner=<word>` or
+   `equal`, with a mapping coordinate read as a dotted register line) and 2
+   extremum plans (118 lookups and the `top` fold) are admitted with no
+   carried step, a lie at the last step is refused at its step, and the gate
+   on and off leaves all 225 questions of the six sets unchanged
+   (`FOLD_MACHINE_STUDY.md` §7.7). The typed planner's remaining plan kinds
+   (linear, Bezout, factorise, substrate facts) are not yet said as GLM-BAT.
    [`TOOL_MACHINE_STUDY.md`](studies/TOOL_MACHINE_STUDY.md) §7.4,
-   [`FOLD_MACHINE_STUDY.md`](studies/FOLD_MACHINE_STUDY.md) §7.4,
+   [`FOLD_MACHINE_STUDY.md`](studies/FOLD_MACHINE_STUDY.md) §7.4, §7.7,
    [`LEECH_SHELLS_STUDY.md`](studies/LEECH_SHELLS_STUDY.md) §7.3,
    [`LEECH_KISSING_STUDY.md`](studies/LEECH_KISSING_STUDY.md) §7.3,
    [`LEECH_SHELL_COUNT_STUDY.md`](studies/LEECH_SHELL_COUNT_STUDY.md) §7.3,

@@ -2289,16 +2289,19 @@ def ask_planned(session, text: str) -> Solution:
         expected["plan_kind"] = "query" if o.plan.query is not None \
             else "compute"
         expected["faculty"] = o.faculty
-        # Phase 153 (studies/CARRIED_READ_STUDY.md): an answered arith,
-        # convert, gcd, lcm or prime plan is said as a chain and run by the
-        # batch machine in its reading mode (typed_ladder.plan_check); a plan
-        # the machine disagrees with is refused as MACHINE_DRIFT.  The
-        # program goes to the payload, never to the answer text.
+        # Phase 153 and Phase 360 (studies/CARRIED_READ_STUDY.md,
+        # studies/FOLD_MACHINE_STUDY.md §7.7): an answered arith, convert,
+        # gcd, lcm or prime plan, and an answered ordering or extremum
+        # query plan, is said as a chain and run by the batch machine in its
+        # reading mode (typed_ladder.plan_check); a plan the machine
+        # disagrees with is refused as MACHINE_DRIFT.  The program goes to
+        # the payload, never to the answer text.
         from ..reasoning import typed_ladder as tl
-        machine = tl.plan_check(planned) if tl.ON else None
+        machine = tl.plan_check(planned, session=session) if tl.ON else None
         if machine is not None and not machine["admitted"]:
+            kind_name = o.plan.compute or o.plan.intent
             reason = (f"{tl.REFUSAL}: the batch machine disagrees with the "
-                      f"{o.plan.compute} plan (GLM.CarriedRead."
+                      f"{kind_name} plan (GLM.CarriedRead."
                       f"first_lie_drifts); nothing was promoted")
             return Solution(query=query, kind="plan",
                             answer=f"refused: {reason}", ok=False,

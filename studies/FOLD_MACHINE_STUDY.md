@@ -16,6 +16,10 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written and measured in the Phase 160 session; its pre-registration (§§0–6) was committed before the stored measurement, and one amendment (M4′, §3.1) was declared after the first measurement and before the second.
 
+*Last altered 18 December 2026 (Phase 360: §7.7 new -- the typed planner's
+ordering and extremum plans said as GLM-BAT chains and computed by the same
+counting).*
+
 > **How this reconstruction was made.** Every statement below comes from a
 > surviving record: the Phase 160 record of [`MASTER_PLAN.md`](../MASTER_PLAN.md),
 > the "machine sorts" row of [`SYSTEM.md`](../SYSTEM.md), §20.34 and the study
@@ -90,10 +94,11 @@ module was changed to the declared generator before the measurement of record.
 
 The 44 steps still carried after this round (tool answers, axiom inputs,
 verdict inputs) are not computed here; set membership is still the planner's;
-the typed planner's ordering and extremum plans are not said as GLM-BAT
-(§7.4). The witness is offered by the program, not found by the machine: what
-is claimed is that the machine never writes a value its own counting does not
-confirm.
+the typed planner's ordering and extremum plans were not said as GLM-BAT in
+this round (they are taken by Phase 360, §7.7; the remaining plan kinds are
+not said). The witness is offered by the program, not found by the machine:
+what is claimed is that the machine never writes a value its own counting
+does not confirm.
 
 ### 3.1 The amendment (M4′)
 
@@ -184,6 +189,7 @@ refuted a claim of the blueprint audit (§2). Both were fixed in the round.
 * Exact question reads (a question read is membership, not position).
 * One junction table.
 * The typed planner's ordering and extremum plans by the same counting.
+  *Taken by Phase 360, §7.7.*
 
 ### 7.5 Later re-takes
 
@@ -207,6 +213,86 @@ round's. The round's stored measurements and `FoldMachine.lean` are not in
 the tree (the Lean file is recorded missing in
 [`_lean_files_needed.md`](_lean_files_needed.md), and the test that reads it
 skips while it is); `HoleBounds.lean` is present.
+
+### 7.7 The typed planner's ordering and extremum plans, said as GLM-BAT (Phase 360)
+
+**What is said now.** Twelve answered **ordering** plans and two answered
+**extremum** plans across the typed planner's six sets
+(`reasoning/typed_plans.py`) are read as stepwise chains and gated by the
+batch machine in its reading mode (`reasoning/typed_ladder.py`). Before this
+round `plan_chain` said only the five compute kinds (arith, convert, gcd,
+lcm, prime); ordering and extremum query plans, though their answers are
+derived, returned no chain and were not gated.
+
+**The two chain shapes, worked out from the definition.**
+
+* **Ordering**: two `lookup` steps read the two register entries (table,
+  row, field), then one `comparative` step compares the two rationals exactly
+  by cross product (`aN*cD - cN*aD`) and writes `equal`, or the declared
+  winning word prefixed by `winner=` (the optional `prefix` detail). When the
+  two readings are on two scales the declared conversions of
+  `scale_conversion.bridge` carry both to the canonical unit by `si` steps,
+  so the comparison is on one scale; if a bridge is missing the plan is not
+  said.
+* **Extremum**: one `lookup` step per row of the named table, in the table's
+  sorted row order, then one `fold` step `top` with the symbol `>` or `<`,
+  the rows' names and the number of rows at the extremum as the offered
+  witness; the machine counts each offered row's stable position by exact
+  cross-product and checks the place offered and the boundary, so a wrong
+  witness count or a wrong order stops the run (exit 2). The count is a
+  witness the machine checks by counting, not a value it trusts.
+* The register files now write mapping coordinates as dotted fields
+  (`@energy.primitives.abstract_concrete=1/4;`), so a reading inside a
+  mapping field can be verified by `FIND` like a direct field.
+* `typed_ladder.plan_check` takes the session and admits a plan only when
+  every step is read or computed, the last step is computed, no step is
+  carried, and the run halts with exit 0; the open switch `ON` turns the gate
+  off; the four plan kinds not yet said (linear, Bezout, factorise, substrate
+  facts) return no chain and are untouched.
+* `semantic_plan.ask_planned` passes the session to `plan_check`, so a said
+  plan the machine disagrees with is refused as `MACHINE_DRIFT`; when the
+  machine agrees the answer text and expected values do not move.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every answered ordering plan over the six sets is said and computed | all 12 admitted, every lookup read, last step computed, no carried | **met**: 12 of 12 admitted, 2 lookups read each, last step (3) computed, no carried |
+| **T2** | every answered extremum plan over the six sets is said and computed | both (2) admitted, every lookup read, last step computed, no carried | **met**: 2 of 2 admitted, 118 lookups read each, last step (119) computed, no carried |
+| **T3** | a lie at the last step of each said plan is refused at its step | 14 of 14 not admitted, first drift at the last step, nothing promoted | **met**: 14 of 14 not admitted, first drift at step 3 (ordering) or 119 (extremum), nothing promoted |
+| **T4** | no answer moves | every question of the six sets, asked with the gate on and off, has the same verdict, answer text and expected values | **met**: all 225 questions identical with the gate on and off (0 moved) |
+| **T5** | the machine's value is the plan's own answer value | admitted for all 14 claims | **met**: 14 of 14 admitted, last step value equals the plan's answer value |
+| **C1** | a lie at a lookup step stops the run (control) | one ordering and one extremum lookup altered: exit 2, not admitted | **met**: both controls halted at exit 2, not admitted |
+| **C2** | the plan kinds not yet said stay unsaid (control) | `plan_chain` returns `None` for linear, Bezout, factorise and substrate plans | **met**: the four answered questions (linear, Bezout, factorise, substrate) return `None` from `plan_chain` and `plan_check` |
+| **P1** | every said program fits the stage budget | every plan's program at most 200,000 machine steps | **met**: largest program 1,496 machine steps (each element extremum, 119 chain steps) |
+
+*Last altered 18 December 2026 (Phase 360).*
+
+**What the run showed.** All 14 answered ordering and extremum plans over
+the six sets are said and admitted, with no carried step. The 12 ordering
+chains are each two register lookups and the exact comparative: six are
+carrier lexicon readings on the mapping coordinate
+`primitives.abstract_concrete`, five are element or molecule readings on one
+scale, and one is the mixed-scale `is water heavier than carbon`, whose
+declared bridge has both factors 1 and offset 0, so no conversion step is
+needed. The 2 extremum chains are each 118 register lookups (sorted row order)
+and one `top` fold, 119 chain steps and 1,496 machine steps. Across the 14
+plans the machine ran 274 chain steps and 3,224 machine steps in total. The
+register files write mapping coordinates as dotted fields (for example
+`@energy.primitives.abstract_concrete=1/4;` and
+`@water.primitives.abstract_concrete=1;`), and `FIND` reads them as entry
+lines. A lie at the last step is refused at that step in all 14, and a lie
+at a lookup step stops the run at exit code 2 for both controls. The four
+unsaid plan kinds return no chain. The gate on and off leaves all 225
+questions of the six sets the same. `tests/test_typed_machine.py` holds 7
+tests; all 7 pass.
+
+**Review (18 December 2026).** `plan_check` passes the passed session's seed
+files to the run, not the default session's. The study ledger `typed_part`
+names ordering and extremum plans by their intent (`compute or intent`): it
+counts 55 of 55 said, admitted and lies refused, with `by_kind` holding
+ordering 12 and extremum 2. The row-name check uses the carried read's own
+`_sayable` rule.
 
 ## In one paragraph
 

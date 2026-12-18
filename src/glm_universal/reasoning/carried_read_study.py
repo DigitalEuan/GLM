@@ -349,10 +349,11 @@ def typed_part(session) -> Dict[str, object]:
             planned = sp.plan_question(session, item.question)
             if planned.verdict == "answered":
                 t["answered"] += 1
-            r = tl.plan_check(planned)
+            r = tl.plan_check(planned, session=session)
             if r is None:
                 continue
-            kind = str(planned.chosen.plan.compute)
+            chosen = planned.chosen.plan
+            kind = str(chosen.compute or chosen.intent)
             by_kind[kind] = by_kind.get(kind, 0) + 1
             t["said"] += 1
             t["admitted"] += r["admitted"]
@@ -365,7 +366,9 @@ def typed_part(session) -> Dict[str, object]:
             if lie is None:
                 continue
             t["lies"] += 1
-            d = pl.check_chain(lie, say=False, read=True)
+            from . import carried_read as cr
+            d = pl.check_chain(lie, say=False, read=True,
+                               files=cr.seed_files(lie, session))
             t["refused"] += not d["admitted"]
             if d["admitted"]:
                 failures.append(f"lie: {item.question}")

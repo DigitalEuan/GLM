@@ -7,13 +7,21 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 18 December 2026 (Phase 360: ordering and extremum plans as
+chains -- register lookups and the exact comparative, and one lookup per row
+with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
+
 * **A typed plan as a chain.**  An answered ``arith``, ``gcd``, ``lcm``,
   ``prime`` or ``convert`` plan of the typed planner
   (:mod:`glm_universal.runtime.semantic_plan`) is said as a stepwise chain
   -- the numbers read from the question, the operation computed -- and run
   through :func:`planner_ladder.check_chain` in its reading mode
-  (:func:`plan_check`).  A plan the machine disagrees with is to be refused
-  as ``MACHINE_DRIFT``.
+  (:func:`plan_check`).  An answered ``ordering`` or ``extremum`` query plan
+  is said too: the two register readings (with any declared scale
+  conversion) and the exact ``comparative`` writing ``winner=<word>`` or
+  ``equal``; or one register lookup per row in sorted order and the ``top``
+  fold of the column by counting.  A plan the machine disagrees with is to
+  be refused as ``MACHINE_DRIFT``.
 * **A field answer as one read.**  A ``field`` answer whose value is a
   scalar of a register table is one register read (:func:`field_check`);
   the machine must find it in its own copy of the register.
@@ -32,7 +40,7 @@ from __future__ import annotations
 from fractions import Fraction
 from typing import Dict, List, Optional, Tuple
 
-__all__ = ["KINDS", "REFUSAL", "ON", "plan_chain", "plan_check",
+__all__ = ["KINDS", "INTENTS", "REFUSAL", "ON", "plan_chain", "plan_check",
            "field_chain", "field_check", "field_lie", "typed_lie"]
 
 #: The switch of this round's two answering-path gates (the typed planner's
@@ -43,6 +51,9 @@ ON: bool = True
 
 #: The plan kinds said as chains.
 KINDS: Tuple[str, ...] = ("arith", "convert", "gcd", "lcm", "prime")
+
+#: The query intents said as chains (Phase 360).
+INTENTS: Tuple[str, ...] = ("ordering", "extremum")
 
 #: The refusal a gate gives when the machine disagrees.
 REFUSAL: str = "MACHINE_DRIFT"
@@ -55,19 +66,139 @@ def _parse(value: str) -> object:
     return parse_value(str(value).strip())
 
 
-def plan_chain(planned) -> Optional[object]:
-    """The stepwise chain of an answered typed plan of :data:`KINDS`, or
-    ``None`` for any other plan."""
+def _lookup_step(steps: List[object], row: str, field: str, table: str,
+                 value: Fraction) -> Optional[int]:
+    """Append one register lookup step, or return ``None`` when the reading
+    is not a register line GLM-BAT can find."""
+    from . import register_files as rf
+    from .stepwise_script import Step
+    v = Fraction(value)
+    if rf.entry_line(row, field, v) is None:
+        return None
+    steps.append(Step(len(steps) + 1, "lookup", (), v,
+                      f"{field} of {row}",
+                      {"table": table, "row": row, "field": field,
+                       "question": f"field {field} of {row}"}, "asked"))
+    return len(steps)
+
+
+def _ordering_chain(planned, o, session, steps: List[object]):
+    """Two register lookups (carried to one scale when the declared bridge
+    relates them), then the exact comparative writing ``winner=<word>`` or
+    ``equal``."""
+    from . import coordinate_order as cord
+    from . import scale_conversion as sc
+    from .stepwise_script import Chain, Step
+    args = tuple(o.plan.args)
+    if session is None or len(args) < 9:
+        return None
+    wants, _polar, a_words, b_words, word, a, fa, b, fb = args[:9]
+    try:
+        left = cord.reading(session.field_surface, str(fa), str(a))
+        right = cord.reading(session.field_surface, str(fb), str(b))
+    except Exception:
+        return None
+    lval, rval = left.value, right.value
+    lcarry = rcarry = None
+    if left.scale != right.scale:
+        try:
+            lcarry, rcarry = sc.bridge(left.scale, right.scale)
+        except sc.ConversionError:
+            return None
+        lval = sc.apply(lcarry, left.value)
+        rval = sc.apply(rcarry, right.value)
+    li = _lookup_step(steps, left.row, left.field, left.table, left.value)
+    if li is None:
+        return None
+    ri = _lookup_step(steps, right.row, right.field, right.table, right.value)
+    if ri is None:
+        return None
+    for carry, idx, val, side in ((lcarry, li, lval, left),
+                                  (rcarry, ri, rval, right)):
+        if carry is not None and (carry.factor != 1 or carry.offset != 0):
+            steps.append(Step(len(steps) + 1, "si", (idx,), val,
+                              f"{side.field} of {side.row} in {side.scale}",
+                              {"factor": _text(Fraction(carry.factor)),
+                               "offset": _text(Fraction(carry.offset)),
+                               "kind": "unit", "from": side.scale},
+                              "asked"))
+            if side is left:
+                li = len(steps)
+            else:
+                ri = len(steps)
+    symbol = ">" if str(wants) == "high" else "<"
+    steps.append(Step(
+        len(steps) + 1, "comparative", (li, ri), str(o.value),
+        f"{word} of {a_words} and {b_words}",
+        {"word": str(word), "phrase": str(word), "symbol": symbol,
+         "rows": (str(a_words), str(b_words)), "prefix": "winner="},
+        "asked"))
+    return Chain(planned.text, tuple(steps), "typed")
+
+
+def _extremum_chain(planned, o, session, steps: List[object]):
+    """One register lookup per row of the named table in sorted row order,
+    then the ``top`` fold of the column; the number of rows at the extremum
+    is offered as the witness and the machine checks it by counting."""
+    from . import column_extremum as cx
+    from .carried_read import _sayable
+    from .stepwise_script import Chain, Step
+    plan = o.plan
+    end, field, tab = (plan.slot("end"), plan.slot("field"),
+                       plan.slot("table"))
+    if session is None or end is None or field is None or tab is None:
+        return None
+    end_s, field_s, table_s = str(end.value), str(field.value), str(tab.value)
+    if end_s not in ("largest", "smallest"):
+        return None
+    try:
+        table = session.field_surface.table_by_name(table_s)
+    except Exception:
+        return None
+    readings = []
+    for key in sorted(table.rows()):
+        status, payload = cx._row_reading(table, key, field_s)
+        if status != "read":
+            return None
+        readings.append(payload)
+    if not readings:
+        return None
+    for r in readings:
+        if _lookup_step(steps, r.row, r.field, r.table, r.value) is None:
+            return None
+    best = (max if end_s == "largest" else min)(r.value for r in readings)
+    k = sum(1 for r in readings if r.value == best)
+    names = {r.row: r.row for r in readings}
+    if any(not _sayable(t) for t in names):
+        return None
+    detail = {"fn": "top", "k": k, "symbol": ">" if end_s == "largest"
+              else "<", "names": names, "set": table_s, "field": field_s,
+              "table": table_s}
+    steps.append(Step(len(steps) + 1, "fold", tuple(range(1, len(steps) + 1)),
+                      str(o.value), f"{end_s} {field_s} in {table_s}", detail,
+                      "asked"))
+    return Chain(planned.text, tuple(steps), "typed")
+
+
+def plan_chain(planned, session=None) -> Optional[object]:
+    """The stepwise chain of an answered typed plan of :data:`KINDS` or of
+    an answered query plan of :data:`INTENTS`, or ``None`` for any other
+    plan."""
     from .stepwise_script import Chain, Step
     if planned is None or planned.verdict != "answered" or \
             planned.chosen is None:
         return None
     o = planned.chosen
+    if o.plan.intent in INTENTS:
+        steps: List[object] = []
+        if o.plan.intent == "ordering":
+            return _ordering_chain(planned, o, session, steps)
+        return _extremum_chain(planned, o, session, steps)
     kind = o.plan.compute
     if kind not in KINDS:
         return None
     args = tuple(o.plan.args)
-    steps: List[object] = []
+    steps = []
 
     def lit(v: Fraction) -> int:
         v = Fraction(v)
@@ -123,20 +254,28 @@ def _text(v: Fraction) -> str:
         f"{v.numerator}/{v.denominator}"
 
 
-def plan_check(planned, say: bool = False) -> Optional[Dict[str, object]]:
-    """The machine's verdict on an answered typed plan of :data:`KINDS`
-    (``None`` for another plan): :func:`planner_ladder.check_chain` in the
-    reading mode, with ``refusal`` set to :data:`REFUSAL` when not
-    admitted."""
+def plan_check(planned, say: bool = False, session=None
+               ) -> Optional[Dict[str, object]]:
+    """The machine's verdict on an answered typed plan of :data:`KINDS` or
+    :data:`INTENTS` (``None`` for another plan):
+    :func:`planner_ladder.check_chain` in the reading mode, with ``refusal``
+    set to :data:`REFUSAL` when not admitted.  A plan is admitted only when
+    every step is read or computed, no step is carried, and the last step is
+    computed."""
+    from . import carried_read as cr
     from . import planner_ladder as pl
-    chain = plan_chain(planned)
+    chain = plan_chain(planned, session=session)
     if chain is None:
         return None
-    c = pl.check_chain(chain, say=say, read=True)
-    c["refusal"] = "" if c["admitted"] else REFUSAL
+    files = cr.seed_files(chain, session) if session is not None else None
+    c = pl.check_chain(chain, say=say, read=True, files=files)
     c["chain"] = chain
     c["last_computed"] = bool(c["computed"]) and \
         c["computed"][-1] == len(chain.steps)
+    clean = bool(c["admitted"]) and c["last_computed"] and \
+        not c.get("carried")
+    c["admitted"] = clean
+    c["refusal"] = "" if clean else REFUSAL
     return c
 
 
@@ -145,6 +284,8 @@ def typed_lie(chain):
     from . import planner_ladder as pl
     last = chain.steps[-1]
     lie = pl.value_lie(last)
+    if lie is None and isinstance(last.value, str):
+        lie = last.value + "x"
     return None if lie is None else pl.lie_chain(chain, last.index, lie)
 
 

@@ -242,9 +242,14 @@ def compute(b, s, steps, pairs: Mapping[int, str],
             rows = _literal(s.detail.get("rows"))
             la, lb = str(rows[0]), str(rows[1])
             first_if_greater = s.detail.get("symbol") == ">"
-        if not (_sayable(la) and _sayable(lb)):
+        prefix = str(s.detail.get("prefix", "")) if op == "comparative" else ""
+        if not (_sayable(la) and _sayable(lb)) or \
+                (prefix and not (_sayable(prefix + la) and
+                                  _sayable(prefix + lb))):
             raise Unsaid("a label GLM-BAT cannot carry")
         hi, lo = (la, lb) if first_if_greater else (lb, la)
+        if prefix:
+            hi, lo = prefix + hi, prefix + lo
         b.lines += [f"SET /A XL={a}N*{c}D-{c}N*{a}D", f"SET S{k}=equal",
                     f"IF %XL% GTR 0 SET S{k}={hi}",
                     f"IF %XL% LSS 0 SET S{k}={lo}"]

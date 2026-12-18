@@ -1,6 +1,59 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the typed planner's ordering and extremum plans as GLM-BAT (18 December 2026, Phase 360)
+
+**The line.** After Phase 359, take the next named gap of `machine-reading`
+(STATUS.md §2.1 item 2) and of `FOLD_MACHINE_STUDY.md` §7.4: the typed planner's
+ordering and extremum plans said as GLM-BAT by the same counting.
+
+**Declared before code.** `studies/FOLD_MACHINE_STUDY.md` §7.7 declares the two
+chain shapes (ordering: two register lookups and an exact `comparative` step with
+`winner=` prefix; extremum: one lookup per row and the `top` fold of the column by
+counting), the marks T1–T5, controls C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says an answered `ordering` or
+`extremum` query plan as a chain: ordering uses two register lookups (with
+`si` conversion steps when the declared bridge is not the identity) and the
+comparative with `prefix="winner="`; extremum uses one lookup per row of the
+table in sorted order and the `top` fold with the winner count offered as the
+witness and checked by counting. `reasoning/carried_read.py` carries the
+comparative's optional `winner=` prefix; `reasoning/register_files.py` writes
+mapping coordinates as dotted fields (for example
+`@energy.primitives.abstract_concrete=1/4;`); `plan_check` takes the session,
+requires the last step computed and no carried step; `semantic_plan.ask_planned`
+passes the session to the gate. `tests/test_typed_machine.py` adds 7 tests;
+`FOLD_MACHINE_STUDY.md` §7.7, `CARRIED_READ_STUDY.md` §7.4, `STATUS.md` item 2,
+`WORK.yaml` and this board are updated.
+
+**Seen.** Marks T1–T5, C1, C2 and P1 met. 12 of 12 ordering plans admitted
+(2 lookups read each, last step 3 computed, no carried; 6 on the carrier mapping
+coordinate, 5 on one element or molecule scale, 1 mixed-scale with factors 1)
+and 2 of 2 extremum plans admitted (118 lookups read each, last step 119
+computed, no carried; 1,496 machine steps each). A lie at the last step refused
+at its step in all 14 (first drift at the last step, nothing promoted); a lie at
+a lookup step halted at exit 2 for both controls; the four unsaid kinds (linear,
+Bezout, factorise, substrate) returned no chain; all 225 questions of the six
+sets gave the same answer with the gate on and off. `test_typed_machine.py` 7
+passed in 72.8 s; `test_carried_read.py` targeted 5 passed;
+`test_semantic_plan.py` 28 passed before its 4 stale-cache measurement errors.
+
+**Review.** `plan_check` now passes the passed session's seed files to the run
+(not the default session's); `carried_read_study.typed_part` names ordering and
+extremum by intent (55 of 55 said, admitted and lies refused; `by_kind` holds
+ordering 12 and extremum 2); the row-name helper is simplified to the existing
+`_sayable` check. The code changes were re-checked with the focused tests.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; the remaining plan
+kinds stay unsaid, the origin Leech shell stays carried, and the stored
+step-count readings wait on the owner's release.
+
+**Next.** The `machine-reading` row stays ready: the typed planner's remaining
+plan kinds (linear, Bezout, factorise, substrate facts) are not yet said as
+GLM-BAT, and the `llvq` citation waits; the stored step-count readings wait on
+the owner's release.
+
 ## No round in flight — GLM-BAT counts the fifth Leech shell (18 December 2026, Phase 359)
 
 **The line.** After reviewing and pushing Phase 358 (`7ae08b1c`), continue the named open gap of

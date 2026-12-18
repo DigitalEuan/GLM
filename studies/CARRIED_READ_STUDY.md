@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 360: the typed planner's ordering and extremum plans are now said as GLM-BAT in `FOLD_MACHINE_STUDY.md` §7.7; linear, Bezout, factorise and substrate facts remain unsaid).*
+
 *Last altered 31 October 2026 (repository check: re-measured; 11 of 12 measured marks by the reconstructed module, where the round recorded 12 of 12 and L1 — F1 not met, its baseline lost, §7.5; the round's record is kept as written.)*
 
 ---
@@ -233,9 +235,9 @@ questions they withhold nothing, because nothing disagrees.
 * The number-word junctions are a short declared list; a junction table
   shared by the planner and the machine (so a word the planner reads is
   always a word the machine reads) would close the gap by construction.
-* The plan search and the typed planner's other plan kinds (ordering,
-  extremum, linear, Bezout, factorise, substrate facts) are not yet said as
-  GLM-BAT.
+* The plan search and the typed planner's other plan kinds (linear,
+  Bezout, factorise, substrate facts) are not yet said as GLM-BAT. Ordering
+  and extremum were taken by Phase 360 (`FOLD_MACHINE_STUDY.md` §7.7).
 
 ### 7.5 Re-measured on 31 October 2026
 
