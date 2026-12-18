@@ -1,6 +1,10 @@
 """``glm_universal.runtime.conversation`` -- the turn that refers back to an
 earlier turn, and the three ways it can refuse to.
 
+*Last altered 18 December 2026 (Phase 347: :meth:`Conversation._solve_text`
+hands an across-domains question to the engineering frame, so the declared
+contexts and the tie offer are reached from the base conversation too).*
+
 *Last altered 15 December 2026 (Phase 301: an open question can be named
 by order or topic beyond a turn number, and a true reply that is no option
 of the open question is reported as evidence that the carrier meant lies
@@ -409,13 +413,22 @@ class Conversation:
             error = self._outside_error(text)
             if error is not None:
                 raise error
-            solution = self.session.ask(text)
+            solution = self._solve_text(text)
             self._record(text, text, solution, None)
             return solution
         binding = self.resolve(text)
-        solution = self.session.ask(binding.rewritten)
+        solution = self._solve_text(binding.rewritten)
         self._record(text, binding.rewritten, solution, binding)
         return solution
+
+    def _solve_text(self, text: str):
+        """Answer ``text`` through the engineering across-domains frame when
+        that frame reads it, and otherwise through the session unchanged."""
+        from ..engineering import domains as dmn
+        if (hasattr(self.session, "ask_engineering")
+                and dmn.read_question(text) is not None):
+            return self.session.ask_engineering(text)
+        return self.session.ask(text)
 
     def _record(self, text: str, asked: str, solution,
                 binding: Optional[Binding]) -> Turn:
@@ -853,7 +866,7 @@ class Conversation:
         """Whether the session answers ``text`` -- the licensing test."""
         self.trials += 1
         try:
-            return bool(self.session.ask(text).ok)
+            return bool(self._solve_text(text).ok)
         except Exception:
             return False
 

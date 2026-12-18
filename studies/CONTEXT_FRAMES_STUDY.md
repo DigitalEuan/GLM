@@ -16,6 +16,8 @@
 
 *Created 20 October 2026 (pre-registered 20 October 2026: §§0–6 were committed before the measurement of §7 was taken; measured 20 October 2026).*
 
+*Last altered 18 December 2026 (Phase 347: the typed planner and the base conversation reach the across-domains frame in `CONTEXT_SURFACES_STUDY.md`; §7.5 names it).*
+
 *Last altered 18 December 2026 (Phase 345: the naive control is taken wheel pair by wheel pair in `DOMAIN_CONTROL_STUDY.md`; §7.5 names it).*
 
 *Last altered 18 December 2026 (Phase 344 review: the offer at a domains ambiguity tie uses full follow-up questions, and the runtime `nearest` tie remains carrier-only; `CONTEXT_OFFER_STUDY.md` records the scope).*
@@ -229,11 +231,12 @@ generator-driven LC circuit in `CONTEXT_COUPLINGS_STUDY.md`.
 * The census's own code still reads its declaration more narrowly than its
   words; Phase 345 takes the naive control wheel pair by wheel pair in
   `DOMAIN_CONTROL_STUDY.md`, and leaves the census code and retake unchanged.
-* The contexts reach the engineering surface only. Phase 343 offers the
-  declared contexts at a domains ambiguity tie and asks which energy is meant,
-  with a full follow-up question for each choice (`CONTEXT_OFFER_STUDY.md`).
-  A runtime `nearest` tie still asks carrier attributes, not these contexts;
-  the planner and the conversation still do not offer them.
+* Phase 343 offers the declared contexts at a domains ambiguity tie and asks
+  which energy is meant, with a full follow-up question for each choice
+  (`CONTEXT_OFFER_STUDY.md`). Phase 347 hands an across-domains question to the
+  engineering frame from the typed planner and the base conversation too, so
+  both reach its declared contexts and tie offer (`CONTEXT_SURFACES_STUDY.md`).
+  A runtime `nearest` tie still asks carrier attributes, not these contexts.
 
 ## In one paragraph
 

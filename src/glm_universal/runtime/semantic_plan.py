@@ -1,5 +1,9 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 18 December 2026 (Phase 347: :func:`ask_planned` hands an
+across-domains question to the engineering frame, so the declared contexts
+and the tie offer are reached from the typed planner too).*
+
 *Last altered 16 December 2026 (the indefinite-integral school form is read
 by the same ``school`` frame; the form count is 22).*
 
@@ -2240,6 +2244,9 @@ def ask_planned(session, text: str) -> Solution:
       reasons added to the payload (and to the error, when the grammar also
       refuses).
     """
+    from ..engineering import domains as dmn
+    if dmn.read_question(text) is not None:
+        return session.ask_engineering(text)
     planned = plan_question(session, text)
     trace = _trace(planned)
     try:

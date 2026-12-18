@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — across-domains frame reached from planner and conversation (18 December 2026, Phase 347)
+
+**The line.** Take the next `domain-wheels` item: let the typed planner and the base conversation reach the declared contexts and the tie offer at an across-domains question, keeping old answers unchanged.
+
+**What was built.** `runtime/semantic_plan.ask_planned` and `runtime/conversation.Conversation._solve_text` hand an across-domains question read by `domains.read_question` to `ask_engineering`; `Discourse` with `surfaces=False` uses the same solver. `engineering/context_surfaces.py` and `CONTEXT_SURFACES_STUDY.md` hold 5 of 5 marks S1-S5, and `test_context_surfaces.py` adds 3 tests: the five declared ties get the same offer and follow-up answers through both surfaces, an answered question answers through both, ordinary questions keep their old answers, the router and O1-O5 still hold, and no float site is on the path.
+
+**Seen.** Focused tests pass (`test_context_surfaces.py` 3 tests, `test_conversation.py` and `test_discourse_state.py` 55 tests with 36 subtests); `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` checked before commit.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** The union census code and full retake stay locked; the remaining domain-wheels notes are the census code reading and the answer-path context offer.
+
 ## No round in flight — Phase 345 naive control reviewed and pushed (18 December 2026, Phase 346)
 
 **The line.** Review the local Phase 345 commit with fresh eyes: check the wheel-pair naive control and its N1-N5 marks, fix gaps, simplify, run focused checks and push it.

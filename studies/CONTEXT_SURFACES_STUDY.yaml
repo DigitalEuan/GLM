@@ -1,0 +1,87 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '5 of 5 marks S1-S5 met: 5 ties offered through the typed planner and through the base
+  conversation and Discourse, 10 follow-up answers checked, 1 answered across-domains question through
+  both surfaces, 0 moved ordinary answers, 0 float sites; 3 tests pass in `test_context_surfaces.py`.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - engineering/context_surfaces.py
+  - runtime/conversation.py
+  - runtime/discourse.py
+  - runtime/semantic_plan.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: CONTEXT_SURFACES_STUDY.md
+  test:
+  - test_context_surfaces.py
+  - test_conversation.py
+  - test_discourse_state.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CONTEXT_SURFACES_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  met:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the typed planner and the base conversation reach the across-domains frame, its declared
+  contexts and its tie offer as the router does, without changing any old answer?
+recomputed_by: '`glm_universal.engineering.context_surfaces.surfaces_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-bridge
+  heading: 1. The bridge
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-files-and-checks
+  heading: 3. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The across-domains frame reached from the typed planner and the conversation
+verdict: Yes. `GeometricSession.ask_planned` and the base `Conversation` and `Discourse` route an across-domains
+  question (one that `domains.read_question` reads) to the engineering frame. The five declared ties get
+  the same refusal offer with `which energy is meant?` and the two full follow-up questions, each follow-up
+  answers to its declared formula, an answered question gives its formula through both surfaces, and ordinary
+  questions keep their old planner and conversation answers; the router and the old context-offer marks
+  O1-O5 hold.
+wobble_deps: []

@@ -47,6 +47,10 @@ parses English beyond the declared phrasings.
 
 The machine-checked half is ``RequestProject/GLM/DiscourseState.lean``.
 
+*Last altered 18 December 2026 (Phase 347: the default ``surfaces=False``
+asker uses :meth:`Conversation._solve_text`, so an across-domains question
+reaches the engineering frame, its declared contexts and its tie offer).*
+
 *Last altered 15 December 2026 (Phase 301: an ``outside-head`` evidence
 refusal is checked before a whole-query ask and leaves the conversation
 unchanged, as on :class:`Conversation`; declared in
@@ -146,7 +150,7 @@ class Discourse(Conversation):
                 from .router import ask_routed
                 asker = lambda text: ask_routed(self.session, text)  # noqa
             else:
-                asker = self.session.ask
+                asker = self._solve_text
         self._asker = asker
         self._groups: Dict[int, Tuple[str, ...]] = {}
         self._solutions: Dict[int, object] = {}
