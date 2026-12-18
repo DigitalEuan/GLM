@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 348 review, `WORK.yaml` row `domain-wheels`: the Phase 347 commit is reviewed and pushed. `surfaces_report()` now compares each surface with `ask_engineering`, asks the offered context follow-ups in the same conversation after the tie, checks all five declared ties through the router, and covers the full bridge path in the float-site check; the study figure and S3-S4 wording are corrected and 3 tests pass. The stale note below is fixed: the planner and conversation now reach the contexts. No held check or Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 347, `WORK.yaml` row `domain-wheels`: `CONTEXT_SURFACES_STUDY.md` records that `GeometricSession.ask_planned` and the base `Conversation` and `Discourse` now hand an across-domains question to the engineering frame, so the declared contexts and the tie offer are reached there too; 5 of 5 marks S1-S5 met with 3 tests, old answers and marks held, and no held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 346 review, `WORK.yaml` row `domain-wheels`: the Phase 345 naive-control commit is reviewed and pushed. Every naive cross-wheel derivation and its licensed outcome is now recorded in `control_report()` (90 records, up from three examples per pair), the N1 coverage and N5 old-report checks are tightened, and the three-example fields are removed; 5 of 5 marks N1-N5 hold and 26 focused tests pass; no held check or Lean verification is claimed).*
@@ -1010,15 +1012,18 @@ that need deeper investigation and fixing/testing.
    offers the declared contexts at a derivation tie (*which energy is meant?*),
    Phase 344 reviews it and records that a runtime `nearest` tie remains
    carrier-only, Phase 345 takes the naive control wheel pair by wheel pair,
-   and Phase 340 says the stored energy's reading in words. The planner and
-   conversation still do not offer the contexts. The union census's code still
-   reads its declaration more narrowly than its words; the census and full
-   retake stay locked.
+   and Phase 340 says the stored energy's reading in words. Phase 347 hands
+   an across-domains question to the engineering frame from the typed planner
+   and the base conversation too, so both reach the declared contexts and the
+   tie offer, and Phase 348 reviews it. The union census's code still reads
+   its declaration more narrowly than its words; the census and full retake
+   stay locked.
    [`CONTEXT_FRAMES_STUDY.md`](studies/CONTEXT_FRAMES_STUDY.md) §7.5,
    [`CONTEXT_COUPLINGS_STUDY.md`](studies/CONTEXT_COUPLINGS_STUDY.md) §1,
    [`CONTEXT_READING_STUDY.md`](studies/CONTEXT_READING_STUDY.md) §1,
    [`CONTEXT_LANGUAGE_STUDY.md`](studies/CONTEXT_LANGUAGE_STUDY.md) §1,
    [`CONTEXT_OFFER_STUDY.md`](studies/CONTEXT_OFFER_STUDY.md) §1,
+   [`CONTEXT_SURFACES_STUDY.md`](studies/CONTEXT_SURFACES_STUDY.md) §1,
    [`DOMAIN_CONTROL_STUDY.md`](studies/DOMAIN_CONTROL_STUDY.md) §1,
    [`DOMAIN_WHEELS_STUDY.md`](studies/DOMAIN_WHEELS_STUDY.md) §7.5.
 

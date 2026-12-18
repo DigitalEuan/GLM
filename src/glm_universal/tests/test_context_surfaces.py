@@ -2,6 +2,10 @@
 conversation (Phase 347).
 
 *Created 18 December 2026 (Phase 347).*
+
+*Last altered 18 December 2026 (Phase 348 review: the tests compare each
+surface with the engineering surface, ask each offered context follow-up in
+the same conversation after the tie, and check the updated report fields).*
 """
 from __future__ import annotations
 
@@ -21,6 +25,7 @@ def test_surfaces_report_meets_marks_and_has_no_float_site():
         "marks": 5, "met": 5,
         "met_names": ["S1", "S2", "S3", "S4", "S5"], "missed": [],
     }
+    assert report["checks"]["router_ok"] is True
     for name, statement, held in cs.marks(report):
         assert statement == dict(cs.MARKS)[name]
         assert held is True
@@ -35,6 +40,7 @@ def test_planner_reaches_offer_and_context_follow_up():
     question = "derive energy from power and time across domains"
     got = session.ask_planned(question)
     assert not got.ok
+    assert got.answer == session.ask_engineering(question).answer
     assert got.answer.startswith("refused: ambiguous:")
     assert "which energy is meant?" in got.answer
     delivered = session.ask_planned(
@@ -51,15 +57,21 @@ def test_planner_reaches_offer_and_context_follow_up():
 def test_conversation_and_discourse_reach_offer_and_contexts():
     session = GeometricSession()
     question = "derive energy from power and time across domains"
+    eng = session.ask_engineering(question)
+    assert not eng.ok
     for cls in (Conversation, Discourse):
         conv = cls(session)
         got = conv.ask(question)
         assert not got.ok
+        assert got.answer == eng.answer
         assert "which energy is meant?" in got.answer
         assert conv.turns and conv.turns[-1].ok is False
-        ans = cls(session).ask(
-            question + " where the energy is delivered over a time")
-        assert ans.ok and ans.expected.get("formula") == "power * time"
+        for phrase, formula in (
+                ("where the energy is delivered over a time", "power * time"),
+                ("where the energy is stored in a capacitor",
+                 "1/2 * power * time")):
+            ans = conv.ask(question + " " + phrase)
+            assert ans.ok and ans.expected.get("formula") == formula
     # ordinary questions keep their old conversation path
     old = session.ask("what is 7 times 8?")
     assert not old.ok

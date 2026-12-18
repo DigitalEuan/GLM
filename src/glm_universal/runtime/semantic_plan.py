@@ -1,5 +1,9 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 18 December 2026 (Phase 348 review: the :func:`ask_planned`
+docstring names the early hand-off of an across-domains question to the
+engineering frame).*
+
 *Last altered 18 December 2026 (Phase 347: :func:`ask_planned` hands an
 across-domains question to the engineering frame, so the declared contexts
 and the tie offer are reached from the typed planner too).*
@@ -2235,6 +2239,10 @@ def _machine_summary(machine) -> Dict[str, object]:
 
 def ask_planned(session, text: str) -> Solution:
     """Answer ``text`` through the typed planner, or through the grammar.
+
+    A question that :func:`engineering.domains.read_question` reads is handed
+    to :meth:`GeometricSession.ask_engineering` first, so its declared
+    contexts and tie offer are reached here as on the engineering surface.
 
     * a unique licensed value -- that plan's answer, with the plan, its
       slots and their provenance in the payload;

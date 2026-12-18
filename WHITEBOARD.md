@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 347 planner/conversation bridge reviewed and pushed (18 December 2026, Phase 348)
+
+**The line.** Review the local Phase 347 commit with fresh eyes: check the planner and conversation bridge to the across-domains frame, the S1-S5 marks and the tests; fix gaps, simplify, run the focused checks, and push it.
+
+**What was fixed.** `surfaces_report()` now compares the planner, base conversation and Discourse with `ask_engineering` itself, takes the follow-up questions from `tie_offer`, asks them in the same conversation after the tie, checks all five declared ties through the router, and checks the full bridge path for float sites; the test asks both offered follow-ups after the tie on both conversation classes. The study figure and the S3-S4 wording match the checks, and the stale `STATUS.md` item 5 note is corrected.
+
+**Seen.** Focused tests pass (`test_context_surfaces.py` 3 tests, `test_conversation.py` and `test_discourse_state.py` 55 tests with 36 subtests); `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` checked before commit.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next task prepared — the union census code against its words.** Goal: make the union census code use the post-hoc reading already declared in `DOMAIN_WHEELS_STUDY.md` §7.3 and §7.5 as its rule: one-wheel answers count as in-wheel, and a label matches up to any non-zero multiple (`same_relation_any`), with the declared positive-multiple comparison still reported beside it so the old figures stay readable. Declare the new marks and small exact controls before code. First step: read `engineering/domains.py` (`census`, `in_wheel`, `_census_row`, `_marks`), `studies/DOMAIN_WHEELS_STUDY.md` §§7.3 and 7.5, `studies/DOMAIN_CONTROL_STUDY.md` §1 and `src/glm_universal/tests/test_domains.py`, then declare the marks before code. The census and full retake stay locked; the change is checked on small exact controls until the owner releases a retake.
+
 ## No round in flight — across-domains frame reached from planner and conversation (18 December 2026, Phase 347)
 
 **The line.** Take the next `domain-wheels` item: let the typed planner and the base conversation reach the declared contexts and the tie offer at an across-domains question, keeping old answers unchanged.

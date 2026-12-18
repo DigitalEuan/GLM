@@ -7,9 +7,10 @@
 # Last altered 18 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: '5 of 5 marks S1-S5 met: 5 ties offered through the typed planner and through the base
-  conversation and Discourse, 10 follow-up answers checked, 1 answered across-domains question through
-  both surfaces, 0 moved ordinary answers, 0 float sites; 3 tests pass in `test_context_surfaces.py`.'
+deciding_figure: '5 of 5 marks S1-S5 met: 5 declared ties offered through the typed planner, base conversation
+  and Discourse (15 offers), their 10 offered context follow-ups answered through all three surfaces (30
+  answers), 1 answered across-domains question through all three surfaces, 0 moved ordinary answers, 0
+  float sites; 3 tests pass in `test_context_surfaces.py`.'
 directives: []
 evidence: []
 faculty: unknown
@@ -80,8 +81,9 @@ supersedes: []
 title: The across-domains frame reached from the typed planner and the conversation
 verdict: Yes. `GeometricSession.ask_planned` and the base `Conversation` and `Discourse` route an across-domains
   question (one that `domains.read_question` reads) to the engineering frame. The five declared ties get
-  the same refusal offer with `which energy is meant?` and the two full follow-up questions, each follow-up
-  answers to its declared formula, an answered question gives its formula through both surfaces, and ordinary
-  questions keep their old planner and conversation answers; the router and the old context-offer marks
-  O1-O5 hold.
+  the exact refusal offer of `ask_engineering` with `which energy is meant?` and the two offered follow-up
+  questions, each follow-up answers to its declared formula in the planner and in the same conversation
+  after the tie, an answered question gives its formula through the planner, conversation and Discourse,
+  and ordinary questions keep their old planner and conversation answers; the router sends every tie to
+  the engineering surface with the same offer and the old context-offer marks O1-O5 hold.
 wobble_deps: []
