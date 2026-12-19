@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `confidence` substrate fact at rate 1/100 for distances 0..3 as GLM-BAT (19 December 2026, Phase 384)
+
+**The line.** After reviewing and pushing Phase 383 (`d67e8b26`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `confidence` substrate fact at bit-flip rate 1/100 for distances 0..3 was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.28 declares the rule (at rate 1/100 the posterior is 99^(24-d) over the coset weight sum of 99^(24-w), with the four coset weight enumerators each summing to 4096), the six questions, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says `confidence` at rate 1/100 as well as rates 1/2, 1/4 and 1/10; `reasoning/carried_read.py` checks the census count 4096, minimum weight 8, the distance 0..3 bound and the coset counter sum 4096, computes 99^(24-d) and the weighted coset sum with running powers of 99, reduces by the gcd and writes the exact fraction; `reasoning/tool_machine.py` shares the Phase 378 coset weight counters; `tests/test_typed_confidence_hundredth.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.28, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed and no carried step; values the four declared fractions (distance 0 `785678140807218961624989385416233772020578757601/785678140807283587272098813913827209872133328896`, distance 1 `80163058953904597655850360719950389962307801/80163058975450876260143529284169597251178496`, distance 2 `8179069375972308708891986605443361898001/8179075935255970042027539351822249988096`, distance 3 `834513761450087614416078625185528201/836303282829748788017582304825757696`); distance-0 programs 151,849 machine steps each, distance-1 programs 168,255 each, distance-2 program 176,437 and distance-3 program 180,519, largest 180,519 and all six sum to 997,164; every last-step lie refused at step 1; gate on and off identical for all six; the six outside-slice questions (covering radius, closure xor, probability right at 1/1000, outcomes of 4 and 20 errors and confidence at distance 1 rate 1/1000) return no chain; two facts at distances 0 and 1 in one program walk the census once with one `CALL :GOLAY` at 189,101 steps. `test_typed_confidence_hundredth.py` 5 passed in 160.68 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the controls at rate 1/1000 and the other substrate facts (covering radius, outcome for the even weights 4 and 20, probability at other rates, confidence for other rates and distances, closure xor), factorise above 10^9 and the plan search stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** The `probability` substrate fact at rate 1/1000 for right, wrong and refused, leaving the other substrate facts unsaid; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `probability` substrate fact at rate 1/100 for right, wrong and refused as GLM-BAT (19 December 2026, Phase 383)
 
 **The line.** After reviewing and pushing Phase 382 (`602f7be8`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `probability` substrate fact at bit-flip rate 1/100 for right, wrong and refused was still unsaid.
