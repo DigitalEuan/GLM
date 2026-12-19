@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 19 December 2026 (Phase 382: the ``confidence`` substrate
+fact at rate 1/10 for distances 0..3 is said as a certificate chain;
+studies/CARRIED_READ_STUDY.md §7.26).*
+
 *Last altered 19 December 2026 (Phase 381: the ``probability`` substrate
 fact at rate 1/10 for the outcomes right, wrong and refused is said as a
 certificate chain; studies/CARRIED_READ_STUDY.md §7.25).*
@@ -115,7 +119,7 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   21..24, odd weights 5..19 and even weights 6..18, ``probability`` at
   rates 0, 1, 1/4, 1/2 and 1/10,
   ``always-right`` at a rate in [0, 1], ``closure`` for AND and OR,
-  ``perfect`` at 23 and 24, ``confidence`` at rates 1/2 and 1/4 for
+  ``perfect`` at 23 and 24, ``confidence`` at rates 1/2, 1/4 and 1/10 for
   distances 0..3, ``unique-fraction``, ``descent``, and ``kissing``.  The
   other substrate facts stay unsaid.  A plan the machine disagrees with is to be
   refused as ``MACHINE_DRIFT``.
@@ -352,7 +356,7 @@ def _substrate_chain(planned, o) -> Optional[object]:
     """One certificate step for a substrate fact the machine can compute
     from the Golay census or plain arithmetic; ``None`` for a fact outside
     the said slice (Phases 364, 365, 367, 368, 369, 370, 371, 372, 373, 374,
-    375, 376, 377, 378, 379, 380 and 381)."""
+    375, 376, 377, 378, 379, 380, 381 and 382)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
@@ -427,7 +431,8 @@ def _substrate_chain(planned, o) -> Optional[object]:
         except (TypeError, ValueError, ZeroDivisionError):
             return None
         if not 0 <= dist <= 3 or rate not in (Fraction(1, 2),
-                                               Fraction(1, 4)):
+                                               Fraction(1, 4),
+                                               Fraction(1, 10)):
             return None
         detail = {"kind": "substrate", "fact": key,
                   "args": (dist, rate.numerator, rate.denominator)}
