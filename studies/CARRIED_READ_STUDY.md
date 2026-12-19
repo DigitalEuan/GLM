@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 368 pre-registration: §7.12 declares the `always-right` substrate fact as GLM-BAT before code -- one certificate step computed from the rate and the Golay census, five declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
+
 *Last altered 19 December 2026 (Phase 367 review: no functional gap; one wording slip in the rule is corrected (`word 15 is not a codeword`) and the first-run history is removed from the `tool_machine` docstring, kept in §7.11; the 5 tests pass; the commit is amended and pushed).*
 
 *Last altered 19 December 2026 (Phase 367: the `corrects` substrate fact is said as GLM-BAT in §7.11 -- 4 declared questions admitted with one certificate step computed and no carried step, value 3, largest program 143,298 steps and all four sum to 573,192, a last-step lie refused at step 1, no answer moving with the gate on and off, covering radius, closure xor and probability still returning no chain, and two facts in one program walking the census once at 143,305 steps; the first run halted at exit 2 because the census does not walk the all-zero word, and the distance-4 counter starts at 1 for it; 5 focused tests pass in 101.57 s; no stored reading retaken).*
@@ -769,3 +771,72 @@ docstring, which this study records. The 5 tests pass; the commit is amended
 and pushed.
 
 *Last altered 19 December 2026 (Phase 367 review).*
+
+### 7.12 The ``always-right`` substrate fact, said as GLM-BAT (Phase 368)
+
+**What is said now (pre-registered before code).** One more substrate fact of
+the typed planner's ``substrate`` frame is read as a chain and run by the
+batch machine in its reading mode (``reasoning/typed_ladder.py``):
+``always-right``, whether the Golay decoder is right with probability 1 at a
+stated bit-flip rate. The other substrate facts stay unsaid.
+
+**The rule, worked out from the definition.** The plan gives the rate as an
+exact fraction ``p = n / d``. The chain's one ``certificate`` step carries
+``kind = substrate``, ``fact = always-right`` and ``args = (n, d)`` in its
+detail, and the planner's answer text (``True`` or ``False``) as its claim.
+The machine checks ``d > 0`` and ``0 <= n <= d`` and computes the answer from
+the rate and the Golay census:
+
+* ``n = 0``: no bit ever flips, so the error is the zero word and decoding is
+  right with probability 1; the machine writes ``True`` (no census needed).
+* ``0 < n < d``: a weight-4 error has positive probability and ties six ways.
+  The machine walks the census with the least nonzero weight (``YNMIN = 8``)
+  and the count of codewords at distance 4 from the fixed weight-4 word 15
+  (``YND4 = 6``), the same witness the ``corrects`` fact reads, and writes
+  ``False`` because that error is refused.
+* ``n = d`` (rate 1): every bit flips, so the error is the all-ones word. The
+  machine walks the census and checks that exactly one codeword has weight 24
+  (``YNW24 = 1``), which is that word; the received word is then another
+  codeword and complete decoding returns it, which is wrong, so the machine
+  writes ``False``.
+
+**The chain shape.**
+
+* The one ``certificate`` step has no input literal: the rate is the plan's
+declaration, in ``args = (n, d)``.
+* ``_substrate_chain`` accepts ``always-right`` with one rate argument, reads
+  it as an exact ``Fraction``, requires it in ``[0, 1]`` and stores its
+  numerator and denominator in the detail. The machine checks the bounds in
+  its own program, computes the value, and writes the answer text from the
+  computed value. A wrong claim gives a drift at that step; the gate refuses
+  it.
+* ``typed_ladder.KINDS`` already includes ``substrate``. The census already
+  has the optional ``minimum``, ``near4`` and ``weight`` counters from Phases
+  364, 365 and 367, so no new census counter is needed.
+
+**The declared five questions.** ``is the golay decoder always right at a
+bit-flip rate of 1/10`` (False), ``is the golay decoder always right at a
+bit-flip rate of 3/100`` (False), ``is the golay decoder always right at a
+bit-flip rate of 1 percent`` (False, the percent form), ``is the golay decoder
+always right at a bit-flip rate of 0`` (True) and ``is the golay decoder
+always right at a bit-flip rate of 1`` (False).
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the five declared questions is said and computed | 5 of 5 admitted, one certificate step computed, no carried | pending |
+| **T2** | the machine's value is the plan's own answer value | 5 of 5 admitted and last step value equals the plan value: False, False, False, True, False | pending |
+| **T3** | a lie at the last step of each said plan is refused at its step | 5 of 5 not admitted, first drift at the last step, nothing promoted | pending |
+| **T4** | no answer moves | the five questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor and probability questions return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
+| **C2** | two said facts in one program walk the census once (control) | ``always-right`` at 1/10 and ``min-distance`` in one program: one ``CALL :GOLAY``, both steps computed and admitted, the values False and 8 | pending |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law register in Python confirmed the five question shapes,
+the planner's values (False for 1/10, 3/100, 1 percent and 1; True for 0)
+and the right probabilities at 0, 1/10, 3/100 and 1. No GLM-BAT program was
+run before this declaration.
+
+*Last altered 19 December 2026 (Phase 368 pre-registration).*
