@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 367 review: no functional gap; one wording slip in the rule is corrected (`word 15 is not a codeword`) and the first-run history is removed from the `tool_machine` docstring, kept in §7.11; the 5 tests pass; the commit is amended and pushed).*
+
+*Last altered 19 December 2026 (Phase 367: the `corrects` substrate fact is said as GLM-BAT in §7.11 -- 4 declared questions admitted with one certificate step computed and no carried step, value 3, largest program 143,298 steps and all four sum to 573,192, a last-step lie refused at step 1, no answer moving with the gate on and off, covering radius, closure xor and probability still returning no chain, and two facts in one program walking the census once at 143,305 steps; the first run halted at exit 2 because the census does not walk the all-zero word, and the distance-4 counter starts at 1 for it; 5 focused tests pass in 101.57 s; no stored reading retaken).*
+
 *Last altered 19 December 2026 (Phase 367 pre-registration: §7.11 declares the `corrects` substrate fact as GLM-BAT before code -- one certificate step computed from the Golay census, the least nonzero weight and a weight-4 tie witness, four declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
 
 *Last altered 18 December 2026 (Phase 366 review: the stale factorise control in `test_typed_certificates.py` is moved above 10^9 to `factorise 1000000007`, and its docstring and README row now name the 10^9 bound; no answer, mark or test count changes).*
@@ -258,8 +262,8 @@ questions they withhold nothing, because nothing disagrees.
   (`FOLD_MACHINE_STUDY.md` §7.7); linear and Bezout by Phase 361 (§7.6);
   factorise by Phase 362 (§7.7); a declared slice of the substrate facts by
   Phase 364 (§7.8); the remaining weight counts by Phase 365 (§7.9); the
-  trial-division bound raised to 10^9 by Phase 366 (§7.10); the other
-  substrate facts stay unsaid.
+  trial-division bound raised to 10^9 by Phase 366 (§7.10); the `corrects`
+  substrate fact by Phase 367 (§7.11); the other substrate facts stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -693,10 +697,10 @@ distance 4 from the fixed weight-4 word 15 (coordinates 0..3). It checks
 ``YNALL = 4096``, ``YNMIN = 8`` and ``YND4 = 6``. Since the minimum distance
 is 8, any pattern of at most 3 flips is at distance at most 3 from the sent
 word and at least 5 from every other codeword, so complete decoding is right
-on every such pattern. Since word 15 has no immediate codeword (minimum
-weight 8) and six codewords at distance 4 -- the zero word and the five
-octads that contain its four coordinates -- that weight-4 error ties and is
-refused, so not every weight-4 pattern is right. The largest weight all of
+on every such pattern. Since word 15 is not a codeword (minimum weight 8)
+and has six codewords at distance 4 -- the zero word and the five octads
+that contain its four coordinates -- that weight-4 error ties and is refused,
+so not every weight-4 pattern is right. The largest weight all of
 whose errors are corrected is therefore ``(YNMIN - 1) / 2``, written from the
 census counters, not copied from the planner's claim.
 
@@ -722,17 +726,46 @@ errors can the binary golay code correct``. Each answers ``3``.
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the four declared questions is said and computed | 4 of 4 admitted, one certificate step computed, no carried | pending |
-| **T2** | the machine's value is the plan's own answer value | 4 of 4 admitted and last step value equals the plan value: 3 | pending |
-| **T3** | a lie at the last step of each said plan is refused at its step | 4 of 4 not admitted, first drift at the last step, nothing promoted | pending |
-| **T4** | no answer moves | the four questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor and probability questions return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
-| **C2** | two said facts in one program walk the census once (control) | one ``CALL :GOLAY``, both steps computed and admitted, the values 3 (corrects) and 8 (min-distance) | pending |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+| **T1** | every one of the four declared questions is said and computed | 4 of 4 admitted, one certificate step computed, no carried | **met**: 4 of 4 admitted, one certificate step (1) computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 4 of 4 admitted and last step value equals the plan value: 3 | **met**: 4 of 4 last step value equals the plan value (3) |
+| **T3** | a lie at the last step of each said plan is refused at its step | 4 of 4 not admitted, first drift at the last step, nothing promoted | **met**: 4 of 4 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the four questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all 4 identical with the gate on and off (0 moved) |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor and probability questions return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all 3 answered questions return ``None`` from both calls |
+| **C2** | two said facts in one program walk the census once (control) | one ``CALL :GOLAY``, both steps computed and admitted, the values 3 (corrects) and 8 (min-distance) | **met**: one ``CALL :GOLAY``, both steps computed and admitted, values 3 and 8, 143,305 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 143,298 machine steps; all four sum to 573,192 |
 
 **What was known before this was written.** An exploratory read of the
 planner and the substrate in Python confirmed the four question shapes, the
 planner's value 3 and that word 15 has six codewords at distance 4. No
 GLM-BAT program was run before this declaration.
 
-*Last altered 19 December 2026 (Phase 367 pre-registration).*
+**What the run showed.** The first run missed T1, T4 and C2: all four
+programs halted at exit 2 because the Golay census starts with ``YNALL = 1``
+for the all-zero codeword but never walks its weight lines, so the
+distance-4 counter read 5 instead of 6; 2 of the 5 tests passed and 3 failed.
+The counter now starts at 1 for the all-zero word. The declared marks were
+not changed. On the second run all four declared questions are said and
+admitted with no carried step and the last (only) step computed; the value
+is 3 for all four (the value text is ``3 -- complete decoding corrects every
+error pattern of at most 3 bit flips and fails on some of 4``). Each program
+costs 143,298 machine steps; the largest is 143,298 and all four sum to
+573,192. Every last-step lie is refused at step 1; no answer moves with the
+gate on and off; the three outside-slice questions return no chain; two facts
+in one program use one ``CALL :GOLAY`` and cost 143,305 steps.
+``tests/test_typed_corrects.py`` holds 5 tests; all 5 pass in 101.57 s.
+
+**Not claimed.** The other substrate facts (covering radius, outcome,
+probability, always-right, confidence, unique-fraction, closure, descent),
+factorise above ``10^9`` and the plan search stay unsaid. The rules are worked
+out here, not proved in Lean, and no Lean file is written for them. The
+stored readings that record a step count are not re-taken: the owner holds the
+re-takes.
+
+**Review (19 December 2026).** Fresh-eyes review found no functional gap in
+the four questions, the seven marks or the rule. It corrected one wording
+slip in the rule (word 15 "has no immediate codeword" is now "is not a
+codeword") and removed the first-run history from the `tool_machine` census
+docstring, which this study records. The 5 tests pass; the commit is amended
+and pushed.
+
+*Last altered 19 December 2026 (Phase 367 review).*

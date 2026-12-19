@@ -25,7 +25,9 @@ Phase 151 carried every value that came from outside the machine.  Here:
   answer text written from the checked numbers; Phase 362: the offered
   factorisation is checked by trial division and product; Phase 364: a
   declared slice of the substrate facts is computed from the Golay census
-  and plain arithmetic; Phase 365: every codeword weight 0..24 is counted)
+  and plain arithmetic; Phase 365: every codeword weight 0..24 is counted;
+  Phase 367: ``corrects`` is computed from the least nonzero codeword weight
+  and a weight-4 tie witness)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -42,6 +44,10 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 367: the ``corrects`` substrate fact is
+computed from the Golay census -- the least nonzero weight and the weight-4
+tie witness; studies/CARRIED_READ_STUDY.md §7.11).*
 """
 
 from __future__ import annotations
@@ -415,6 +421,17 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 "IF %YN8% NEQ 759 EXIT /B 2",
                 "SET /A XK=128*YN8+4*(24*23/2)+24*YNALL",
                 f"SET S{k}=%XK%"]
+            return "verdict"
+        if fact == "corrects":
+            b.lines += [
+                "REM the errors always corrected: minimum weight 8 gives "
+                "radius 3, and the weight-4 word 15 ties six ways",
+                tm.census_lines_for(b, minimum=True, near4=True),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "IF %YNMIN% NEQ 8 EXIT /B 2",
+                "IF %YND4% NEQ 6 EXIT /B 2",
+                "SET /A XT=(YNMIN-1)/2",
+                f"SET S{k}=%XT%"]
             return "verdict"
         raise Unsaid("a substrate fact the machine does not compute")
     raise Unsaid("a certificate the machine does not check")

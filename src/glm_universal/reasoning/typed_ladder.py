@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 19 December 2026 (Phase 367: the ``corrects`` substrate fact is
+said as a certificate chain -- the least nonzero weight and a weight-4 tie
+witness; studies/CARRIED_READ_STUDY.md §7.11).*
+
 *Last altered 18 December 2026 (Phase 366: the ``prime`` and ``factorise``
 trial-division bound is raised from 10^8 to 10^9, where the loop fits the
 stage budget; studies/CARRIED_READ_STUDY.md §7.10).*
@@ -51,8 +55,8 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   A declared slice of the ``substrate`` facts is said as one ``certificate``
   step whose machine rule computes the value from the Golay census or plain
   arithmetic: ``codewords``, ``rate``, ``weight-count`` at any weight
-  0..24, ``min-distance``, ``perfect`` at 23 and 24, and ``kissing``.  The
-  other substrate facts stay unsaid.  A plan the machine disagrees with is to be
+  0..24, ``min-distance``, ``corrects``, ``perfect`` at 23 and 24, and
+  ``kissing``.  The other substrate facts stay unsaid.  A plan the machine disagrees with is to be
   refused as ``MACHINE_DRIFT``.
 * **A field answer as one read.**  A ``field`` answer whose value is a
   scalar of a register table is one register read (:func:`field_check`);
@@ -293,7 +297,7 @@ def _substrate_chain(planned, o) -> Optional[object]:
     if not args:
         return None
     key, rest = str(args[0]), tuple(args[1:])
-    if key in ("codewords", "rate", "min-distance", "kissing"):
+    if key in ("codewords", "rate", "min-distance", "corrects", "kissing"):
         if rest:
             return None
         detail = {"kind": "substrate", "fact": key, "args": ()}

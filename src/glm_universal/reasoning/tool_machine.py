@@ -3,6 +3,10 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 19 December 2026 (Phase 367: the Golay census can count the
+codewords at distance 4 from the fixed weight-4 word 15 (``GOLAYNEAR4``)
+when the ``corrects`` substrate fact reads it; no existing program changes).*
+
 *Last altered 18 December 2026 (Phase 365: the Golay census can count any
 one extra codeword weight (``GOLAYW<weight>``) when a substrate weight fact
 reads it; no existing program changes).*
@@ -346,17 +350,21 @@ def _census_line(b) -> str:
 
 
 def census_lines_for(b, *, twelve: bool = False, sixteen: bool = False,
-                     minimum: bool = False, weight=None) -> str:
+                     minimum: bool = False, near4: bool = False,
+                     weight=None) -> str:
     """The census line, with the counters this step asks for marked; the
     census is emitted once at the end with every marked counter (Phase 364:
     the one place the census flags are set; Phase 365: ``weight`` asks for
-    one codeword-weight counter)."""
+    one codeword-weight counter; Phase 367: ``near4`` asks for the count of
+    codewords at distance 4 from the weight-4 word 15)."""
     if twelve:
         _used(b).add("GOLAY12")
     if sixteen:
         _used(b).add("GOLAY16")
     if minimum:
         _used(b).add("GOLAYMIN")
+    if near4:
+        _used(b).add("GOLAYNEAR4")
     if weight is not None:
         _used(b).add(f"GOLAYW{weight}")
     return _census_line(b)
@@ -654,6 +662,7 @@ def subroutines(b) -> List[str]:
         out.extend(golay_census_lines(twelve="GOLAY12" in used,
                                       sixteen="GOLAY16" in used,
                                       minimum="GOLAYMIN" in used,
+                                      near4="GOLAYNEAR4" in used,
                                       weights=weights))
     return out
 
@@ -666,6 +675,7 @@ _PARITY_SUM: str = "SET /A YWP=" + "+".join(f"YP{j}" for j in range(12))
 def golay_census_lines(twelve: bool = False,
                        sixteen: bool = False,
                        minimum: bool = False,
+                       near4: bool = False,
                        weights: Tuple[int, ...] = ()) -> Tuple[str, ...]:
     """The Golay census: the machine walks the 4,096 messages in Gray-code
     order, so each codeword is the last one with one generator row added
@@ -687,6 +697,9 @@ def golay_census_lines(twelve: bool = False,
     ``sixteen`` adds the weight-16 counter (YN16), which the fourth shell's
     rule reads (Phase 358); ``minimum`` tracks the least nonzero weight
     (YNMIN), which the substrate min-distance fact reads (Phase 364);
+    ``near4`` counts the codewords at distance 4 from the fixed weight-4 word
+    15 (coordinates 0..3), which the ``corrects`` fact reads (Phase 367); the
+    counter starts at 1 for the all-zero codeword, which the walk leaves out;
     ``weights`` adds one counter (``YNW<weight>``) for each requested weight
     other than 8, 12 and 16, which have their own counters (Phase 365).  The
     two lines of each counter are written only into a program that reads the
@@ -702,6 +715,8 @@ def golay_census_lines(twelve: bool = False,
         lines.append("SET /A YN16=0")
     if minimum:
         lines.append("SET /A YNMIN=24")
+    if near4:
+        lines.append("SET /A YND4=1")
     for w in weights:
         lines.append(f"SET /A YNW{w}=0")
     lines += [f"SET /A YM{r}=0" for r in range(12)]
@@ -725,6 +740,10 @@ def golay_census_lines(twelve: bool = False,
         lines.append("GOTO GOLAYCOUNT")
     lines += [":GOLAYCOUNT", "SET /A YW=YWM+YWP",
               "IF %YW% EQU 8 SET /A YN8=YN8+1"]
+    if near4:
+        lines += ["SET /A YQ=YM0+YM1+YM2+YM3",
+                  "SET /A YD=YW+4-2*YQ",
+                  "IF %YD% EQU 4 SET /A YND4=YND4+1"]
     if twelve:
         lines.append("IF %YW% EQU 12 SET /A YN12=YN12+1")
     if sixteen:

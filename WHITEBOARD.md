@@ -1,6 +1,52 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `corrects` substrate fact as GLM-BAT (19 December 2026, Phase 367)
+
+**The line.** After reviewing and pushing Phase 366 (`76461671`), take the
+next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4,
+`STATUS.md` §2.1 item 2): the `corrects` substrate fact was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.11 declares the
+rule (the least nonzero weight and the weight-4 tie witness), the four
+questions, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/tool_machine.py` adds the optional `near4`
+census counter (`YND4`) for the codewords at distance 4 from the weight-4
+word 15; `reasoning/carried_read.py` computes `corrects` from `YNMIN` and
+`YND4`; `reasoning/typed_ladder.py` says `corrects` with no arguments;
+`tests/test_typed_corrects.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and
+§7.11, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** The first run halted at exit 2 because the census starts with the
+all-zero word but does not walk it, so `YND4` read 5 instead of 6; the counter
+now starts at 1 for that word. On the second run marks T1-T4, C1, C2 and P1
+are met: all 4 declared questions admitted with one certificate step computed
+and no carried step, value 3, largest program 143,298 steps and all four sum
+to 573,192; every last-step lie refused at step 1; gate on and off identical
+for all 4; the three outside-slice questions return no chain; two facts in one
+program use one `CALL :GOLAY` at 143,305 steps. `test_typed_corrects.py`
+5 passed in 101.57 s.
+
+**Review of Phase 367.** Fresh-eyes review found no functional gap in the four
+questions, the seven marks or the rule. It corrected one wording slip in the
+rule (word 15 "has no immediate codeword" is now "is not a codeword") and
+removed the first-run history from the `tool_machine` census docstring, which
+the study records. The 5 tests pass; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; the remaining
+substrate facts (covering radius, outcome, probability, always-right,
+confidence, unique-fraction, closure, descent), factorise above 10^9 and the
+plan search stay unsaid; the stored step-count readings wait on the owner's
+release.
+
+**Next.** The `machine-reading` row stays ready: the remaining substrate facts
+(covering radius, outcome, probability, always-right, confidence,
+unique-fraction, closure, descent), factorise above 10^9 and the plan search
+stay unsaid; the `llvq` citation and stored step-count readings wait on the
+owner's release.
+
 ## No round in flight — the trial-division bound raised to 10^9 (18 December 2026, Phase 366)
 
 **The line.** After reviewing and pushing Phase 365 (`37435ddd`), take the next
@@ -35,7 +81,7 @@ no chain, as it did in Phase 362, and its docstring and README row still named
 the `10^8` bound. It is moved to `factorise 1000000007` (above `10^9`) and the
 wording is corrected. No functional gap was found in the bound or the nine
 questions, and no other test still used the `10^8` bound. The focused tests
-pass; the commit is amended and pushed.
+pass; the commit is amended and pushed as `76461671`.
 
 **Not run.** No held check ran; no stored measurement was written or retaken;
 no Lean file was written and no Lean verification is claimed; the remaining
