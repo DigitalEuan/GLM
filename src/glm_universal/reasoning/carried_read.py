@@ -33,7 +33,8 @@ Phase 151 carried every value that came from outside the machine.  Here:
   Phase 370: ``probability`` at rates 0 and 1; Phase 371: ``outcome`` at
   weights 21..24; Phase 372: ``closure`` for AND and OR; Phase 373:
   ``outcome`` for the odd weights 5..19; Phase 374: ``confidence`` at rate
-  1/2 for distances 0..3; Phase 375: ``unique-fraction``)
+  1/2 for distances 0..3; Phase 375: ``unique-fraction``; Phase 376:
+  ``descent``)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -50,6 +51,16 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 376, review: the ``descent``
+substrate fact is computed from the parity block ``B`` and the syndrome of
+the weight-2 error on coordinates 0 and 1; the program uses the exact
+flip-weight formula over the 12 parity columns and skips the unit columns;
+studies/CARRIED_READ_STUDY.md §7.20).*
+
+*Last altered 19 December 2026 (Phase 376: the ``descent`` substrate fact
+is computed from the parity block ``B`` and the syndrome of the weight-2
+error on coordinates 0 and 1; studies/CARRIED_READ_STUDY.md §7.20).*
 
 *Last altered 19 December 2026 (Phase 375, review: the ``unique-fraction``
 substrate fact is computed from the Golay census and the binomial counts;
@@ -666,6 +677,31 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 "SET /A XT=6*XR",
                 "IF %XW% NEQ %XT% EXIT /B 2",
                 f"SET S{k}=%XU%/%YNALL%"]
+            return "verdict"
+        if fact == "descent":
+            if args:
+                raise Unsaid("a descent fact with an argument")
+            from ..substrate.mog import GolayCode
+            B = GolayCode.B
+            lines = [
+                "REM the syndrome of the weight-2 error on coordinates 0 and "
+                "1 from H=[B|I]: the XOR of columns 0 and 1 of B",
+            ]
+            lines += [f"SET /A XS{j}={B[j][0]}" for j in range(12)]
+            lines += [f"SET /A XS{j}=1-XS{j}" for j in range(12)
+                      if B[j][1]]
+            lines += ["SET /A XW=" + "+".join(f"XS{j}" for j in range(12)),
+                      "IF %XW% NEQ 6 EXIT /B 2",
+                      "REM flipping parity column a: new weight = XW + column "
+                      "weight - 2 * overlap; unit columns give 5 or 7"]
+            for a in range(12):
+                bits = [B[j][a] for j in range(12)]
+                overlap = "+".join(f"XS{j}" for j in range(12) if bits[j])
+                lines += [f"SET /A XZ=XW+{sum(bits)}-2*({overlap})",
+                          "IF %XZ% EQU 0 EXIT /B 2",
+                          "IF %XZ% EQU 1 EXIT /B 2"]
+            lines.append(f"SET S{k}=False")
+            b.lines += lines
             return "verdict"
         if fact == "always-right":
             if len(args) != 2:

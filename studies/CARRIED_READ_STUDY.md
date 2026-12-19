@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 376 review: the local Phase 376 commit is reviewed before its push; the descent rule uses the exact flip-weight formula over the 12 parity columns and skips the 12 unit columns (they give weight 5 or 7), so each program falls from 387 to 64 steps, largest 64, both sum to 128 and C2 126, with all marks still met; the 5 tests pass and the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
+
+*Last altered 19 December 2026 (Phase 376: the `descent` substrate fact is said as GLM-BAT in §7.20 -- 2 declared questions admitted with one certificate step computed and no carried step, value False, each program 387 machine steps, largest 387 and both sum to 774, a last-step lie refused at step 1, the gate on and off leaves both answers unchanged, covering radius, closure xor, probability at 1/10, an outcome of 20 errors and confidence at 1/10 still return no chain, and two facts in one program compute and admit both steps at 772 steps; 5 focused tests pass in 9.10 s; up next is `outcome` for the even weights 6..18, leaving the old controls 4 and 20 unsaid; no stored reading retaken and no Lean verification claimed).*
+
 *Last altered 19 December 2026 (Phase 376 pre-registration: §7.20 declares the `descent` substrate fact as GLM-BAT before code -- one certificate step computed from the code's parity block `B` and the syndrome of the weight-2 error on coordinates 0 and 1, two declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
 
 *Last altered 19 December 2026 (Phase 375 review: the local Phase 375 commit is reviewed before its push; the redundant positive-remainder check (`IF %XR% LSS 1`) is removed because the weight-4 equality already fails when the remainder is not positive, so each program falls from 131,105 to 131,104 steps, largest 131,104, all six sum to 786,624 and C2 131,205, with all marks still met; the 5 tests pass and the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
@@ -318,11 +322,11 @@ questions they withhold nothing, because nothing disagrees.
   and 1 by Phase 370 (§7.14); `outcome` at weights 21..24 by Phase 371
   (§7.15); `closure` for AND and OR by Phase 372 (§7.16); `outcome` at the odd
   weights 5..19 by Phase 373 (§7.17); `confidence` at rate 1/2 for distances
-  0..3 by Phase 374 (§7.18); `unique-fraction` by Phase 375 (§7.19); the
-  other substrate facts (covering radius, outcome for the even weights
-  4..20, probability for rates between 0 and 1, confidence for other rates
-  and distances, closure xor, descent), factorise above 10^9 and the plan
-  search stay unsaid.
+  0..3 by Phase 374 (§7.18); `unique-fraction` by Phase 375 (§7.19);
+  `descent` by Phase 376 (§7.20); the other substrate facts (covering
+  radius, outcome for the even weights 4..20, probability for rates between
+  0 and 1, confidence for other rates and distances, closure xor), factorise
+  above 10^9 and the plan search stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -1608,10 +1612,12 @@ column ``t`` of weight below 6, because the last flip must clear ``t`` to
 zero; every column of ``H`` has weight 1, 7 or 11 (rows of ``B`` have weight
 7 or 11, identity columns have weight 1), so ``t`` must be a unit column of
 weight 1. Thus there is no descent of length 1 or 2 exactly when, for each
-of the 24 columns ``a``, the weight of ``s XOR column a`` is neither 0 nor 1.
-The machine builds the 12 syndrome bits from the parity block ``B``, checks
-that ``s`` has weight 6, tests all 24 flips and checks the new weight is not
-0 or 1, then writes ``False``. The witness has coset leader weight 2 and no
+of the 12 parity columns ``a``, the weight of ``s XOR column a`` is neither 0
+nor 1 (a unit column changes the weight 6 to 5 or 7). The machine builds the
+12 syndrome bits from the parity block ``B``, checks that ``s`` has weight
+6, and for each parity column computes the new weight as
+``6 + wt(column) - 2 * overlap`` and checks it is not 0 or 1, then writes
+``False``. The witness has coset leader weight 2 and no
 descent path of 2 steps, so greedy descent cannot always reach the nearest
 codeword in ``d`` steps. It does not copy the planner's claim.
 
@@ -1622,7 +1628,7 @@ codeword in ``d`` steps. It does not copy the planner's claim.
 * ``_substrate_chain`` accepts ``descent`` with no arguments, and returns
   ``None`` for any other fact outside its said slice.
 * The machine builds the syndrome bits from ``B``, checks the syndrome weight
-  and the 24 flips, and writes ``False``. A wrong claim gives a drift at that
+  and the 12 parity-column flips, and writes ``False``. A wrong claim gives a drift at that
   step; the gate refuses it.
 * ``typed_ladder.KINDS`` already includes ``substrate``; the rule reads only
   the code's parity block and plain arithmetic, so no Golay census is needed.
@@ -1635,13 +1641,13 @@ always reach the nearest golay codeword in d steps``. Each answers ``False``.
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the two declared questions is said and computed | 2 of 2 admitted, one certificate step computed, no carried | to be read |
-| **T2** | the machine's value is the plan's own answer value | 2 of 2 admitted and last step value equals the plan value: False | to be read |
-| **T3** | a lie at the last step of each said plan is refused at its step | 2 of 2 not admitted, first drift at the last step, nothing promoted | to be read |
-| **T4** | no answer moves | the two questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be read |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10 return ``None`` from ``plan_chain`` and ``plan_check`` | to be read |
-| **C2** | two said facts in one program are both computed | two ``descent`` facts in one program: both steps computed and admitted, both values False | to be read |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be read |
+| **T1** | every one of the two declared questions is said and computed | 2 of 2 admitted, one certificate step computed, no carried | **met**: 2 of 2 admitted, one certificate step computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 2 of 2 admitted and last step value equals the plan value: False | **met**: 2 of 2 admitted, last step value False equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 2 of 2 not admitted, first drift at the last step, nothing promoted | **met**: 2 of 2 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the two questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: both identical with the gate on and off |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10 return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all five return ``None`` from both |
+| **C2** | two said facts in one program are both computed | two ``descent`` facts in one program: both steps computed and admitted, both values False | **met**: both steps computed and admitted, both values False, 126 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 64 machine steps; both sum to 128 |
 
 **What was known before this was written.** An exploratory read of the
 planner and the law absorption in Python confirmed the two question shapes,
@@ -1652,4 +1658,33 @@ and 726 of leader weight 3 needing 5). The witness syndrome of coordinates
 0 and 1 has weight 6 and no two-step descent. No GLM-BAT program was run
 before this declaration.
 
-*Last altered 19 December 2026 (Phase 376 pre-registration).*
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. Both declared
+questions are admitted with one certificate step computed and no carried
+step; the value is ``False`` for both and equals the plan's own value. Each
+program costs 64 machine steps, so the largest is 64 and both sum to 128.
+A lie at the last step is refused at step 1 in both. With the gate on and
+off the two answers are identical. The five outside-slice questions
+(covering radius, closure xor, probability right at 1/10, an outcome of 20
+errors and confidence at distance 1 and rate 1/10) return no chain. Two
+facts in one program compute and admit both steps with values ``False`` and
+``False``, at 126 machine steps. ``test_typed_descent.py`` 5 passed in
+9.10 s.
+
+**Review (19 December 2026).** Fresh-eyes review found no functional gap in
+the rule, the two questions or the generated program: the machine checks the
+syndrome weight 6, builds the 12 syndrome bits from ``B`` and proves no
+descent of length 1 or 2 clears the syndrome. The generated program repeated
+twelve bit toggles for each of the 24 flips. The rule now uses the exact
+flip-weight formula ``weight(s) + weight(column) - 2 * overlap`` over the 12
+parity columns and skips the 12 unit columns, which change the weight 6 to 5
+or 7 and cannot give 0 or 1. Each program falls from 387 to 64 steps, largest
+64, both sum to 128 and C2 is 126, with all marks still met. The 5 tests
+pass; the commit is amended and pushed.
+
+**Not claimed.** The other substrate facts (covering radius, outcome for the
+even weights 4..20, probability for rates between 0 and 1, confidence for
+other rates and distances, closure xor), factorise above 10^9 and the plan
+search stay unsaid. No held check ran; no stored measurement was written or
+retaken; no Lean verification is claimed.
+
+*Last altered 19 December 2026 (Phase 376).*

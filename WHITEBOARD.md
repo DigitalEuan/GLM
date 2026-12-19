@@ -1,6 +1,32 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `descent` substrate fact as GLM-BAT (19 December 2026, Phase 376)
+
+**The line.** After reviewing and pushing Phase 375 (`059654cd`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `descent` substrate fact was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.20 declares the rule (the parity block `B` gives the syndrome of the weight-2 error on coordinates 0 and 1; its weight is 6; no one-flip or two-flip descent clears it, because every column has weight 1, 7 or 11; the witness has leader weight 2, so greedy descent cannot always reach the nearest codeword in `d` steps), the two questions, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says `descent`; `reasoning/carried_read.py` builds the syndrome bits from `B`, checks the weight is 6 and tests all 24 flips for a weight 0 or 1 result before writing `False`; `tests/test_typed_descent.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.20, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: both declared questions admitted with one certificate step computed and no carried step; value `False` for both; each program 387 machine steps, largest 387 and both sum to 774; every last-step lie refused at step 1; gate on and off identical for both; the five outside-slice questions (covering radius, closure xor, probability at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10) return no chain; two facts in one program compute and admit both steps at 772 steps. `test_typed_descent.py` 5 passed in 9.10 s.
+
+**Review of Phase 376.** Fresh-eyes review found no functional gap in the
+rule, the two questions or the generated program: the machine checks the
+syndrome weight 6, builds the 12 syndrome bits from `B` and proves no
+descent of length 1 or 2 clears the syndrome. The generated program repeated
+twelve bit toggles for each of the 24 flips. The rule now uses the exact
+flip-weight formula `weight(s) + weight(column) - 2 * overlap` over the 12
+parity columns and skips the 12 unit columns, which change the weight 6 to 5
+or 7 and cannot give 0 or 1. Each program falls from 387 to 64 steps, largest
+64, both sum to 128 and C2 is 126, with all marks still met. The 5 tests
+pass; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; the other substrate facts (covering radius, outcome for the even weights 4..20, probability for rates between 0 and 1, confidence for other rates and distances, closure xor), factorise above 10^9 and the plan search stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** `outcome` for the even weights 6..18 (answer `mixed`), leaving the old controls 4 and 20 unsaid; the next round will declare the slice and the rule before code. The other substrate facts, factorise above 10^9 and the plan search stay unsaid.
+
 ## No round in flight — the `unique-fraction` substrate fact as GLM-BAT (19 December 2026, Phase 375)
 
 **The line.** After reviewing and pushing Phase 374 (`2f3569d9`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `unique-fraction` substrate fact was still unsaid.
