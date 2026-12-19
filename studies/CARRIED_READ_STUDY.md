@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 390 review: the local Phase 390 commit is reviewed before its push; no functional gap is found and no program line changes -- the outcome rule (a weight-4 error lies in a coset with six weight-4 words, and the all-ones codeword maps a weight-20 error to a weight-4 word in the same coset) matches the generated census and coset arithmetic (4096 codewords, minimum weight 8, YF4W4 = 6, coset sum 4096, 2^24 / 4096 = 4096 cosets, 2325 + C(24,4)/6 = 4096, weight-20 all-ones and 24 - 20 = 4), the six questions and marks match the study, and the docs counts agree; the re-read run has the same step counts and the 5 tests pass in 185.87 s; the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
+
+*Last altered 19 December 2026 (Phase 390: the `outcome` substrate fact for the even weights 4 and 20 is said as GLM-BAT in §7.34 -- 6 declared questions admitted with one certificate step computed and no carried step, value refused, weight-4 programs 176,201 machine steps each and weight-20 programs 180,300 each, largest 180,300 and all six sum to 1,069,503, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, closure xor, probability right, wrong and refused at rate 1/5 and confidence at distances 1 and 2 rate 1/5 (the controls) still return no chain, and outcome for weights 4 and 20 in one program walk the census once at 180,444 steps; 5 focused tests pass in 185.31 s; up next is the closure xor substrate fact, leaving the other substrate facts unsaid; no stored reading retaken and no Lean verification claimed).*
+
 *Last altered 19 December 2026 (Phase 390 pre-registration: §7.34 declares the `outcome` substrate fact for the even weights 4 and 20 (refused) as GLM-BAT before code -- one certificate step computed from the Golay census and the weight-4 coset counts, six declared questions, marks T1-T4, C1, C2 and P1; the other substrate facts stay unsaid; no run yet).*
 
 *Last altered 19 December 2026 (Phase 389 review: the local Phase 389 commit is reviewed before its push; one redundancy is removed -- the near count YND4 and the weight-4 coset count YF4W4 count the same six codewords, so the generated program no longer asks for or checks YND4 and reads only the shared weight-4 coset counters (YF4W4 = 6, coset sum 4096, 4096 cosets, 2325 + C(24,4)/6 = 4096); the re-read step counts are 176,201 per question and 176,208 for the two-step program, and the 5 tests pass in 176.40 s; the six controls are unchanged; the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
@@ -416,10 +420,10 @@ questions they withhold nothing, because nothing disagrees.
   1/1000 for distances 0..3 by Phase 386 (§7.30); `probability` at rate
   1/10000 for right, wrong and refused by Phase 387 (§7.31); `confidence`
   at rate 1/10000 for distances 0..3 by Phase 388 (§7.32);
-  `covering-radius` by Phase 389 (§7.33); the other substrate facts
-  (outcome for the even weights 4 and 20, probability at other rates,
-  confidence for other rates and distances, closure xor), factorise above
-  10^9 and the plan search stay unsaid.
+  `covering-radius` by Phase 389 (§7.33); `outcome` at the even weights 4
+  and 20 by Phase 390 (§7.34); the other substrate facts (probability at
+  other rates, confidence for other rates and distances, closure xor),
+  factorise above 10^9 and the plan search stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -3471,13 +3475,13 @@ It does not copy the planner's claim.
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | to be run |
-| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (refused) | to be run |
-| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be run |
-| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be run |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | closure xor, probability right at rate 1/5, probability wrong at rate 1/5, probability refused at rate 1/5, confidence at distance 1 and rate 1/5, confidence at distance 2 and rate 1/5 return ``None`` from ``plan_chain`` and ``plan_check`` | to be run |
-| **C2** | two said facts in one program walk the census once (control) | ``outcome`` at weights 4 and 20 in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values refused | to be run |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be run |
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | **met**: 6 of 6 admitted, one certificate step computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (refused) | **met**: 6 of 6 admitted, last step value refused equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | **met**: 6 of 6 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all six identical with the gate on and off |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | closure xor, probability right at rate 1/5, probability wrong at rate 1/5, probability refused at rate 1/5, confidence at distance 1 and rate 1/5, confidence at distance 2 and rate 1/5 return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all six return ``None`` from both |
+| **C2** | two said facts in one program walk the census once (control) | ``outcome`` at weights 4 and 20 in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values refused | **met**: one ``CALL :GOLAY``, both steps computed and admitted, both values refused, 180,444 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 180,300 machine steps; all six sum to 1,069,503 |
 
 **What was known before this was written.** An exploratory read of the
 planner and the law absorption in Python confirmed the six question
@@ -3486,4 +3490,36 @@ decoder outcomes (weight 4 and weight 20 each have 0 right, 10626
 refused, 0 wrong of 10626 = C(24,4) patterns), and that the six controls
 return no chain. No GLM-BAT program was run before this declaration.
 
-*Last altered 19 December 2026 (Phase 390 pre-registration).*
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. All six
+declared questions are admitted with one certificate step computed and no
+carried step; the value is ``refused`` for all six and equals the plan's
+own value. The three weight-4 questions cost 176,201 machine steps each
+and the three weight-20 questions 180,300 each, so the largest is 180,300
+and all six sum to 1,069,503. A lie at the last step is refused at step 1
+in all six. With the gate on and off the six answers are identical. The
+six outside-slice questions (closure xor, probability right, wrong and
+refused at rate 1/5, confidence at distance 1 and rate 1/5, confidence at
+distance 2 and rate 1/5) return no chain. Two facts in one program
+(``outcome`` at weights 4 and 20) walk the census once with one
+``CALL :GOLAY``, cost 180,444 machine steps and give the values
+``refused`` and ``refused``. ``test_typed_outcome_even_refused.py``
+5 passed in 185.31 s.
+
+**Not claimed.** The other substrate facts (closure xor, probability and
+confidence at other rates and distances) stay unsaid, as do factorise
+above 10^9 and the plan search. No held check ran; no stored measurement
+was written or retaken; no Lean verification is claimed.
+
+**Review (19 December 2026).** Fresh-eyes review found no functional gap in
+the rule, the six questions or the generated program, and no redundant
+program line. The outcome branch checks the census count 4096, the minimum
+weight 8, the six weight-4 words in the fixed weight-4 coset and the coset
+word count 4096, the weight-24 codeword and 24 - 20 = 4 for weight 20,
+then computes 2^24, the 4096 cosets, 2325 + 1771 = 4096 and the exact
+division C(24,4)/6 = 1771, and writes ``refused``. The docs counts agree
+with the test: the weight-4 programs cost 176,201 machine steps each, the
+weight-20 programs 180,300 each, the largest is 180,300, the six sum to
+1,069,503 and the two-step program costs 180,444. The re-read focused test
+passes (5 passed in 185.87 s); the commit is amended and pushed.
+
+*Last altered 19 December 2026 (Phase 390 review).*

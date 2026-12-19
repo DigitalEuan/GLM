@@ -3,6 +3,10 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 19 December 2026 (Phase 390: the weight-4 coset counters
+are read by the ``outcome`` fact at the even weights 4 and 20; existing
+programs are unchanged).*
+
 *Last altered 19 December 2026 (Phase 389, review: the ``covering-radius``
 facts read only the weight-4 coset counters shared with the
 ``probability`` facts; the duplicate near-count request is removed, since
@@ -436,8 +440,9 @@ def refusal_weights() -> Tuple[int, ...]:
     """The even weights 4..20 that occur in the weight-4 coset of the fixed
     error word e4 (bits 0..3 set), counted by the ``probability`` substrate
     fact at rates 1/4, 1/2, 1/10, 1/100, 1/1000 and 1/10000 (Phases 379,
-    380, 381, 383, 385 and 387) and by the ``covering-radius`` fact
-    (Phase 389)."""
+    380, 381, 383, 385 and 387), by the ``covering-radius`` fact (Phase
+    389) and by the ``outcome`` fact at the even weights 4 and 20
+    (Phase 390)."""
     return (4, 6, 8, 10, 12, 14, 16, 18, 20)
 
 

@@ -1,6 +1,22 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `outcome` substrate fact for the even weights 4 and 20 as GLM-BAT (19 December 2026, Phase 390)
+
+**The line.** After reviewing and pushing Phase 389 (`0b655b78`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `outcome` substrate fact for the even weights 4 and 20 was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.34 declares the rule (every weight-4 error lies in a coset with six weight-4 words and exactly six nearest codewords at distance 4; the all-ones codeword maps a weight-20 error to a weight-4 word in the same coset, so both weights are refused by the six-way tie), the six wordings, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says `outcome` at every weight 0..24; `reasoning/carried_read.py` walks the census once with the minimum and weight-4 coset counters (and the weight-24 counter for weight 20), checks 4096 codewords, minimum weight 8, 6 weight-4 words in the fixed weight-4 coset and 4096 words in the coset (plus the all-ones codeword and 24 - 20 = 4 for weight 20), computes 2^24 by 24 doublings, divides by the codeword count for 4096 cosets, sums C(24,k) for k = 0..3 to get 2325 and C(24,4) = 10626, divides by 6 for 1771 weight-4 cosets, checks the exact division and that 2325 + 1771 = 4096, and writes refused; `reasoning/tool_machine.py` shares the existing census counters; `tests/test_typed_outcome_even_refused.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.34, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Review.** Fresh-eyes review found no functional gap and no redundant program line; the outcome arithmetic matches the rule, the six questions and marks match the study, the docs counts agree, and the 5 focused tests pass again in 185.87 s.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed and no carried step, value refused; weight-4 programs 176,201 machine steps each, weight-20 programs 180,300 each, largest 180,300 and all six sum to 1,069,503; every last-step lie refused at step 1; gate on and off identical for all six; the six outside-slice questions (closure xor, probability right, wrong and refused at rate 1/5, confidence at distances 1 and 2 rate 1/5) return no chain; outcome for weights 4 and 20 in one program walks the census once with one `CALL :GOLAY` at 180,444 steps and writes refused and refused. `test_typed_outcome_even_refused.py` 5 passed in 185.31 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the other substrate facts (closure xor, probability and confidence at other rates and distances), factorise above 10^9 and the plan search stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** The closure xor substrate fact, leaving the other substrate facts unsaid; after that factorise above 10^9 and the plan search; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `covering-radius` substrate fact as GLM-BAT (19 December 2026, Phase 389)
 
 **The line.** After reviewing and pushing Phase 388 (`6e25e7b7`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `covering-radius` substrate fact was still unsaid.

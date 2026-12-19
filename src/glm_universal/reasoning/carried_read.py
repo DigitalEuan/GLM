@@ -46,7 +46,8 @@ Phase 151 carried every value that came from outside the machine.  Here:
   ``confidence`` at rate 1/1000 for distances 0..3; Phase 387:
   ``probability`` at rate 1/10000 for right, wrong and refused; Phase 388:
   ``confidence`` at rate 1/10000 for distances 0..3; Phase 389:
-  ``covering-radius`` (4) from the coset counts)
+  ``covering-radius`` (4) from the coset counts; Phase 390: ``outcome``
+  at the even weights 4 and 20 (refused) from the weight-4 coset counts)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -63,6 +64,10 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 390: the ``outcome`` substrate fact
+at the even weights 4 and 20 (refused) is computed from the Golay census
+and the weight-4 coset counts; studies/CARRIED_READ_STUDY.md §7.34).*
 
 *Last altered 19 December 2026 (Phase 389, review: the ``covering-radius``
 substrate fact (4) is computed from the Golay census and the weight-4
@@ -637,6 +642,49 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                     "IF %XK% GTR %XT% EXIT /B 2",
                     f"SET S{k}=right"]
                 return "verdict"
+            if weight in (4, 20):
+                weights = tm.refusal_weights()
+                b.lines += [
+                    "REM weight 4 or 20 errors lie in a weight-4 coset: six "
+                    "weight-4 words, so complete decoding refuses the "
+                    "six-way tie",
+                    tm.census_lines_for(b, minimum=True, refuse=True,
+                                        weight=24 if weight == 20 else None),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    "IF %YF4W4% NEQ 6 EXIT /B 2"]
+                if weight == 20:
+                    b.lines += [
+                        "IF %YNW24% NEQ 1 EXIT /B 2",
+                        f"SET /A XK=24-{weight}",
+                        "IF %XK% NEQ 4 EXIT /B 2"]
+                b.lines += [
+                    "SET /A XS=" + "+".join(f"YF4W{w}" for w in weights),
+                    "IF %XS% NEQ %YNALL% EXIT /B 2",
+                    "SET /A XW=1", "SET /A XI=0"]
+                ltop, ldone = b.label("OUP"), b.label("OUPD")
+                b.lines += [
+                    f":{ltop}", f"IF %XI% GEQ 24 GOTO {ldone}",
+                    "SET /A XW=XW*2", "SET /A XI=XI+1", f"GOTO {ltop}",
+                    f":{ldone}",
+                    "SET /A XC=XW/YNALL",
+                    "SET /A XT=XC*YNALL",
+                    "IF %XT% NEQ %XW% EXIT /B 2",
+                    "SET /A XR=0", "SET /A XT=1", "SET /A XI=0"]
+                btop, bdone = b.label("OUC"), b.label("OUCD")
+                b.lines += [
+                    f":{btop}", f"IF %XI% GTR 3 GOTO {bdone}",
+                    "SET /A XR=XR+XT",
+                    "SET /A XT=XT*(24-XI)/(XI+1)",
+                    "SET /A XI=XI+1", f"GOTO {btop}", f":{bdone}",
+                    "SET /A XOF=XT",
+                    "SET /A XF=XT/6",
+                    "SET /A XT=XF*6",
+                    "IF %XT% NEQ %XOF% EXIT /B 2",
+                    "SET /A XT=XF+XR",
+                    "IF %XT% NEQ %XC% EXIT /B 2",
+                    f"SET S{k}=refused"]
+                return "verdict"
             if 21 <= weight <= 24:
                 b.lines += [
                     "REM weight 21..24 errors are the all-ones codeword "
@@ -695,7 +743,7 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                     f"IF %YOT{weight}% LSS 1 EXIT /B 2",
                     f"SET S{k}=mixed"]
                 return "verdict"
-            raise Unsaid("an outcome weight the machine does not compute")
+            raise Unsaid("an outcome weight outside 0..24")
         if fact == "closure":
             if len(args) != 1 or str(args[0]) not in ("and", "or"):
                 raise Unsaid("a closure fact the machine does not compute")
