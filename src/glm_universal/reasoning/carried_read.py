@@ -29,7 +29,9 @@ Phase 151 carried every value that came from outside the machine.  Here:
   Phase 367: ``corrects`` is computed from the least nonzero codeword weight
   and a weight-4 tie witness; Phase 368: ``always-right`` is computed from the
   rate and the census -- no flips at 0, a weight-4 tie between 0 and 1, and
-  the weight-24 codeword at 1)
+  the weight-24 codeword at 1; Phase 369: ``outcome`` for 0..3 errors;
+  Phase 370: ``probability`` at rates 0 and 1; Phase 371: ``outcome`` at
+  weights 21..24; Phase 372: ``closure`` for AND and OR)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -46,6 +48,11 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 372, review: the ``closure``
+substrate fact for AND and OR is computed from generator rows 0 and 1 and
+the Golay census; the module summary now names Phases 369 to 372;
+studies/CARRIED_READ_STUDY.md §7.16).*
 
 *Last altered 19 December 2026 (Phase 371, review: the ``outcome`` substrate
 fact is computed for error weights 21..24 from the all-ones codeword and the
@@ -486,6 +493,38 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                     f"SET S{k}=wrong"]
                 return "verdict"
             raise Unsaid("an outcome weight the machine does not compute")
+        if fact == "closure":
+            if len(args) != 1 or str(args[0]) not in ("and", "or"):
+                raise Unsaid("a closure fact the machine does not compute")
+            op = str(args[0])
+            from ..substrate.mog import GolayCode
+            row0, row1 = GolayCode.B[0], GolayCode.B[1]
+            if op == "and":
+                bits = [j for j in range(12) if row0[j] and row1[j]]
+                b.lines += [
+                    "REM the AND of generator rows 0 and 1: only the parity "
+                    "bits both rows have",
+                    "SET /A XA=0"] + [
+                    "SET /A XA=XA+1" for _ in bits] + [
+                    tm.census_lines_for(b, minimum=True),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    "IF %XA% GEQ %YNMIN% EXIT /B 2",
+                    f"SET S{k}=not always"]
+                return "verdict"
+            bits = [j for j in range(12) if row0[j] or row1[j]]
+            weight = 2 + len(bits)
+            b.lines += [
+                "REM the OR of generator rows 0 and 1: the two identity "
+                "bits and the parity bits either row has",
+                "SET /A XA=2"] + [
+                "SET /A XA=XA+1" for _ in bits] + [
+                tm.census_lines_for(b, weight=weight),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                f"IF %XA% NEQ {weight} EXIT /B 2",
+                f"IF %YNW{weight}% NEQ 0 EXIT /B 2",
+                f"SET S{k}=not always"]
+            return "verdict"
         if fact == "probability":
             if len(args) != 3:
                 raise Unsaid("a probability without an outcome and a rate")

@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 19 December 2026 (Phase 372: the ``closure`` substrate fact
+for AND and OR is said as a certificate chain;
+studies/CARRIED_READ_STUDY.md §7.16).*
+
 *Last altered 19 December 2026 (Phase 371, review: the ``outcome`` substrate
 fact at weights 21..24 is said as a certificate chain, and the said-facts
 list names ``outcome`` and ``probability``; studies/CARRIED_READ_STUDY.md
@@ -74,8 +78,8 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   arithmetic: ``codewords``, ``rate``, ``weight-count`` at any weight
   0..24, ``min-distance``, ``corrects``, ``outcome`` at weights 0..3 and
   21..24, ``probability`` at rates 0 and 1, ``always-right`` at a rate in
-  [0, 1], ``perfect`` at 23 and 24, and ``kissing``.  The other substrate
-  facts stay unsaid.  A plan the machine disagrees with is to be
+  [0, 1], ``closure`` for AND and OR, ``perfect`` at 23 and 24, and
+  ``kissing``.  The other substrate facts stay unsaid.  A plan the machine disagrees with is to be
   refused as ``MACHINE_DRIFT``.
 * **A field answer as one read.**  A ``field`` answer whose value is a
   scalar of a register table is one register read (:func:`field_check`);
@@ -309,7 +313,7 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
 def _substrate_chain(planned, o) -> Optional[object]:
     """One certificate step for a substrate fact the machine can compute
     from the Golay census or plain arithmetic; ``None`` for a fact outside
-    the said slice (Phases 364, 365, 367, 368, 369, 370 and 371)."""
+    the said slice (Phases 364, 365, 367, 368, 369, 370, 371 and 372)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
@@ -350,6 +354,13 @@ def _substrate_chain(planned, o) -> Optional[object]:
         if not (0 <= weight <= 3 or 21 <= weight <= 24):
             return None
         detail = {"kind": "substrate", "fact": key, "args": (weight,)}
+    elif key == "closure":
+        if len(rest) != 1:
+            return None
+        op = str(rest[0])
+        if op not in ("and", "or"):
+            return None
+        detail = {"kind": "substrate", "fact": key, "args": (op,)}
     elif key == "probability":
         if len(rest) != 2:
             return None

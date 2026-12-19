@@ -1,6 +1,57 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `closure` substrate fact for AND and OR as GLM-BAT (19 December 2026, Phase 372)
+
+**The line.** After reviewing and pushing Phase 371 (`0c91b718`), take the
+next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4,
+`STATUS.md` §2.1 item 2): the `closure` substrate fact for AND and OR was
+still unsaid. `closure` for XOR stays unsaid so the old test controls keep
+passing.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.16 declares the
+rule (generator rows 0 and 1 of `G = [I_12 | B]`: their AND has weight 6,
+below the minimum weight 8; their OR has weight 14, and the census counts no
+weight-14 codeword; so the answer is not always), the four questions, and the
+marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says `closure` for `and` and
+`or` (not `xor`); `reasoning/carried_read.py` counts the AND and OR bits of
+generator rows 0 and 1 from the parity block and checks them against the
+Golay census (`YNMIN=8`; `YNW14=0`) before it writes `not always`;
+`tests/test_typed_closure.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and
+§7.16, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 4 declared questions
+admitted with one certificate step computed and no carried step; value
+`not always` for AND and OR; AND programs 131,018 steps each and OR programs
+131,024 steps each, largest 131,024 and all four sum to 524,084; every
+last-step lie refused at step 1; gate on and off identical for all 4; the
+four outside-slice questions (covering radius, closure xor, probability at
+1/10 and an outcome of 20 errors) return no chain; two facts in one program
+use one `CALL :GOLAY` at 135,135 steps. `test_typed_closure.py` 5 passed in
+93.61 s.
+
+**Review of Phase 372.** Fresh-eyes review found no functional gap in the
+rule, the four questions or the generated program. The `carried_read`
+module docstring named the computed facts only through Phase 368; it now
+names `outcome`, `probability` and `closure` through Phase 372. No generated
+program line changes. The counts stay 131,018 for AND, 131,024 for OR,
+largest 131,024, sum 524,084 and C2 135,135, with all marks still met. The 5
+tests pass; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; `closure` for
+XOR, the remaining substrate facts (covering radius, outcome for 4..20,
+probability for rates between 0 and 1, confidence, unique-fraction, descent),
+factorise above 10^9 and the plan search stay unsaid; the stored step-count
+readings wait on the owner's release.
+
+**Up next.** The `outcome` substrate fact for the odd weights 5..19 (all
+wrong): the next round needs the covering-radius step before code. The other
+substrate facts, factorise above 10^9 and the plan search stay unsaid; the
+`llvq` citation and stored step-count readings wait on the owner's release.
+
 ## No round in flight — the `outcome` substrate fact at weights 21..24 as GLM-BAT (19 December 2026, Phase 371)
 
 **The line.** After reviewing and pushing Phase 370 (`48d092d2`), take the

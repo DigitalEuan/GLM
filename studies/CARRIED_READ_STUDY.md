@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 372 review: no functional gap and no generated program change; the `carried_read` module summary now names Phases 369 to 372; the counts stay 131,018 for AND, 131,024 for OR, largest 131,024, sum 524,084 and C2 135,135 with all marks still met; the 5 tests pass in 94.64 s and the commit is amended and pushed).*
+
+*Last altered 19 December 2026 (Phase 372: the `closure` substrate fact for AND and OR is said as GLM-BAT in §7.16 -- 4 declared questions admitted with one certificate step computed and no carried step, value not always, AND programs 131,018 steps each and OR programs 131,024 steps each, largest 131,024 and all four sum to 524,084, a last-step lie refused at step 1, the gate on and off leaves all four answers unchanged, covering radius, closure xor, probability at 1/10 and an outcome of 20 errors still return no chain, and two facts in one program walk the census once at 135,135 steps; 5 focused tests pass in 93.61 s; no stored reading retaken and no Lean verification claimed).*
+
 *Last altered 19 December 2026 (Phase 372 pre-registration: §7.16 declares the `closure` substrate fact for AND and OR as GLM-BAT before code -- one certificate step computed from a generator-row witness and the Golay census, four declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
 
 *Last altered 19 December 2026 (Phase 371 review: no functional gap; the redundant complement-weight and radius program lines are removed, so each program falls from 135,110 to 135,107 steps, largest 135,107 and all five sum to 675,535, C2 135,114, with all marks still met; the `typed_ladder` docstring now names `outcome` and `probability`; the 5 tests pass in 112.47 s; the commit is amended and pushed).*
@@ -292,9 +296,10 @@ questions they withhold nothing, because nothing disagrees.
   substrate fact by Phase 367 (§7.11); `always-right` by Phase 368 (§7.12);
   `outcome` for 0..3 errors by Phase 369 (§7.13); `probability` at rates 0
   and 1 by Phase 370 (§7.14); `outcome` at weights 21..24 by Phase 371
-  (§7.15); the other substrate facts (covering radius, outcome for 4..20,
-  probability for rates between 0 and 1, confidence, unique-fraction,
-  closure, descent), factorise above 10^9 and the plan search stay unsaid.
+  (§7.15); `closure` for AND and OR by Phase 372 (§7.16); the other substrate
+  facts (covering radius, outcome for 4..20, probability for rates between 0
+  and 1, confidence, unique-fraction, closure xor, descent), factorise above
+  10^9 and the plan search stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -1220,13 +1225,13 @@ codeword``. Each answers ``not always``.
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the four declared questions is said and computed | 4 of 4 admitted, one certificate step computed, no carried | pending |
-| **T2** | the machine's value is the plan's own answer value | 4 of 4 admitted and last step value equals the plan value: not always | pending |
-| **T3** | a lie at the last step of each said plan is refused at its step | 4 of 4 not admitted, first drift at the last step, nothing promoted | pending |
-| **T4** | no answer moves | the four questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10 and an outcome of 20 errors return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
-| **C2** | two said facts in one program walk the census once (control) | ``closure`` and and ``closure`` or in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values not always | pending |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+| **T1** | every one of the four declared questions is said and computed | 4 of 4 admitted, one certificate step computed, no carried | **met**: 4 of 4 admitted, one certificate step computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 4 of 4 admitted and last step value equals the plan value: not always | **met**: 4 of 4 admitted, last step value not always equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 4 of 4 not admitted, first drift at the last step, nothing promoted | **met**: 4 of 4 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the four questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all four identical with the gate on and off |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10 and an outcome of 20 errors return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all four return ``None`` from both |
+| **C2** | two said facts in one program walk the census once (control) | ``closure`` with ``and`` and ``closure`` with ``or`` in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values not always | **met**: one ``CALL :GOLAY``, both steps computed and admitted, both values not always, 135,135 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 131,024 machine steps; all four sum to 524,084 |
 
 **What was known before this was written.** An exploratory read of the
 planner and the law absorption in Python confirmed the four question shapes,
@@ -1234,4 +1239,32 @@ the planner's value ``not always`` for AND and OR, and rows 0 and 1 of the
 parity block give AND weight 6 and OR weight 14. No GLM-BAT program was run
 before this declaration.
 
-*Last altered 19 December 2026 (Phase 372 pre-registration).*
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. All four
+declared questions are admitted with one certificate step computed and no
+carried step; the value is ``not always`` for all four and equals the plan's
+own value. The two AND programs cost 131,018 machine steps each and the two
+OR programs cost 131,024 each, so the largest is 131,024 and all four sum to
+524,084. A lie at the last step is refused at step 1 in all four. With the
+gate on and off the four answers are identical. The four outside-slice
+questions (covering radius, closure xor, probability right at 1/10 and an
+outcome of 20 errors) return no chain. Two facts in one program (``closure``
+with ``and`` and ``closure`` with ``or``) walk the census once with one
+``CALL :GOLAY``, cost 135,135 machine steps and give the values ``not
+always`` and ``not always``. ``test_typed_closure.py`` 5 passed in 93.61 s.
+
+**Not claimed.** ``closure`` for ``xor`` stays unsaid, as do the other
+substrate facts (covering radius, outcome for 4..20, probability for rates
+between 0 and 1, confidence, unique-fraction, descent), factorise above
+10^9 and the plan search. No held check ran; no stored measurement was
+written or retaken; no Lean verification is claimed.
+
+**Review (19 December 2026).** Fresh-eyes review found no functional gap in
+the rule, the four questions or the generated program. It found one stale
+summary: the `carried_read` module docstring named the computed facts only
+through Phase 368, so it now names `outcome`, `probability` and `closure`
+through Phase 372. No generated program line changes. The counts stay
+131,018 for AND, 131,024 for OR, largest 131,024, sum 524,084 and C2
+135,135, with all marks still met. The 5 tests pass; the commit is amended
+and pushed.
+
+*Last altered 19 December 2026 (Phase 372 review).*
