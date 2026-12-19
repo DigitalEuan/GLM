@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 370 pre-registration: §7.14 declares the `probability` substrate fact at bit-flip rates 0 and 1 as GLM-BAT before code -- one certificate step computed from the rate and the weight-24 census at rate 1, five declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
+
 *Last altered 19 December 2026 (Phase 369 review: no functional gap; one redundant lower-bound program line is removed, so each program falls from 131,014 to 131,013 steps, largest 131,013 and sum 655,065, C2 131,020, with all marks still met; the 5 tests pass in 108.98 s; the commit is amended and pushed).*
 
 *Last altered 19 December 2026 (Phase 369: the `outcome` substrate fact for 0..3 errors is said as GLM-BAT in §7.13 -- 5 declared questions admitted with one certificate step computed and no carried step, value right, each program 131,014 machine steps, largest 131,014 and all five sum to 655,070, a last-step lie refused at step 1, the gate on and off leaves all five answers unchanged, covering radius, closure xor, probability and an outcome of 4 errors still return no chain, and two facts in one program walk the census once at 131,021 steps; 5 focused tests pass in 109.56 s; no stored reading retaken and no Lean verification claimed).*
@@ -965,3 +967,73 @@ The re-read counts are 131,013 for each of the five questions, largest
 pass; the commit is amended and pushed.
 
 *Last altered 19 December 2026 (Phase 369 review).*
+
+### 7.14 The ``probability`` substrate fact at rates 0 and 1, said as GLM-BAT (Phase 370)
+
+**What is said now (pre-registered before code).** One more slice of the
+typed planner's ``substrate`` facts is read as a chain and run by the batch
+machine in its reading mode (``reasoning/typed_ladder.py``): ``probability``
+for the outcome ``right``, ``wrong`` or ``refused`` at a bit-flip rate of 0 or
+1. Rates strictly between 0 and 1 (such as 1/10 or 1/2) stay unsaid, as do
+the other substrate facts.
+
+**The rule, worked out from the definition.**
+
+* At rate 0 no bit flips. The error is the zero word, so complete decoding
+  returns the sent codeword for every word: right with probability 1, wrong
+  and refused with probability 0. No Golay census is needed.
+* At rate 1 every bit flips. The error is the all-ones word of weight 24.
+  The machine walks the Golay census with its weight-24 counter and checks
+  ``YNALL = 4096`` and ``YNW24 = 1``. The all-ones word is the only 24-bit
+  word of weight 24, so it is a codeword. The received word is the sent
+  word XOR the all-ones word, which is a different codeword at distance 0 from
+  the received word. Complete decoding returns that different codeword and
+  does not refuse: right with probability 0, wrong with probability 1,
+  refused with probability 0.
+
+The machine writes the number from the outcome name and the rate. It does not
+copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (``1`` or ``0``) as
+  its claim and ``kind = substrate``, ``fact = probability``, ``args =
+  (which, numerator, denominator)`` with the outcome name and the exact rate.
+* ``_substrate_chain`` accepts ``probability`` with one outcome name in
+  ``right``, ``wrong`` and ``refused`` and one rate equal to 0 or 1; any other
+  rate or fact returns ``None``.
+* The machine rejects a rate outside [0, 1] and an outcome name it does not
+  know. At rate 0 it writes 1 for ``right`` and 0 for ``wrong`` or
+  ``refused``. At rate 1 it checks ``YNALL = 4096`` and ``YNW24 = 1`` and
+  writes 1 for ``wrong`` and 0 for ``right`` or ``refused``. A wrong claim
+  gives a drift at that step; the gate refuses it.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census already
+  has the optional ``weight=24`` counter, so no new counter is needed.
+
+**The declared five questions.** ``what is the probability that the golay
+decoder is right at a bit-flip rate of 0`` (``1``), ``what is the probability
+that the golay decoder is wrong at a bit-flip rate of 0`` (``0``), ``what is
+the probability that the golay decoder is right at a bit-flip rate of 1``
+(``0``), ``what is the probability that the golay decoder is wrong at a
+bit-flip rate of 1`` (``1``) and ``what is the probability that the golay
+decoder refuses at a bit-flip rate of 1`` (``0``).
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the five declared questions is said and computed | 5 of 5 admitted, one certificate step computed, no carried | pending |
+| **T2** | the machine's value is the plan's own answer value | 5 of 5 admitted and last step value equals the plan value: 1, 0, 0, 1, 0 | pending |
+| **T3** | a lie at the last step of each said plan is refused at its step | 5 of 5 not admitted, first drift at the last step, nothing promoted | pending |
+| **T4** | no answer moves | the five questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10 and probability right at 1/2 return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
+| **C2** | two said facts in one program walk the census once (control) | ``probability`` wrong at 1 and ``probability`` right at 1 in one program: one ``CALL :GOLAY``, both steps computed and admitted, the values 1 and 0 | pending |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the question shapes, the
+planner's values ``1``, ``0``, ``0``, ``1`` and ``0`` for the five questions,
+and that probabilities at 1/10 and 1/2 stay out of the slice. No GLM-BAT
+program was run before this declaration.
+
+*Last altered 19 December 2026 (Phase 370 pre-registration).*
