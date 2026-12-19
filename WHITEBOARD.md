@@ -1,6 +1,22 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `probability` substrate fact at rate 1/4 for right, wrong and refused as GLM-BAT (19 December 2026, Phase 379)
+
+**The line.** After reviewing and pushing Phase 378 (`23849cd6`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `probability` substrate fact at bit-flip rate 1/4 for right, wrong and refused was still unsaid, leaving the old controls at rates 1/10 and 1/2 unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.23 declares the rule (at rate 1/4 the common denominator is 4^24; right is the words of weight at most 3, refused is the 1771 weight-4 cosets whose weight enumerator the census counts for e4, and wrong is the rest), the six questions, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/tool_machine.py` adds optional weight-4 coset counters `YF4W<w>` for even weights 4..20; `reasoning/typed_ladder.py` says `probability` at rate 1/4 as well as rates 0 and 1; `reasoning/carried_read.py` checks the census count 4096, minimum weight 8, the six-word weight-4 tie, the coset count sum 4096, the 1771 weight-4 cosets, computes the binomial loop, the weighted numerators with running powers of 3 and 4, reduces by the gcd and writes the exact fraction; `tests/test_typed_probability_quarter.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.23, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed and no carried step; values the three declared fractions (right `32374793163285/281474976710656`, wrong `131217889787371/281474976710656`, refused `28779856875/68719476736`); right programs 176,418 machine steps each, wrong programs 176,433 each and refused programs 176,388 each, largest 176,433 and all six sum to 1,058,478; every last-step lie refused at step 1; gate on and off identical for all six; the eight outside-slice questions (covering radius, closure xor and the probability questions right, wrong and refused at rates 1/10 and 1/2) return no chain; two facts right and refused in one program walk the census once with one `CALL :GOLAY` at 176,749 steps. `test_typed_probability_quarter.py` 5 passed in 178.27 s.
+
+**Review of Phase 379.** Fresh-eyes review found no functional gap in the rule, the six questions or the generated program: the census leaves out the all-zero codeword and the weight-4 counter starts at 1 for e4 itself, so the counter sum check 4096 covers all 4096 words of the coset; 1771 = C(24,4)/6 is the coset count, right is the binomial loop over weights 0..3 with running powers of 3, refused is the weight enumerator times 1771 and wrong is 4^24 minus both; the gcd loop divides both numerator and denominator exactly. The rate 0 and rate 1 branches are unchanged, no line is dead or repeated, the six questions and eight controls are as declared, the stored run counts are unchanged and the 5 tests pass. One wording in `CARRIED_READ_STUDY.md` §7.23 about the plan's two arguments and the three detail arguments is made exact; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the old controls at rates 1/10 and 1/2 and the other substrate facts (covering radius, outcome for the even weights 4 and 20, confidence for other rates and distances, closure xor), factorise above 10^9 and the plan search stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** The `probability` substrate fact at rate 1/2 for the outcomes right, wrong and refused, leaving the old control at rate 1/10 and the other substrate facts unsaid; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `confidence` substrate fact at rate 1/4 for distances 0..3 as GLM-BAT (19 December 2026, Phase 378)
 
 **The line.** After reviewing and pushing Phase 377 (`c3790127`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `confidence` substrate fact at bit-flip rate 1/4 for distances 0..3 was still unsaid, leaving the old control at rate 1/10 unsaid.

@@ -3,6 +3,11 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 19 December 2026 (Phase 379: the Golay census can count the
+weights of the coset of the fixed weight-4 error word when the
+``probability`` substrate fact at rate 1/4 reads them; existing programs
+are unchanged).*
+
 *Last altered 19 December 2026 (Phase 378: the Golay census can count the
 coset weights of the error word at one distance 0..3 when the ``confidence``
 substrate fact reads them; existing programs are unchanged).*
@@ -383,9 +388,17 @@ def confidence_weights(dist: int) -> Tuple[int, ...]:
     return tuple(sorted(out))
 
 
+def refusal_weights() -> Tuple[int, ...]:
+    """The even weights 4..20 that occur in the weight-4 coset of the fixed
+    error word e4 (bits 0..3 set), counted by the ``probability`` substrate
+    fact at rate 1/4 (Phase 379)."""
+    return (4, 6, 8, 10, 12, 14, 16, 18, 20)
+
+
 def census_lines_for(b, *, twelve: bool = False, sixteen: bool = False,
                      minimum: bool = False, near4: bool = False,
-                     weight=None, outcome=None, confidence=None) -> str:
+                     weight=None, outcome=None, confidence=None,
+                     refuse: bool = False) -> str:
     """The census line, with the counters this step asks for marked; the
     census is emitted once at the end with every marked counter (Phase 364:
     the one place the census flags are set; Phase 365: ``weight`` asks for
@@ -393,7 +406,8 @@ def census_lines_for(b, *, twelve: bool = False, sixteen: bool = False,
     codewords at distance 4 from the weight-4 word 15; Phase 377:
     ``outcome`` asks for the two coset counts at one even error weight;
     Phase 378: ``confidence`` asks for the coset weight counters at one
-    distance 0..3)."""
+    distance 0..3; Phase 379: ``refuse`` asks for the weight-4 coset weight
+    counters)."""
     if twelve:
         _used(b).add("GOLAY12")
     if sixteen:
@@ -408,6 +422,8 @@ def census_lines_for(b, *, twelve: bool = False, sixteen: bool = False,
         _used(b).add(f"GOLAYOUT{outcome}")
     if confidence is not None:
         _used(b).add(f"GOLAYCONF{confidence}")
+    if refuse:
+        _used(b).add("GOLAYREF")
     return _census_line(b)
 
 
@@ -710,7 +726,8 @@ def subroutines(b) -> List[str]:
                                       near4="GOLAYNEAR4" in used,
                                       weights=weights,
                                       outcomes=outcomes,
-                                      confidence=confs))
+                                      confidence=confs,
+                                      refuse="GOLAYREF" in used))
     return out
 
 
@@ -725,7 +742,8 @@ def golay_census_lines(twelve: bool = False,
                        near4: bool = False,
                        weights: Tuple[int, ...] = (),
                        outcomes: Tuple[int, ...] = (),
-                       confidence: Tuple[int, ...] = ()) -> Tuple[str, ...]:
+                       confidence: Tuple[int, ...] = (),
+                       refuse: bool = False) -> Tuple[str, ...]:
     """The Golay census: the machine walks the 4,096 messages in Gray-code
     order, so each codeword is the last one with one generator row added
     (``GLM.LeechMachine.gray_step``), keeps the codeword's weight as it
@@ -758,8 +776,11 @@ def golay_census_lines(twelve: bool = False,
     the census the kissing number pays for is the one Phase 229 measured.
     ``confidence`` adds one counter (``YC<dist>W<weight>``) for each weight
     that can occur in the coset of the error word at distance 0..3, with
-    the zero codeword's word counted at weight ``dist`` (Phase 378); the
-    lines are written only when the ``confidence`` rule reads them."""
+    the zero codeword's word counted at weight ``dist`` (Phase 378);
+    ``refuse`` adds one counter (``YF4W<weight>``) for each even weight
+    4..20 of the coset of the fixed weight-4 word e4, with e4 itself counted
+    at weight 4 (Phase 379); the lines are written only when the rule reads
+    them."""
     from ..substrate.mog import GolayCode
     B = GolayCode.B
     lines: List[str] = [":GOLAY", "SET /A YN8=0", "SET /A YNALL=1",
@@ -781,6 +802,10 @@ def golay_census_lines(twelve: bool = False,
         for w in confidence_weights(d):
             lines.append(f"SET /A YC{d}W{w}=1" if w == d
                          else f"SET /A YC{d}W{w}=0")
+    if refuse:
+        for w in refusal_weights():
+            lines.append(f"SET /A YF4W{w}=1" if w == 4
+                         else f"SET /A YF4W{w}=0")
     lines += [f"SET /A YM{r}=0" for r in range(12)]
     lines += [f"SET /A YP{j}=0" for j in range(12)]
     lines += ["SET /A YI=1", ":GOLAYLOOP",
@@ -802,7 +827,7 @@ def golay_census_lines(twelve: bool = False,
         lines.append("GOTO GOLAYCOUNT")
     lines += [":GOLAYCOUNT", "SET /A YW=YWM+YWP",
               "IF %YW% EQU 8 SET /A YN8=YN8+1"]
-    if near4 or outcomes:
+    if near4 or outcomes or refuse:
         lines += ["SET /A YQ=YM0+YM1+YM2+YM3",
                   "SET /A YD=YW+4-2*YQ"]
     if near4:
@@ -813,6 +838,9 @@ def golay_census_lines(twelve: bool = False,
         for w in outcomes:
             lines += [f"IF %YD% EQU {w} SET /A YOT{w}=YOT{w}+1",
                       f"IF %YE2% EQU {w} SET /A YOM{w}=YOM{w}+1"]
+    if refuse:
+        for w in refusal_weights():
+            lines.append(f"IF %YD% EQU {w} SET /A YF4W{w}=YF4W{w}+1")
     for d in confidence:
         if d == 0:
             expr = "%YW%"
