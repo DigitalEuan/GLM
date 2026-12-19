@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 375 pre-registration: §7.19 declares the `unique-fraction` substrate fact as GLM-BAT before code -- one certificate step computed from the Golay census, the binomial count of words of weight at most 3 and the weight-4 check, six declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
+
 *Last altered 19 December 2026 (Phase 374 review: the local Phase 374 commit is reviewed before its push; one redundant lower-bound program line is removed, so each program falls from 131,014 to 131,013 steps, largest 131,013 and all six sum 786,078, C2 131,023, with all marks still met; the 5 tests pass and the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
 
 *Last altered 19 December 2026 (Phase 374: the `confidence` substrate fact at rate 1/2 for distances 0..3 is said as GLM-BAT in §7.18 -- 6 declared questions admitted with one certificate step computed and no carried step, value 1/4096, each program 131,014 machine steps, largest 131,014 and all six sum to 786,084, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, covering radius, closure xor, probability at 1/10, an outcome of 20 errors and confidence at 1/10 still return no chain, and two facts in one program walk the census once at 131,025 steps; 5 focused tests pass in 130.81 s; no stored reading retaken and no Lean verification claimed).*
@@ -1479,3 +1481,71 @@ above 10^9 and the plan search. No held check ran; no stored measurement was
 written or retaken; no Lean verification is claimed.
 
 *Last altered 19 December 2026 (Phase 374).*
+
+### 7.19 The ``unique-fraction`` substrate fact, said as GLM-BAT (Phase 375)
+
+**What is said now (pre-registered before code).** The ``unique-fraction``
+substrate fact is read as a chain and run by the batch machine in its
+reading mode (``reasoning/typed_ladder.py``): the fraction of 24-bit words
+that decode uniquely under the Golay code is 2325/4096. The other substrate
+facts outside their said slices stay unsaid.
+
+**The rule, worked out from the definition.** The Golay code has minimum
+weight 8, so two distinct words of weight at most 3 cannot differ by a
+nonzero codeword: their difference has weight at most 6. So each of the
+``1 + 24 + 276 + 2024 = 2325`` words of weight at most 3 lies in its own
+coset and is the unique minimum-weight word in it. The code has 4096
+cosets (``2^24 / 4096 = 4096``), so 4096 - 2325 = 1771 cosets remain. A
+weight-4 word differs from a word of weight at most 3 in at most 7 bits, so
+none lies in one of the 2325 cosets; the ``C(24,4) = 10626`` weight-4 words
+fill the 1771 cosets six apiece. Thus 2325 of the 4096 cosets decode
+uniquely, and the share of 24-bit words that decode uniquely is
+``2325 * 4096 / 2^24 = 2325/4096``. The machine walks the Golay census,
+checks ``YNALL = 4096`` and ``YNMIN = 8``, sums ``C(24,i)`` for ``i = 0..3``
+by integer loops, checks that the sum is at most ``YNALL`` and that
+``C(24,4)`` equals six times the remaining cosets, and writes
+``sum/YNALL = 2325/4096``. It does not copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (``2325/4096``) as
+  its claim and ``kind = substrate``, ``fact = unique-fraction``, ``args =
+  ()``.
+* ``_substrate_chain`` accepts ``unique-fraction`` with no arguments, and
+  returns ``None`` for any other fact outside its said slice.
+* The machine checks the census count and minimum weight, computes the
+  binomial counts and checks the remaining cosets, and writes
+  ``%XU%/%YNALL%``. A wrong claim gives a drift at that step; the gate
+  refuses it.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census already
+  has the optional ``minimum`` counter, so no new counter is needed.
+
+**The declared six questions.** ``what fraction of 24-bit words decode
+uniquely under the golay code``, ``what fraction of 24-bit words are
+uniquely decodable under the golay code``, ``what fraction of 24-bit words
+decode uniquely under the extended golay code``, ``what fraction of 24-bit
+words decode uniquely under the binary golay code``, ``what fraction of
+24-bit words decode uniquely under the 24-bit golay code`` and ``what
+fraction of 24-bit words are uniquely decodable under the 24-bit golay
+code``. Each answers ``2325/4096``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | to be read |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value: 2325/4096 | to be read |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be read |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be read |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10 return ``None`` from ``plan_chain`` and ``plan_check`` | to be read |
+| **C2** | two said facts in one program walk the census once (control) | two ``unique-fraction`` facts in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values 2325/4096 | to be read |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be read |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the six question shapes,
+the planner's value ``2325/4096`` for the fact ``unique-fraction`` with no
+arguments, the coset table holding 2325 unique leaders and 1771 six-way
+ties, and the binomial arithmetic ``1 + 24 + 276 + 2024 = 2325`` with
+``10626 = 6 * 1771``. No GLM-BAT program was run before this declaration.
+
+*Last altered 19 December 2026 (Phase 375 pre-registration).*
