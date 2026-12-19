@@ -34,7 +34,7 @@ Phase 151 carried every value that came from outside the machine.  Here:
   weights 21..24; Phase 372: ``closure`` for AND and OR; Phase 373:
   ``outcome`` for the odd weights 5..19; Phase 374: ``confidence`` at rate
   1/2 for distances 0..3; Phase 375: ``unique-fraction``; Phase 376:
-  ``descent``)
+  ``descent``; Phase 377: ``outcome`` for the even weights 6..18)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -51,6 +51,15 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 377, review: the ``outcome``
+substrate fact for the even weights 6..18 is computed from the Golay census
+and the e2/e4 coset counts; the shared coset distance and the counters have
+no dead or repeated line; studies/CARRIED_READ_STUDY.md §7.21).*
+
+*Last altered 19 December 2026 (Phase 377: the ``outcome`` substrate fact
+for the even weights 6..18 is computed from the Golay census and the e2/e4
+coset counts; studies/CARRIED_READ_STUDY.md §7.21).*
 
 *Last altered 19 December 2026 (Phase 376, review: the ``descent``
 substrate fact is computed from the parity block ``B`` and the syndrome of
@@ -564,6 +573,20 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                     "SET /A XR=XR*2", "SET /A XI=XI+1", f"GOTO {ptop}",
                     f":{pdone}", "IF %XL% NEQ %XR% EXIT /B 2",
                     f"SET S{k}=wrong"]
+                return "verdict"
+            if 6 <= weight <= 18 and weight % 2 == 0:
+                b.lines += [
+                    "REM even errors at weights 6..18: the weight-2 coset "
+                    "gives a miscorrected word and the weight-4 coset gives "
+                    "a six-way tie",
+                    tm.census_lines_for(b, minimum=True, near4=True,
+                                        outcome=weight),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    "IF %YND4% NEQ 6 EXIT /B 2",
+                    f"IF %YOM{weight}% LSS 1 EXIT /B 2",
+                    f"IF %YOT{weight}% LSS 1 EXIT /B 2",
+                    f"SET S{k}=mixed"]
                 return "verdict"
             raise Unsaid("an outcome weight the machine does not compute")
         if fact == "closure":

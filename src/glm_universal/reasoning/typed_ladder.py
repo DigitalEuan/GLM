@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 19 December 2026 (Phase 377: the ``outcome`` substrate fact
+for the even weights 6..18 is said as a certificate chain;
+studies/CARRIED_READ_STUDY.md §7.21).*
+
 *Last altered 19 December 2026 (Phase 376: the ``descent`` substrate fact
 is said as a certificate chain; studies/CARRIED_READ_STUDY.md §7.20).*
 
@@ -92,7 +96,8 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   step whose machine rule computes the value from the Golay census or plain
   arithmetic: ``codewords``, ``rate``, ``weight-count`` at any weight
   0..24, ``min-distance``, ``corrects``, ``outcome`` at weights 0..3,
-  21..24 and odd weights 5..19, ``probability`` at rates 0 and 1,
+  21..24, odd weights 5..19 and even weights 6..18, ``probability`` at
+  rates 0 and 1,
   ``always-right`` at a rate in [0, 1], ``closure`` for AND and OR,
   ``perfect`` at 23 and 24, ``confidence`` at rate 1/2 for distances 0..3,
   ``unique-fraction``, ``descent``, and ``kissing``.  The other substrate
@@ -331,7 +336,7 @@ def _substrate_chain(planned, o) -> Optional[object]:
     """One certificate step for a substrate fact the machine can compute
     from the Golay census or plain arithmetic; ``None`` for a fact outside
     the said slice (Phases 364, 365, 367, 368, 369, 370, 371, 372, 373, 374,
-    375 and 376)."""
+    375, 376 and 377)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
@@ -371,7 +376,8 @@ def _substrate_chain(planned, o) -> Optional[object]:
         except ValueError:
             return None
         if not (0 <= weight <= 3 or 21 <= weight <= 24 or
-                (5 <= weight <= 19 and weight % 2 == 1)):
+                (5 <= weight <= 19 and weight % 2 == 1) or
+                (6 <= weight <= 18 and weight % 2 == 0)):
             return None
         detail = {"kind": "substrate", "fact": key, "args": (weight,)}
     elif key == "closure":

@@ -3,6 +3,12 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 19 December 2026 (Phase 377, review: the Golay census can
+count the miscorrected and refused patterns at each requested even error
+weight when the ``outcome`` substrate fact reads them; the counter lines
+are written only into a program that reads them, and no existing program
+changes).*
+
 *Last altered 19 December 2026 (Phase 367: the Golay census can count the
 codewords at distance 4 from the fixed weight-4 word 15 (``GOLAYNEAR4``)
 when the ``corrects`` substrate fact reads it; no existing program changes).*
@@ -351,12 +357,13 @@ def _census_line(b) -> str:
 
 def census_lines_for(b, *, twelve: bool = False, sixteen: bool = False,
                      minimum: bool = False, near4: bool = False,
-                     weight=None) -> str:
+                     weight=None, outcome=None) -> str:
     """The census line, with the counters this step asks for marked; the
     census is emitted once at the end with every marked counter (Phase 364:
     the one place the census flags are set; Phase 365: ``weight`` asks for
     one codeword-weight counter; Phase 367: ``near4`` asks for the count of
-    codewords at distance 4 from the weight-4 word 15)."""
+    codewords at distance 4 from the weight-4 word 15; Phase 377:
+    ``outcome`` asks for the two coset counts at one even error weight)."""
     if twelve:
         _used(b).add("GOLAY12")
     if sixteen:
@@ -367,6 +374,8 @@ def census_lines_for(b, *, twelve: bool = False, sixteen: bool = False,
         _used(b).add("GOLAYNEAR4")
     if weight is not None:
         _used(b).add(f"GOLAYW{weight}")
+    if outcome is not None:
+        _used(b).add(f"GOLAYOUT{outcome}")
     return _census_line(b)
 
 
@@ -659,11 +668,14 @@ def subroutines(b) -> List[str]:
     if "GOLAY" in used:
         weights = tuple(sorted(int(tag[6:]) for tag in used
                                if tag.startswith("GOLAYW")))
+        outcomes = tuple(sorted(int(tag[8:]) for tag in used
+                                if tag.startswith("GOLAYOUT")))
         out.extend(golay_census_lines(twelve="GOLAY12" in used,
                                       sixteen="GOLAY16" in used,
                                       minimum="GOLAYMIN" in used,
                                       near4="GOLAYNEAR4" in used,
-                                      weights=weights))
+                                      weights=weights,
+                                      outcomes=outcomes))
     return out
 
 
@@ -676,7 +688,8 @@ def golay_census_lines(twelve: bool = False,
                        sixteen: bool = False,
                        minimum: bool = False,
                        near4: bool = False,
-                       weights: Tuple[int, ...] = ()) -> Tuple[str, ...]:
+                       weights: Tuple[int, ...] = (),
+                       outcomes: Tuple[int, ...] = ()) -> Tuple[str, ...]:
     """The Golay census: the machine walks the 4,096 messages in Gray-code
     order, so each codeword is the last one with one generator row added
     (``GLM.LeechMachine.gray_step``), keeps the codeword's weight as it
@@ -701,10 +714,12 @@ def golay_census_lines(twelve: bool = False,
     15 (coordinates 0..3), which the ``corrects`` fact reads (Phase 367); the
     counter starts at 1 for the all-zero codeword, which the walk leaves out;
     ``weights`` adds one counter (``YNW<weight>``) for each requested weight
-    other than 8, 12 and 16, which have their own counters (Phase 365).  The
-    two lines of each counter are written only into a program that reads the
-    count, so the census the kissing number pays for is the one Phase 229
-    measured."""
+    other than 8, 12 and 16, which have their own counters (Phase 365);
+    ``outcomes`` adds two counters (``YOM<weight>`` for the weight-2 coset
+    and ``YOT<weight>`` for the weight-4 coset) for each requested even
+    error weight, which the even ``outcome`` rule reads (Phase 377).  The
+    counter lines are written only into a program that reads the count, so
+    the census the kissing number pays for is the one Phase 229 measured."""
     from ..substrate.mog import GolayCode
     B = GolayCode.B
     lines: List[str] = [":GOLAY", "SET /A YN8=0", "SET /A YNALL=1",
@@ -719,6 +734,9 @@ def golay_census_lines(twelve: bool = False,
         lines.append("SET /A YND4=1")
     for w in weights:
         lines.append(f"SET /A YNW{w}=0")
+    for w in outcomes:
+        lines.append(f"SET /A YOM{w}=0")
+        lines.append(f"SET /A YOT{w}=0")
     lines += [f"SET /A YM{r}=0" for r in range(12)]
     lines += [f"SET /A YP{j}=0" for j in range(12)]
     lines += ["SET /A YI=1", ":GOLAYLOOP",
@@ -740,10 +758,17 @@ def golay_census_lines(twelve: bool = False,
         lines.append("GOTO GOLAYCOUNT")
     lines += [":GOLAYCOUNT", "SET /A YW=YWM+YWP",
               "IF %YW% EQU 8 SET /A YN8=YN8+1"]
-    if near4:
+    if near4 or outcomes:
         lines += ["SET /A YQ=YM0+YM1+YM2+YM3",
-                  "SET /A YD=YW+4-2*YQ",
-                  "IF %YD% EQU 4 SET /A YND4=YND4+1"]
+                  "SET /A YD=YW+4-2*YQ"]
+    if near4:
+        lines.append("IF %YD% EQU 4 SET /A YND4=YND4+1")
+    if outcomes:
+        lines += ["SET /A YQ2=YM0+YM1",
+                  "SET /A YE2=YW+2-2*YQ2"]
+        for w in outcomes:
+            lines += [f"IF %YD% EQU {w} SET /A YOT{w}=YOT{w}+1",
+                      f"IF %YE2% EQU {w} SET /A YOM{w}=YOM{w}+1"]
     if twelve:
         lines.append("IF %YW% EQU 12 SET /A YN12=YN12+1")
     if sixteen:

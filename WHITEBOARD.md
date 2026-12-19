@@ -1,6 +1,22 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `outcome` substrate fact for the even weights 6..18 as GLM-BAT (19 December 2026, Phase 377)
+
+**The line.** After reviewing and pushing Phase 376 (`338c9f2e`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `outcome` substrate fact for the even weights 6..18 was still unsaid, leaving the old controls 4 and 20 unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.21 declares the rule (over the Golay census, the weight-2 coset shows a miscorrected word and the weight-4 coset shows a refused six-way tie at each even weight 6..18, so the answer is `mixed`), the ten questions, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/tool_machine.py` adds optional miscorrected and refused counters for one even weight; `reasoning/typed_ladder.py` says `outcome` at the even weights 6..18; `reasoning/carried_read.py` checks the census count 4096, minimum weight 8, tie count 6 and both counters at least 1, then writes `mixed`; `tests/test_typed_outcome_even.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.21, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 10 declared questions admitted with one certificate step computed and no carried step; value `mixed` for all ten; each program 159,681 machine steps, largest 159,681 and all ten sum to 1,596,810; every last-step lie refused at step 1; gate on and off identical for all ten; the six outside-slice questions (covering radius, closure xor, probability at 1/10, an outcome of 4 errors, an outcome of 20 errors and confidence at distance 1 and rate 1/10) return no chain; two facts at weights 6 and 18 in one program walk the census once with one `CALL :GOLAY` at 167,883 steps. `test_typed_outcome_even.py` 5 passed in 271.88 s.
+
+**Review of Phase 377.** Fresh-eyes review found no functional gap in the rule, the ten questions or the generated program: the machine checks the census count 4096, the minimum weight 8, the six-way tie count 6 and that both coset counts at the target weight are positive before it writes `mixed`. The coset distances share the existing `YD` computation, the zero codeword cannot fall in either coset at weights 6..18, and no line is dead or repeated. The ten questions and the six controls are as declared; the stored run counts are unchanged and the 5 tests pass; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the other substrate facts (covering radius, outcome for the even weights 4 and 20, probability for rates between 0 and 1, confidence for other rates and distances, closure xor), factorise above 10^9 and the plan search stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** The `confidence` substrate fact at bit-flip rate 1/4 for distances 0..3, leaving the old control at rate 1/10 and the other substrate facts unsaid; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `descent` substrate fact as GLM-BAT (19 December 2026, Phase 376)
 
 **The line.** After reviewing and pushing Phase 375 (`059654cd`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `descent` substrate fact was still unsaid.
