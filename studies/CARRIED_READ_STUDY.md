@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 390 pre-registration: §7.34 declares the `outcome` substrate fact for the even weights 4 and 20 (refused) as GLM-BAT before code -- one certificate step computed from the Golay census and the weight-4 coset counts, six declared questions, marks T1-T4, C1, C2 and P1; the other substrate facts stay unsaid; no run yet).*
+
 *Last altered 19 December 2026 (Phase 389 review: the local Phase 389 commit is reviewed before its push; one redundancy is removed -- the near count YND4 and the weight-4 coset count YF4W4 count the same six codewords, so the generated program no longer asks for or checks YND4 and reads only the shared weight-4 coset counters (YF4W4 = 6, coset sum 4096, 4096 cosets, 2325 + C(24,4)/6 = 4096); the re-read step counts are 176,201 per question and 176,208 for the two-step program, and the 5 tests pass in 176.40 s; the six controls are unchanged; the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
 
 *Last altered 19 December 2026 (Phase 389: the `covering-radius` substrate fact is said as GLM-BAT in §7.33 -- 6 declared questions admitted with one certificate step computed and no carried step, value 4, each program 176,201 machine steps, largest 176,201 and all six sum to 1,057,206, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, closure xor, probability right at rate 1/5, probability wrong at rate 1/5, confidence at distance 1 rate 1/5, an outcome of 4 errors and an outcome of 20 errors (the controls) still return no chain, and covering-radius with min-distance in one program walk the census once at 176,208 steps; 5 focused tests pass in 176.40 s; up next is the outcome substrate fact for the even weights 4 and 20, leaving the other substrate facts unsaid; no stored reading retaken and no Lean verification claimed).*
@@ -3388,3 +3390,100 @@ No held check ran; no stored measurement was written or retaken; no Lean
 verification is claimed.
 
 *Last altered 19 December 2026 (Phase 389).*
+
+### 7.34 The ``outcome`` substrate fact for the even weights 4 and 20, said as GLM-BAT (Phase 390)
+
+**What is said now (pre-registered before code).** The ``outcome`` substrate
+fact is read as a chain and run by the batch machine in its reading mode
+(``reasoning/typed_ladder.py``) for the even error weights 4 and 20: the
+answer is ``refused`` for each. The other substrate facts (closure xor,
+probability and confidence at other rates and distances) stay unsaid.
+
+**The rule, worked out from the definition.** Complete decoding returns the
+nearest codeword, or refuses when several codewords tie at the least
+distance.
+
+* Every weight-4 error word e has distance 4 to the zero codeword. No
+  codeword lies within distance 3 of e: otherwise e XOR c would be a
+  nonzero Golay word of weight at most 7, and the least nonzero weight is 8
+  (YNMIN = 8). So the nearest distance of e is 4.
+* The cosets with a leader of weight at most 3 are represented by the words
+  of weight at most 3; two such words differ in weight at most 6, so they
+  lie in different cosets (YNMIN = 8), and there are
+  C(24,0)+...+C(24,3) = 2325 of them. The code has 4096 codewords and
+  2^24 = 16,777,216 words, so 4096 cosets, leaving 4096 - 2325 = 1771
+  cosets with no word of weight at most 3.
+* Two weight-4 words in one coset differ by a nonzero codeword of weight
+  at most 8, hence exactly 8 (YNMIN = 8), so they are disjoint 4-sets. In
+  24 coordinates a coset holds at most 6 pairwise disjoint 4-sets. The
+  fixed weight-4 word e4 has 6 weight-4 words in its coset (the counter
+  YF4W4 = 6, the same as its six codewords at distance 4). The 10626
+  weight-4 words C(24,4) lie in the 1771 cosets above, and
+  1771 * 6 = 10626, so each of those 1771 cosets holds exactly 6 weight-4
+  words.
+* Hence every weight-4 error word lies in a coset with exactly 6 weight-4
+  words. For a word y in such a coset, the weight-4 coset words are the
+  words y XOR c with weight 4, one for each codeword c at distance 4 from
+  y; the least weight in the coset is 4, so y has exactly 6 nearest
+  codewords at distance 4. Complete decoding refuses the six-way tie.
+* Weight 20: the all-ones word is a codeword (the weight-24 counter
+  YNW24 = 1). Adding it flips all 24 bits and maps a weight-20 error word
+  to a weight-4 word; adding a codeword keeps the coset. So every
+  weight-20 error word lies in the same coset as a weight-4 word, and by
+  the argument above it has exactly 6 nearest codewords at distance 4:
+  complete decoding refuses the six-way tie. (Equivalently, the map
+  y -> y XOR 1 is a bijection from the C(24,20) = 10626 weight-20 errors
+  to the 10626 weight-4 words, and distance to a codeword is preserved.)
+
+The machine walks the Golay census once with the minimum-weight and
+weight-4 coset counters (and the weight-24 counter for weight 20). It
+checks the census count 4096, the least nonzero weight 8, that the fixed
+weight-4 coset holds 6 weight-4 words and 4096 words in all, and for
+weight 20 that the all-ones codeword is the only word of weight 24 and
+that 24 - 20 = 4. It computes 2^24 by 24 doublings, divides by the
+codeword count for the 4096 cosets, sums C(24,k) for k = 0..3 to get 2325
+and C(24,4) = 10626, divides by 6 for the 1771 weight-4 cosets, checks the
+division is exact and that 2325 + 1771 = 4096. Then it writes ``refused``.
+It does not copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text ``refused`` as
+  its claim and ``kind = substrate``, ``fact = outcome``, ``args = (k,)``
+  with ``k`` equal to 4 or 20.
+* ``_substrate_chain`` accepts ``outcome`` at every weight 0..24; the other
+  substrate facts outside the slice still return ``None``.
+* A wrong claim gives a drift at that step; the gate refuses it.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census
+  counters already exist (Phases 364 and 379) and the weight-24 counter
+  exists (Phase 365); they are written only when a rule reads them, so
+  existing programs are unchanged.
+
+**The declared six questions.**
+``what happens when a golay codeword has 4 errors``,
+``what happens when a golay codeword has 20 errors``,
+``what happens when a golay codeword has 4 bit errors``,
+``what happens when a golay code word has 20 bit flips``,
+``can the golay decoder correct 4 errors`` and
+``can the golay code correct 20 bit errors``, each with answer ``refused``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | to be run |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (refused) | to be run |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be run |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be run |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | closure xor, probability right at rate 1/5, probability wrong at rate 1/5, probability refused at rate 1/5, confidence at distance 1 and rate 1/5, confidence at distance 2 and rate 1/5 return ``None`` from ``plan_chain`` and ``plan_check`` | to be run |
+| **C2** | two said facts in one program walk the census once (control) | ``outcome`` at weights 4 and 20 in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values refused | to be run |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be run |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the six question
+shapes, the planner's value ``refused`` for the even weights 4 and 20, the
+decoder outcomes (weight 4 and weight 20 each have 0 right, 10626
+refused, 0 wrong of 10626 = C(24,4) patterns), and that the six controls
+return no chain. No GLM-BAT program was run before this declaration.
+
+*Last altered 19 December 2026 (Phase 390 pre-registration).*
