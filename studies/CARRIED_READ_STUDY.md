@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 367 pre-registration: §7.11 declares the `corrects` substrate fact as GLM-BAT before code -- one certificate step computed from the Golay census, the least nonzero weight and a weight-4 tie witness, four declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
+
 *Last altered 18 December 2026 (Phase 366 review: the stale factorise control in `test_typed_certificates.py` is moved above 10^9 to `factorise 1000000007`, and its docstring and README row now name the 10^9 bound; no answer, mark or test count changes).*
 
 *Last altered 18 December 2026 (Phase 366: the trial-division bound for `prime` and `factorise` is raised from 10^8 to 10^9 in §7.10 -- 9 questions admitted with literal read and last step computed, no carried, largest 189,755 steps and all nine sum to 762,537, a last-step lie refused at step 2, no answer moving with the gate on and off, factorise above 10^9 returning no chain, and a composite factor above the old bound halted at exit 2; the other substrate facts remain unsaid; no stored reading retaken).*
@@ -675,3 +677,62 @@ bound or the nine questions, and no other test still used the ``10^8`` bound.
 The focused tests pass; the commit is amended and pushed.
 
 *Last altered 18 December 2026 (Phase 366 review).*
+
+### 7.11 The ``corrects`` substrate fact, said as GLM-BAT (Phase 367)
+
+**What is said now (pre-registered before code).** One more substrate fact of
+the typed planner's ``substrate`` frame is read as a chain and run by the
+batch machine in its reading mode (``reasoning/typed_ladder.py``): ``corrects``,
+the number of bit errors the extended Golay code always corrects. The other
+substrate facts stay unsaid.
+
+**The rule, worked out from the definition.** The machine walks the Golay
+census once and asks for two things beyond the codeword count: the least
+nonzero codeword weight (``YNMIN``) and the count (``YND4``) of codewords at
+distance 4 from the fixed weight-4 word 15 (coordinates 0..3). It checks
+``YNALL = 4096``, ``YNMIN = 8`` and ``YND4 = 6``. Since the minimum distance
+is 8, any pattern of at most 3 flips is at distance at most 3 from the sent
+word and at least 5 from every other codeword, so complete decoding is right
+on every such pattern. Since word 15 has no immediate codeword (minimum
+weight 8) and six codewords at distance 4 -- the zero word and the five
+octads that contain its four coordinates -- that weight-4 error ties and is
+refused, so not every weight-4 pattern is right. The largest weight all of
+whose errors are corrected is therefore ``(YNMIN - 1) / 2``, written from the
+census counters, not copied from the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (``3``) as its claim
+  and ``kind = substrate``, ``fact = corrects`` with no arguments. There is no
+  input literal: the fact is the plan's declaration.
+* The machine checks the census counters and computes ``XT = (YNMIN - 1) / 2``
+  and writes ``XT``. A wrong claim gives a drift at that step; the gate refuses
+  it.
+* ``typed_ladder.KINDS`` already includes ``substrate``;
+  ``_substrate_chain`` accepts ``corrects`` with no arguments. The census in
+  ``reasoning/tool_machine.py`` gains an optional ``near4`` counter (``YND4``),
+  written only when a fact asks for it, so other programs do not pay for it.
+
+**The declared four questions.** ``how many bit errors can the golay code
+always correct``, ``how many errors can the golay code correct``, ``how many
+bit errors can the extended golay code always correct`` and ``how many bit
+errors can the binary golay code correct``. Each answers ``3``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the four declared questions is said and computed | 4 of 4 admitted, one certificate step computed, no carried | pending |
+| **T2** | the machine's value is the plan's own answer value | 4 of 4 admitted and last step value equals the plan value: 3 | pending |
+| **T3** | a lie at the last step of each said plan is refused at its step | 4 of 4 not admitted, first drift at the last step, nothing promoted | pending |
+| **T4** | no answer moves | the four questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor and probability questions return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
+| **C2** | two said facts in one program walk the census once (control) | one ``CALL :GOLAY``, both steps computed and admitted, the values 3 (corrects) and 8 (min-distance) | pending |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+
+**What was known before this was written.** An exploratory read of the
+planner and the substrate in Python confirmed the four question shapes, the
+planner's value 3 and that word 15 has six codewords at distance 4. No
+GLM-BAT program was run before this declaration.
+
+*Last altered 19 December 2026 (Phase 367 pre-registration).*
