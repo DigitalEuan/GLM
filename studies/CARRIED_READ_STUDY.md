@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 377 pre-registration: §7.21 declares the `outcome` substrate fact for the even weights 6..18 as GLM-BAT before code -- one certificate step computed from the Golay census and the e2/e4 coset counts, ten declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
+
 *Last altered 19 December 2026 (Phase 376 review: the local Phase 376 commit is reviewed before its push; the descent rule uses the exact flip-weight formula over the 12 parity columns and skips the 12 unit columns (they give weight 5 or 7), so each program falls from 387 to 64 steps, largest 64, both sum to 128 and C2 126, with all marks still met; the 5 tests pass and the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
 
 *Last altered 19 December 2026 (Phase 376: the `descent` substrate fact is said as GLM-BAT in §7.20 -- 2 declared questions admitted with one certificate step computed and no carried step, value False, each program 387 machine steps, largest 387 and both sum to 774, a last-step lie refused at step 1, the gate on and off leaves both answers unchanged, covering radius, closure xor, probability at 1/10, an outcome of 20 errors and confidence at 1/10 still return no chain, and two facts in one program compute and admit both steps at 772 steps; 5 focused tests pass in 9.10 s; up next is `outcome` for the even weights 6..18, leaving the old controls 4 and 20 unsaid; no stored reading retaken and no Lean verification claimed).*
@@ -1688,3 +1690,79 @@ search stay unsaid. No held check ran; no stored measurement was written or
 retaken; no Lean verification is claimed.
 
 *Last altered 19 December 2026 (Phase 376).*
+
+### 7.21 The ``outcome`` substrate fact for the even weights 6..18, said as GLM-BAT (Phase 377)
+
+**What is said now (pre-registered before code).** The ``outcome`` substrate
+fact is read as a chain and run by the batch machine in its reading mode
+(``reasoning/typed_ladder.py``) for the even error weights 6..18: the answer
+is ``mixed`` for each of these weights. The old controls 4 and 20 stay
+unsaid, as do the other substrate facts outside their said slices.
+
+**The rule, worked out from the definition.** Fix the weight-2 error word
+``e2`` on coordinates 0 and 1 and the weight-4 error word ``e4`` on
+coordinates 0, 1, 2 and 3. The Golay census walks all 4096 codewords ``c``;
+for each codeword it computes the weights of ``e2 XOR c`` and ``e4 XOR c``
+from the codeword's message and parity bits, and counts how many codewords
+give each target even weight ``k`` in 6..18. (Every word of the coset
+``e2 XOR code`` is ``e2 XOR c`` for one codeword ``c``, and the same for
+``e4``.) A word ``e2 XOR c`` of weight ``k`` is at distance 2 from ``c``; by
+the minimum weight 8 the radius-3 balls are disjoint, so ``c`` is the unique
+nearest codeword, and because ``k > 3`` the decoder returns ``c`` rather than
+the sent codeword: this pattern is miscorrected, not refused. A word
+``e4 XOR c`` of weight ``k`` is at distance 4 from ``c``; the weight-4 word
+``e4`` has exactly six codewords at distance 4 (checked as ``YND4 = 6``), and
+translation by ``c`` gives six nearest codewords at distance 4 from
+``e4 XOR c``, so complete decoding refuses the six-way tie. Therefore, when
+both the ``e2`` count and the ``e4`` count at weight ``k`` are positive, some
+patterns of ``k`` flips are refused and some are miscorrected: the answer is
+``mixed``. The machine checks the census count 4096, the minimum weight 8,
+the six-way tie count 6, both target counts at least 1, and writes
+``mixed``. It does not copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (``mixed``) as its
+  claim and ``kind = substrate``, ``fact = outcome``, ``args = (k,)`` with
+  ``k`` an even integer in 6..18.
+* ``_substrate_chain`` accepts ``outcome`` at those seven even weights, and
+  returns ``None`` for the old controls 4 and 20 and for any other fact
+  outside its said slice.
+* The machine walks the Golay census once, computes the two coset counts for
+  the target weight, checks them and writes ``mixed``. A wrong claim gives a
+  drift at that step; the gate refuses it.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census gains two
+  optional counters (miscorrected and refused) for the target weight, written
+  only when a rule reads them so existing programs are unchanged.
+
+**The declared ten questions.** ``what happens when a golay codeword has 6
+errors``, ``what happens when a golay codeword has 8 bit errors``, ``what
+happens when a golay codeword has 10 errors``, ``what happens when a golay
+code word has 12 errors``, ``what happens when a golay word has 14 bit
+flips``, ``what happens when a golay codeword has 16 bit errors``, ``what
+happens when a golay word has 18 errors``, ``can the golay decoder correct 6
+errors``, ``can the golay code correct 12 errors`` and ``can the golay
+decoder correct 18 errors``. Each answers ``mixed``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the ten declared questions is said and computed | 10 of 10 admitted, one certificate step computed, no carried | to be read |
+| **T2** | the machine's value is the plan's own answer value | 10 of 10 admitted and last step value equals the plan value: mixed | to be read |
+| **T3** | a lie at the last step of each said plan is refused at its step | 10 of 10 not admitted, first drift at the last step, nothing promoted | to be read |
+| **T4** | no answer moves | the ten questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be read |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10, an outcome of 4 errors, an outcome of 20 errors and confidence at distance 1 and rate 1/10 return ``None`` from ``plan_chain`` and ``plan_check`` | to be read |
+| **C2** | two said facts in one program walk the census once (control) | two ``outcome`` facts at weights 6 and 18 in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values mixed | to be read |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be read |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the ten question shapes,
+the planner's value ``mixed`` for the even weights 6..18, the old controls 4
+and 20 answering ``refused``, and the coset weight enumerators: the weight-2
+coset has 77, 352, 946, 1344, 946, 352 and 77 words at weights 6, 8, 10, 12,
+14, 16 and 18, and the weight-4 coset has 64, 360, 960, 1316, 960, 360 and
+64; the weight-4 word has six nearest codewords. No GLM-BAT program was run
+before this declaration.
+
+*Last altered 19 December 2026 (Phase 377 pre-registration).*
