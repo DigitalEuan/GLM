@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 374 review: the local Phase 374 commit is reviewed before its push; one redundant lower-bound program line is removed, so each program falls from 131,014 to 131,013 steps, largest 131,013 and all six sum 786,078, C2 131,023, with all marks still met; the 5 tests pass and the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
+
+*Last altered 19 December 2026 (Phase 374: the `confidence` substrate fact at rate 1/2 for distances 0..3 is said as GLM-BAT in §7.18 -- 6 declared questions admitted with one certificate step computed and no carried step, value 1/4096, each program 131,014 machine steps, largest 131,014 and all six sum to 786,084, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, covering radius, closure xor, probability at 1/10, an outcome of 20 errors and confidence at 1/10 still return no chain, and two facts in one program walk the census once at 131,025 steps; 5 focused tests pass in 130.81 s; no stored reading retaken and no Lean verification claimed).*
+
 *Last altered 19 December 2026 (Phase 374 pre-registration: §7.18 declares the `confidence` substrate fact at rate 1/2 for distances 0..3 as GLM-BAT before code -- one certificate step computed from the Golay census and plain arithmetic, six declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
 
 *Last altered 19 December 2026 (Phase 373 review: no functional gap and no generated program change; the `carried_read` module summary now names Phases 369 to 373; the counts stay each program 143,459 steps, largest 143,459, all eight sum 1,147,672 and C2 143,627 with all marks still met; the 5 tests pass and the commit is amended and pushed).*
@@ -305,10 +309,11 @@ questions they withhold nothing, because nothing disagrees.
   `outcome` for 0..3 errors by Phase 369 (§7.13); `probability` at rates 0
   and 1 by Phase 370 (§7.14); `outcome` at weights 21..24 by Phase 371
   (§7.15); `closure` for AND and OR by Phase 372 (§7.16); `outcome` at the odd
-  weights 5..19 by Phase 373 (§7.17); the other substrate facts (covering
-  radius, outcome for the even weights 4..20, probability for rates between 0
-  and 1, confidence, unique-fraction, closure xor, descent), factorise above
-  10^9 and the plan search stay unsaid.
+  weights 5..19 by Phase 373 (§7.17); `confidence` at rate 1/2 for distances
+  0..3 by Phase 374 (§7.18); the other substrate facts (covering radius,
+  outcome for the even weights 4..20, probability for rates between 0 and 1,
+  confidence for other rates and distances, unique-fraction, closure xor,
+  descent), factorise above 10^9 and the plan search stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -1395,8 +1400,9 @@ equally likely, the decoded codeword is one of them, and the probability
 that it is the sent codeword is ``1/4096`` for every distance 0..3. The
 machine walks the Golay census, checks ``YNALL = 4096`` and ``YNMIN = 8``,
 computes the unique-decoding radius ``(YNMIN-1)/2 = 3``, checks that the
-distance is in 0..3, and writes ``1/YNALL = 1/4096``. It does not copy the
-planner's claim.
+distance is at most the radius (the chain builder already refuses any
+distance outside 0..3), and writes ``1/YNALL = 1/4096``. It does not copy
+the planner's claim.
 
 **The chain shape.**
 
@@ -1428,13 +1434,13 @@ a bit-flip rate of 1/2``. Each answers ``1/4096``.
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | to be read |
-| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value: 1/4096 | to be read |
-| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be read |
-| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be read |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10 return ``None`` from ``plan_chain`` and ``plan_check`` | to be read |
-| **C2** | two said facts in one program walk the census once (control) | ``confidence`` at distance 0 and ``confidence`` at distance 3 in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values 1/4096 | to be read |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be read |
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | **met**: 6 of 6 admitted, one certificate step computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value: 1/4096 | **met**: 6 of 6 admitted, last step value 1/4096 equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | **met**: 6 of 6 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all six identical with the gate on and off |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10 return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all five return ``None`` from both |
+| **C2** | two said facts in one program walk the census once (control) | ``confidence`` at distance 0 and ``confidence`` at distance 3 in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values 1/4096 | **met**: one ``CALL :GOLAY``, both steps computed and admitted, both values 1/4096, 131,023 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 131,013 machine steps; all six sum to 786,078 |
 
 **What was known before this was written.** An exploratory read of the
 planner and the law absorption in Python confirmed the question shapes, the
@@ -1442,4 +1448,34 @@ planner's value ``1/4096`` for distances 0..3 at rate 1/2, and that other
 rates (1/10, 1/4) and distance 4 stay outside the slice. No GLM-BAT program
 was run before this declaration.
 
-*Last altered 19 December 2026 (Phase 374 pre-registration).*
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. All six
+declared questions are admitted with one certificate step computed and no
+carried step; the value is ``1/4096`` for all six and equals the plan's own
+value. Each program costs 131,013 machine steps, so the largest is 131,013
+and all six sum to 786,078. A lie at the last step is refused at step 1 in
+all six. With the gate on and off the six answers are identical. The five
+outside-slice questions (covering radius, closure xor, probability right at
+1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10)
+return no chain. Two facts in one program (``confidence`` at distance 0 and
+``confidence`` at distance 3) walk the census once with one ``CALL :GOLAY``,
+cost 131,023 machine steps and give the values ``1/4096`` and ``1/4096``.
+``test_typed_confidence.py`` 5 passed in 130.81 s.
+
+**Review (19 December 2026).** Fresh-eyes review found no functional gap in
+the rule, the six questions or the generated program: the machine checks the
+census count 4096 and the minimum weight 8, checks the distance against the
+radius and writes ``1/%YNALL%``; at rate 1/2 all 4096 codewords are equally
+likely, so the value is independent of the distance. The generated program
+had one redundant lower-bound line (``IF %XK% LSS 0``), already refused by
+the chain builder; it is removed, so each program falls from 131,014 to
+131,013 steps, largest 131,013, all six sum to 786,078 and C2 is 131,023,
+with all marks still met. The 5 tests pass; the commit is amended and pushed.
+
+**Not claimed.** Confidence at other rates and distances stays unsaid (at
+distance 4 the fact itself refuses with a tie), as do the other substrate
+facts (covering radius, outcome for the even weights 4..20, probability for
+rates between 0 and 1, unique-fraction, closure xor, descent), factorise
+above 10^9 and the plan search. No held check ran; no stored measurement was
+written or retaken; no Lean verification is claimed.
+
+*Last altered 19 December 2026 (Phase 374).*

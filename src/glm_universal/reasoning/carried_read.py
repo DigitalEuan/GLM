@@ -32,7 +32,8 @@ Phase 151 carried every value that came from outside the machine.  Here:
   the weight-24 codeword at 1; Phase 369: ``outcome`` for 0..3 errors;
   Phase 370: ``probability`` at rates 0 and 1; Phase 371: ``outcome`` at
   weights 21..24; Phase 372: ``closure`` for AND and OR; Phase 373:
-  ``outcome`` for the odd weights 5..19)
+  ``outcome`` for the odd weights 5..19; Phase 374: ``confidence`` at rate
+  1/2 for distances 0..3)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -49,6 +50,15 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 374, review: the ``confidence``
+substrate fact is computed at rate 1/2 for distances 0..3 from the Golay
+census; the redundant lower-bound program line is removed;
+studies/CARRIED_READ_STUDY.md §7.18).*
+
+*Last altered 19 December 2026 (Phase 374: the ``confidence`` substrate
+fact is computed at rate 1/2 for distances 0..3 from the Golay census;
+studies/CARRIED_READ_STUDY.md §7.18).*
 
 *Last altered 19 December 2026 (Phase 373, review: the ``outcome``
 substrate fact for the odd error weights 5..19 is computed from the weight
@@ -594,6 +604,32 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 "IF %YNALL% NEQ 4096 EXIT /B 2",
                 "IF %YNW24% NEQ 1 EXIT /B 2",
                 f"SET S{k}={'1' if which == 'wrong' else '0'}"]
+            return "verdict"
+        if fact == "confidence":
+            if len(args) != 3:
+                raise Unsaid("a confidence fact without one distance and "
+                             "a rate")
+            try:
+                dist, num, den = (int(str(a)) for a in args)
+            except ValueError:
+                raise Unsaid("a confidence argument that is not a "
+                             "number") from None
+            if den <= 0 or 2 * num != den:
+                raise Unsaid("a confidence rate the machine does not "
+                             "compute")
+            if not 0 <= dist <= 3:
+                raise Unsaid("a confidence distance the machine does not "
+                             "compute")
+            b.lines += [
+                "REM at rate 1/2 every codeword is equally likely, so one "
+                "of the 4096 codewords is right with probability 1/4096",
+                tm.census_lines_for(b, minimum=True),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "IF %YNMIN% NEQ 8 EXIT /B 2",
+                f"SET /A XK={dist}",
+                "SET /A XT=(YNMIN-1)/2",
+                "IF %XK% GTR %XT% EXIT /B 2",
+                f"SET S{k}=1/%YNALL%"]
             return "verdict"
         if fact == "always-right":
             if len(args) != 2:

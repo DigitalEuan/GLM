@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 19 December 2026 (Phase 374: the ``confidence`` substrate
+fact at rate 1/2 for distances 0..3 is said as a certificate chain;
+studies/CARRIED_READ_STUDY.md §7.18).*
+
 *Last altered 19 December 2026 (Phase 373: the ``outcome`` substrate fact
 for the odd weights 5..19 is said as a certificate chain;
 studies/CARRIED_READ_STUDY.md §7.17).*
@@ -83,7 +87,8 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   0..24, ``min-distance``, ``corrects``, ``outcome`` at weights 0..3,
   21..24 and odd weights 5..19, ``probability`` at rates 0 and 1,
   ``always-right`` at a rate in [0, 1], ``closure`` for AND and OR,
-  ``perfect`` at 23 and 24, and ``kissing``.  The other substrate facts stay
+  ``perfect`` at 23 and 24, ``confidence`` at rate 1/2 for distances 0..3,
+  and ``kissing``.  The other substrate facts stay
   unsaid.  A plan the machine disagrees with is to be
   refused as ``MACHINE_DRIFT``.
 * **A field answer as one read.**  A ``field`` answer whose value is a
@@ -318,8 +323,8 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
 def _substrate_chain(planned, o) -> Optional[object]:
     """One certificate step for a substrate fact the machine can compute
     from the Golay census or plain arithmetic; ``None`` for a fact outside
-    the said slice (Phases 364, 365, 367, 368, 369, 370, 371, 372 and
-    373)."""
+    the said slice (Phases 364, 365, 367, 368, 369, 370, 371, 372, 373 and
+    374)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
@@ -382,6 +387,18 @@ def _substrate_chain(planned, o) -> Optional[object]:
             return None
         detail = {"kind": "substrate", "fact": key,
                   "args": (str(which), rate.numerator, rate.denominator)}
+    elif key == "confidence":
+        if len(rest) != 2:
+            return None
+        try:
+            dist = int(str(rest[0]))
+            rate = Fraction(rest[1])
+        except (TypeError, ValueError, ZeroDivisionError):
+            return None
+        if not 0 <= dist <= 3 or rate != Fraction(1, 2):
+            return None
+        detail = {"kind": "substrate", "fact": key,
+                  "args": (dist, rate.numerator, rate.denominator)}
     elif key == "always-right":
         if len(rest) != 1:
             return None

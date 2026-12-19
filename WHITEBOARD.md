@@ -1,6 +1,57 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `confidence` substrate fact at rate 1/2 for distances 0..3 as GLM-BAT (19 December 2026, Phase 374)
+
+**The line.** After reviewing and pushing Phase 373 (`420f7318`), take the
+next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4,
+`STATUS.md` §2.1 item 2): the `confidence` substrate fact at rate 1/2 for
+distances 0..3 was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.18 declares the
+rule (at rate 1/2 every one of the 4096 codewords is equally likely, so the
+chance the decoded codeword is the sent codeword is 1/4096 for distances
+0..3), the six questions, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says `confidence` at rate
+1/2 for distances 0..3; `reasoning/carried_read.py` checks the census count
+and minimum weight, checks the distance against the radius and writes
+`1/%YNALL%`; `tests/test_typed_confidence.py` adds 5 tests;
+`CARRIED_READ_STUDY.md` §7.4 and §7.18, `STATUS.md`, `WORK.yaml` and the
+tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions
+admitted with one certificate step computed and no carried step; value
+`1/4096` for all six; each program 131,014 machine steps, largest 131,014
+and all six sum to 786,084; every last-step lie refused at step 1; gate on
+and off identical for all 6; the five outside-slice questions (covering
+radius, closure xor, probability at 1/10, an outcome of 20 errors and
+confidence at distance 1 and rate 1/10) return no chain; two facts in one
+program use one `CALL :GOLAY` at 131,025 steps. `test_typed_confidence.py`
+5 passed in 130.81 s.
+
+**Review of Phase 374.** Fresh-eyes review found no functional gap in the
+rule, the six questions or the generated program: the machine checks the
+census count 4096 and the minimum weight 8, checks the distance against the
+radius and writes `1/%YNALL%`; at rate 1/2 all 4096 codewords are equally
+likely, so the value is independent of the distance. The generated program
+had one redundant lower-bound line (`IF %XK% LSS 0`), already refused by the
+chain builder; it is removed, so each program falls from 131,014 to 131,013
+steps, largest 131,013, all six sum to 786,078 and C2 is 131,023, with all
+marks still met. The 5 tests pass; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; confidence at
+other rates and distances, the other substrate facts (covering radius,
+outcome for the even weights 4..20, probability for rates between 0 and 1,
+unique-fraction, closure xor, descent), factorise above 10^9 and the plan
+search stay unsaid; the stored step-count readings wait on the owner's
+release.
+
+**Up next.** The `unique-fraction` substrate fact (answer 2325/4096): the
+next round will declare the slice and the rule before code. The other
+substrate facts, factorise above 10^9 and the plan search stay unsaid.
+
 ## No round in flight — the `outcome` substrate fact for the odd weights 5..19 as GLM-BAT (19 December 2026, Phase 373)
 
 **The line.** After reviewing and pushing Phase 372 (`912443de`), take the
