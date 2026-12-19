@@ -1,6 +1,60 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `outcome` substrate fact for the odd weights 5..19 as GLM-BAT (19 December 2026, Phase 373)
+
+**The line.** After reviewing and pushing Phase 372 (`912443de`), take the
+next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4,
+`STATUS.md` §2.1 item 2): the `outcome` substrate fact for the odd weights
+5..19 was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.17 declares the
+rule (the codewords have even weight 0, 8, 12, 16 or 24; the 4096 disjoint
+radius-3 balls hold 4096 * (24 + 2024) = 2^23 odd words, which is every odd
+word; so every odd word has a unique nearest codeword at distance 1 or 3,
+and an odd error of weight 5..19 is wrong), the eight questions, and the
+marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says `outcome` for the odd
+weights 5..19 (and 0..3 and 21..24); `reasoning/carried_read.py` checks the
+census weight counts and their sum, counts the odd words in a radius-3 ball,
+checks the product is 2^23 and writes `wrong`;
+`tests/test_typed_outcome_odd.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4
+and §7.17, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 8 declared questions
+admitted with one certificate step computed and no carried step; value
+`wrong` for every odd weight from 5 to 19; each program 143,459 machine
+steps, largest 143,459 and all eight sum to 1,147,672; every last-step lie
+refused at step 1; gate on and off identical for all 8; the four
+outside-slice questions (covering radius, closure xor, probability at 1/10
+and an outcome of 20 errors) return no chain; two facts in one program use
+one `CALL :GOLAY` at 143,627 steps. `test_typed_outcome_odd.py` 5 passed in
+183.09 s.
+
+**Review of Phase 373.** Fresh-eyes review found no functional gap in the
+rule, the eight questions or the generated program: the census checks the
+weight counts and their sum, the rule counts the two odd binomial terms,
+checks the product is 2^23 and the minimum weight 8 gives disjoint balls.
+The `carried_read` module docstring named the computed facts only through
+Phase 372; it now names `outcome` for the odd weights 5..19 through Phase
+373. No generated program line changes. The counts stay each program
+143,459 steps, largest 143,459, all eight sum 1,147,672 and C2 143,627,
+with all marks still met. The 5 tests pass; the commit is amended and
+pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; the outcomes
+for the even weights 4..20, the remaining substrate facts (covering radius,
+probability for rates between 0 and 1, confidence, unique-fraction, closure
+xor, descent), factorise above 10^9 and the plan search stay unsaid; the
+stored step-count readings wait on the owner's release.
+
+**Up next.** The `confidence` substrate fact at rate 1/2 for distances 0..3
+(answer 1/4096): the next round will declare the slice and the rule before
+code. The other substrate facts, factorise above 10^9 and the plan search
+stay unsaid.
+
 ## No round in flight — the `closure` substrate fact for AND and OR as GLM-BAT (19 December 2026, Phase 372)
 
 **The line.** After reviewing and pushing Phase 371 (`0c91b718`), take the

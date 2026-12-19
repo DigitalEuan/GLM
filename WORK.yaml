@@ -687,6 +687,26 @@
 # confirmed reading's 55.65% at 9.90% -- the stored measurements are untouched, and the census and
 # full retake stay locked).
 
+# Also 19 December 2026 (Phase 373 review: the local Phase 373 commit is
+# reviewed before its push; no functional gap was found and no generated
+# program line changes; the `carried_read` module summary now names Phases
+# 369 to 373; the counts stay each program 143,459 steps, largest 143,459,
+# all eight sum 1,147,672 and C2 143,627 with all marks still met; the 5
+# tests pass and the commit is amended and pushed; no held check, stored
+# retake or Lean verification is claimed).
+
+# Also 19 December 2026 (Phase 373: the `outcome` substrate fact for the odd
+# weights 5..19 is said as GLM-BAT on the `machine-reading` line in
+# `CARRIED_READ_STUDY.md` §7.17, with marks T1-T4, C1, C2 and P1 declared
+# before code and run; 8 questions are admitted with one certificate step
+# computed and no carried step, value wrong, each program 143,459 steps,
+# largest 143,459 and all eight sum to 1,147,672, a lie at the last step
+# refused at step 1, no answer moving with the gate on and off, covering
+# radius, closure xor, probability at 1/10 and an outcome of 20 errors still
+# returning no chain, and two facts in one program walking the census once at
+# 143,627 steps; every odd weight from 5 to 19 is said, the even weights 4..20
+# stay unsaid; no stored reading was retaken).
+
 # Also 19 December 2026 (Phase 372 review: the local Phase 372 commit is
 # reviewed before its push; no functional gap was found and no generated
 # program line changes; the `carried_read` module summary now names Phases
@@ -897,15 +917,15 @@
 # reading was retaken).
 
 schema: glm-work/v1
-last_altered: 19 December 2026  # Phase 372: the closure substrate fact for AND and OR said as GLM-BAT
+last_altered: 19 December 2026  # Phase 373: the outcome substrate fact for the odd weights 5..19 said as GLM-BAT
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: machine-reading
-  phase: 372
-  focus: "Say the `closure` substrate fact for AND and OR as GLM-BAT on the `machine-reading` line: declare the rule, the 4 questions and marks T1-T4, C1, C2 and P1 before code in `CARRIED_READ_STUDY.md` §7.16, count the AND and OR bits of generator rows 0 and 1 from the parity block, check them against the Golay census (minimum weight 8; weight-14 count zero), admit all 4 questions with one certificate step computed and no carried step, refuse a last-step lie at its step, leave the answers unchanged with the gate on and off, keep covering radius, closure xor, probability at 1/10 and an outcome of 20 errors unsaid, and walk the census once for two facts."
-  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: up next is the `outcome` substrate fact for the odd weights 5..19 (all wrong), which needs the covering-radius step before code; the remaining substrate facts (covering radius, outcome for 4..20, probability for rates between 0 and 1, confidence, unique-fraction, closure xor, descent), factorise above 10^9 and the plan search stay unsaid; the `llvq` citation and the stored step-count readings wait on the owner's release."
+  phase: 373
+  focus: "Say the `outcome` substrate fact for the odd weights 5..19 as GLM-BAT on the `machine-reading` line: declare the rule, the 8 questions and marks T1-T4, C1, C2 and P1 before code in `CARRIED_READ_STUDY.md` §7.17, check the census weight counts 8, 12, 16 and 24 sum to 4096 codewords, count the odd words in a radius-3 ball and check the product is 2^23, admit all 8 questions with one certificate step computed and no carried step, refuse a last-step lie at its step, leave the answers unchanged with the gate on and off, keep covering radius, closure xor, probability at 1/10 and an outcome of 20 errors unsaid, and walk the census once for two facts."
+  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: up next is the `confidence` substrate fact at rate 1/2 for distances 0..3 (answer 1/4096); the remaining substrate facts (covering radius, outcome for the even weights 4..20, probability for rates between 0 and 1, confidence, unique-fraction, closure xor, descent), factorise above 10^9 and the plan search stay unsaid; the `llvq` citation and the stored step-count readings wait on the owner's release."
   files:
     - WORK.yaml
     - STATUS.md
@@ -913,10 +933,10 @@ active_task:
     - studies/CARRIED_READ_STUDY.md
     - src/glm_universal/reasoning/typed_ladder.py
     - src/glm_universal/reasoning/carried_read.py
-    - src/glm_universal/tests/test_typed_closure.py
+    - src/glm_universal/tests/test_typed_outcome_odd.py
     - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_typed_closure.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_typed_outcome_odd.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
     - "git diff --check"
@@ -1068,8 +1088,8 @@ items:
     section: "2.1"
     stage: ready
     studies: [MACHINE_READING_STUDY, TOOL_MACHINE_STUDY, FOLD_MACHINE_STUDY, CARRIED_READ_STUDY, LEECH_SHELLS_STUDY, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY, CONVERSATION_LICENSING_STUDY, NL_COMPOSITION_STUDY, PROSE_DEFINITIONS_STUDY, LANGUAGE_SOURCES_STUDY, PROSE_SHAPES_STUDY, PROSE_CODEBLOCKS_STUDY, PROSE_PARAGRAPHS_STUDY, YAML_GRAMMAR_STUDY, SCHOOL_PHRASES_STUDY, INDEFINITE_INTEGRAL_STUDY, YAML_NODES_STUDY, YAML_TAGS_STUDY]
-    read: "MACHINE_READING_STUDY.md §3-§4; TOOL_MACHINE_STUDY.md §7.4; FOLD_MACHINE_STUDY.md §7.4, §7.7; CARRIED_READ_STUDY.md §7.4, §7.6, §7.7, §7.8, §7.9, §7.10, §7.11, §7.12, §7.13, §7.14, §7.15, §7.16; LEECH_SHELLS_STUDY.md §7.3; LEECH_SHELL_COUNT_STUDY.md §7.3; YAML_NODES_STUDY.md §1-§4; YAML_TAGS_STUDY.md §1-§4"
-    next: "Phase 372 said the `closure` substrate fact for AND and OR as GLM-BAT (19 December 2026, CARRIED_READ_STUDY.md §7.16): 4 questions are admitted with one certificate step computed and no carried step, value not always, AND programs 131,018 steps each, OR programs 131,024 steps each, largest 131,024 and all four sum to 524,084, a lie at the last step refused at step 1, the gate on and off leaves all four answers unchanged, covering radius, closure xor, probability at 1/10 and an outcome of 20 errors still return no chain, and two facts in one program walk the census once at 135,135 steps; 5 focused tests pass in 93.61 s; review fixed the module summary with no program change; closure xor stays unsaid; up next is `outcome` for the odd weights 5..19. Earlier, Phase 371 said the `outcome` substrate fact at weights 21..24 as GLM-BAT (19 December 2026, CARRIED_READ_STUDY.md §7.15): 5 questions are admitted with one certificate step computed and no carried step, value wrong, each program 135,107 steps, largest 135,107 and all five sum to 675,535, a lie at the last step refused at step 1, the gate on and off leaves all five answers unchanged, covering radius, closure xor, probability at 1/10 and an outcome of 20 errors still return no chain, and two facts in one program walk the census once at 135,114 steps; 5 focused tests pass in 112.47 s; review removed three redundant program lines. Earlier, Phase 370 said the `probability` substrate fact at rates 0 and 1 as GLM-BAT (§7.14): 5 questions admitted, values 1, 0, 0, 1 and 0, rate-0 programs 6 steps each, rate-1 programs 131,010 steps each, largest 131,010 and all five sum to 393,042, C2 131,017; review merged the two rate checks into one check with no program change. The remaining substrate facts (covering radius, outcome for 4..20, probability for rates between 0 and 1, confidence, unique-fraction, closure xor, descent), factorise above 10^9 and the plan search stay unsaid; the `llvq` citation and stored step-count readings wait; no stored reading was retaken."
+    read: "MACHINE_READING_STUDY.md §3-§4; TOOL_MACHINE_STUDY.md §7.4; FOLD_MACHINE_STUDY.md §7.4, §7.7; CARRIED_READ_STUDY.md §7.4, §7.6, §7.7, §7.8, §7.9, §7.10, §7.11, §7.12, §7.13, §7.14, §7.15, §7.16, §7.17; LEECH_SHELLS_STUDY.md §7.3; LEECH_SHELL_COUNT_STUDY.md §7.3; YAML_NODES_STUDY.md §1-§4; YAML_TAGS_STUDY.md §1-§4"
+    next: "Phase 373 said the `outcome` substrate fact for the odd weights 5..19 as GLM-BAT (19 December 2026, CARRIED_READ_STUDY.md §7.17): 8 questions are admitted with one certificate step computed and no carried step, value wrong, each program 143,459 steps, largest 143,459 and all eight sum to 1,147,672, a lie at the last step refused at step 1, the gate on and off leaves all eight answers unchanged, covering radius, closure xor, probability at 1/10 and an outcome of 20 errors still return no chain, and two facts in one program walk the census once at 143,627 steps; 5 focused tests pass in 183.09 s; up next is `confidence` at rate 1/2 for distances 0..3. Earlier, Phase 372 said the `closure` substrate fact for AND and OR as GLM-BAT (19 December 2026, CARRIED_READ_STUDY.md §7.16): 4 questions are admitted with one certificate step computed and no carried step, value not always, AND programs 131,018 steps each, OR programs 131,024 steps each, largest 131,024 and all four sum to 524,084, a lie at the last step refused at step 1, the gate on and off leaves all four answers unchanged, covering radius, closure xor, probability at 1/10 and an outcome of 20 errors still return no chain, and two facts in one program walk the census once at 135,135 steps; 5 focused tests pass in 93.61 s; review fixed the module summary with no program change; closure xor stays unsaid; up next is `outcome` for the odd weights 5..19. Earlier, Phase 371 said the `outcome` substrate fact at weights 21..24 as GLM-BAT (19 December 2026, CARRIED_READ_STUDY.md §7.15): 5 questions are admitted with one certificate step computed and no carried step, value wrong, each program 135,107 steps, largest 135,107 and all five sum to 675,535, a lie at the last step refused at step 1, the gate on and off leaves all five answers unchanged, covering radius, closure xor, probability at 1/10 and an outcome of 20 errors still return no chain, and two facts in one program walk the census once at 135,114 steps; 5 focused tests pass in 112.47 s; review removed three redundant program lines. Earlier, Phase 370 said the `probability` substrate fact at rates 0 and 1 as GLM-BAT (§7.14): 5 questions admitted, values 1, 0, 0, 1 and 0, rate-0 programs 6 steps each, rate-1 programs 131,010 steps each, largest 131,010 and all five sum to 393,042, C2 131,017; review merged the two rate checks into one check with no program change. The remaining substrate facts (covering radius, outcome for the even weights 4..20, probability for rates between 0 and 1, confidence, unique-fraction, closure xor, descent), factorise above 10^9 and the plan search stay unsaid; the `llvq` citation and stored step-count readings wait; no stored reading was retaken."
 
   - id: corpus-fine
     marker: "3"

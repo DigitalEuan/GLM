@@ -31,7 +31,8 @@ Phase 151 carried every value that came from outside the machine.  Here:
   rate and the census -- no flips at 0, a weight-4 tie between 0 and 1, and
   the weight-24 codeword at 1; Phase 369: ``outcome`` for 0..3 errors;
   Phase 370: ``probability`` at rates 0 and 1; Phase 371: ``outcome`` at
-  weights 21..24; Phase 372: ``closure`` for AND and OR)
+  weights 21..24; Phase 372: ``closure`` for AND and OR; Phase 373:
+  ``outcome`` for the odd weights 5..19)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -48,6 +49,15 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 373, review: the ``outcome``
+substrate fact for the odd error weights 5..19 is computed from the weight
+counts and the odd words in a radius-3 ball; the module summary now names
+Phases 369 to 373; studies/CARRIED_READ_STUDY.md §7.17).*
+
+*Last altered 19 December 2026 (Phase 373: the ``outcome`` substrate fact
+is computed for the odd error weights 5..19 from the weight counts and the
+odd words in a radius-3 ball; studies/CARRIED_READ_STUDY.md §7.17).*
 
 *Last altered 19 December 2026 (Phase 372, review: the ``closure``
 substrate fact for AND and OR is computed from generator rows 0 and 1 and
@@ -490,6 +500,39 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                     "IF %YNALL% NEQ 4096 EXIT /B 2",
                     "IF %YNMIN% NEQ 8 EXIT /B 2",
                     "IF %YNW24% NEQ 1 EXIT /B 2",
+                    f"SET S{k}=wrong"]
+                return "verdict"
+            if 5 <= weight <= 19 and weight % 2 == 1:
+                itop, idone = b.label("ODDI"), b.label("ODDID")
+                jtop, jdone = b.label("ODDJ"), b.label("ODDJD")
+                ptop, pdone = b.label("ODDP"), b.label("ODDPD")
+                b.lines += [
+                    "REM odd errors: the 4096 even codewords have disjoint "
+                    "radius-3 balls holding 2^23 odd words",
+                    tm.census_lines_for(b, minimum=True, twelve=True,
+                                        sixteen=True, weight=24),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    "IF %YN8% NEQ 759 EXIT /B 2",
+                    "IF %YN12% NEQ 2576 EXIT /B 2",
+                    "IF %YN16% NEQ 759 EXIT /B 2",
+                    "IF %YNW24% NEQ 1 EXIT /B 2",
+                    "SET /A XC=1+YN8+YN12+YN16+YNW24",
+                    "IF %XC% NEQ %YNALL% EXIT /B 2",
+                    "SET /A XN=24", "SET /A XO=0", "SET /A XI=1",
+                    f":{itop}", f"IF %XI% GTR 3 GOTO {idone}",
+                    "SET /A XT=1", "SET /A XJ=0",
+                    f":{jtop}", f"IF %XJ% GEQ %XI% GOTO {jdone}",
+                    "SET /A XT=XT*(XN-XJ)/(XJ+1)",
+                    "SET /A XJ=XJ+1", f"GOTO {jtop}", f":{jdone}",
+                    "SET /A XQ=XI-(XI/2)*2",
+                    "IF %XQ% EQU 1 SET /A XO=XO+XT",
+                    "SET /A XI=XI+1", f"GOTO {itop}", f":{idone}",
+                    "SET /A XL=YNALL*XO", "SET /A XR=1",
+                    "SET /A XD=XN-1", "SET /A XI=0",
+                    f":{ptop}", f"IF %XI% GEQ %XD% GOTO {pdone}",
+                    "SET /A XR=XR*2", "SET /A XI=XI+1", f"GOTO {ptop}",
+                    f":{pdone}", "IF %XL% NEQ %XR% EXIT /B 2",
                     f"SET S{k}=wrong"]
                 return "verdict"
             raise Unsaid("an outcome weight the machine does not compute")
