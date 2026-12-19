@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 374 pre-registration: §7.18 declares the `confidence` substrate fact at rate 1/2 for distances 0..3 as GLM-BAT before code -- one certificate step computed from the Golay census and plain arithmetic, six declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
+
 *Last altered 19 December 2026 (Phase 373 review: no functional gap and no generated program change; the `carried_read` module summary now names Phases 369 to 373; the counts stay each program 143,459 steps, largest 143,459, all eight sum 1,147,672 and C2 143,627 with all marks still met; the 5 tests pass and the commit is amended and pushed).*
 
 *Last altered 19 December 2026 (Phase 373: the `outcome` substrate fact for the odd weights 5..19 is said as GLM-BAT in §7.17 -- 8 declared questions admitted with one certificate step computed and no carried step, value wrong, each program 143,459 machine steps, largest 143,459 and all eight sum to 1,147,672, a last-step lie refused at step 1, the gate on and off leaves all eight answers unchanged, covering radius, closure xor, probability at 1/10 and an outcome of 20 errors still return no chain, and two facts in one program walk the census once at 143,627 steps; 5 focused tests pass in 183.09 s; no stored reading retaken and no Lean verification claimed).*
@@ -1373,3 +1375,71 @@ and 1, confidence, unique-fraction, closure xor, descent), factorise above
 written or retaken; no Lean verification is claimed.
 
 *Last altered 19 December 2026 (Phase 373 review).*
+
+### 7.18 The ``confidence`` substrate fact at rate 1/2 for distances 0..3, said as GLM-BAT (Phase 374)
+
+**What is said now (pre-registered before code).** One slice of the
+``confidence`` substrate fact is read as a chain and run by the batch
+machine in its reading mode (``reasoning/typed_ladder.py``): a Golay
+decoding at distance 0, 1, 2 or 3 is right with probability 1/4096 at
+bit-flip rate 1/2. The other rates and distances stay unsaid, as do the
+other substrate facts outside their said slices.
+
+**The rule, worked out from the definition.** A 24-bit word decoded at
+distance d is the sent codeword with probability ``p^d q^(24-d)`` over the
+sum of ``p^w q^(24-w)`` over the words of its coset (``reasoning/law_absorption.py``,
+:func:`confidence`). At rate ``p = 1/2`` every error word of 24 bits has the
+same probability ``(1/2)^24``, and for a fixed received word each of the
+4096 codewords gives one distinct error word. So all 4096 codewords are
+equally likely, the decoded codeword is one of them, and the probability
+that it is the sent codeword is ``1/4096`` for every distance 0..3. The
+machine walks the Golay census, checks ``YNALL = 4096`` and ``YNMIN = 8``,
+computes the unique-decoding radius ``(YNMIN-1)/2 = 3``, checks that the
+distance is in 0..3, and writes ``1/YNALL = 1/4096``. It does not copy the
+planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (``1/4096``) as
+  its claim and ``kind = substrate``, ``fact = confidence``, ``args = (d, 1,
+  2)`` with the distance d an integer 0..3 and the rate 1/2 as numerator 1
+  and denominator 2.
+* ``_substrate_chain`` accepts ``confidence`` with two arguments when the
+  distance is an integer 0..3 and the rate is exactly 1/2, and returns
+  ``None`` for any other distance or rate; the other facts outside the
+  slice still return ``None``.
+* The machine checks the census count and the minimum weight, checks the
+  distance against the radius, and writes ``1/%YNALL%``. A wrong claim
+  gives a drift at that step; the gate refuses it. The chain builder
+  already rejects any distance or rate outside the slice.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census already
+  has the optional ``minimum`` counter, so no new counter is needed.
+
+**The declared six questions.** ``how likely is a golay decoding at
+distance 0 to be right at a bit-flip rate of 1/2``, ``how likely is a golay
+decoding at distance 1 to be right at a bit-flip rate of 1/2``, ``how sure
+is a golay decoding at distance 2 at a bit-flip rate of 1/2``, ``how sure
+is a golay decoding at distance 3 to be right at a bit-flip rate of 1/2``,
+``how confident is a golay decoding at distance 0 at a bit-flip rate of
+1/2`` and ``how confident is a golay decoding at distance 1 to be right at
+a bit-flip rate of 1/2``. Each answers ``1/4096``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | to be read |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value: 1/4096 | to be read |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be read |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be read |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10 return ``None`` from ``plan_chain`` and ``plan_check`` | to be read |
+| **C2** | two said facts in one program walk the census once (control) | ``confidence`` at distance 0 and ``confidence`` at distance 3 in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values 1/4096 | to be read |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be read |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the question shapes, the
+planner's value ``1/4096`` for distances 0..3 at rate 1/2, and that other
+rates (1/10, 1/4) and distance 4 stay outside the slice. No GLM-BAT program
+was run before this declaration.
+
+*Last altered 19 December 2026 (Phase 374 pre-registration).*
