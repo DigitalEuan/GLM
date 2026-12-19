@@ -1,6 +1,52 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `always-right` substrate fact as GLM-BAT (19 December 2026, Phase 368)
+
+**The line.** After reviewing and pushing Phase 367 (`6ff6a1b0`), take the
+next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4,
+`STATUS.md` §2.1 item 2): the `always-right` substrate fact was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.12 declares the
+rule (no census at rate 0, the weight-4 tie witness between 0 and 1, the
+weight-24 codeword at rate 1), the five questions, and the marks T1-T4, C1,
+C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says `always-right` with its
+exact rate; `reasoning/carried_read.py` computes the answer from the rate and
+the existing Golay census counters (`minimum`, `near4`, `weight=24`);
+`tests/test_typed_always_right.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4
+and §7.12, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 5 declared questions
+admitted with one certificate step computed and no carried step; values False
+for 1/10, 3/100, 1 percent and 1 and True for 0; the three rates strictly
+between 0 and 1 cost 143,302 machine steps each, rate 1 costs 131,015 and
+rate 0 costs 11; largest 143,302 and all five sum to 560,932; every last-step
+lie refused at step 1; gate on and off identical for all 5; the three
+outside-slice questions return no chain; two facts in one program use one
+`CALL :GOLAY` at 143,309 steps. `test_typed_always_right.py` 5 passed in
+100.89 s.
+
+**Review of Phase 368.** Fresh-eyes review found no functional gap in the rule
+or the five questions. It removed five redundant rate-bound program lines
+(the rule already checks them), so the rate-0 program falls from 11 to 6
+steps and the other programs by 5. The re-read counts are 143,297 for each
+rate strictly between 0 and 1, 131,010 for rate 1, largest 143,297 and sum
+560,907, C2 143,304, with all marks still met. The 5 tests pass; the commit
+is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; the remaining
+substrate facts (covering radius, outcome, probability, confidence,
+unique-fraction, closure, descent), factorise above 10^9 and the plan search
+stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Next.** The `machine-reading` row stays ready: the remaining substrate facts
+(covering radius, outcome, probability, confidence, unique-fraction, closure,
+descent), factorise above 10^9 and the plan search stay unsaid; the `llvq`
+citation and stored step-count readings wait on the owner's release.
+
 ## No round in flight — the `corrects` substrate fact as GLM-BAT (19 December 2026, Phase 367)
 
 **The line.** After reviewing and pushing Phase 366 (`76461671`), take the

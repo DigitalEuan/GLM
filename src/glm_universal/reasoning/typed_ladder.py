@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 19 December 2026 (Phase 368: the ``always-right`` substrate
+fact is said as a certificate chain from the rate and the Golay census;
+studies/CARRIED_READ_STUDY.md §7.12).*
+
 *Last altered 19 December 2026 (Phase 367: the ``corrects`` substrate fact is
 said as a certificate chain -- the least nonzero weight and a weight-4 tie
 witness; studies/CARRIED_READ_STUDY.md §7.11).*
@@ -55,8 +59,9 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   A declared slice of the ``substrate`` facts is said as one ``certificate``
   step whose machine rule computes the value from the Golay census or plain
   arithmetic: ``codewords``, ``rate``, ``weight-count`` at any weight
-  0..24, ``min-distance``, ``corrects``, ``perfect`` at 23 and 24, and
-  ``kissing``.  The other substrate facts stay unsaid.  A plan the machine disagrees with is to be
+  0..24, ``min-distance``, ``corrects``, ``always-right`` at a rate in
+  [0, 1], ``perfect`` at 23 and 24, and ``kissing``.  The other substrate
+  facts stay unsaid.  A plan the machine disagrees with is to be
   refused as ``MACHINE_DRIFT``.
 * **A field answer as one read.**  A ``field`` answer whose value is a
   scalar of a register table is one register read (:func:`field_check`);
@@ -290,7 +295,7 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
 def _substrate_chain(planned, o) -> Optional[object]:
     """One certificate step for a substrate fact the machine can compute
     from the Golay census or plain arithmetic; ``None`` for a fact outside
-    the said slice (Phases 364 and 365)."""
+    the said slice (Phases 364, 365, 367 and 368)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
@@ -321,6 +326,17 @@ def _substrate_chain(planned, o) -> Optional[object]:
         if length not in (23, 24):
             return None
         detail = {"kind": "substrate", "fact": key, "args": (length,)}
+    elif key == "always-right":
+        if len(rest) != 1:
+            return None
+        try:
+            rate = Fraction(rest[0])
+        except (TypeError, ValueError, ZeroDivisionError):
+            return None
+        if not 0 <= rate <= 1:
+            return None
+        detail = {"kind": "substrate", "fact": key,
+                  "args": (rate.numerator, rate.denominator)}
     else:
         return None
     value = str(o.value)

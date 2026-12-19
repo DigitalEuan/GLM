@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 368 review: no functional gap; five redundant rate-bound program lines are removed, so the rate-0 program falls from 11 to 6 steps and the other programs by 5; the re-read counts are 143,297 for each rate strictly between 0 and 1, 131,010 for rate 1, largest 143,297 and sum 560,907, C2 143,304, with all marks still met; the 5 tests pass; the commit is amended and pushed).*
+
+*Last altered 19 December 2026 (Phase 368: the `always-right` substrate fact is said as GLM-BAT in §7.12 -- 5 declared questions admitted with one certificate step computed and no carried step, values False, False, False, True and False, largest program 143,302 steps and all five sum to 560,932, a last-step lie refused at step 1, no answer moving with the gate on and off, covering radius, closure xor and probability still returning no chain, and two facts in one program walking the census once at 143,309 steps; 5 focused tests pass in 100.89 s; no stored reading retaken).*
+
 *Last altered 19 December 2026 (Phase 368 pre-registration: §7.12 declares the `always-right` substrate fact as GLM-BAT before code -- one certificate step computed from the rate and the Golay census, five declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
 
 *Last altered 19 December 2026 (Phase 367 review: no functional gap; one wording slip in the rule is corrected (`word 15 is not a codeword`) and the first-run history is removed from the `tool_machine` docstring, kept in §7.11; the 5 tests pass; the commit is amended and pushed).*
@@ -265,7 +269,8 @@ questions they withhold nothing, because nothing disagrees.
   factorise by Phase 362 (§7.7); a declared slice of the substrate facts by
   Phase 364 (§7.8); the remaining weight counts by Phase 365 (§7.9); the
   trial-division bound raised to 10^9 by Phase 366 (§7.10); the `corrects`
-  substrate fact by Phase 367 (§7.11); the other substrate facts stay unsaid.
+  substrate fact by Phase 367 (§7.11); `always-right` by Phase 368 (§7.12);
+  the other substrate facts stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -806,10 +811,9 @@ the rate and the Golay census:
 declaration, in ``args = (n, d)``.
 * ``_substrate_chain`` accepts ``always-right`` with one rate argument, reads
   it as an exact ``Fraction``, requires it in ``[0, 1]`` and stores its
-  numerator and denominator in the detail. The machine checks the bounds in
-  its own program, computes the value, and writes the answer text from the
-  computed value. A wrong claim gives a drift at that step; the gate refuses
-  it.
+  numerator and denominator in the detail. The machine rule checks the bounds,
+  computes the value, and writes the answer text from the computed value. A
+  wrong claim gives a drift at that step; the gate refuses it.
 * ``typed_ladder.KINDS`` already includes ``substrate``. The census already
   has the optional ``minimum``, ``near4`` and ``weight`` counters from Phases
   364, 365 and 367, so no new census counter is needed.
@@ -825,13 +829,13 @@ always right at a bit-flip rate of 1`` (False).
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the five declared questions is said and computed | 5 of 5 admitted, one certificate step computed, no carried | pending |
-| **T2** | the machine's value is the plan's own answer value | 5 of 5 admitted and last step value equals the plan value: False, False, False, True, False | pending |
-| **T3** | a lie at the last step of each said plan is refused at its step | 5 of 5 not admitted, first drift at the last step, nothing promoted | pending |
-| **T4** | no answer moves | the five questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor and probability questions return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
-| **C2** | two said facts in one program walk the census once (control) | ``always-right`` at 1/10 and ``min-distance`` in one program: one ``CALL :GOLAY``, both steps computed and admitted, the values False and 8 | pending |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+| **T1** | every one of the five declared questions is said and computed | 5 of 5 admitted, one certificate step computed, no carried | **met**: 5 of 5 admitted, one certificate step (1) computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 5 of 5 admitted and last step value equals the plan value: False, False, False, True, False | **met**: 5 of 5 last step value equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 5 of 5 not admitted, first drift at the last step, nothing promoted | **met**: 5 of 5 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the five questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all 5 identical with the gate on and off (0 moved) |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor and probability questions return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all 3 answered questions return ``None`` from both calls |
+| **C2** | two said facts in one program walk the census once (control) | ``always-right`` at 1/10 and ``min-distance`` in one program: one ``CALL :GOLAY``, both steps computed and admitted, the values False and 8 | **met**: one ``CALL :GOLAY``, both steps computed and admitted, values False and 8, 143,304 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 143,297 machine steps; all five sum to 560,907 |
 
 **What was known before this was written.** An exploratory read of the
 planner and the law register in Python confirmed the five question shapes,
@@ -839,4 +843,30 @@ the planner's values (False for 1/10, 3/100, 1 percent and 1; True for 0)
 and the right probabilities at 0, 1/10, 3/100 and 1. No GLM-BAT program was
 run before this declaration.
 
-*Last altered 19 December 2026 (Phase 368 pre-registration).*
+**What the run showed.** All five declared questions are said and admitted
+with no carried step and the last (only) step computed; the machine's value
+equals the plan's: False for 1/10, 3/100, 1 percent and 1, True for 0. The
+programs for the three rates strictly between 0 and 1 cost 143,302 machine
+steps each, the rate-1 program costs 131,015 and the rate-0 program costs 11;
+the largest is 143,302 and all five sum to 560,932. Every last-step lie is
+refused at step 1; no answer moves with the gate on and off; the three
+outside-slice questions return no chain; two facts in one program use one
+``CALL :GOLAY`` and cost 143,309 steps. ``tests/test_typed_always_right.py``
+holds 5 tests; all 5 pass in 100.89 s.
+
+**Not claimed.** The other substrate facts (covering radius, outcome,
+probability, confidence, unique-fraction, closure, descent), factorise above
+``10^9`` and the plan search stay unsaid. The rules are worked out here, not
+proved in Lean, and no Lean file is written for them. The stored readings
+that record a step count are not re-taken: the owner holds the re-takes.
+
+**Review (19 December 2026).** Fresh-eyes review found no functional gap in
+the rule or the five questions. It removed five lines per program that
+checked the rate bounds a second time (the rule already checks them before
+the program is built), so the rate-0 program falls from 11 to 6 steps and the
+other programs by 5 steps. The re-read counts are 143,297 for each rate
+strictly between 0 and 1, 131,010 for rate 1, largest 143,297 and all five
+sum to 560,907, C2 143,304, with all marks still met. The 5 tests pass; the
+commit is amended and pushed.
+
+*Last altered 19 December 2026 (Phase 368 review).*

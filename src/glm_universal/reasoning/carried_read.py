@@ -27,7 +27,9 @@ Phase 151 carried every value that came from outside the machine.  Here:
   declared slice of the substrate facts is computed from the Golay census
   and plain arithmetic; Phase 365: every codeword weight 0..24 is counted;
   Phase 367: ``corrects`` is computed from the least nonzero codeword weight
-  and a weight-4 tie witness)
+  and a weight-4 tie witness; Phase 368: ``always-right`` is computed from the
+  rate and the census -- no flips at 0, a weight-4 tie between 0 and 1, and
+  the weight-24 codeword at 1)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -44,6 +46,11 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 368, review: the ``always-right``
+substrate fact is computed from the rate and the Golay census, and the
+redundant rate-bound lines are removed from the generated program;
+studies/CARRIED_READ_STUDY.md §7.12).*
 
 *Last altered 19 December 2026 (Phase 367: the ``corrects`` substrate fact is
 computed from the Golay census -- the least nonzero weight and the weight-4
@@ -432,6 +439,41 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 "IF %YND4% NEQ 6 EXIT /B 2",
                 "SET /A XT=(YNMIN-1)/2",
                 f"SET S{k}=%XT%"]
+            return "verdict"
+        if fact == "always-right":
+            if len(args) != 2:
+                raise Unsaid("an always-right rate without a numerator and "
+                             "denominator")
+            try:
+                num, den = int(str(args[0])), int(str(args[1]))
+            except ValueError:
+                raise Unsaid("an always-right rate that is not a pair of "
+                             "numbers") from None
+            if den <= 0 or num < 0 or num > den:
+                raise Unsaid("an always-right rate outside [0, 1]")
+            if num == 0:
+                b.lines += [
+                    "REM no bit flips: the error is the zero word and "
+                    "decoding is right",
+                    f"SET S{k}=True"]
+                return "verdict"
+            if num == den:
+                b.lines += [
+                    "REM at rate 1 every bit flips: the all-ones error is a "
+                    "codeword, so decoding returns the wrong codeword",
+                    tm.census_lines_for(b, weight=24),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNW24% NEQ 1 EXIT /B 2",
+                    f"SET S{k}=False"]
+                return "verdict"
+            b.lines += [
+                "REM a weight-4 error has positive probability and ties six "
+                "ways",
+                tm.census_lines_for(b, minimum=True, near4=True),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "IF %YNMIN% NEQ 8 EXIT /B 2",
+                "IF %YND4% NEQ 6 EXIT /B 2",
+                f"SET S{k}=False"]
             return "verdict"
         raise Unsaid("a substrate fact the machine does not compute")
     raise Unsaid("a certificate the machine does not check")
