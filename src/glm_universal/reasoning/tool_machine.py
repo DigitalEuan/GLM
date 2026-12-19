@@ -3,6 +3,12 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 19 December 2026 (Phase 389, review: the ``covering-radius``
+facts read only the weight-4 coset counters shared with the
+``probability`` facts; the duplicate near-count request is removed, since
+YND4 and YF4W4 count the same six codewords; existing programs are
+unchanged).*
+
 *Last altered 19 December 2026 (Phase 388: the confidence coset weight
 counters are shared by rates 1/4, 1/10, 1/100, 1/1000 and 1/10000;
 existing programs are unchanged).*
@@ -430,7 +436,8 @@ def refusal_weights() -> Tuple[int, ...]:
     """The even weights 4..20 that occur in the weight-4 coset of the fixed
     error word e4 (bits 0..3 set), counted by the ``probability`` substrate
     fact at rates 1/4, 1/2, 1/10, 1/100, 1/1000 and 1/10000 (Phases 379,
-    380, 381, 383, 385 and 387)."""
+    380, 381, 383, 385 and 387) and by the ``covering-radius`` fact
+    (Phase 389)."""
     return (4, 6, 8, 10, 12, 14, 16, 18, 20)
 
 
@@ -818,8 +825,9 @@ def golay_census_lines(twelve: bool = False,
     the zero codeword's word counted at weight ``dist`` (Phase 378);
     ``refuse`` adds one counter (``YF4W<weight>``) for each even weight
     4..20 of the coset of the fixed weight-4 word e4, with e4 itself counted
-    at weight 4 (Phase 379); the lines are written only when the rule reads
-    them."""
+    at weight 4 (Phase 379), which the ``probability`` and
+    ``covering-radius`` facts read; the lines are written only when the rule
+    reads them."""
     from ..substrate.mog import GolayCode
     B = GolayCode.B
     lines: List[str] = [":GOLAY", "SET /A YN8=0", "SET /A YNALL=1",

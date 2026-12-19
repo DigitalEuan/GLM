@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `covering-radius` substrate fact as GLM-BAT (19 December 2026, Phase 389)
+
+**The line.** After reviewing and pushing Phase 388 (`6e25e7b7`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `covering-radius` substrate fact was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.33 declares the rule (the covering radius is the heaviest coset leader; the fixed weight-4 word has 6 codewords at distance 4 so the radius is at least 4; the 2325 cosets at distance at most 3 plus the 1771 weight-4 cosets C(24,4)/6 make all 4096 cosets, so the radius is 4), the six wordings, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says `covering-radius` as a certificate chain; `reasoning/carried_read.py` walks the census with the minimum and weight-4 coset counters, checks 4096 codewords, minimum weight 8, 6 weight-4 words in the coset of the fixed weight-4 word (the six codewords at distance 4) and 4096 words in the coset, computes 2^24 by 24 doublings, divides by the codeword count for 4096 cosets, sums C(24,k) for k = 0..3 to get 2325, divides C(24,4) = 10626 by 6 for 1771 weight-4 cosets, checks the two sum to the coset count and writes 4; `reasoning/tool_machine.py` shares the existing census counters; `tests/test_typed_covering_radius.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.33, `STATUS.md`, `WORK.yaml` and the tests README are updated. Review removed the duplicate near-count request and check (YND4 and YF4W4 count the same six codewords).
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed and no carried step, value 4; each program 176,201 machine steps, largest 176,201 and all six sum to 1,057,206; every last-step lie refused at step 1; gate on and off identical for all six; the six outside-slice questions (closure xor, probability right and wrong at rate 1/5, confidence at distance 1 rate 1/5, outcomes of 4 and 20 errors) return no chain; covering-radius with min-distance in one program walks the census once with one `CALL :GOLAY` at 176,208 steps and writes 4 and 8. `test_typed_covering_radius.py` 5 passed in 176.40 s (the first run failed only on the test's own C2 key; the program did not change).
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the other substrate facts (outcome for the even weights 4 and 20, probability and confidence at other rates and distances, closure xor), factorise above 10^9 and the plan search stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** The `outcome` substrate fact for the even weights 4 and 20, leaving the other substrate facts unsaid; after that closure xor, factorise above 10^9 and the plan search; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `confidence` substrate fact at rate 1/10000 for distances 0..3 as GLM-BAT (19 December 2026, Phase 388)
 
 **The line.** After reviewing and pushing Phase 387 (`b3a010f5`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `confidence` substrate fact at bit-flip rate 1/10000 for distances 0..3 was still unsaid.

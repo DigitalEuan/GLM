@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 19 December 2026 (Phase 389: the ``covering-radius``
+substrate fact is said as a certificate chain;
+studies/CARRIED_READ_STUDY.md §7.33).*
+
 *Last altered 19 December 2026 (Phase 388: the ``confidence`` substrate
 fact at rate 1/10000 for distances 0..3 is said as a certificate chain;
 studies/CARRIED_READ_STUDY.md §7.32).*
@@ -139,7 +143,8 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   A declared slice of the ``substrate`` facts is said as one ``certificate``
   step whose machine rule computes the value from the Golay census or plain
   arithmetic: ``codewords``, ``rate``, ``weight-count`` at any weight
-  0..24, ``min-distance``, ``corrects``, ``outcome`` at weights 0..3,
+  0..24, ``min-distance``, ``covering-radius``, ``corrects``, ``outcome``
+  at weights 0..3,
   21..24, odd weights 5..19 and even weights 6..18, ``probability`` at
   rates 0, 1, 1/4, 1/2, 1/10, 1/100, 1/1000 and 1/10000,
   ``always-right`` at a rate in [0, 1], ``closure`` for AND and OR,
@@ -381,16 +386,16 @@ def _substrate_chain(planned, o) -> Optional[object]:
     """One certificate step for a substrate fact the machine can compute
     from the Golay census or plain arithmetic; ``None`` for a fact outside
     the said slice (Phases 364, 365, 367, 368, 369, 370, 371, 372, 373, 374,
-    375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387 and
-    388)."""
+    375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388
+    and 389)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
     if not args:
         return None
     key, rest = str(args[0]), tuple(args[1:])
-    if key in ("codewords", "rate", "min-distance", "corrects", "kissing",
-               "unique-fraction", "descent"):
+    if key in ("codewords", "rate", "min-distance", "covering-radius",
+               "corrects", "kissing", "unique-fraction", "descent"):
         if rest:
             return None
         detail = {"kind": "substrate", "fact": key, "args": ()}

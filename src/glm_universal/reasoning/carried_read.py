@@ -45,7 +45,8 @@ Phase 151 carried every value that came from outside the machine.  Here:
   ``probability`` at rate 1/1000 for right, wrong and refused; Phase 386:
   ``confidence`` at rate 1/1000 for distances 0..3; Phase 387:
   ``probability`` at rate 1/10000 for right, wrong and refused; Phase 388:
-  ``confidence`` at rate 1/10000 for distances 0..3)
+  ``confidence`` at rate 1/10000 for distances 0..3; Phase 389:
+  ``covering-radius`` (4) from the coset counts)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -62,6 +63,12 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 389, review: the ``covering-radius``
+substrate fact (4) is computed from the Golay census and the weight-4
+coset counts only; the near-count request and check are removed because
+YND4 and YF4W4 count the same six codewords; studies/CARRIED_READ_STUDY.md
+§7.33).*
 
 *Last altered 19 December 2026 (Phase 388: the ``confidence`` substrate
 fact at bit-flip rate 1/10000 for distances 0..3 is computed from the Golay
@@ -521,6 +528,41 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 "IF %YNALL% NEQ 4096 EXIT /B 2",
                 "IF %YNMIN% NEQ 8 EXIT /B 2",
                 f"SET S{k}=%YNMIN%"]
+            return "verdict"
+        if fact == "covering-radius":
+            weights = tm.refusal_weights()
+            b.lines += [
+                "REM the covering radius: the heaviest coset leader is 4, "
+                "from the weight-4 coset counts",
+                tm.census_lines_for(b, minimum=True, refuse=True),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "IF %YNMIN% NEQ 8 EXIT /B 2",
+                "IF %YF4W4% NEQ 6 EXIT /B 2",
+                "SET /A XS=" + "+".join(f"YF4W{w}" for w in weights),
+                "IF %XS% NEQ %YNALL% EXIT /B 2",
+                "SET /A XW=1", "SET /A XI=0"]
+            ptop, pdone = b.label("CRP"), b.label("CRPD")
+            b.lines += [
+                f":{ptop}", f"IF %XI% GEQ 24 GOTO {pdone}",
+                "SET /A XW=XW*2", "SET /A XI=XI+1", f"GOTO {ptop}",
+                f":{pdone}",
+                "SET /A XC=XW/YNALL",
+                "SET /A XT=XC*YNALL",
+                "IF %XT% NEQ %XW% EXIT /B 2",
+                "SET /A XR=0", "SET /A XT=1", "SET /A XI=0"]
+            ctop, cdone = b.label("CRC"), b.label("CRCD")
+            b.lines += [
+                f":{ctop}", f"IF %XI% GTR 3 GOTO {cdone}",
+                "SET /A XR=XR+XT",
+                "SET /A XT=XT*(24-XI)/(XI+1)",
+                "SET /A XI=XI+1", f"GOTO {ctop}", f":{cdone}",
+                "SET /A XOF=XT",
+                "SET /A XF=XT/YF4W4",
+                "SET /A XT=XF*YF4W4",
+                "IF %XT% NEQ %XOF% EXIT /B 2",
+                "SET /A XT=XR+XF",
+                "IF %XT% NEQ %XC% EXIT /B 2",
+                f"SET S{k}=4"]
             return "verdict"
         if fact == "perfect":
             if len(args) != 1:
