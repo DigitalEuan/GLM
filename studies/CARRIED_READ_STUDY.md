@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 380 pre-registration: §7.24 declares the `probability` substrate fact at bit-flip rate 1/2 for the outcomes right, wrong and refused as GLM-BAT before code -- one certificate step computed from the Golay census and the weight-4 coset counts, six declared questions, marks T1-T4, C1, C2 and P1; the old control at rate 1/10 stays unsaid; no run yet).*
+
 *Last altered 19 December 2026 (Phase 379 review: the local Phase 379 commit is reviewed before its push; no functional gap is found and no program line changes -- the right numerator is the binomial loop over weights 0..3 with running powers of 3, the refused numerator is the weight-4 coset weight enumerator times 1771 with the weight-4 counter starting at 1 for e4, the wrong numerator is 4^24 minus both, the census checks count 4096, minimum weight 8, the weight-4 tie of 6, the coset sum 4096 and 1771 = C(24,4)/6, and the gcd loop reduces the fraction exactly; one wording in §7.23 is made exact (the plan's two arguments and the three detail arguments); the 5 tests pass; no held check, stored retake or Lean verification is claimed).*
 
 *Last altered 19 December 2026 (Phase 379: the `probability` substrate fact at rate 1/4 for right, wrong and refused is said as GLM-BAT in §7.23 -- 6 declared questions admitted with one certificate step computed and no carried step, values the three exact fractions, right programs 176,418 machine steps each, wrong programs 176,433 each and refused programs 176,388 each, largest 176,433 and all six sum to 1,058,478, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, covering radius, closure xor and the probability questions right, wrong and refused at rates 1/10 and 1/2 (the old controls) still return no chain, and two facts right and refused in one program walk the census once at 176,749 steps; 5 focused tests pass in 178.27 s; up next is the `probability` substrate fact at rate 1/2 for the outcomes right, wrong and refused, leaving the old control at rate 1/10 unsaid; no stored reading retaken and no Lean verification claimed).*
@@ -2066,3 +2068,105 @@ held check ran; no stored measurement was written or retaken; no Lean
 verification is claimed.
 
 *Last altered 19 December 2026 (Phase 379).*
+
+### 7.24 The ``probability`` substrate fact at rate 1/2 for right, wrong and refused, said as GLM-BAT (Phase 380)
+
+**What is said now (pre-registered before code).** One more slice of the
+``probability`` substrate fact is read as a chain and run by the batch
+machine in its reading mode (``reasoning/typed_ladder.py``): the exact
+chance that complete Golay decoding is right, wrong or refuses when each
+bit flips independently at rate 1/2. The old control at rate 1/10 and the
+other rates stay unsaid, as do the other substrate facts outside their
+said slices.
+
+**The rule, worked out from the definition.** At rate ``p = 1/2`` and
+``q = 1/2`` every error word of weight k has probability ``p^k q^(24-k) =
+(1/2)^24 = 1/2^24``, so the common denominator is ``2^24 = 16777216`` and
+every error word has weight 1 in the numerator. Under complete decoding:
+
+* An error of weight k at most 3 is the unique leader of its coset, so
+  decoding is right. There are ``sum_{k=0..3} C(24,k) = 1 + 24 + 276 +
+  2024 = 2325`` such error words, so the right numerator is 2325 and the
+  fraction is ``2325/16777216``.
+* The remaining ``4096 - 2325 = 1771`` cosets have a weight-4 leader and
+  six nearest codewords; decoding refuses every error word in them. There
+  are ``C(24,4) = 10626`` weight-4 words, six per weight-4 coset, so
+  ``10626 / 6 = 1771`` weight-4 cosets. Each coset has 4096 error words:
+  the coset of the fixed weight-4 leader ``e4`` has the weight enumerator
+  6, 64, 360, 960, 1316, 960, 360, 64 and 6 at weights 4..20, which sums
+  to 4096. So the refused numerator is ``1771 * 4096 = 7254016`` and the
+  reduced fraction is ``1771/4096``.
+* Every other error word is wrong: ``2^24 - 2325 - 7254016 = 9520875``
+  and the fraction is ``9520875/16777216``.
+
+Each chosen numerator is divided with ``2^24`` by their greatest common
+divisor and written as the exact fraction: right ``2325/16777216``, wrong
+``9520875/16777216`` and refused ``1771/4096``.
+
+The machine walks the Golay census over the 4095 nonzero codewords and
+computes the weight-4 coset weight ``w = weight(e4 XOR c) = YW + 4 - 2 *
+overlap``, where ``overlap`` counts set bits of ``c`` among coordinates
+0..3. It counts ``YF4W<w>`` for the even weights 4..20; the counter at
+weight 4 starts at 1 for ``e4`` itself because the walk leaves out the
+all-zero codeword. It checks the census count 4096, the minimum weight 8,
+that the weight-4 coset has 6 words at weight 4, and that the coset
+counters sum to 4096. It computes 2^24 by a loop and computes the binomial
+coefficients C(24,k) for k = 0..3 by a loop; their sum 2325 is the right
+numerator, and C(24,4) = 10626 divided by 6 gives 1771, which it checks
+equals 4096 minus the 2325 unique-leader cosets. It sets the refused
+numerator to 1771 * 4096, sets wrong to ``2^24`` minus the right and
+refused numerators, divides both numerator and denominator by the gcd and
+writes the exact fraction. It does not copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (one of the three
+  fractions above) as its claim and ``kind = substrate``,
+  ``fact = probability``, ``args = (outcome, 1, 2)`` with the outcome
+  ``right``, ``wrong`` or ``refused`` and the rate 1/2 as numerator 1 and
+  denominator 2.
+* ``_substrate_chain`` accepts ``probability`` with two plan arguments
+  (the outcome and the rate) when the outcome is ``right``, ``wrong`` or
+  ``refused`` and the rate is exactly 0, 1, 1/4 or 1/2; the step detail
+  carries the outcome and the rate's numerator and denominator as three
+  arguments; the old control at rate 1/10 and the other facts outside the
+  slice still return ``None``.
+* The machine walks the census once, counts the weight-4 coset weights,
+  checks them and writes the reduced fraction. A wrong claim gives a drift
+  at that step; the gate refuses it.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census
+  weight-4 coset counters already exist from Phase 379 and are written only
+  when a rule reads them, so existing programs are unchanged.
+
+**The declared six questions.** ``what is the probability that the golay
+decoder is right at a bit-flip rate of 1/2`` (answer
+``2325/16777216``), ``what is the probability that the golay decoder is
+wrong at a bit-flip rate of 1/2`` (answer ``9520875/16777216``), ``what is
+the probability that the golay decoder refuses at a bit-flip rate of 1/2``
+(answer ``1771/4096``), ``what is the probability that the golay decoder
+is right with a bit-flip rate of 1/2`` (answer ``2325/16777216``), ``what
+is the probability that the golay decoder is wrong at a bit flip rate of
+1/2`` (answer ``9520875/16777216``) and ``what is the probability that the
+golay decoder refuses at a bit-flip rate of 50 percent`` (answer
+``1771/4096``).
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | to be run |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (the three declared fractions) | to be run |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be run |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be run |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor and the probability questions right, wrong and refused at rate 1/10 (the old control) return ``None`` from ``plan_chain`` and ``plan_check`` | to be run |
+| **C2** | two said facts in one program walk the census once (control) | ``probability`` right and ``probability`` refused at rate 1/2 in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values equal to their declared fractions | to be run |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be run |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the six question shapes,
+the planner's three values at rate 1/2 (``2325/16777216``,
+``9520875/16777216`` and ``1771/4096``), the five coset weight enumerators
+(coset counts 1, 24, 276, 2024 and 1771; the weight-4 coset has 6, 64,
+360, 960, 1316, 960, 360, 64 and 6 words at weights 4..20), and that the
+old control at rate 1/10 stays outside the slice. No GLM-BAT program was
+run before this declaration.
