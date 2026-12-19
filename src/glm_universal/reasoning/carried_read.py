@@ -47,6 +47,11 @@ Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
 
+*Last altered 19 December 2026 (Phase 369, review: the ``outcome`` substrate
+fact is computed for error weights 0..3 from the minimum weight, and the
+redundant lower-bound line is removed from the generated program;
+studies/CARRIED_READ_STUDY.md §7.13).*
+
 *Last altered 19 December 2026 (Phase 368, review: the ``always-right``
 substrate fact is computed from the rate and the Golay census, and the
 redundant rate-bound lines are removed from the generated program;
@@ -439,6 +444,26 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 "IF %YND4% NEQ 6 EXIT /B 2",
                 "SET /A XT=(YNMIN-1)/2",
                 f"SET S{k}=%XT%"]
+            return "verdict"
+        if fact == "outcome":
+            if len(args) != 1:
+                raise Unsaid("an outcome without one error weight")
+            try:
+                weight = int(str(args[0]))
+            except ValueError:
+                raise Unsaid("an outcome weight that is not a number") from None
+            if not 0 <= weight <= 3:
+                raise Unsaid("an outcome weight outside 0..3")
+            b.lines += [
+                "REM the outcome on every error of at most three flips: "
+                "minimum weight 8 gives radius 3",
+                tm.census_lines_for(b, minimum=True),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "IF %YNMIN% NEQ 8 EXIT /B 2",
+                f"SET /A XK={weight}",
+                "SET /A XT=(YNMIN-1)/2",
+                "IF %XK% GTR %XT% EXIT /B 2",
+                f"SET S{k}=right"]
             return "verdict"
         if fact == "always-right":
             if len(args) != 2:

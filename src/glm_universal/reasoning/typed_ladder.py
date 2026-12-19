@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 19 December 2026 (Phase 369: the ``outcome`` substrate fact
+for 0..3 errors is said as a certificate chain from the minimum weight;
+studies/CARRIED_READ_STUDY.md §7.13).*
+
 *Last altered 19 December 2026 (Phase 368: the ``always-right`` substrate
 fact is said as a certificate chain from the rate and the Golay census;
 studies/CARRIED_READ_STUDY.md §7.12).*
@@ -295,7 +299,7 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
 def _substrate_chain(planned, o) -> Optional[object]:
     """One certificate step for a substrate fact the machine can compute
     from the Golay census or plain arithmetic; ``None`` for a fact outside
-    the said slice (Phases 364, 365, 367 and 368)."""
+    the said slice (Phases 364, 365, 367, 368 and 369)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
@@ -326,6 +330,16 @@ def _substrate_chain(planned, o) -> Optional[object]:
         if length not in (23, 24):
             return None
         detail = {"kind": "substrate", "fact": key, "args": (length,)}
+    elif key == "outcome":
+        if len(rest) != 1:
+            return None
+        try:
+            weight = int(str(rest[0]))
+        except ValueError:
+            return None
+        if not 0 <= weight <= 3:
+            return None
+        detail = {"kind": "substrate", "fact": key, "args": (weight,)}
     elif key == "always-right":
         if len(rest) != 1:
             return None
