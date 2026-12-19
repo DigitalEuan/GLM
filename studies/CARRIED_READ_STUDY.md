@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 372 pre-registration: §7.16 declares the `closure` substrate fact for AND and OR as GLM-BAT before code -- one certificate step computed from a generator-row witness and the Golay census, four declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
+
 *Last altered 19 December 2026 (Phase 371 review: no functional gap; the redundant complement-weight and radius program lines are removed, so each program falls from 135,110 to 135,107 steps, largest 135,107 and all five sum to 675,535, C2 135,114, with all marks still met; the `typed_ladder` docstring now names `outcome` and `probability`; the 5 tests pass in 112.47 s; the commit is amended and pushed).*
 
 *Last altered 19 December 2026 (Phase 371: the `outcome` substrate fact at weights 21..24 is said as GLM-BAT in §7.15 -- 5 declared questions admitted with one certificate step computed and no carried step, value wrong, each program 135,110 machine steps, largest 135,110 and all five sum to 675,550, a last-step lie refused at step 1, the gate on and off leaves all five answers unchanged, covering radius, closure xor, probability at 1/10 and an outcome of 20 errors still return no chain, and two facts in one program walk the census once at 135,117 steps; 5 focused tests pass in 111.90 s; no stored reading retaken and no Lean verification claimed).*
@@ -1168,3 +1170,68 @@ and sum 675,535, C2 135,114, with all marks still met. The 5 tests pass; the
 commit is amended and pushed.
 
 *Last altered 19 December 2026 (Phase 371 review).*
+
+### 7.16 The ``closure`` substrate fact for AND and OR, said as GLM-BAT (Phase 372)
+
+**What is said now (pre-registered before code).** One more slice of the
+substrate facts is read as a chain and run by the batch machine in its
+reading mode (``reasoning/typed_ladder.py``): ``closure`` for the operations
+``and`` and ``or``, which answer ``not always``. ``closure`` for ``xor``
+stays unsaid (the old test controls must keep passing), as do the other
+substrate facts outside the slice.
+
+**The rule, worked out from the definition.** The machine uses one pair of
+codewords: generator rows 0 and 1 of ``G = [I_12 | B]``, written from the
+code's own parity block ``B``. A row is the identity bit of its index plus
+the parity positions where its ``B`` row has a 1. The AND of the two rows
+keeps only the parity positions where both ``B`` rows have a 1 (six bits).
+The OR keeps the two identity bits plus the parity positions where either
+``B`` row has a 1 (fourteen bits). The machine builds these counts one bit
+at a time from the ``B`` rows and checks them. It walks the Golay census,
+checks ``YNALL = 4096`` and ``YNMIN = 8``, and checks the AND weight is below
+the minimum weight, so the AND is not a codeword. For the OR it asks the
+census for the weight-14 count and checks it is zero, so the OR is not a
+codeword. One pair of codewords whose AND and OR are not codewords proves
+that the answer is not always. The machine does not copy the planner's
+claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (``not always``) as
+  its claim and ``kind = substrate``, ``fact = closure``, ``args = (op,)``
+  with the operation ``and`` or ``or``.
+* ``_substrate_chain`` accepts ``closure`` with one string argument in
+  ``and`` or ``or`` and returns ``None`` for ``xor`` and for any other
+  argument; the other facts outside the slice still return ``None``.
+* The machine counts the AND and OR bits of generator rows 0 and 1 from the
+  parity block, checks the counts against the census (minimum weight 8 for
+  AND; weight-14 count zero for OR) and writes ``not always``. A wrong claim
+  gives a drift at that step; the gate refuses it.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census already
+  has the optional ``minimum`` and ``weight=14`` counters, so no new counter
+  is needed.
+
+**The declared four questions.** ``is the and of two golay codewords a
+codeword``, ``is the and of 2 golay codewords a codeword``, ``is the or of
+two golay codewords a codeword`` and ``is the or of 2 golay codewords a
+codeword``. Each answers ``not always``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the four declared questions is said and computed | 4 of 4 admitted, one certificate step computed, no carried | pending |
+| **T2** | the machine's value is the plan's own answer value | 4 of 4 admitted and last step value equals the plan value: not always | pending |
+| **T3** | a lie at the last step of each said plan is refused at its step | 4 of 4 not admitted, first drift at the last step, nothing promoted | pending |
+| **T4** | no answer moves | the four questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10 and an outcome of 20 errors return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
+| **C2** | two said facts in one program walk the census once (control) | ``closure`` and and ``closure`` or in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values not always | pending |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the four question shapes,
+the planner's value ``not always`` for AND and OR, and rows 0 and 1 of the
+parity block give AND weight 6 and OR weight 14. No GLM-BAT program was run
+before this declaration.
+
+*Last altered 19 December 2026 (Phase 372 pre-registration).*
