@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 371 pre-registration: §7.15 declares the `outcome` substrate fact at weights 21..24 as GLM-BAT before code -- one certificate step computed from the all-ones codeword and minimum weight 8, five declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
+
 *Last altered 19 December 2026 (Phase 370 review: no functional gap; two rate checks are merged into one check that accepts only 0 and 1, no generated program line changes, and the re-read counts stay at 6 for rate 0, 131,010 for rate 1, largest 131,010, sum 393,042 and C2 131,017 with all marks still met; the 5 tests pass; the study now says the machine accepts only 0 or 1; the commit is amended and pushed).*
 
 *Last altered 19 December 2026 (Phase 370: the `probability` substrate fact at bit-flip rates 0 and 1 is said as GLM-BAT in §7.14 -- 5 declared questions admitted with one certificate step computed and no carried step, values 1, 0, 0, 1 and 0, rate-0 programs 6 steps each, rate-1 programs 131,010 steps each, largest 131,010 and all five sum to 393,042, a last-step lie refused at step 1, the gate on and off leaves all five answers unchanged, covering radius, closure xor, probability at 1/10 and probability at 1/2 still return no chain, and two facts in one program walk the census once at 131,017 steps; 5 focused tests pass in 68.37 s; no stored reading retaken and no Lean verification claimed).*
@@ -1067,3 +1069,68 @@ generated program line changes. The re-read counts stay at 6 for rate 0,
 marks still met. The 5 tests pass; the commit is amended and pushed.
 
 *Last altered 19 December 2026 (Phase 370 review).*
+
+### 7.15 The ``outcome`` substrate fact at weights 21..24, said as GLM-BAT (Phase 371)
+
+**What is said now (pre-registered before code).** One more slice of the
+typed planner's ``substrate`` facts is read as a chain and run by the batch
+machine in its reading mode (``reasoning/typed_ladder.py``): ``outcome`` for
+an error weight of 21, 22, 23 or 24, which is ``wrong`` because the all-ones
+error is a codeword and its complement has weight at most 3. The outcomes for
+weights 4 to 20 stay unsaid, as do the other substrate facts.
+
+**The rule, worked out from the definition.** The machine walks the Golay
+census and asks for the least nonzero codeword weight and the weight-24
+count. It checks ``YNALL = 4096``, ``YNMIN = 8`` and ``YNW24 = 1``. The
+all-ones word is the only 24-bit word of weight 24, so it is a codeword.
+An error of weight k from 21 to 24 is the all-ones word XOR an error of
+weight ``q = 24 - k`` from 0 to 3. For any sent codeword c, the word
+``c XOR all-ones`` is a different codeword. The received word
+``c XOR error`` is at distance q from that codeword, and at distance at
+least ``8 - q >= 5`` from every other codeword, by the minimum distance 8.
+So complete decoding returns the different codeword and never refuses: every
+such error is wrong. The machine computes ``XQ = 24 - k`` and
+``XT = (YNMIN - 1) / 2``, checks ``XQ <= XT`` and writes ``wrong``. It does
+not copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (``wrong``) as its
+  claim and ``kind = substrate``, ``fact = outcome``, ``args = (k,)`` with the
+  error weight k, an integer 21..24.
+* ``_substrate_chain`` accepts ``outcome`` with one integer argument in 0..3
+  or 21..24 and returns ``None`` for any other weight; the other facts outside
+  the slice still return ``None``.
+* The machine checks ``YNALL = 4096``, ``YNMIN = 8`` and ``YNW24 = 1``, sets
+  the complement weight ``24 - k`` and checks it is at most ``(YNMIN - 1) /
+  2``, then writes ``wrong``. A wrong claim gives a drift at that step; the
+  gate refuses it. The rule already rejects a weight outside 21..24.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census already
+  has the optional ``minimum`` and ``weight=24`` counters, so no new counter
+  is needed.
+
+**The declared five questions.** ``what happens when a golay codeword has 21
+errors``, ``what happens when a golay codeword has 22 bit errors``, ``what
+happens when a golay codeword has 23 bit flips``, ``what happens when a golay
+code word has 24 errors`` and ``what happens when a golay word has 24
+errors``. Each answers ``wrong``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the five declared questions is said and computed | 5 of 5 admitted, one certificate step computed, no carried | pending |
+| **T2** | the machine's value is the plan's own answer value | 5 of 5 admitted and last step value equals the plan value: wrong | pending |
+| **T3** | a lie at the last step of each said plan is refused at its step | 5 of 5 not admitted, first drift at the last step, nothing promoted | pending |
+| **T4** | no answer moves | the five questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10 and an outcome of 20 errors return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
+| **C2** | two said facts in one program walk the census once (control) | ``outcome`` at 21 errors and ``min-distance`` in one program: one ``CALL :GOLAY``, both steps computed and admitted, the values wrong and 8 | pending |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the question shapes, the
+planner's value ``wrong`` for weights 21..24, and ``refused`` for weights 4
+and 20 (outside the slice). No GLM-BAT program was run before this
+declaration.
+
+*Last altered 19 December 2026 (Phase 371 pre-registration).*
