@@ -47,6 +47,11 @@ Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
 
+*Last altered 19 December 2026 (Phase 371, review: the ``outcome`` substrate
+fact is computed for error weights 21..24 from the all-ones codeword and the
+minimum weight, and the redundant complement-weight and radius lines are
+removed from the generated program; studies/CARRIED_READ_STUDY.md §7.15).*
+
 *Last altered 19 December 2026 (Phase 370, review: the ``probability``
 substrate fact is computed at bit-flip rates 0 and 1 from the rate and the
 weight-24 census, and the two rate checks are one check that accepts only 0
@@ -457,19 +462,30 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 weight = int(str(args[0]))
             except ValueError:
                 raise Unsaid("an outcome weight that is not a number") from None
-            if not 0 <= weight <= 3:
-                raise Unsaid("an outcome weight outside 0..3")
-            b.lines += [
-                "REM the outcome on every error of at most three flips: "
-                "minimum weight 8 gives radius 3",
-                tm.census_lines_for(b, minimum=True),
-                "IF %YNALL% NEQ 4096 EXIT /B 2",
-                "IF %YNMIN% NEQ 8 EXIT /B 2",
-                f"SET /A XK={weight}",
-                "SET /A XT=(YNMIN-1)/2",
-                "IF %XK% GTR %XT% EXIT /B 2",
-                f"SET S{k}=right"]
-            return "verdict"
+            if 0 <= weight <= 3:
+                b.lines += [
+                    "REM the outcome on every error of at most three flips: "
+                    "minimum weight 8 gives radius 3",
+                    tm.census_lines_for(b, minimum=True),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    f"SET /A XK={weight}",
+                    "SET /A XT=(YNMIN-1)/2",
+                    "IF %XK% GTR %XT% EXIT /B 2",
+                    f"SET S{k}=right"]
+                return "verdict"
+            if 21 <= weight <= 24:
+                b.lines += [
+                    "REM weight 21..24 errors are the all-ones codeword "
+                    "plus at most three flips: decoding returns the "
+                    "flipped codeword",
+                    tm.census_lines_for(b, minimum=True, weight=24),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    "IF %YNW24% NEQ 1 EXIT /B 2",
+                    f"SET S{k}=wrong"]
+                return "verdict"
+            raise Unsaid("an outcome weight the machine does not compute")
         if fact == "probability":
             if len(args) != 3:
                 raise Unsaid("a probability without an outcome and a rate")

@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 371 review: no functional gap; the redundant complement-weight and radius program lines are removed, so each program falls from 135,110 to 135,107 steps, largest 135,107 and all five sum to 675,535, C2 135,114, with all marks still met; the `typed_ladder` docstring now names `outcome` and `probability`; the 5 tests pass in 112.47 s; the commit is amended and pushed).*
+
+*Last altered 19 December 2026 (Phase 371: the `outcome` substrate fact at weights 21..24 is said as GLM-BAT in §7.15 -- 5 declared questions admitted with one certificate step computed and no carried step, value wrong, each program 135,110 machine steps, largest 135,110 and all five sum to 675,550, a last-step lie refused at step 1, the gate on and off leaves all five answers unchanged, covering radius, closure xor, probability at 1/10 and an outcome of 20 errors still return no chain, and two facts in one program walk the census once at 135,117 steps; 5 focused tests pass in 111.90 s; no stored reading retaken and no Lean verification claimed).*
+
 *Last altered 19 December 2026 (Phase 371 pre-registration: §7.15 declares the `outcome` substrate fact at weights 21..24 as GLM-BAT before code -- one certificate step computed from the all-ones codeword and minimum weight 8, five declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
 
 *Last altered 19 December 2026 (Phase 370 review: no functional gap; two rate checks are merged into one check that accepts only 0 and 1, no generated program line changes, and the re-read counts stay at 6 for rate 0, 131,010 for rate 1, largest 131,010, sum 393,042 and C2 131,017 with all marks still met; the 5 tests pass; the study now says the machine accepts only 0 or 1; the commit is amended and pushed).*
@@ -285,10 +289,10 @@ questions they withhold nothing, because nothing disagrees.
   trial-division bound raised to 10^9 by Phase 366 (§7.10); the `corrects`
   substrate fact by Phase 367 (§7.11); `always-right` by Phase 368 (§7.12);
   `outcome` for 0..3 errors by Phase 369 (§7.13); `probability` at rates 0
-  and 1 by Phase 370 (§7.14); the other substrate facts (covering radius,
-  outcome for 4..24, probability for rates between 0 and 1, confidence,
-  unique-fraction, closure, descent), factorise above 10^9 and the plan
-  search stay unsaid.
+  and 1 by Phase 370 (§7.14); `outcome` at weights 21..24 by Phase 371
+  (§7.15); the other substrate facts (covering radius, outcome for 4..20,
+  probability for rates between 0 and 1, confidence, unique-fraction,
+  closure, descent), factorise above 10^9 and the plan search stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -1089,9 +1093,10 @@ weight ``q = 24 - k`` from 0 to 3. For any sent codeword c, the word
 ``c XOR error`` is at distance q from that codeword, and at distance at
 least ``8 - q >= 5`` from every other codeword, by the minimum distance 8.
 So complete decoding returns the different codeword and never refuses: every
-such error is wrong. The machine computes ``XQ = 24 - k`` and
-``XT = (YNMIN - 1) / 2``, checks ``XQ <= XT`` and writes ``wrong``. It does
-not copy the planner's claim.
+such error is wrong. The machine checks ``YNALL = 4096``, ``YNMIN = 8`` and
+``YNW24 = 1`` and writes ``wrong``. It does not copy the planner's claim.
+The chain builder accepts only k in 21..24, so the complement weight
+``24 - k`` is at most 3 and the checked minimum weight 8 gives the radius 3.
 
 **The chain shape.**
 
@@ -1101,10 +1106,10 @@ not copy the planner's claim.
 * ``_substrate_chain`` accepts ``outcome`` with one integer argument in 0..3
   or 21..24 and returns ``None`` for any other weight; the other facts outside
   the slice still return ``None``.
-* The machine checks ``YNALL = 4096``, ``YNMIN = 8`` and ``YNW24 = 1``, sets
-  the complement weight ``24 - k`` and checks it is at most ``(YNMIN - 1) /
-  2``, then writes ``wrong``. A wrong claim gives a drift at that step; the
-  gate refuses it. The rule already rejects a weight outside 21..24.
+* The machine checks ``YNALL = 4096``, ``YNMIN = 8`` and ``YNW24 = 1``,
+  then writes ``wrong``. A wrong claim gives a drift at that step; the
+  gate refuses it. The chain builder already rejects a weight outside
+  21..24, so the complement weight is at most 3 by the same range guard.
 * ``typed_ladder.KINDS`` already includes ``substrate``; the census already
   has the optional ``minimum`` and ``weight=24`` counters, so no new counter
   is needed.
@@ -1119,13 +1124,13 @@ errors``. Each answers ``wrong``.
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the five declared questions is said and computed | 5 of 5 admitted, one certificate step computed, no carried | pending |
-| **T2** | the machine's value is the plan's own answer value | 5 of 5 admitted and last step value equals the plan value: wrong | pending |
-| **T3** | a lie at the last step of each said plan is refused at its step | 5 of 5 not admitted, first drift at the last step, nothing promoted | pending |
-| **T4** | no answer moves | the five questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10 and an outcome of 20 errors return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
-| **C2** | two said facts in one program walk the census once (control) | ``outcome`` at 21 errors and ``min-distance`` in one program: one ``CALL :GOLAY``, both steps computed and admitted, the values wrong and 8 | pending |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+| **T1** | every one of the five declared questions is said and computed | 5 of 5 admitted, one certificate step computed, no carried | **met**: 5 of 5 admitted, one certificate step computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 5 of 5 admitted and last step value equals the plan value: wrong | **met**: 5 of 5 admitted, last step value wrong equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 5 of 5 not admitted, first drift at the last step, nothing promoted | **met**: 5 of 5 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the five questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all five identical with the gate on and off |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10 and an outcome of 20 errors return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all four return ``None`` from both |
+| **C2** | two said facts in one program walk the census once (control) | ``outcome`` at 21 errors and ``min-distance`` in one program: one ``CALL :GOLAY``, both steps computed and admitted, the values wrong and 8 | **met**: one ``CALL :GOLAY``, both steps computed and admitted, values wrong and 8, 135,114 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 135,107 machine steps; all five sum to 675,535 |
 
 **What was known before this was written.** An exploratory read of the
 planner and the law absorption in Python confirmed the question shapes, the
@@ -1133,4 +1138,33 @@ planner's value ``wrong`` for weights 21..24, and ``refused`` for weights 4
 and 20 (outside the slice). No GLM-BAT program was run before this
 declaration.
 
-*Last altered 19 December 2026 (Phase 371 pre-registration).*
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. All five
+declared questions are admitted with one certificate step computed and no
+carried step; the value is ``wrong`` for all five and equals the plan's own
+value. Each program costs 135,107 machine steps after the review, so the
+largest is 135,107 and all five sum to 675,535. A lie at the last step is
+refused at step 1 in all five. With the gate on and off the five answers are
+identical. The four outside-slice questions (covering radius, closure xor,
+probability right at 1/10 and an outcome of 20 errors) return no chain. Two
+facts in one program (``outcome`` at 21 errors and ``min-distance``) walk the
+census once with one ``CALL :GOLAY``, cost 135,114 machine steps and give the
+values ``wrong`` and 8. ``test_typed_outcome_high.py`` 5 passed in 112.47 s.
+
+**Not claimed.** The outcomes for weights 4 to 20 stay unsaid, as do the
+other substrate facts (covering radius, probability for rates between 0 and
+1, confidence, unique-fraction, closure, descent), factorise above 10^9 and
+the plan search. No held check ran; no stored measurement was written or
+retaken; no Lean verification is claimed.
+
+**Review (19 December 2026).** Fresh-eyes review found no functional gap in
+its five questions. It found two gaps of wording and purpose. The
+`typed_ladder` docstring list of said substrate facts omitted `outcome` and
+`probability`; it now names them. The generated program also set the
+complement weight and the radius and compared them, but the chain builder
+already limits k to 21..24 and the census already checks the minimum weight
+8, so the comparison could never fail. Those three program lines are
+removed. Each program falls from 135,110 to 135,107 steps, largest 135,107
+and sum 675,535, C2 135,114, with all marks still met. The 5 tests pass; the
+commit is amended and pushed.
+
+*Last altered 19 December 2026 (Phase 371 review).*

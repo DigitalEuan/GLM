@@ -1,6 +1,60 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `outcome` substrate fact at weights 21..24 as GLM-BAT (19 December 2026, Phase 371)
+
+**The line.** After reviewing and pushing Phase 370 (`48d092d2`), take the
+next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4,
+`STATUS.md` §2.1 item 2): the `outcome` substrate fact at high error weights
+was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.15 declares the
+rule (weight 21..24 errors are the all-ones codeword plus at most three flips;
+the flipped codeword is the unique nearest, so decoding is wrong), the five
+questions, and the marks T1-T4, C1, C2 and P1. Outcomes for weights 4 to 20
+stay unsaid.
+
+**What was built.** `reasoning/typed_ladder.py` says `outcome` for weights
+0..3 and 21..24; `reasoning/carried_read.py` computes the high-weight slice
+from the existing Golay census minimum and weight-24 counters
+(`YNMIN=8`, `YNW24=1`), checks the complement weight is at most the radius 3
+and writes `wrong`; `tests/test_typed_outcome_high.py` adds 5 tests;
+`CARRIED_READ_STUDY.md` §7.4 and §7.15, `STATUS.md`, `WORK.yaml` and the tests
+README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 5 declared questions
+admitted with one certificate step computed and no carried step; value
+`wrong` for 21, 22, 23 and 24 errors; each program 135,110 machine steps,
+largest 135,110 and all five sum to 675,550; every last-step lie refused at
+step 1; gate on and off identical for all 5; the four outside-slice
+questions (covering radius, closure xor, probability at 1/10 and an outcome
+of 20 errors) return no chain; two facts in one program use one
+`CALL :GOLAY` at 135,117 steps. `test_typed_outcome_high.py` 5 passed in
+111.90 s.
+
+**Review of Phase 371.** Fresh-eyes review found no functional gap in the
+five questions. The `typed_ladder` docstring list of said substrate facts
+omitted `outcome` and `probability`; it now names them. The generated
+program also set the complement weight and radius and compared them, but
+the chain builder already limits k to 21..24 and the census already checks
+the minimum weight 8, so that comparison could never fail. Those three
+program lines are removed. Each program falls from 135,110 to 135,107
+steps, largest 135,107 and sum 675,535, C2 135,114, with all marks still
+met. The 5 tests pass; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; the outcomes
+for weights 4 to 20, the other substrate facts (covering radius, probability
+for rates between 0 and 1, confidence, unique-fraction, closure, descent),
+factorise above 10^9 and the plan search stay unsaid; the stored step-count
+readings wait on the owner's release.
+
+**Next.** The `machine-reading` row stays ready: the remaining substrate facts
+(covering radius, outcome for 4..20, probability for rates between 0 and 1,
+confidence, unique-fraction, closure, descent), factorise above 10^9 and the
+plan search stay unsaid; the `llvq` citation and stored step-count readings
+wait on the owner's release.
+
 ## No round in flight — the `probability` substrate fact at rates 0 and 1 as GLM-BAT (19 December 2026, Phase 370)
 
 **The line.** After reviewing and pushing Phase 369 (`97ab0a34`), take the
