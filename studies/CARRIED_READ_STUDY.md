@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 376 pre-registration: §7.20 declares the `descent` substrate fact as GLM-BAT before code -- one certificate step computed from the code's parity block `B` and the syndrome of the weight-2 error on coordinates 0 and 1, two declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
+
 *Last altered 19 December 2026 (Phase 375 review: the local Phase 375 commit is reviewed before its push; the redundant positive-remainder check (`IF %XR% LSS 1`) is removed because the weight-4 equality already fails when the remainder is not positive, so each program falls from 131,105 to 131,104 steps, largest 131,104, all six sum to 786,624 and C2 131,205, with all marks still met; the 5 tests pass and the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
 
 *Last altered 19 December 2026 (Phase 375: the `unique-fraction` substrate fact is said as GLM-BAT in §7.19 -- 6 declared questions admitted with one certificate step computed and no carried step, value 2325/4096, each program 131,105 machine steps, largest 131,105 and all six sum to 786,630, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, covering radius, closure xor, probability at 1/10, an outcome of 20 errors and confidence at 1/10 still return no chain, and two facts in one program walk the census once at 131,207 steps; 5 focused tests pass in 128.90 s; no stored reading retaken and no Lean verification claimed).*
@@ -1585,3 +1587,69 @@ the plan search stay unsaid. No held check ran; no stored measurement was
 written or retaken; no Lean verification is claimed.
 
 *Last altered 19 December 2026 (Phase 375).*
+
+### 7.20 The ``descent`` substrate fact, said as GLM-BAT (Phase 376)
+
+**What is said now (pre-registered before code).** The ``descent`` substrate
+fact is read as a chain and run by the batch machine in its reading mode
+(``reasoning/typed_ladder.py``): greedy descent does not always reach the
+nearest Golay codeword in ``d`` steps, so the answer is ``False``. The other
+substrate facts outside their said slices stay unsaid.
+
+**The rule, worked out from the definition.** The parity-check matrix is
+``H = [B | I_12]``, so the syndrome of the weight-2 error on coordinates 0
+and 1 is the XOR of columns 0 and 1 of ``H`` (the first two columns of
+``B``). Call it ``s``; its Hamming weight is 6. The error word itself shows
+the coset leader has weight at most 2; a weight-1 error would put ``s`` among
+the 24 columns, which would give a one-flip descent from ``s`` to zero. A
+descent step flips one coordinate and requires the syndrome weight to fall
+strictly. For a descent of length 2 from ``s``, the first flip gives a
+column ``t`` of weight below 6, because the last flip must clear ``t`` to
+zero; every column of ``H`` has weight 1, 7 or 11 (rows of ``B`` have weight
+7 or 11, identity columns have weight 1), so ``t`` must be a unit column of
+weight 1. Thus there is no descent of length 1 or 2 exactly when, for each
+of the 24 columns ``a``, the weight of ``s XOR column a`` is neither 0 nor 1.
+The machine builds the 12 syndrome bits from the parity block ``B``, checks
+that ``s`` has weight 6, tests all 24 flips and checks the new weight is not
+0 or 1, then writes ``False``. The witness has coset leader weight 2 and no
+descent path of 2 steps, so greedy descent cannot always reach the nearest
+codeword in ``d`` steps. It does not copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (``False``) as its
+  claim and ``kind = substrate``, ``fact = descent``, ``args = ()``.
+* ``_substrate_chain`` accepts ``descent`` with no arguments, and returns
+  ``None`` for any other fact outside its said slice.
+* The machine builds the syndrome bits from ``B``, checks the syndrome weight
+  and the 24 flips, and writes ``False``. A wrong claim gives a drift at that
+  step; the gate refuses it.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the rule reads only
+  the code's parity block and plain arithmetic, so no Golay census is needed.
+
+**The declared two questions.** ``does greedy descent always reach the
+nearest golay codeword in d steps`` and ``does greedy syndrome descent
+always reach the nearest golay codeword in d steps``. Each answers ``False``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the two declared questions is said and computed | 2 of 2 admitted, one certificate step computed, no carried | to be read |
+| **T2** | the machine's value is the plan's own answer value | 2 of 2 admitted and last step value equals the plan value: False | to be read |
+| **T3** | a lie at the last step of each said plan is refused at its step | 2 of 2 not admitted, first drift at the last step, nothing promoted | to be read |
+| **T4** | no answer moves | the two questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be read |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10 return ``None`` from ``plan_chain`` and ``plan_check`` | to be read |
+| **C2** | two said facts in one program are both computed | two ``descent`` facts in one program: both steps computed and admitted, both values False | to be read |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be read |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the two question shapes,
+the planner's value ``False`` for the fact ``descent`` with no arguments,
+the parity block ``B`` and its column weights (1, 7 and 11), and the
+trapped census (792 of 4096 cosets, 66 of leader weight 2 needing 6 steps
+and 726 of leader weight 3 needing 5). The witness syndrome of coordinates
+0 and 1 has weight 6 and no two-step descent. No GLM-BAT program was run
+before this declaration.
+
+*Last altered 19 December 2026 (Phase 376 pre-registration).*
