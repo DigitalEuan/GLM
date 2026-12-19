@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 389 pre-registration: §7.33 declares the `covering-radius` substrate fact (4) as GLM-BAT before code -- one certificate step computed from the Golay census and the weight-4 coset counts, six declared questions, marks T1-T4, C1, C2 and P1; the other substrate facts stay unsaid; no run yet).*
+
 *Last altered 19 December 2026 (Phase 388 review: the local Phase 388 commit is reviewed before its push; no functional gap is found and no program line changes -- the rate-1/10000 rule and the batch program agree (posterior 9999^(24-d) over the coset weight sum of 9999^(24-w), run from weights 24 down to 0 with one running power of 9999), the census checks count 4096, minimum weight 8, the distance bound (YNMIN-1)/2 and the coset counter sum 4096, and the gcd loop reduces the fraction exactly; the stored run counts are unchanged and the 5 tests pass; the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
 
 *Last altered 19 December 2026 (Phase 388: the `confidence` substrate fact at rate 1/10000 for distances 0..3 is said as GLM-BAT in §7.32 -- 6 declared questions admitted with one certificate step computed and no carried step, values the four exact fractions, distance-0 programs 151,999 machine steps each, distance-1 programs 168,485 each, distance-2 program 176,647 and distance-3 program 180,799, largest 180,799 and all six sum to 998,414, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, covering radius, closure xor, probability right at rate 1/5, an outcome of 4 errors, an outcome of 20 errors and confidence at distance 1 rate 1/5 (the controls) still return no chain, and two facts at distances 0 and 1 in one program walk the census once at 189,481 steps; 5 focused tests pass in 165.48 s; up next is the covering radius substrate fact, leaving the other substrate facts unsaid; no stored reading retaken and no Lean verification claimed).*
@@ -3264,3 +3266,84 @@ even weights 4 and 20, closure xor) stay unsaid, as do factorise above
 written or retaken; no Lean verification is claimed.
 
 *Last altered 19 December 2026 (Phase 388).*
+
+### 7.33 The ``covering-radius`` substrate fact, said as GLM-BAT (Phase 389)
+
+**What is said now (pre-registered before code).** The ``covering-radius``
+substrate fact (the covering radius of the extended binary Golay code) is
+read as a chain and run by the batch machine in its reading mode
+(``reasoning/typed_ladder.py``). The other substrate facts (outcome for
+the even weights 4 and 20, closure xor, probability and confidence at
+other rates and distances) stay unsaid.
+
+**The rule, worked out from the definition.** The covering radius is the
+least r such that every 24-bit word lies within distance r of a codeword,
+that is, the heaviest coset leader over all cosets of the code:
+
+* The code has 4096 codewords (the census) and 2^24 = 16,777,216 words,
+  so it has 2^24 / 4096 = 4096 cosets.
+* Radius at least 4: the fixed weight-4 word e4 (bits 0..3) has 6 codewords
+  at distance 4 from it (the ``near4`` counter, YND4 = 6). No codeword lies
+  closer: a codeword at distance 0..3 from e4 would give a nonzero Golay
+  word of weight at most 7, and the least nonzero weight is 8 (YNMIN = 8).
+  So e4 is a coset leader of weight 4.
+* Radius at most 4: the cosets with a leader of weight 0..3 are represented
+  by the words of weight at most 3. Two such words differ in weight at most
+  6, less than the minimum weight 8, so they lie in different cosets; their
+  number is C(24,0)+C(24,1)+C(24,2)+C(24,3) = 2325. Each coset whose leader
+  has weight 4 holds 6 weight-4 words (YF4W4 = 6 for e4's coset, and by the
+  4-transitive symmetry of the extended Golay code every 4-set gives the
+  same count). The weight-4 words number C(24,4) = 10626, so the weight-4
+  cosets number 10626 / 6 = 1771. Then 2325 + 1771 = 4096 is the total
+  number of cosets, so every coset has a leader of weight at most 4.
+* Therefore the covering radius is 4.
+
+The machine walks the Golay census once with the minimum-weight, weight-4
+near count and weight-4 coset counters. It checks the census count 4096
+and the least nonzero weight 8, that the fixed weight-4 word has 6
+codewords at distance 4, that its coset holds 6 weight-4 words and 4096
+words in all. It computes 2^24 by 24 doublings, divides by the codeword
+count to get the 4096 cosets, sums C(24,k) for k = 0..3 by the binomial
+recurrence to get 2325, divides C(24,4) = 10626 by 6 to get the 1771
+weight-4 cosets, and checks that the two counts sum to the coset count.
+Then it writes 4. It does not copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text ``4`` as its
+  claim and ``kind = substrate``, ``fact = covering-radius``, ``args = ()``.
+* ``_substrate_chain`` accepts ``covering-radius`` with no argument, as it
+  accepts ``min-distance``; the facts outside the slice still return
+  ``None``.
+* A wrong claim gives a drift at that step; the gate refuses it.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census
+  counters already exist (Phases 364, 367 and 379) and are written only
+  when a rule reads them, so existing programs are unchanged.
+
+**The declared six questions.**
+``what is the covering radius of the golay code``,
+``what is the covering radius of the binary golay code``,
+``what is the covering radius of the extended golay code``,
+``what is the covering radius of the 24-bit golay code``,
+``what is the covering radius of golay code`` and
+``what is the covering radius of binary golay code``, each with answer ``4``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | to be run |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (4) | to be run |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be run |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be run |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | closure xor, probability right at rate 1/5, probability wrong at rate 1/5, confidence at distance 1 and rate 1/5, an outcome of 4 errors and an outcome of 20 errors return ``None`` from ``plan_chain`` and ``plan_check`` | to be run |
+| **C2** | two said facts in one program walk the census once (control) | ``covering-radius`` and ``min-distance`` in one program: one ``CALL :GOLAY``, both steps computed and admitted, values 4 and 8 | to be run |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be run |
+
+**What was known before this was written.** An exploratory read of the
+planner in Python confirmed the eight answered wordings of the covering
+radius question and the answer 4, and that covering radius returned no
+chain before this phase. No GLM-BAT program was run before this
+declaration.
+
+*Last altered 19 December 2026 (Phase 389 pre-registration).*
