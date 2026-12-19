@@ -11,7 +11,7 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.7:
 * a lie in the offered factors (wrong exponent, composite factor with the
   right product, or unsorted factors) stops the run at exit code 2;
 * no answer moves with the gate on and off;
-* factorise above 10^8 and the substrate facts still return no chain.
+* factorise above 10^9 and an unsaid substrate fact still return no chain.
 """
 
 from __future__ import annotations
@@ -126,10 +126,10 @@ def test_a_lie_in_the_offered_factors_stops_the_run(session):
 
 
 def test_the_kinds_not_said_return_no_chain(session):
-    # C2: above the trial-division bound, and the unsaid substrate facts.
+    # C2: above the trial-division bound, and an unsaid substrate fact.
     for text, kind in (
-            ("factorise 998244353", "factorise"),
-            ("how many golay codewords are there", "substrate")):
+            ("factorise 1000000007", "factorise"),
+            ("what is the covering radius of the golay code", "substrate")):
         p = SP.plan_question(session, text)
         assert p.verdict == "answered", text
         assert p.chosen.plan.compute == kind, text

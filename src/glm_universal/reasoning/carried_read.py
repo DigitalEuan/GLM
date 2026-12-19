@@ -73,8 +73,9 @@ NUMBER_JUNCTIONS: Tuple[Tuple[str, Fraction], ...] = (
 )
 
 #: ``prime`` is computed up to here (trial division in a loop); above it the
-#: step stays carried.
-PRIME_LIMIT: int = 10 ** 8
+#: step stays carried.  Phase 366 raised it from 10^8 to 10^9, where the
+#: trial division still fits the 200,000-step stage budget.
+PRIME_LIMIT: int = 10 ** 9
 
 _NUMBER = re.compile(r"(?<![\w.])-?\d+(?:/\d+)?(?:\.\d+)?")
 

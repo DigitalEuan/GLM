@@ -1,6 +1,53 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the trial-division bound raised to 10^9 (18 December 2026, Phase 366)
+
+**The line.** After reviewing and pushing Phase 365 (`37435ddd`), take the next
+named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1
+item 2): prime and factorise stopped at 10^8 although the trial-division loop
+fits the stage budget at 10^9.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.10 declares the
+bound 10^9, the nine questions (five factorise and four prime), and the marks
+T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/carried_read.py` raises `PRIME_LIMIT` to `10**9`;
+`typed_ladder.py` says factorise up to the same bound. `tests/test_typed_bounds.py`
+adds 5 tests; `test_typed_factorisations.py` moves its bound control above 10^9
+and corrects its stale codewords control to covering radius;
+`CARRIED_READ_STUDY.md` §7.4 and §7.10, `STATUS.md`, `WORK.yaml` and the tests
+README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 met. All 9 declared questions admitted
+with the literal read (step 1), the last step (2) computed, no carried step,
+the last step value equals the plan value; largest program 189,755 steps and
+all nine sum to 762,537. Every last-step lie refused at step 2; gate on and
+off identical for all 9. `factorise 1000000007` returns no chain; the composite
+factor witness for `factorise 1000000000` halts at exit 2.
+`test_typed_bounds.py` 5 passed in 78.46 s; `test_typed_factorisations.py`
+5 passed in 15.77 s. The stale codewords control, missed when Phase 364 made
+codewords said, is fixed.
+
+**Review of Phase 366.** Fresh-eyes review found one stale test control:
+`test_typed_certificates.py` C2 still expected `factorise 998244353` to return
+no chain, as it did in Phase 362, and its docstring and README row still named
+the `10^8` bound. It is moved to `factorise 1000000007` (above `10^9`) and the
+wording is corrected. No functional gap was found in the bound or the nine
+questions, and no other test still used the `10^8` bound. The focused tests
+pass; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; the remaining
+substrate facts, factorise above 10^9 and the plan search stay unsaid; the
+stored step-count readings wait on the owner's release.
+
+**Next.** The `machine-reading` row stays ready: the remaining substrate facts
+(covering radius, corrects, outcome, probability, always-right, confidence,
+unique-fraction, closure, descent), factorise above 10^9 and the plan search
+stay unsaid; the `llvq` citation and stored step-count readings wait on the
+owner's release.
+
 ## No round in flight — the rest of the Golay codeword weights as GLM-BAT (18 December 2026, Phase 365)
 
 **The line.** After reviewing and pushing Phase 364 (`9cd3e72f`), take the next

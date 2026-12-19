@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 18 December 2026 (Phase 366: the ``prime`` and ``factorise``
+trial-division bound is raised from 10^8 to 10^9, where the loop fits the
+stage budget; studies/CARRIED_READ_STUDY.md §7.10).*
+
 *Last altered 18 December 2026 (Phase 365: every substrate weight count
 0..24 as a certificate chain -- weights 8, 12 and 16 keep their counters
 and the rest are counted by the census;
@@ -42,7 +46,7 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   certificate plan is said too: its inputs are read from the question and
   one ``certificate`` step offers the witness, which the machine checks
   independently before it writes the answer text.  An answered ``factorise``
-  certificate plan is said the same way when its input is at most 10^8:
+  certificate plan is said the same way when its input is at most 10^9:
   the machine checks the offered prime factors by trial division and product.
   A declared slice of the ``substrate`` facts is said as one ``certificate``
   step whose machine rule computes the value from the Golay census or plain

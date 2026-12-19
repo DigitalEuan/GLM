@@ -687,6 +687,25 @@
 # confirmed reading's 55.65% at 9.90% -- the stored measurements are untouched, and the census and
 # full retake stay locked).
 
+# Also 18 December 2026 (Phase 366 review: the local Phase 366 commit is
+# reviewed before its push; the stale factorise control in
+# `test_typed_certificates.py` (expecting `factorise 998244353` unsaid) is
+# moved above 10^9 to `factorise 1000000007`, and its docstring and README row
+# now name the 10^9 bound; no functional gap was found and no other test used
+# the 10^8 bound; no stored reading was retaken).
+
+# Also 18 December 2026 (Phase 366: the trial-division bound for prime and
+# factorise is raised from 10^8 to 10^9 on the `machine-reading` line in
+# `CARRIED_READ_STUDY.md` §7.10, with marks T1-T4, C1, C2 and P1 declared
+# before the run; 9 questions (five factorise and four prime near the bound)
+# are admitted with the literal read and last step computed, no carried step,
+# largest program 189,755 steps and all nine sum to 762,537, a lie at the last
+# step refused at step 2, no answer moving with the gate on and off, factorise
+# above 10^9 returning no chain, and a composite-factor witness above the old
+# bound halting at exit 2; the stale codewords control in
+# `test_typed_factorisations.py` is corrected to covering radius; no stored
+# reading was retaken).
+
 # Also 18 December 2026 (Phase 365: the rest of the Golay codeword weights
 # 1-24 are said as GLM-BAT on the `machine-reading` line in
 # `CARRIED_READ_STUDY.md` §7.9, with marks T1-T4, C1, C2 and P1 declared
@@ -767,15 +786,15 @@
 # reading was retaken).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 365: the rest of the Golay codeword weights said as GLM-BAT
+last_altered: 18 December 2026  # Phase 366: the trial-division bound raised to 10^9
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: machine-reading
-  phase: 365
-  focus: "Say the rest of the Golay codeword weights 0..24 as GLM-BAT chains on the `machine-reading` line: declare every weight 1-24 and marks T1-T4, C1, C2 and P1 before the run in `CARRIED_READ_STUDY.md` §7.9, add an optional per-weight counter to the census, admit the 6 declared questions (weight 24 gives 1; weights 6, 1, 4, 17 and 23 give 0) with no carried step, refuse a last-step lie at its step, leave the answers unchanged with the gate on and off, keep covering radius, closure xor and probability unsaid, and keep the Golay census to one walk per program."
-  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: the remaining substrate facts (covering radius, corrects, outcome, probability, always-right, confidence, unique-fraction, closure, descent), factorise above 10^8 and the plan search stay unsaid; the `llvq` citation and the stored step-count readings wait on the owner's release."
+  phase: 366
+  focus: "Raise the trial-division bound for `prime` and `factorise` from 10^8 to 10^9 on the `machine-reading` line: declare the bound, the 9 questions and marks T1-T4, C1, C2 and P1 before the run in `CARRIED_READ_STUDY.md` §7.10, raise `PRIME_LIMIT` and the factorise chain cut-off to `10**9`, admit all 9 questions with the literal read and the last step computed and no carried step, refuse a last-step lie at its step, leave the answers unchanged with the gate on and off, keep factorise above 10^9 unsaid, refuse a composite-factor witness above the old bound, and fix the stale codewords control in the factorisations tests."
+  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: the remaining substrate facts (covering radius, corrects, outcome, probability, always-right, confidence, unique-fraction, closure, descent), factorise above 10^9 and the plan search stay unsaid; the `llvq` citation and the stored step-count readings wait on the owner's release."
   files:
     - WORK.yaml
     - STATUS.md
@@ -783,13 +802,12 @@ active_task:
     - studies/CARRIED_READ_STUDY.md
     - src/glm_universal/reasoning/typed_ladder.py
     - src/glm_universal/reasoning/carried_read.py
-    - src/glm_universal/reasoning/tool_machine.py
-    - src/glm_universal/tests/test_typed_substrate.py
-    - src/glm_universal/tests/test_typed_weights.py
+    - src/glm_universal/tests/test_typed_factorisations.py
+    - src/glm_universal/tests/test_typed_bounds.py
     - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_typed_weights.py -q"
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_typed_substrate.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_typed_bounds.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_typed_factorisations.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
     - "git diff --check"
@@ -941,8 +959,8 @@ items:
     section: "2.1"
     stage: ready
     studies: [MACHINE_READING_STUDY, TOOL_MACHINE_STUDY, FOLD_MACHINE_STUDY, CARRIED_READ_STUDY, LEECH_SHELLS_STUDY, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY, CONVERSATION_LICENSING_STUDY, NL_COMPOSITION_STUDY, PROSE_DEFINITIONS_STUDY, LANGUAGE_SOURCES_STUDY, PROSE_SHAPES_STUDY, PROSE_CODEBLOCKS_STUDY, PROSE_PARAGRAPHS_STUDY, YAML_GRAMMAR_STUDY, SCHOOL_PHRASES_STUDY, INDEFINITE_INTEGRAL_STUDY, YAML_NODES_STUDY, YAML_TAGS_STUDY]
-    read: "MACHINE_READING_STUDY.md §3-§4; TOOL_MACHINE_STUDY.md §7.4; FOLD_MACHINE_STUDY.md §7.4, §7.7; CARRIED_READ_STUDY.md §7.4, §7.6, §7.7, §7.8, §7.9; LEECH_SHELLS_STUDY.md §7.3; LEECH_SHELL_COUNT_STUDY.md §7.3; YAML_NODES_STUDY.md §1-§4; YAML_TAGS_STUDY.md §1-§4"
-    next: "Phase 365 said the rest of the Golay codeword weights 1-24 as GLM-BAT (18 December 2026, CARRIED_READ_STUDY.md §7.9): 6 questions (weight 24 gives 1; weights 6, 1, 4, 17 and 23 give 0) are admitted with no carried step, each program 131,009 steps, largest 131,009 and all six sum to 786,054, a lie at the last step refused at step 1, the gate on and off leaves all six answers unchanged, covering radius, closure xor and probability still return no chain, and two new weights in one program walk the census once; 5 focused tests pass in 126.07 s, the updated substrate file passes 5 in 175.68 s, and the focused regression files pass 44 with 1 skipped in 194.31 s. The remaining substrate facts (covering radius, corrects, outcome, probability, always-right, confidence, unique-fraction, closure, descent), factorise above 10^8 and the plan search stay unsaid; the `llvq` citation and stored step-count readings wait; no stored reading was retaken."
+    read: "MACHINE_READING_STUDY.md §3-§4; TOOL_MACHINE_STUDY.md §7.4; FOLD_MACHINE_STUDY.md §7.4, §7.7; CARRIED_READ_STUDY.md §7.4, §7.6, §7.7, §7.8, §7.9, §7.10; LEECH_SHELLS_STUDY.md §7.3; LEECH_SHELL_COUNT_STUDY.md §7.3; YAML_NODES_STUDY.md §1-§4; YAML_TAGS_STUDY.md §1-§4"
+    next: "Phase 366 raised the trial-division bound for prime and factorise from 10^8 to 10^9 (18 December 2026, CARRIED_READ_STUDY.md §7.10): 9 questions (five factorise and four prime) are admitted with the literal read and last step computed and no carried step, largest program 189,755 steps and all nine sum to 762,537, a lie at the last step refused at step 2, the gate on and off leaves all nine answers unchanged, factorise above 10^9 returns no chain, and a composite-factor witness above the old bound halts at exit 2; 5 focused tests pass in 78.46 s and the updated factorisations file passes 5 in 15.77 s, with its stale codewords control corrected to covering radius. The remaining substrate facts (covering radius, corrects, outcome, probability, always-right, confidence, unique-fraction, closure, descent), factorise above 10^9 and the plan search stay unsaid; the `llvq` citation and stored step-count readings wait; no stored reading was retaken."
 
   - id: corpus-fine
     marker: "3"

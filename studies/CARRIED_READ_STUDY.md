@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 366 review: the stale factorise control in `test_typed_certificates.py` is moved above 10^9 to `factorise 1000000007`, and its docstring and README row now name the 10^9 bound; no answer, mark or test count changes).*
+
+*Last altered 18 December 2026 (Phase 366: the trial-division bound for `prime` and `factorise` is raised from 10^8 to 10^9 in §7.10 -- 9 questions admitted with literal read and last step computed, no carried, largest 189,755 steps and all nine sum to 762,537, a last-step lie refused at step 2, no answer moving with the gate on and off, factorise above 10^9 returning no chain, and a composite factor above the old bound halted at exit 2; the other substrate facts remain unsaid; no stored reading retaken).*
+
 *Last altered 18 December 2026 (Phase 365 review: no functional gap; the branch for weights 8, 12 and 16 is simplified to one table and the C2 read names the values 0 and 1; no answer or mark changes).*
 
 *Last altered 18 December 2026 (Phase 365: the rest of the weight counts, weights 1-24 other than 8, 12 and 16, are said as GLM-BAT in §7.9 -- 6 questions admitted with no carried step, largest program 131,009 steps and all six sum to 786,054, a last-step lie refused at step 1, no answer moving with the gate on and off; the other substrate facts remain unsaid; no stored reading retaken).*
@@ -252,7 +256,8 @@ questions they withhold nothing, because nothing disagrees.
   (`FOLD_MACHINE_STUDY.md` §7.7); linear and Bezout by Phase 361 (§7.6);
   factorise by Phase 362 (§7.7); a declared slice of the substrate facts by
   Phase 364 (§7.8); the remaining weight counts by Phase 365 (§7.9); the
-  other substrate facts stay unsaid.
+  trial-division bound raised to 10^9 by Phase 366 (§7.10); the other
+  substrate facts stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -602,3 +607,71 @@ readings that record a step count are not re-taken: the owner holds the
 re-takes.
 
 *Last altered 18 December 2026 (Phase 365).*
+
+### 7.10 The trial-division bound raised to 10^9 for prime and factorise (Phase 366)
+
+**What is said now.** The constant ``PRIME_LIMIT`` (one definition,
+``reasoning/carried_read.py``) rises from ``10^8`` to ``10^9``. An answered
+``prime`` question at most ``10^9`` is computed by the machine's trial-division
+loop, and an answered ``factorise`` plan with input at most ``10^9`` is said as
+a chain and its offered factors are checked by trial division and product.
+Above ``10^9`` the behaviour is unchanged: ``factorise`` returns no chain and
+``prime`` stays carried. The rules of the two computations do not change; only
+one bound changes.
+
+**What was known before this was written.** An exploratory check with the
+bound patched in memory measured the trial-division cost near the new bound:
+189,593 machine steps for ``factorise 998244353`` and 189,755 for
+``factorise 999999937``, both under the 200,000-step budget. That check tested
+feasibility only; the marks below were declared before the code change and
+the measured run.
+
+**The declared nine questions.** Five factorise: ``factorise 998244353``
+(998244353^1), ``factorise 999999937`` (999999937^1), ``factorise
+1000000000`` (2^9,5^9), ``factorise 536870912`` (2^29), ``factorise
+999999999`` (3^4,37^1,333667^1). Four prime: ``is 998244353 prime`` (prime),
+``is 999999937 prime`` (prime), ``is 1000000000 prime`` (not prime), ``is
+999999999 prime`` (not prime).
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the nine declared questions is said and computed | 9 of 9 admitted, literal read from the question, last step computed, no carried | **met**: 9 of 9 admitted, literal read (step 1), last step (2) computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 9 of 9 admitted and last step value equals the plan value | **met**: 9 of 9 last step value equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 9 of 9 not admitted, first drift at the last step, nothing promoted | **met**: 9 of 9 not admitted, first drift at step 2, nothing promoted |
+| **T4** | no answer moves | the nine questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all 9 identical with the gate on and off (0 moved) |
+| **C1** | factorise above the new bound stays unsaid (control) | ``factorise 1000000007`` (answered, above 10^9) returns ``None`` from ``plan_chain`` and ``plan_check`` | **met**: the answered question returns ``None`` from both calls |
+| **C2** | a wrong factor witness above the old bound is still refused (control) | ``factorise 1000000000`` with the offered factors ``((10, 9),)`` halts at exit 2, not admitted | **met**: the composite-factor witness halted at exit 2, not admitted |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 189,755 machine steps; all nine sum to 762,537 |
+
+**What the run showed.** All nine declared questions are said and admitted,
+with the literal read from the question (step 1), the last step (step 2)
+computed, no carried step, and the machine's value equal to the plan's. The
+factorise answers are 998244353^1, 999999937^1, 2^9,5^9, 2^29 and
+3^4,37^1,333667^1; the prime answers are prime for both near-bound primes and
+not prime for both composites. Each program costs 21 to 189,755 machine steps;
+the largest is 189,755 and all nine sum to 762,537. Every last-step lie is
+refused at step 2; no answer moves with the gate on and off; factorise
+1000000007 returns no chain; the composite-factor witness for factorise
+1000000000 halts at exit 2. ``tests/test_typed_bounds.py`` holds 5 tests; all 5
+pass in 78.46 s. ``tests/test_typed_factorisations.py`` (with its bound control
+moved above 10^9 and its stale codewords control corrected to covering radius)
+holds 5 tests; all 5 pass in 15.77 s. The stale codewords control had not been
+updated when Phase 364 made codewords said; it was found and fixed here.
+
+**Not claimed.** Above ``10^9`` nothing is newly computed; the other substrate
+facts, factorise above ``10^9`` and the plan search stay unsaid. The rules are
+worked out here, not proved in Lean, and no Lean file is written for them. The
+stored readings that record a step count are not re-taken: the owner holds the
+re-takes.
+
+**Review (18 December 2026).** Fresh-eyes review found one stale test control:
+``test_typed_certificates.py`` C2 still expected ``factorise 998244353`` to
+return no chain, as it did in Phase 362, and its docstring and README row still
+named the ``10^8`` bound. It is moved to ``factorise 1000000007`` (above
+``10^9``) and the wording is corrected. No functional gap was found in the
+bound or the nine questions, and no other test still used the ``10^8`` bound.
+The focused tests pass; the commit is amended and pushed.
+
+*Last altered 18 December 2026 (Phase 366 review).*
