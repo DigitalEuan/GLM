@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 375 review: the local Phase 375 commit is reviewed before its push; the redundant positive-remainder check (`IF %XR% LSS 1`) is removed because the weight-4 equality already fails when the remainder is not positive, so each program falls from 131,105 to 131,104 steps, largest 131,104, all six sum to 786,624 and C2 131,205, with all marks still met; the 5 tests pass and the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
+
+*Last altered 19 December 2026 (Phase 375: the `unique-fraction` substrate fact is said as GLM-BAT in §7.19 -- 6 declared questions admitted with one certificate step computed and no carried step, value 2325/4096, each program 131,105 machine steps, largest 131,105 and all six sum to 786,630, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, covering radius, closure xor, probability at 1/10, an outcome of 20 errors and confidence at 1/10 still return no chain, and two facts in one program walk the census once at 131,207 steps; 5 focused tests pass in 128.90 s; no stored reading retaken and no Lean verification claimed).*
+
 *Last altered 19 December 2026 (Phase 375 pre-registration: §7.19 declares the `unique-fraction` substrate fact as GLM-BAT before code -- one certificate step computed from the Golay census, the binomial count of words of weight at most 3 and the weight-4 check, six declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
 
 *Last altered 19 December 2026 (Phase 374 review: the local Phase 374 commit is reviewed before its push; one redundant lower-bound program line is removed, so each program falls from 131,014 to 131,013 steps, largest 131,013 and all six sum 786,078, C2 131,023, with all marks still met; the 5 tests pass and the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
@@ -312,10 +316,11 @@ questions they withhold nothing, because nothing disagrees.
   and 1 by Phase 370 (§7.14); `outcome` at weights 21..24 by Phase 371
   (§7.15); `closure` for AND and OR by Phase 372 (§7.16); `outcome` at the odd
   weights 5..19 by Phase 373 (§7.17); `confidence` at rate 1/2 for distances
-  0..3 by Phase 374 (§7.18); the other substrate facts (covering radius,
-  outcome for the even weights 4..20, probability for rates between 0 and 1,
-  confidence for other rates and distances, unique-fraction, closure xor,
-  descent), factorise above 10^9 and the plan search stay unsaid.
+  0..3 by Phase 374 (§7.18); `unique-fraction` by Phase 375 (§7.19); the
+  other substrate facts (covering radius, outcome for the even weights
+  4..20, probability for rates between 0 and 1, confidence for other rates
+  and distances, closure xor, descent), factorise above 10^9 and the plan
+  search stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -1502,9 +1507,10 @@ fill the 1771 cosets six apiece. Thus 2325 of the 4096 cosets decode
 uniquely, and the share of 24-bit words that decode uniquely is
 ``2325 * 4096 / 2^24 = 2325/4096``. The machine walks the Golay census,
 checks ``YNALL = 4096`` and ``YNMIN = 8``, sums ``C(24,i)`` for ``i = 0..3``
-by integer loops, checks that the sum is at most ``YNALL`` and that
-``C(24,4)`` equals six times the remaining cosets, and writes
-``sum/YNALL = 2325/4096``. It does not copy the planner's claim.
+by integer loops, computes ``C(24,4)`` and checks that it equals six times
+the remaining cosets (the check also forces the remaining count to be at
+least 1), and writes ``sum/YNALL = 2325/4096``. It does not copy the
+planner's claim.
 
 **The chain shape.**
 
@@ -1533,13 +1539,13 @@ code``. Each answers ``2325/4096``.
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | to be read |
-| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value: 2325/4096 | to be read |
-| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be read |
-| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be read |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10 return ``None`` from ``plan_chain`` and ``plan_check`` | to be read |
-| **C2** | two said facts in one program walk the census once (control) | two ``unique-fraction`` facts in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values 2325/4096 | to be read |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be read |
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | **met**: 6 of 6 admitted, one certificate step computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value: 2325/4096 | **met**: 6 of 6 admitted, last step value 2325/4096 equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | **met**: 6 of 6 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all six identical with the gate on and off |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10 return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all five return ``None`` from both |
+| **C2** | two said facts in one program walk the census once (control) | two ``unique-fraction`` facts in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values 2325/4096 | **met**: one ``CALL :GOLAY``, both steps computed and admitted, both values 2325/4096, 131,205 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 131,104 machine steps; all six sum to 786,624 |
 
 **What was known before this was written.** An exploratory read of the
 planner and the law absorption in Python confirmed the six question shapes,
@@ -1548,4 +1554,34 @@ arguments, the coset table holding 2325 unique leaders and 1771 six-way
 ties, and the binomial arithmetic ``1 + 24 + 276 + 2024 = 2325`` with
 ``10626 = 6 * 1771``. No GLM-BAT program was run before this declaration.
 
-*Last altered 19 December 2026 (Phase 375 pre-registration).*
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. All six
+declared questions are admitted with one certificate step computed and no
+carried step; the value is ``2325/4096`` for all six and equals the plan's
+own value. Each program costs 131,104 machine steps, so the largest is
+131,104 and all six sum to 786,624. A lie at the last step is refused at
+step 1 in all six. With the gate on and off the six answers are identical.
+The five outside-slice questions (covering radius, closure xor, probability
+right at 1/10, an outcome of 20 errors and confidence at distance 1 and
+rate 1/10) return no chain. Two facts in one program walk the census once
+with one ``CALL :GOLAY``, cost 131,205 machine steps and give the values
+``2325/4096`` and ``2325/4096``. ``test_typed_unique_fraction.py`` 5 passed
+in 128.90 s.
+
+**Review (19 December 2026).** Fresh-eyes review found no functional gap in
+the rule, the six questions or the generated program: the machine checks the
+census count 4096 and the minimum weight 8, sums the words of weight at most
+3 by integer loops, checks the weight-4 count 10626 against six times the
+remaining cosets and writes ``%XU%/%YNALL%``. The generated program had one
+redundant positive-remainder line (``IF %XR% LSS 1``): when the remainder is
+zero or negative, the weight-4 equality already fails. It is removed, so
+each program falls from 131,105 to 131,104 steps, largest 131,104, all six
+sum to 786,624 and C2 is 131,205, with all marks still met. The 5 tests
+pass; the commit is amended and pushed.
+
+**Not claimed.** The other substrate facts (covering radius, outcome for the
+even weights 4..20, probability for rates between 0 and 1, confidence for
+other rates and distances, closure xor, descent), factorise above 10^9 and
+the plan search stay unsaid. No held check ran; no stored measurement was
+written or retaken; no Lean verification is claimed.
+
+*Last altered 19 December 2026 (Phase 375).*

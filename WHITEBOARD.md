@@ -1,6 +1,32 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `unique-fraction` substrate fact as GLM-BAT (19 December 2026, Phase 375)
+
+**The line.** After reviewing and pushing Phase 374 (`2f3569d9`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `unique-fraction` substrate fact was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.19 declares the rule (minimum weight 8 makes every word of weight at most 3 a unique coset leader, so 1 + 24 + 276 + 2024 = 2325 of the 4096 cosets decode uniquely and the rest tie six ways at weight 4; the share is 2325/4096), the six questions, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says `unique-fraction`; `reasoning/carried_read.py` checks the census count and minimum weight, computes the binomial counts, checks that the weight-4 words fill the remaining cosets six apiece and writes `%XU%/%YNALL%`; `tests/test_typed_unique_fraction.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.19, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed and no carried step; value `2325/4096` for all six; each program 131,105 machine steps, largest 131,105 and all six sum to 786,630; every last-step lie refused at step 1; gate on and off identical for all 6; the five outside-slice questions (covering radius, closure xor, probability at 1/10, an outcome of 20 errors and confidence at distance 1 and rate 1/10) return no chain; two facts in one program use one `CALL :GOLAY` at 131,207 steps. `test_typed_unique_fraction.py` 5 passed in 128.90 s.
+
+**Review of Phase 375.** Fresh-eyes review found no functional gap in the
+rule, the six questions or the generated program: the machine checks the
+census count 4096 and the minimum weight 8, sums the words of weight at most
+3 by integer loops, checks the weight-4 count 10626 against six times the
+remaining cosets and writes `%XU%/%YNALL%`. The generated program had one
+redundant positive-remainder line (`IF %XR% LSS 1`): when the remainder is
+zero or negative, the weight-4 equality already fails. It is removed, so
+each program falls from 131,105 to 131,104 steps, largest 131,104, all six
+sum to 786,624 and C2 is 131,205, with all marks still met. The 5 tests
+pass; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; the other substrate facts (covering radius, outcome for the even weights 4..20, probability for rates between 0 and 1, confidence for other rates and distances, closure xor, descent), factorise above 10^9 and the plan search stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** The `descent` substrate fact (answer False): the next round will declare the slice and the rule before code. The other substrate facts, factorise above 10^9 and the plan search stay unsaid.
+
 ## No round in flight — the `confidence` substrate fact at rate 1/2 for distances 0..3 as GLM-BAT (19 December 2026, Phase 374)
 
 **The line.** After reviewing and pushing Phase 373 (`420f7318`), take the

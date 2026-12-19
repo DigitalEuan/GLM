@@ -33,7 +33,7 @@ Phase 151 carried every value that came from outside the machine.  Here:
   Phase 370: ``probability`` at rates 0 and 1; Phase 371: ``outcome`` at
   weights 21..24; Phase 372: ``closure`` for AND and OR; Phase 373:
   ``outcome`` for the odd weights 5..19; Phase 374: ``confidence`` at rate
-  1/2 for distances 0..3)
+  1/2 for distances 0..3; Phase 375: ``unique-fraction``)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -50,6 +50,15 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 375, review: the ``unique-fraction``
+substrate fact is computed from the Golay census and the binomial counts;
+the redundant positive-remainder program line is removed;
+studies/CARRIED_READ_STUDY.md §7.19).*
+
+*Last altered 19 December 2026 (Phase 375: the ``unique-fraction``
+substrate fact is computed from the Golay census and the binomial counts;
+studies/CARRIED_READ_STUDY.md §7.19).*
 
 *Last altered 19 December 2026 (Phase 374, review: the ``confidence``
 substrate fact is computed at rate 1/2 for distances 0..3 from the Golay
@@ -630,6 +639,33 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 "SET /A XT=(YNMIN-1)/2",
                 "IF %XK% GTR %XT% EXIT /B 2",
                 f"SET S{k}=1/%YNALL%"]
+            return "verdict"
+        if fact == "unique-fraction":
+            if args:
+                raise Unsaid("a unique-fraction fact with an argument")
+            itop, idone = b.label("UFI"), b.label("UFID")
+            jtop, jdone = b.label("UFJ"), b.label("UFJD")
+            b.lines += [
+                "REM unique leaders: minimum weight 8 makes every word of "
+                "weight at most 3 a unique leader; weight-4 words fill the "
+                "rest six apiece",
+                tm.census_lines_for(b, minimum=True),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "IF %YNMIN% NEQ 8 EXIT /B 2",
+                "SET /A XN=24", "SET /A XU=0", "SET /A XW=0",
+                "SET /A XI=0",
+                f":{itop}", f"IF %XI% GTR 4 GOTO {idone}",
+                "SET /A XT=1", "SET /A XJ=0",
+                f":{jtop}", f"IF %XJ% GEQ %XI% GOTO {jdone}",
+                "SET /A XT=XT*(XN-XJ)/(XJ+1)",
+                "SET /A XJ=XJ+1", f"GOTO {jtop}", f":{jdone}",
+                "IF %XI% LEQ 3 SET /A XU=XU+XT",
+                "IF %XI% EQU 4 SET /A XW=XT",
+                "SET /A XI=XI+1", f"GOTO {itop}", f":{idone}",
+                "SET /A XR=YNALL-XU",
+                "SET /A XT=6*XR",
+                "IF %XW% NEQ %XT% EXIT /B 2",
+                f"SET S{k}=%XU%/%YNALL%"]
             return "verdict"
         if fact == "always-right":
             if len(args) != 2:

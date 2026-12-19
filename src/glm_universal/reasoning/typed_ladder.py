@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 19 December 2026 (Phase 375: the ``unique-fraction``
+substrate fact is said as a certificate chain;
+studies/CARRIED_READ_STUDY.md §7.19).*
+
 *Last altered 19 December 2026 (Phase 374: the ``confidence`` substrate
 fact at rate 1/2 for distances 0..3 is said as a certificate chain;
 studies/CARRIED_READ_STUDY.md §7.18).*
@@ -88,7 +92,7 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   21..24 and odd weights 5..19, ``probability`` at rates 0 and 1,
   ``always-right`` at a rate in [0, 1], ``closure`` for AND and OR,
   ``perfect`` at 23 and 24, ``confidence`` at rate 1/2 for distances 0..3,
-  and ``kissing``.  The other substrate facts stay
+  ``unique-fraction``, and ``kissing``.  The other substrate facts stay
   unsaid.  A plan the machine disagrees with is to be
   refused as ``MACHINE_DRIFT``.
 * **A field answer as one read.**  A ``field`` answer whose value is a
@@ -323,15 +327,16 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
 def _substrate_chain(planned, o) -> Optional[object]:
     """One certificate step for a substrate fact the machine can compute
     from the Golay census or plain arithmetic; ``None`` for a fact outside
-    the said slice (Phases 364, 365, 367, 368, 369, 370, 371, 372, 373 and
-    374)."""
+    the said slice (Phases 364, 365, 367, 368, 369, 370, 371, 372, 373, 374
+    and 375)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
     if not args:
         return None
     key, rest = str(args[0]), tuple(args[1:])
-    if key in ("codewords", "rate", "min-distance", "corrects", "kissing"):
+    if key in ("codewords", "rate", "min-distance", "corrects", "kissing",
+               "unique-fraction"):
         if rest:
             return None
         detail = {"kind": "substrate", "fact": key, "args": ()}
