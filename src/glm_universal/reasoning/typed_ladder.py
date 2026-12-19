@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 19 December 2026 (Phase 370: the ``probability`` substrate fact
+at bit-flip rates 0 and 1 is said as a certificate chain;
+studies/CARRIED_READ_STUDY.md §7.14).*
+
 *Last altered 19 December 2026 (Phase 369: the ``outcome`` substrate fact
 for 0..3 errors is said as a certificate chain from the minimum weight;
 studies/CARRIED_READ_STUDY.md §7.13).*
@@ -299,7 +303,7 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
 def _substrate_chain(planned, o) -> Optional[object]:
     """One certificate step for a substrate fact the machine can compute
     from the Golay census or plain arithmetic; ``None`` for a fact outside
-    the said slice (Phases 364, 365, 367, 368 and 369)."""
+    the said slice (Phases 364, 365, 367, 368, 369 and 370)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
@@ -340,6 +344,20 @@ def _substrate_chain(planned, o) -> Optional[object]:
         if not 0 <= weight <= 3:
             return None
         detail = {"kind": "substrate", "fact": key, "args": (weight,)}
+    elif key == "probability":
+        if len(rest) != 2:
+            return None
+        which, rate_arg = rest
+        if str(which) not in ("right", "wrong", "refused"):
+            return None
+        try:
+            rate = Fraction(rate_arg)
+        except (TypeError, ValueError, ZeroDivisionError):
+            return None
+        if rate not in (0, 1):
+            return None
+        detail = {"kind": "substrate", "fact": key,
+                  "args": (str(which), rate.numerator, rate.denominator)}
     elif key == "always-right":
         if len(rest) != 1:
             return None

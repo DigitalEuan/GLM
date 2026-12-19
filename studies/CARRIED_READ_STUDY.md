@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 370 review: no functional gap; two rate checks are merged into one check that accepts only 0 and 1, no generated program line changes, and the re-read counts stay at 6 for rate 0, 131,010 for rate 1, largest 131,010, sum 393,042 and C2 131,017 with all marks still met; the 5 tests pass; the study now says the machine accepts only 0 or 1; the commit is amended and pushed).*
+
+*Last altered 19 December 2026 (Phase 370: the `probability` substrate fact at bit-flip rates 0 and 1 is said as GLM-BAT in §7.14 -- 5 declared questions admitted with one certificate step computed and no carried step, values 1, 0, 0, 1 and 0, rate-0 programs 6 steps each, rate-1 programs 131,010 steps each, largest 131,010 and all five sum to 393,042, a last-step lie refused at step 1, the gate on and off leaves all five answers unchanged, covering radius, closure xor, probability at 1/10 and probability at 1/2 still return no chain, and two facts in one program walk the census once at 131,017 steps; 5 focused tests pass in 68.37 s; no stored reading retaken and no Lean verification claimed).*
+
 *Last altered 19 December 2026 (Phase 370 pre-registration: §7.14 declares the `probability` substrate fact at bit-flip rates 0 and 1 as GLM-BAT before code -- one certificate step computed from the rate and the weight-24 census at rate 1, five declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
 
 *Last altered 19 December 2026 (Phase 369 review: no functional gap; one redundant lower-bound program line is removed, so each program falls from 131,014 to 131,013 steps, largest 131,013 and sum 655,065, C2 131,020, with all marks still met; the 5 tests pass in 108.98 s; the commit is amended and pushed).*
@@ -278,8 +282,9 @@ questions they withhold nothing, because nothing disagrees.
   Phase 364 (§7.8); the remaining weight counts by Phase 365 (§7.9); the
   trial-division bound raised to 10^9 by Phase 366 (§7.10); the `corrects`
   substrate fact by Phase 367 (§7.11); `always-right` by Phase 368 (§7.12);
-  `outcome` for 0..3 errors by Phase 369 (§7.13); the other substrate facts
-  (covering radius, outcome for 4..24, probability, confidence,
+  `outcome` for 0..3 errors by Phase 369 (§7.13); `probability` at rates 0
+  and 1 by Phase 370 (§7.14); the other substrate facts (covering radius,
+  outcome for 4..24, probability for rates between 0 and 1, confidence,
   unique-fraction, closure, descent), factorise above 10^9 and the plan
   search stay unsaid.
 
@@ -1002,7 +1007,7 @@ copy the planner's claim.
 * ``_substrate_chain`` accepts ``probability`` with one outcome name in
   ``right``, ``wrong`` and ``refused`` and one rate equal to 0 or 1; any other
   rate or fact returns ``None``.
-* The machine rejects a rate outside [0, 1] and an outcome name it does not
+* The machine rejects any rate except 0 or 1 and an outcome name it does not
   know. At rate 0 it writes 1 for ``right`` and 0 for ``wrong`` or
   ``refused``. At rate 1 it checks ``YNALL = 4096`` and ``YNW24 = 1`` and
   writes 1 for ``wrong`` and 0 for ``right`` or ``refused``. A wrong claim
@@ -1022,18 +1027,43 @@ decoder refuses at a bit-flip rate of 1`` (``0``).
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the five declared questions is said and computed | 5 of 5 admitted, one certificate step computed, no carried | pending |
-| **T2** | the machine's value is the plan's own answer value | 5 of 5 admitted and last step value equals the plan value: 1, 0, 0, 1, 0 | pending |
-| **T3** | a lie at the last step of each said plan is refused at its step | 5 of 5 not admitted, first drift at the last step, nothing promoted | pending |
-| **T4** | no answer moves | the five questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10 and probability right at 1/2 return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
-| **C2** | two said facts in one program walk the census once (control) | ``probability`` wrong at 1 and ``probability`` right at 1 in one program: one ``CALL :GOLAY``, both steps computed and admitted, the values 1 and 0 | pending |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+| **T1** | every one of the five declared questions is said and computed | 5 of 5 admitted, one certificate step computed, no carried | **met**: 5 of 5 admitted, one certificate step computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 5 of 5 admitted and last step value equals the plan value: 1, 0, 0, 1, 0 | **met**: 5 of 5 admitted, last step values 1, 0, 0, 1 and 0 equal the plan values |
+| **T3** | a lie at the last step of each said plan is refused at its step | 5 of 5 not admitted, first drift at the last step, nothing promoted | **met**: 5 of 5 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the five questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all five identical with the gate on and off |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10 and probability right at 1/2 return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all four return ``None`` from both |
+| **C2** | two said facts in one program walk the census once (control) | ``probability`` wrong at 1 and ``probability`` right at 1 in one program: one ``CALL :GOLAY``, both steps computed and admitted, the values 1 and 0 | **met**: one ``CALL :GOLAY``, both steps computed and admitted, values 1 and 0, 131,017 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 131,010 machine steps; all five sum to 393,042 |
 
 **What was known before this was written.** An exploratory read of the
 planner and the law absorption in Python confirmed the question shapes, the
 planner's values ``1``, ``0``, ``0``, ``1`` and ``0`` for the five questions,
-and that probabilities at 1/10 and 1/2 stay out of the slice. No GLM-BAT
-program was run before this declaration.
+and that probabilities at 1/10 and 1/2 stay out of the slice. No GLM-BAT program was run before this declaration.
 
-*Last altered 19 December 2026 (Phase 370 pre-registration).*
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. All five
+declared questions are admitted with one certificate step computed and no
+carried step; the values are 1, 0, 0, 1 and 0 and equal the plan's values.
+The two rate-0 programs cost 6 machine steps each; the three rate-1 programs
+cost 131,010 each, so the largest is 131,010 and all five sum to 393,042. A
+lie at the last step is refused at step 1 in all five. With the gate on and
+off the five answers are identical. The four outside-slice questions
+(covering radius, closure xor, probability right at 1/10 and probability
+right at 1/2) return no chain. Two facts in one program (``probability``
+wrong at 1 and ``probability`` right at 1) walk the census once with one
+``CALL :GOLAY``, cost 131,017 machine steps and give the values 1 and 0.
+``test_typed_probability.py`` 5 passed in 68.37 s.
+
+**Not claimed.** Probabilities at rates strictly between 0 and 1 stay unsaid,
+as do the other substrate facts (covering radius, outcome for 4..24,
+confidence, unique-fraction, closure, descent), factorise above 10^9 and the
+plan search. No held check ran; no stored measurement was written or
+retaken; no Lean verification is claimed.
+
+**Review (19 December 2026).** Fresh-eyes review found no functional gap in
+the rule or the five questions. It merged the two rate checks into one check
+that accepts only rates 0 and 1, so the wording matches the slice and no
+generated program line changes. The re-read counts stay at 6 for rate 0,
+131,010 for rate 1, largest 131,010 and sum 393,042, C2 131,017, with all
+marks still met. The 5 tests pass; the commit is amended and pushed.
+
+*Last altered 19 December 2026 (Phase 370 review).*

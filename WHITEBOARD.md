@@ -1,6 +1,56 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `probability` substrate fact at rates 0 and 1 as GLM-BAT (19 December 2026, Phase 370)
+
+**The line.** After reviewing and pushing Phase 369 (`97ab0a34`), take the
+next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4,
+`STATUS.md` §2.1 item 2): the `probability` substrate fact was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.14 declares the
+rule (rate 0: zero error, right with probability 1; rate 1: all-ones error is
+a codeword, so decoding is wrong with probability 1 and never right or
+refused), the five questions, and the marks T1-T4, C1, C2 and P1. Rates
+strictly between 0 and 1 stay unsaid.
+
+**What was built.** `reasoning/typed_ladder.py` says `probability` with an
+outcome name (`right`, `wrong`, `refused`) and a rate of 0 or 1;
+`reasoning/carried_read.py` writes the value from the outcome name at rate
+0, and at rate 1 checks the existing Golay census weight-24 counter
+(`YNALL=4096`, `YNW24=1`) and writes the value;
+`tests/test_typed_probability.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4
+and §7.14, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 5 declared questions
+admitted with one certificate step computed and no carried step; values 1,
+0, 0, 1 and 0; the two rate-0 programs cost 6 steps each and the three
+rate-1 programs 131,010 each, largest 131,010 and all five sum to 393,042;
+every last-step lie refused at step 1; gate on and off identical for all 5;
+the four outside-slice questions (covering radius, closure xor, probability
+at 1/10 and probability at 1/2) return no chain; two facts in one program use
+one `CALL :GOLAY` at 131,017 steps. `test_typed_probability.py` 5 passed in
+68.37 s.
+
+**Review of Phase 370.** Fresh-eyes review found no functional gap in the
+rule or the five questions. It merged the two rate checks into one check
+that accepts only 0 and 1, so the study wording matches the slice and no
+generated program line changes. The re-read counts stay at 6 for rate 0,
+131,010 for rate 1, largest 131,010 and sum 393,042, C2 131,017, with all
+marks still met. The 5 tests pass; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; probabilities
+at rates strictly between 0 and 1, the other substrate facts (covering
+radius, outcome for 4..24, confidence, unique-fraction, closure, descent),
+factorise above 10^9 and the plan search stay unsaid; the stored step-count
+readings wait on the owner's release.
+
+**Next.** The `machine-reading` row stays ready: the remaining substrate facts
+(covering radius, outcome for 4..24, probability for rates between 0 and 1,
+confidence, unique-fraction, closure, descent), factorise above 10^9 and the
+plan search stay unsaid; the `llvq` citation and stored step-count readings
+wait on the owner's release.
+
 ## No round in flight — the `outcome` substrate fact for 0..3 errors as GLM-BAT (19 December 2026, Phase 369)
 
 **The line.** After reviewing and pushing Phase 368 (`81f7a9a9`), take the

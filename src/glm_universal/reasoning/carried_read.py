@@ -47,6 +47,11 @@ Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
 
+*Last altered 19 December 2026 (Phase 370, review: the ``probability``
+substrate fact is computed at bit-flip rates 0 and 1 from the rate and the
+weight-24 census, and the two rate checks are one check that accepts only 0
+and 1; studies/CARRIED_READ_STUDY.md §7.14).*
+
 *Last altered 19 December 2026 (Phase 369, review: the ``outcome`` substrate
 fact is computed for error weights 0..3 from the minimum weight, and the
 redundant lower-bound line is removed from the generated program;
@@ -464,6 +469,33 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 "SET /A XT=(YNMIN-1)/2",
                 "IF %XK% GTR %XT% EXIT /B 2",
                 f"SET S{k}=right"]
+            return "verdict"
+        if fact == "probability":
+            if len(args) != 3:
+                raise Unsaid("a probability without an outcome and a rate")
+            which = str(args[0])
+            if which not in ("right", "wrong", "refused"):
+                raise Unsaid("a probability outcome the machine does not know")
+            try:
+                num, den = int(str(args[1])), int(str(args[2]))
+            except ValueError:
+                raise Unsaid("a probability rate that is not a pair of "
+                             "numbers") from None
+            if den <= 0 or num not in (0, den):
+                raise Unsaid("a probability rate outside 0 and 1")
+            if num == 0:
+                b.lines += [
+                    "REM no bit flips: the error is the zero word and "
+                    "decoding is right",
+                    f"SET S{k}={'1' if which == 'right' else '0'}"]
+                return "verdict"
+            b.lines += [
+                "REM at rate 1 every bit flips: the all-ones error is a "
+                "codeword, so decoding is wrong",
+                tm.census_lines_for(b, weight=24),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "IF %YNW24% NEQ 1 EXIT /B 2",
+                f"SET S{k}={'1' if which == 'wrong' else '0'}"]
             return "verdict"
         if fact == "always-right":
             if len(args) != 2:
