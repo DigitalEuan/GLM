@@ -1,6 +1,22 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `confidence` substrate fact at rate 1/4 for distances 0..3 as GLM-BAT (19 December 2026, Phase 378)
+
+**The line.** After reviewing and pushing Phase 377 (`c3790127`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `confidence` substrate fact at bit-flip rate 1/4 for distances 0..3 was still unsaid, leaving the old control at rate 1/10 unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.22 declares the rule (at rate 1/4 the posterior is 3^(24-d) over the coset weight sum of 3^(24-w); the Golay census counts the coset words at each weight that can occur for distance d and checks their sum is 4096), the six questions, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/tool_machine.py` adds optional coset weight counters for each requested distance 0..3; `reasoning/typed_ladder.py` says `confidence` at rate 1/4 as well as 1/2 for distances 0..3; `reasoning/carried_read.py` checks the census count 4096, minimum weight 8, the radius and the coset count sum, computes the denominator and numerator, reduces by the gcd and writes the exact fraction; `tests/test_typed_confidence_quarter.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.22, `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed and no carried step; values the four declared fractions (distance 0 `282429536481/316475969536`, distance 1 `31381059609/45456117760`, distance 2 `3486784401/9073561600`, distance 3 `387420489/2515456000`); distance-0 programs 151,684 machine steps each, distance-1 programs 168,020 each, distance-2 program 176,212 and distance-3 program 180,289, largest 180,289 and all six sum to 995,909; every last-step lie refused at step 1; gate on and off identical for all six; the six outside-slice questions (covering radius, closure xor, probability at 1/10, an outcome of 4 errors, an outcome of 20 errors and confidence at distance 1 and rate 1/10) return no chain; two facts at distances 0 and 1 in one program walk the census once with one `CALL :GOLAY` at 188,701 steps. `test_typed_confidence_quarter.py` 5 passed in 171.29 s.
+
+**Review of Phase 378.** Fresh-eyes review found no functional gap in the rule, the six questions or the generated program: the census walk leaves out the all-zero codeword and each coset counter starts at 1 at weight d for e_d itself, so the sum check 4096 covers all 4096 words; the numerator is the running power of 3 at weight d, the denominator is the weighted sum of the counters, and the gcd loop divides both exactly. The rate 1/2 branch is unchanged, no line is dead or repeated, the six questions and six controls are as declared, the stored run counts are unchanged and the 5 tests pass. One overlong docstring line in `typed_ladder.py` is wrapped; the commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the old control at rate 1/10 and the other substrate facts (covering radius, outcome for the even weights 4 and 20, probability for rates between 0 and 1, confidence for other rates and distances, closure xor), factorise above 10^9 and the plan search stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** The `probability` substrate fact at rate 1/4 for the outcomes right, wrong and refused, leaving the old controls at rates 1/10 and 1/2 and the other substrate facts unsaid; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `outcome` substrate fact for the even weights 6..18 as GLM-BAT (19 December 2026, Phase 377)
 
 **The line.** After reviewing and pushing Phase 376 (`338c9f2e`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `outcome` substrate fact for the even weights 6..18 was still unsaid, leaving the old controls 4 and 20 unsaid.

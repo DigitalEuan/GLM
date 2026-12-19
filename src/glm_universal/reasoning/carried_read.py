@@ -34,7 +34,8 @@ Phase 151 carried every value that came from outside the machine.  Here:
   weights 21..24; Phase 372: ``closure`` for AND and OR; Phase 373:
   ``outcome`` for the odd weights 5..19; Phase 374: ``confidence`` at rate
   1/2 for distances 0..3; Phase 375: ``unique-fraction``; Phase 376:
-  ``descent``; Phase 377: ``outcome`` for the even weights 6..18)
+  ``descent``; Phase 377: ``outcome`` for the even weights 6..18; Phase
+  378: ``confidence`` at rate 1/4 for distances 0..3)
   and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
@@ -51,6 +52,10 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 378: the ``confidence`` substrate
+fact at bit-flip rate 1/4 for distances 0..3 is computed from the Golay
+census and the coset weight counts; studies/CARRIED_READ_STUDY.md §7.22).*
 
 *Last altered 19 December 2026 (Phase 377, review: the ``outcome``
 substrate fact for the even weights 6..18 is computed from the Golay census
@@ -657,22 +662,53 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
             except ValueError:
                 raise Unsaid("a confidence argument that is not a "
                              "number") from None
-            if den <= 0 or 2 * num != den:
+            if den <= 0 or (2 * num != den and 4 * num != den):
                 raise Unsaid("a confidence rate the machine does not "
                              "compute")
             if not 0 <= dist <= 3:
                 raise Unsaid("a confidence distance the machine does not "
                              "compute")
+            if 2 * num == den:
+                b.lines += [
+                    "REM at rate 1/2 every codeword is equally likely, so "
+                    "one of the 4096 codewords is right with probability "
+                    "1/4096",
+                    tm.census_lines_for(b, minimum=True),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    f"SET /A XK={dist}",
+                    "SET /A XT=(YNMIN-1)/2",
+                    "IF %XK% GTR %XT% EXIT /B 2",
+                    f"SET S{k}=1/%YNALL%"]
+                return "verdict"
+            weights = tm.confidence_weights(dist)
             b.lines += [
-                "REM at rate 1/2 every codeword is equally likely, so one "
-                "of the 4096 codewords is right with probability 1/4096",
-                tm.census_lines_for(b, minimum=True),
+                "REM at rate 1/4 the posterior is 3^(24-d) over the coset "
+                "weight sum of 3^(24-w)",
+                tm.census_lines_for(b, minimum=True, confidence=dist),
                 "IF %YNALL% NEQ 4096 EXIT /B 2",
                 "IF %YNMIN% NEQ 8 EXIT /B 2",
                 f"SET /A XK={dist}",
                 "SET /A XT=(YNMIN-1)/2",
                 "IF %XK% GTR %XT% EXIT /B 2",
-                f"SET S{k}=1/%YNALL%"]
+                "SET /A XS=" + "+".join(f"YC{dist}W{w}" for w in weights),
+                "IF %XS% NEQ %YNALL% EXIT /B 2",
+                "SET /A XD=0", "SET /A XP=1", "SET /A XN=0"]
+            for w in range(24, -1, -1):
+                if w in weights:
+                    b.lines.append(f"SET /A XD=XD+YC{dist}W{w}*XP")
+                if w == dist:
+                    b.lines.append("SET /A XN=XP")
+                if w:
+                    b.lines.append("SET /A XP=XP*3")
+            gtop, gdone = b.label("CFG"), b.label("CFGD")
+            b.lines += ["SET /A XA=XN", "SET /A XB=XD",
+                        f":{gtop}", f"IF %XB% EQU 0 GOTO {gdone}",
+                        "SET /A XT=XA-(XA/XB)*XB",
+                        "SET /A XA=XB", "SET /A XB=XT",
+                        f"GOTO {gtop}", f":{gdone}",
+                        "SET /A XN=XN/XA", "SET /A XD=XD/XA",
+                        f"SET S{k}=%XN%/%XD%"]
             return "verdict"
         if fact == "unique-fraction":
             if args:

@@ -3,6 +3,10 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 19 December 2026 (Phase 378: the Golay census can count the
+coset weights of the error word at one distance 0..3 when the ``confidence``
+substrate fact reads them; existing programs are unchanged).*
+
 *Last altered 19 December 2026 (Phase 377, review: the Golay census can
 count the miscorrected and refused patterns at each requested even error
 weight when the ``outcome`` substrate fact reads them; the counter lines
@@ -355,15 +359,41 @@ def _census_line(b) -> str:
     return "CALL :GOLAY"
 
 
+#: The nonzero codeword weights of the extended Golay code, from which the
+#: coset weights at distance 0..3 follow (Phase 378).
+_GOLAY_WEIGHTS: Tuple[int, ...] = (0, 8, 12, 16, 24)
+
+
+def confidence_weights(dist: int) -> Tuple[int, ...]:
+    """The weights that can occur in the coset of the error word of weight
+    ``dist`` (0..3): ``W + dist - 2*j`` for a Golay codeword weight ``W``,
+    with the zero codeword giving the weight ``dist`` itself and the
+    all-ones codeword giving ``24 - dist`` (Phase 378)."""
+    out = set()
+    for codeword_weight in _GOLAY_WEIGHTS:
+        if codeword_weight == 0:
+            out.add(dist)
+        elif codeword_weight == 24:
+            out.add(24 - dist)
+        else:
+            for overlap in range(dist + 1):
+                weight = codeword_weight + dist - 2 * overlap
+                if 0 <= weight <= 24:
+                    out.add(weight)
+    return tuple(sorted(out))
+
+
 def census_lines_for(b, *, twelve: bool = False, sixteen: bool = False,
                      minimum: bool = False, near4: bool = False,
-                     weight=None, outcome=None) -> str:
+                     weight=None, outcome=None, confidence=None) -> str:
     """The census line, with the counters this step asks for marked; the
     census is emitted once at the end with every marked counter (Phase 364:
     the one place the census flags are set; Phase 365: ``weight`` asks for
     one codeword-weight counter; Phase 367: ``near4`` asks for the count of
     codewords at distance 4 from the weight-4 word 15; Phase 377:
-    ``outcome`` asks for the two coset counts at one even error weight)."""
+    ``outcome`` asks for the two coset counts at one even error weight;
+    Phase 378: ``confidence`` asks for the coset weight counters at one
+    distance 0..3)."""
     if twelve:
         _used(b).add("GOLAY12")
     if sixteen:
@@ -376,6 +406,8 @@ def census_lines_for(b, *, twelve: bool = False, sixteen: bool = False,
         _used(b).add(f"GOLAYW{weight}")
     if outcome is not None:
         _used(b).add(f"GOLAYOUT{outcome}")
+    if confidence is not None:
+        _used(b).add(f"GOLAYCONF{confidence}")
     return _census_line(b)
 
 
@@ -670,12 +702,15 @@ def subroutines(b) -> List[str]:
                                if tag.startswith("GOLAYW")))
         outcomes = tuple(sorted(int(tag[8:]) for tag in used
                                 if tag.startswith("GOLAYOUT")))
+        confs = tuple(sorted(int(tag[9:]) for tag in used
+                             if tag.startswith("GOLAYCONF")))
         out.extend(golay_census_lines(twelve="GOLAY12" in used,
                                       sixteen="GOLAY16" in used,
                                       minimum="GOLAYMIN" in used,
                                       near4="GOLAYNEAR4" in used,
                                       weights=weights,
-                                      outcomes=outcomes))
+                                      outcomes=outcomes,
+                                      confidence=confs))
     return out
 
 
@@ -689,7 +724,8 @@ def golay_census_lines(twelve: bool = False,
                        minimum: bool = False,
                        near4: bool = False,
                        weights: Tuple[int, ...] = (),
-                       outcomes: Tuple[int, ...] = ()) -> Tuple[str, ...]:
+                       outcomes: Tuple[int, ...] = (),
+                       confidence: Tuple[int, ...] = ()) -> Tuple[str, ...]:
     """The Golay census: the machine walks the 4,096 messages in Gray-code
     order, so each codeword is the last one with one generator row added
     (``GLM.LeechMachine.gray_step``), keeps the codeword's weight as it
@@ -719,7 +755,11 @@ def golay_census_lines(twelve: bool = False,
     and ``YOT<weight>`` for the weight-4 coset) for each requested even
     error weight, which the even ``outcome`` rule reads (Phase 377).  The
     counter lines are written only into a program that reads the count, so
-    the census the kissing number pays for is the one Phase 229 measured."""
+    the census the kissing number pays for is the one Phase 229 measured.
+    ``confidence`` adds one counter (``YC<dist>W<weight>``) for each weight
+    that can occur in the coset of the error word at distance 0..3, with
+    the zero codeword's word counted at weight ``dist`` (Phase 378); the
+    lines are written only when the ``confidence`` rule reads them."""
     from ..substrate.mog import GolayCode
     B = GolayCode.B
     lines: List[str] = [":GOLAY", "SET /A YN8=0", "SET /A YNALL=1",
@@ -737,6 +777,10 @@ def golay_census_lines(twelve: bool = False,
     for w in outcomes:
         lines.append(f"SET /A YOM{w}=0")
         lines.append(f"SET /A YOT{w}=0")
+    for d in confidence:
+        for w in confidence_weights(d):
+            lines.append(f"SET /A YC{d}W{w}=1" if w == d
+                         else f"SET /A YC{d}W{w}=0")
     lines += [f"SET /A YM{r}=0" for r in range(12)]
     lines += [f"SET /A YP{j}=0" for j in range(12)]
     lines += ["SET /A YI=1", ":GOLAYLOOP",
@@ -769,6 +813,19 @@ def golay_census_lines(twelve: bool = False,
         for w in outcomes:
             lines += [f"IF %YD% EQU {w} SET /A YOT{w}=YOT{w}+1",
                       f"IF %YE2% EQU {w} SET /A YOM{w}=YOM{w}+1"]
+    for d in confidence:
+        if d == 0:
+            expr = "%YW%"
+        elif d == 1:
+            lines.append("SET /A YKW1=YW+1-2*YM0")
+            expr = "%YKW1%"
+        else:
+            lines.append(f"SET /A YKO{d}=" +
+                         "+".join(f"YM{r}" for r in range(d)))
+            lines.append(f"SET /A YKW{d}=YW+{d}-2*YKO{d}")
+            expr = f"%YKW{d}%"
+        for w in confidence_weights(d):
+            lines.append(f"IF {expr} EQU {w} SET /A YC{d}W{w}=YC{d}W{w}+1")
     if twelve:
         lines.append("IF %YW% EQU 12 SET /A YN12=YN12+1")
     if sixteen:
