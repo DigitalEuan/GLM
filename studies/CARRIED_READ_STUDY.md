@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 373 pre-registration: §7.17 declares the `outcome` substrate fact for the odd weights 5..19 as GLM-BAT before code -- one certificate step computed from the even codewords, the radius-3 ball count and the Golay census, eight declared questions, marks T1-T4, C1, C2 and P1; no run yet).*
+
 *Last altered 19 December 2026 (Phase 372 review: no functional gap and no generated program change; the `carried_read` module summary now names Phases 369 to 372; the counts stay 131,018 for AND, 131,024 for OR, largest 131,024, sum 524,084 and C2 135,135 with all marks still met; the 5 tests pass in 94.64 s and the commit is amended and pushed).*
 
 *Last altered 19 December 2026 (Phase 372: the `closure` substrate fact for AND and OR is said as GLM-BAT in §7.16 -- 4 declared questions admitted with one certificate step computed and no carried step, value not always, AND programs 131,018 steps each and OR programs 131,024 steps each, largest 131,024 and all four sum to 524,084, a last-step lie refused at step 1, the gate on and off leaves all four answers unchanged, covering radius, closure xor, probability at 1/10 and an outcome of 20 errors still return no chain, and two facts in one program walk the census once at 135,135 steps; 5 focused tests pass in 93.61 s; no stored reading retaken and no Lean verification claimed).*
@@ -1268,3 +1270,71 @@ through Phase 372. No generated program line changes. The counts stay
 and pushed.
 
 *Last altered 19 December 2026 (Phase 372 review).*
+
+### 7.17 The ``outcome`` substrate fact for the odd weights 5..19, said as GLM-BAT (Phase 373)
+
+**What is said now (pre-registered before code).** One more slice of the
+``outcome`` substrate fact is read as a chain and run by the batch machine
+in its reading mode (``reasoning/typed_ladder.py``): ``outcome`` for every
+odd error weight from 5 to 19, which is ``wrong``. Even weights outside the
+said slices stay unsaid, as do the other substrate facts outside the slice.
+
+**The rule, worked out from the definition.** The machine walks the Golay
+census and asks for the least nonzero weight, the weight counts at 8, 12,
+16 and 24, and the codeword count. It checks ``YNMIN = 8``, ``YN8 = 759``,
+``YN12 = 2576``, ``YN16 = 759`` and ``YNW24 = 1``, and checks that
+``1 + 759 + 2576 + 759 + 1 = 4096 = YNALL``. So every codeword is the zero
+word or has even weight 8, 12, 16 or 24. It then counts the odd words in a
+radius-3 ball: ``C(24,1) + C(24,3) = 24 + 2024 = 2048``, and checks
+``4096 * 2048 = 2^23``, the number of odd 24-bit words. The radius-3 balls
+are disjoint because the minimum distance is 8. So the 4096 balls hold
+``2^23`` distinct odd words, which is every odd word: every odd word has a
+unique nearest codeword at distance 1 or 3, so complete decoding corrects
+it and never refuses. For an odd error of weight k from 5 to 19, the sent
+codeword is at distance k, at least 5, so the decoded codeword is a
+different codeword: every such error is wrong. The machine writes
+``wrong``; it does not copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (``wrong``) as its
+  claim and ``kind = substrate``, ``fact = outcome``, ``args = (k,)`` with the
+  odd error weight k, an integer 5..19.
+* ``_substrate_chain`` accepts ``outcome`` with one integer argument in 0..3,
+  21..24, or an odd integer in 5..19, and returns ``None`` for any other
+  weight; the other facts outside the slice still return ``None``.
+* The machine checks the census counts and their sum, counts the odd words
+  in a radius-3 ball, checks the product is ``2^23`` and writes ``wrong``.
+  A wrong claim gives a drift at that step; the gate refuses it. The chain
+  builder already rejects any weight outside the slice.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census already
+  has the optional ``minimum``, ``twelve``, ``sixteen`` and ``weight=24``
+  counters, so no new counter is needed.
+
+**The declared eight questions.** ``what happens when a golay codeword has
+5 errors``, ``what happens when a golay codeword has 7 bit errors``, ``what
+happens when a golay codeword has 9 bit flips``, ``what happens when a golay
+code word has 11 errors``, ``what happens when a golay word has 13 errors``,
+``what happens when a golay codeword has 15 bit errors``, ``what happens
+when a golay codeword has 17 bit flips`` and ``what happens when a golay
+word has 19 errors``. Each answers ``wrong``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the eight declared questions is said and computed | 8 of 8 admitted, one certificate step computed, no carried | pending |
+| **T2** | the machine's value is the plan's own answer value | 8 of 8 admitted and last step value equals the plan value: wrong | pending |
+| **T3** | a lie at the last step of each said plan is refused at its step | 8 of 8 not admitted, first drift at the last step, nothing promoted | pending |
+| **T4** | no answer moves | the eight questions, asked with the gate on and off, have the same verdict, answer text and expected values | pending |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor, probability right at 1/10 and an outcome of 20 errors return ``None`` from ``plan_chain`` and ``plan_check`` | pending |
+| **C2** | two said facts in one program walk the census once (control) | ``outcome`` at 5 errors and ``outcome`` at 19 errors in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values wrong | pending |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | pending |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the question shapes, the
+planner's value ``wrong`` for every odd weight from 5 to 19, and that the
+even weights outside the said slices stay out. No GLM-BAT program was run
+before this declaration.
+
+*Last altered 19 December 2026 (Phase 373 pre-registration).*
