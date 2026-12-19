@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 383 review: the local Phase 383 commit is reviewed before its push; no functional gap is found and no program line changes -- the rate-1/100 rule and the batch program agree (right is the weighted binomial sum over weights 0..3, refused is 1771 times the weight-4 coset sum with weights 99^(24-w), wrong is 100^24 minus both), the census checks count 4096, minimum weight 8, the weight-4 tie of 6, the coset sum 4096 and 1771 = C(24,4)/6, and the gcd loop reduces the fraction exactly; the stored run counts are unchanged and the 5 tests pass; no held check, stored retake or Lean verification is claimed).*
+
+*Last altered 19 December 2026 (Phase 383: the `probability` substrate fact at rate 1/100 for right, wrong and refused is said as GLM-BAT in §7.27 -- 6 declared questions admitted with one certificate step computed and no carried step, values the three exact fractions, right programs 176,688 machine steps each, wrong programs 176,728 each and refused programs 176,668 each, largest 176,728 and all six sum to 1,060,168, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, covering radius, closure xor and the probability questions right, wrong and refused at rate 1/1000 (the control) still return no chain, and two facts right and refused in one program walk the census once at 177,299 steps; 5 focused tests pass in 172.47 s; up next is the `confidence` substrate fact at rate 1/100 for distances 0..3, leaving the other substrate facts unsaid; no stored reading retaken and no Lean verification claimed).*
+
 *Last altered 19 December 2026 (Phase 383 pre-registration: §7.27 declares the `probability` substrate fact at bit-flip rate 1/100 for the outcomes right, wrong and refused as GLM-BAT before code -- one certificate step computed from the Golay census and the weight-4 coset counts, six declared questions, marks T1-T4, C1, C2 and P1; the control at rate 1/1000 stays unsaid; no run yet).*
 
 *Last altered 19 December 2026 (Phase 382 review: the local Phase 382 commit is reviewed before its push; no functional gap is found and no program line changes -- the rate-1/10 rule and the batch program agree (9^(24-d) over the weighted coset sum, reduced by the gcd), the census count 4096, minimum weight 8, distance bound and coset sum 4096 are checked, one over-indented line in `carried_read.py` and extra spaces in one `typed_ladder.py` docstring line are tidied, the stored run counts are unchanged and the 5 tests pass; no held check, stored retake or Lean verification is claimed).*
@@ -367,7 +371,8 @@ questions they withhold nothing, because nothing disagrees.
   Phase 379 (§7.23); `probability` at rate 1/2 for right, wrong and refused
   by Phase 380 (§7.24); `probability` at rate 1/10 for right, wrong and
   refused by Phase 381 (§7.25); `confidence` at rate 1/10 for distances
-  0..3 by Phase 382 (§7.26); the other substrate facts (covering radius,
+  0..3 by Phase 382 (§7.26); `probability` at rate 1/100 for right, wrong
+  and refused by Phase 383 (§7.27); the other substrate facts (covering radius,
   outcome for the even weights 4 and 20, probability at other rates,
   confidence for other rates and distances, closure xor), factorise above
   10^9 and the plan search stay unsaid.
@@ -2575,13 +2580,13 @@ bit-flip rate of 1 percent`` (answer
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | to be run |
-| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (the three declared fractions) | to be run |
-| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be run |
-| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be run |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor and the probability questions right, wrong and refused at rate 1/1000 (the control) return ``None`` from ``plan_chain`` and ``plan_check`` | to be run |
-| **C2** | two said facts in one program walk the census once (control) | ``probability`` right and ``probability`` refused at rate 1/100 in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values equal to their declared fractions | to be run |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be run |
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | **met**: 6 of 6 admitted, one certificate step computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (the three declared fractions) | **met**: 6 of 6 admitted, last step value equals the plan value in all six |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | **met**: 6 of 6 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all six identical with the gate on and off |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor and the probability questions right, wrong and refused at rate 1/1000 (the control) return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all five return ``None`` from both |
+| **C2** | two said facts in one program walk the census once (control) | ``probability`` right and ``probability`` refused at rate 1/100 in one program: one ``CALL :GOLAY``, both steps computed and admitted, both values equal to their declared fractions | **met**: one ``CALL :GOLAY``, both steps computed and admitted, both values equal to their declared fractions, 177,299 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 176,728 machine steps; all six sum to 1,060,168 |
 
 **What was known before this was written.** An exploratory read of the
 planner and the law absorption in Python confirmed the six question shapes,
@@ -2590,3 +2595,26 @@ the planner's three values at rate 1/100, the five coset weight enumerators
 360, 960, 1316, 960, 360, 64 and 6 words at weights 4..20), and that the
 three controls at rate 1/1000 return no chain. No GLM-BAT program was run
 before this declaration.
+
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. All six
+declared questions are admitted with one certificate step computed and no
+carried step; each value equals the plan's own value and the declared
+fraction. The two right questions cost 176,688 machine steps each, the two
+wrong questions 176,728 each and the two refused questions 176,668 each,
+so the largest is 176,728 and all six sum to 1,060,168. A lie at the last
+step is refused at step 1 in all six. With the gate on and off the six
+answers are identical. The five outside-slice questions (covering radius,
+closure xor and the probability questions right, wrong and refused at rate
+1/1000) return no chain. Two facts in one program (right and refused at
+rate 1/100) walk the census once with one ``CALL :GOLAY``, cost 177,299
+machine steps and give the two declared fractions.
+``test_typed_probability_hundredth.py`` 5 passed in 172.47 s.
+
+**Not claimed.** The probability at other rates (the control at rate
+1/1000) stays unsaid, as do the other substrate facts (covering radius,
+outcome for the even weights 4 and 20, confidence for other rates and
+distances, closure xor), factorise above 10^9 and the plan search. No held
+check ran; no stored measurement was written or retaken; no Lean
+verification is claimed.
+
+*Last altered 19 December 2026 (Phase 383).*
