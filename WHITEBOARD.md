@@ -1,6 +1,22 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `probability` substrate fact at rate 1/5 said as GLM-BAT (20 December 2026, Phase 394)
+
+**The line.** After reviewing and pushing Phase 393 (`2a1acd63`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `probability` substrate fact at rate 1/5 was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.38 declares the rule (at rate 1/5 the common denominator is 5^24, a word of weight w weighs 4^(24-w), the right numerator is sum_{k=0..3} C(24,k) 4^(24-k), the refused numerator is 1771 times the weight-4 coset enumerator weighted by 4^(24-w), and wrong is the rest), the six questions and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/carried_read.py` adds the rate-1/5 branch of the `probability` fact; `reasoning/typed_ladder.py` accepts `probability` at rate 1/5; `reasoning/tool_machine.py` records the shared weight-4 coset counters at rate 1/5; `tests/test_typed_probability_fifth.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.38, `STATUS.md`, `WORK.yaml`, `WHITEBOARD.md` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed at step 1 and no carried step, values `15727414323707904/59604644775390625`, `4233854073797613/11920928955078125` and `22707960082694656/59604644775390625`, programs 176,433, 176,443, 176,443, 176,433, 176,443 and 176,443 machine steps, largest 176,443 and all six sum to 1,058,638; every last-step lie refused at step 1; gate on and off identical for all six; the six controls (confidence at distances 0..3 rate 1/5, probability wrong and refused at rate 1/3) return no chain; right and wrong at rate 1/5 in one program walk the census once at 176,819 steps. `test_typed_probability_fifth.py` 5 passed in 176.94 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the other substrate facts (probability and confidence at other rates and distances) and prime above 10^9 stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Review (20 December 2026).** No functional gap. The rate-1/5 branch matches the rule and the counts agree; one extra space in the `carried_read` module docstring is removed and no program line changes. The re-read focused test passes (5 passed in 181.78 s); `brief --check`, `dates` and `git diff --check` pass. The local commit is amended and pushed.
+
+**Up next.** The `confidence` substrate fact at rate 1/5 for distances 0..3, then the other substrate facts and prime above 10^9; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the plan search's licence rule said as GLM-BAT (20 December 2026, Phase 393)
 
 **The line.** After reviewing and pushing Phase 392 (`093cb9ab`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the plan search was still unsaid.

@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 20 December 2026 (Phase 394: the ``probability`` substrate
+fact at rate 1/5 is said as a certificate chain;
+studies/CARRIED_READ_STUDY.md §7.38).*
+
 *Last altered 20 December 2026 (Phase 393: the plan search's licence rule
 is said as a certificate chain (:func:`search_chain`, :func:`search_check`);
 studies/CARRIED_READ_STUDY.md §7.37).*
@@ -420,7 +424,7 @@ def _substrate_chain(planned, o) -> Optional[object]:
     from the Golay census or plain arithmetic; ``None`` for a fact outside
     the said slice (Phases 364, 365, 367, 368, 369, 370, 371, 372, 373, 374,
     375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388,
-    389, 390 and 391)."""
+    389, 390, 391 and 394)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
@@ -479,8 +483,8 @@ def _substrate_chain(planned, o) -> Optional[object]:
             rate = Fraction(rate_arg)
         except (TypeError, ValueError, ZeroDivisionError):
             return None
-        if rate not in (0, 1, Fraction(1, 4), Fraction(1, 2),
-                        Fraction(1, 10), Fraction(1, 100),
+        if rate not in (0, 1, Fraction(1, 4), Fraction(1, 5),
+                        Fraction(1, 2), Fraction(1, 10), Fraction(1, 100),
                         Fraction(1, 1000), Fraction(1, 10000)):
             return None
         detail = {"kind": "substrate", "fact": key,
