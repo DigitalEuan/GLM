@@ -1,5 +1,9 @@
 """``glm_universal.evaluation.hidden_memory_heldout`` -- the hidden-memory set.
 
+*Last altered 20 December 2026 (Phase 415: the longer-walk refusal note points
+at ``tool hidden memory longer``; the question and its refusal expectation are
+unchanged).*
+
 Why this exists
 ---------------
 The `hidden_memory` item is absorbed and tested, and nothing outside its own
@@ -22,9 +26,10 @@ frame:
   study's own reading is *H1 unsupported on this benchmark*, and the frame must
   say that and not the opposite.
 
-Two questions have a refusal as their right outcome: nothing is held about a
-longer walk, and the hidden state is hidden by construction.  A frame that
-answered either would be inventing a measurement.
+Two questions have a refusal as their right outcome in this older frame: the
+longer-walk question points at ``tool hidden memory longer``, which holds the
+follow-up measurement, and the hidden state is hidden by construction.  A
+frame that invented a figure for either would be making one up.
 
 The scoring rule is :func:`glm_universal.evaluation.engineering_heldout
 .score_engineering`: ``expect`` is a tuple of groups, and a right answer holds
@@ -89,7 +94,8 @@ QUESTIONS: Tuple[Question, ...] = (
              note="235/49152 = 0.0048 is under 1/100, so H1 is unsupported"),
     Question("h-ref-walk", "what will the hidden memory benchmark show on a "
                            "longer walk", None,
-             note="no measurement of a longer walk is held, so it refuses"),
+             note="this older frame refuses and points at tool hidden memory "
+                  "longer, which holds the follow-up measurement"),
     Question("h-ref-state", "which hidden state does the machine have after "
                             "ten steps", None,
              note="the hidden state is hidden by construction: nothing to "

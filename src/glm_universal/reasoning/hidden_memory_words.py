@@ -1,5 +1,9 @@
 """``glm_universal.reasoning.hidden_memory_words`` -- the benchmark in words.
 
+*Last altered 20 December 2026 (Phase 415: the longer-walk refusal points at
+``tool hidden memory longer`` instead of saying no longer-walk measurement is
+held; the frame's questions, scoring and checks are unchanged).*
+
 Why this exists
 ---------------
 The `hidden_memory` item is absorbed and tested, and nothing reached it: the
@@ -27,10 +31,11 @@ passing would fail the study's mark H4.
 
 Two refusals
 ------------
-A longer walk is not measured, and the hidden state is hidden by construction:
-the agent sees ``X`` and never ``Y``.  Both refuse by name
-(``HIDDEN_MEMORY_NOT_MEASURED``, ``HIDDEN_STATE_NOT_VISIBLE``), because a
-figure the tree does not hold is not stated here.
+This 9 December frame does not answer a longer walk, and the hidden state is
+hidden by construction: the agent sees ``X`` and never ``Y``.  The longer-walk
+refusal now points to the follow-up tool ``tool hidden memory longer``, which
+holds the measured figures (``HIDDEN_MEMORY_NOT_MEASURED`` names the older
+frame's refusal; ``HIDDEN_STATE_NOT_VISIBLE`` is the hidden-state refusal).
 
 *Created 13 December 2026 (the development task declared in
 ``studies/ENGINEERING_LANGUAGE_STUDY.md`` §19; marks H1, H2 and H4).*
@@ -185,9 +190,10 @@ def _seven() -> Answer:
 
 def _refuse_walk() -> Answer:
     raise Refusal(
-        f"{REFUSALS[0]}: no measurement of a longer walk is held "
-        "-- the study of 9 December 2026 leaves that question open, and this "
-        "frame states no figure the tree does not hold")
+        f"{REFUSALS[0]}: this 9 December frame does not answer a longer walk "
+        "-- the follow-up measured it, so ask tool hidden memory longer "
+        "(WALK = 6 clears the floor 1/100; the 14-bit second-order register "
+        "at WALK = 4 does not)")
 
 
 def _refuse_state() -> Answer:
@@ -285,14 +291,18 @@ def checks() -> List[Tuple[str, bool]]:
         ("the floor is one percentage point", hm.MIN_GAIN == Fraction(1, 100)),
     ]
     for name, call, want in (
-            ("a longer walk refuses by name", lambda: answer(
+            ("a longer walk refuses here and points at tool hidden memory "
+             "longer", lambda: answer(
                 "what will the hidden memory benchmark show on a longer walk"),
              "HIDDEN_MEMORY_NOT_MEASURED"),
             ("the hidden state refuses by name", lambda: answer(
                 "which hidden state does the machine have after ten steps"),
              "HIDDEN_STATE_NOT_VISIBLE")):
         verdict, _got, reason = call()
-        out.append((name, verdict == "refused" and reason.startswith(want)))
+        ok = verdict == "refused" and reason.startswith(want)
+        if name.startswith("a longer walk"):
+            ok = ok and "tool hidden memory longer" in reason
+        out.append((name, ok))
     return out
 
 

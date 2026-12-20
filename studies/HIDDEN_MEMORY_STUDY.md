@@ -4,7 +4,7 @@
 
 **Question.** Does a binary memory register, updated after every transition, let the GLM predict the next observation better than the same GLM without one — but only where a hidden state really drives the transitions, and not where the visible state alone is enough?
 
-**Verdict.** Measured, and **H1 is unsupported on this benchmark**: a memory register does not beat the same machine without one by the floor the round declared. The best register, seven bits holding the last state, action and observation, gains `235/49152` = 0.0048 against a floor of `1/100`; the 3-bit register gains exactly zero and the 2-bit register loses 0.0010. The register is load-bearing for its own table — emptying it costs 2.1 points and falsifying its history 8.6 — but that is not an advantage over the simple predictor. The item is a directive, not a study: it fixes a benchmark (exact binary environments, paired on the visible state), the four systems of the comparison, and the bar the answer is held to. The round takes the note's benchmark and its own verification step, and does not take the goal-completion environments or any energy, heat or work reading, which the note itself forbids.
+**Verdict.** Measured, and **H1 is unsupported on this benchmark**: a memory register does not beat the same machine without one by the floor the round declared. The best register, seven bits holding the last state, action and observation, gains `235/49152` = 0.0048 against a floor of `1/100`; the 3-bit register gains exactly zero and the 2-bit register loses 0.0010. The register is load-bearing for its own table — emptying it costs 2.1 points and falsifying its history 8.6 — but that is not an advantage over the simple predictor. The item is a directive, not a study: it fixes a benchmark (exact binary environments, paired on the visible state), the four systems of the comparison, and the bar the answer is held to. The round takes the note's benchmark and its own verification step, and does not take the goal-completion environments or any energy, heat or work reading, which the note itself forbids. The later follow-up [`HIDDEN_MEMORY_LONGER_STUDY.md`](HIDDEN_MEMORY_LONGER_STUDY.md) measured the open longer-walk question: at `WALK = 6` the 7-bit register gains `10637/589824` and clears the floor `1/100`, while `WALK = 5` and the 14-bit second-order register at `WALK = 4` do not; ask `tool hidden memory longer`.
 
 **Deciding figure.** The memory-minus-no-memory difference in exact next-state accuracy on the 96 held-out transition rules: `+0.0048` for the seven-bit register, `0` for three bits, `−0.0010` for two, against a declared floor of `1/100`; and exactly zero on the Markov control at every register. Every figure is a fraction of a counted number of predictions, with no float on the path (D7).
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 20 December 2026 (Phase 415: points at the longer-walk follow-up — `HIDDEN_MEMORY_LONGER_STUDY.md` and `tool hidden memory longer` — so the refusal names the follow-up instead of stopping at the older frame; §9 updated and §10 added).*
 
 *Last altered 13 December 2026 (§9: the benchmark in use — the frame, the tool line, the eight declared questions scored 6 / 2 / 0 — and the `glm_gain` written by `intake gain`, so the check's note is gone; the frame read again and trimmed).*
 
@@ -167,10 +169,11 @@ task declared in `ENGINEERING_LANGUAGE_STUDY.md` §19 puts it to work.
 **What was built.** `reasoning/hidden_memory_words.py` answers eight declared
 questions in words — six from `verification()` and `MIN_GAIN`, one from the
 recorded seven-bit gain `235/49152` compared live with the floor `1/100`, and
-two by refusing (`HIDDEN_MEMORY_NOT_MEASURED` for a longer walk,
-`HIDDEN_STATE_NOT_VISIBLE` for the hidden state). `tools hidden-memory` prints
-the verification, the frame's checks, the declared set, and the measurement of
-the triple register with its two ablations.
+two by refusing in this older frame (`HIDDEN_MEMORY_NOT_MEASURED` for a longer
+walk now points at `tool hidden memory longer`, which holds the follow-up
+figures in §10; `HIDDEN_STATE_NOT_VISIBLE` for the hidden state).
+`tools hidden-memory` prints the verification, the frame's checks, the declared
+set, and the measurement of the triple register with its two ablations.
 
 | asked | answered |
 |---|---|
@@ -180,7 +183,7 @@ the triple register with its two ablations.
 | *is the task solvable at all* | the oracle is exact: `6144/6144` and `16/16` |
 | *the smallest gain the study will call real* | `1/100` |
 | *did the seven-bit register clear the floor* | no: `235/49152` is under `1/100` |
-| *a longer walk* | **refused** `HIDDEN_MEMORY_NOT_MEASURED` |
+| *a longer walk* | **refused here**, pointing at `tool hidden memory longer` (see §10) |
 | *the hidden state after ten steps* | **refused** `HIDDEN_STATE_NOT_VISIBLE` |
 
 **Measured.** The frame's checks **8 / 8**; the declared set **6 correct, 2
@@ -209,3 +212,16 @@ is written once. `tests/test_hidden_memory.py` went from 31 to **26 passed** and
 the re-run is recorded against the code as it now stands.
 
 **Still open.** I2's Lean file is owed, and the owner's build is its gate.
+
+## 10. The longer-walk follow-up (20 December 2026)
+
+`HIDDEN_MEMORY_LONGER_STUDY.md` takes the question §9 left open, using the same
+672 build and 96 held-out rules and exact fractions. At `WALK = 6` the 7-bit
+register gains `10637/589824` and clears `MIN_GAIN = 1/100` with control gain
+0, oracle 1 and history `15947/73728` beaten by `42749/147456`; at `WALK = 5`
+the gain is `691/122880`, under the floor; at `WALK = 4` the 14-bit
+second-order register loses `383/49152`. The older frame's refusal now names
+`tool hidden memory longer` rather than stopping at this older frame; the
+eight declared questions, their 6 correct / 2 correct refusals / 0 wrong score
+and the frame's 8 checks stay unchanged. The item now helps, while I2's Lean
+file and the owner's build remain open.

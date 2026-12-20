@@ -1,5 +1,8 @@
 """Tests for ``glm_universal.reasoning.hidden_memory`` -- the note's verification step.
 
+*Last altered 20 December 2026 (Phase 415: one focused assertion that the
+longer-walk refusal points at ``tool hidden memory longer``).*
+
 *Created 9 December 2026* (the `hidden_memory` round; mark I1 of
 `studies/HIDDEN_MEMORY_STUDY.md` §3).
 
@@ -203,6 +206,14 @@ class TheBenchmarkInWords(unittest.TestCase):
         self.assertIn("235/49152", got.text)
         self.assertIn("under the floor 1/100", got.text)
         self.assertNotIn("met", got.text)
+
+    def test_the_longer_walk_refusal_points_at_the_longer_tool(self) -> None:
+        verdict, _got, reason = words.answer(
+            "what will the hidden memory benchmark show on a longer walk")
+        self.assertEqual(verdict, "refused")
+        self.assertTrue(reason.startswith("HIDDEN_MEMORY_NOT_MEASURED:"))
+        self.assertIn("tool hidden memory longer", reason)
+        self.assertNotIn("no measurement of a longer walk is held", reason)
 
     def test_a_question_outside_the_benchmark_is_unread(self) -> None:
         self.assertEqual(words.answer("what is the capital of France")[0],
