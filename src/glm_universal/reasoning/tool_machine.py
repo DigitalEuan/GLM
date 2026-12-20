@@ -3,6 +3,10 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 20 December 2026 (Phase 403: the confidence coset weight
+counters that the ``confidence`` substrate fact reads are shared by rate
+3/5; existing programs are unchanged).*
+
 *Last altered 20 December 2026 (Phase 402: the weight-4 coset counters
 that the ``probability`` substrate fact reads are shared by rate 3/5;
 existing programs are unchanged).*
@@ -456,9 +460,9 @@ def confidence_weights(dist: int) -> Tuple[int, ...]:
     ``dist`` (0..3): ``W + dist - 2*j`` for a Golay codeword weight ``W``,
     with the zero codeword giving the weight ``dist`` itself and the
     all-ones codeword giving ``24 - dist``; the ``confidence`` substrate
-    fact reads them at rates 1/2, 2/5, 3/10, 1/3, 1/4, 1/5, 1/10, 1/100,
-    1/1000 and 1/10000 (Phases 378, 382, 384, 386, 388, 395, 397, 399 and
-    401)."""
+    fact reads them at rates 1/2, 2/5, 3/5, 3/10, 1/3, 1/4, 1/5, 1/10,
+    1/100, 1/1000 and 1/10000 (Phases 378, 382, 384, 386, 388, 395, 397,
+    399, 401 and 403)."""
     out = set()
     for codeword_weight in _GOLAY_WEIGHTS:
         if codeword_weight == 0:
