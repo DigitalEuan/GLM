@@ -15,6 +15,9 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 405: ``tools hodge-audit`` reads the
+Hodge folder's finite claims on the tree's Golay code, marks M1-M6 first).*
+
 *Last altered 20 December 2026 (Phase 404: ``tools macwilliams`` reads the
 Golay and GF(4) hexacode MacWilliams fixed points, the item's failed binary
 call and the weight scaling, marks M1-M5 first).*
@@ -5091,6 +5094,43 @@ def _macwilliams(args) -> int:
     return 0
 
 
+def _hodge_audit(args) -> int:
+    """The Hodge folder's finite claims audited on the tree's Golay code."""
+    from .substrate import ghost_census as ghost
+    report = ghost.hodge_audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    ring, balanced = report["ring"], report["balanced"]
+    covering, dhc = report["covering"], report["dhc"]
+    ladder, emc2 = report["ladder"], report["emc2"]
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}" if marks["missed"] else ""))
+    print()
+    print(f"  ring             XOR closed {ring['xor_closed']}; AND "
+          f"{ring['and_in_code']}/{ring['and_total']} = {ring['and_rate']}")
+    print(f"  octad pairs      {ring['octad_pairs']} meet in "
+          f"{ring['octad_intersections']}; AND in code "
+          f"{ring['octad_and_in_code']} ({ring['octad_and_rate']})")
+    print(f"  mass defect      octads {ring['octad_mass_defect']}; min distinct "
+          f"nonzero {ring['min_defect_distinct_nonzero']} (8 with zero/equal)")
+    print(f"  balanced pattern {balanced['codewords']} codewords of "
+          f"{balanced['total']} vectors, {balanced['non_codewords']} non-codewords")
+    print(f"  covering radius  {covering['radius']}, mean {covering['mean']}")
+    print(f"  DHC alignment    plain {dhc['plain_aligned']} (parities "
+          f"{dhc['parity_patterns']}), top-row flip {dhc['top_row_flip_normalized']}")
+    print(f"  ladder           [4,2,2] {ladder['4_2_2']['rate']}, [8,4,4] "
+          f"{ladder['8_4_4']['rate']}, info-12 "
+          f"{ladder['truncation_12_info']['rate']}, dependent-12 "
+          f"{ladder['truncation_12_dependent']['rate']}, 14-prefix "
+          f"{ladder['truncation_14']['rate']}")
+    print(f"  E = MC^2         zero-energy codewords "
+          f"{emc2['zero_energy_codewords']}/{report['codewords']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _ghost_census(args) -> int:
     """The NOISE=0 census on the MOG, with its marks printed first.
 
@@ -8978,6 +9018,14 @@ def _parser() -> argparse.ArgumentParser:
              "binary call and the weight scaling")
     mac_line.add_argument("--json", action="store_true")
     mac_line.set_defaults(handler=_macwilliams)
+
+    hodge_line = sub.add_parser(
+        "hodge-audit",
+        help="the Hodge folder's finite claims audited exactly on the tree's "
+             "Golay code: the ring, octads, balanced pattern, covering radius, "
+             "alignment, ladder and codeword energy")
+    hodge_line.add_argument("--json", action="store_true")
+    hodge_line.set_defaults(handler=_hodge_audit)
 
     lexicon_line = sub.add_parser(
         "ubp-lexicon",

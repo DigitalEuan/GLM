@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 405: `tool hodge audit` answers from
+ `substrate/ghost_census.py` -- the Hodge folder's finite claims audited
+ exactly on the tree's Golay code: the intersection ring and octad pairs, the
+ balanced pattern's 46,080 non-codewords, the covering radius 4, the DHC
+ alignment convention, the ladder and truncation controls, and zero-energy
+ codewords -- with an English route; marks M1-M6 for H2-H7 in
+ `studies/CATENARY_HODGE_STUDY.md`.
 Last altered 20 December 2026 (Phase 404: `tool macwilliams` answers from
  `substrate/mog.py` -- the Golay [24,12,8] and GF(4) hexacode [6,3,4]
  MacWilliams fixed points coefficient-wise, the item's failed binary call on
@@ -3494,6 +3501,62 @@ def _macwilliams(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _hodge_audit(arg: str) -> ToolResult:
+    """``tool hodge audit`` -- the Hodge folder's finite claims, marks first.
+
+    Reads the tree's own Golay code: the XOR/AND ring and octad pairs, the
+    balanced MOG pattern's non-codewords, the covering radius through the
+    coset leaders, the plain NOISE=0 alignment and its top-row-flip
+    convention, the ladder and truncation controls, and the zero syndrome
+    energy of every codeword.  About 5 s.
+    """
+    from ..substrate import ghost_census as ghost
+    report = ghost.hodge_audit()
+    marks = report["marks"]
+    ring = report["ring"]
+    balanced = report["balanced"]
+    covering = report["covering"]
+    dhc = report["dhc"]
+    ladder = report["ladder"]
+    emc2 = report["emc2"]
+    text = (
+        f"hodge audit: marks {marks['met_count']}/{marks['count']} met; "
+        f"Golay XOR closed: {ring['xor_closed']}; AND closure "
+        f"{ring['and_in_code']}/{ring['and_total']} = {ring['and_rate']}; "
+        f"distinct octad pairs {ring['octad_pairs']} meet in "
+        f"{ring['octad_intersections']}; AND in code only "
+        f"{ring['octad_and_in_code']} ({ring['octad_and_rate']}); mass defect "
+        f"{ring['octad_mass_defect']}; minimum over distinct nonzero "
+        f"codewords {ring['min_defect_distinct_nonzero']} (8 with the zero "
+        f"vector or equal pairs); balanced pattern (2,2,2,2,2,2): "
+        f"{balanced['codewords']} codewords of {balanced['total']} vectors, "
+        f"{balanced['non_codewords']} non-codewords; covering radius "
+        f"{covering['radius']} with exact mean {covering['mean']}; plain "
+        f"NOISE=0 aligns {dhc['plain_aligned']} codewords (parities "
+        f"{dhc['parity_patterns']}) and the top-row flip normalizes "
+        f"{dhc['top_row_flip_normalized']}; ladder [4,2,2] "
+        f"{ladder['4_2_2']['rate']}, [8,4,4] {ladder['8_4_4']['rate']}, "
+        f"info-set 12 {ladder['truncation_12_info']['rate']}, dependent 12 "
+        f"{ladder['truncation_12_dependent']['rate']}, 14-prefix "
+        f"{ladder['truncation_14']['rate']}; codeword syndrome energy zero: "
+        f"{emc2['zero_energy_codewords']}/{report['codewords']}"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "AND in code": ring["and_in_code"],
+        "AND total": ring["and_total"],
+        "octad AND in code": ring["octad_and_in_code"],
+        "balanced non-codewords": balanced["non_codewords"],
+        "covering radius": covering["radius"],
+        "covering mean": covering["mean"],
+        "plain aligned": dhc["plain_aligned"],
+        "top-row normalized": dhc["top_row_flip_normalized"],
+        "zero-energy codewords": emc2["zero_energy_codewords"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _ghost_census(arg: str) -> ToolResult:
     """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
 
@@ -4234,6 +4297,13 @@ TOOLS: Tuple[Tool, ...] = (
          "tree's MOG alignment and its controls", "derive", (),
          "studies/CATENARY_DIMENSION_STUDY.md", _macwilliams,
          takes="nothing: the transform is read on the tree's own codes"),
+    Tool("hodge audit", "substrate.ghost_census", "the Hodge folder's finite "
+         "claims audited exactly on the tree's Golay code, marks first: the "
+         "AND ring and octad pairs, the balanced pattern's non-codewords, the "
+         "covering radius 4, the DHC alignment convention, the ladder and "
+         "truncation controls, and zero-energy codewords", "address", (),
+         "studies/CATENARY_HODGE_STUDY.md", _hodge_audit,
+         takes="nothing: the audit is read on the tree's own Golay code"),
     Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
          "bases folded as one exact table, marks first: 1,838 entries, "
          "1,792 ids, and the grade's rank agreement against popcount",
@@ -4396,6 +4466,9 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"compare (.+?) (?:with|and|to) (.+?) (?:at|with) "
      r"(?:denominator )?cap (?:of )?(\d+)",
      "tool compare capped {3} {1}, {2}"),
+    # 20 December 2026 (Phase 405): this specific question must be read
+    # before the broad `is ... under ...` compare rule below.
+    (r"is (?:the )?golay code closed under and", "tool hodge audit"),
     (r"is (.+?) (?:below|less than|smaller than|under) (.+)",
      "tool compare {1}, {2}"),
     (r"compare (.+?) (?:with|and|to) (.+)", "tool compare {1}, {2}"),
@@ -4527,6 +4600,8 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's |read |show |give me |check )?(?:the )?"
      r"macwilliams (?:identity|transform|check)(?: (?:of|for) (?:the )?"
      r"(?:golay code|hexacode))?", "tool macwilliams"),
+    (r"(?:what is |what's |read |show |give me |run )?(?:the )?hodge audit"
+     r"(?: of (?:the )?golay code)?", "tool hodge audit"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
      "tool ubp lexicon"),
     (r"(?:what is |what are |what's |read |show |give me )?(?:the )?lean "

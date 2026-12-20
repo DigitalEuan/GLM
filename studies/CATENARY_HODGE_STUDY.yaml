@@ -7,7 +7,12 @@
 # Last altered 20 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: Not measured yet; the eight marks H1–H8 below fix it before any code of the round.
+deciding_figure: 'All eight marks H1–H8 met: XOR closure holds and AND closure of the 4,096-word Golay
+  code is **115,648 / 16,777,216 = 1807 / 262144**; the 287,661 distinct octad pairs meet in **{0: 11,385,
+  2: 170,016, 4: 106,260}** with AND in the code only for the 11,385 disjoint pairs (`15/379`); the balanced
+  pattern has **46,080 non-codewords** of 46,656 vectors; the covering radius is **4** with exact mean
+  **3433/1024**; plain `NOISE = 0` aligns **2,048** codewords; and every one of the 4,096 codewords has
+  syndrome energy **0**.'
 directives:
 - D13
 - D22
@@ -21,10 +26,11 @@ file_refs:
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - tests/test_hodge_audit.py
+  missing: []
   prose: CATENARY_HODGE_STUDY.md
-  test: []
+  test:
+  - test_hodge_audit.py
+  - test_idle_parts.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -47,7 +53,15 @@ marks:
   - H6
   - H7
   - H8
-  met: []
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
+  - H7
+  - H8
   missed: []
 perturbations: []
 phase: 0
@@ -83,11 +97,12 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: The Hodge folder — the discrete Hodge conjecture, read exactly and its claims audited
-verdict: 'Not measured yet: the folder is read and its claims are declared below; no module or tool of
-  this round exists, and §8 is written after the measurement.'
+verdict: 'Taken as an exact audit on the GLM: the finite claims about the Golay code are counted exactly,
+  the item''s false or convention-dependent claims are refused, and only the exact audit, the refusals
+  and the controls go on the answering path; the Hodge conjecture and the UBP physical law are not taken.'
 wobble_deps: []

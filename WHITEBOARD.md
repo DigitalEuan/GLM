@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the Hodge folder of `catenary_hodge_package` (20 December 2026, Phase 405)
+
+**The line.** Review and push Phase 404 (`c19f16a1`), then take the last unread folder of `catenary_hodge_package`, `hodge/` (TGIC_v2 discrete Hodge dynamics, Literal Data Physics and the Discrete Hodge Conjecture), read it closely, and keep only what is real and useful.
+
+**Declared before code.** `studies/CATENARY_HODGE_STUDY.md` §1–§4 fixes the folder read, the eight marks H1–H8, the controls and the question set before any code of the round.
+
+**What was built.** `substrate/ghost_census.py` adds `hodge_audit` in integers and `Fraction` only; `runtime/toolbox.py` adds `tool hodge audit` and two English routes; `tools.py` adds `tools hodge-audit`; `tests/test_hodge_audit.py` adds 12 tests; `CATENARY_HODGE_STUDY.md` §8 records the readings and the taken/refused claims; the `hodge/` row in `CATENARY_HODGE_PACKAGE_STUDY.md` moves from `named` to `taken`; the intake record has `glm_use`, evidence and next step; `STATUS.md`, `WORK.yaml`, `WHITEBOARD.md` and the tests README are updated.
+
+**Seen.** All eight marks H1–H8 and module marks M1–M6 met: all 95 files classified (31 Python, 20 JSON, 19 markdown, 11 text, 10 PNG, 1 TeX, 3 `.DS_Store`; five identical Python pairs plus repeated `worklog.md`); XOR closed and AND closure `115,648/16,777,216 = 1807/262144`; 287,661 distinct octad pairs meet in `{0: 11,385, 2: 170,016, 4: 106,260}` with AND in code only for 11,385 disjoint pairs (`15/379`), mass-defect minimum 12 for distinct nonzero and 8 with zero/equal; balanced pattern `(2,2,2,2,2,2)` has 576 codewords and 46,080 non-codewords of 46,656; covering radius 4 with exact mean `3433/1024`; codeword parities `000000` on 2,048 and `111111` on 2,048, plain `NOISE = 0` aligns 2,048 (maximum) and top-row flip normalizes 4,096; ladder `[4,2,2]` 1, `[8,4,4]` 11/32, tree 1807/262144, information-set 12 closure 1, dependent 12 closure 65/128, 14-prefix 1057/4096; ternary generator 729 words with minimum weight 3, not [12,6,6]; all 4,096 codewords have syndrome energy 0, refusing the `E = MC²` table rows; the item's paper table contradicts its stored 12D/14D results. `.venv/bin/python src/GLM.py -q "what is the hodge audit of the golay code"` answers through `tool hodge audit` with marks 6/6 met; `tools hodge-audit` exits 0; `test_hodge_audit.py` 12 passed in 7.59 s; `test_idle_parts.py` 18 passed in 10.60 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; the supplied `hodge/` bytes are untouched; no Lean file was written and no Lean verification is claimed; the item stays at *tested* (the Lean lane decision is open).
+
+**Up next.** The Lean lane decision for `catenary_hodge_package` (`intake lean-defer catenary_hodge_package --decision "..." --why "..."` or `confirm-build`), then another `source_material/ToDo` item read folder by folder; folder `hodge/` is taken, while folder `01/` stays `named` and folder `02/` is `taken` in the item register.
+
 ## No round in flight — the dimension projection folder of `catenary_hodge_package` (20 December 2026, Phase 404)
 
 **The line.** Review and push Phase 403 (`bb4f4a0d`), then take a `source_material/ToDo` item that needs proper investigation and make it available to the GLM if it works. The item is `catenary_hodge_package`; folder `02/` (dimension projection methods) is read in full under D23.

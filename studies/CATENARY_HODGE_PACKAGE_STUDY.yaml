@@ -78,6 +78,7 @@ question: Does the supplied item `catenary_hodge_package` help the GLM as it off
 recomputed_by: (hand-written argument; nothing to recompute)
 related:
 - CATENARY_DIMENSION_STUDY
+- CATENARY_HODGE_STUDY
 - DIMENSIONS_ARISTOTLE_STUDY
 reversibility:
   class: unknown

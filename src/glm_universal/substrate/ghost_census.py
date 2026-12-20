@@ -42,21 +42,28 @@ No float touches a figure that is reported: the mean distances are
 *Last altered 13 December 2026 (Phase 246): the marks, declared before the
 census is read and printed by `tool ghost-census` -- the line that reaches the
 module.*
+
+*Last altered 20 December 2026 (Phase 405: `hodge_audit`, the exact audit of
+the Hodge folder's finite claims on the tree's own Golay code -- the
+intersection ring, octad pairs, balanced column pattern, covering radius,
+alignment convention, ladder and truncation controls, and codeword energy.*
 """
 from __future__ import annotations
 
 import itertools
 from collections import Counter
 from fractions import Fraction
+from functools import lru_cache
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from .mog import ALIGNED_BITS, GOLAY, GOLAY_MASKS, GOLAY_SET, OCTAD_MASKS
+from .mog import (ALIGNED_BITS, COLUMNS as MOG_COLUMNS, GOLAY, GOLAY_MASKS,
+                  GOLAY_SET, OCTAD_MASKS, popcount)
 
 __all__ = [
     "TREE", "IDENTITY", "DIMENSION", "NOISE_ZERO", "CODEWORDS", "OCTADS",
     "noise_zero_masks", "column_patterns", "column_parity_census", "census",
     "report", "chi_square_p_value", "MAX_ALIGNED_CODEWORDS",
-    "MARKS", "marks", "marks_report",
+    "MARKS", "marks", "marks_report", "hodge_audit",
 ]
 
 N = 24
@@ -399,6 +406,250 @@ def marks_report(state: Optional[Dict[str, object]] = None) -> Dict[str, object]
     got = marks(state)
     return {"marks": len(got), "met": sum(1 for _, _, ok in got if ok),
             "missed": [name for name, _, ok in got if not ok]}
+
+
+# ---------------------------------------------------------------------------
+# the Hodge folder's finite claims, audited exactly (Phase 405)
+# ---------------------------------------------------------------------------
+
+def _ordered_and_closure(words: Sequence[int]) -> Tuple[int, int]:
+    """Ordered pairs whose bitwise AND stays in ``words``, and the pair count."""
+    wordset = set(words)
+    hit = sum(1 for a in words for b in words if (a & b) in wordset)
+    return hit, len(words) ** 2
+
+
+def _projected(masks: Sequence[int], coords: Sequence[int]) -> set:
+    """The image of ``masks`` under the coordinate projection ``coords``."""
+    image = set()
+    for mask in masks:
+        value = 0
+        for i, coord in enumerate(coords):
+            if (mask >> coord) & 1:
+                value |= 1 << i
+        image.add(value)
+    return image
+
+
+def _projection_closure(masks: Sequence[int], coords: Sequence[int]) -> Dict[str, object]:
+    """The image size and AND closure of one coordinate projection."""
+    image = _projected(masks, coords)
+    if len(image) == (1 << len(coords)):
+        total = len(image) ** 2
+        hit = total
+    else:
+        hit, total = _ordered_and_closure(tuple(image))
+    return {"coords": list(coords), "images": len(image),
+            "and_in_code": hit, "and_total": total,
+            "rate": str(Fraction(hit, total))}
+
+
+def _extended_hamming_8() -> Tuple[int, ...]:
+    """The standard [8,4,4] extended Hamming code as 8-bit masks.
+
+    Generator ``[I4 | A]`` with ``A = J - I``; the code has 16 words of
+    weights 0, 4 (14 words) and 8.  Its AND closure rate depends on the
+    coordinate frame, so the frame is declared here.
+    """
+    rows = (
+        (1 << 0) | (1 << 5) | (1 << 6) | (1 << 7),
+        (1 << 1) | (1 << 4) | (1 << 6) | (1 << 7),
+        (1 << 2) | (1 << 4) | (1 << 5) | (1 << 7),
+        (1 << 3) | (1 << 4) | (1 << 5) | (1 << 6),
+    )
+    words = {0}
+    for row in rows:
+        words |= {word ^ row for word in tuple(words)}
+    return tuple(sorted(words))
+
+
+@lru_cache(maxsize=1)
+def _hodge_facts() -> Dict[str, object]:
+    """The exact finite audit of the tree's own Golay code (Phase 405)."""
+    codewords = tuple(GOLAY_MASKS)
+    weights = {mask: popcount(mask) for mask in codewords}
+
+    # Ring: XOR closure, AND closure and the minimum mass defect in one pass.
+    and_in_code = 0
+    xor_closed = True
+    min_defect_distinct_nonzero = 25
+    for a in codewords:
+        wa = weights[a]
+        for b in codewords:
+            intersection = a & b
+            if intersection in GOLAY_SET:
+                and_in_code += 1
+            if (a ^ b) not in GOLAY_SET:
+                xor_closed = False
+            if a and b and a != b:
+                defect = wa + weights[b] - popcount(intersection)
+                if defect < min_defect_distinct_nonzero:
+                    min_defect_distinct_nonzero = defect
+    and_total = len(codewords) ** 2
+
+    # Distinct octad pairs: intersections, AND in code, mass defect.
+    octads = tuple(OCTAD_MASKS)
+    octad_intersections: Counter = Counter()
+    octad_defects: Counter = Counter()
+    octad_and_in_code = 0
+    for i, a in enumerate(octads):
+        for b in octads[i + 1:]:
+            intersection = a & b
+            size = popcount(intersection)
+            octad_intersections[size] += 1
+            octad_defects[8 + 8 - size] += 1
+            if intersection in GOLAY_SET:
+                octad_and_in_code += 1
+    octad_pairs = len(octads) * (len(octads) - 1) // 2
+
+    # Balanced column pattern (2,2,2,2,2,2) on the tree's MOG columns.
+    balanced_total = 6 ** 6
+    balanced_codewords = sum(
+        1 for mask in codewords
+        if all(popcount(mask & col) == 2 for col in MOG_COLUMNS))
+
+    # DHC alignment: the six column parities of every codeword.
+    parity_counts = Counter(
+        "".join(str(popcount(mask & col) % 2) for col in MOG_COLUMNS)
+        for mask in codewords)
+    plain_aligned = int(parity_counts.get("000000", 0))
+    all_odd = int(parity_counts.get("111111", 0))
+    normalized = plain_aligned + all_odd
+
+    # Covering radius through the 4,096 coset leaders.
+    leaders = _leader_weights()
+    leader_counts = Counter(leaders)
+    vector_distances = {weight: count * 4096
+                        for weight, count in sorted(leader_counts.items())}
+    radius = max(leader_counts)
+    mean_distance = Fraction(sum(w * c for w, c in leader_counts.items()),
+                             sum(leader_counts.values()))
+
+    # Ladder: [4,2,2], standard [8,4,4], the Golay code and truncations.
+    code4 = (0, 3, 12, 15)
+    code8 = _extended_hamming_8()
+    and4 = _ordered_and_closure(code4)
+    and8 = _ordered_and_closure(code8)
+    prefix12 = _projection_closure(codewords, tuple(range(12)))
+    dependent12 = _projection_closure(codewords, tuple(range(11)) + (13,))
+    prefix14 = _projection_closure(codewords, tuple(range(14)))
+
+    # E = MC^2: under the paper's own definition, codeword energy is 0.
+    zero_energy_codewords = sum(
+        1 for mask in codewords if GOLAY.syndrome_int(mask) == 0)
+
+    return {
+        "codewords": len(codewords),
+        "ring": {
+            "xor_closed": xor_closed,
+            "and_in_code": and_in_code,
+            "and_total": and_total,
+            "and_rate": str(Fraction(and_in_code, and_total)),
+            "min_defect_distinct_nonzero": min_defect_distinct_nonzero,
+            "min_defect_with_zero_or_equal": min(
+                weights[mask] for mask in codewords if mask),
+            "octad_pairs": octad_pairs,
+            "octad_intersections": dict(sorted(octad_intersections.items())),
+            "octad_and_in_code": octad_and_in_code,
+            "octad_and_rate": str(Fraction(octad_and_in_code, octad_pairs)),
+            "octad_mass_defect": dict(sorted(octad_defects.items())),
+        },
+        "balanced": {
+            "total": balanced_total,
+            "codewords": balanced_codewords,
+            "non_codewords": balanced_total - balanced_codewords,
+            "only_codewords": balanced_codewords == balanced_total,
+        },
+        "covering": {
+            "leader_weights": dict(sorted(leader_counts.items())),
+            "vector_distances": vector_distances,
+            "radius": radius,
+            "mean": str(mean_distance),
+        },
+        "dhc": {
+            "parity_patterns": dict(sorted(parity_counts.items())),
+            "plain_aligned": plain_aligned,
+            "all_odd": all_odd,
+            "top_row_flip_normalized": normalized,
+            "most_any_frame": MAX_ALIGNED_CODEWORDS,
+        },
+        "ladder": {
+            "4_2_2": {"words": len(code4), "and_in_code": and4[0],
+                     "and_total": and4[1],
+                     "rate": str(Fraction(and4[0], and4[1]))},
+            "8_4_4": {"words": len(code8), "and_in_code": and8[0],
+                     "and_total": and8[1],
+                     "rate": str(Fraction(and8[0], and8[1]))},
+            "24_12_8": {"words": len(codewords), "and_in_code": and_in_code,
+                       "and_total": and_total,
+                       "rate": str(Fraction(and_in_code, and_total))},
+            "truncation_12_info": prefix12,
+            "truncation_12_dependent": dependent12,
+            "truncation_14": prefix14,
+        },
+        "emc2": {
+            "zero_energy_codewords": zero_energy_codewords,
+            "nonzero_codewords_zero_energy": sum(
+                1 for mask in codewords
+                if mask and GOLAY.syndrome_int(mask) == 0),
+        },
+    }
+
+
+def hodge_audit() -> Dict[str, object]:
+    """The Hodge folder's exact finite audit, marks M1-M6 first.
+
+    The marks are declared in ``studies/CATENARY_HODGE_STUDY.md`` (H2-H7).
+    No float enters a reported figure.
+    """
+    facts = _hodge_facts()
+    ring = facts["ring"]
+    balanced = facts["balanced"]
+    covering = facts["covering"]
+    dhc = facts["dhc"]
+    ladder = facts["ladder"]
+    emc2 = facts["emc2"]
+    met = {
+        "M1": (bool(ring["xor_closed"])
+               and ring["and_in_code"] == 115648
+               and ring["and_total"] == 16777216
+               and ring["octad_pairs"] == 287661
+               and ring["octad_intersections"] == {0: 11385, 2: 170016, 4: 106260}
+               and ring["octad_and_in_code"] == 11385
+               and ring["octad_mass_defect"] == {12: 106260, 14: 170016, 16: 11385}
+               and ring["min_defect_distinct_nonzero"] == 12
+               and ring["min_defect_with_zero_or_equal"] == 8),
+        "M2": (balanced["total"] == 46656 and balanced["codewords"] == 576
+               and balanced["non_codewords"] == 46080
+               and not balanced["only_codewords"]),
+        "M3": (covering["radius"] == 4
+               and covering["mean"] == "3433/1024"
+               and covering["leader_weights"] == {0: 1, 1: 24, 2: 276,
+                                                  3: 2024, 4: 1771}
+               and covering["vector_distances"] == {
+                   0: 4096, 1: 98304, 2: 1130496,
+                   3: 8290304, 4: 7254016}),
+        "M4": (dhc["parity_patterns"] == {"000000": 2048, "111111": 2048}
+               and dhc["plain_aligned"] == 2048
+               and dhc["top_row_flip_normalized"] == 4096),
+        "M5": (ladder["4_2_2"]["and_in_code"] == 16
+               and ladder["4_2_2"]["and_total"] == 16
+               and ladder["8_4_4"]["and_in_code"] == 88
+               and ladder["8_4_4"]["and_total"] == 256
+               and ladder["24_12_8"]["and_in_code"] == 115648
+               and ladder["24_12_8"]["and_total"] == 16777216
+               and ladder["truncation_12_info"]["rate"] == "1"
+               and ladder["truncation_12_dependent"]["rate"] == "65/128"
+               and ladder["truncation_14"]["rate"] == "1057/4096"),
+        "M6": (emc2["zero_energy_codewords"] == 4096
+               and emc2["nonzero_codewords_zero_energy"] == 4095),
+    }
+    missed = [name for name, held in met.items() if not held]
+    return dict(facts, marks={
+        "declared": list(met), "met": [k for k in met if met[k]],
+        "missed": missed, "met_count": len(met) - len(missed),
+        "count": len(met),
+    })
 
 
 if __name__ == "__main__":

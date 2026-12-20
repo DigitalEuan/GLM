@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 20 December 2026 (Phase 405, `WORK.yaml` row `supplied-items`: folder `hodge/` of the supplied `catenary_hodge_package` item is read in `CATENARY_HODGE_STUDY.md`; all eight marks H1–H8 hold: XOR closure and AND closure 115,648/16,777,216 = 1807/262144, the 287,661 distinct octad pairs meet in {0: 11,385, 2: 170,016, 4: 106,260} with AND in code only for the 11,385 disjoint pairs (15/379), the mass-defect minimum is 12 for distinct nonzero codewords and 8 with zero or equal pairs, the balanced pattern has 46,080 non-codewords of 46,656 vectors, the covering radius is 4 with exact mean 3433/1024, plain `NOISE = 0` aligns 2,048 codewords and the top-row flip normalizes 4,096, the ladder and truncation controls show 12–14 is an information-set artifact, the item's ternary generator has minimum weight 3 and is not [12,6,6], and every one of the 4,096 codewords has syndrome energy 0 so the `E = MC²` codeword rows are refused; `substrate/ghost_census.py` holds `hodge_audit`, `tool hodge audit` with two English routes and `tools hodge-audit` answer with marks M1–M6 first, and 12 focused tests pass; folder `hodge/` moves from `named` to `taken`; the item stays at *tested* with the Lean lane decision open; no held check ran, the supplied bytes and stored measurements are untouched, and no Lean verification is claimed).*
+
 *Last altered 20 December 2026 (Phase 404, `WORK.yaml` row `supplied-items`: folder `02/` of the supplied `catenary_hodge_package` item is read in `CATENARY_DIMENSION_STUDY.md`; the six marks R1-R6 hold: the Golay [24,12,8] and GF(4) hexacode [6,3,4] weight enumerators reproduce, the binary Golay fixed point and the GF(4) hexacode fixed point hold coefficient-wise in exact Fractions, the item's binary call on the hexacode fails with W(1) = 8 against 64 and is a wrong field formula, all 4,096 Golay codewords cast a hexacode word (64 / 2,880 / 1,152), and the weight scaling holds on 937 codewords with MOG columns of weight 0 or 2 and fails on 2,529; `substrate/mog.py` holds `macwilliams_transform` and `macwilliams_report`, `tool macwilliams` and `tools macwilliams` answer with the marks first, and 10 focused tests pass. No held check ran; the supplied bytes, stored measurements and locked census are untouched, and no Lean verification is claimed).*
 
 *Last altered 20 December 2026 (Phase 403, `WORK.yaml` row `machine-reading`: the `confidence` substrate fact at rate 3/5 for distances 0..3 is said as GLM-BAT in `CARRIED_READ_STUDY.md` §7.47 -- 6 declared questions admitted with one certificate step computed at step 1 and no carried step, values 16777216/14580343795681, 4194304/2426890031449, 1048576/404276596321 and 262144/67369460509, programs 151,693, 168,094, 176,306, 180,363, 151,693 and 168,094 machine steps, largest 180,363 and all six sum to 996,243, a lie at the last step refused at step 1, the gate on and off leaves all six answers unchanged, the six controls (confidence at distances 0..2 rate 1/6 and probability right/wrong/refused rate 1/6) return no chain, and distances 0 and 1 at rate 3/5 in one program walk the census once at 188,784 steps; 5 focused tests pass in 114.37 s; the named rate list is complete, with other rates such as 1/6 and the prime above 10^9 unsaid; no stored measurement was retaken and no Lean verification is claimed).*
@@ -1530,6 +1532,28 @@ that need deeper investigation and fixing/testing.
     stays at *tested* (the Lean lane decision is open) and folder `hodge/` is
     unread.
 
+    Phase 405 took folder `hodge/` of the supplied `catenary_hodge_package` item
+    in [`CATENARY_HODGE_STUDY.md`](studies/CATENARY_HODGE_STUDY.md): all 95 files
+    are classified, the six repeated names and the 39 MB workspace JSON are
+    named, and the finite Golay claims are counted exactly: XOR closure and AND
+    closure 115,648/16,777,216 = 1807/262144; the 287,661 distinct octad pairs
+    meet in {0: 11,385, 2: 170,016, 4: 106,260} with AND in the code only on the
+    11,385 disjoint pairs (15/379), and the mass-defect minimum is 12 for
+    distinct nonzero codewords and 8 with zero or equal pairs; the balanced
+    pattern has 46,080 non-codewords of 46,656 vectors; the covering radius is 4
+    with exact mean 3433/1024; plain `NOISE = 0` aligns 2,048 codewords (the
+    maximum any frame aligns) and the top-row flip normalizes 4,096; the ladder
+    and truncation controls show the 12–14 phase transition is an
+    information-set artifact (12-basis closure 1 against dependent 12-subset
+    65/128 and 14-prefix 1057/4096); the item's ternary generator has minimum
+    weight 3 and is not the [12,6,6] code; and every one of the 4,096 codewords
+    has syndrome energy 0, refusing the `E = MC²` codeword rows. `substrate/ghost_census.py`
+    holds `hodge_audit`, `tool hodge audit` and `tools hodge-audit` answer with
+    marks M1–M6 first, 12 focused tests pass, and folder `hodge/` moves from
+    `named` to `taken`. The Hodge conjecture and the UBP physical law are not
+    taken; the item stays at *tested* with the Lean lane decision open; no held
+    check ran and no Lean verification is claimed.
+
 14. **The repository, reorganised to the directive** (the owner's revaluation,
     13 December 2026). The directive is stated at the head of
     [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md): a geometric language
@@ -1971,7 +1995,7 @@ nothing in the owner's answers above closed a different open item.
 | `ubp_lang_kb_combined_v4` | study drafted | left alone by the owner's instruction of 16 December 2026 |
 | `40_questions` | absorbed | closed 17 December 2026 (Phase 321): `lean_not_owed`, acceptance against `SCHOOL_FORTY_STUDY` with 12 of 12 marks S1-S12, filed in `source_material/done/40_questions.txt` and absorbed into `evaluation/school_forty` and `reasoning/school_forms`; `tool school` asks the forty twice, 25 as supplied and 26 as read, 0 wrong |
 | `attention` | tested | finite claims need Lean verification (owner build), then promotion measured against the GLM |
-| `catenary_hodge_package` | tested | Lean lane decision open (`lean-defer` or owner build); supplied suite needs `mpmath`, which `.venv` does not have |
+| `catenary_hodge_package` | tested | Lean lane decision open (`lean-defer` or owner build); folders `01/` and `02/` and `hodge/` read; supplied suite needs `mpmath`, which `.venv` does not have |
 | `dimensions_aristotle` | tested | I5 met 17 December 2026 (Phase 325, §9): label budget 10,626 / 1,771 = 6 derived from the atlas and EIO, then compared with `TIE_COUNT`; Lean obligations L1-L5 written; owner build and the remaining marks |
 | `glm_vision_experiments_v14` | absorbed | closed 17 December 2026 (Phase 314): `lean_not_owed`, `glm_use` on `tool vision grid`, acceptance against `VISION_INSPECTION_STUDY` with 11 of 11 marks, filed in `source_material/done/` and absorbed into `reasoning/substrate_inspection`, `reasoning/vision_faculties`, `reasoning/vision_grid` and `runtime/toolbox` |
 | `hidden_memory` | tested | `HiddenMemory.lean` for L1-L4 and the owner build |

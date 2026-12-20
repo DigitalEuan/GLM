@@ -340,9 +340,13 @@ it at all. Neither is a reading, and the census counts both.
 |---|---|---|
 | `01/` | 39 files: 21 Python, 7 JSON, 6 PNG | named |
 | `02/` | 11 files: 4 Python, 3 markdown, 3 JSON | taken |
-| `hodge/` | 95 files: 31 Python, 20 JSON, 19 markdown | named |
+| `hodge/` | 95 files: 31 Python, 20 JSON, 19 markdown | taken |
 
 `02/` is taken on 20 December 2026 (Phase 404) in [`CATENARY_DIMENSION_STUDY.md`](CATENARY_DIMENSION_STUDY.md): all 11 files are read, the weight enumerators and both MacWilliams fixed points are checked coefficient-wise in exact Fractions, the item's own failed Test 5 is recorded as a wrong field formula, and the weight scaling and the alignment are measured on the tree's own substrate.
+
+`hodge/` is taken on 20 December 2026 (Phase 405) in [`CATENARY_HODGE_STUDY.md`](CATENARY_HODGE_STUDY.md): all 95 files are classified, the six repeated names and the 39 MB workspace JSON are named, the finite Golay claims are counted exactly, the false or convention-dependent claims are refused, and the exact audit is reached by `tool hodge audit` and `tools hodge-audit` with 12 focused tests; the Hodge conjecture and the UBP physical law are not taken.
+
+*Last altered 20 December 2026 (Phase 405: folder `hodge/` moved from `named` to `taken` in `CATENARY_HODGE_STUDY.md`).*
 
 *Last altered 20 December 2026 (Phase 404: folder `02/` moved from `named` to `taken` in `CATENARY_DIMENSION_STUDY.md`).*
 

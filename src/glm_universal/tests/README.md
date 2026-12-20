@@ -17,6 +17,8 @@
 
 *Last altered 19 December 2026 (Phase 376 review): no functional gap; the descent rule uses the exact flip-weight formula over the 12 parity columns and skips the unit columns, the re-read counts are 64 / 128 and C2 126, and the test count stays 5.*
 
+*Last altered 20 December 2026 (Phase 405): added the row for `test_hodge_audit.py` (12 tests) -- the exact audit of the supplied `hodge/` folder: XOR closure and AND closure 115,648/16,777,216 = 1807/262144, octad pair intersections and the mass defect (minimum 12 for distinct nonzero; 8 with zero or equal), the balanced pattern's 46,080 non-codewords, covering radius 4 with exact mean 3433/1024, DHC alignment 2,048 plain and 4,096 under top-row flip, the truncation ladder and information-set control, the ternary generator control, zero syndrome energy on all 4,096 codewords, marks M1-M6, no float site, and `tool hodge audit` with its English routes.*
+
 *Last altered 20 December 2026 (Phase 404): added the row for `test_macwilliams.py` (10 tests) -- the MacWilliams fixed points of the Golay [24,12,8] and GF(4) hexacode [6,3,4] weight enumerators, checked coefficient-wise in exact Fractions: the item's failed binary call on the hexacode (W(1) = 8 against 64), the 4,096 hexacode shadows, the weight scaling on the 937 codewords with MOG columns of weight 0 or 2 and its 2,529 failures, the controls ([3,1] repetition and perturbed 759 to 758), marks M1-M5, no float site, and `tool macwilliams` with its English route.*
 
 *Last altered 20 December 2026 (Phase 403): added the row for `test_typed_confidence_three_fifths.py` (5 tests) -- the `confidence` substrate fact at rate 3/5 for distances 0..3 as GLM-BAT: the 6 declared questions admitted with one certificate step computed at step 1 and no carried step (the four exact fractions), a lie at the last step refused at step 1, no answer moving with the gate on and off, six unsaid controls at rate 1/6 returning no chain, and distances 0 and 1 at rate 3/5 in one program walking the census once at 188,784 steps.*
@@ -659,6 +661,7 @@ if this README drifts from them.
 | `test_friction_four.py` | 11 | The fourth friction line: the address sample and the attractor census | — |
 | `test_ghost_census.py` | 12 | Tests for `glm_universal.substrate.ghost_census` | — |
 | `test_hidden_memory.py` | 26 | Tests for `glm_universal.reasoning.hidden_memory` -- the note's verification step | — |
+| `test_hodge_audit.py` | 12 | Tests for the Phase 405 Hodge folder audit: exact ring and octad counts, balanced pattern, covering radius and exact mean, DHC parity alignment and top-row flip, truncation ladder and information-set control, ternary generator control, zero syndrome energy, marks M1-M6, no float site and `tool hodge audit` with its English routes | 20 December 2026 |
 | `test_intake_census.py` | 17 | Tests for the intake census and the triage gain gate | — |
 | `test_layout.py` | 10 | The repository's faces, and the moves the map declares | — |
 | `test_leech_lean.py` | 8 | Tests for the `leechlean` item's six Lean files, as they stand in the tree | — |

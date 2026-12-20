@@ -5181,21 +5181,34 @@ items:
     tests, Fraction-exact constants, a reproducibility manifest, and two honest FAILs (Z4 closure
     0.4x against a >2x target; dispersion R^2 0.0001 against 0.95)'
   glm_gain:
-    gives: 'the ghost-state census read on the tree''s own MOG alignment (262,144 = 8^6 NOISE=0 vectors,
-      of which 2,048 are codewords and 260,096 ghosts) and the exact MacWilliams fixed points of the
-      binary Golay [24,12,8] and GF(4) hexacode [6,3,4] weight enumerators, with the item''s failed
+    gives: the ghost-state census read on the tree's own MOG alignment (262,144 = 8^6 NOISE=0 vectors,
+      of which 2,048 are codewords and 260,096 ghosts), the exact MacWilliams fixed points of the
+      binary Golay [24,12,8] and GF(4) hexacode [6,3,4] weight enumerators, with the item's failed
       binary call on the hexacode (W(1) = 8 against 64), the 4,096 hexacode shadows, and the weight
-      scaling that holds on 937 codewords with MOG columns of weight 0 or 2 and fails on 2,529'
+      scaling that holds on 937 codewords with MOG columns of weight 0 or 2 and fails on 2,529; and
+      the exact Hodge folder audit of the tree's Golay code in substrate/ghost_census.py with XOR closure,
+      AND closure 1807/262144, 287,661 distinct octad pairs meeting in 11,385 / 170,016 / 106,260
+      with AND in code only on the 11,385 disjoint pairs (15/379), mass-defect minimum 12 for
+      distinct nonzero codewords and 8 with zero or equal pairs, the balanced pattern having 46,080
+      non-codewords of 46,656, covering radius 4 with exact mean 3433/1024, plain NOISE=0 alignment
+      2,048 and top-row flip normalizing 4,096, the truncation ladder showing the 12-14 jump is an
+      information-set artifact, the ternary generator control (minimum weight 3, not [12,6,6]), and
+      zero syndrome energy on all 4,096 codewords refusing the E = MC² codeword rows
     reaches: 'tool ghost-census prints the study four marks before the census and reads it: substrate/ghost_census.py
       behind the line, 262,144 / 2,048 / 260,096 on the tree alignment and 128 / 262,016 on the identity
       labelling; tool macwilliams and the English routes answer from substrate/mog.py with the five
-      MacWilliams marks first'
+      MacWilliams marks first; tool hodge audit and its two English routes answer from
+      substrate/ghost_census.py with marks M1-M6 first, and tools hodge-audit answers on the command
+      line'
     shows: 'the census figure: 2,048 codewords where the package expects 4,096, so 260,096 ghosts,
       and chi-squared about 535.6 on 758 degrees of freedom refuses the bound-state reading; tool
-      ghost-census prints 2/4 marks met, I3b and I4b missed; CATENARY_DIMENSION_STUDY §8: 6 of 6
-      marks R1-R6 met, both fixed points coefficient-wise, the item''s binary call fails with W(1) =
-      8, all 4,096 shadows lie in the hexacode, and the scaling holds on 937 codewords and fails on
-      2,529'
+      ghost-census prints 2/4 marks met, I3b and I4b missed; CATENARY_DIMENSION_STUDY §8: 6 of 6 marks
+      R1-R6 met, both fixed points coefficient-wise, the item''s binary call fails with W(1) = 8,
+      all 4,096 shadows lie in the hexacode, and the scaling holds on 937 codewords and fails on 2,529;
+      CATENARY_HODGE_STUDY §8: 8 of 8 marks H1-H8 met, the hodge audit marks 6/6 met with XOR closure,
+      AND closure 1807/262144, 46,080 balanced non-codewords, covering radius 4 with mean 3433/1024,
+      plain DHC alignment 2,048 against top-row flip 4,096, information-set artifact at 12-14,
+      ternary generator minimum weight 3, and zero syndrome energy on all 4,096 codewords'
   disposition:
     decision: declined
     basis: Its study misses I3, I4 and I3b and 2 of its 5 named tests fail; nothing of it is in the
@@ -5205,6 +5218,7 @@ items:
   studies:
   - CATENARY_HODGE_PACKAGE_STUDY
   - CATENARY_DIMENSION_STUDY
+  - CATENARY_HODGE_STUDY
   tests:
   - tests/test_catenary_hodge_item.py
   test_results:
@@ -5240,41 +5254,70 @@ items:
   - GhostAlignment
   - GhostDistance
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "what is the macwilliams identity of the golay code"
+    command: .venv/bin/python src/GLM.py -q "what is the hodge audit of the golay code"
     date: 20 December 2026
-    shows: 'the exact MacWilliams instrument answers through tool macwilliams: marks 5/5 met, the
-      binary Golay and GF(4) hexacode fixed points coefficient-wise, the item failed binary call on
-      the hexacode (W(1) = 8 against 64), all 4,096 hexacode shadows, and the weight scaling on 937
-      codewords with 2,529 failures'
+    shows: 'the exact Hodge folder audit answers through tool hodge audit: marks 6/6 met, XOR closed
+      and AND closure 115648/16777216 = 1807/262144, octad pairs meeting in {0: 11385, 2: 170016,
+      4: 106260} with AND in code only 11385 (15/379), mass defect minimum 12 for distinct nonzero
+      (8 with zero/equal), balanced pattern 576 codewords and 46080 non-codewords, covering radius
+      4 with exact mean 3433/1024, plain DHC alignment 2048 and top-row flip 4096, ladder and truncation
+      controls, zero syndrome energy on all 4096 codewords'
     status: pass
-    output: 'ANSWER  macwilliams: marks 5/5 met; Golay [24,12,8] W(x) = 1 + 759x^8 + 2576x^12 + 759x^16
-      + 1x^24 is a fixed point of (1/2^12)(1+x)^24 W((1-x)/(1+x)) coefficient-wise (W(1) = 4096);
-      the GF(4) hexacode [6,3,4] W(x) = 1 + 45x^4 + 18x^6 is a fixed point of (1/4^3)(1+3x)^6 W((1-x)/(1+3x))
-      (W(1) = 64); the item''s binary call on the hexacode fails with W(1) = 8; all 4096 of 4096 Golay
-      codewords cast a '
+    output: 'ANSWER  hodge audit: marks 6/6 met; Golay XOR closed: True; AND closure 115648/16777216
+      = 1807/262144; distinct octad pairs 287661 meet in {0: 11385, 2: 170016, 4: 106260}; AND in
+      code only 11385 (15/379); mass defect {12: 106260, 14: 170016, 16: 11385}; minimum over distinct
+      nonzero codewords 12 (8 with the zero vector or equal pairs); balanced pattern (2,2,2,2,2,2):
+      576 codewords of 46656 vector'
   evidence:
   - '20 December 2026 (Phase 404): `CATENARY_DIMENSION_STUDY.md` §8 reads folder `02/` in full (11
     of 11 files classified); marks R1-R6 and M1-M5 met in `substrate/mog.py`: `macwilliams_transform`
     and `macwilliams_report` in exact Fractions prove the binary Golay [24,12,8] and GF(4) hexacode
     [6,3,4] fixed points coefficient-wise, show the item''s Test 5 binary call on the hexacode fails
     with W(1) = 8 against 64 (wrong field formula), count all 4,096 shadows in the hexacode (64 /
-    2,880 / 1,152), and show the weight scaling holds on 937 codewords with MOG columns of weight 0
-    or 2 and fails on 2,529; `tool macwilliams` and the English routes answer with the marks first;
+    2,880 / 1,152), and show the weight scaling holds on 937 codewords with MOG columns of weight
+    0 or 2 and fails on 2,529; `tool macwilliams` and the English routes answer with the marks first;
     `tests/test_macwilliams.py` 10 tests pass; folder `02/` is taken in the D23 register. The item
     stays at *tested*, the supplied bytes are untouched, no held check ran and no Lean verification
     is claimed.'
-  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the macwilliams
-    identity of the golay code" -- the exact MacWilliams instrument answers through tool macwilliams:
-    marks 5/5 met, the binary Golay and GF(4) hexacode fixed points coefficient-wise, the item failed
-    binary call on the hexacode (W(1) = 8 against 64), all 4,096 hexacode shadows, and the weight
-    scaling on 937 codewords with 2,529 failures'
-  next_step: 'Phase 404 (20 December 2026) took folder `02/` in `CATENARY_DIMENSION_STUDY.md`: marks
-    R1-R6 met, `tool macwilliams` and `tools macwilliams` on the path, 10 tests; the exact Golay
-    and GF(4) hexacode MacWilliams fixed points, the item''s failed binary call (W(1) = 8 against
-    64), and the weight scaling (937 hold, 2,529 fail) are now available to the GLM. The Lean lane
-    decision stays open: `intake lean-defer catenary_hodge_package --decision "..." --why "..."`
-    records it while the build is outstanding, or `confirm-build` closes it; folder `hodge/` of the
-    item is unread; an acceptance may name only met marks'
+  - '20 December 2026 (Phase 405): `CATENARY_HODGE_STUDY.md` §8 reads folder `hodge/` in full (all
+    95 files classified: 31 Python, 20 JSON, 19 markdown, 11 text, 10 PNG, 1 TeX, 3 .DS_Store; six
+    repeated names, five identical Python pairs and worklog.md; the 39 MB ubp_study_2026-07-20.json
+    is workspace state); marks H1-H8 and M1-M6 met in `substrate/ghost_census.py`: XOR closed and
+    AND closure 115648/16777216 = 1807/262144; 287,661 distinct octad pairs meet in 11,385 / 170,016 /
+    106,260 with AND in code only on the 11,385 disjoint pairs (15/379); mass defect 12: 106260,
+    14: 170016, 16: 11385, minimum 12 over distinct nonzero codewords and 8 with zero or equal pairs;
+    balanced pattern (2,2,2,2,2,2) has 576 codewords of 46,656 and 46,080 non-codewords; covering
+    radius 4 with vector distances 4,096 / 98,304 / 1,130,496 / 8,290,304 / 7,254,016 and exact mean
+    3433/1024; codeword column parities 000000 on 2,048 and 111111 on 2,048, so plain NOISE=0 aligns
+    2,048 (maximum) and the top-row flip normalizes 4,096, while the DHC converse fails in both
+    frames; ladder [4,2,2] 1, [8,4,4] 11/32, tree 1807/262144, information-set 12 closure 1,
+    dependent 12 closure 65/128, 14-prefix 1057/4096; the item paper table contradicts its stored
+    12D 1.0 / 14D 0.2465; the item ternary generator gives 729 words with minimum weight 3 and is
+    not [12,6,6]; all 4,096 codewords have syndrome energy 0, refusing the E = MC² table rows; the
+    item own ldp_emc2_results.json records static E ≠ MC², information E = MC, dynamic E ≠ MC²;
+    `tool hodge audit` with two English routes and `tools hodge-audit` answer with marks M1-M6 first;
+    `tests/test_hodge_audit.py` 12 tests pass and `tests/test_idle_parts.py` 18 pass; folder `hodge/`
+    moves from named to taken; the Hodge conjecture and the UBP physical law are not taken; the item
+    stays at *tested*, supplied bytes and stored measurements are untouched, no held check ran and
+    no Lean verification is claimed.'
+  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the hodge
+    audit of the golay code" -- the exact Hodge folder audit answers through tool hodge audit: marks
+    6/6 met, XOR closed and AND closure 115648/16777216 = 1807/262144, octad pairs meeting in {0:
+    11385, 2: 170016, 4: 106260} with AND in code only 11385 (15/379), mass defect minimum 12 for
+    distinct nonzero (8 with zero/equal), balanced pattern 576 codewords and 46080 non-codewords,
+    covering radius 4 with exact mean 3433/1024, plain DHC alignment 2048 and top-row flip 4096, ladder
+    and truncation controls, zero syndrome energy on all 4096 codewords'
+  next_step: 'Phase 405 (20 December 2026) took folder `hodge/` in `CATENARY_HODGE_STUDY.md`: all
+    95 files classified, marks H1-H8 met, `tool hodge audit` with two English routes and
+    `tools hodge-audit` on the path, 12 tests; the exact audit (XOR closure, AND closure 1807/262144,
+    octad pairs and mass defect, balanced pattern 46,080 non-codewords, covering radius 4 and exact
+    mean 3433/1024, DHC alignment 2,048 plain / 4,096 top-row flip, truncation ladder, ternary
+    control, zero syndrome energy on all 4,096 codewords) is available to the GLM. The Hodge
+    conjecture and the UBP physical law are not taken; the supplied bytes and stored measurements
+    are untouched. The Lean lane decision stays open: `intake lean-defer catenary_hodge_package
+    --decision "..." --why "..."` records it while the build is outstanding, or `confirm-build`
+    closes it; folder `01/` is named, folders `02/` and `hodge/` are taken; an acceptance may name
+    only met marks'
 - id: dimensions_aristotle
   path: ToDo/dimensions_aristotle
   kind: full study
