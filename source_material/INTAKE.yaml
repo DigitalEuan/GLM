@@ -499,31 +499,41 @@ items:
   glm_gain:
     gives: 'the item''s own rule audited against its own table: the five rungs with the ambiguity
       it gives each, its six rows verbatim, and the rule applied as written, so its claim of 6 of
-      6 resolves is read as 1 of 6; and the self-contained v4 parts re-implemented: the Phase 5 256-tick
+      6 resolves is read as 1 of 6; the self-contained v4 parts re-implemented: the Phase 5 256-tick
       zero-storage rollback on the exact level-64 sqrt(2)/2 surrogate and the Phase 3 four-node network
-      with declared 24-coordinate seeds'
+      with declared 24-coordinate seeds; and the Phase 2 escalation audited against the package exact
+      32D Barnes-Wall and 48D ternary lattices: the deep hole is equidistant at raw 16/16 with separation
+      64, the zero-padded carrier fails Barnes-Wall at the coarse resolution, QR(47) is the binary
+      [48,24,12] code with Construction A minimum 2, the ternary Pless C(23) [48,24,15] has extremal
+      neighbour N2 minimum 6 and A_48 96, and no supplied lift breaks the tie'
     reaches: tool nowmoment ladder prints the rungs, the rows and the rule, and declares its five
       marks before the figures; reasoning/nowmoment_ladder.py behind it; tool nowmoment v4 (network
-      and rollback) answers from reasoning/now_v4_parts.py
+      and rollback) answers from reasoning/now_v4_parts.py; tool nowmoment escalation prints the Phase
+      2 audit and the exact lattice facts, marks E1-E6 first, from reasoning/nowmoment_escalation.py
     shows: 'nowmoment_ladder.audit: the rule own rate is 1 of 6 against the item 6 of 6; tool nowmoment-ladder
       prints 3/5 marks met and misses N3 and N4; NOWMOMENT_V4_PARTS_STUDY holds 6 of 6 marks P1-P6,
       and tool nowmoment v4 prints 6/6 marks with 181/70 emitted and the four-node total TAX strictly
-      increasing'
+      increasing; nowmoment_escalation.report: marks 3/6 met, missed E3, E4 and E6, the 48D tie distances
+      stay 16/16 and no padded vector is in C(23) or QR(47)'
   disposition:
     decision: helps
-    basis: Its own rule yields 1 of 6 where the item claims 6 of 6 (audited 9 December 2026, `NOWMOMENT_V4_STUDY`);
+    basis: 'Its own rule yields 1 of 6 where the item claims 6 of 6 (audited 9 December 2026, `NOWMOMENT_V4_STUDY`);
       owner direction D-009 (17 December 2026) then took only the self-contained Phase 3 four-node
       network and Phase 5 256-tick zero-storage rollback, which were re-implemented, tested and wired
-      on 18 December 2026 (Phase 334, NOWMOMENT_V4_PARTS_STUDY); Phase 1 query loop and Phase 2 escalation
-      remain open, and no Lean verification is claimed.
-    date: 18 December 2026
+      on 18 December 2026 (Phase 334, NOWMOMENT_V4_PARTS_STUDY); Phase 2 was audited on 20 December
+      2026 (Phase 413, NOWMOMENT_ESCALATION_STUDY): the exact 32D/48D lattices work, while the item
+      misidentifies QR(47) as ternary and its stronger-minimum-distance tie-break does not follow
+      without a lift map; Phase 1 query loop remains open, and no Lean verification is claimed.'
+    date: 20 December 2026
   stage: study_drafted
   studies:
   - NOWMOMENT_V4_STUDY
   - NOWMOMENT_V4_PARTS_STUDY
+  - NOWMOMENT_ESCALATION_STUDY
   tests:
   - tests/test_nowmoment_ladder.py
   - tests/test_now_v4_parts.py
+  - tests/test_nowmoment_escalation.py
   test_results:
   - test: tests/test_construction_ladder.py
     result: pass
@@ -544,17 +554,21 @@ items:
     result: pass
     detail: 'passed: 10 tests (Phase 3 four-node network and Phase 5 zero-storage rollback)'
     date: 18 December 2026
+  - test: tests/test_nowmoment_escalation.py
+    result: pass
+    detail: 'passed: 10 tests (Phase 2 escalation audit, exact 32D/48D lattices)'
+    date: 20 December 2026
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "run the nowmoment v4 parts"
-    date: 18 December 2026
-    shows: 'tool nowmoment v4 answers from reasoning/now_v4_parts.py: 6/6 marks, level-64 rollback
-      with 181 and 70 emitted, and the four-node network strictly increasing'
+    command: .venv/bin/python src/GLM.py -q "does the 48d lattice break the deep hole tie"
+    date: 20 December 2026
+    shows: 'nowmoment escalation answers from reasoning/nowmoment_escalation.py: marks 3/6 met, missed
+      E3, E4 and E6; the 48D distances stay 16/16 and no padded vector is in C(23) or QR(47)'
     status: pass
-    output: 'ANSWER  nowmoment v4 parts: marks 6/6 met. Rollback: 256 ticks on the level-64 exact
-      sqrt(2)/2 surrogate emits 181; the state recovers 181 and audit matches True; replay to tick
-      100 emits 70 in 100 steps with 0 stored ticks and matches True. Four-node network: 4 nodes,
-      4 edges, 3 steps; total TAX non-decreasing True and strictly increasing True; zero-seed control
-      flat True. [read as `tool nowmomen'
+    output: 'ANSWER  nowmoment escalation: marks 3/6 met, missed E3, E4, E6. deep hole: raw squared
+      distances 16 and 16 to the two Leech octad vertices, separation 64, center weight 16, item opening
+      match True 32D Barnes-Wall: the zero-padded center address is None (True); first failure coarse
+      (x mod 2 is not an outer codeword); known point accepted (True) 48D codes: extended QR(47) is
+      binary [48,24,12], not t'
   parts:
   - part: the differential tax max(0, dTAX)
     status: closed
@@ -585,8 +599,15 @@ items:
     status: open
     note: 'no control: nothing shows a nonsense string would not resolve at the same rung'
   - part: the 32D/48D higher-lattice escalation
-    status: open
-    note: argued from code distance, not computed; v4 notes the 32D run did not happen
+    status: closed
+    studies:
+    - NOWMOMENT_ESCALATION_STUDY
+    note: '20 December 2026 (Phase 413): audited exactly against the package lattices. The canonical
+      deep hole is equidistant at raw 16/16 (separation 64); the zero-padded 24D carrier fails the
+      32D Barnes-Wall coarse resolution; QR(47) is binary [48,24,12] with binary Construction A minimum
+      2, while the 48D ternary Pless C(23) [48,24,15] has even sublattice and N2 minimum 6 and A_48
+      96; no lift map is supplied, no padded vector lies in either code, and the 48D distances stay
+      16/16. The Phase 2 tie-break claim does not hold; the exact lattice facts do.'
   evidence:
   - 'audited 9 December 2026, its Phase 1 claim, from the item''s own rule and its own table: `the
     first rung with ambiguity <= 1 resolves the query`. The item gives Z 4,096 cosets, D and A a word
@@ -620,13 +641,29 @@ items:
     3 steps from 4127542935/268435456 to 68561797758543/4194304000000, topology unchanged, zero-seed
     control flat at 0. NOWMOMENT_V4_PARTS_STUDY holds 6 of 6 marks P1-P6; test_now_v4_parts.py has
     10 tests; no Lean verification is claimed and no held check runs.'
-  last_action: '18 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "run the nowmoment
-    v4 parts" -- tool nowmoment v4 answers from reasoning/now_v4_parts.py: 6/6 marks, level-64 rollback
-    with 181 and 70 emitted, and the four-node network strictly increasing'
-  next_step: 'D-009 self-contained parts done (NOWMOMENT_V4_PARTS_STUDY, 6 of 6 marks P1-P6, 10 tests,
-    `tool nowmoment v4`). The Phase 1 query loop and Phase 2 32D/48D escalation remain open: the supplied
-    item carries no code for either; Phase 1 earlier audit found its rule yields 1/6 against the item
-    6/6; no Lean verification is claimed; run no held checks.'
+  - 'audited 20 December 2026 (Phase 413, NOWMOMENT_ESCALATION_STUDY): the Phase 2 escalation claim
+    read against the package exact lattices. The canonical octad_pair_hole center has 16 ones and
+    8 zeros, raw squared distances 16/16 to two Leech octad vertices and separation 64; its opening
+    matches the item displayed entries. The zero-padded 24D center has no 32D Barnes-Wall address
+    (first failure: x mod 2 is not an outer codeword) while the known point (4,0,...,0) is accepted.
+    QR(47) in the tree is the binary [48,24,12] code and binary Construction A has minimum 2; the
+    ternary 48D route is the Pless symmetry code C(23) [48,24,15], whose even sublattice and extremal
+    neighbour N2 have minimum 6, with A_48 96 and 96 even-twos full-weight codewords. Zero-padding
+    puts none of center, left or right in either code, both halves of C(23) are information sets,
+    and the 48D distances stay 16/16. No lift map is supplied, so the stronger minimum distance does
+    not break the tie. Marks E1, E2, E5, E7 and E8 met; E3, E4 and E6 missed as the finding; test_nowmoment_escalation.py
+    has 10 tests (51 with the ladder, v4-parts and idle-parts tests); tool nowmoment escalation and
+    tools nowmoment-escalation print the marks first; the supplied item bytes are unchanged; no Lean
+    verification is claimed and no held check runs.'
+  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "does the 48d lattice
+    break the deep hole tie" -- nowmoment escalation answers from reasoning/nowmoment_escalation.py:
+    marks 3/6 met, missed E3, E4 and E6; the 48D distances stay 16/16 and no padded vector is in C(23)
+    or QR(47)'
+  next_step: 'Phase 2 audit done (NOWMOMENT_ESCALATION_STUDY: marks E1, E2, E5, E7 and E8 met, E3,
+    E4 and E6 missed as findings; 10 tests; `tool nowmoment escalation`). The 48D tie claim does not
+    hold as stated; the exact 32D/48D lattices work. The Phase 1 query-loop wiring remains open because
+    the supplied item carries no code for it; Phase 1 earlier audit found its rule yields 1/6 against
+    the item 6/6; owner Lean build remains; no Lean verification is claimed; run no held checks.'
 - id: R_Calculus
   path: done/R_Calculus
   kind: code

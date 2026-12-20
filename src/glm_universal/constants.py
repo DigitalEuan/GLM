@@ -170,6 +170,7 @@ __all__ = [
     "SORTIE4_ITEM",
     "SORTIE3_ITEM",
     "LATTICE_STUDIES_ITEM",
+    "HISTORY_RECORDED_NOW_V4_ITEM",
     "INTAKE_LEDGER",
     "INTAKE_NEVER_RUN",
     "IDLE_PARTS",
@@ -575,6 +576,11 @@ SORTIE3_ITEM: str = "dimensions_aristotle/sortie3-package"
 #: a nested archive of the earlier folders.  Resolved through
 #: :func:`source_material_item`.
 LATTICE_STUDIES_ITEM: str = "dimensions_aristotle/lattice_studies"
+
+#: The supplied `HISTORY_RECORDED_NOW_V4_STUDY` item (Phase 413): its Phase 2
+#: claim that the 32D/48D escalation resolves the deep-hole superposition.
+#: Resolved through :func:`source_material_item`.
+HISTORY_RECORDED_NOW_V4_ITEM: str = "ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md"
 
 #: The stored report of the three scored sets (`BUILD_ORDER.md` #3, Phase 276):
 #: written by `evaluation.scored_sets --store`, read by

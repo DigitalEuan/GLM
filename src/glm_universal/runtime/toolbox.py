@@ -88,6 +88,11 @@ Last altered 18 December 2026 (Phase 354: `tool lean parts` answers from the
  the permuted control loses the rank agreement -- from
  `reasoning/leech_lean.py`, with English routes; marks P1-P5 in
  `studies/LEECH_LEAN_PARTS_STUDY.md`.
+Last altered 20 December 2026 (Phase 413: `tool nowmoment escalation` reads
+ the supplied V4 Phase 2 claim against the package's exact 32D Barnes-Wall and
+ 48D ternary lattices -- the deep-hole tie, the binary QR(47) code, the ternary
+ C(23) code, and the missing lift map -- from `reasoning/nowmoment_escalation.py`,
+ with English routes; marks E1-E6 in `studies/NOWMOMENT_ESCALATION_STUDY.md`.
 Last altered 18 December 2026 (Phase 336: `tool chemistry p7` reports the
  sparse chemistry P7 split under owner direction D-010 -- the exact 210
  unresolved (element, property) pairs first, the live 308-cell
@@ -3492,6 +3497,43 @@ def _nowmoment_v4(arg: str) -> ToolResult:
                           "usage": "tool nowmoment v4 [network|rollback]"})
 
 
+def _nowmoment_escalation(arg: str) -> ToolResult:
+    """``tool nowmoment escalation`` -- the supplied Phase 2 claim, marks first.
+
+    Reads the package's own exact 32D Barnes-Wall and 48D ternary lattices
+    against the supplied item's deep-hole tie claim.  The marks are declared
+    before the figures; the item's QR(47) code claim and its tie-breaking mark
+    miss, and the answer says so.  About 50 ms.
+    """
+    from ..reasoning import nowmoment_escalation as esc
+    choice = arg.strip().lower()
+    allowed = ("", "all", "study", "32d", "barnes wall", "barnes-wall",
+               "48d", "ternary", "codes", "claim", "tie")
+    if choice not in allowed:
+        return ToolResult(False, "nowmoment escalation: refused -- choose "
+                          "32d, 48d, claim or no argument", {
+                              "usage": "tool nowmoment escalation "
+                                       "[32d|48d|claim]"})
+    report = esc.report()
+    counts = report["marks"]
+    prefix = (f"nowmoment escalation: marks {counts['met']}/{counts['marks']} "
+              "met" + (f", missed {', '.join(counts['missed'])}"
+                       if counts["missed"] else ""))
+    lines = esc.summary_lines(report)
+    if choice in ("32d", "barnes wall", "barnes-wall"):
+        body = [lines[0], lines[1]]
+    elif choice in ("48d", "ternary", "codes"):
+        body = [lines[2], lines[3]]
+    elif choice in ("claim", "tie"):
+        body = [lines[3], lines[4], lines[5]]
+    else:
+        body = lines
+    text = prefix + ". " + " ".join(body)
+    figures = dict(report)
+    figures["choice"] = choice or "all"
+    return ToolResult(True, text, figures)
+
+
 def _macwilliams(arg: str) -> ToolResult:
     """``tool macwilliams`` -- the two MacWilliams fixed points, marks first.
 
@@ -5258,6 +5300,14 @@ TOOLS: Tuple[Tool, ...] = (
          "network and the Phase 5 256-tick zero-storage rollback",
          "derive, refusal", (), "studies/NOWMOMENT_V4_PARTS_STUDY.md",
          _nowmoment_v4, takes="network, rollback or nothing"),
+    # 20 December 2026 (Phase 413): `tool nowmoment escalation`, the supplied
+    # V4 Phase 2 claim read against the exact 32D/48D lattices, marks first.
+    Tool("nowmoment escalation", "reasoning.nowmoment_escalation",
+         "the supplied V4 Phase 2 32D/48D escalation claim read exactly, marks "
+         "first: the deep-hole tie, QR(47), the ternary C(23) lattice and the "
+         "missing lift map", "address", (),
+         "studies/NOWMOMENT_ESCALATION_STUDY.md", _nowmoment_escalation,
+         takes="32d, 48d, claim or nothing"),
     # 18 December 2026 (Phase 336): `tool chemistry p7`, owner direction D-010
     # -- the 210 unresolved pairs first and the deferred P7 split.
     Tool("chemistry p7", "reasoning.sparse_chemistry_p7", "the sparse "
@@ -5637,6 +5687,13 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?: study)?", "tool nowmoment v4 rollback"),
     (r"(?:run |show |read |give me )?(?:the )?nowmoment v4(?: parts)?"
      r"(?: study)?", "tool nowmoment v4"),
+    # 20 December 2026 (Phase 413): the Phase 2 escalation claim, asked plainly.
+    (r"(?:run |show |read |give me )?(?:the )?nowmoment escalation"
+     r"(?: audit| study)?", "tool nowmoment escalation"),
+    (r"does (?:the )?48d lattice (?:break|resolve) (?:the )?"
+     r"deep[- ]hole tie", "tool nowmoment escalation"),
+    (r"what (?:is|are) (?:the )?(?:higher lattice escalation|"
+     r"32d and 48d lattices)", "tool nowmoment escalation"),
     # 18 December 2026 (Phase 336): the P7 split (D-010).
     (r"(?:run |show |read |give me )?(?:the )?(?:sparse )?chemistry p7"
      r"(?: split)?(?: study)?", "tool chemistry p7"),

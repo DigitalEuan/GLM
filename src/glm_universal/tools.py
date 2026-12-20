@@ -15,6 +15,11 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 413: ``tools nowmoment-escalation`` reads
+ the supplied V4 Phase 2 claim exactly: the canonical octad-pair deep hole, the
+ zero-padded 32D Barnes-Wall refusal, the binary QR(47) and ternary C(23) code
+ facts, the 48D extremal N2 minimum 6, and why the tie is not broken without a
+ map; marks E1-E6 first).
 *Last altered 20 December 2026 (Phase 412: ``tools lattice-studies`` reads the
  lattice-studies package read-only: 598 files and duplicate map, nested
  archive copies, rebuilt GLM substrate tables, sender tag and soft
@@ -5086,6 +5091,34 @@ def _nowmoment_ladder(args) -> int:
 
 
 # ---------------------------------------------------------------------------
+#  the Phase 2 escalation claim
+# ---------------------------------------------------------------------------
+
+def _nowmoment_escalation(args) -> int:
+    """The supplied V4 Phase 2 claim read against the exact 32D/48D lattices."""
+    from .reasoning import nowmoment_escalation as esc
+    report = esc.report()
+    got = esc.marks(report)
+    counts = report["marks"]
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "figures": report}, indent=1, sort_keys=True,
+                         default=str))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    for line in esc.summary_lines(report):
+        print(f"  {line}")
+    print(f"  marks met            {counts['met']}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
 #  the ghost census
 # ---------------------------------------------------------------------------
 
@@ -9463,6 +9496,13 @@ def _parser() -> argparse.ArgumentParser:
              "rows, and the rate the rule gives")
     ladder_line.add_argument("--json", action="store_true")
     ladder_line.set_defaults(handler=_nowmoment_ladder)
+
+    escalation_line = sub.add_parser(
+        "nowmoment-escalation",
+        help="the supplied V4 Phase 2 escalation read exactly: the deep-hole tie, "
+             "the 32D/48D lattices, the code facts and the missing map")
+    escalation_line.add_argument("--json", action="store_true")
+    escalation_line.set_defaults(handler=_nowmoment_escalation)
 
     ghost_line = sub.add_parser(
         "ghost-census",

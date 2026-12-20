@@ -270,6 +270,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # and the v4 self-contained parts (D-009).
                                    "erdos_lane_a", "formula_wheel_adapter",
                                    "now_v4_parts",
+                                   # 20 December 2026 (Phase 413): the supplied
+                                   # V4 Phase 2 escalation audit.
+                                   "nowmoment_escalation",
                                    # 18 December 2026 (Phase 336): the P7 split.
                                    "sparse_chemistry_p7"})
 

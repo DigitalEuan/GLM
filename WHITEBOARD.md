@@ -1,6 +1,19 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 2 of `HISTORY_RECORDED_NOW_V4_STUDY` (20 December 2026, Phase 413)
+
+**The line.** With no unread folder left in `dimensions_aristotle`, take the next ToDo item that needs investigation: Phase 2 of the supplied `HISTORY_RECORDED_NOW_V4_STUDY` item, its 32D/48D higher-lattice escalation claim for the `octad_pair_hole` deep hole.
+
+**Declared before code.** `studies/NOWMOMENT_ESCALATION_STUDY.md` §1–§4 fixes the question, the eight marks E1–E8, the controls and the boundaries before any module of the round; the pre-registration is committed as `d24ac242`.
+
+**What was built.** `reasoning/nowmoment_escalation.py` audits the item read-only against the package's exact lattices: the canonical `octad_pair_hole` distances and displayed opening, the zero-padded 32D Barnes-Wall address and resolution sieve, the binary `QR(47)` and ternary Pless `C(23)` code facts in linear algebra over exact integers, the zero-padded membership probes, and the 48D distance tie; `constants.py` adds `HISTORY_RECORDED_NOW_V4_ITEM`; `runtime/toolbox.py` adds `tool nowmoment escalation` with three English routes; `tools.py` adds `tools nowmoment-escalation`; `tests/test_nowmoment_escalation.py` adds 10 tests.
+
+**Seen.** Marks E1, E2, E5, E7 and E8 met; E3, E4 and E6 missed as the finding: raw deep-hole distances 16/16 and separation 64, center 16 ones and 8 zeros, opening matches; `lattice32.address` on the zero-padded center returns `None` with first failure `coarse (x mod 2 is not an outer codeword)` and the known point `(4,0,...,0)` is accepted; `QR(47)` is the binary `[48,24,12]` code with binary Construction A minimum 2, while the ternary 48D lattice uses the Pless symmetry code `C(23)` `[48,24,15]`, self-dual with even sublattice and extremal neighbour `N2` minimum 6, `A_48 = 96` and 96 even-twos full-weight codewords; none of the zero-padded center, left or right lies in `C(23)` or `QR(47)`, both halves of `C(23)` are information sets, and 48D distances stay 16/16; the item supplies no lift map, so the tie-break does not follow. `tool nowmoment escalation` and `tools nowmoment-escalation` print the marks first, the three English routes reach the toolbox through `src/GLM.py -q` with exit 0, and 10 focused tests pass (51 with the ladder, v4-parts and idle-parts tests). The exactness report has no float site. No supplied bytes changed (22,972 bytes, SHA-256 `00ab6519…1219de`), no held check ran, no stored measurement was retaken, no Lean file was written and no Lean verification is claimed; the item stays at *study drafted* and Phase 1 query-loop wiring stays open.
+
+**Up next.** Phase 1 of the same ToDo item still has no supplied code for its query-loop wiring; otherwise the remaining rows wait on the owner-side Lean build (`lean_recovery`, `lean_to_add`), the UBP items are left alone by the owner, and `formula_wheel` stays blocked.
+
+
 ## No round in flight — the lattice-studies package of `dimensions_aristotle` (20 December 2026, Phase 412)
 
 **The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `lattice_studies/` (598 files: the consolidated GLM substrate record, `glm_package` reference implementation and 12-test self-test, 21 Lean files plus `Main.lean`, five phase reports, 90 experiment files and a nested archive of the earlier folders).

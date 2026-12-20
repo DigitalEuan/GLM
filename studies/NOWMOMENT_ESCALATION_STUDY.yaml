@@ -7,8 +7,11 @@
 # Last altered 20 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: Pre-registered before any module of the round exists; the exact audit figures follow
-  in §8.
+deciding_figure: 'Marks E1, E2, E5, E7 and E8 met, E3, E4 and E6 missed: raw deep-hole distances 16/16
+  and separation 64; zero-padded Barnes-Wall address `None` at coarse resolution with a known point accepted;
+  binary `QR(47)` `[48,24,12]` with Construction A minimum 2 against ternary Pless `C(23)` `[48,24,15]`,
+  even sublattice and `N2` minimum 6, `A_48 = 96`; 48D distances still 16/16 and no padded vector in either
+  code; no lift map supplied; 10 tests pass.'
 directives:
 - D13
 - D22
@@ -18,6 +21,7 @@ file_refs:
   code:
   - constants.py
   - reasoning/deep_holes.py
+  - reasoning/nowmoment_escalation.py
   - runtime/toolbox.py
   - substrate/lattice32.py
   - substrate/lattice48.py
@@ -26,11 +30,11 @@ file_refs:
   - HigherLattices
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/nowmoment_escalation.py
-  - tests/test_nowmoment_escalation.py
+  missing: []
   prose: NOWMOMENT_ESCALATION_STUDY.md
-  test: []
+  test:
+  - test_connected_machine.py
+  - test_nowmoment_escalation.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -53,8 +57,16 @@ marks:
   - E6
   - E7
   - E8
-  met: []
-  missed: []
+  met:
+  - E1
+  - E2
+  - E5
+  - E7
+  - E8
+  missed:
+  - E3
+  - E4
+  - E6
 perturbations: []
 phase: 0
 predecessors: []
@@ -90,10 +102,22 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: History recorded in the now v4 — the 32D and 48D escalation read exactly
-verdict: Not yet measured; pre-registered.
+verdict: '**The item''s Phase 2 escalation does not hold, while the exact lattices it names do.** The
+  canonical `octad_pair_hole` is equidistant from two Leech octad vertices at raw squared distance 16
+  each (`separation² = 64`), and its displayed coordinate opening matches the item''s own. The zero-padded
+  24D carrier is refused by the 32D Barnes-Wall lattice at the coarse resolution (`x mod 2` is not an
+  outer codeword), as the item admits for the carrier. But the code the item names is misidentified: in
+  the tree `QR(47)` is the **binary** `[48,24,12]` code, whose Construction A lattice has minimum **2**,
+  while the package''s 48D **ternary** lattice uses the Pless symmetry code `C(23)` `[48,24,15]`, whose
+  even sublattice and extremal neighbour `N2` have minimum **6**. The item supplies no map or embedding
+  from the 24D carrier to 48D; zero-padding the center or either octad puts no vector in either code,
+  and the exact distances stay equal at 16/16. A stronger code minimum distance alone does not break an
+  equidistant tie. The exact 32D/48D lattice facts and the audit are reachable through `tool nowmoment
+  escalation`. Marks E1, E2, E5, E7 and E8 are met; E3, E4 and E6 are missed, and the missed marks are
+  the finding.'
 wobble_deps: []
