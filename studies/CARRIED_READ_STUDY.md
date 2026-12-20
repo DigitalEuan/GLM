@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 19 December 2026 (Phase 391 pre-registration: §7.35 declares the `closure` substrate fact for XOR (always) as GLM-BAT before code -- one certificate step computed from the twelve generator rows of the parity block and the Golay census, six declared questions, marks T1-T4, C1, C2 and P1; the other substrate facts stay unsaid; no run yet).*
+
 *Last altered 19 December 2026 (Phase 390 review: the local Phase 390 commit is reviewed before its push; no functional gap is found and no program line changes -- the outcome rule (a weight-4 error lies in a coset with six weight-4 words, and the all-ones codeword maps a weight-20 error to a weight-4 word in the same coset) matches the generated census and coset arithmetic (4096 codewords, minimum weight 8, YF4W4 = 6, coset sum 4096, 2^24 / 4096 = 4096 cosets, 2325 + C(24,4)/6 = 4096, weight-20 all-ones and 24 - 20 = 4), the six questions and marks match the study, and the docs counts agree; the re-read run has the same step counts and the 5 tests pass in 185.87 s; the commit is amended and pushed; no held check, stored retake or Lean verification is claimed).*
 
 *Last altered 19 December 2026 (Phase 390: the `outcome` substrate fact for the even weights 4 and 20 is said as GLM-BAT in §7.34 -- 6 declared questions admitted with one certificate step computed and no carried step, value refused, weight-4 programs 176,201 machine steps each and weight-20 programs 180,300 each, largest 180,300 and all six sum to 1,069,503, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, closure xor, probability right, wrong and refused at rate 1/5 and confidence at distances 1 and 2 rate 1/5 (the controls) still return no chain, and outcome for weights 4 and 20 in one program walk the census once at 180,444 steps; 5 focused tests pass in 185.31 s; up next is the closure xor substrate fact, leaving the other substrate facts unsaid; no stored reading retaken and no Lean verification claimed).*
@@ -3523,3 +3525,82 @@ weight-20 programs 180,300 each, the largest is 180,300, the six sum to
 passes (5 passed in 185.87 s); the commit is amended and pushed.
 
 *Last altered 19 December 2026 (Phase 390 review).*
+
+### 7.35 The ``closure`` substrate fact for XOR, said as GLM-BAT (Phase 391)
+
+**What is said now (pre-registered before code).** One more slice of the
+substrate facts is read as a chain and run by the batch machine in its
+reading mode (``reasoning/typed_ladder.py``): ``closure`` for the operation
+``xor``, which answers ``always``. The other substrate facts (probability
+and confidence at other rates and distances) stay unsaid.
+
+**The rule, worked out from the definition.** The Golay code is the row
+span of its systematic generator ``G = [I_12 | B]``, written from the
+substrate's own parity block ``B``: the machine's census starts at the
+zero word, walks the 4096 12-bit messages in Gray-code order and flips one
+generator row per step. So every codeword is an XOR of the twelve rows
+(the zero word is the empty XOR), and all 2^12 = 4096 XOR combinations
+occur:
+
+* 1 doubled twelve times is 4096 and equals the census count YNALL, the
+  number of codewords.
+* The XOR of two codewords is the XOR of the symmetric difference of
+their row subsets, which is another subset of the twelve rows, so another
+codeword. Hence the XOR of two codewords is always a codeword.
+* Concrete check of generator rows 0 and 1 from ``B``: row i is the
+  identity bit i plus the parity bits where ``B[i]`` has a 1. Their XOR
+  has the two identity bits and the parity bits where ``B[0]`` and
+  ``B[1]`` differ: six positions (0, 3, 7, 8, 9 and 11), so weight
+  2 + 6 = 8, a nonzero codeword weight.
+
+The machine walks the Golay census with the minimum-weight counter. It
+checks the census count 4096 and the least nonzero weight 8, builds the
+XOR of generator rows 0 and 1 from the parity block (two identity bits
+and the six differing parity bits), checks its count is 8, doubles 1
+twelve times to get 2^12 = 4096 and checks it equals the census count, so
+the 4096 codewords are exactly the XOR combinations of the twelve rows.
+Then it writes ``always``. It does not copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text ``always`` as its
+  claim and ``kind = substrate``, ``fact = closure``, ``args = ("xor",)``.
+* ``_substrate_chain`` accepts ``closure`` with one string argument in
+  ``xor``, ``and`` or ``or``; the other substrate facts outside the slice
+  still return ``None``.
+* The machine builds the XOR bits from the parity block, checks the
+  weight and the 2^12 count against the census and writes ``always``. A
+  wrong claim gives a drift at that step; the gate refuses it.
+* ``typed_ladder.KINDS`` already includes ``substrate``; the census
+  already has the optional ``minimum`` counter and the weight-8 count, so
+  no new counter is needed and existing programs are unchanged.
+
+**The declared six questions.**
+``is the xor of two golay codewords a codeword``,
+``is the xor of 2 golay codewords a codeword``,
+``Is the xor of two golay codewords a codeword?``,
+``is the xor of two Golay codewords a codeword``,
+``Is the XOR of 2 golay codewords a codeword?`` and
+``is the XOR of 2 Golay codewords a codeword``, each with answer
+``always``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed, no carried | to be run |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (always) | to be run |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be run |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be run |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | probability right, wrong and refused at rate 1/5 and confidence at distances 1, 2 and 3 rate 1/5 return ``None`` from ``plan_chain`` and ``plan_check`` | to be run |
+| **C2** | two said facts in one program walk the census once (control) | ``closure`` with ``xor`` and ``closure`` with ``and`` in one program: one ``CALL :GOLAY``, both steps computed and admitted, values always and not always | to be run |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be run |
+
+**What was known before this was written.** An exploratory read of the
+planner and the law absorption in Python confirmed the six question
+shapes, the planner's value ``always`` for XOR, that generator rows 0 and
+1 of the parity block differ in six positions and so XOR to weight 8, and
+that the six controls return no chain. No GLM-BAT program was run before
+this declaration.
+
+*Last altered 19 December 2026 (Phase 391 pre-registration).*
