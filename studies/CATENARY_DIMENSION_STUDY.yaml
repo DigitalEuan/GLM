@@ -7,7 +7,11 @@
 # Last altered 20 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: Not measured yet; the six marks R1–R6 below fix it before any code of the round.
+deciding_figure: '6 of 6 marks R1–R6 met; Golay weights `{0: 1, 8: 759, 12: 2,576, 16: 759, 24: 1}` and
+  hexacode weights `{0: 1, 4: 45, 6: 18}`; the binary Golay fixed point and the GF(4) hexacode fixed point
+  equal their enumerators at every coefficient; the item''s binary call on the hexacode fails with `W(1)
+  = 8` against 64; all 4,096 shadows lie in the hexacode with weights 64 / 2,880 / 1,152; the weight scaling
+  holds on 937 codewords and fails on 2,529; `tool macwilliams` answers with the marks first.'
 directives:
 - D22
 evidence: []
@@ -20,10 +24,10 @@ file_refs:
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - tests/test_macwilliams.py
+  missing: []
   prose: CATENARY_DIMENSION_STUDY.md
-  test: []
+  test:
+  - test_macwilliams.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -44,7 +48,13 @@ marks:
   - R4
   - R5
   - R6
-  met: []
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
   missed: []
 perturbations: []
 phase: 0
@@ -77,11 +87,16 @@ sections:
   heading: 6. What this round does not do
 - anchor: 7-files
   heading: 7. Files
-status: open
+- anchor: 8-the-result
+  heading: 8. The result
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: The dimension projection folder — the MacWilliams fixed point, read exactly
-verdict: 'Not measured yet: the folder is read and its claims are declared below; no module of this round
-  exists, and the measurement writes the result after the code.'
+verdict: Yes. All six marks R1–R6 hold on the tree's own codes. The weight enumerators reproduce exactly;
+  the binary Golay and GF(4) hexacode MacWilliams transforms equal the enumerators coefficient-wise in
+  exact Fractions; the item's binary call on the hexacode is a wrong field formula, fails with W(1) =
+  8 against 64; all 4,096 Golay codewords cast a hexacode word; the weight scaling holds on 937 codewords
+  with MOG columns of weight 0 or 2 and fails on 2,529; and the result is reached by `tool macwilliams`.
 wobble_deps: []

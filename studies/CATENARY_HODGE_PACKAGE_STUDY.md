@@ -339,7 +339,11 @@ it at all. Neither is a reading, and the census counts both.
 | folder | what it holds | verdict |
 |---|---|---|
 | `01/` | 39 files: 21 Python, 7 JSON, 6 PNG | named |
-| `02/` | 11 files: 4 Python, 3 markdown, 3 JSON | named |
+| `02/` | 11 files: 4 Python, 3 markdown, 3 JSON | taken |
 | `hodge/` | 95 files: 31 Python, 20 JSON, 19 markdown | named |
+
+`02/` is taken on 20 December 2026 (Phase 404) in [`CATENARY_DIMENSION_STUDY.md`](CATENARY_DIMENSION_STUDY.md): all 11 files are read, the weight enumerators and both MacWilliams fixed points are checked coefficient-wise in exact Fractions, the item's own failed Test 5 is recorded as a wrong field formula, and the weight scaling and the alignment are measured on the tree's own substrate.
+
+*Last altered 20 December 2026 (Phase 404: folder `02/` moved from `named` to `taken` in `CATENARY_DIMENSION_STUDY.md`).*
 
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

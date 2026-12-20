@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 404: ``tools macwilliams`` reads the
+Golay and GF(4) hexacode MacWilliams fixed points, the item's failed binary
+call and the weight scaling, marks M1-M5 first).*
+
 *Last altered 18 December 2026 (Phase 354: ``tools lean-parts`` reads the
 supplied ``leechlean`` part lexer and address book, marks P1-P5 first).*
 
@@ -5046,6 +5050,47 @@ def _nowmoment_ladder(args) -> int:
 #  the ghost census
 # ---------------------------------------------------------------------------
 
+def _macwilliams(args) -> int:
+    """The MacWilliams fixed points of the Golay and hexacode enumerators."""
+    from .substrate import mog
+    report = mog.macwilliams_report()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0
+    golay, hexa = report["golay"], report["hexacode"]
+    wrong = report["item_binary_on_hexacode"]
+    controls = report["controls"]
+    alignment, scaling = report["alignment"], report["scaling"]
+
+    def poly(enum):
+        return " + ".join(
+            f"{count}x^{w}" if w else str(count)
+            for w, count in sorted(enum.items()) if count)
+
+    print("the marks, declared before the figures")
+    print(f"  M1-M5  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}" if marks["missed"] else ""))
+    print()
+    print(f"  Golay [24,12,8]      W = {poly(golay['weight_enum'])}, "
+          f"fixed point: {golay['fixed']}, W(1) = {golay['w1']}")
+    print(f"  Hexacode [6,3,4]     W = {poly(hexa['weight_enum'])}, GF(4) "
+          f"fixed point: {hexa['fixed']}, W(1) = {hexa['w1']}")
+    print(f"  item's binary call   fixed point: {wrong['fixed']}, W(1) = "
+          f"{wrong['w1'].numerator}")
+    print(f"  tree MOG alignment   {alignment['shadows_in_hexacode']} of "
+          f"{alignment['codewords']} cast a hexacode word, shadow weights "
+          + "/".join(str(alignment['shadow_weights'][w]) for w in (0, 4, 6)))
+    print(f"  weight scaling       holds on {scaling['scaling_holds']} of "
+          f"{scaling['columns_0_or_2']} codewords with columns 0 or 2; "
+          f"{scaling['failures']} codewords fail it")
+    print(f"  controls             perturbed Golay fixed: "
+          f"{controls['perturbed_golay_fixed']}; [3,1] repetition fixed: "
+          f"{controls['repetition_31_fixed']}; "
+          f"{controls['weight8_shadow0']} weight-8 shadow-0 words fail")
+    return 0
+
+
 def _ghost_census(args) -> int:
     """The NOISE=0 census on the MOG, with its marks printed first.
 
@@ -8925,6 +8970,14 @@ def _parser() -> argparse.ArgumentParser:
              "them, the ghosts, and the octads (about 6 s)")
     ghost_line.add_argument("--json", action="store_true")
     ghost_line.set_defaults(handler=_ghost_census)
+
+    mac_line = sub.add_parser(
+        "macwilliams",
+        help="the MacWilliams fixed points of the Golay and GF(4) hexacode "
+             "weight enumerators, coefficient-wise, with the item's failed "
+             "binary call and the weight scaling")
+    mac_line.add_argument("--json", action="store_true")
+    mac_line.set_defaults(handler=_macwilliams)
 
     lexicon_line = sub.add_parser(
         "ubp-lexicon",

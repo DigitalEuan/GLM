@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 31 October 2026 (study_manifest --sync).
+# Last altered 20 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '11 of 12 measured marks and L1, re-measured 31 October 2026 (187/187 chains admitted;
@@ -13,16 +13,21 @@ deciding_figure: '11 of 12 measured marks and L1, re-measured 31 October 2026 (1
   213 computed and 92 carried steps; lies found at their step 121/121 (register), 54/54 (question, 3 more
   are other numbers of the question), 42/42 (computed); typed plans 42/42 admitted and 42/42 lies refused;
   field reads 7,716/7,716 admitted and 7,716/7,716 lies refused; 697/697 texts unchanged.'
-directives: []
+directives:
+- D13
 evidence: []
 faculty: unknown
 file_refs:
   code:
   - reasoning/carried_read.py
   - reasoning/carried_read_study.py
+  - reasoning/certificates.py
+  - reasoning/law_absorption.py
   - reasoning/planner_ladder.py
+  - reasoning/primality_certificate.py
   - reasoning/register_files.py
   - reasoning/ties_ladder_frozen.py
+  - reasoning/tool_machine.py
   - reasoning/typed_ladder.py
   - runtime/semantic_plan.py
   - runtime/session.py
@@ -30,18 +35,64 @@ file_refs:
   - tools.py
   lean:
   - CarriedRead
+  - PrimalityCertificate
+  - SemanticPlan
   lean_held: []
   lean_missing: []
   missing: []
   prose: CARRIED_READ_STUDY.md
   test:
   - test_carried_read.py
+  - test_tool_machine.py
+  - test_typed_always_right.py
+  - test_typed_bounds.py
+  - test_typed_certificates.py
+  - test_typed_closure.py
+  - test_typed_closure_xor.py
+  - test_typed_confidence.py
+  - test_typed_confidence_fifth.py
+  - test_typed_confidence_hundredth.py
+  - test_typed_confidence_quarter.py
+  - test_typed_confidence_ten_thousandth.py
+  - test_typed_confidence_tenth.py
+  - test_typed_confidence_third.py
+  - test_typed_confidence_thousandth.py
+  - test_typed_confidence_three_fifths.py
+  - test_typed_confidence_three_tenths.py
+  - test_typed_confidence_two_fifths.py
+  - test_typed_corrects.py
+  - test_typed_covering_radius.py
+  - test_typed_descent.py
+  - test_typed_factorisations.py
+  - test_typed_factorise_above_10_9.py
+  - test_typed_machine.py
+  - test_typed_outcome.py
+  - test_typed_outcome_even.py
+  - test_typed_outcome_even_refused.py
+  - test_typed_outcome_high.py
+  - test_typed_outcome_odd.py
+  - test_typed_plan_search.py
+  - test_typed_probability.py
+  - test_typed_probability_fifth.py
+  - test_typed_probability_half.py
+  - test_typed_probability_hundredth.py
+  - test_typed_probability_quarter.py
+  - test_typed_probability_ten_thousandth.py
+  - test_typed_probability_tenth.py
+  - test_typed_probability_third.py
+  - test_typed_probability_thousandth.py
+  - test_typed_probability_three_fifths.py
+  - test_typed_probability_three_tenths.py
+  - test_typed_probability_two_fifths.py
+  - test_typed_substrate.py
+  - test_typed_unique_fraction.py
+  - test_typed_weights.py
   wheel: []
 follow_ups: []
 hand_fields: []
 id: CARRIED_READ_STUDY
 junctions: []
-last_altered: 31 October 2026
+last_altered: 20 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -63,6 +114,10 @@ marks:
   - S1
   - S2
   - F1
+  - T3
+  - T4
+  - T5
+  - P1
   met:
   - L1
   - R1
@@ -76,6 +131,10 @@ marks:
   - T2
   - S1
   - S2
+  - T3
+  - T4
+  - T5
+  - P1
   missed:
   - F1
 perturbations: []

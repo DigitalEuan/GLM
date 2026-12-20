@@ -27,12 +27,19 @@ Notes
 -----
 Pure Python standard library, exact arithmetic, deterministic.  No RNG is
 imported anywhere in this package.
+
+*Last altered 20 December 2026 (Phase 404: ``Hexacode.weight_enumerator``,
+``macwilliams_transform`` and ``macwilliams_report`` -- the binary Golay and
+GF(4) hexacode MacWilliams fixed points, the failed binary call on the
+hexacode, and the weight scaling on the tree's own MOG alignment;
+studies/CATENARY_DIMENSION_STUDY.md).*
 """
 
 from __future__ import annotations
 
+from fractions import Fraction
 from itertools import combinations
-from typing import Dict, FrozenSet, List, Optional, Sequence, Tuple, TypeVar
+from typing import Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple, TypeVar
 
 from .linalg import bits_of, mask_of, popcount
 
@@ -71,6 +78,8 @@ __all__ = [
     "trio_of_octad",
     "trio_census",
     "mog_report",
+    "macwilliams_transform",
+    "macwilliams_report",
 ]
 
 N = 24
@@ -277,6 +286,14 @@ class Hexacode:
     def min_distance(self) -> int:
         """Minimum Hamming weight of a nonzero hexacode word."""
         return min(sum(1 for x in w if x) for w in self.words if any(w))
+
+    def weight_enumerator(self) -> Dict[int, int]:
+        """Weight distribution of the hexacode, computed by enumeration."""
+        out: Dict[int, int] = {}
+        for word in self.words:
+            w = sum(1 for x in word if x)
+            out[w] = out.get(w, 0) + 1
+        return dict(sorted(out.items()))
 
     def census(self) -> Dict[str, object]:
         """Size, length, dimension and minimum distance, computed."""
@@ -614,3 +631,174 @@ def mog_report(full: bool = True) -> Dict[str, object]:
     if full:
         report["trio_census"] = trio_census()
     return report
+
+
+# ===========================================================================
+# 8.  WEIGHT ENUMERATORS AND THE MACWILLIAMS TRANSFORM
+# ===========================================================================
+
+def _poly_mul(a: Mapping[int, Fraction],
+              b: Mapping[int, Fraction]) -> Dict[int, Fraction]:
+    """Product of two degree-indexed polynomials over the rationals."""
+    out: Dict[int, Fraction] = {}
+    for i, x in a.items():
+        if not x:
+            continue
+        for j, y in b.items():
+            if not y:
+                continue
+            out[i + j] = out.get(i + j, Fraction(0)) + x * y
+    return {d: v for d, v in out.items() if v}
+
+
+def _poly_pow(p: Mapping[int, Fraction], n: int) -> Dict[int, Fraction]:
+    """Non-negative integer power of a polynomial, by squaring."""
+    out: Dict[int, Fraction] = {0: Fraction(1)}
+    base: Dict[int, Fraction] = {d: v for d, v in p.items() if v}
+    while n:
+        if n & 1:
+            out = _poly_mul(out, base)
+        base = _poly_mul(base, base)
+        n >>= 1
+    return out
+
+
+def macwilliams_transform(weight_enum: Mapping[int, int], n: int, k: int,
+                          q: int = 2) -> Dict[int, Fraction]:
+    """The MacWilliams transform of a weight enumerator, in exact Fractions.
+
+    For an additive code of length ``n``, size ``q**k`` and homogeneous weight
+    over GF(q), the dual enumerator is
+
+        ``W*(x) = (1/q**k) (1 + (q-1)x)**n W((1 - x)/(1 + (q-1)x))``.
+
+    This function returns the coefficient of every degree 0..n as a
+    :class:`~fractions.Fraction`; a self-dual code has ``W* == W``.  No float
+    is constructed anywhere (D7).
+    """
+    if q < 2 or n < 0 or k < 0:
+        raise ValueError("macwilliams_transform: need q >= 2, n >= 0, k >= 0")
+    out: Dict[int, Fraction] = {d: Fraction(0) for d in range(n + 1)}
+    minus_one: Dict[int, Fraction] = {0: Fraction(1), 1: Fraction(-1)}
+    plus_q: Dict[int, Fraction] = {0: Fraction(1), 1: Fraction(q - 1)}
+    for w, count in weight_enum.items():
+        if not isinstance(w, int) or not 0 <= w <= n:
+            raise ValueError("macwilliams_transform: weight out of range")
+        if not isinstance(count, int) or count < 0:
+            raise ValueError("macwilliams_transform: count must be a non-negative int")
+        term = _poly_mul(_poly_pow(minus_one, w), _poly_pow(plus_q, n - w))
+        for d, value in term.items():
+            out[d] += Fraction(count) * value
+    divisor = Fraction(q ** k)
+    return {d: value / divisor for d, value in out.items()}
+
+
+def _enumerator_full(weight_enum: Mapping[int, int], n: int) -> Dict[int, Fraction]:
+    return {d: Fraction(weight_enum.get(d, 0)) for d in range(n + 1)}
+
+
+def macwilliams_report() -> Dict[str, object]:
+    """The MacWilliams fixed points, the failed binary call and the alignment.
+
+    Reads the tree's own Golay and hexacode enumerators and checks the two
+    fixed points coefficient-wise.  The controls are the item's own binary
+    call on the hexacode (which fails), a perturbed Golay count, the non-self-
+    dual [3,1] repetition code, and the 909 codewords on which the weight
+    scaling ``golay_wt = 2 * hexa_wt`` fails.  The five marks M1-M5 are
+    declared in ``studies/CATENARY_DIMENSION_STUDY.md`` (R2-R6).
+    """
+    golay_we = GOLAY.weight_enumerator()
+    hexa_we = HEXACODE.weight_enumerator()
+    golay_full = _enumerator_full(golay_we, N)
+    hexa_full = _enumerator_full(hexa_we, 6)
+    golay_t = macwilliams_transform(golay_we, N, 12, 2)
+    hexa_t = macwilliams_transform(hexa_we, 6, 3, 4)
+    wrong_t = macwilliams_transform(hexa_we, 6, 3, 2)
+    golay_fixed = golay_t == golay_full
+    hexa_fixed = hexa_t == hexa_full
+    wrong_fixed = wrong_t == hexa_full
+    golay_w1 = sum(golay_we.values())
+    hexa_w1 = sum(hexa_we.values())
+    wrong_w1 = sum(wrong_t.values())
+
+    perturbed = dict(golay_we)
+    perturbed[8] = perturbed[8] - 1
+    pert_fixed = (macwilliams_transform(perturbed, N, 12, 2)
+                  == _enumerator_full(perturbed, N))
+    repetition = {0: 1, 3: 1}
+    repetition_t = macwilliams_transform(repetition, 3, 1, 2)
+    repetition_full = _enumerator_full(repetition, 3)
+    repetition_dual = {0: Fraction(1), 2: Fraction(3)}
+    repetition_fixed = repetition_t == repetition_full
+    repetition_nonzero = {d: v for d, v in repetition_t.items() if v}
+
+    shadow_weights: Dict[int, int] = {}
+    shadows_in_hexacode = 0
+    columns_0_or_2 = 0
+    scaling_holds = 0
+    weight8_shadow0 = 0
+    for mask in GOLAY_MASKS:
+        shadow = hexacode_shadow(mask)
+        sw = sum(1 for x in shadow if x)
+        shadow_weights[sw] = shadow_weights.get(sw, 0) + 1
+        if shadow in HEXACODE:
+            shadows_in_hexacode += 1
+        gw = popcount(mask)
+        if gw == 8 and sw == 0:
+            weight8_shadow0 += 1
+        grid = frame(mask)
+        columns = [sum(grid[r][c] for r in range(4)) for c in range(6)]
+        if all(w in (0, 2) for w in columns):
+            columns_0_or_2 += 1
+            if gw == 2 * sw:
+                scaling_holds += 1
+    #  The scaling failures are counted over the whole code, not only the odd
+    #  columns.
+    all_failures = sum(
+        1 for mask in GOLAY_MASKS
+        if popcount(mask) != 2 * sum(1 for x in hexacode_shadow(mask) if x)
+    )
+
+    met = {
+        "M1": (golay_we == {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+               and hexa_we == {0: 1, 4: 45, 6: 18}
+               and golay_w1 == 4096 and hexa_w1 == 64),
+        "M2": (golay_fixed and golay_w1 == 4096
+               and all(value.denominator == 1 and value >= 0
+                       for value in golay_t.values())),
+        "M3": (hexa_fixed and not wrong_fixed and wrong_w1 == 8),
+        "M4": (shadows_in_hexacode == len(GOLAY_MASKS)
+               and shadow_weights == {0: 64, 4: 2880, 6: 1152}
+               and columns_0_or_2 == scaling_holds
+               and scaling_holds > 0 and all_failures > 0
+               and weight8_shadow0 == 21),
+        "M5": (not pert_fixed and not repetition_fixed
+               and repetition_nonzero == repetition_dual),
+    }
+    missed = [name for name, held in met.items() if not held]
+    return {
+        "golay": {"n": N, "k": 12, "q": 2,
+                  "weight_enum": golay_we, "transformed": golay_t,
+                  "fixed": golay_fixed, "w1": golay_w1},
+        "hexacode": {"n": 6, "k": 3, "q": 4,
+                     "weight_enum": hexa_we, "transformed": hexa_t,
+                     "fixed": hexa_fixed, "w1": hexa_w1},
+        "item_binary_on_hexacode": {"n": 6, "k": 3, "q": 2,
+                                    "transformed": wrong_t,
+                                    "fixed": wrong_fixed,
+                                    "w1": wrong_w1},
+        "controls": {"perturbed_golay_fixed": pert_fixed,
+                     "repetition_31_transform": repetition_t,
+                     "repetition_31_fixed": repetition_fixed,
+                     "weight8_shadow0": weight8_shadow0,
+                     "scaling_failures": all_failures},
+        "alignment": {"codewords": len(GOLAY_MASKS),
+                      "shadows_in_hexacode": shadows_in_hexacode,
+                      "shadow_weights": dict(sorted(shadow_weights.items()))},
+        "scaling": {"columns_0_or_2": columns_0_or_2,
+                    "scaling_holds": scaling_holds,
+                    "failures": all_failures},
+        "marks": {"declared": list(met), "met": [k for k in met if met[k]],
+                  "missed": missed, "met_count": len(met) - len(missed),
+                  "count": len(met)},
+    }

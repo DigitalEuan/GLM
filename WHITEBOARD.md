@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the dimension projection folder of `catenary_hodge_package` (20 December 2026, Phase 404)
+
+**The line.** Review and push Phase 403 (`bb4f4a0d`), then take a `source_material/ToDo` item that needs proper investigation and make it available to the GLM if it works. The item is `catenary_hodge_package`; folder `02/` (dimension projection methods) is read in full under D23.
+
+**Declared before code.** `studies/CATENARY_DIMENSION_STUDY.md` §1–§4 fixes the folder read, the six marks R1–R6 and the controls before any code of the round.
+
+**What was built.** `substrate/mog.py` adds `Hexacode.weight_enumerator`, `macwilliams_transform` and `macwilliams_report` in exact Fractions; `runtime/toolbox.py` adds `tool macwilliams` with the English route; `tools.py` adds `tools macwilliams`; `tests/test_macwilliams.py` adds 10 tests; `CATENARY_DIMENSION_STUDY.md` §8 records the readings; the `02/` row in `CATENARY_HODGE_PACKAGE_STUDY.md` moves from `named` to `taken`; the intake record has the `glm_use`, the evidence and the updated next step; `STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks R1–R6 and module marks M1–M5 met: Golay weights `{0: 1, 8: 759, 12: 2,576, 16: 759, 24: 1}` and hexacode weights `{0: 1, 4: 45, 6: 18}`; the binary Golay and GF(4) hexacode MacWilliams transforms equal their enumerators at every coefficient in exact Fractions; the item's binary Test 5 call on the hexacode gives `8 - 24x + 30x^2 - 20x^3 + 30x^4 - 24x^5 + 8x^6` and `W(1) = 8` against 64; all 4,096 codewords cast a hexacode word (shadow weights 64 / 2,880 / 1,152); the weight scaling holds on the 937 codewords with MOG columns of weight 0 or 2 and fails on 2,529 (21 weight-8 codewords have shadow weight 0); the controls fail as declared (perturbed 759 to 758, binary [3,1] repetition transforms to `1 + 3x^2`). `.venv/bin/python src/GLM.py -q "what is the macwilliams identity of the golay code"` answers through `tool macwilliams` with marks 5/5; `test_macwilliams.py` 10 passed in 0.79 s; focused checks passed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; the supplied `02/` bytes are untouched; no Lean file was written and no Lean verification is claimed; the item stays at *tested* (the Lean lane decision is open) and folder `hodge/` is unread.
+
+**Up next.** The Lean lane decision for `catenary_hodge_package` (`lean-defer` or `confirm-build`) and folder `hodge/` if the owner wants the item taken further; otherwise another `source_material/ToDo` item read by folder.
+
 ## No round in flight — the `confidence` substrate fact at rate 3/5 said as GLM-BAT (20 December 2026, Phase 403)
 
 **The line.** After reviewing and pushing Phase 402 (`fd971c75`), close the named rate list of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `confidence` substrate fact at rate 3/5 was still unsaid.

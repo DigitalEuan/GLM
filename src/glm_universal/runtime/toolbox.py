@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 404: `tool macwilliams` answers from
+ `substrate/mog.py` -- the Golay [24,12,8] and GF(4) hexacode [6,3,4]
+ MacWilliams fixed points coefficient-wise, the item's failed binary call on
+ the hexacode, and the weight scaling on the tree's own MOG alignment -- with
+ an English route; marks M1-M5 for R2-R6 in
+ `studies/CATENARY_DIMENSION_STUDY.md`.
 Last altered 18 December 2026 (Phase 337 review: `tool chemistry p7` puts
  its 210 (element, property) pairs before the summary in the default answer,
  and the P7 marks check the pairs-first key, tool wiring and exact path.
@@ -3434,6 +3440,60 @@ def _nowmoment_v4(arg: str) -> ToolResult:
                           "usage": "tool nowmoment v4 [network|rollback]"})
 
 
+def _macwilliams(arg: str) -> ToolResult:
+    """``tool macwilliams`` -- the two MacWilliams fixed points, marks first.
+
+    Reads the tree's own Golay and hexacode weight enumerators and checks the
+    binary and GF(4) MacWilliams identities coefficient-wise; the item's
+    binary call on the hexacode fails with W(1) = 8 against 64, and the
+    weight scaling holds on the 937 codewords whose MOG columns have weight
+    0 or 2 and fails on 2,529.  About 50 ms.
+    """
+    from ..substrate import mog
+    report = mog.macwilliams_report()
+    marks = report["marks"]
+    golay, hexa = report["golay"], report["hexacode"]
+    wrong = report["item_binary_on_hexacode"]
+    controls = report["controls"]
+    alignment, scaling = report["alignment"], report["scaling"]
+
+    def poly(enum):
+        return " + ".join(
+            f"{count}x^{w}" if w else str(count)
+            for w, count in sorted(enum.items()) if count)
+
+    text = (
+        f"macwilliams: marks {marks['met_count']}/{marks['count']} met; "
+        f"Golay [24,12,8] W(x) = {poly(golay['weight_enum'])} is a fixed "
+        f"point of (1/2^12)(1+x)^24 W((1-x)/(1+x)) coefficient-wise "
+        f"(W(1) = {golay['w1']}); the GF(4) hexacode [6,3,4] W(x) = "
+        f"{poly(hexa['weight_enum'])} is a fixed point of "
+        f"(1/4^3)(1+3x)^6 W((1-x)/(1+3x)) (W(1) = {hexa['w1']}); the item's "
+        f"binary call on the hexacode fails with W(1) = "
+        f"{wrong['w1'].numerator}; all {alignment['shadows_in_hexacode']} "
+        f"of {alignment['codewords']} Golay codewords cast a hexacode word "
+        f"(shadow weights "
+        + "/".join(str(alignment['shadow_weights'][w]) for w in (0, 4, 6))
+        + f"); golay_wt = 2 hexa_wt holds on all "
+        f"{scaling['scaling_holds']} codewords whose MOG columns have "
+        f"weight 0 or 2, and {scaling['failures']} codewords fail it; "
+        f"controls: a perturbed 759 -> 758 breaks the fixed point, the [3,1] "
+        f"repetition code transforms to 1 + 3x^2 and is not fixed, and "
+        f"{controls['weight8_shadow0']} weight-8 codewords with shadow "
+        f"weight 0 fail the scaling")
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "golay fixed": golay["fixed"],
+        "hexacode fixed": hexa["fixed"],
+        "item binary hexacode fixed": wrong["fixed"],
+        "shadows in hexacode": alignment["shadows_in_hexacode"],
+        "columns 0 or 2": scaling["columns_0_or_2"],
+        "scaling failures": scaling["failures"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _ghost_census(arg: str) -> ToolResult:
     """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
 
@@ -4167,6 +4227,13 @@ TOOLS: Tuple[Tool, ...] = (
           "RequestProject/GLM/GhostDistance.lean"),
          "studies/CATENARY_HODGE_PACKAGE_STUDY.md", _ghost_census,
          takes="nothing: the census is over all 8^6 vectors"),
+    Tool("macwilliams", "substrate.mog", "the MacWilliams fixed points of "
+         "the Golay [24,12,8] and GF(4) hexacode [6,3,4] weight "
+         "enumerators, checked coefficient-wise, marks first: the item's "
+         "failed binary call on the hexacode, the weight scaling on the "
+         "tree's MOG alignment and its controls", "derive", (),
+         "studies/CATENARY_DIMENSION_STUDY.md", _macwilliams,
+         takes="nothing: the transform is read on the tree's own codes"),
     Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
          "bases folded as one exact table, marks first: 1,838 entries, "
          "1,792 ids, and the grade's rank agreement against popcount",
@@ -4457,6 +4524,9 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"chemistry (?:cells|pairs)", "tool chemistry p7 pairs"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ghost census"
      r"(?: of (?:the )?mog)?", "tool ghost census"),
+    (r"(?:what is |what's |read |show |give me |check )?(?:the )?"
+     r"macwilliams (?:identity|transform|check)(?: (?:of|for) (?:the )?"
+     r"(?:golay code|hexacode))?", "tool macwilliams"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
      "tool ubp lexicon"),
     (r"(?:what is |what are |what's |read |show |give me )?(?:the )?lean "

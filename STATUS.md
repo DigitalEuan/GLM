@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 20 December 2026 (Phase 404, `WORK.yaml` row `supplied-items`: folder `02/` of the supplied `catenary_hodge_package` item is read in `CATENARY_DIMENSION_STUDY.md`; the six marks R1-R6 hold: the Golay [24,12,8] and GF(4) hexacode [6,3,4] weight enumerators reproduce, the binary Golay fixed point and the GF(4) hexacode fixed point hold coefficient-wise in exact Fractions, the item's binary call on the hexacode fails with W(1) = 8 against 64 and is a wrong field formula, all 4,096 Golay codewords cast a hexacode word (64 / 2,880 / 1,152), and the weight scaling holds on 937 codewords with MOG columns of weight 0 or 2 and fails on 2,529; `substrate/mog.py` holds `macwilliams_transform` and `macwilliams_report`, `tool macwilliams` and `tools macwilliams` answer with the marks first, and 10 focused tests pass. No held check ran; the supplied bytes, stored measurements and locked census are untouched, and no Lean verification is claimed).*
+
 *Last altered 20 December 2026 (Phase 403, `WORK.yaml` row `machine-reading`: the `confidence` substrate fact at rate 3/5 for distances 0..3 is said as GLM-BAT in `CARRIED_READ_STUDY.md` §7.47 -- 6 declared questions admitted with one certificate step computed at step 1 and no carried step, values 16777216/14580343795681, 4194304/2426890031449, 1048576/404276596321 and 262144/67369460509, programs 151,693, 168,094, 176,306, 180,363, 151,693 and 168,094 machine steps, largest 180,363 and all six sum to 996,243, a lie at the last step refused at step 1, the gate on and off leaves all six answers unchanged, the six controls (confidence at distances 0..2 rate 1/6 and probability right/wrong/refused rate 1/6) return no chain, and distances 0 and 1 at rate 3/5 in one program walk the census once at 188,784 steps; 5 focused tests pass in 114.37 s; the named rate list is complete, with other rates such as 1/6 and the prime above 10^9 unsaid; no stored measurement was retaken and no Lean verification is claimed).*
 
 *Last altered 20 December 2026 (Phase 402 review: no functional gap; the rate-3/5 branch matches the rule and the three exact fractions and the recorded counts agree; the fixes are a docstring line wrap in `typed_ladder` and a study wording fix in `CARRIED_READ_STUDY.md` §7.46, with no program line changes and no unnecessary part found; the re-read test `test_typed_probability_three_fifths.py` 5 passed in 122.58 s; the local commit is amended and pushed).*
@@ -1514,6 +1516,19 @@ that need deeper investigation and fixing/testing.
     against `88452717/174879037`); 5 of 5 marks P1-P5 met, and `tool lean parts`
     reaches the part address book. The item stays at Lean written for the
     owner's build.
+
+    Phase 404 took folder `02/` of the supplied `catenary_hodge_package` item
+    in [`CATENARY_DIMENSION_STUDY.md`](studies/CATENARY_DIMENSION_STUDY.md):
+    the binary Golay and GF(4) hexacode weight enumerators reproduce, both
+    MacWilliams fixed points hold coefficient-wise in exact Fractions, the
+    item's own Test 5 binary call on the hexacode fails with `W(1) = 8`
+    against 64 and is a wrong field formula, all 4,096 Golay codewords cast a
+    hexacode word, and the weight scaling holds on the 937 codewords whose
+    MOG columns have weight 0 or 2 and fails on 2,529; 6 of 6 marks R1–R6 met,
+    `tool macwilliams` and `tools macwilliams` answer, and the folder `02/`
+    row in the item's folder register moves from `named` to `taken`. The item
+    stays at *tested* (the Lean lane decision is open) and folder `hodge/` is
+    unread.
 
 14. **The repository, reorganised to the directive** (the owner's revaluation,
     13 December 2026). The directive is stated at the head of
