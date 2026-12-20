@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `confidence` substrate fact at rate 2/5 said as GLM-BAT (20 December 2026, Phase 401)
+
+**The line.** After reviewing and pushing Phase 400 (`d57b6cc6`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `confidence` substrate fact at rate 2/5 was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.45 declares the rule (posterior `2^d 3^(24-d)` over the coset weight sum of `count_d(w) 2^w 3^(24-w)`, with the four coset enumerators, the raw fractions, the gcds and the four reduced fractions), the six questions and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/carried_read.py` accepts rate 2/5 and adds its branch in the `confidence` fact; `reasoning/typed_ladder.py` accepts `confidence` at rate 2/5; `reasoning/tool_machine.py` records the shared confidence coset counters at rate 2/5; `tests/test_typed_confidence_two_fifths.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.45, `STATUS.md`, `WORK.yaml`, `WHITEBOARD.md` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed at step 1 and no carried step, values `282429536481/14580343795681`, `31381059609/2426890031449`, `3486784401/404276596321` and `387420489/67369460509`, programs 151,763, 168,129, 176,296, 180,418, 151,763 and 168,129 machine steps, largest 180,418 and all six sum to 996,498; every last-step lie refused at step 1; gate on and off identical for all six; the six controls (confidence at distances 0..2 at rate 3/5 and probability right, wrong and refused at rate 3/5) return no chain; distances 0 and 1 at rate 2/5 in one program walk the census once at 188,889 steps. `test_typed_confidence_two_fifths.py` 5 passed in 111.65 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the other substrate facts (probability and confidence at other rates) and prime above 10^9 stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** The other substrate facts (probability and confidence at other rates), with prime above 10^9 unsaid; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `probability` substrate fact at rate 2/5 said as GLM-BAT (20 December 2026, Phase 400)
 
 **The line.** After reviewing and pushing Phase 399 (`04967c17`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `probability` substrate fact at rate 2/5 was still unsaid.
