@@ -15,6 +15,12 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 409: ``tools sortie-five`` reads the
+ fifth-sortie folder read-only: the stale consolidated manifest and import gap,
+ the Laguerre zero-padding control, fast condition rows equal to the original,
+ Bareiss equal to rational elimination, the 14x14 even-sector determinant, the
+ m=33 ray and its exact sign obstruction, the parity law, the 13-row ledger
+ audit and the E8/A2/D4 shell counts, with five refused perturbations).
 *Last altered 20 December 2026 (Phase 408: ``tools sortie-six`` reads the
  sortie-6 package folder read-only: the checksums and import gap, Gate M
  rebuilt in integers to order 30, four exact rational certificates with their
@@ -5270,6 +5276,76 @@ def _sortie_six(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _sortie_five(args) -> int:
+    """The fifth-sortie folder audited exactly, marks first."""
+    from .reasoning import sortie5_audit as s5
+    report = s5.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    man, src = report["manifest"], report["source"]
+    print(f"  folder            {report['folder']['files']} files, "
+          f"{report['folder']['bytes']} bytes; consolidated manifest "
+          f"{man['entries']} entries: {man['present']} present, "
+          f"{man['matched']} match, {len(man['stale'])} stale "
+          f"({', '.join(man['stale'])}), {man['absent']} absent, "
+          f"{len(man['extra'])} extra; reports identical "
+          f"{man['reports_identical']}")
+    print(f"  source            {src['blocked_count']} of 8 Python files "
+          f"need absent libraries; standalone {', '.join(src['standalone'])}; "
+          f"duplicate functions {src['duplicate_functions']} "
+          f"(identical {src['k1_identical']}); m=13 record in code/ledger "
+          f"{src['m13_in_code_or_ledger']}, in report "
+          f"{src['m13_in_report']}")
+    c = report["core"]
+    print(f"  core              naive to_laguerre fails {c['naive_fails']} "
+          f"({c['naive_error']}), hardened {c['hardened_result']}, "
+          f"round-trips {c['roundtrips']}; condition rows equal "
+          f"{c['condition_rows']}; Bareiss equals RREF "
+          f"{c['bareiss_rref_ok']} (free dim {c['bareiss_rref']['dim_ref']}); "
+          f"active vertex equal {c['active_vertex_ok']}")
+    p = report["published"]
+    print(f"  published         degree {p['degree']}, "
+          f"{p['even_coefficients']} even coefficients, "
+          f"{p['conditions']} conditions; det mod {s5.PRIME} "
+          f"{p['det_mod_p']} (non-zero {p['det_nonzero']}); repeated contact "
+          f"det {p['dup_det_mod_p']}; m=33 rows/rank "
+          f"{p['m33']['rows']}/{p['m33']['rank_mod_p']} in "
+          f"{p['m33']['variables']} variables, free "
+          f"{p['m33']['free_parameters']}; sign obstruction "
+          f"{p['sign_obstruction']}; T_p < 8pi {p['tp_lt_8pi']}; radius "
+          f"floor 4dp {p['radius_floor_4dp']} vs quoted "
+          f"{p['quoted_radius']} (consistent "
+          f"{p['quoted_radius_consistent']})")
+    led = report["ledger"]
+    s = led["summary"]
+    print(f"  ledger            {s['rows']} rows, {s['ok_count']} certified, "
+          f"{s['distinct_count']} tags, {s['duplicates']} duplicates, time "
+          f"total {s['time_total']} s, exceptions {s['exception_count']} "
+          f"({', '.join(s['exceptions'])}); parity row '{led['parity_reason']}' "
+          f"at {led['parity_time']} s; tripwire fields "
+          f"{s['tripwire_fields']}; ledger has pass flag "
+          f"{led['ledger_has_pass_flag']}; omega-5 rows "
+          f"{led['ledger_omega5_rows']}; kappa-2 rows "
+          f"{led['ledger_kappa2_contacts_rows']}")
+    sh = report["shells"]
+    print(f"  shells            E8 {sh['e8']} match {sh['e8_match']}; A2 "
+          f"match {sh['a2_match']}, A2 dual match {sh['a2_dual_match']}; D4 "
+          f"{sh['d4']} match {sh['d4_match']}")
+    pert = report["perturbations"]
+    print(f"  perturbations     five refused {pert['all_refused']} "
+          f"(repeated contact det, inconsistent system, E8 240->239, "
+          f"flipped ledger row, repeated even-sector contact rank "
+          f"{pert['perturbed_rank']})")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _ghost_census(args) -> int:
     """The NOISE=0 census on the MOG, with its marks printed first.
 
@@ -9193,6 +9269,17 @@ def _parser() -> argparse.ArgumentParser:
              "(about 2.5 s)")
     sortie_line.add_argument("--json", action="store_true")
     sortie_line.set_defaults(handler=_sortie_six)
+
+    s5_line = sub.add_parser(
+        "sortie-five",
+        help="the fifth-sortie folder audited exactly: stale consolidated "
+             "manifest and import gap, Laguerre zero-padding control, fast "
+             "condition rows, Bareiss equals rational elimination, the 14x14 "
+             "even-sector determinant, the m=33 ray and sign obstruction, the "
+             "parity law, the 13-row ledger, the E8/A2/D4 shells and five "
+             "refused perturbations (about 2 s)")
+    s5_line.add_argument("--json", action="store_true")
+    s5_line.set_defaults(handler=_sortie_five)
 
     lexicon_line = sub.add_parser(
         "ubp-lexicon",

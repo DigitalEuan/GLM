@@ -166,6 +166,7 @@ __all__ = [
     "PHANTOM_HUNT_ITEM",
     "EXPLORATIONS_ITEM",
     "SORTIE6_ITEM",
+    "FIFTH_SORTIE_ITEM",
     "INTAKE_LEDGER",
     "INTAKE_NEVER_RUN",
     "IDLE_PARTS",
@@ -544,6 +545,13 @@ EXPLORATIONS_ITEM: str = "dimensions_aristotle/explorations"
 #: certificates, the 10-row flight ledger and the quadratic-field probes.
 #: Resolved through :func:`source_material_item` so the path follows the item.
 SORTIE6_ITEM: str = "dimensions_aristotle/sortie6-package"
+
+#: The fifth-sortie folder of the supplied `dimensions_aristotle` item
+#: (Phase 409): the six-contact pinned construction at degrees 25-40, the
+#: Bareiss exact engine, the 13-row flight ledger and the carried lattice
+#: shell module.  Resolved through :func:`source_material_item`.
+FIFTH_SORTIE_ITEM: str = (
+    "dimensions_aristotle/Designed-Dimensions_fifth-sortie")
 
 #: The stored report of the three scored sets (`BUILD_ORDER.md` #3, Phase 276):
 #: written by `evaluation.scored_sets --store`, read by

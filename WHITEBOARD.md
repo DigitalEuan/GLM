@@ -1,6 +1,19 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the fifth-sortie folder of `dimensions_aristotle` (20 December 2026, Phase 409)
+
+**The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `Designed-Dimensions_fifth-sortie/` (44 files: the six-contact packing construction deciphered as an even-sector linear solve, the Bareiss exact engine, the 13-row wall ledger and the carried `ph_core.py`/`ph_lattices.py`).
+
+**Declared before code.** `studies/DIMENSIONS_SORTIE5_STUDY.md` §1–§4 fixes the folder read, the eight marks H1–H8, the controls and the questions before any module of the round; the pre-registration is committed as `e0ea9181`.
+
+**What was built.** `reasoning/sortie5_audit.py` reads the folder read-only: census and stale consolidated manifest, import gap, exact Laguerre and Bareiss controls, published 14x14 determinant and m=33 even-sector rank with the `U=V` sign obstruction, parity law, 13-row ledger audit and report claim check, E8/A2/D4 shell counts, five refused perturbations; `constants.py` adds `FIFTH_SORTIE_ITEM`; `runtime/toolbox.py` adds `tool sortie five` with three English and five topic routes; `tools.py` adds `tools sortie-five`; `tests/test_sortie5_audit.py` adds 10 tests.
+
+**Seen.** All eight marks H1–H8 and module marks M1–M6 met 6/6 in 2.09 s: 44 files (2,556,707 bytes), consolidated manifest 198 entries with 32 present, 27 match, 5 stale, 166 absent, 12 extra; 7 of 8 Python files need absent libraries; naive `to_laguerre` fails with `IndexError` on `[1, -1]` and hardened returns `[0, 1]`; fast rows equal original on m=9/m=11; Bareiss equals RREF; two identical `certify_structured_k1` definitions; 14x14 determinant 26528 mod 1000003 (non-zero over Q) and 0 with a repeated contact; m=33 rank 31 in 32 unknowns with one free parameter, even sector `U=V` forcing `U(T_p)=0` against `U(T_p)<0`; parity law forces odd degree; 13 ledger rows, 0 certified, 7 tags, 6 duplicates, time total 10042/5 s, two `max_rounds` exceptions; report's 1.9716 radius floors to 1.9711; E8/A2/D4 shells match; five perturbations refused. No held check ran; no stored measurement was retaken; supplied bytes are untouched (44 files, 2,556,707 bytes); no Lean file was written and no Lean verification is claimed; the item stays at *tested*.
+
+**Up next.** The next unread folder of `dimensions_aristotle`: `Designed-Dimensions_fourth-sortie/`, `sortie3-package/` or `lattice_studies/` (598 files, the largest).
+
+
 ## No round in flight — the sortie-6 package of `dimensions_aristotle` (20 December 2026, Phase 408)
 
 **The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `sortie6-package/` (36 files: the Gate M modular Leech window, four stored rational certificates, the 10-row flight ledger, the quadratic-field probes and the twin-root isolation demonstration).

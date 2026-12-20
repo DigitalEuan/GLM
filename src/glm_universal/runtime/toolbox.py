@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 409: `tool sortie five` answers from
+ `reasoning/sortie5_audit.py` -- the fifth-sortie folder read exactly (44 files
+ and the consolidated-manifest comparison, the Laguerre zero-padding control,
+ fast condition rows equal to the original, Bareiss equals rational
+ elimination, the 14x14 even-sector determinant, the m=33 ray and its sign
+ obstruction, the parity law, the 13-row ledger audit and the E8/A2/D4 shell
+ counts) with English routes; marks M1-M6 in `studies/DIMENSIONS_SORTIE5_STUDY.md`.
 Last altered 20 December 2026 (Phase 408: `tool sortie six` answers from
  `reasoning/sortie6_audit.py` -- the sortie-6 package folder read exactly (the
  Gate M modular Leech theta window rebuilt to order 30, four stored rational
@@ -3807,6 +3814,164 @@ def _sortie_six(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _sortie_five(arg: str) -> ToolResult:
+    """``tool sortie five [core|published|ledger|shells|manifest]``.
+
+    Reads ``Designed-Dimensions_fifth-sortie/`` read-only and checks the exact
+    content: folder and stale manifest, the exact-core claims, the published
+    six-contact linear algebra and even-sector obstruction, the 13-row ledger
+    and report claims, the lattice shell counts, and five refused
+    perturbations.  About 2 s.
+    """
+    from ..reasoning import sortie5_audit as s5
+    report = s5.audit()
+    marks = report["marks"]
+    head = (f"sortie five: marks {marks['met_count']}/{marks['count']} met")
+    want = arg.strip().lower()
+    if want:
+        if want == "core":
+            c = report["core"]
+            text = (
+                f"{head}; core: naive to_laguerre fails {c['naive_fails']} "
+                f"({c['naive_error']}), hardened result {c['hardened_result']}, "
+                f"round-trips {c['roundtrips']}; condition rows equal "
+                f"{c['condition_rows']}; Bareiss equals RREF "
+                f"{c['bareiss_rref_ok']} (free dim {c['bareiss_rref']['dim_ref']}); "
+                f"active vertex equal {c['active_vertex_ok']}"
+            )
+            return ToolResult(c["condition_rows_ok"]
+                              and c["bareiss_rref_ok"], text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "core ok": bool(c["bareiss_rref_ok"])})
+        if want == "published":
+            p = report["published"]
+            text = (
+                f"{head}; published: degree {p['degree']}, "
+                f"{p['even_coefficients']} even coefficients, "
+                f"{p['conditions']} double-zero conditions at {p['contacts']} "
+                f"contacts; determinant mod {s5.PRIME} is {p['det_mod_p']} "
+                f"(non-zero {p['det_nonzero']}; repeated contact zero "
+                f"{p['dup_det_zero']}); m=33: {p['m33']['rows']} rows, "
+                f"{p['m33']['variables']} variables, rank {p['m33']['rank_mod_p']} "
+                f"mod {s5.PRIME}, free {p['m33']['free_parameters']}; "
+                f"even sector fixes U = V {p['even_sector_fixed']}, sign "
+                f"obstruction {p['sign_obstruction']}; T_p < 8*pi "
+                f"{p['tp_lt_8pi']}; radius floor 4dp {p['radius_floor_4dp']} "
+                f"against quoted {p['quoted_radius']} "
+                f"(consistent {p['quoted_radius_consistent']})"
+            )
+            return ToolResult(p["det_nonzero"] and p["m33"]["nk_one"], text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "det mod p": p["det_mod_p"],
+                               "m33 free": p["m33"]["free_parameters"],
+                               "sign obstruction": p["sign_obstruction"],
+                               "radius floor": p["radius_floor_4dp"]})
+        if want == "ledger":
+            led = report["ledger"]
+            s = led["summary"]
+            text = (
+                f"{head}; ledger: {s['rows']} rows, {s['ok_count']} certified, "
+                f"{s['distinct_count']} distinct tags, {s['duplicates']} "
+                f"duplicates, time total {s['time_total']} s, exceptions "
+                f"{s['exception_count']} ({', '.join(s['exceptions'])}), "
+                f"parity row reason '{led['parity_reason']}' "
+                f"(parity law named {led['parity_reason_is_parity_law']}), "
+                f"tripwire fields {s['tripwire_fields']}; report 13 rows "
+                f"{led['report_13_rows']}, zero tripwire vacuous "
+                f"{led['report_tripwire_vacuous']}; sh4 pass flag in ledger "
+                f"{led['ledger_has_pass_flag']}; omega-5 rows "
+                f"{led['ledger_omega5_rows']}; kappa-2 rows "
+                f"{led['ledger_kappa2_contacts_rows']}"
+            )
+            return ToolResult(False if not led["report_tripwire_vacuous"]
+                              else led["tags_match"], text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "rows": s["rows"],
+                               "certified": s["ok_count"],
+                               "time total": s["time_total"],
+                               "exceptions": s["exceptions"]})
+        if want == "shells":
+            sh = report["shells"]
+            text = (
+                f"{head}; shells: E8 {sh['e8']} matches 240 sigma_3(n) "
+                f"{sh['e8_match']}; A2 scaled match {sh['a2_match']}, A2 dual "
+                f"match {sh['a2_dual_match']}; D4 scaled {sh['d4']} match "
+                f"{sh['d4_match']}"
+            )
+            return ToolResult(sh["e8_match"] and sh["a2_match"]
+                              and sh["d4_match"], text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "E8 match": sh["e8_match"],
+                               "A2 match": sh["a2_match"],
+                               "D4 match": sh["d4_match"]})
+        if want == "manifest":
+            man = report["manifest"]
+            text = (
+                f"{head}; manifest: {man['entries']} consolidated entries, "
+                f"{man['present']} present, {man['matched']} match, "
+                f"{len(man['stale'])} stale ({', '.join(man['stale'])}), "
+                f"{man['absent']} absent, {len(man['extra'])} extra; reports "
+                f"identical {man['reports_identical']}; consolidated manifest "
+                f"{man['is_consolidated_manifest']}"
+            )
+            return ToolResult(man["reports_identical"]
+                              and man["is_consolidated_manifest"], text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "present": man["present"],
+                               "matched": man["matched"],
+                               "stale": list(man["stale"])})
+        return ToolResult(
+            False, f"sortie five: refused; '{want}' is not one of core, "
+                   f"published, ledger, shells, manifest")
+    src = report["source"]
+    man = report["manifest"]
+    c = report["core"]
+    p = report["published"]
+    s = report["ledger"]["summary"]
+    sh = report["shells"]
+    pert = report["perturbations"]
+    text = (
+        f"{head}; folder {report['folder']['files']} files "
+        f"({report['folder']['bytes']} bytes), consolidated manifest "
+        f"{man['entries']} entries: {man['present']} present, "
+        f"{man['matched']} match, {len(man['stale'])} stale, absent "
+        f"{man['absent']}, extra {len(man['extra'])}; {src['blocked_count']} "
+        f"of 8 Python files need absent libraries, standalone "
+        f"{src['standalone']}; core: naive Laguerre fails "
+        f"{c['naive_fails']}, hardened ok {c['hardened_ok']}, fast rows "
+        f"equal {c['condition_rows_ok']}, Bareiss equals RREF "
+        f"{c['bareiss_rref_ok']}; published: degree {p['degree']}, "
+        f"{p['contacts']} contacts, 14x14 det mod {s5.PRIME} "
+        f"{p['det_mod_p']} (non-zero {p['det_nonzero']}), m=33 rank "
+        f"{p['m33']['rank_mod_p']}/31 free {p['m33']['free_parameters']}, "
+        f"sign obstruction {p['sign_obstruction']}, radius floor "
+        f"{p['radius_floor_4dp']} against quoted {p['quoted_radius']}; "
+        f"ledger {s['rows']} rows, {s['ok_count']} certified, "
+        f"{s['distinct_count']} tags, {s['duplicates']} duplicates, time "
+        f"total {s['time_total']} s, exceptions {s['exception_count']}; "
+        f"shells E8/A2/D4 match {sh['e8_match']}/{sh['a2_match']}/"
+        f"{sh['d4_match']}; five perturbations refused "
+        f"{pert['all_refused']}"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": report["folder"]["files"],
+        "manifest matched": f"{man['matched']}/{man['present']}",
+        "stale": list(man["stale"]),
+        "blocked files": src["blocked_count"],
+        "det mod p": p["det_mod_p"],
+        "m33 free": p["m33"]["free_parameters"],
+        "sign obstruction": p["sign_obstruction"],
+        "ledger rows": s["rows"],
+        "ledger certified": s["ok_count"],
+        "shells ok": bool(sh["e8_match"] and sh["a2_match"]
+                         and sh["d4_match"]),
+        "perturbations refused": pert["all_refused"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _ghost_census(arg: str) -> ToolResult:
     """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
 
@@ -4577,6 +4742,14 @@ TOOLS: Tuple[Tool, ...] = (
          "twin-root demonstration and four refused perturbations", "derive",
          (), "studies/DIMENSIONS_SORTIE6_STUDY.md", _sortie_six,
          takes="a certificate tag in certs_sortie6, or nothing for the audit"),
+    Tool("sortie five", "reasoning.sortie5_audit", "the fifth-sortie folder "
+         "audited exactly, marks first: stale consolidated manifest and import "
+         "gap, Laguerre zero-padding control, fast condition rows equal to the "
+         "original, Bareiss equal to rational elimination, the 14x14 "
+         "even-sector determinant, the m=33 ray and its sign obstruction, the "
+         "parity law, the 13-row ledger and the E8/A2/D4 shell counts", "derive",
+         (), "studies/DIMENSIONS_SORTIE5_STUDY.md", _sortie_five,
+         takes="core, published, ledger, shells or manifest, or nothing for the audit"),
     Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
          "bases folded as one exact table, marks first: 1,838 entries, "
          "1,792 ids, and the grade's rank agreement against popcount",
@@ -4898,6 +5071,13 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?: package)?(?: (?:audit|report|study))?", "tool sortie six"),
     (r"(?:what does |what is |what's |show |read |give me )?(?:the )?"
      r"gate m(?: (?:window|audit|report|say))?", "tool sortie six"),
+    # 20 December 2026 (Phase 409): the fifth-sortie folder.
+    (r"(?:what is |what's |show |read |give me )?(?:the )?(?:sortie five|"
+     r"fifth sortie)(?: (?:audit|report|study))?", "tool sortie five"),
+    (r"(?:what does |what is |what's |show |read |give me )?(?:the )?"
+     r"fifth sortie (?:say|show|audit)", "tool sortie five"),
+    (r"(?:what is |what's |show |read |give me )?(?:the )?six contact "
+     r"(?:construction|linear solve|even sector)", "tool sortie five"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
      "tool ubp lexicon"),
     (r"(?:what is |what are |what's |read |show |give me )?(?:the )?lean "
