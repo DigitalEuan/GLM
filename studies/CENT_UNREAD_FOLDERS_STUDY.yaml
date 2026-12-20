@@ -1,0 +1,87 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.
+# Last altered 20 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: Pre-registered before any module of the round exists; the exact figures follow in §8.
+directives:
+- D13
+- D22
+- D23
+evidence: []
+faculty: unknown
+file_refs:
+  code: []
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: CENT_UNREAD_FOLDERS_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CENT_UNREAD_FOLDERS_STUDY
+junctions: []
+last_altered: 20 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - R1
+  - C1
+  - C2
+  - A1
+  - I1
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: What do the three unread folders of the supplied `cent_compiler_v12` item
+  — `patches/`, `review/` and `tools/` — hold, are their claims true and exact, and can their
+  results be made available to the GLM without editing the supplied compiler or running the owner-side
+  Lean build?
+recomputed_by: '`glm_universal.reasoning.cent_unread_folders.report`'
+related:
+- CENT_WHEELS_STUDY
+- CENT_OPEN_PARTS_STUDY
+- CENT_CERTIFICATE_GAPS_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken
+  heading: 1. What the item offers, and what is taken
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-result
+  heading: 8. The result
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: cent compiler unread folders — patches, refutation ledger and capability registry, read without the owner's Lean build
+verdict: Not yet measured; pre-registered.
+wobble_deps: []
