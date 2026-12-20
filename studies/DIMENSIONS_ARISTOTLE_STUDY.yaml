@@ -16,6 +16,7 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - reasoning/sortie3_audit.py
   - reasoning/sortie4_audit.py
   lean:
   - AxiomAuditAll
@@ -62,6 +63,7 @@ recomputed_by: (hand-written argument; nothing to recompute)
 related:
 - DIMENSIONS_CERTIFICATE_STUDY
 - DIMENSIONS_EXPLORATIONS_STUDY
+- DIMENSIONS_SORTIE3_STUDY
 - DIMENSIONS_SORTIE4_STUDY
 - DIMENSIONS_SORTIE5_STUDY
 - DIMENSIONS_SORTIE6_STUDY

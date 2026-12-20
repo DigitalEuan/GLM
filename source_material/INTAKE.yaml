@@ -5360,7 +5360,11 @@ items:
       scan and report pi formula check, the independent interval, simplex, cubic-cut and modular controls,
       the six exact certificates with bounds and d=23 anchors, the 18-row ledger with Gate C prime
       and Gate F fields and report walls, the Golay exhaustive audit (2325 decodable cosets, 1771
-      six-way cosets, 10626 = C(24,4) weight-4 vectors), and five refused perturbations'
+      six-way cosets, 10626 = C(24,4) weight-4 vectors), and five refused perturbations; and the exact
+      third-sortie package audit of folder sortie3-package: the 74-file census and full checksums,
+      five sortie-3 modules against nine carried files, W2 source claims, 24 exact certificates and
+      26 verified ledger bodies with the R_d3_m11 tag collision (best 0.271386 in ledger, file 0.301443),
+      76 ledger rows, 17 frontier rows, stale comparison table, gate logs and five refused perturbations'
     reaches: '`tool sextet [four coordinates | orbits]` on the answering path, through `reasoning/sextet_atlas`;
       the 2^24 census stays the study''s measurement, not a tool answer; and `tool cohn elkies [dimension]`
       on the answering path through `reasoning/cohn_elkies`, with `tools cohn-elkies` on the command
@@ -5370,7 +5374,9 @@ items:
       line; and `tool sortie five [core|published|ledger|shells|manifest]` on the answering path through
       `reasoning/sortie5_audit`, with `tools sortie-five` on the command line; and `tool sortie four
       [core|certs|ledger|golay|manifest]` on the answering path through `reasoning/sortie4_audit`,
-      with `tools sortie-four` on the command line'
+      with `tools sortie-four` on the command line; and `tool sortie three [certs|ledger|tables|source|manifest]`
+      on the answering path through `reasoning/sortie3_audit`, with `tools sortie-three` on the command
+      line'
     shows: '`studies/SEXTET_ATLAS_STUDY` §4: all six marks held in 3.5 s -- 1,771 classes, the profile
       on every class, EIO on 10,626 of 10,626, 77 orbits of 23,50 of 50 tetrad queries answered and
       4 of 4 wrong-sized subsets refused; and `DIMENSIONS_CERTIFICATE_STUDY` §8: all eight marks H1-H8
@@ -5402,7 +5408,14 @@ items:
       and Gate F on 3 rows, the m=19 and d=2 m=11 walls absent from the ledger, the carried sortie-3
       ledger (76 rows, 26 ok, 24 tags, 26 OK tripwires), the Golay audit (2325 decodable, 1771 six-way
       cosets, 10626 weight-4 vectors, 9523200 decode and 7254016 certificate words matching stored
-      JSON), and five perturbations refused'
+      JSON), and five perturbations refused; and `DIMENSIONS_SORTIE3_STUDY` §8: all eight marks H1-H8
+      met, the audit marks M1-M6 met in 46.85 s -- 74 files (946,346 bytes) with MANIFEST 72 paths
+      and CHECKSUMS 71 full hashes (70 matching), 14 Python files split 5 sortie-3 and 9 carried,
+      435 float/clock/math/random sites in all 14, 24 exact certificates and 26 ledger bodies including
+      the R_d3_m11 tag collision (best 0.271386 ledger-only, file 0.301443), 76 ledger rows (26 ok,
+      50 failed, 70 tags, time total 4411/5 s, 26 OK tripwires), 17 frontier rows matching, stale
+      comparison table, gate smoke 28.515043 OK, carried 60-check report read, and five perturbations
+      refused'
   disposition:
     decision: helps
     basis: The 8 December round re-derived the atlas in `tests/test_sextet_atlas.py` (1,771 classes,
@@ -5417,6 +5430,7 @@ items:
   - DIMENSIONS_SORTIE6_STUDY
   - DIMENSIONS_SORTIE5_STUDY
   - DIMENSIONS_SORTIE4_STUDY
+  - DIMENSIONS_SORTIE3_STUDY
   tests:
   - tests/test_sextet_atlas.py
   test_results:
@@ -5441,16 +5455,17 @@ items:
     date: 10 December 2026
     fingerprint: sha256:f52b06c72165cc8bf428d63f60c90374d544bca23d01f0bc520a8e805010648b
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "show the sortie four audit"
+    command: .venv/bin/python src/GLM.py -q "show the sortie three audit"
     date: 20 December 2026
-    shows: 'tool sortie four answers from reasoning/sortie4_audit: 53 files, six exact certificates,
-      18-row ledger, Golay exhaustive audit'
+    shows: 'the third-sortie package audit: 74 files with full checksums, 24 exact certificates and
+      26 ledger bodies with the R_d3_m11 tag collision, 76 ledger rows, 17 frontier rows and five
+      refused perturbations'
     status: pass
-    output: 'ANSWER  sortie four: marks 6/6 met; folder 53 files (1220755 bytes), manifest 49 entries:
-      48 present, 48 match, absent [''Designed-Dimensions_Study.pdf''], extra 5; Python files 22 (8
-      sortie-4, 14 carried); 21 of 22 files have float or clock sites; certificates six exact True
-      (bounds 32.362625, 0.538432, 0.596512, 0.444679, 0.375418, 0.350827), tighter than sortie 3
-      [''R_d1_m11_b1.0''], three shared t'
+    output: 'ANSWER  sortie three: marks 6/6 met; folder 74 files (946346 bytes), manifest 72 paths:
+      71 present, absent [''Designed-Dimensions_Study.pdf''], 3 extra; checksums 71 entries: 70 present,
+      70 full match, absent [''Designed-Dimensions_Study.pdf''], 4 extra; Python files 14 (5 sortie-3,
+      9 carried), 435 float, clock or math sites in 14 files, 6 need absent libraries; certificates
+      24 exact True, 26 ledger b'
   parts:
   - part: the sextet atlas on the answering path
     status: absorbed
@@ -5495,9 +5510,10 @@ items:
     moves from unread to taken; the float LP search, the 40-digit Poisson check, the d=23 smoke certificate
     and the d=24 no-cert row are not taken; the item stays at tested, no held check ran, supplied
     bytes and stored measurements are untouched and no Lean verification is claimed.'
-  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the sortie four
-    audit" -- tool sortie four answers from reasoning/sortie4_audit: 53 files, six exact certificates,
-    18-row ledger, Golay exhaustive audit'
+  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the sortie three
+    audit" -- the third-sortie package audit: 74 files with full checksums, 24 exact certificates
+    and 26 ledger bodies with the R_d3_m11 tag collision, 76 ledger rows, 17 frontier rows and five
+    refused perturbations'
   next_step: 'Phase 407 (20 December 2026) took folder `explorations/` in `DIMENSIONS_EXPLORATIONS_STUDY.md`:
     all 4 files classified with sizes and SHA-256 (7,522 bytes), marks H1-H8 met, `tool extension
     family` with two English routes and a mask route and `tools extension-family` on the path, 11

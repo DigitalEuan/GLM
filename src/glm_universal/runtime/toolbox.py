@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 411: `tool sortie three` answers from
+ `reasoning/sortie3_audit.py` -- the third-sortie package read exactly (74
+ files, 24 exact certificates, 26 verified ok ledger bodies with the R_d3_m11
+ tag collision, 76 ledger rows, 17 frontier rows, stale comparison table and
+ five refused perturbations) with English routes; marks M1-M6 in
+ `studies/DIMENSIONS_SORTIE3_STUDY.md`.
 Last altered 20 December 2026 (Phase 410: `tool sortie four` answers from
  `reasoning/sortie4_audit.py` -- the fourth-sortie folder read exactly (53 files,
  the 49-entry manifest, eight sortie-4 modules against fourteen carried shells,
@@ -4125,6 +4131,198 @@ def _sortie_four(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _sortie_three(arg: str) -> ToolResult:
+    """``tool sortie three [certs|ledger|tables|source|manifest]``.
+
+    Reads ``sortie3-package/`` read-only and checks its exact content: the
+    74-file census and checksums, source scan and W2 claims, 24 stored
+    certificates with the repeated R_d3 tag collision, the 76-row ledger and
+    report claims, the frontier/comparison tables and logs, and five refused
+    perturbations.  About 47 s.
+    """
+    from ..reasoning import sortie3_audit as s3
+    report = s3.audit()
+    marks = report["marks"]
+    head = f"sortie three: marks {marks['met_count']}/{marks['count']} met"
+    want = arg.strip().lower()
+    certs = report["certificates"]
+    led = report["ledger"]
+    s = led["summary"]
+    man = report["manifest"]
+    chk = report["checksums"]
+    src = report["source"]
+    tab = report["tables"]
+    pert = report["perturbations"]
+    if want:
+        if want == "certs":
+            col = certs["cert_file_collision"]
+            text = (
+                f"{head}; certificates: {certs['count']} exact "
+                f"{certs['all_ok']}, {certs['ledger_bodies_verified']} ledger "
+                f"bodies verify {certs['all_ledger_bodies_verified']}; "
+                f"bounds rounded six decimals: "
+                f"{', '.join(t + ' ' + certs['certs'][t]['round6'] for t in sorted(certs['certs']))}; "
+                f"R_d3_m11_b1.0 tag rows {col.get('rows')} rounds "
+                f"{col.get('rounds')}, best ledger body row {col.get('best_row')} "
+                f"({col.get('best_round')}) verified {col.get('best_body_verified')}, "
+                f"certificate file row {col.get('cert_row')} "
+                f"({col.get('cert_round')}) is not the best; report headlines "
+                f"ok {led['report_headlines_ok']}, d3 from ledger only "
+                f"{led['d3_headline_from_ledger_only']}; gain table "
+                f"{led['gain_table_ok']}"
+            )
+            return ToolResult(certs["all_ok"] and certs["all_ledger_bodies_verified"],
+                              text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "certs ok": certs["count"],
+                               "ledger bodies": certs["ledger_bodies_verified"],
+                               "collision tag": col.get("tag"),
+                               "best round": col.get("best_round"),
+                               "cert round": col.get("cert_round"),
+                               "gain table ok": led["gain_table_ok"]})
+        if want == "ledger":
+            text = (
+                f"{head}; ledger: {s['rows']} rows, {s['ok_count']} ok, "
+                f"{s['failed_count']} failed, {s['distinct_count']} distinct "
+                f"tags, {s['distinct_ok_tags']} distinct ok tags; duplicate "
+                f"tags {s['duplicate_tags']}, ok duplicate "
+                f"{s['duplicate_ok_tags']}; stages {s['stages']}, ok stages "
+                f"{s['ok_stages']}; engines {s['ok_engines']}; time total "
+                f"{s['time_total']} s; tripwire fields {s['tripwire_fields']} "
+                f"all OK {s['tripwire_ok']}, failed rows with tripwire "
+                f"{s['failed_with_tripwire']}; report parity exhibit claim "
+                f"refused {led['report_parity_claim_refused']}, parity law "
+                f"holds {led['parity_law_holds_on_certificates']}; plan gap "
+                f"{led['plan_ledger_gap']} rows; wall consistent "
+                f"{led['wall_consistent']}"
+            )
+            return ToolResult(bool(led["report_headlines_ok"]
+                                   and led["gain_table_ok"]), text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "rows": s["rows"], "ok": s["ok_count"],
+                               "failed": s["failed_count"],
+                               "time total": s["time_total"],
+                               "parity claim refused": led["report_parity_claim_refused"]})
+        if want == "tables":
+            fr, cmp_, anc = tab["frontier"], tab["comparison"], tab["anchors"]
+            text = (
+                f"{head}; frontier: {fr['row_count']} rows match evidence "
+                f"{fr['matches_evidence']}, not matching cert file "
+                f"{fr['not_matching_cert_file']}, anchors ok {fr['anchors_ok']}; "
+                f"comparison: {cmp_['row_count']} rows ({cmp_['certified']} "
+                f"certified, {cmp_['no_cert']} no-cert), stale "
+                f"{cmp_['is_stale']}; README anchors {anc['readme_anchors_ok']}, "
+                f"report anchors {anc['report_anchors_ok']}, corrected claim "
+                f"{anc['report_corrected_claim']}; gate smoke "
+                f"{tab['gate_smoke']['round6']} ok {tab['gate_smoke']['ok']}; "
+                f"orchestrator gates true {tab['orchestrator']['all_true']}; "
+                f"frontier log {tab['frontier_log']['lines']} lines, stale "
+                f"header {tab['frontier_log']['stale_header']}; gate report "
+                f"second sortie {tab['gate_report']['second_sortie']}; "
+                f"certification report {tab['certification_report']['pass']} "
+                f"passed, {tab['certification_report']['fail']} failed"
+            )
+            return ToolResult(bool(fr["matches_evidence"] and cmp_["is_stale"]
+                                   and anc["readme_anchors_ok"]
+                                   and tab["gate_smoke"]["ok"]), text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "frontier rows": fr["row_count"],
+                               "comparison stale": cmp_["is_stale"],
+                               "gate smoke": tab["gate_smoke"]["round6"],
+                               "gates true": tab["orchestrator"]["all_true"]})
+        if want == "source":
+            text = (
+                f"{head}; source: {src['python_files']} Python files "
+                f"({src['sortie3_count']} sortie-3, {src['carried_count']} "
+                f"carried); totals {src['totals']}; float or clock sites in "
+                f"{src['float_free_files']} files; need absent libraries "
+                f"{src['blocked_count']} ({src['blocked']}); numpy "
+                f"{len(src['numpy_files'])}, scipy {len(src['scipy_files'])}, "
+                f"mpmath {len(src['mpmath_files'])}, sympy "
+                f"{len(src['sympy_files'])}; gmpy2 imports "
+                f"{src['gmpy2_files']}, flint imports {src['flint_files']}; "
+                f"gmpy2/mpmath claim in doc {src['doc_claim_gmpy2']} and "
+                f"report {src['report_claim_gmpy2']}, unsupported "
+                f"{src['claim_unsupported']}; ph_conic logic "
+                f"{src['ph_conic_logic_ok']}; certificates with dyadic "
+                f"denominators {src['certs_with_dyadic_denominators']}, "
+                f"claim qualified {src['dyadic_claim_qualified']}"
+            )
+            return ToolResult(bool(src["ph_conic_logic_ok"]
+                                   and src["claim_unsupported"]
+                                   and src["dyadic_claim_qualified"]), text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "float sites": src["total_sites"],
+                               "blocked": src["blocked_count"],
+                               "gmpy2 claim unsupported": src["claim_unsupported"],
+                               "dyadic certs": src["certs_with_dyadic_denominators"]})
+        if want == "manifest":
+            cross = report["cross_folder"]
+            text = (
+                f"{head}; manifest: {man['entries']} paths, {man['present']} "
+                f"present, absent {man['absent']}, extra {man['extra']}; "
+                f"checksums: {chk['entries']} entries, {chk['present']} "
+                f"present, {chk['matched']} full SHA-256 match, absent "
+                f"{chk['absent']}, extra {chk['extra']}; Python files "
+                f"{src['python_files']}: {src['sortie3_count']} sortie-3 "
+                f"modules and {src['carried_count']} carried; cross-folder "
+                f"identical {cross['all_identical']}, fourth-folder has "
+                f"certs/sortie3 {cross['fourth_certs_sortie3_present']}, "
+                f"supplies missing certs {cross['supplies_missing_certs']}"
+            )
+            return ToolResult(bool(man["present"] == 71
+                                   and chk["matched"] == chk["present"]
+                                   and cross["all_identical"]), text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "manifest entries": man["entries"],
+                               "manifest present": man["present"],
+                               "checksums matched": chk["matched"],
+                               "cross identical": cross["all_identical"]})
+        return ToolResult(
+            False, f"sortie three: refused; '{want}' is not one of certs, "
+                   f"ledger, tables, source, manifest")
+    text = (
+        f"{head}; folder {report['folder']['files']} files "
+        f"({report['folder']['bytes']} bytes), manifest {man['entries']} "
+        f"paths: {man['present']} present, absent {man['absent']}, "
+        f"{len(man['extra'])} extra; checksums {chk['entries']} entries: "
+        f"{chk['present']} present, {chk['matched']} full match, absent "
+        f"{chk['absent']}, {len(chk['extra'])} extra; Python files "
+        f"{src['python_files']} ({src['sortie3_count']} sortie-3, "
+        f"{src['carried_count']} carried), {src['total_sites']} float, clock "
+        f"or math sites in {src['float_free_files']} files, "
+        f"{src['blocked_count']} need absent libraries; certificates "
+        f"{certs['count']} exact {certs['all_ok']}, {certs['ledger_bodies_verified']} "
+        f"ledger bodies verify {certs['all_ledger_bodies_verified']}; "
+        f"R_d3_m11_b1.0 tag collision: best {certs['cert_file_collision'].get('best_round')} "
+        f"in ledger, cert file {certs['cert_file_collision'].get('cert_round')}; "
+        f"ledger {s['rows']} rows, {s['ok_count']} ok, {s['failed_count']} "
+        f"failed, {s['distinct_count']} tags ({s['distinct_ok_tags']} ok), "
+        f"time total {s['time_total']} s, {s['tripwire_fields']} OK tripwires; "
+        f"frontier {tab['frontier']['row_count']} rows, comparison stale "
+        f"{tab['comparison']['is_stale']}, gate smoke "
+        f"{tab['gate_smoke']['round6']} OK {tab['gate_smoke']['ok']}; five "
+        f"perturbations refused {pert['all_refused']}"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": report["folder"]["files"],
+        "manifest present": man["present"],
+        "checksums matched": chk["matched"],
+        "certs ok": certs["count"],
+        "ledger bodies": certs["ledger_bodies_verified"],
+        "ledger rows": s["rows"],
+        "ledger certified": s["ok_count"],
+        "time total": s["time_total"],
+        "frontier rows": tab["frontier"]["row_count"],
+        "gate smoke": tab["gate_smoke"]["round6"],
+        "float sites": src["total_sites"],
+        "perturbations refused": pert["all_refused"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _ghost_census(arg: str) -> ToolResult:
     """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
 
@@ -4911,6 +5109,14 @@ TOOLS: Tuple[Tool, ...] = (
          "and five refused perturbations", "derive",
          (), "studies/DIMENSIONS_SORTIE4_STUDY.md", _sortie_four,
          takes="core, certs, ledger, golay or manifest, or nothing for the audit"),
+    Tool("sortie three", "reasoning.sortie3_audit", "the third-sortie "
+         "package audited exactly, marks first: 74 files and full checksums, "
+         "five sortie-3 modules against nine carried files, W2 source claims, "
+         "24 exact certificates with the R_d3_m11 tag collision, 76 ledger "
+         "rows and report claims, 17 frontier rows and a stale comparison "
+         "table, gate logs and five refused perturbations", "derive",
+         (), "studies/DIMENSIONS_SORTIE3_STUDY.md", _sortie_three,
+         takes="certs, ledger, tables, source or manifest, or nothing for the audit"),
     Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
          "bases folded as one exact table, marks first: 1,838 entries, "
          "1,792 ids, and the grade's rank agreement against popcount",
@@ -5246,6 +5452,13 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"fourth sortie (?:say|show|audit)", "tool sortie four"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?all exact "
      r"(?:engine|sortie audit)", "tool sortie four"),
+    # 20 December 2026 (Phase 411): the third-sortie package.
+    (r"(?:what is |what's |show |read |give me )?(?:the )?(?:sortie three|"
+     r"third sortie)(?: (?:audit|report|study))?", "tool sortie three"),
+    (r"(?:what does |what is |what's |show |read |give me )?(?:the )?"
+     r"third sortie (?:say|show|audit)", "tool sortie three"),
+    (r"(?:what is |what's |show |read |give me )?(?:the )?conic rung"
+     r"(?: (?:audit|report|study))?", "tool sortie three"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
      "tool ubp lexicon"),
     (r"(?:what is |what are |what's |read |show |give me )?(?:the )?lean "

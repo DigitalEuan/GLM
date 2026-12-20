@@ -7,7 +7,13 @@
 # Last altered 20 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: Not measured yet.
+deciding_figure: 'All eight marks H1–H8 met, audit marks M1–M6 met 6/6 in 46.85 s: 74 files (946,346 bytes);
+  MANIFEST 72 paths with 71 present, PDF absent and 3 extra; CHECKSUMS 71 full SHA-256 entries with 70
+  present and all matching, PDF absent and 4 extra; 14 Python files split 5 sortie-3 modules and 9 carried;
+  435 float, clock, math or random sites in all 14 files; 24 certificates and 26 ledger bodies verify
+  exactly, with the R_d3_m11 tag collision (best 0.271386 in ledger, file 0.301443); ledger 76 rows, 26
+  ok, 50 failed, 70 tags (24 ok), time total 4411/5 s, 26 OK tripwires; 17 frontier rows match, comparison
+  stale, gate smoke 28.515043 OK; five perturbations refused.'
 directives:
 - D13
 - D22
@@ -16,16 +22,16 @@ faculty: unknown
 file_refs:
   code:
   - constants.py
+  - reasoning/sortie3_audit.py
   - runtime/toolbox.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/sortie3_audit.py
-  - tests/test_sortie3_audit.py
+  missing: []
   prose: DIMENSIONS_SORTIE3_STUDY.md
-  test: []
+  test:
+  - test_sortie3_audit.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -48,12 +54,23 @@ marks:
   - H6
   - H7
   - H8
-  met: []
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
+  - H7
+  - H8
   missed: []
 perturbations: []
 phase: 0
 predecessors: []
-question: 'What does folder `sortie3-package/` of the supplied `dimensions_aristotle` item hold that the GLM can check exactly, and do its claims stand: the 24 stored rational certificates, the 76-row flight ledger and its repeated `R_d3` tag, the frontier and comparison tables, the gate logs, and the carried study shell around them?'
+question: 'What does folder `sortie3-package/` of the supplied `dimensions_aristotle` item hold that the
+  GLM can check exactly, and do its claims stand: the 24 stored rational certificates, the 76-row flight
+  ledger and its repeated `R_d3` tag, the frontier and comparison tables, the gate logs, and the carried
+  study shell around them?'
 recomputed_by: '`glm_universal.reasoning.sortie3_audit.audit`'
 related:
 - DIMENSIONS_ARISTOTLE_STUDY
@@ -86,10 +103,18 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: The third sortie — the exact-rational vertex refinement, 24 certificates, and the ledger/tag collision
-verdict: Not measured yet — this document pre-registers the folder read and its marks; §8 is written after the measurement.
+verdict: 'The 24 stored certificates hold exactly, and so do the two extra certified bodies in the ledger;
+  the repeated `R_d3_m11_b1.0` tag reveals a certificate-file collision: the file holds `0.301443` while
+  the best verified body `0.271386` lives only in the ledger. The report''s parity-law exhibit and all-attempt
+  tripwire wording overstate the ledger. The W2 source claim is partly supported: exact rational vertex
+  solving and dyadic target rounding exist, but the mpmath/gmpy2 claim has no import and stored coefficients
+  are not dyadic. The 17 frontier rows match evidence, the carried comparison table is stale, gate smoke
+  `28.515043` is confirmed, and the frontier log header is stale. Five perturbations are refused; the
+  LP flights, absent-library modules, full gate computations, carried 60-check run and Lean verification
+  are left open.'
 wobble_deps: []

@@ -168,6 +168,7 @@ __all__ = [
     "SORTIE6_ITEM",
     "FIFTH_SORTIE_ITEM",
     "SORTIE4_ITEM",
+    "SORTIE3_ITEM",
     "INTAKE_LEDGER",
     "INTAKE_NEVER_RUN",
     "IDLE_PARTS",
@@ -560,6 +561,12 @@ FIFTH_SORTIE_ITEM: str = (
 #: :func:`source_material_item`.
 SORTIE4_ITEM: str = (
     "dimensions_aristotle/Designed-Dimensions_fourth-sortie")
+
+#: The third-sortie package of the supplied `dimensions_aristotle` item
+#: (Phase 411): the exact-rational vertex refinement, 24 sortie-3
+#: certificates, the 76-row ledger, the frontier table and the carried
+#: study shell.  Resolved through :func:`source_material_item`.
+SORTIE3_ITEM: str = "dimensions_aristotle/sortie3-package"
 
 #: The stored report of the three scored sets (`BUILD_ORDER.md` #3, Phase 276):
 #: written by `evaluation.scored_sets --store`, read by

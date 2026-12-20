@@ -15,6 +15,11 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 411: ``tools sortie-three`` reads the
+ third-sortie package read-only: 74 files and checksums, five sortie-3 modules
+ against nine carried files, W2 source claims, 24 exact certificates with the
+ R_d3_m11 tag collision, 76 ledger rows, 17 frontier rows and a stale
+ comparison table, gate logs and five refused perturbations).
 *Last altered 20 December 2026 (Phase 410: ``tools sortie-four`` reads the
  fourth-sortie folder read-only: the 53-file census and 49-entry manifest,
  eight sortie-4 modules against fourteen carried shells, the exact interval
@@ -5415,6 +5420,70 @@ def _sortie_four(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _sortie_three(args) -> int:
+    """The third-sortie package audited exactly, marks first."""
+    from .reasoning import sortie3_audit as s3
+    report = s3.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    man, chk = report["manifest"], report["checksums"]
+    src = report["source"]
+    certs = report["certificates"]
+    s = report["ledger"]["summary"]
+    led = report["ledger"]
+    tab = report["tables"]
+    pert = report["perturbations"]
+    print(f"  folder            {report['folder']['files']} files, "
+          f"{report['folder']['bytes']} bytes; manifest {man['entries']} "
+          f"paths: {man['present']} present, absent {man['absent']}, "
+          f"{len(man['extra'])} extra; checksums {chk['entries']} entries: "
+          f"{chk['present']} present, {chk['matched']} match, absent "
+          f"{chk['absent']}, {len(chk['extra'])} extra")
+    print(f"  source            {src['python_files']} Python files: "
+          f"{src['sortie3_count']} sortie-3, {src['carried_count']} carried; "
+          f"{src['total_sites']} float, clock or math sites in "
+          f"{src['float_free_files']} files; {src['blocked_count']} need "
+          f"absent libraries; gmpy2/mpmath claim unsupported "
+          f"{src['claim_unsupported']}; dyadic certificate claim qualified "
+          f"{src['dyadic_claim_qualified']}")
+    col = certs["cert_file_collision"]
+    print(f"  certificates      {certs['count']} exact {certs['all_ok']}; "
+          f"{certs['ledger_bodies_verified']} ledger bodies verify "
+          f"{certs['all_ledger_bodies_verified']}; R_d3_m11_b1.0 tag "
+          f"collision: rows {col.get('rows')} rounds {col.get('rounds')}, "
+          f"best ledger row {col.get('best_row')} {col.get('best_round')}, "
+          f"certificate file row {col.get('cert_row')} {col.get('cert_round')}")
+    print(f"  ledger            {s['rows']} rows, {s['ok_count']} ok, "
+          f"{s['failed_count']} failed, {s['distinct_count']} tags "
+          f"({s['distinct_ok_tags']} ok), time total {s['time_total']} s; "
+          f"tripwire fields {s['tripwire_fields']} all OK {s['tripwire_ok']}, "
+          f"failed rows with tripwire {s['failed_with_tripwire']}; parity "
+          f"exhibit claim refused {led['report_parity_claim_refused']}; "
+          f"headlines ok {led['report_headlines_ok']} (d3 ledger-only "
+          f"{led['d3_headline_from_ledger_only']}), gains "
+          f"{led['gain_table_ok']}, plan gap {led['plan_ledger_gap']}")
+    print(f"  tables and logs   frontier {tab['frontier']['row_count']} "
+          f"rows match {tab['frontier']['matches_evidence']}, not cert file "
+          f"{tab['frontier']['not_matching_cert_file']}; comparison "
+          f"{tab['comparison']['row_count']} rows stale "
+          f"{tab['comparison']['is_stale']}; gate smoke "
+          f"{tab['gate_smoke']['round6']} ok {tab['gate_smoke']['ok']}; "
+          f"gates all true {tab['orchestrator']['all_true']}; frontier log "
+          f"{tab['frontier_log']['lines']} lines stale header "
+          f"{tab['frontier_log']['stale_header']}; certification report "
+          f"{tab['certification_report']['pass']}/"
+          f"{tab['certification_report']['pass'] + tab['certification_report']['fail']}")
+    print(f"  perturbations     all five refused {pert['all_refused']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _ghost_census(args) -> int:
     """The NOISE=0 census on the MOG, with its marks printed first.
 
@@ -9349,6 +9418,17 @@ def _parser() -> argparse.ArgumentParser:
              "refused perturbations (about 2 s)")
     s5_line.add_argument("--json", action="store_true")
     s5_line.set_defaults(handler=_sortie_five)
+
+    s3_line = sub.add_parser(
+        "sortie-three",
+        help="the third-sortie package audited exactly: 74 files and full "
+             "checksums, five sortie-3 modules against nine carried files, W2 "
+             "source claims, 24 exact certificates with the R_d3_m11 tag "
+             "collision, 76 ledger rows, 17 frontier rows and a stale "
+             "comparison table, gate logs and five refused perturbations "
+             "(about 47 s)")
+    s3_line.add_argument("--json", action="store_true")
+    s3_line.set_defaults(handler=_sortie_three)
 
     s4_line = sub.add_parser(
         "sortie-four",

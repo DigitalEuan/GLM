@@ -1,6 +1,19 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the third-sortie package of `dimensions_aristotle` (20 December 2026, Phase 411)
+
+**The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `sortie3-package/` (74 files: the exact-rational vertex refinement, 24 sortie-3 certificates, the 76-row ledger and its repeated R_d3_m11 tag, the frontier and comparison tables, and the carried study shell).
+
+**Declared before code.** `studies/DIMENSIONS_SORTIE3_STUDY.md` §1–§4 fixes the folder read, the eight marks H1–H8, the controls and the questions before any module of the round; the pre-registration is committed as `8c9ea240`.
+
+**What was built.** `reasoning/sortie3_audit.py` reads the folder read-only: 74-file census, 72-path manifest and 71-entry full SHA-256 checksums, five sortie-3 modules against nine carried files, the cross-folder copies, the AST source scan and W2 claims, 24 exact certificates plus two extra ledger bodies with the R_d3_m11 tag collision, the 76-row ledger and report claims, the 17-row frontier table, the stale comparison table and anchors, gate logs, the carried 60-check report and five refused perturbations; `constants.py` adds `SORTIE3_ITEM`; `runtime/toolbox.py` adds `tool sortie three` with three English and five topic routes; `tools.py` adds `tools sortie-three`; `tests/test_sortie3_audit.py` adds 10 tests.
+
+**Seen.** All eight marks H1–H8 and module marks M1–M6 met 6/6 in 46.85 s: 74 files (946,346 bytes); MANIFEST 72 paths with 71 present, PDF absent, 3 extra; CHECKSUMS 71 full SHA-256 entries with 70 present and all matching, PDF absent, 4 extra; 14 Python files split 5 sortie-3 and 9 carried; 435 float, clock, math or random sites in all 14 files; 24 certificates and 26 ledger bodies verify exactly, with the R_d3_m11 tag collision (best 0.271386 in ledger row 17, certificate file row 20 0.301443), so the d=3 headline is ledger-only; 76 ledger rows, 26 ok, 50 failed, 70 tags (24 ok), stages R 42/F 17/H 14/PAR 3, time total 4411/5 s, 26 OK tripwires and three PAR rows that fail by HiGHS model error/G-side roots rather than certifier parity; 17 frontier rows match evidence, comparison table stale, gate smoke 28.515043 OK, frontier log a stale 7-line header, carried 60-check report read not re-run; five perturbations refused. No held check ran; no stored measurement was retaken; supplied bytes are untouched (74 files, 946,346 bytes); no Lean file was written and no Lean verification is claimed; the item stays at *tested*.
+
+**Up next.** The next unread folder of `dimensions_aristotle` is `lattice_studies/` (598 files), the largest; a later round can also tie out the overwritten R_d3_m11 certificate file against its best ledger body.
+
+
 ## No round in flight — the fourth-sortie folder of `dimensions_aristotle` (20 December 2026, Phase 410)
 
 **The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `Designed-Dimensions_fourth-sortie/` (53 files: the all-exact engine, six stored rational certificates, the 18-row ledger and the deterministic Golay audit, wrapped in a repeated development shell).
