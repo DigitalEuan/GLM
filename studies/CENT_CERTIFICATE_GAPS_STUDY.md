@@ -1,12 +1,12 @@
-# cent compiler certificate gaps — what the square-root certificate lacks, declared before measurement
+# cent compiler certificate gaps — what the square-root certificate lacks, measured read only
 
 ## Tier 0 — the coarse read
 
 **Question.** What do the two gaps on the square-root formula's `cent_compiler_v12` certificate mean, and can the package explain and locate them exactly without editing the supplied compiler or running the owner-side Lean build?
 
-**Verdict.** Not yet measured; pre-registered.
+**Verdict.** Measured exactly and read only: the two gaps are located and explained, the square-root certificate stays partial, the supplied compiler is unchanged, and all six marks K1–K6 are met.
 
-**Deciding figure.** Pre-registered before any module of the round exists; the exact figures follow in §8.
+**Deciding figure.** Five declared formulas compile; four have clean check lists and `velocity = (2 * energy / mass)^(1/2)` is partial with failed checks `validated transfer handoff` and `stage boundary contracts`. On that formula the three stages are `scale` (gap), `div` (pass, 3/3 fixed vectors, `log-domain-arithmetic`) and `sqrt` (gap); of two boundaries, 0 are compatible, 2 unresolved and 0 incompatible. Direct transfer validation passes `div` 3/3 and `sqrt` 3/3 via `log-domain-sqrt`, while `scale` is refused as an unknown operation contract. The supplied item is unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`.
 
 **Recomputed by.** `glm_universal.reasoning.cent_certificate_gaps.report`
 
@@ -15,6 +15,8 @@
 ---
 
 *Created 20 December 2026 by the intake round of Phase 416 (directives D13 and D22): the pre-registration of the one open compiler question left by `cent_compiler_v12` in `CENT_OPEN_PARTS_STUDY.md` §6, written before any module of this round exists.*
+
+*Last altered 20 December 2026 (Phase 416: the result, the tables, the checks, the boundaries and the marks K1–K6 are recorded in §8).*
 
 ## 0. What this document is
 
@@ -93,4 +95,77 @@ No Lean file is written this round. The supplied item's existing Lean obligation
 
 ## 8. The result
 
-The result is recorded after the measurement and checks run. All six marks K1–K6 are declared in §3; §8 reports what works, what fails and what remains open.
+**Verdict.** Measured exactly and read only: the two gaps are located and explained; the square-root certificate stays partial and the supplied compiler is unchanged. **All six marks K1–K6 are met.**
+
+### 8.1 The census (K1)
+
+The five declared formulas of `physical_compiler.FORMULAS` compile through `cent_bridge.compile_formula`. A certificate is called clean when every check in its check list has status `pass`, as `physical_compiler` does; the raw certificate note on all five is the declared proposal boundary, not a failed check.
+
+| Formula | certificate check list | Failed checks | Transfer status |
+|---|---|---|---|
+| `velocity = (2 * energy / mass)^(1/2)` | partial | `validated transfer handoff`, `stage boundary contracts` | `partial` |
+| `y = sqrt(5)` | clean | none | no transfer record |
+| `force = mass * acceleration` | clean | none | `pass` |
+| `pressure = force / area` | clean | none | `pass` |
+| `resistance = voltage / current` | clean | none | `pass` |
+
+Four are clean and one is partial. The partial formula and its two failed checks are exactly the pre-registered ones.
+
+### 8.2 The stages and boundaries (K2)
+
+| Stage | Primitive | Status | Fixed vectors | Mechanism or reason |
+|---|---|---|---|---|
+| 1 | `scale` | gap | 0/0 | `no declared log-domain transfer adapter for primitive 'scale'` |
+| 2 | `div` | pass | 3/3 | `log-domain-arithmetic` |
+| 3 | `sqrt` | gap | 0/0 | `no declared log-domain transfer adapter for primitive 'sqrt'` |
+
+The transfer status is `partial` with reason `1/3 stage(s) have validated handoffs; composition is not certified` and metrics `stages = 3`, `passed = 1`.
+
+| Boundary | Wire | Status | Reason | Checks |
+|---|---|---|---|---|
+| 1 -> 2 | `_scale1` | unresolved | `no declared stage interface for scale` | topology true; operation_contracts, domain_compatible, interface_compatible false |
+| 2 -> 3 | `_div2` | unresolved | `no declared stage interface for sqrt` | topology true; operation_contracts, domain_compatible, interface_compatible false |
+
+Boundary metrics: 2 total, 0 compatible, 2 unresolved, 0 incompatible. Neither boundary is `incompatible`, and the reason names a missing stage interface, not a domain disagreement. `composition.validated` is false.
+
+### 8.3 The direct transfer probes (K3)
+
+| Probe | Status | Result | Mechanism | Reason |
+|---|---|---|---|---|
+| `div` | pass | 3/3 | `log-domain-arithmetic` | none |
+| `sqrt` (no mechanism named) | pass | 3/3 | `log-domain-sqrt` | none |
+| `sqrt` (`log-domain-sqrt` named) | pass | 3/3 | `log-domain-sqrt` | none |
+| `scale` | refused | 0/0 | none | `transfer: "unknown operation contract 'scale'; known: difference, div, exp, log, mult, quantized_carry, reciprocal, sign, sqrt, sum"` |
+
+The compiler's own validator shows three different facts behind the two generic gap names.
+
+### 8.4 The root cause (K4)
+
+* **`sqrt` has a working adapter that the compile certificate does not wire.** Its direct `cent transfer sqrt --validate` passes 3 of 3 fixed vectors through `log-domain-sqrt`, but the compile stage has no operation or stage interface (`unmapped_compile_stages = [scale, sqrt]`).
+* **`scale` has no operation contract at all.** Its transfer request is refused by the compiler's own contract lookup; there is no adapter to wire.
+* **Both boundaries are unresolved, not domain mismatches.** With `scale` and `sqrt` lacking declared stage interfaces, the composition reports 2 unresolved, 0 compatible and 0 incompatible, and `composition.validated` is false.
+* **The certificate stays partial.** No clean certificate is claimed for the square-root formula; a clean one needs a compiler-side change that this round does not make. The clean control `force = mass * acceleration` has no failed check and transfer status `pass`; an unknown symbol and an empty formula are refused.
+
+### 8.5 Delivery and checks (K5)
+
+* `reasoning/cent_certificate_gaps.py` reports marks K1–K4 before the figures, has no float site, and caches its exact report.
+* `tool compile gaps` with three English routes (`show the compile gaps`, `why is the compile certificate partial`, `what are the compiler certificate gaps`) answers through the toolbox; `tools compile-gaps` prints the marks first and accepts `--json`.
+* `tests/test_cent_certificate_gaps.py`: 9 passed in 6.70 s.
+* Focused old-frame check `tests/test_hidden_memory.py -k TheBenchmarkInWords`: 6 passed in 1.36 s; `tools hidden-memory --verify-only --json` reports 8/8 checks passed and declared set counts 6 correct, 2 correct refusals, 0 wrong, with the longer-walk refusal naming `tool hidden memory longer`.
+
+### 8.6 Integrity and boundaries (K6)
+
+* Supplied item snapshot before and after the probes: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14a000c317bfef30bcb64f564692c22f13f7b706c294690e3414d2` (recorded in the report; files and bytes match before and after). No supplied byte was edited, no file was created there, and the compiler subprocess runs with `PYTHONDONTWRITEBYTECODE=1`.
+* No held check ran, no stored measurement was retaken, no Lean file was written and no Lean verification is claimed.
+* The item stays at *lean_written*; its owner-side `scripts/rebuild_lean.sh` and `confirm-build cent_compiler_v12` remain open, as does a compiler-side change that would give `scale` a contract and wire `sqrt` into the compile certificate.
+
+| Mark | Result | Evidence |
+|---|---|---|
+| K1 | met | 5 compiled, 4 clean, 1 partial, two named failed checks |
+| K2 | met | 3 stages (scale, div, sqrt), 1 pass 3/3; 2 boundaries, 2 unresolved |
+| K3 | met | div 3/3; sqrt 3/3 via `log-domain-sqrt`; scale refused |
+| K4 | met | root cause stated; clean control; certificate stays partial |
+| K5 | met | 9 focused tests pass; tool, routes and CLI answer; no float site |
+| K6 | met | supplied snapshot unchanged; no held check; record updated; stage stays `lean_written` |
+
+**Still open.** The compiler-side change (a `scale` operation contract and wiring the passing `log-domain-sqrt` adapter and stage interfaces into the compile transfer map), and the owner's Lean build and `confirm-build cent_compiler_v12` step.

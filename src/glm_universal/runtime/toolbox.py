@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 416: `tool compile gaps` answers why the
+ cent compile certificate is partial on the square-root formula -- the stage
+ and boundary counts, the compiler's own transfer probes for div, sqrt and
+ scale, and the root cause -- from `reasoning/cent_certificate_gaps.py`, with
+ an English route; marks K1-K4 in `studies/CENT_CERTIFICATE_GAPS_STUDY.md`.
 Last altered 20 December 2026 (Phase 412: `tool lattice studies` answers from
  `reasoning/lattice_studies_audit.py` -- the lattice-studies package read
  exactly (598 files, 598-file census, archive copies, rebuilt GLM substrate
@@ -1763,6 +1768,30 @@ def _compile(arg: str) -> ToolResult:
          "netlist_elements": answer["netlist"]["elements"],
          "certificate": answer["certificate"]["status"],
          "gaps": list(gaps)})
+
+
+def _compile_gaps(arg: str) -> ToolResult:
+    """``tool compile gaps`` -- why the cent compile certificate is partial.
+
+    Reads the exact five-formula certificate census, the square-root formula's
+    stage and boundary audit, and the compiler's own transfer validation for
+    ``div``, ``sqrt`` and ``scale``.  Marks K1-K4 are declared before the
+    figures; the supplied compiler stays unchanged and its certificate stays
+    partial.
+    """
+    del arg
+    from ..reasoning import cent_certificate_gaps as gaps
+    try:
+        report = gaps.report()
+    except gaps.CompilerGapRefusal as refusal:
+        return ToolResult(False, f"refused: {refusal}")
+    counts = report["marks"]
+    prefix = (f"compile gaps: marks {len(counts['met'])}/{counts['marks']} met"
+              + (f", missed {', '.join(counts['missed'])}"
+                 if counts["missed"] else ""))
+    text = prefix + ". " + " ".join(gaps.summary_lines())
+    figures = dict(report)
+    return ToolResult(not counts["missed"], text, figures)
 
 
 def _inspect(arg: str) -> ToolResult:
@@ -5134,6 +5163,12 @@ TOOLS: Tuple[Tool, ...] = (
          "fidelity layers, a SPICE netlist and the certificate's checks and gaps",
          "derive", (), "studies/CENT_COMPILER_STUDY.md", _compile,
          takes="a relation, as 'velocity = (2 * energy / mass)^(1/2)'"),
+    Tool("compile gaps", "reasoning.cent_certificate_gaps", "why the cent "
+         "compile certificate is partial on the square-root formula: the "
+         "five-formula census, the stage and boundary audit, and the "
+         "compiler's own transfer validation for div, sqrt and scale",
+         "derive", (), "studies/CENT_CERTIFICATE_GAPS_STUDY.md",
+         _compile_gaps, takes="nothing"),
     Tool("inspect", "reasoning.substrate_inspection", "the GLM looking at its "
          "own substrate: a register row's carrier, kind index, decode verdict, "
          "exact squared length, nearest three rows and the operations that "
@@ -5629,6 +5664,13 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:run|solve|give|show) (?:the )?(?:coupled )?packing step "
      r"(?:for |on )?(?:the )?(?:n\s*=?\s*)?(\d+)(?: grid)?",
      "tool simplex packing {1}"),
+    # 20 December 2026 (Phase 416): why the compile certificate is partial.
+    (r"(?:show |read |give me |run )?(?:the )?compile(?:r)? (?:certificate )?"
+     r"gaps(?: audit)?", "tool compile gaps"),
+    (r"why is (?:the )?compile(?:r)? certificate partial",
+     "tool compile gaps"),
+    (r"what (?:are|does) (?:the )?(?:compiler|compile) certificate gaps(?: "
+     r"mean)?", "tool compile gaps"),
     (r"compile (?:the )?(?:formula |relation )?(.+)", "tool compile {1}"),
     (r"inspect (?:the )?row (\w+) in (?:the )?(\w+) register",
      "tool inspect {1} in {2}"),

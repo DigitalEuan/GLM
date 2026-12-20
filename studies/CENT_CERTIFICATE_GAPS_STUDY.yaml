@@ -6,8 +6,15 @@
 # are kept as written; a derived field listed in hand_fields is kept too.
 # Last altered 20 December 2026 (study_manifest --sync).
 
+Measured exactly and read only: the two gaps are located and explained, the square-root certificate stays
+  partial, the supplied compiler is unchanged, and all six marks K1–K6 are met.
 controls: []
-deciding_figure: Pre-registered before any module of the round exists; the exact figures follow in §8.
+deciding_figure: 'Five declared formulas compile; four have clean check lists and `velocity = (2 * energy
+  / mass)^(1/2)` is partial with failed checks `validated transfer handoff` and `stage boundary contracts`.
+  On that formula the three stages are `scale` (gap), `div` (pass, 3/3 fixed vectors, `log-domain-arithmetic`)
+  and `sqrt` (gap); of two boundaries, 0 are compatible, 2 unresolved and 0 incompatible. Direct transfer
+  validation passes `div` 3/3 and `sqrt` 3/3 via `log-domain-sqrt`, while `scale` is refused as an unknown
+  operation contract. The supplied item is unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`.'
 directives:
 - D13
 - D22
@@ -16,17 +23,19 @@ faculty: unknown
 file_refs:
   code:
   - cent_bridge.py
+  - reasoning/cent_certificate_gaps.py
   - reasoning/physical_compiler.py
   - runtime/toolbox.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/cent_certificate_gaps.py
-  - tests/test_cent_certificate_gaps.py
+  missing: []
   prose: CENT_CERTIFICATE_GAPS_STUDY.md
-  test: []
+  test:
+  - test_cent_certificate_gaps.py
+  - test_connected_machine.py
+  - test_hidden_memory.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -47,14 +56,20 @@ marks:
   - K4
   - K5
   - K6
-  met: []
+  met:
+  - K1
+  - K2
+  - K3
+  - K4
+  - K5
+  - K6
   missed: []
 perturbations: []
 phase: 0
 predecessors: []
-question: What do the two gaps on the square-root formula's `cent_compiler_v12` certificate mean,
-  and can the package explain and locate them exactly without editing the supplied compiler or running
-  the owner-side Lean build?
+question: What do the two gaps on the square-root formula's `cent_compiler_v12` certificate mean, and
+  can the package explain and locate them exactly without editing the supplied compiler or running the
+  owner-side Lean build?
 recomputed_by: '`glm_universal.reasoning.cent_certificate_gaps.report`'
 related: []
 reversibility:
@@ -81,10 +96,11 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
-title: cent compiler certificate gaps — what the square-root certificate lacks, declared before measurement
-verdict: Not yet measured; pre-registered.
+title: cent compiler certificate gaps — what the square-root certificate lacks, measured read only
+verdict: 'Measured exactly and read only: the two gaps are located and explained, the square-root certificate
+  stays partial, the supplied compiler is unchanged, and all six marks K1–K6 are met.'
 wobble_deps: []

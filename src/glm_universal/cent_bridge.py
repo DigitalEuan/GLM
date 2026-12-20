@@ -1,5 +1,9 @@
 """The cent transfer compiler, as the GLM's source of proposals.
 
+*Last altered 20 December 2026 (Phase 416: adds ``transfer_validate`` for the
+compiler's own single-operation transfer validation and disables bytecode in
+its subprocesses).*
+
 *Created 14 November 2026 (platform round, cent compiler round 1).*
 
 The compiler is a supplied system filed at ``source_material/ToDo/cent_compiler_v12``
@@ -24,6 +28,7 @@ Usage::
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -71,6 +76,8 @@ def _run(command: Sequence[str], *, timeout: int) -> Dict[str, Any]:
     folder = _require()
     argv: List[str] = [sys.executable, str(folder / CENT_LAUNCHER), *command, "--json"]
     try:
+        env = dict(os.environ)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
         completed = subprocess.run(
             argv,
             cwd=str(folder),
@@ -78,6 +85,7 @@ def _run(command: Sequence[str], *, timeout: int) -> Dict[str, Any]:
             text=True,
             timeout=timeout,
             check=False,
+            env=env,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise CentError(f"cent {' '.join(command)} could not be run: {exc}") from exc
@@ -153,6 +161,22 @@ def compile_formula(formula: str, *, top: int = 6,
         raise CentError(f"cent compile refused {formula!r}: "
                         f"{payload.get('error') or payload.get('notes') or 'no reason given'}")
     return payload
+
+
+def transfer_validate(operation: str, *, target: str = "glm-reference",
+                      mechanism: Optional[str] = None,
+                      timeout: int = 180) -> Dict[str, Any]:
+    """Run the compiler's own single-operation transfer validation.
+
+    Returns its ``cent-transfer-validation/1`` payload: the fixed vectors,
+    checks, metrics and ``cent-transfer-certificate/1`` block.  A refused
+    operation raises :class:`CentError` with the compiler's own reason.
+    """
+    command = ["transfer", operation, "--target", target]
+    if mechanism:
+        command += ["--mechanism", mechanism]
+    command.append("--validate")
+    return _run(command, timeout=timeout)
 
 
 def originate(*, search: str = "analogies", timeout: int = 180) -> Dict[str, Any]:

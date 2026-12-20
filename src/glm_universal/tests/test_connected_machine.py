@@ -276,6 +276,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 20 December 2026 (Phase 414): the hidden
                                    # memory longer-walk and second-order follow-up.
                                    "hidden_memory_longer",
+                                   # 20 December 2026 (Phase 416): the cent
+                                   # compiler certificate-gap audit.
+                                   "cent_certificate_gaps",
                                    # 18 December 2026 (Phase 336): the P7 split.
                                    "sparse_chemistry_p7"})
 

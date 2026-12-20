@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 416: ``tools compile-gaps`` reads why
+ the cent compile certificate is partial on the square-root formula -- the
+ five-formula census, stage and boundary audit, and the compiler's own direct
+ transfer probes -- with marks K1-K4 first).
 *Last altered 20 December 2026 (Phase 414: ``tools hidden-memory-longer``
  reads the hidden-memory benchmark on WALK = 5 and WALK = 6 and the 14-bit
  second-order register at WALK = 4, with exact fractions, the Markov control
@@ -5151,6 +5155,34 @@ def _hidden_memory_longer(args) -> int:
 
 
 # ---------------------------------------------------------------------------
+#  the cent compiler certificate gaps
+# ---------------------------------------------------------------------------
+
+def _compile_gaps(args) -> int:
+    """Why the cent compile certificate is partial on the square-root formula."""
+    from .reasoning import cent_certificate_gaps as gaps
+    report = gaps.report()
+    got = gaps.marks()
+    counts = report["marks"]
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "figures": report}, indent=1, sort_keys=True,
+                         default=str))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    for line in gaps.summary_lines():
+        print(f"  {line}")
+    print(f"  marks met            {len(counts['met'])}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
 #  the ghost census
 # ---------------------------------------------------------------------------
 
@@ -9542,6 +9574,14 @@ def _parser() -> argparse.ArgumentParser:
              "14-bit second-order register at WALK = 4")
     longer_line.add_argument("--json", action="store_true")
     longer_line.set_defaults(handler=_hidden_memory_longer)
+
+    gaps_line = sub.add_parser(
+        "compile-gaps",
+        help="why the cent compile certificate is partial on the square-root "
+             "formula: stages, boundaries and the compiler's own transfer "
+             "probes")
+    gaps_line.add_argument("--json", action="store_true")
+    gaps_line.set_defaults(handler=_compile_gaps)
 
     ghost_line = sub.add_parser(
         "ghost-census",
