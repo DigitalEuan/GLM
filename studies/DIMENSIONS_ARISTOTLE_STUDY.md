@@ -187,8 +187,12 @@ it at all. Neither is a reading, and the census counts both.
 | `design-track/` | 23 files: 6 CSV, 5 JSON, 4 text, 4 Python | named |
 | `explorations/` | 4 files: 2 text, 1 Python, 1 C | unread |
 | `lattice_studies/` | 598 files: 197 JSON, 115 Python, 63 TeX, 59 logs | unread |
-| `phantom-hunt-certrep/` | 26 files: 8 Python, 6 JSON, 6 logs | unread |
+| `phantom-hunt-certrep/` | 26 files: 8 Python, 6 JSON, 6 logs | taken |
 | `sortie3-package/` | 74 files: 29 JSON, 14 Python, 12 TeX | unread |
 | `sortie6-package/` | 36 files: 12 TeX, 9 Python, 5 JSON | unread |
+
+`phantom-hunt-certrep/` is taken on 20 December 2026 (Phase 406) in [`DIMENSIONS_CERTIFICATE_STUDY.md`](DIMENSIONS_CERTIFICATE_STUDY.md): all 26 files are classified (24 of the manifest's 25 entries match sha256 and size, and `report/report.pdf` is listed but absent), the folder's exact engine is rebuilt in `Fraction` and reproduces its 12 Gate 0 and Gate D self-tests, all five stored rational Cohn-Elkies certificates (d=1,2,3,4,8) are verified exactly (Laguerre identity, exact double roots, half-line signs, bound square, 40-digit decimal), the parity law holds with odd degrees 17,13,11,11,11, the E8 shells match 240 sigma_3(n) and the stored log, four perturbations are refused, the folder's opposite-sign dual helper refuses all five, and the exact tripwire clears the achieved densities; the float LP search, the 40-digit Poisson check, the d=23 smoke certificate and the d=24 no-cert row are not taken.
+
+*Last altered 20 December 2026 (Phase 406: folder `phantom-hunt-certrep/` moved from `unread` to `taken` in `DIMENSIONS_CERTIFICATE_STUDY.md`).*
 
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

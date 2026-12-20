@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 406: ``tools cohn-elkies`` reads the
+phantom-hunt folder's five stored rational Cohn-Elkies certificates, the parity
+law, the E8 shells and the controls, marks M1-M6 first).*
+
 *Last altered 20 December 2026 (Phase 405: ``tools hodge-audit`` reads the
 Hodge folder's finite claims on the tree's Golay code, marks M1-M6 first).*
 
@@ -5131,6 +5135,37 @@ def _hodge_audit(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _cohn_elkies(args) -> int:
+    """The phantom-hunt folder's five stored rational certificates, marks first."""
+    from .reasoning import cohn_elkies as ce
+    report = ce.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}" if marks["missed"] else ""))
+    print()
+    for d in report["dims"]:
+        c = report["certificates"][d]
+        print(f"  d={d}  m={c['m']}  beta={c['beta']}  "
+              f"bound <= {c['bound_decimal_40']}  verified {c['ok']}")
+    e8 = report["e8"]
+    print(f"  parity           all odd {report['parity']['all_odd']}, "
+          f"lc identity {report['parity']['identity_all']}")
+    print(f"  E8 shells        {e8['shells']} match 240 sigma_3(n) "
+          f"{e8['match']} and the stored log {e8['log_match']}")
+    controls = report["controls"]
+    print(f"  controls         four perturbations refused "
+          f"{controls['perturbations_refused']}, synthetic good/bad "
+          f"{controls['synthetic_ok']}, folder opposite-sign helper refuses "
+          f"all five {controls['folder_dual_helper_refuses']}")
+    print(f"  tripwire         every bound square above the achieved density "
+          f"square {all(report['tripwire'].values())}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _ghost_census(args) -> int:
     """The NOISE=0 census on the MOG, with its marks printed first.
 
@@ -9026,6 +9061,15 @@ def _parser() -> argparse.ArgumentParser:
              "alignment, ladder and codeword energy")
     hodge_line.add_argument("--json", action="store_true")
     hodge_line.set_defaults(handler=_hodge_audit)
+
+    cohn_line = sub.add_parser(
+        "cohn-elkies",
+        help="the phantom-hunt folder's five stored rational Cohn-Elkies "
+             "certificates verified exactly: the Laguerre identity, double "
+             "roots and half-line signs, bound squares and 40-digit decimals, "
+             "the parity law, the E8 shells and the controls (about 3.5 s)")
+    cohn_line.add_argument("--json", action="store_true")
+    cohn_line.set_defaults(handler=_cohn_elkies)
 
     lexicon_line = sub.add_parser(
         "ubp-lexicon",

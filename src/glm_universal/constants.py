@@ -163,6 +163,7 @@ __all__ = [
     "SOURCE_MATERIAL_DIR",
     "SOURCE_TODO_DIR",
     "SOURCE_DONE_DIR",
+    "PHANTOM_HUNT_ITEM",
     "INTAKE_LEDGER",
     "INTAKE_NEVER_RUN",
     "IDLE_PARTS",
@@ -523,6 +524,12 @@ INTAKE_LEDGER: Path = SOURCE_MATERIAL_DIR / "INTAKE.yaml"
 #: (Added 9 December 2026, the formula-wheel round.)
 FORMULA_WHEEL_CANDIDATES: Path = (
     SOURCE_TODO_DIR / "formula_wheel" / "glm_smith_matching_candidates.csv")
+
+#: The phantom-hunt certificate folder of the supplied `dimensions_aristotle`
+#: item (Phase 406): five stored rational Cohn-Elkies certificates, the gate
+#: logs and the E8 shell log.  Resolved through :func:`source_material_item` so
+#: the path follows the item when it moves to `done`.
+PHANTOM_HUNT_ITEM: str = "dimensions_aristotle/phantom-hunt-certrep"
 
 #: The stored report of the three scored sets (`BUILD_ORDER.md` #3, Phase 276):
 #: written by `evaluation.scored_sets --store`, read by

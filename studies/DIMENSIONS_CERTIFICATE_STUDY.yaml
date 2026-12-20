@@ -7,7 +7,12 @@
 # Last altered 20 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: Not measured yet; the eight marks H1–H8 below fix it before any code of the round.
+deciding_figure: 'All eight marks H1–H8 met: the five exact certificates have degrees `m = 17, 13, 11,
+  11, 11` (all odd) and certified centre-density bounds `0.5501129521326115233398278170814521677134` (d=1),
+  `0.3821517438090745659917209029358726516348` (d=2), `0.3919833655673979424974101393282220744057` (d=3),
+  `0.3370334763120019185151419314286347820836` (d=4) and `0.2713377734826903633082345310882526974884`
+  (d=8); the E8 shell counts are `240, 2160, 6720, 17520, 30240, 60480` at squared norm 2..12; the audit
+  marks M1–M6 are met 6/6.'
 directives:
 - D13
 - D22
@@ -15,16 +20,18 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - constants.py
+  - reasoning/cohn_elkies.py
   - runtime/toolbox.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/cohn_elkies.py
-  - tests/test_cohn_elkies.py
+  missing: []
   prose: DIMENSIONS_CERTIFICATE_STUDY.md
-  test: []
+  test:
+  - test_cohn_elkies.py
+  - test_idle_parts.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -47,7 +54,15 @@ marks:
   - H6
   - H7
   - H8
-  met: []
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
+  - H7
+  - H8
   missed: []
 perturbations: []
 phase: 0
@@ -82,11 +97,18 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: The phantom-hunt certificate folder — exact rational Cohn–Elkies certificates and the E8 shells
-verdict: 'Not measured yet: the folder is read and its claims are declared below; no module or tool of
-  this round exists, and §8 is written after the measurement.'
+verdict: 'Yes, as an exact verifier. All five stored rational certificates (`d = 1, 2, 3, 4, 8`) satisfy
+  every condition exactly when re-checked in `Fraction`: the Laguerre identity, `U(0) = 1`, the exact
+  double root at `T_p` with `G > 0` beyond it, the exact double zeros at the `omegas` with `W > 0` beyond
+  `0`, the bound square `beta^d / V(0)^2`, the 40-digit decimal within half a unit in the last place,
+  and the parity law with odd degree. The E8 shell counts by direct enumeration match `240 sigma_3(n)`
+  and the stored log. Four perturbations of a certificate are refused, the folder''s own unused opposite-sign
+  dual helper refuses all five, and every exact bound square clears the achieved density. The float LP
+  search, the 40-digit Poisson check, the d=23 smoke certificate and the d=24 no-cert row are refused
+  or left open.'
 wobble_deps: []

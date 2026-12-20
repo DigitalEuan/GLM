@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 406: `tool cohn elkies` answers from
+ `reasoning/cohn_elkies.py` -- the phantom-hunt certificate folder's five
+ stored rational Cohn-Elkies certificates verified exactly (Laguerre identity,
+ double roots, half-line positivity, bound square, 40-digit decimal), the
+ parity law, the E8 shell counts and the controls -- with English routes;
+ marks M1-M6 for H2-H7 in `studies/DIMENSIONS_CERTIFICATE_STUDY.md`.
 Last altered 20 December 2026 (Phase 405: `tool hodge audit` answers from
  `substrate/ghost_census.py` -- the Hodge folder's finite claims audited
  exactly on the tree's Golay code: the intersection ring and octad pairs, the
@@ -3557,6 +3563,74 @@ def _hodge_audit(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _cohn_elkies(arg: str) -> ToolResult:
+    """``tool cohn elkies [dimension]`` -- the phantom-hunt certificates, marks first.
+
+    Reads the five stored rational certificates of the supplied folder
+    read-only and verifies them exactly: the Laguerre identity, the exact double
+    roots and half-line signs, the bound square and its 40-digit decimal, the
+    parity law, the E8 shells and the controls.  About 3.5 s.
+    """
+    from ..reasoning import cohn_elkies as ce
+    report = ce.audit()
+    marks = report["marks"]
+    want = arg.strip()
+    if want:
+        try:
+            d = int(want)
+        except ValueError:
+            return ToolResult(False, f"cohn elkies: refused; '{want}' is not a "
+                                     "certified dimension (1, 2, 3, 4, 8)")
+        if d not in report["dims"]:
+            return ToolResult(False, f"cohn elkies: refused; dimension {d} has "
+                                     "no stored certificate (1, 2, 3, 4, 8)")
+        c = report["certificates"][d]
+        text = (
+            f"cohn elkies: dimension {d}: certificate "
+            f"{'verified' if c['ok'] else 'FAILED'}; degree m={c['m']}; "
+            f"beta={c['beta']}; T_p={c['T_p']}; omega={', '.join(c['omegas'])}; "
+            f"bound centre density <= {c['bound_decimal_40']} (40-digit exact "
+            f"decimal); marks {marks['met_count']}/{marks['count']} met"
+        )
+        figures = {
+            "marks met": f"{marks['met_count']}/{marks['count']}",
+            "dimension": d,
+            "degree": c["m"],
+            "bound": c["bound_decimal_40"],
+            "verified": c["ok"],
+        }
+        return ToolResult(bool(c["ok"]), text, figures)
+    bounds = "; ".join(
+        f"d={d} {report['certificates'][d]['bound_decimal_40']}"
+        for d in report["dims"])
+    e8_ok = report["e8"]["match"] and report["e8"]["log_match"]
+    trip = all(report["tripwire"].values())
+    text = (
+        f"cohn elkies: marks {marks['met_count']}/{marks['count']} met; five "
+        f"stored rational certificates verified exactly (d=1,2,3,4,8); "
+        f"degrees {report['degrees']} all odd, leading-coefficient identity "
+        f"lc(V)=(-1)^m lc(U): {report['parity']['identity_all']}; exact "
+        f"bounds: {bounds}; E8 shells {report['e8']['shells']} match 240 "
+        f"sigma_3(n) and the stored gateC log: {e8_ok}; controls: four "
+        f"perturbations refused {report['controls']['perturbations_refused']}, "
+        f"synthetic good/bad {report['controls']['synthetic_ok']}, folder "
+        f"opposite-sign dual helper refuses all five "
+        f"{report['controls']['folder_dual_helper_refuses']}; exact tripwire "
+        f"above achieved: {trip}"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "degrees": dict(report["degrees"]),
+        "all certified": all(report["certificates"][d]["ok"]
+                             for d in report["dims"]),
+        "E8 shell match": e8_ok,
+        "controls refused": report["controls"]["perturbations_refused"],
+        "tripwire": trip,
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _ghost_census(arg: str) -> ToolResult:
     """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
 
@@ -4304,6 +4378,13 @@ TOOLS: Tuple[Tool, ...] = (
          "truncation controls, and zero-energy codewords", "address", (),
          "studies/CATENARY_HODGE_STUDY.md", _hodge_audit,
          takes="nothing: the audit is read on the tree's own Golay code"),
+    Tool("cohn elkies", "reasoning.cohn_elkies", "the phantom-hunt "
+         "certificate folder's five stored rational Cohn-Elkies certificates "
+         "verified exactly, marks first: the Laguerre identity, the exact "
+         "double roots and half-line signs, the bound squares and 40-digit "
+         "decimals, the parity law, the E8 shells and the controls", "derive",
+         (), "studies/DIMENSIONS_CERTIFICATE_STUDY.md", _cohn_elkies,
+         takes="a dimension in {1,2,3,4,8}, or nothing for the whole audit"),
     Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
          "bases folded as one exact table, marks first: 1,838 entries, "
          "1,792 ids, and the grade's rank agreement against popcount",
@@ -4602,6 +4683,12 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?:golay code|hexacode))?", "tool macwilliams"),
     (r"(?:what is |what's |read |show |give me |run )?(?:the )?hodge audit"
      r"(?: of (?:the )?golay code)?", "tool hodge audit"),
+    # 20 December 2026 (Phase 406): the phantom-hunt exact certificates.
+    (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
+     r"(?:bound |certificate )?(?:of |in |for )?dimension (\d+)",
+     "tool cohn elkies {1}"),
+    (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
+     r"(?:certificates?|bounds?|audit)", "tool cohn elkies"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
      "tool ubp lexicon"),
     (r"(?:what is |what are |what's |read |show |give me )?(?:the )?lean "

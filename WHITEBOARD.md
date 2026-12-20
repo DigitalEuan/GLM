@@ -1,13 +1,21 @@
 # Whiteboard — the round in progress
 
 
-## No round in flight — the Lean lane decision for `catenary_hodge_package` (20 December 2026, Phase 406 pre-step)
+## No round in flight — the phantom-hunt certificate folder of `dimensions_aristotle` (20 December 2026, Phase 406)
 
-**The line.** Take the Lean lane decision for `catenary_hodge_package` (`lean-defer` or `confirm-build`), then move on to the next `source_material/ToDo` item that needs investigation.
+**The line.** Take the Lean lane decision for `catenary_hodge_package` (`lean-defer` or `confirm-build`), then read folder `phantom-hunt-certrep/` of the next `source_material/ToDo` item that needs investigation, `dimensions_aristotle`, exactly.
 
-**The decision taken.** `intake lean-defer catenary_hodge_package` recorded `lean_deferred` on 20 December 2026. `confirm-build` is not available: Lean is not installed in this workspace and `scripts/logs/lean_build_evidence.json` does not exist, so the four files `GhostColumn`, `GhostCensusCount`, `GhostAlignment` and `GhostDistance` stay the owner's build; `confirm-build` closes the deferral when the record arrives. `intake check` reports 0 errors and names the deferral as a note. `CATENARY_HODGE_STUDY.md` §8, `CATENARY_HODGE_PACKAGE_STUDY.md`, `STATUS.md` and the `catenary_hodge_package` record now say so. The item stays at *tested*; no held check ran and no Lean verification is claimed.
+**Declared before code.** `studies/DIMENSIONS_CERTIFICATE_STUDY.md` §1–§4 fixes the folder read, the eight marks H1–H8, the controls and the questions before any module of the round.
 
-**Up next.** Phase 406: read folder `phantom-hunt-certrep/` of `dimensions_aristotle` (26 files: 8 Python, 5 certificate JSON, `gate_verdicts.json`, 6 logs, `comparison_table.csv`, `MANIFEST.txt`, 2 markdown, 1 TeX, 1 `.DS_Store`) exactly, pre-registered as `DIMENSIONS_CERTIFICATE_STUDY`.
+**The Lean lane decision.** `intake lean-defer catenary_hodge_package` recorded `lean_deferred` on 20 December 2026. `confirm-build` is not available: Lean is not installed in this workspace and `scripts/logs/lean_build_evidence.json` does not exist, so the four files `GhostColumn`, `GhostCensusCount`, `GhostAlignment` and `GhostDistance` stay the owner's build; `confirm-build` closes the deferral when the record arrives. `intake check` reports 0 errors and names the deferral as a note.
+
+**What was built.** `reasoning/cohn_elkies.py` rebuilds the exact rational engine (polynomial ring over `Fraction`, Laguerre basis, square-free Sturm chain, multiplicity audit, half-line certifiers), verifies the five stored rational Cohn–Elkies certificates (d=1,2,3,4,8) read-only, checks the parity identity, enumerates the E8 shells, runs four perturbations and a synthetic good/bad control, and records that the folder's unused `ph_core.certify_dual_halfline` has the opposite sign to the actual `V >= 0` certifier. `constants.py` adds `PHANTOM_HUNT_ITEM`; `runtime/toolbox.py` adds `tool cohn elkies` with two English routes; `tools.py` adds `tools cohn-elkies`; `tests/test_cohn_elkies.py` adds 13 tests.
+
+**Seen.** Marks M1–M6 met 6/6: the 12 Gate 0 and Gate D self-tests reproduce; all five certificates pass every check (degrees 17, 13, 11, 11, 11; bounds 0.5501129521326115233398278170814521677134, 0.3821517438090745659917209029358726516348, 0.3919833655673979424974101393282220744057, 0.3370334763120019185151419314286347820836, 0.2713377734826903633082345310882526974884); `lc(V) = (-1)^m lc(U)` holds; E8 shells 240, 2160, 6720, 17520, 30240, 60480 match `240 sigma_3(n)` and the stored log; four perturbations refused, synthetic good accepted and bad refused, the folder's opposite-sign helper refuses all five; every bound square clears the achieved density square. `.venv/bin/python src/GLM.py -q "show the cohn elkies certificates"` answers through `tool cohn elkies` with marks 6/6; `test_cohn_elkies.py` 13 passed in 6.43 s; `test_idle_parts.py` 18 passed in 11.87 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; the supplied folder bytes are untouched (24 of the MANIFEST 25 entries match sha256 and size, `report/report.pdf` is listed but absent); the float LP search, the 40-digit Poisson check, the d=23 smoke certificate and the d=24 no-cert row are not taken; no Lean file was written and no Lean verification is claimed; the item stays at *tested*.
+
+**Up next.** Another unread folder of `dimensions_aristotle` (`Designed-Dimensions_fifth-sortie/`, `Designed-Dimensions_fourth-sortie/`, `explorations/`, `lattice_studies/`, `sortie3-package/`, `sortie6-package/`), then another `source_material/ToDo` item read folder by folder; folder `01/` of `catenary_hodge_package` stays `named`, and `02/`, `hodge/` and `phantom-hunt-certrep/` are `taken`.
 
 ## No round in flight — the Hodge folder of `catenary_hodge_package` (20 December 2026, Phase 405)
 
