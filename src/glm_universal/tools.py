@@ -15,6 +15,11 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 412: ``tools lattice-studies`` reads the
+ lattice-studies package read-only: 598 files and duplicate map, nested
+ archive copies, rebuilt GLM substrate tables, sender tag and soft
+ certificate, static Lean index, design tables and logs, 115-file source
+ scan and five refused perturbations).
 *Last altered 20 December 2026 (Phase 411: ``tools sortie-three`` reads the
  third-sortie package read-only: 74 files and checksums, five sortie-3 modules
  against nine carried files, W2 source claims, 24 exact certificates with the
@@ -5484,6 +5489,108 @@ def _sortie_three(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _lattice_studies(args) -> int:
+    """The lattice-studies package audited exactly, marks first."""
+    from .reasoning import lattice_studies_audit as ls
+    report = ls.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    fig = report["folder"]
+    dup = report["duplicates"]
+    arch = report["archive"]
+    glm = report["glm"]
+    chk = glm["checks"]
+    lean = report["lean"]
+    rep = report["reports_tables"]
+    src = report["source"]
+    pert = report["perturbations"]
+    print(f"  folder            {fig['files']} files, {fig['bytes']} bytes; "
+          f"kinds {fig['kinds']}; top areas {fig['top_areas']}")
+    print(f"  duplicates        {dup['distinct_hashes']} distinct hashes, "
+          f"{dup['duplicate_groups']} groups, "
+          f"{dup['duplicate_extra_files']} extra; group sizes "
+          f"{dup['group_size_counts']}")
+    print(f"  archive           nested packing "
+          f"{arch['packing_total_nested']} files all match "
+          f"{arch['packing_all_match']} (each omits .DS_Store); "
+          f"design-track {arch['design_track']['nested_files']} nested vs "
+          f"{arch['design_track']['top_files']} top; paper "
+          f"{arch['paper']['consolidated_nested']} consolidated + "
+          f"{arch['paper']['supplementary_files']} supplementary; "
+          f"source_material {arch['source_material']['files']} files "
+          f"{arch['source_material']['bytes']} bytes")
+    print(f"  glm_package       {chk['codewords']} codewords, weight "
+          f"enumerator {chk['weight_enumerator']}, leader census "
+          f"{chk['leader_census']}, checksums "
+          f"{chk['leader_checksum']}/{chk['code_checksum']} ok "
+          f"{chk['checksums_ok']}; triggered {chk['triggered_count']}, "
+          f"sextets {chk['sextets_ok']}, partial mirror "
+          f"{chk['partial_mirror_ok']}, octad tags "
+          f"{chk['octad_tags_nonzero']}, triggered tags distinct "
+          f"{chk['triggered_tags_distinct']}; batch bits "
+          f"{chk['batch_bits']}; soft 7-flip {chk['soft_7flip_dist']} "
+          f"hard {chk['soft_7flip_hard_weight']} certified "
+          f"{chk['soft_7flip_certified']}, sharp {chk['soft_sharp_dist']} "
+          f"ok {chk['soft_sharp_ok']}, identity "
+          f"{chk['soft_tetrad_identity_ok']}; stdlib only "
+          f"{glm['source_scan']['stdlib_only']}; tests {glm['test_count']} "
+          f"read not run {glm['tests_read_not_run']}")
+    print(f"  lean static       {lean['lean_files']} files ({lean['glm_files']} "
+          f"GLM plus Main), {lean['total_lines']} lines, theorems/lemmas "
+          f"{lean['theorem_lemma_count']}, defs "
+          f"{lean['declaration_counts']['def']}, native_decide "
+          f"{lean['native_decide_count']}; sorry {lean['sorry_count']}, "
+          f"admit {lean['admit_count']}, axiom "
+          f"{lean['axiom_decl_count']}; layout ok {lean['layout_ok']}; "
+          f"index {lean['theorem_index_names']} names "
+          f"({lean['theorem_index_theorems']} theorem/lemma, "
+          f"{len(lean['theorem_index_non_theorems'])} defs), missing "
+          f"{lean['theorem_index_missing']}; build not run "
+          f"{not lean['lean_build_run']}")
+    csv_ = rep["csv"]
+    js = rep["json"]
+    lg = rep["logs"]
+    print(f"  reports/tables    reports current note "
+          f"{rep['reports']['current_note']}; M24 factor "
+          f"{rep['reports']['m24_factor_ok']}, lines "
+          f"{rep['reports']['m24_lines_ok']}, corrected report "
+          f"{rep['reports']['m24_report_ok']}; CSV claims "
+          f"{csv_['claims']}, cosets {csv_['coset_catalog']}, sextets "
+          f"{csv_['mirror_sextets']}, histogram {csv_['histogram']}; "
+          f"JSON anchors {js['anchors']}, headtohead {js['headtohead']}, "
+          f"mirror {js['mirror']}, ambiguous {js['ambiguous_cosets']} "
+          f"{js['ambiguous_fraction']}, words "
+          f"{js['words_in_mirror_region']}, tetrads "
+          f"{js['tetrads_total']}, orbits {js['num_orbits']}, void checks "
+          f"{js['void_checks']}, group {js['void_group_order']}; HPSKL "
+          f"sum {lg['hpskl']['sum_inner']} ok {lg['hpskl']['ok']}; gated "
+          f"cert-wrong {lg['gated_free']['cert_wrong']} rows "
+          f"{lg['gated_free']['nonzero_cert_wrong_rows']}; relaxations LP "
+          f"{lg['relaxations']['lp_feasible']}/{lg['relaxations']['lp_rows']} "
+          f"feasible, SDP {lg['relaxations']['sdp_optimal']} optimal, "
+          f"{lg['relaxations']['sdp_inaccurate']} inaccurate, "
+          f"{lg['relaxations']['sdp_infeasible']} infeasible")
+    ex = src["experiments"]
+    print(f"  source scan       {src['python_files']} Python files, "
+          f"{src['total_sites']} float/clock/math/random sites "
+          f"{src['totals']}; clean {src['clean_files']}, dirty "
+          f"{src['dirty_files']}; third-party files "
+          f"{src['third_party_file_counts']}; gmpy2 "
+          f"{src['gmpy2_files']}, flint {src['flint_files']}; experiments "
+          f"{ex['files']} files {ex['kinds']}, binaries "
+          f"{len(ex['binaries'])}, README exploratory "
+          f"{ex['readme_exploratory_ok']}")
+    print(f"  perturbations     all five refused {pert['all_refused']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _ghost_census(args) -> int:
     """The NOISE=0 census on the MOG, with its marks printed first.
 
@@ -9429,6 +9536,16 @@ def _parser() -> argparse.ArgumentParser:
              "(about 47 s)")
     s3_line.add_argument("--json", action="store_true")
     s3_line.set_defaults(handler=_sortie_three)
+
+    ls_line = sub.add_parser(
+        "lattice-studies",
+        help="the lattice-studies package audited exactly: 598 files and "
+             "duplicate map, nested archive copies, rebuilt GLM substrate "
+             "tables, sender tag and soft certificate, static Lean index, "
+             "design tables and logs, 115-file source scan and five refused "
+             "perturbations (about 1 s)")
+    ls_line.add_argument("--json", action="store_true")
+    ls_line.set_defaults(handler=_lattice_studies)
 
     s4_line = sub.add_parser(
         "sortie-four",

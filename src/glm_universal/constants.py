@@ -169,6 +169,7 @@ __all__ = [
     "FIFTH_SORTIE_ITEM",
     "SORTIE4_ITEM",
     "SORTIE3_ITEM",
+    "LATTICE_STUDIES_ITEM",
     "INTAKE_LEDGER",
     "INTAKE_NEVER_RUN",
     "IDLE_PARTS",
@@ -567,6 +568,13 @@ SORTIE4_ITEM: str = (
 #: certificates, the 76-row ledger, the frontier table and the carried
 #: study shell.  Resolved through :func:`source_material_item`.
 SORTIE3_ITEM: str = "dimensions_aristotle/sortie3-package"
+
+#: The lattice-studies package of the supplied `dimensions_aristotle` item
+#: (Phase 412): the consolidated GLM substrate record, the reference
+#: implementation, 21 Lean files, five phase reports, 90 experiment files and
+#: a nested archive of the earlier folders.  Resolved through
+#: :func:`source_material_item`.
+LATTICE_STUDIES_ITEM: str = "dimensions_aristotle/lattice_studies"
 
 #: The stored report of the three scored sets (`BUILD_ORDER.md` #3, Phase 276):
 #: written by `evaluation.scored_sets --store`, read by

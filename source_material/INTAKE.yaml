@@ -5364,7 +5364,17 @@ items:
       third-sortie package audit of folder sortie3-package: the 74-file census and full checksums,
       five sortie-3 modules against nine carried files, W2 source claims, 24 exact certificates and
       26 verified ledger bodies with the R_d3_m11 tag collision (best 0.271386 in ledger, file 0.301443),
-      76 ledger rows, 17 frontier rows, stale comparison table, gate logs and five refused perturbations'
+      76 ledger rows, 17 frontier rows, stale comparison table, gate logs and five refused perturbations;
+      and the exact lattice-studies package audit of folder lattice_studies: the 598-file census (11,707,829
+      bytes) with 461 distinct hashes, 84 duplicate groups and 137 extra files, 228 nested packing
+      files all matching the five taken folders (each omits only .DS_Store), paper 198 consolidated
+      + 7 supplementary and design-track 33 vs 23; the glm_package reference objects rebuilt in integers:
+      4096 Golay codewords, leader census 1/24/276/2024/1771, checksums 539488205/35560637, 1771 sextets,
+      partial-mirror labels, 759 octad tags nonzero and 1771 triggered tags distinct, batch bits 3/6/8/11/13,
+      soft radius 8 sharp; static Lean index (22 files, 5453 lines, 280 theorem/lemma, 0 sorry/admit/axiom,
+      115 names with 3 definitions); design CSV/JSON checks, M24 244,823,040, HPSKL and gated-free
+      logs and relaxation rows; 115 Python files with 2765 sites (22 clean, 93 dirty), 90 experiment
+      files; five perturbations refused'
     reaches: '`tool sextet [four coordinates | orbits]` on the answering path, through `reasoning/sextet_atlas`;
       the 2^24 census stays the study''s measurement, not a tool answer; and `tool cohn elkies [dimension]`
       on the answering path through `reasoning/cohn_elkies`, with `tools cohn-elkies` on the command
@@ -5376,7 +5386,8 @@ items:
       [core|certs|ledger|golay|manifest]` on the answering path through `reasoning/sortie4_audit`,
       with `tools sortie-four` on the command line; and `tool sortie three [certs|ledger|tables|source|manifest]`
       on the answering path through `reasoning/sortie3_audit`, with `tools sortie-three` on the command
-      line'
+      line; and `tool lattice studies [glm|lean|reports|source|archive]` on the answering path through
+      `reasoning/lattice_studies_audit`, with `tools lattice-studies` on the command line'
     shows: '`studies/SEXTET_ATLAS_STUDY` §4: all six marks held in 3.5 s -- 1,771 classes, the profile
       on every class, EIO on 10,626 of 10,626, 77 orbits of 23,50 of 50 tetrad queries answered and
       4 of 4 wrong-sized subsets refused; and `DIMENSIONS_CERTIFICATE_STUDY` §8: all eight marks H1-H8
@@ -5415,7 +5426,16 @@ items:
       the R_d3_m11 tag collision (best 0.271386 ledger-only, file 0.301443), 76 ledger rows (26 ok,
       50 failed, 70 tags, time total 4411/5 s, 26 OK tripwires), 17 frontier rows matching, stale
       comparison table, gate smoke 28.515043 OK, carried 60-check report read, and five perturbations
-      refused'
+      refused; and `DIMENSIONS_LATTICE_STUDIES_STUDY` §8: all eight marks H1-H8 met, the audit marks
+      M1-M6 met in 0.95 s -- 598 files (11,707,829 bytes) with 461 distinct hashes, 84 duplicate groups
+      and 137 extra files, 228 nested packing files matching the five earlier taken folders (each
+      omits only .DS_Store), paper 198 consolidated + 7 supplementary and design-track 33 vs 23; 4096
+      Golay codewords with leader census 1/24/276/2024/1771, checksums 539488205/35560637, 1771 sextets,
+      partial labels, 759 octad tags and 1771 triggered tags distinct, soft radius 8 sharp; 22 Lean
+      files with 5,453 lines, 280 theorem/lemma, 0 sorry/admit/axiom, 115 theorem-index names with
+      3 definitions; design 4096 cosets and 1771 sextets, M24 244,823,040, HPSKL sum 196,560, gated
+      cert-wrong 1 at 0-2 dB over all words, 8 LP feasible and 18 SDP rows (2 infeasible); 115 Python
+      files with 2,765 sites (22 clean, 93 dirty), 90 experiment files; five perturbations refused'
   disposition:
     decision: helps
     basis: The 8 December round re-derived the atlas in `tests/test_sextet_atlas.py` (1,771 classes,
@@ -5431,6 +5451,7 @@ items:
   - DIMENSIONS_SORTIE5_STUDY
   - DIMENSIONS_SORTIE4_STUDY
   - DIMENSIONS_SORTIE3_STUDY
+  - DIMENSIONS_LATTICE_STUDIES_STUDY
   tests:
   - tests/test_sextet_atlas.py
   test_results:
@@ -5455,17 +5476,17 @@ items:
     date: 10 December 2026
     fingerprint: sha256:f52b06c72165cc8bf428d63f60c90374d544bca23d01f0bc520a8e805010648b
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "show the sortie three audit"
+    command: .venv/bin/python src/GLM.py -q "what is the glm substrate package"
     date: 20 December 2026
-    shows: 'the third-sortie package audit: 74 files with full checksums, 24 exact certificates and
-      26 ledger bodies with the R_d3_m11 tag collision, 76 ledger rows, 17 frontier rows and five
+    shows: 'the lattice-studies package audit: 598 files with 461 distinct hashes, 228 nested packing
+      copies, 4096 Golay codewords, 1771 sextets, 22 Lean files, 115 theorem-index names and five
       refused perturbations'
     status: pass
-    output: 'ANSWER  sortie three: marks 6/6 met; folder 74 files (946346 bytes), manifest 72 paths:
-      71 present, absent [''Designed-Dimensions_Study.pdf''], 3 extra; checksums 71 entries: 70 present,
-      70 full match, absent [''Designed-Dimensions_Study.pdf''], 4 extra; Python files 14 (5 sortie-3,
-      9 carried), 435 float, clock or math sites in 14 files, 6 need absent libraries; certificates
-      24 exact True, 26 ledger b'
+    output: 'ANSWER  lattice studies: marks 6/6 met; folder 598 files (11707829 bytes), {''BibTeX'':
+      5, ''C'': 7, ''HTML'': 6, ''JSON'': 197, ''Lean'': 22, ''PNG'': 24, ''Python'': 115, ''TeX'':
+      63, ''aux'': 1, ''csv'': 13, ''jsonl'': 8, ''log'': 59, ''markdown'': 31, ''none'': 5, ''out'':
+      10, ''sha256'': 3, ''text'': 27, ''toc'': 1, ''toml'': 1}; top areas {''RequestProject'': 23,
+      ''experiments'': 90, ''glm_package'': 4, ''reports'': 8, ''root'': 5, ''sourc'
   parts:
   - part: the sextet atlas on the answering path
     status: absorbed
@@ -5510,10 +5531,10 @@ items:
     moves from unread to taken; the float LP search, the 40-digit Poisson check, the d=23 smoke certificate
     and the d=24 no-cert row are not taken; the item stays at tested, no held check ran, supplied
     bytes and stored measurements are untouched and no Lean verification is claimed.'
-  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the sortie three
-    audit" -- the third-sortie package audit: 74 files with full checksums, 24 exact certificates
-    and 26 ledger bodies with the R_d3_m11 tag collision, 76 ledger rows, 17 frontier rows and five
-    refused perturbations'
+  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the glm substrate
+    package" -- the lattice-studies package audit: 598 files with 461 distinct hashes, 228 nested
+    packing copies, 4096 Golay codewords, 1771 sextets, 22 Lean files, 115 theorem-index names and
+    five refused perturbations'
   next_step: 'Phase 407 (20 December 2026) took folder `explorations/` in `DIMENSIONS_EXPLORATIONS_STUDY.md`:
     all 4 files classified with sizes and SHA-256 (7,522 bytes), marks H1-H8 met, `tool extension
     family` with two English routes and a mask route and `tools extension-family` on the path, 11

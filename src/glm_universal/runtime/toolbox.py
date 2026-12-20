@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 412: `tool lattice studies` answers from
+ `reasoning/lattice_studies_audit.py` -- the lattice-studies package read
+ exactly (598 files, 598-file census, archive copies, rebuilt GLM substrate
+ tables, sender tag and soft certificate, static Lean index, design tables,
+ 115-file source scan and five refused perturbations) with English routes;
+ marks M1-M6 in `studies/DIMENSIONS_LATTICE_STUDIES_STUDY.md`.
 Last altered 20 December 2026 (Phase 411: `tool sortie three` answers from
  `reasoning/sortie3_audit.py` -- the third-sortie package read exactly (74
  files, 24 exact certificates, 26 verified ok ledger bodies with the R_d3_m11
@@ -4323,6 +4329,227 @@ def _sortie_three(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _lattice_studies(arg: str) -> ToolResult:
+    """``tool lattice studies [glm|lean|reports|source|archive]``.
+
+    Reads ``lattice_studies/`` read-only and checks its exact content: the
+    598-file census and duplicate map, the nested archive copies, the rebuilt
+    GLM substrate tables, sextets, labels, sender tag and soft certificate,
+    the static Lean index, the design-track tables and logs, the 115-file
+    source scan and five refused perturbations.  About 1 s.
+    """
+    from ..reasoning import lattice_studies_audit as ls
+    report = ls.audit()
+    marks = report["marks"]
+    head = f"lattice studies: marks {marks['met_count']}/{marks['count']} met"
+    want = arg.strip().lower()
+    glm = report["glm"]
+    chk = glm["checks"]
+    lean = report["lean"]
+    rep = report["reports_tables"]
+    src = report["source"]
+    arch = report["archive"]
+    dup = report["duplicates"]
+    pert = report["perturbations"]
+    if want:
+        if want == "glm":
+            text = (
+                f"{head}; glm_package: {chk['codewords']} codewords, "
+                f"weight enumerator {chk['weight_enumerator']}, leader "
+                f"census {chk['leader_census']}, checksums "
+                f"{chk['leader_checksum']}/{chk['code_checksum']} ok "
+                f"{chk['checksums_ok']}; triggered sextets "
+                f"{chk['triggered_count']} (partition {chk['sextets_ok']}, "
+                f"pairs {chk['candidates_pairwise_ok']}), partial mirror "
+                f"{chk['partial_mirror_ok']}; octads {chk['octads_count']} "
+                f"tags nonzero {chk['octad_tags_nonzero']}, triggered tag "
+                f"distinct {chk['triggered_tags_distinct']}; batch bits "
+                f"{chk['batch_bits']}; soft 7-flip dist {chk['soft_7flip_dist']} "
+                f"hard {chk['soft_7flip_hard_weight']} certified "
+                f"{chk['soft_7flip_certified']}, sharp dist "
+                f"{chk['soft_sharp_dist']} okay {chk['soft_sharp_ok']}; "
+                f"source stdlib only {glm['source_scan']['stdlib_only']}, "
+                f"tests {glm['test_count']} read not run "
+                f"{glm['tests_read_not_run']}"
+            )
+            return ToolResult(bool(glm["ok"]), text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "codewords": chk["codewords"],
+                               "triggered sextets": chk["triggered_count"],
+                               "checksums ok": chk["checksums_ok"],
+                               "tag distinct": chk["triggered_tags_distinct"],
+                               "partial mirror ok": chk["partial_mirror_ok"],
+                               "soft ok": chk["soft_ok"],
+                               "test count": glm["test_count"]})
+        if want == "lean":
+            text = (
+                f"{head}; Lean static: {lean['lean_files']} files "
+                f"({lean['glm_files']} GLM plus Main), {lean['total_lines']} "
+                f"lines, theorems/lemmas {lean['theorem_lemma_count']}, "
+                f"defs {lean['declaration_counts']['def']}, native_decide "
+                f"{lean['native_decide_count']}; sorry {lean['sorry_count']}, "
+                f"admit {lean['admit_count']}, axiom {lean['axiom_decl_count']}; "
+                f"layout ok {lean['layout_ok']}, README 21 files "
+                f"{lean['readme_21_files']}; theorem index "
+                f"{lean['theorem_index_names']} names "
+                f"({lean['theorem_index_theorems']} theorem/lemma, "
+                f"{len(lean['theorem_index_non_theorems'])} defs "
+                f"{lean['theorem_index_non_theorems']}), missing "
+                f"{lean['theorem_index_missing']}; every name declared "
+                f"{lean['every_name_declared']}, every name a theorem "
+                f"{lean['every_name_is_theorem']}; Lean build not run "
+                f"{not lean['lean_build_run']}"
+            )
+            return ToolResult(bool(lean["ok"]), text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "lean files": lean["lean_files"],
+                               "theorems": lean["theorem_lemma_count"],
+                               "native_decide": lean["native_decide_count"],
+                               "sorry": lean["sorry_count"],
+                               "index names": lean["theorem_index_names"],
+                               "non theorems": len(
+                                   lean["theorem_index_non_theorems"])})
+        if want == "reports":
+            csv_ = rep["csv"]
+            js = rep["json"]
+            lg = rep["logs"]
+            text = (
+                f"{head}; reports current note {rep['reports']['current_note']}, "
+                f"M24 factor {rep['reports']['m24_factor_ok']}, lines "
+                f"{rep['reports']['m24_lines_ok']}, corrected report "
+                f"{rep['reports']['m24_report_ok']}; CSV claims "
+                f"{csv_['claims']}, clarification {csv_['clarification']}, "
+                f"cosets {csv_['coset_catalog']}, sextets "
+                f"{csv_['mirror_sextets']}, holes "
+                f"{csv_['void_hole_candidates']}, histogram "
+                f"{csv_['histogram']}; JSON anchors {js['anchors']}, "
+                f"headtohead {js['headtohead']}, mirror {js['mirror']}, "
+                f"ambiguous {js['ambiguous_cosets']} "
+                f"{js['ambiguous_fraction']}, words "
+                f"{js['words_in_mirror_region']}, tetrads "
+                f"{js['tetrads_total']}, orbits {js['num_orbits']}, void "
+                f"checks {js['void_checks']}, group {js['void_group_order']}; "
+                f"HPSKL inner sum {lg['hpskl']['sum_inner']} ok "
+                f"{lg['hpskl']['ok']}; gated cert-wrong "
+                f"{lg['gated_free']['cert_wrong']} rows "
+                f"{lg['gated_free']['nonzero_cert_wrong_rows']}; relaxations "
+                f"LP {lg['relaxations']['lp_feasible']}/{lg['relaxations']['lp_rows']} "
+                f"feasible, SDP {lg['relaxations']['sdp_optimal']} optimal, "
+                f"{lg['relaxations']['sdp_inaccurate']} inaccurate, "
+                f"{lg['relaxations']['sdp_infeasible']} infeasible"
+            )
+            return ToolResult(bool(rep["ok"]), text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "cosets": csv_["coset_catalog"],
+                               "sextets": csv_["mirror_sextets"],
+                               "anchors": js["anchors"],
+                               "void checks": js["void_checks"],
+                               "group order": js["void_group_order"],
+                               "hpskl ok": lg["hpskl"]["ok"],
+                               "relaxations ok": lg["relaxations"]["ok"]})
+        if want == "source":
+            tp = src["third_party_file_counts"]
+            ex = src["experiments"]
+            text = (
+                f"{head}; source scan: {src['python_files']} Python files, "
+                f"{src['total_sites']} float/clock/math/random sites "
+                f"{src['totals']}, clean {src['clean_files']}, dirty "
+                f"{src['dirty_files']}; third party files {tp}, gmpy2 "
+                f"imports {src['gmpy2_files']}, flint imports "
+                f"{src['flint_files']}; experiments {ex['files']} files "
+                f"{ex['kinds']}, binaries {len(ex['binaries'])}, README "
+                f"exploratory {ex['readme_exploratory_ok']}"
+            )
+            return ToolResult(bool(src["ok"]), text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "python files": src["python_files"],
+                               "float sites": src["total_sites"],
+                               "clean files": src["clean_files"],
+                               "dirty files": src["dirty_files"],
+                               "experiment files": ex["files"],
+                               "gmpy2 files": 0, "flint files": 0})
+        if want == "archive":
+            text = (
+                f"{head}; archive: nested packing "
+                f"{arch['packing_total_nested']} files all match "
+                f"{arch['packing_all_match']} (each omits .DS_Store); "
+                f"design-track nested {arch['design_track']['nested_files']} "
+                f"vs top {arch['design_track']['top_files']} "
+                f"({arch['design_track']['common_same']} common, "
+                f"{arch['design_track']['nested_only_count']} nested only, "
+                f"{arch['design_track']['top_only_count']} top only); paper "
+                f"consolidated {arch['paper']['consolidated_nested']} match "
+                f"{arch['paper']['consolidated_matched']}, supplementary "
+                f"{arch['paper']['supplementary_files']}; source_material "
+                f"{arch['source_material']['files']} files "
+                f"{arch['source_material']['bytes']} bytes; no pycache "
+                f"{report['folder']['no_pycache']}"
+            )
+            return ToolResult(bool(arch["packing_all_match"] and
+                                   arch["design_track"]["ok"] and
+                                   arch["paper"]["ok"]), text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "nested packing": arch["packing_total_nested"],
+                               "packing match": arch["packing_all_match"],
+                               "source files": arch["source_material"]["files"],
+                               "paper files": arch["paper"]["total_files"]})
+        return ToolResult(
+            False, f"lattice studies: refused; '{want}' is not one of "
+                   f"glm, lean, reports, source, archive")
+    fig = report["folder"]
+    text = (
+        f"{head}; folder {fig['files']} files ({fig['bytes']} bytes), "
+        f"{fig['kinds']}; top areas {fig['top_areas']}; duplicates "
+        f"{dup['distinct_hashes']} distinct hashes, "
+        f"{dup['duplicate_groups']} groups, {dup['duplicate_extra_files']} "
+        f"extra; nested packing {arch['packing_total_nested']} files all "
+        f"match {arch['packing_all_match']}; glm {chk['codewords']} "
+        f"codewords, checksums {chk['leader_checksum']}/"
+        f"{chk['code_checksum']} ok {chk['checksums_ok']}, sextets "
+        f"{chk['triggered_count']}, tag distinct "
+        f"{chk['triggered_tags_distinct']}, soft ok {chk['soft_ok']}; Lean "
+        f"{lean['lean_files']} files, {lean['theorem_lemma_count']} "
+        f"theorems/lemmas, sorry {lean['sorry_count']}, index "
+        f"{lean['theorem_index_names']} names all declared "
+        f"{lean['every_name_declared']}; design cosets "
+        f"{rep['csv']['coset_catalog']}, sextets "
+        f"{rep['csv']['mirror_sextets']}, reports ok {rep['ok']}; source "
+        f"{src['python_files']} Python, {src['total_sites']} sites "
+        f"(clean {src['clean_files']}, dirty {src['dirty_files']}), "
+        f"experiments {src['experiments']['files']} files; five perturbations "
+        f"refused {pert['all_refused']}"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": fig["files"], "bytes": fig["bytes"],
+        "unique hashes": dup["distinct_hashes"],
+        "duplicate groups": dup["duplicate_groups"],
+        "duplicate extra": dup["duplicate_extra_files"],
+        "glm codewords": chk["codewords"],
+        "glm checksums ok": chk["checksums_ok"],
+        "triggered sextets": chk["triggered_count"],
+        "tags distinct": chk["triggered_tags_distinct"],
+        "soft ok": chk["soft_ok"],
+        "glm tests": glm["test_count"],
+        "lean files": lean["lean_files"],
+        "lean lines": lean["total_lines"],
+        "lean theorems": lean["theorem_lemma_count"],
+        "lean sorry": lean["sorry_count"],
+        "theorem index names": lean["theorem_index_names"],
+        "non theorems": lean["theorem_index_non_theorems"],
+        "design cosets": rep["csv"]["coset_catalog"],
+        "design sextets": rep["csv"]["mirror_sextets"],
+        "void group order": rep["json"]["void_group_order"],
+        "float sites": src["total_sites"],
+        "clean files": src["clean_files"],
+        "dirty files": src["dirty_files"],
+        "experiment files": src["experiments"]["files"],
+        "perturbations refused": pert["all_refused"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _ghost_census(arg: str) -> ToolResult:
     """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
 
@@ -5117,6 +5344,13 @@ TOOLS: Tuple[Tool, ...] = (
          "table, gate logs and five refused perturbations", "derive",
          (), "studies/DIMENSIONS_SORTIE3_STUDY.md", _sortie_three,
          takes="certs, ledger, tables, source or manifest, or nothing for the audit"),
+    Tool("lattice studies", "reasoning.lattice_studies_audit", "the lattice "
+         "studies package audited exactly, marks first: 598 files and duplicate "
+         "map, nested archive copies, rebuilt GLM substrate tables, sender tag "
+         "and soft certificate, static Lean index, design tables and logs, "
+         "115-file source scan and five refused perturbations", "derive",
+         (), "studies/DIMENSIONS_LATTICE_STUDIES_STUDY.md", _lattice_studies,
+         takes="glm, lean, reports, source or archive, or nothing for the audit"),
     Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
          "bases folded as one exact table, marks first: 1,838 entries, "
          "1,792 ids, and the grade's rank agreement against popcount",
@@ -5452,6 +5686,13 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"fourth sortie (?:say|show|audit)", "tool sortie four"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?all exact "
      r"(?:engine|sortie audit)", "tool sortie four"),
+    # 20 December 2026 (Phase 412): the lattice-studies package.
+    (r"(?:what is |what's |show |read |give me )?(?:the )?lattice studies "
+     r"(?:audit|package|report|study)?", "tool lattice studies"),
+    (r"(?:what does |what is |what's |show |read |give me )?(?:the )?"
+     r"lattice studies package (?:say|show|audit)", "tool lattice studies"),
+    (r"(?:what is |what's |show |read |give me )?(?:the )?glm substrate "
+     r"(?:package|audit|study)?", "tool lattice studies"),
     # 20 December 2026 (Phase 411): the third-sortie package.
     (r"(?:what is |what's |show |read |give me )?(?:the )?(?:sortie three|"
      r"third sortie)(?: (?:audit|report|study))?", "tool sortie three"),

@@ -4,11 +4,15 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 20 December 2026 (Phase 412 pre-registration).
+# Last altered 20 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'Pre-registered before any module of the round exists; the exact audit figures
-  follow in §8.'
+deciding_figure: 'All eight marks H1–H8 met, audit marks M1–M6 met 6/6 in 0.95 s: 598 files (11,707,829
+  bytes), 461 distinct hashes (84 duplicate groups, 137 extra); 228 nested packing files all match; 4096
+  codewords, leader census 1,24,276,2024,1771, checksums 539488205/35560637, 759 octad tags nonzero, 1771
+  triggered tags distinct, soft radius 8 sharp; 22 Lean files (21 GLM plus Main), 280 theorem/lemma, 0
+  `sorry`, 115 index names (112 theorem/lemma, 3 defs); design 4096 cosets and 1771 sextets, M24 244,823,040;
+  115 Python files with 2,765 sites (22 clean, 93 dirty); five perturbations refused.'
 directives:
 - D13
 - D22
@@ -17,16 +21,16 @@ faculty: unknown
 file_refs:
   code:
   - constants.py
+  - reasoning/lattice_studies_audit.py
   - runtime/toolbox.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/lattice_studies_audit.py
-  - tests/test_lattice_studies_audit.py
+  missing: []
   prose: DIMENSIONS_LATTICE_STUDIES_STUDY.md
-  test: []
+  test:
+  - test_lattice_studies_audit.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -49,16 +53,23 @@ marks:
   - H6
   - H7
   - H8
-  met: []
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
+  - H7
+  - H8
   missed: []
 perturbations: []
 phase: 0
 predecessors: []
-question: 'What does folder `lattice_studies/` of the supplied `dimensions_aristotle` item hold,
-  which parts are new and which are archive copies, and do its claims stand: the `glm_package/`
-  reference implementation and 12-test self-test, the 21 Lean files and theorem index, the five
-  phase reports and experiments, the design-track tables, and the nested copies of the five
-  earlier packing folders?'
+question: 'What does folder `lattice_studies/` of the supplied `dimensions_aristotle` item hold, which
+  parts are new and which are archive copies, and do its claims stand: the `glm_package/` reference implementation
+  and 12-test self-test, the 21 Lean files and theorem index, the five phase reports and experiments,
+  the design-track tables, and the nested copies of the five earlier packing folders?'
 recomputed_by: '`glm_universal.reasoning.lattice_studies_audit.audit`'
 related:
 - DIMENSIONS_ARISTOTLE_STUDY
@@ -92,11 +103,21 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
-title: The lattice studies package — the GLM substrate record, 21 Lean files and the archive
-  of earlier folders
-verdict: Pre-registered; not yet measured.
+title: The lattice studies package — the GLM substrate record, 21 Lean files and the archive of earlier
+  folders
+verdict: 'The folder holds a coherent GLM substrate package and a nested archive of earlier folders. The
+  rebuilt reference objects agree exactly: 4096 codewords, leader census 1,24,276,2024,1771, table checksums
+  539488205 and 35560637, 1771 sextets, the 7-bit sender tag on every octad and every triggered coset,
+  and soft radius 8 sharp. The 228 nested packing files are byte-identical copies of the five earlier
+  taken folders (each omits only `.DS_Store`), and the paper and design-track copies match as recorded.
+  The static Lean audit finds 22 files, 5,453 lines, 280 theorem/lemma declarations, no `sorry`, `admit`
+  or custom `axiom`, and all 115 backticked theorem-index names declared (112 theorem/lemma, 3 definitions).
+  The design CSVs, JSON checks and M24 correction lines agree with their stored evidence. The gated-free
+  log records `cert-wrong` 1 at 0, 1 and 2 dB across all words, showing that the certificate proves a
+  unique nearest codeword, not that the nearest one is the transmitted one without the noise-energy bound.
+  Supplied self-tests, Lean build and experiments are left open; five perturbations are refused.'
 wobble_deps: []

@@ -1,6 +1,19 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the lattice-studies package of `dimensions_aristotle` (20 December 2026, Phase 412)
+
+**The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `lattice_studies/` (598 files: the consolidated GLM substrate record, `glm_package` reference implementation and 12-test self-test, 21 Lean files plus `Main.lean`, five phase reports, 90 experiment files and a nested archive of the earlier folders).
+
+**Declared before code.** `studies/DIMENSIONS_LATTICE_STUDIES_STUDY.md` §1–§4 fixes the folder read, the eight marks H1–H8, the controls and the questions before any module of the round; the pre-registration is committed as `959289a8`.
+
+**What was built.** `reasoning/lattice_studies_audit.py` reads the folder read-only: 598-file census and duplicate map, nested archive comparison, the `glm_package` Golay tables, sextets, partial-mirror labels, 7-bit sender tag and exact soft certificate rebuilt without importing the supplied module, the static Lean index, the design-track CSV/JSON tables, M24 correction lines, HPSKL, gated-free and relaxation logs, the 115-file source scan, the 90-file experiment inventory and five refused perturbations; `constants.py` adds `LATTICE_STUDIES_ITEM`; `runtime/toolbox.py` adds `tool lattice studies` with three English and five topic routes; `tools.py` adds `tools lattice-studies`; `tests/test_lattice_studies_audit.py` adds 10 tests.
+
+**Seen.** All eight marks H1–H8 and module marks M1–M6 met 6/6 in 0.95 s: 598 files (11,707,829 bytes), 461 distinct hashes (84 duplicate groups, 137 extra); 228 nested packing files all match the five taken folders (each omits only `.DS_Store`), paper 198 consolidated + 7 supplementary, design-track 33 vs 23; 4096 Golay codewords, weight enumerator 1/759/2576/759/1, leader census 1/24/276/2024/1771, checksums 539488205/35560637, 1771 sextets, partial labels for K=1..6, 759 octad tags nonzero, 1771 triggered tags distinct, batch bits 3/6/8/11/13, soft 7-flip squared distance 71407/10000 and radius 8 sharp; 22 Lean files (21 GLM plus Main), 5,453 lines, 280 theorem/lemma declarations, 0 `sorry`/`admit`/`axiom`, 36 `native_decide`, all 115 `THEOREMS.md` names declared (112 theorem/lemma, 3 definitions); design 80 claims, 1771 clarification, 4096 cosets, 1771 sextets, 16 holes, 26/26 anchors, 22/22 head-to-head, 22/22 mirror, 43/43 void, 3/3 census23, group order 244,823,040, M24 lines corrected; HPSKL sum 196,560, gated cert-wrong 1 at 0–2 dB over all words, 8 LP feasible and 18 SDP rows (2 infeasible); 115 Python files with 2,765 float/clock/math/random sites (22 clean, 93 dirty), experiments 90 files; five perturbations refused. Supplied self-tests, Lean build and experiments are read or left open, not run; no held check ran; no stored measurement was retaken; supplied bytes are untouched (598 files, 11,707,829 bytes); no Lean file was written and no Lean verification is claimed; the item stays at *tested*.
+
+**Up next.** The folder register has no row left at `unread`; the remaining rows are taken or named (`Designed-Dimensions_consolidated/`, `RequestProject/`, `design-track/`). The open work is the owner-side Lean build, the 4-label mirror and 5-label distance-at-least-6 open items, or a deliberate read of a named folder if the owner opens it.
+
+
 ## No round in flight — the third-sortie package of `dimensions_aristotle` (20 December 2026, Phase 411)
 
 **The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `sortie3-package/` (74 files: the exact-rational vertex refinement, 24 sortie-3 certificates, the 76-row ledger and its repeated R_d3_m11 tag, the frontier and comparison tables, and the carried study shell).
