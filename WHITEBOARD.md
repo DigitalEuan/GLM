@@ -1,6 +1,19 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the fourth-sortie folder of `dimensions_aristotle` (20 December 2026, Phase 410)
+
+**The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `Designed-Dimensions_fourth-sortie/` (53 files: the all-exact engine, six stored rational certificates, the 18-row ledger and the deterministic Golay audit, wrapped in a repeated development shell).
+
+**Declared before code.** `studies/DIMENSIONS_SORTIE4_STUDY.md` §1–§4 fixes the folder read, the eight marks H1–H8, the controls and the questions before any module of the round; the pre-registration is committed as `433cf0e4`.
+
+**What was built.** `reasoning/sortie4_audit.py` reads the folder read-only: 53-file census and 49-entry manifest, the 22 Python files split into 8 sortie-4 modules and 14 carried shells, the AST doctrine scan, independent exact interval, simplex, cubic-cut and modular controls, the six certificates verified exactly against report, ledger and sortie-6 copies, the 18-row ledger with its Gate C′/Gate F fields, gate errors and report walls, the carried sortie-3 ledger, the Golay syndromes rebuilt in integers, and five refused perturbations; `constants.py` adds `SORTIE4_ITEM`; `runtime/toolbox.py` adds `tool sortie four` with English and topic routes; `tools.py` adds `tools sortie-four`; `tests/test_sortie4_audit.py` adds 10 tests.
+
+**Seen.** All eight marks H1–H8 and module marks M1–M6 met 6/6 in 3.86 s: 53 files (1,220,755 bytes); manifest 49 entries, 48 present and matching, PDF absent, 5 extra (two supplied Python files unlisted); 21 of 22 files carry 535 float, clock, math or random sites, only `golay_exhaustive.py` is float-free; all six certificates verify exactly (only d=1 m=11 tighter than sortie 3 at 0.538432, four looser; three shared sortie-6 tags differ in body, d=2 bound 0.444679 against 0.444677); the 18-row ledger has 6 certified, 12 failed, 15 tags, 3 duplicate rows and time total 15692/5 s, Gate C′ true on 4, false on d=1 m=9 and absent on d=23, Gate F on 3; the m=19 and d=2 m=11 walls have no ledger row; the carried sortie-3 ledger has 76 rows and 26 ok against the worklog's 22 certified and 72 jobs; the Golay audit gives 2,325 decodable, 1,771 six-way cosets and 10,626 weight-4 vectors with 9,523,200 decode words; five perturbations refused. No held check ran; no stored measurement was retaken; supplied bytes are untouched (53 files, 1,220,755 bytes); no Lean file was written and no Lean verification is claimed; the item stays at *tested*.
+
+**Up next.** The next unread folders of `dimensions_aristotle`: `sortie3-package/` (74 files) and `lattice_studies/` (598 files); the folder also supplies the `certs/sortie4/` folder the fifth-sortie selftest needed.
+
+
 ## No round in flight — the fifth-sortie folder of `dimensions_aristotle` (20 December 2026, Phase 409)
 
 **The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `Designed-Dimensions_fifth-sortie/` (44 files: the six-contact packing construction deciphered as an even-sector linear solve, the Bareiss exact engine, the 13-row wall ledger and the carried `ph_core.py`/`ph_lattices.py`).

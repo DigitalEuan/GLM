@@ -15,6 +15,12 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 410: ``tools sortie-four`` reads the
+ fourth-sortie folder read-only: the 53-file census and 49-entry manifest,
+ eight sortie-4 modules against fourteen carried shells, the exact interval
+ and simplex controls, the doctrine scan, six exact certificates, the 18-row
+ ledger and its gates, the Golay exhaustive audit and five refused
+ perturbations).
 *Last altered 20 December 2026 (Phase 409: ``tools sortie-five`` reads the
  fifth-sortie folder read-only: the stale consolidated manifest and import gap,
  the Laguerre zero-padding control, fast condition rows equal to the original,
@@ -5346,6 +5352,69 @@ def _sortie_five(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _sortie_four(args) -> int:
+    """The fourth-sortie folder audited exactly, marks first."""
+    from .reasoning import sortie4_audit as s4
+    report = s4.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    man, src = report["manifest"], report["source"]
+    print(f"  folder            {report['folder']['files']} files, "
+          f"{report['folder']['bytes']} bytes; manifest {man['entries']} "
+          f"entries: {man['present']} present, {man['matched']} match, "
+          f"{len(man['stale'])} stale, absent {man['absent']}, "
+          f"{len(man['extra'])} extra")
+    print(f"  source            {src['python_files']} Python files: "
+          f"{src['sortie4_count']} sortie-4 modules, "
+          f"{src['carried_count']} carried shells; "
+          f"{src['float_free_doctrine_files']} files have float or clock "
+          f"sites, {src['blocked_count']} need absent libraries; worklog "
+          f"mentions sortie 4 {src['worklog_mentions_sortie4']} times")
+    core = report["core"]
+    print(f"  exact core        intervals {core['intervals_ok']}, simplex "
+          f"{core['lp_ok']}, cubic cuts {core['cuts']['cuts']}, modular "
+          f"solve {core['mod']['solve_ok']}, reconstruction smoke "
+          f"{core['mod']['recon_2_ok']}; ledger modcross reconstruction "
+          f"matches all zero {core['mod']['recon_all_zero']}")
+    certs = report["certificates"]
+    print(f"  certificates      six exact {certs['all_ok']} "
+          f"({', '.join(certs['certs'][t]['bound6'] for t in sorted(certs['certs']))}); "
+          f"report bounds match {certs['report_bounds_match']}; tighter "
+          f"than sortie 3 {certs['tighter_than_sortie3']}, looser "
+          f"{certs['looser_than_sortie3']}; d=23 anchors "
+          f"{certs['h3_anchor']['ok']}; shared sortie-6 tags "
+          f"{sorted(certs['shared_with_sortie6'])} all differ "
+          f"{certs['shared_all_differ']}")
+    led = report["ledger"]
+    s = led["summary"]
+    print(f"  ledger            {s['rows']} rows, {s['ok_count']} certified, "
+          f"{s['failed_count']} failed, {s['distinct_count']} distinct tags, "
+          f"{s['duplicates']} duplicate rows, time total {s['time_total']} s; "
+          f"Gate C' true {len(led['gate_cprime_true'])}, false "
+          f"{led['gate_cprime_false']}, absent {led['gate_cprime_none']}; "
+          f"Gate F recorded {led['gate_f_recorded']}; carried sortie-3 "
+          f"ledger {led['sortie3']['rows']} rows, {led['sortie3']['ok_rows']} "
+          f"ok, {led['sortie3']['tripwire_violations']} tripwire violations")
+    gol = report["golay"]
+    print(f"  Golay audit       {gol['codewords']} codewords, enumerator "
+          f"{gol['enum_ok']}, {gol['decodable_cosets']} decodable, "
+          f"{gol['undecodable_cosets']} undecodable each with "
+          f"{gol['six_way']} weight-4 candidates, {gol['weight4_vectors']} "
+          f"= C(24,4) {gol['c24_4']}; decode {gol['decode_words']}, "
+          f"certificate {gol['certificate_words']}, stored JSON matches "
+          f"{gol['stored_all_ok']}")
+    pert = report["perturbations"]
+    print(f"  perturbations     all five refused {pert['all_refused']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _ghost_census(args) -> int:
     """The NOISE=0 census on the MOG, with its marks printed first.
 
@@ -9280,6 +9349,16 @@ def _parser() -> argparse.ArgumentParser:
              "refused perturbations (about 2 s)")
     s5_line.add_argument("--json", action="store_true")
     s5_line.set_defaults(handler=_sortie_five)
+
+    s4_line = sub.add_parser(
+        "sortie-four",
+        help="the fourth-sortie folder audited exactly: 53 files and 49-entry "
+             "manifest, eight sortie-4 modules against fourteen carried shells, "
+             "exact interval and simplex controls, the doctrine scan, six exact "
+             "certificates, the 18-row ledger and gates, the Golay exhaustive "
+             "audit and five refused perturbations (about 4 s)")
+    s4_line.add_argument("--json", action="store_true")
+    s4_line.set_defaults(handler=_sortie_four)
 
     lexicon_line = sub.add_parser(
         "ubp-lexicon",

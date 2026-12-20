@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 410: `tool sortie four` answers from
+ `reasoning/sortie4_audit.py` -- the fourth-sortie folder read exactly (53 files,
+ the 49-entry manifest, eight sortie-4 modules against fourteen carried shells,
+ exact interval and simplex controls, the doctrine scan, six exact certificates,
+ the 18-row ledger and its gates, the Golay exhaustive audit and five refused
+ perturbations) with English routes; marks M1-M6 in
+ `studies/DIMENSIONS_SORTIE4_STUDY.md`.
 Last altered 20 December 2026 (Phase 409: `tool sortie five` answers from
  `reasoning/sortie5_audit.py` -- the fifth-sortie folder read exactly (44 files
  and the consolidated-manifest comparison, the Laguerre zero-padding control,
@@ -3972,6 +3979,152 @@ def _sortie_five(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _sortie_four(arg: str) -> ToolResult:
+    """``tool sortie four [core|certs|ledger|golay|manifest]``.
+
+    Reads ``Designed-Dimensions_fourth-sortie/`` read-only and checks the
+    exact content: folder and manifest, the exact controls and doctrine scan,
+    the six stored rational certificates, the 18-row ledger and gates, the
+    Golay exhaustive audit, and five refused perturbations.  About 4 s.
+    """
+    from ..reasoning import sortie4_audit as s4
+    report = s4.audit()
+    marks = report["marks"]
+    head = f"sortie four: marks {marks['met_count']}/{marks['count']} met"
+    want = arg.strip().lower()
+    if want:
+        if want == "core":
+            c = report["core"]
+            text = (
+                f"{head}; core: interval sandwiches {c['intervals_ok']}, "
+                f"simplex controls {c['lp_ok']}, cubic cuts {c['cuts']['cuts']} "
+                f"{c['cuts_ok']}, modular solve {c['mod']['solve_ok']}, "
+                f"reconstruction smoke {c['mod']['recon_2_ok']}; ledger "
+                f"modular reconstruction matches all zero "
+                f"{c['mod']['recon_all_zero']}; source doctrine: "
+                f"{report['source']['float_free_doctrine_files']} of 22 Python "
+                f"files have float, clock or math sites"
+            )
+            return ToolResult(c["intervals_ok"] and c["lp_ok"]
+                              and c["cuts_ok"] and c["mod_ok"], text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "interval ok": c["intervals_ok"],
+                               "simplex ok": c["lp_ok"],
+                               "cuts": len(c["cuts"]["cuts"])})
+        if want == "certs":
+            certs = report["certificates"]
+            text = (
+                f"{head}; certificates: all six exact {certs['all_ok']}; "
+                f"report bounds match {certs['report_bounds_match']}, ledger "
+                f"bounds match {certs['ledger_bounds_match']}; tighter than "
+                f"sortie 3 {certs['tighter_than_sortie3']}, looser "
+                f"{certs['looser_than_sortie3']}; d=23 contact anchors "
+                f"{certs['h3_anchor']['ok']}; shared tags with sortie 6 "
+                f"{sorted(certs['shared_with_sortie6'])}, all differ "
+                f"{certs['shared_all_differ']}; bounds "
+                f"{', '.join(t + ' ' + v['bound6'] for t, v in sorted(certs['certs'].items()))}"
+            )
+            return ToolResult(certs["all_ok"]
+                              and certs["report_bounds_match"], text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "certs ok": len(certs["certs"]),
+                               "bounds": {t: v["bound6"] for t, v in certs["certs"].items()}})
+        if want == "ledger":
+            led = report["ledger"]
+            s = led["summary"]
+            text = (
+                f"{head}; ledger: {s['rows']} rows, {s['ok_count']} certified, "
+                f"{s['failed_count']} failed, {s['distinct_count']} distinct tags, "
+                f"{s['duplicates']} duplicate rows, time total {s['time_total']} s; "
+                f"Gate C' true {len(led['gate_cprime_true'])}, false "
+                f"{led['gate_cprime_false']}, absent {led['gate_cprime_none']}; "
+                f"Gate F recorded {led['gate_f_recorded']}; report walls "
+                f"m=19 rows {led['report_walls']['ledger_m19_rows']}, d=2 m=11 "
+                f"rows {led['report_walls']['ledger_d2_m11_rows']}; carried sortie-3 "
+                f"ledger {led['sortie3']['rows']} rows, {led['sortie3']['ok_rows']} ok"
+            )
+            return ToolResult(led["summary"]["certified_match"], text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "rows": s["rows"], "certified": s["ok_count"],
+                               "time total": s["time_total"]})
+        if want == "golay":
+            gol = report["golay"]
+            text = (
+                f"{head}; Golay: {gol['codewords']} codewords, weight "
+                f"enumerator 759/2576/759 {gol['enum_ok']}; "
+                f"{gol['decodable_cosets']} decodable cosets, "
+                f"{gol['undecodable_cosets']} undecodable each with "
+                f"{gol['six_way']} weight-4 candidates, {gol['weight4_vectors']} "
+                f"weight-4 vectors = C(24,4) {gol['c24_4']}; decode "
+                f"{gol['decode_words']}, certificate {gol['certificate_words']}, "
+                f"total {gol['total_words']}; stored JSON matches "
+                f"{gol['stored_all_ok']}"
+            )
+            return ToolResult(gol["ok"], text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "decodable": gol["decodable_cosets"],
+                               "undecodable": gol["undecodable_cosets"],
+                               "ties": gol["weight4_vectors"],
+                               "decode words": gol["decode_words"]})
+        if want == "manifest":
+            man = report["manifest"]
+            src = report["source"]
+            text = (
+                f"{head}; manifest: {man['entries']} entries, {man['present']} "
+                f"present, {man['matched']} match, {len(man['stale'])} stale, "
+                f"absent {man['absent']}, extra {len(man['extra'])}; Python files "
+                f"{src['python_files']}: {src['sortie4_count']} sortie-4 modules "
+                f"and {src['carried_count']} carried shells; worklog mentions "
+                f"sortie 4 {src['worklog_mentions_sortie4']} times"
+            )
+            return ToolResult(man["matched"] == man["present"]
+                              and src["roles_complete"], text,
+                              {"marks met": f"{marks['met_count']}/{marks['count']}",
+                               "entries": man["entries"],
+                               "matched": man["matched"],
+                               "extra": list(man["extra"])})
+        return ToolResult(
+            False, f"sortie four: refused; '{want}' is not one of core, "
+                   f"certs, ledger, golay, manifest")
+    src = report["source"]
+    man = report["manifest"]
+    certs = report["certificates"]
+    led = report["ledger"]["summary"]
+    gol = report["golay"]
+    pert = report["perturbations"]
+    text = (
+        f"{head}; folder {report['folder']['files']} files "
+        f"({report['folder']['bytes']} bytes), manifest {man['entries']} "
+        f"entries: {man['present']} present, {man['matched']} match, absent "
+        f"{man['absent']}, extra {len(man['extra'])}; Python files "
+        f"{src['python_files']} ({src['sortie4_count']} sortie-4, "
+        f"{src['carried_count']} carried); {src['float_free_doctrine_files']} "
+        f"of 22 files have float or clock sites; certificates six exact "
+        f"{certs['all_ok']} (bounds {', '.join(certs['certs'][t]['bound6'] for t in sorted(certs['certs']))}), "
+        f"tighter than sortie 3 {certs['tighter_than_sortie3']}, three shared "
+        f"tags all differ {certs['shared_all_differ']}; ledger {led['rows']} "
+        f"rows, {led['ok_count']} certified, {led['failed_count']} failed, "
+        f"time total {led['time_total']} s; Golay {gol['decodable_cosets']} "
+        f"decodable, {gol['undecodable_cosets']} six-way cosets, decode "
+        f"{gol['decode_words']}; five perturbations refused "
+        f"{pert['all_refused']}"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": report["folder"]["files"],
+        "manifest matched": f"{man['matched']}/{man['present']}",
+        "certs ok": sum(1 for c in certs["certs"].values() if c["ok"]),
+        "ledger rows": led["rows"],
+        "ledger certified": led["ok_count"],
+        "golay decode": gol["decode_words"],
+        "golay ties": gol["weight4_vectors"],
+        "float sites": sum(src["totals"].values()),
+        "perturbations refused": pert["all_refused"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _ghost_census(arg: str) -> ToolResult:
     """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
 
@@ -4750,6 +4903,14 @@ TOOLS: Tuple[Tool, ...] = (
          "parity law, the 13-row ledger and the E8/A2/D4 shell counts", "derive",
          (), "studies/DIMENSIONS_SORTIE5_STUDY.md", _sortie_five,
          takes="core, published, ledger, shells or manifest, or nothing for the audit"),
+    Tool("sortie four", "reasoning.sortie4_audit", "the fourth-sortie folder "
+         "audited exactly, marks first: 53 files with a 49-entry manifest, eight "
+         "sortie-4 modules against fourteen carried shells, exact interval and "
+         "simplex controls, the doctrine scan, six exact certificates with "
+         "bounds, the 18-row ledger and its gates, the Golay exhaustive audit "
+         "and five refused perturbations", "derive",
+         (), "studies/DIMENSIONS_SORTIE4_STUDY.md", _sortie_four,
+         takes="core, certs, ledger, golay or manifest, or nothing for the audit"),
     Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
          "bases folded as one exact table, marks first: 1,838 entries, "
          "1,792 ids, and the grade's rank agreement against popcount",
@@ -5078,6 +5239,13 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"fifth sortie (?:say|show|audit)", "tool sortie five"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?six contact "
      r"(?:construction|linear solve|even sector)", "tool sortie five"),
+    # 20 December 2026 (Phase 410): the fourth-sortie folder.
+    (r"(?:what is |what's |show |read |give me )?(?:the )?(?:sortie four|"
+     r"fourth sortie)(?: (?:audit|report|study))?", "tool sortie four"),
+    (r"(?:what does |what is |what's |show |read |give me )?(?:the )?"
+     r"fourth sortie (?:say|show|audit)", "tool sortie four"),
+    (r"(?:what is |what's |show |read |give me )?(?:the )?all exact "
+     r"(?:engine|sortie audit)", "tool sortie four"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
      "tool ubp lexicon"),
     (r"(?:what is |what are |what's |read |show |give me )?(?:the )?lean "

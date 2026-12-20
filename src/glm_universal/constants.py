@@ -167,6 +167,7 @@ __all__ = [
     "EXPLORATIONS_ITEM",
     "SORTIE6_ITEM",
     "FIFTH_SORTIE_ITEM",
+    "SORTIE4_ITEM",
     "INTAKE_LEDGER",
     "INTAKE_NEVER_RUN",
     "IDLE_PARTS",
@@ -552,6 +553,13 @@ SORTIE6_ITEM: str = "dimensions_aristotle/sortie6-package"
 #: shell module.  Resolved through :func:`source_material_item`.
 FIFTH_SORTIE_ITEM: str = (
     "dimensions_aristotle/Designed-Dimensions_fifth-sortie")
+
+#: The fourth-sortie folder of the supplied `dimensions_aristotle` item
+#: (Phase 410): the all-exact engine, six exact certificates, the 18-row
+#: ledger and the deterministic Golay audit.  Resolved through
+#: :func:`source_material_item`.
+SORTIE4_ITEM: str = (
+    "dimensions_aristotle/Designed-Dimensions_fourth-sortie")
 
 #: The stored report of the three scored sets (`BUILD_ORDER.md` #3, Phase 276):
 #: written by `evaluation.scored_sets --store`, read by

@@ -5350,20 +5350,27 @@ items:
       196560..169931095326720, 196560 = 1104 + 759*128 + 98304 with 759 octads, E8 shells), four stored
       rational certificates verified exactly with truncated six-decimal bounds (0.596512, 0.444677,
       0.350827, 0.300170), the 10-row flight ledger matched to its log, the 15-row quadratic-field
-      ledger with the root-reduction gap left open, and the twin-root isolation demonstration;
-      and the exact fifth-sortie folder audit of Designed-Dimensions_fifth-sortie: the Laguerre
-      zero-padding control, fast condition rows equal to the original, Bareiss equals rational
-      elimination, the 14x14 even-sector determinant non-zero at the printed contacts, the m=33
-      ray with its exact U=V sign obstruction, the parity law, the 13-row ledger audit and the
-      E8/A2/D4 shell counts'
+      ledger with the root-reduction gap left open, and the twin-root isolation demonstration; and
+      the exact fifth-sortie folder audit of Designed-Dimensions_fifth-sortie: the Laguerre zero-padding
+      control, fast condition rows equal to the original, Bareiss equals rational elimination, the
+      14x14 even-sector determinant non-zero at the printed contacts, the m=33 ray with its exact
+      U=V sign obstruction, the parity law, the 13-row ledger audit and the E8/A2/D4 shell counts;
+      and the exact fourth-sortie folder audit of Designed-Dimensions_fourth-sortie: the 53-file census
+      and 49-entry manifest, eight sortie-4 modules against fourteen carried shells, the doctrine
+      scan and report pi formula check, the independent interval, simplex, cubic-cut and modular controls,
+      the six exact certificates with bounds and d=23 anchors, the 18-row ledger with Gate C prime
+      and Gate F fields and report walls, the Golay exhaustive audit (2325 decodable cosets, 1771
+      six-way cosets, 10626 = C(24,4) weight-4 vectors), and five refused perturbations'
     reaches: '`tool sextet [four coordinates | orbits]` on the answering path, through `reasoning/sextet_atlas`;
       the 2^24 census stays the study''s measurement, not a tool answer; and `tool cohn elkies [dimension]`
       on the answering path through `reasoning/cohn_elkies`, with `tools cohn-elkies` on the command
       line; and `tool extension family [mask]` on the answering path through       `reasoning/coset_extensions`,
       with `tools extension-family` on the command line; and `tool sortie six [certificate tag]` on
       the answering path through `reasoning/sortie6_audit`, with `tools sortie-six` on the command
-      line; and `tool sortie five [core|published|ledger|shells|manifest]` on the answering path
-      through `reasoning/sortie5_audit`, with `tools sortie-five` on the command line'
+      line; and `tool sortie five [core|published|ledger|shells|manifest]` on the answering path through
+      `reasoning/sortie5_audit`, with `tools sortie-five` on the command line; and `tool sortie four
+      [core|certs|ledger|golay|manifest]` on the answering path through `reasoning/sortie4_audit`,
+      with `tools sortie-four` on the command line'
     shows: '`studies/SEXTET_ATLAS_STUDY` §4: all six marks held in 3.5 s -- 1,771 classes, the profile
       on every class, EIO on 10,626 of 10,626, 77 orbits of 23,50 of 50 tetrad queries answered and
       4 of 4 wrong-sized subsets refused; and `DIMENSIONS_CERTIFICATE_STUDY` §8: all eight marks H1-H8
@@ -5377,13 +5384,25 @@ items:
       absent, Gate M to order 30 with 759 octads, four exact certificates with truncated bounds 0.596512/0.444677/0.350827/0.300170,
       a 10-row ledger matched to its log, the quadratic-field certifier gap left open, the twin-root
       Sturm isolation and blind 1100-rung ladder, and four perturbations refused; and `DIMENSIONS_SORTIE5_STUDY`
-      §8: all eight marks H1-H8 met, the audit marks M1-M6 met in 2.09 s -- 44 files with the
-      consolidated manifest 198 entries (32 present, 27 match, 5 stale), 7 of 8 Python files needing
-      absent libraries, naive Laguerre IndexError against hardened [0,1], fast rows equal to the
-      original, Bareiss equal to RREF, 14x14 determinant 26528 mod 1000003, m=33 rank 31 in 32
-      unknowns with one free parameter and the exact U=V sign obstruction, parity law, the 13-row
-      ledger with 0 certified and two max_rounds exceptions, E8/A2/D4 shells matching, and five
-      perturbations refused'
+      §8: all eight marks H1-H8 met, the audit marks M1-M6 met in 2.09 s -- 44 files with the consolidated
+      manifest 198 entries (32 present, 27 match, 5 stale), 7 of 8 Python files needing absent libraries,
+      naive Laguerre IndexError against hardened [0,1], fast rows equal to the original, Bareiss equal
+      to RREF, 14x14 determinant 26528 mod 1000003, m=33 rank 31 in 32 unknowns with one free parameter
+      and the exact U=V sign obstruction, parity law, the 13-row ledger with 0 certified and two max_rounds
+      exceptions, E8/A2/D4 shells matching, and five perturbations refused; and `DIMENSIONS_SORTIE4_STUDY`
+      §8: all eight marks H1-H8 met, the audit marks M1-M6 met in 3.86 s -- 53 files with a 49-entry
+      manifest (48 present and matching, PDF absent, 5 extra including two unlisted Python files),
+      22 Python files split 8 sortie-4 and 14 carried, 21 files with 306 float literals, 135 float
+      calls, 56 clock calls, 36 math calls and 2 random sites (only golay_exhaustive.py is float-free),
+      the report pi formula mismatch, zero modular reconstruction matches on all six certified rows,
+      interval and simplex controls passing, six exact certificates fitted with bounds 32.362625,
+      0.538432, 0.596512, 0.444679, 0.375418 and 0.350827 (only d=1 m=11 tighter than sortie 3, three
+      shared sortie-6 tags differing in body), the 18-row ledger (6 certified, 12 failed, 15 tags,
+      3 duplicate rows, time total 15692/5 s) with Gate C prime false on d=1 m=9 and absent on d=23
+      and Gate F on 3 rows, the m=19 and d=2 m=11 walls absent from the ledger, the carried sortie-3
+      ledger (76 rows, 26 ok, 24 tags, 26 OK tripwires), the Golay audit (2325 decodable, 1771 six-way
+      cosets, 10626 weight-4 vectors, 9523200 decode and 7254016 certificate words matching stored
+      JSON), and five perturbations refused'
   disposition:
     decision: helps
     basis: The 8 December round re-derived the atlas in `tests/test_sextet_atlas.py` (1,771 classes,
@@ -5397,6 +5416,7 @@ items:
   - DIMENSIONS_EXPLORATIONS_STUDY
   - DIMENSIONS_SORTIE6_STUDY
   - DIMENSIONS_SORTIE5_STUDY
+  - DIMENSIONS_SORTIE4_STUDY
   tests:
   - tests/test_sextet_atlas.py
   test_results:
@@ -5421,19 +5441,16 @@ items:
     date: 10 December 2026
     fingerprint: sha256:f52b06c72165cc8bf428d63f60c90374d544bca23d01f0bc520a8e805010648b
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "show the sortie five audit"
+    command: .venv/bin/python src/GLM.py -q "show the sortie four audit"
     date: 20 December 2026
-    shows: 'the fifth-sortie folder audit answers through tool sortie five: marks 6/6 met, the stale
-      consolidated manifest and import gap, the Laguerre zero-padding control, fast condition rows
-      equal to the original, Bareiss equals rational elimination, the 14x14 even-sector determinant
-      non-zero at the printed contacts, the m=33 ray and its exact sign obstruction, the parity law,
-      the 13-row ledger audit and the E8/A2/D4 shell counts, with five perturbations refused'
+    shows: 'tool sortie four answers from reasoning/sortie4_audit: 53 files, six exact certificates,
+      18-row ledger, Golay exhaustive audit'
     status: pass
-    output: 'ANSWER  sortie five: marks 6/6 met; folder 44 files (2556707 bytes), consolidated manifest
-      198 entries: 32 present, 27 match, 5 stale, absent 166, extra 12; 7 of 8 Python files need absent
-      libraries, standalone [''ph_core.py'']; core: naive Laguerre fails True, hardened ok True, fast
-      rows equal True, Bareiss equals RREF True; published: degree 26, 7 contacts, 14x14 det mod 1000003
-      26528 (non-zero Tr'
+    output: 'ANSWER  sortie four: marks 6/6 met; folder 53 files (1220755 bytes), manifest 49 entries:
+      48 present, 48 match, absent [''Designed-Dimensions_Study.pdf''], extra 5; Python files 22 (8
+      sortie-4, 14 carried); 21 of 22 files have float or clock sites; certificates six exact True
+      (bounds 32.362625, 0.538432, 0.596512, 0.444679, 0.375418, 0.350827), tighter than sortie 3
+      [''R_d1_m11_b1.0''], three shared t'
   parts:
   - part: the sextet atlas on the answering path
     status: absorbed
@@ -5478,12 +5495,9 @@ items:
     moves from unread to taken; the float LP search, the 40-digit Poisson check, the d=23 smoke certificate
     and the d=24 no-cert row are not taken; the item stays at tested, no held check ran, supplied
     bytes and stored measurements are untouched and no Lean verification is claimed.'
-  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the sortie five
-    audit" -- the fifth-sortie folder audit answers through tool sortie five: marks 6/6 met, the stale
-    consolidated manifest and import gap, the Laguerre zero-padding control, fast condition rows equal
-    to the original, Bareiss equals rational elimination, the 14x14 even-sector determinant non-zero
-    at the printed contacts, the m=33 ray and its exact sign obstruction, the parity law, the 13-row
-    ledger audit and the E8/A2/D4 shell counts, with five perturbations refused'
+  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the sortie four
+    audit" -- tool sortie four answers from reasoning/sortie4_audit: 53 files, six exact certificates,
+    18-row ledger, Golay exhaustive audit'
   next_step: 'Phase 407 (20 December 2026) took folder `explorations/` in `DIMENSIONS_EXPLORATIONS_STUDY.md`:
     all 4 files classified with sizes and SHA-256 (7,522 bytes), marks H1-H8 met, `tool extension
     family` with two English routes and a mask route and `tools extension-family` on the path, 11
