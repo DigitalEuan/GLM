@@ -47,8 +47,9 @@ Phase 151 carried every value that came from outside the machine.  Here:
   ``probability`` at rate 1/10000 for right, wrong and refused; Phase 388:
   ``confidence`` at rate 1/10000 for distances 0..3; Phase 389:
   ``covering-radius`` (4) from the coset counts; Phase 390: ``outcome``
-  at the even weights 4 and 20 (refused) from the weight-4 coset counts)
-  and the exact folds ``even``, ``odd``, ``max``,
+  at the even weights 4 and 20 (refused) from the weight-4 coset counts;
+  Phase 391: ``closure`` for XOR (always) from the generator rows and the
+  census) and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
 The found line goes to the output stream, which becomes the run's read log,
@@ -64,6 +65,10 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 19 December 2026 (Phase 391: the ``closure`` substrate fact
+for XOR (always) is computed from the generator rows and the Golay census;
+studies/CARRIED_READ_STUDY.md §7.35).*
 
 *Last altered 19 December 2026 (Phase 390: the ``outcome`` substrate fact
 at the even weights 4 and 20 (refused) is computed from the Golay census
@@ -745,11 +750,31 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 return "verdict"
             raise Unsaid("an outcome weight outside 0..24")
         if fact == "closure":
-            if len(args) != 1 or str(args[0]) not in ("and", "or"):
+            if len(args) != 1 or str(args[0]) not in ("and", "or", "xor"):
                 raise Unsaid("a closure fact the machine does not compute")
             op = str(args[0])
             from ..substrate.mog import GolayCode
             row0, row1 = GolayCode.B[0], GolayCode.B[1]
+            if op == "xor":
+                bits = [j for j in range(12) if row0[j] != row1[j]]
+                b.lines += [
+                    "REM the XOR of generator rows 0 and 1: two identity "
+                    "bits and the parity bits where the rows differ",
+                    "SET /A XA=2"] + [
+                    "SET /A XA=XA+1" for _ in bits] + [
+                    tm.census_lines_for(b, minimum=True),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    "IF %XA% NEQ 8 EXIT /B 2",
+                    "SET /A XB=1", "SET /A XI=0"]
+                itop, idone = b.label("XORP"), b.label("XORPD")
+                b.lines += [
+                    f":{itop}", f"IF %XI% GEQ 12 GOTO {idone}",
+                    "SET /A XB=XB*2", "SET /A XI=XI+1", f"GOTO {itop}",
+                    f":{idone}",
+                    "IF %XB% NEQ %YNALL% EXIT /B 2",
+                    f"SET S{k}=always"]
+                return "verdict"
             if op == "and":
                 bits = [j for j in range(12) if row0[j] and row1[j]]
                 b.lines += [

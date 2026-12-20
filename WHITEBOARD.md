@@ -1,6 +1,22 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `closure` substrate fact for XOR as GLM-BAT (19 December 2026, Phase 391)
+
+**The line.** After reviewing and pushing Phase 390 (`374adb8c`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `closure` substrate fact for XOR was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.35 declares the rule (the code is the row span of the twelve generator rows from the parity block B, so the XOR of two codewords is the XOR of the symmetric difference of two row subsets and is a codeword; generator rows 0 and 1 differ in six parity bits and XOR to weight 8), the six wordings, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` says `closure` for `xor` as a certificate chain; `reasoning/carried_read.py` builds the XOR of generator rows 0 and 1 from the parity block (two identity bits and the six differing parity bits), walks the Golay census with the minimum-weight counter, checks the census count 4096, the minimum weight 8, the XOR weight 8 and that 2^12 = 4096 equals the census count, and writes always; `tests/test_typed_closure_xor.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.35, `STATUS.md`, `WORK.yaml`, `WHITEBOARD.md` and the tests README are updated.
+
+**Review.** Fresh-eyes review found no functional gap and no redundant program line; the XOR closure rule matches the generated program and the six declared questions, the docs counts agree, and the 5 focused tests pass again in 124.12 s.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed and no carried step, value always; each program 131,071 machine steps, largest 131,071 and all six sum to 786,426; every last-step lie refused at step 1; gate on and off identical for all six; the six outside-slice questions (probability right, wrong and refused at rate 1/5 and confidence at distances 1, 2 and 3 rate 1/5) return no chain; closure with xor and and in one program walks the census once with one `CALL :GOLAY` at 131,086 steps and writes always and not always. `test_typed_closure_xor.py` 5 passed in 126.13 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the other substrate facts (probability and confidence at other rates and distances), factorise above 10^9 and the plan search stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** Factorise above 10^9 and the plan search, leaving the other substrate facts unsaid; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `outcome` substrate fact for the even weights 4 and 20 as GLM-BAT (19 December 2026, Phase 390)
 
 **The line.** After reviewing and pushing Phase 389 (`0b655b78`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `outcome` substrate fact for the even weights 4 and 20 was still unsaid.
