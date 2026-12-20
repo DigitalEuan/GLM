@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 20 December 2026 (Phase 395 review: no functional gap; the rate-1/5 branch matches the rule (posterior 4^(24-d) over the coset weight sum of 4^(24-w), divided by the gcd) and the four exact fractions and the recorded counts agree (programs 151,644, 168,035, 176,247, 180,339, 151,644 and 168,035, largest 180,339, all six sum to 995,944, C2 188,676); one documentation gap is fixed -- the `typed_ladder` module docstring now names rate 1/5 in the `probability` and `confidence` rate lists it gives -- and no program line changes; the re-read focused test passes (5 passed in 124.85 s); `brief --check`, `dates` and `git diff --check` pass; the local commit is amended and pushed).*
+
+*Last altered 20 December 2026 (Phase 395: the `confidence` substrate fact at rate 1/5 for distances 0..3 is said as GLM-BAT in §7.39 -- 6 declared questions admitted with one certificate step computed at step 1 and no carried step, values 281474976710656/284778124738561, 17592186044416/18837634928641, 1099511627776/1542057381121 and 68719476736/216108018001, programs 151,644, 168,035, 176,247, 180,339, 151,644 and 168,035 machine steps, largest 180,339 and all six sum to 995,944, a lie at the last step refused at step 1, the gate on and off leaves all six answers unchanged, the six controls (probability right/wrong/refused and confidence at distances 0..2 at rate 1/3) return no chain, and distances 0 and 1 at rate 1/5 in one program walk the census once at 188,676 steps; 5 focused tests pass in 160.78 s; up next is the other substrate facts and prime above 10^9 unsaid; no held check, stored retake or Lean verification is claimed).*
+
 *Last altered 20 December 2026 (Phase 395 pre-registration: §7.39 declares the `confidence` substrate fact at rate 1/5 for distances 0..3 as GLM-BAT, with the rule, the declared six questions and the marks T1-T4, C1, C2 and P1; no new GLM-BAT program was written or run before this declaration).*
 
 *Last altered 20 December 2026 (Phase 394 review: no functional gap; the rate-1/5 branch matches the rule and the counts agree (right programs 176,433 machine steps each and wrong and refused programs 176,443 each, largest 176,443, all six sum to 1,058,638, C2 176,819); one extra space in the `carried_read` module docstring is removed and no program line changes; the re-read focused test passes (5 passed in 181.78 s); the local commit is amended and pushed).*
@@ -4119,13 +4123,13 @@ right at a bit-flip rate of 20 percent`` (d = 1).
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed at step 1, no carried | |
-| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (the four exact fractions) | |
-| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at step 1, nothing promoted | |
-| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | probability right, wrong and refused at rate 1/3, and confidence at distances 0, 1 and 2 at rate 1/3, return ``None`` from ``plan_chain`` and ``plan_check`` | |
-| **C2** | two said facts in one program walk the census once (control) | distances 0 and 1 at rate 1/5 in one program: both steps computed, no carried, one census walk, admitted | |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | |
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed at step 1, no carried | **met**: 6 of 6 admitted, one certificate step computed at step 1, no carried |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (the four exact fractions) | **met**: 6 of 6 last step values are 281474976710656/284778124738561, 17592186044416/18837634928641, 1099511627776/1542057381121 and 68719476736/216108018001 |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at step 1, nothing promoted | **met**: 6 of 6 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all 6 identical with the gate on and off |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | probability right, wrong and refused at rate 1/3, and confidence at distances 0, 1 and 2 at rate 1/3, return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all six controls return ``None`` from both |
+| **C2** | two said facts in one program walk the census once (control) | distances 0 and 1 at rate 1/5 in one program: both steps computed, no carried, one census walk, admitted | **met**: both steps computed, no carried, admitted, one ``CALL :GOLAY`` at 188,676 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: programs 151,644 (distance 0), 168,035 (distance 1), 176,247 (distance 2) and 180,339 (distance 3); largest 180,339 and all six sum to 995,944 |
 
 **What was known before this was written.** An exploratory read in Python
 confirmed the four exact fractions (d = 0 ``281474976710656/284778124738561``,
@@ -4138,4 +4142,40 @@ that the six controls (the still-unsaid probability outcomes and
 confidence at rate 1/3) are answered as substrate facts. No new GLM-BAT
 program was written or run before this declaration.
 
-*Last altered 20 December 2026 (Phase 395 pre-registration).*
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. All six
+declared questions are admitted with one certificate step computed at step
+1 and no carried step; the values are the four exact fractions: d = 0
+``281474976710656/284778124738561``, d = 1
+``17592186044416/18837634928641``, d = 2
+``1099511627776/1542057381121`` and d = 3 ``68719476736/216108018001``.
+Programs cost 151,644 machine steps at distance 0, 168,035 at distance 1,
+176,247 at distance 2 and 180,339 at distance 3; the largest is 180,339
+and all six sum to 995,944. A lie at the last step is refused at step 1
+in all six. With the gate on and off the six answers are identical. The
+six controls (probability right/wrong/refused at rate 1/3 and confidence
+at distances 0..2 at rate 1/3) return no chain. Distances 0 and 1 at rate
+1/5 in one program walk the census once at 188,676 machine steps.
+``test_typed_confidence_fifth.py`` 5 passed in 160.78 s.
+
+**Not claimed.** The other rates of ``confidence`` and ``probability``
+and the other substrate facts stay unsaid, and the prime bound stays at
+10^9. The generated machine program is not proved in Lean here. No held
+check ran; no stored measurement was written or retaken; no Lean
+verification is claimed.
+
+**Review (20 December 2026).** Fresh-eyes review found no functional gap.
+The rate-1/5 branch matches the rule: the posterior is 4^(24-d) over the
+coset weight sum of 4^(24-w), run from weight 24 down to 0 with one
+running power of 4, the numerator is recorded at w = d, both parts are
+divided by the gcd, and the census count 4096, minimum weight 8, distance
+bound and coset counter sum 4096 are checked. The four exact fractions
+and the recorded counts agree (programs 151,644, 168,035, 176,247,
+180,339, 151,644 and 168,035, largest 180,339, all six sum to 995,944, C2
+188,676). One documentation gap is fixed: the `typed_ladder` module
+docstring now names rate 1/5 in the `probability` and `confidence` rate
+lists it gives; no program line changes. The re-read focused test passes
+(5 passed in 124.85 s); `brief --check`, `dates` and `git diff --check`
+pass. The local commit is amended and pushed. No held check ran; no
+stored measurement was retaken; no Lean verification is claimed.
+
+*Last altered 20 December 2026 (Phase 395).*

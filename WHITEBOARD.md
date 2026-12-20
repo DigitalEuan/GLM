@@ -1,6 +1,22 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `confidence` substrate fact at rate 1/5 said as GLM-BAT (20 December 2026, Phase 395)
+
+**The line.** After reviewing and pushing Phase 394, take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `confidence` substrate fact at rate 1/5 was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.39 declares the rule (posterior `4^(24-d) / sum_w count_d(w) * 4^(24-w)`, with the four coset enumerators and the four reduced fractions), the six questions and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/carried_read.py` adds the rate-1/5 branch of the `confidence` fact; `reasoning/typed_ladder.py` accepts `confidence` at rate 1/5; `reasoning/tool_machine.py` records the shared confidence coset counters at rate 1/5; `tests/test_typed_confidence_fifth.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.39, `STATUS.md`, `WORK.yaml`, `WHITEBOARD.md` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed at step 1 and no carried step, values `281474976710656/284778124738561`, `17592186044416/18837634928641`, `1099511627776/1542057381121` and `68719476736/216108018001`, programs 151,644, 168,035, 176,247, 180,339, 151,644 and 168,035 machine steps, largest 180,339 and all six sum to 995,944; every last-step lie refused at step 1; gate on and off identical for all six; the six controls (probability right/wrong/refused and confidence at distances 0..2 at rate 1/3) return no chain; distances 0 and 1 at rate 1/5 in one program walk the census once at 188,676 steps. `test_typed_confidence_fifth.py` 5 passed in 160.78 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the other substrate facts (probability and confidence at other rates and distances) and prime above 10^9 stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Review (20 December 2026).** Fresh-eyes review found no functional gap. The rate-1/5 branch matches the rule and the four exact fractions and the recorded counts agree. One documentation gap is fixed: the `typed_ladder` module docstring now names rate 1/5 in the `probability` and `confidence` rate lists it gives; no program line changes. The re-read focused test passes (5 passed in 124.85 s); `brief --check`, `dates` and `git diff --check` pass. The local commit is amended and pushed.
+
+**Up next.** The other substrate facts (probability and confidence at other rates and distances), with prime above 10^9 unsaid; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `probability` substrate fact at rate 1/5 said as GLM-BAT (20 December 2026, Phase 394)
 
 **The line.** After reviewing and pushing Phase 393 (`2a1acd63`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `probability` substrate fact at rate 1/5 was still unsaid.

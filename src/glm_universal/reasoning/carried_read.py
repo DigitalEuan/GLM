@@ -54,7 +54,8 @@ Phase 151 carried every value that came from outside the machine.  Here:
   licence rule over the offered search record: every licensed reading agrees
   for an answered verdict, two licensed readings differ for an ambiguous
   verdict and no reading is licensed for a refused verdict; Phase 394:
-  ``probability`` at rate 1/5) and the exact folds ``even``,
+  ``probability`` at rate 1/5; Phase 395: ``confidence`` at rate 1/5 for
+  distances 0..3) and the exact folds ``even``,
   ``odd``, ``max``, ``min`` are computed (:func:`compute`).
 
 The found line goes to the output stream, which becomes the run's read log,
@@ -70,6 +71,10 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 20 December 2026 (Phase 395: ``confidence`` at rate 1/5 for
+distances 0..3 from the confidence coset counters;
+studies/CARRIED_READ_STUDY.md §7.39).*
 
 *Last altered 20 December 2026 (Phase 394: ``probability`` at rate 1/5 for
 right, wrong and refused from the Golay census and the weight-4 coset
@@ -1313,6 +1318,7 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 raise Unsaid("a confidence argument that is not a "
                              "number") from None
             if den <= 0 or (2 * num != den and 4 * num != den
+                            and 5 * num != den
                             and 10 * num != den and 100 * num != den
                             and 1000 * num != den and 10000 * num != den):
                 raise Unsaid("a confidence rate the machine does not "
@@ -1454,6 +1460,37 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                     "SET /A XT=XA-(XA/XB)*XB",
                     "SET /A XA=XB", "SET /A XB=XT",
                     f"GOTO {gtop}", f":{gdone}",
+                    "SET /A XN=XN/XA", "SET /A XD=XD/XA",
+                    f"SET S{k}=%XN%/%XD%"]
+                return "verdict"
+            if 5 * num == den:
+                weights = tm.confidence_weights(dist)
+                b.lines += [
+                    "REM at rate 1/5 the posterior is 4^(24-d) over the "
+                    "coset weight sum of 4^(24-w)",
+                    tm.census_lines_for(b, minimum=True, confidence=dist),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    f"SET /A XK={dist}",
+                    "SET /A XT=(YNMIN-1)/2",
+                    "IF %XK% GTR %XT% EXIT /B 2",
+                    "SET /A XS=" + "+".join(f"YC{dist}W{w}" for w in weights),
+                    "IF %XS% NEQ %YNALL% EXIT /B 2",
+                    "SET /A XD=0", "SET /A XP=1", "SET /A XN=0"]
+                for w in range(24, -1, -1):
+                    if w in weights:
+                        b.lines.append(f"SET /A XD=XD+YC{dist}W{w}*XP")
+                    if w == dist:
+                        b.lines.append("SET /A XN=XP")
+                    if w:
+                        b.lines.append("SET /A XP=XP*4")
+                ptop, pdone = b.label("CPG"), b.label("CPGD")
+                b.lines += [
+                    "SET /A XA=XN", "SET /A XB=XD",
+                    f":{ptop}", f"IF %XB% EQU 0 GOTO {pdone}",
+                    "SET /A XT=XA-(XA/XB)*XB",
+                    "SET /A XA=XB", "SET /A XB=XT",
+                    f"GOTO {ptop}", f":{pdone}",
                     "SET /A XN=XN/XA", "SET /A XD=XD/XA",
                     f"SET S{k}=%XN%/%XD%"]
                 return "verdict"
