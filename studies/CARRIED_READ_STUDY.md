@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 20 December 2026 (Phase 398 review: no functional gap; the rate-3/10 branch matches the rule (common denominator 10^24, a word of weight w weighs 3^w 7^(24-w), right sum_{k=0..3} C(24,k) 3^k 7^(24-k), refused 1771 times the weight-4 coset sum, wrong the rest, divided by the gcd) and the three exact fractions and the recorded counts agree (programs 176,597, 176,602, 176,572, 176,597, 176,602 and 176,572, largest 176,602, all six sum to 1,059,542, C2 177,142); no program line changes, no unnecessary part is found, and the rate lists already name 3/10; the re-read focused test passes (5 passed in 143.14 s); `brief --check`, `dates` and `git diff --check` pass; the local commit is amended and pushed).*
+
+*Last altered 20 December 2026 (Phase 398: the `probability` substrate fact at rate 3/10 for right, wrong and refused is said as GLM-BAT in §7.42 -- 6 declared questions admitted with one certificate step computed at step 1 and no carried step, values 42397540904969839119349/1000000000000000000000000, 105533051833522873516239/200000000000000000000000 and 104965136701029246411/244140625000000000000, programs 176,597, 176,602, 176,572, 176,597, 176,602 and 176,572 machine steps, largest 176,602 and all six sum to 1,059,542, a lie at the last step refused at step 1, the gate on and off leaves all six answers unchanged, the six controls (confidence at distances 0..2 rate 3/10, probability right/wrong/refused at rate 2/5) return no chain, and right and wrong at rate 3/10 in one program walk the census once at 177,142 steps; 5 focused tests pass in 131.00 s; up next is the other substrate facts and prime above 10^9 unsaid; no held check, stored retake or Lean verification is claimed).*
+
 *Last altered 20 December 2026 (Phase 398 pre-registration: §7.42 declares the `probability` substrate fact at rate 3/10 for right, wrong and refused as GLM-BAT, with the rule, the declared six questions and the marks T1-T4, C1, C2 and P1; the other rates, the `confidence` fact at rate 3/10 and the other substrate facts and the prime bound above 10^9 stay unsaid; no new GLM-BAT program was written or run before this declaration).*
 
 *Last altered 20 December 2026 (Phase 397 review: no functional gap; the rate-1/3 branch matches the rule (posterior 2^(24-d) over the coset weight sum of 2^(24-w), divided by the gcd) and the four exact fractions and the recorded counts agree (programs 151,634, 167,995, 176,177, 180,279, 151,634 and 167,995, largest 180,279, all six sum to 995,714, C2 188,626); no program line changes, no unnecessary part is found, and the rate lists already name 1/3; the re-read focused test passes (5 passed in 109.90 s); `brief --check`, `dates` and `git diff --check` pass; the local commit is amended and pushed).*
@@ -4535,13 +4539,13 @@ probability that the golay decoder refuses with a bit-flip rate of 3/10``
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed at step 1, no carried | |
-| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (the three exact fractions) | |
-| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at step 1, nothing promoted | |
-| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | |
-| **C1** | the substrate facts outside the slice stay unsaid (control) | confidence at distances 0, 1 and 2 at rate 3/10, and probability right, wrong and refused at rate 2/5, return ``None`` from ``plan_chain`` and ``plan_check`` | |
-| **C2** | two said facts in one program walk the census once (control) | probability right and wrong at rate 3/10 in one program: both steps computed, no carried, one census walk, admitted | |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | |
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed at step 1, no carried | **met**: 6 of 6 admitted, one certificate step computed at step 1, no carried |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (the three exact fractions) | **met**: 6 of 6 last step values are 42397540904969839119349/1000000000000000000000000, 105533051833522873516239/200000000000000000000000 and 104965136701029246411/244140625000000000000 |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at step 1, nothing promoted | **met**: 6 of 6 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all 6 identical with the gate on and off |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | confidence at distances 0, 1 and 2 at rate 3/10, and probability right, wrong and refused at rate 2/5, return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all six controls return ``None`` from both |
+| **C2** | two said facts in one program walk the census once (control) | probability right and wrong at rate 3/10 in one program: both steps computed, no carried, one census walk, admitted | **met**: both steps computed, no carried, admitted, one ``CALL :GOLAY`` at 177,142 machine steps |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: programs 176,597 (right), 176,602 (wrong) and 176,572 (refused); largest 176,602 and all six sum to 1,059,542 |
 
 **What was known before this was written.** An exploratory read in Python
 confirmed the three exact fractions (right
@@ -4554,4 +4558,41 @@ at rate 3/10 and probability outcomes at rate 2/5) are answered as
 substrate facts and return no chain. No new GLM-BAT program was written
 or run before this declaration.
 
-*Last altered 20 December 2026 (Phase 398 pre-registration).*
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. All six
+declared questions are admitted with one certificate step computed at step
+1 and no carried step; the values are the three exact fractions: right
+``42397540904969839119349/1000000000000000000000000``, wrong
+``105533051833522873516239/200000000000000000000000`` and refused
+``104965136701029246411/244140625000000000000``. Right programs cost
+176,597 machine steps each, wrong programs 176,602 each and refused
+programs 176,572 each; the largest program is 176,602 machine steps and
+all six sum to 1,059,542. A lie at the last step is refused at step 1 in
+all six. With the gate on and off the six answers are identical. The six
+controls (confidence at distances 0..2 at rate 3/10, and probability
+right, wrong and refused at rate 2/5) return no chain. Right and wrong at
+rate 3/10 in one program walk the census once at 177,142 machine steps.
+``test_typed_probability_three_tenths.py`` 5 passed in 131.00 s.
+
+**Not claimed.** The other rates of ``probability`` and ``confidence``
+(including ``confidence`` at rate 3/10) and the other substrate facts stay
+unsaid, and the prime bound stays at 10^9. The generated machine program
+is not proved in Lean here. No held check ran; no stored measurement was
+written or retaken; no Lean verification is claimed.
+
+**Review (20 December 2026).** Fresh-eyes review found no functional gap.
+The rate-3/10 branch matches the rule: the common denominator is 10^24, a
+word of weight w weighs 3^w 7^(24-w), the right numerator is the sum for
+k = 0..3 of C(24,k) 3^k 7^(24-k), the refused numerator is 1771 times
+the weight-4 coset sum weighted by 3^w 7^(24-w), and wrong is the rest;
+the gcd reduction is the same as in the other branches. Both weight loops
+divide exactly at every step. The three exact fractions and the recorded
+counts agree (programs 176,597, 176,602, 176,572, 176,597, 176,602 and
+176,572, largest 176,602, all six sum to 1,059,542, C2 177,142). No
+program line changes, no unnecessary part is found; the module docstrings
+already name rate 3/10 for ``probability``. The re-read focused test
+passes (5 passed in 143.14 s); `brief --check`, `dates` and
+`git diff --check` pass. The local commit is amended and pushed. No held
+check ran; no stored measurement was retaken; no Lean verification is
+claimed.
+
+*Last altered 20 December 2026 (Phase 398).*
