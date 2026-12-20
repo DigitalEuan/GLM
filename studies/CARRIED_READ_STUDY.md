@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 20 December 2026 (Phase 392 review: the local Phase 392 commit is reviewed before its push; one redundant program line is removed -- the Pratt chain check's `SET /A XQ={q}` copied each q before comparing it, so the comparison now uses the literal q -- and each program with a Pratt factor falls: factorise 1000000007 from 2,807 to 2,790 machine steps, factorise 2000000014 from 2,821 to 2,804, factorise 10000000019 from 3,775 to 3,749 and factorise 999999999989 from 4,642 to 4,612, while factorise 4294967297 stays 15,709 and factorise 1000000000000 stays 137, largest 15,709 and all six sum to 29,801; the Pratt rule matches `primality_certificate._check_entry` (p >= 2, product of q^e = p-1, each q among earlier certified primes, a^(p-1) mod p = 1, a^((p-1)/q) mod p != 1, last entry equals the factor); the re-read focused test passes (5 passed in 6.30 s); the commit is amended and pushed; up next is the plan search, leaving the other substrate facts and prime above 10^9 unsaid; no held check, stored retake or Lean verification is claimed).*
+
+*Last altered 20 December 2026 (Phase 392: the `factorise` bound is raised to 10^12 with Pratt certificates above 10^9 in §7.36 -- 6 declared questions admitted with the literal read and certificate step computed and no carried step, values 1000000007^1, 2^1,1000000007^1, 10000000019^1, 999999999989^1, 641^1,6700417^1 and 2^12,5^12, programs 2,807, 2,821, 3,775, 4,642, 15,709 and 137 machine steps, largest 15,709 and all six sum to 29,891, a last-step lie refused at step 2, the gate on and off leaves all six answers unchanged, factorise 2199023255552, probability right at rate 1/5 and confidence at distance 1 rate 1/5 (the controls) still return no chain, and a composite factor and a wrong Pratt certificate base halt at exit 2; 5 focused tests pass in 6.26 s; up next is the plan search and the other substrate facts and prime above 10^9 stay unsaid; no stored measurement retaken and no Lean verification claimed).*
+
 *Last altered 20 December 2026 (Phase 392 pre-registration: §7.36 declares the factorise bound raised to 10^12 with a Pratt certificate for each prime factor above 10^9 as GLM-BAT before code -- the offered prime factors checked by trial division up to 10^9 and by a Pratt certificate above 10^9, six declared questions, marks T1-T4, C1, C2 and P1; the prime bound stays at 10^9, the other substrate facts and the plan search stay unsaid; no run yet).*
 
 *Last altered 19 December 2026 (Phase 391 review: the local Phase 391 commit is reviewed before its push; no functional gap is found and no program line changes -- the closure XOR rule (the code is the row span of the twelve generator rows of G = [I_12 | B], so the XOR of two codewords is the XOR of the symmetric difference of two row subsets, and rows 0 and 1 differ in the six parity positions 0, 3, 7, 8, 9 and 11 so their XOR has weight 2 + 6 = 8) matches the generated program and the study, and the docs counts agree (each question 131,071 machine steps, largest 131,071, all six sum 786,426, the two-step program 131,086); the 5 tests pass in 124.12 s; the commit is amended and pushed; up next is factorise above 10^9 and the plan search, leaving the other substrate facts unsaid; no held check, stored retake or Lean verification is claimed).*
@@ -429,10 +433,11 @@ questions they withhold nothing, because nothing disagrees.
   1/10000 for right, wrong and refused by Phase 387 (§7.31); `confidence`
   at rate 1/10000 for distances 0..3 by Phase 388 (§7.32);
   `covering-radius` by Phase 389 (§7.33); `outcome` at the even weights 4
-  and 20 by Phase 390 (§7.34); `closure` for XOR by Phase 391 (§7.35);
-  the other substrate facts (probability at other rates, confidence for
-  other rates and distances), factorise above 10^9 and the plan search
-  stay unsaid.
+  and 20 by Phase 390 (§7.34); `closure` for XOR by Phase 391 (§7.35); the
+  `factorise` bound raised to 10^12 with Pratt certificates above 10^9 by
+  Phase 392 (§7.36); the other substrate facts (probability at other rates,
+  confidence for other rates and distances), prime above 10^9 and the plan
+  search stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -3701,13 +3706,13 @@ unchanged.
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, literal read from the question, last certificate step computed, no carried | to be run |
-| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value | to be run |
-| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be run |
-| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be run |
-| **C1** | the plans outside the slice stay unsaid (control) | ``factorise 2199023255552`` (answered, above 10^12), probability right at rate 1/5 and confidence at distance 1 rate 1/5 return ``None`` from ``plan_chain`` and ``plan_check`` | to be run |
-| **C2** | a wrong witness is refused (control) | ``factorise 1000000000000`` with offered factors ``((10, 12),)`` halts at exit 2; ``factorise 1000000007`` with the base of the last certificate entry changed to 1 halts at exit 2 | to be run |
-| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be run |
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, literal read from the question, last certificate step computed, no carried | **met**: 6 of 6 admitted, literal read (step 1), last step (2) computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value | **met**: 6 of 6 last step value equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | **met**: 6 of 6 not admitted, first drift at step 2, nothing promoted |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all 6 identical with the gate on and off |
+| **C1** | the plans outside the slice stay unsaid (control) | ``factorise 2199023255552`` (answered, above 10^12), probability right at rate 1/5 and confidence at distance 1 rate 1/5 return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all three return ``None`` from both |
+| **C2** | a wrong witness is refused (control) | ``factorise 1000000000000`` with offered factors ``((10, 12),)`` halts at exit 2; ``factorise 1000000007`` with the base of the last certificate entry changed to 1 halts at exit 2 | **met**: the composite-factor witness and the changed-base certificate both halted at exit 2, not admitted |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 15,709 machine steps (``factorise 4294967297``); all six sum to 29,891 |
 
 **What was known before this was written.** An exploratory read of the
 planner and ``primality_certificate`` in Python confirmed the six question
@@ -3717,4 +3722,45 @@ answers, that ``certificate.factorise`` splits all six inputs, that
 entries), and that the three controls return no chain or stay unsaid. No
 new GLM-BAT program was written or run before this declaration.
 
-*Last altered 20 December 2026 (Phase 392 pre-registration).*
+**What the run showed.** Marks T1-T4, C1, C2 and P1 are met. All six
+declared questions are admitted with the literal read at step 1 and the
+certificate step at step 2 computed, no carried step; the values equal the
+plan values: 1000000007^1, 2^1,1000000007^1, 10000000019^1,
+999999999989^1, 641^1,6700417^1 and 2^12,5^12. The Pratt certificate paths
+are cheap: factorise 1000000007 costs 2,807 machine steps (9-entry Pratt
+chain), factorise 2000000014 2,821 (same 9-entry chain), factorise
+10000000019 3,775 (12 entries) and factorise 999999999989 4,642 (14
+entries); factorise 4294967297 costs 15,709 steps by trial division of its
+two factors below 10^9 and factorise 1000000000000 costs 137 steps. The
+largest program is 15,709 machine steps and all six sum to 29,891. A lie
+at the last step is refused at step 2 in all six. With the gate on and off
+the six answers are identical. The three controls (factorise
+2199023255552, probability right at rate 1/5 and confidence at distance 1
+rate 1/5) return no chain. The composite-factor witness and the changed
+Pratt base both halt at exit 2. ``test_typed_factorise_above_10_9.py``
+5 passed in 6.26 s.
+
+**Not claimed.** The prime bound stays at 10^9: prime questions above 10^9
+stay carried. The other substrate facts (probability and confidence at
+other rates and distances) and the plan search stay unsaid. The Pratt
+check cites ``primality_certificate`` (``pratt_sound``); the generated
+machine program is not proved in Lean here. No held check ran; no stored
+measurement was written or retaken; no Lean verification is claimed.
+
+**Review (20 December 2026).** Fresh-eyes review found no functional gap
+in the rule, the six questions or the Pratt chain check, and one redundant
+program line: the line ``SET /A XQ={q}`` copied each prime q before the
+comparisons, and the comparisons now read the literal q. Each program
+with a Pratt factor falls by the number of prime bases in its chain:
+factorise 1000000007 falls from 2,807 to 2,790 machine steps, factorise
+2000000014 from 2,821 to 2,804, factorise 10000000019 from 3,775 to 3,749
+and factorise 999999999989 from 4,642 to 4,612; factorise 4294967297
+stays 15,709 and factorise 1000000000000 stays 137. The largest program
+is 15,709 and all six sum to 29,801. The Pratt check matches
+``primality_certificate._check_entry``: p at least 2, the product of q^e
+equals p - 1, each q is an earlier certified prime, a^(p-1) mod p = 1,
+a^((p-1)/q) mod p != 1, and the last entry equals the factor. The
+re-read focused test passes (5 passed in 6.30 s); the commit is amended
+and pushed.
+
+*Last altered 20 December 2026 (Phase 392 review).*

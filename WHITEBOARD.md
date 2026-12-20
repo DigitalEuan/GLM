@@ -1,6 +1,22 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `factorise` bound raised above 10^9 with Pratt certificates (20 December 2026, Phase 392)
+
+**The line.** After reviewing and pushing Phase 391 (`c90d5473`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): factorise above 10^9 was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.36 declares the rule (raise the factorise bound to 10^12; the planner's factorise certificate splits every such number, trial division checks a factor at most 10^9, and a Pratt certificate checks a factor above 10^9), the six questions, and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/carried_read.py` adds `FACTOR_LIMIT = 10^12`, a repeated-squaring modulo helper and the Pratt chain check, and uses trial division for a factor at most 10^9 and the Pratt check above 10^9; `reasoning/typed_ladder.py` accepts factorise inputs up to 10^12 and stores a Pratt certificate for each factor above 10^9; `tests/test_typed_factorise_above_10_9.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.36, `STATUS.md`, `WORK.yaml`, `WHITEBOARD.md` and the tests README are updated.
+
+**Review.** Fresh-eyes review found no functional gap in the rule, the six questions or the Pratt check, and removed one redundant program line: the Pratt chain check's `SET /A XQ={q}` line now reads the literal q in the comparison. The programs with a Pratt factor fall to 2,790, 2,804, 3,749 and 4,612 machine steps; the other two stay 15,709 and 137, largest 15,709 and all six sum to 29,801. The re-read focused tests pass in 6.30 s.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with the literal read at step 1 and the certificate step at step 2 computed, no carried step, values 1000000007^1, 2^1,1000000007^1, 10000000019^1, 999999999989^1, 641^1,6700417^1 and 2^12,5^12; programs 2,790, 2,804, 3,749, 4,612, 15,709 and 137 machine steps, largest 15,709 and all six sum to 29,801; every last-step lie refused at step 2; gate on and off identical for all six; factorise 2199023255552, probability right at rate 1/5 and confidence at distance 1 rate 1/5 (the controls) return no chain; a composite factor and a wrong Pratt certificate base halt at exit 2. `test_typed_factorise_above_10_9.py` 5 passed in 6.30 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the prime bound stays at 10^9, and the other substrate facts (probability and confidence at other rates and distances) and the plan search stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** The plan search, leaving the other substrate facts and prime above 10^9 unsaid; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `closure` substrate fact for XOR as GLM-BAT (19 December 2026, Phase 391)
 
 **The line.** After reviewing and pushing Phase 390 (`374adb8c`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the `closure` substrate fact for XOR was still unsaid.

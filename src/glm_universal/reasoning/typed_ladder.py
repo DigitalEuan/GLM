@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 20 December 2026 (Phase 392: the ``factorise`` bound rises to
+10^12, with a Pratt certificate for a prime factor above 10^9;
+studies/CARRIED_READ_STUDY.md §7.36).*
+
 *Last altered 19 December 2026 (Phase 391: the ``closure`` substrate fact
 for XOR is said as a certificate chain;
 studies/CARRIED_READ_STUDY.md §7.35).*
@@ -146,8 +150,9 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   certificate plan is said too: its inputs are read from the question and
   one ``certificate`` step offers the witness, which the machine checks
   independently before it writes the answer text.  An answered ``factorise``
-  certificate plan is said the same way when its input is at most 10^9:
-  the machine checks the offered prime factors by trial division and product.
+  certificate plan is said the same way when its input is at most 10^12:
+  the machine checks the offered prime factors by trial division up to
+  10^9, by a Pratt certificate above 10^9, and by product.
   A declared slice of the ``substrate`` facts is said as one ``certificate``
   step whose machine rule computes the value from the Golay census or plain
   arithmetic: ``codewords``, ``rate``, ``weight-count`` at any weight
@@ -324,7 +329,8 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
     """The inputs read from the question, then a certificate step whose
     offered witness the machine checks and writes the answer text from."""
     from . import certificates as cert
-    from .carried_read import PRIME_LIMIT, question_numbers
+    from . import primality_certificate as pc
+    from .carried_read import FACTOR_LIMIT, PRIME_LIMIT, question_numbers
     from .stepwise_script import Chain, Step
     vals = []
     for v in args:
@@ -347,14 +353,30 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
         if len(vals) != 1:
             return None
         n = vals[0]
-        if n < 1 or n > PRIME_LIMIT:
+        if n < 1 or n > FACTOR_LIMIT:
             return None
         got = cert.factorise(n)
         claim = ",".join(f"{p}^{e}" for p, e in got.factors) or "1"
         if claim != str(o.value):
             return None
+        proofs: List[Tuple[int, object]] = []
+        for p, _e in got.factors:
+            if p <= PRIME_LIMIT:
+                continue
+            try:
+                proof = pc.certify(p)
+            except pc.NoCertificate:
+                return None
+            if proof.get("kind") != "pratt":
+                return None
+            chain = tuple(
+                (int(ip), int(a),
+                 tuple((int(q), int(ex)) for q, ex in fs))
+                for ip, a, fs in proof["chain"])
+            proofs.append((p, chain))
         i = lit(n)
-        detail = {"kind": "factorise", "factors": got.factors}
+        detail = {"kind": "factorise", "factors": got.factors,
+                  "proofs": tuple(proofs)}
         inputs = (i,)
     elif o.plan.compute == "bezout":
         if len(vals) != 2:

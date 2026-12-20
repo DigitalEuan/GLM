@@ -49,8 +49,9 @@ Phase 151 carried every value that came from outside the machine.  Here:
   ``covering-radius`` (4) from the coset counts; Phase 390: ``outcome``
   at the even weights 4 and 20 (refused) from the weight-4 coset counts;
   Phase 391: ``closure`` for XOR (always) from the generator rows and the
-  census) and the exact folds ``even``, ``odd``, ``max``,
-  ``min`` are computed (:func:`compute`).
+  census; Phase 392: ``factorise`` inputs up to 10^12, with a prime factor
+  above 10^9 checked by a Pratt certificate) and the exact folds ``even``,
+  ``odd``, ``max``, ``min`` are computed (:func:`compute`).
 
 The found line goes to the output stream, which becomes the run's read log,
 never to a file: column 3's reader does not read a line with two
@@ -65,6 +66,11 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 20 December 2026 (Phase 392, review: the redundant
+``SET /A XQ={q}`` line is removed from the Pratt chain check; the
+``factorise`` bound rises to 10^12 and a prime factor above 10^9 is
+checked by a Pratt certificate; studies/CARRIED_READ_STUDY.md §7.36).*
 
 *Last altered 19 December 2026 (Phase 391: the ``closure`` substrate fact
 for XOR (always) is computed from the generator rows and the Golay census;
@@ -219,8 +225,9 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 from . import register_files as rf
 
 __all__ = [
-    "QUESTION_FILE", "NUMBER_JUNCTIONS", "PRIME_LIMIT", "question_numbers",
-    "question_file", "seed_files", "read_lines", "compute", "needle",
+    "QUESTION_FILE", "NUMBER_JUNCTIONS", "PRIME_LIMIT", "FACTOR_LIMIT",
+    "question_numbers", "question_file", "seed_files", "read_lines",
+    "compute", "needle",
 ]
 
 #: The machine's copy of the question's numbers.
@@ -240,8 +247,15 @@ NUMBER_JUNCTIONS: Tuple[Tuple[str, Fraction], ...] = (
 
 #: ``prime`` is computed up to here (trial division in a loop); above it the
 #: step stays carried.  Phase 366 raised it from 10^8 to 10^9, where the
-#: trial division still fits the 200,000-step stage budget.
+#: trial division still fits the 200,000-step stage budget.  A factorise
+#: factor at most this is also checked by trial division (Phase 392).
 PRIME_LIMIT: int = 10 ** 9
+
+#: ``factorise`` is said up to here; above it the plan stays unsaid.  The
+#: planner's factorise certificate splits every integer at most 10^12 (its
+#: trial-division bound 10^6 is the square root), and a prime factor above
+#: :data:`PRIME_LIMIT` is checked by a Pratt certificate (Phase 392).
+FACTOR_LIMIT: int = 10 ** 12
 
 _NUMBER = re.compile(r"(?<![\w.])-?\d+(?:/\d+)?(?:\.\d+)?")
 
@@ -338,6 +352,59 @@ def _euclid(b, a: str, c: str, out: str) -> None:
                 f"GOTO {top}", f":{top}D", f"SET /A {out}=EA"]
 
 
+def _powmod_lines(b, base: int, exp, mod: int) -> None:
+    """Lines setting ``MR`` to ``base**exp mod mod`` by repeated squaring,
+    for the Pratt certificate check (Phase 392)."""
+    top, even, done = b.label("MP"), b.label("MPS"), b.label("MPD")
+    b.lines += [
+        "SET /A MR=1",
+        f"SET /A MB={base}-({base}/{mod})*{mod}",
+        f"SET /A ME={exp}",
+        f":{top}", f"IF %ME% EQU 0 GOTO {done}",
+        "SET /A MT=ME-(ME/2)*2",
+        f"IF %MT% EQU 0 GOTO {even}",
+        "SET /A MT=MR*MB",
+        f"SET /A MR=MT-(MT/{mod})*{mod}",
+        f":{even}", "SET /A MT=MB*MB",
+        f"SET /A MB=MT-(MT/{mod})*{mod}",
+        "SET /A ME=ME/2", f"GOTO {top}", f":{done}"]
+
+
+def _pratt_lines(b, p: int, chain) -> None:
+    """Lines checking a Pratt certificate chain for the prime ``p``; the
+    machine mirrors ``primality_certificate._check_entry`` (Phase 392)."""
+    if not chain:
+        b.lines.append("EXIT /B 2")
+        return
+    known: List[int] = []
+    for entry in chain:
+        ip, base, fs = int(entry[0]), int(entry[1]), entry[2]
+        b.lines.append(f"IF {ip} LSS 2 EXIT /B 2")
+        b.lines.append("SET /A XF=1")
+        for q, ex in fs:
+            q, ex = int(q), int(ex)
+            loop, done = b.label("PQ"), b.label("PQD")
+            b.lines += ["SET /A XJ=0", f":{loop}",
+                        f"IF %XJ% GEQ {ex} GOTO {done}",
+                        f"SET /A XF=XF*{q}", "SET /A XJ=XJ+1",
+                        f"GOTO {loop}", f":{done}"]
+        b.lines.append(f"IF %XF% NEQ {ip - 1} EXIT /B 2")
+        for q, _ex in fs:
+            q = int(q)
+            b.lines.append("SET /A XOK=0")
+            b.lines += [f"IF {q} EQU {prior} SET /A XOK=1"
+                        for prior in known]
+            b.lines.append("IF %XOK% EQU 0 EXIT /B 2")
+        _powmod_lines(b, base, ip - 1, ip)
+        b.lines.append("IF %MR% NEQ 1 EXIT /B 2")
+        for q, _ex in fs:
+            q = int(q)
+            _powmod_lines(b, base, f"({ip}-1)/{q}", ip)
+            b.lines.append("IF %MR% EQU 1 EXIT /B 2")
+        known.append(ip)
+    b.lines.append(f"IF {known[-1]} NEQ {p} EXIT /B 2")
+
+
 def _sayable(text: str) -> bool:
     return bool(text.strip()) and text == text.strip() and \
         not (set(text) & set('<>|&%"^'))
@@ -374,6 +441,7 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
         b.lines.append(f"IF %{pn}N% LSS 1 EXIT /B 2")
         factors = tuple((int(str(p)), int(str(e)))
                         for p, e in d.get("factors") or ())
+        proofs = dict(d.get("proofs") or ())
         b.lines.append("SET /A XPROD=1")
         prev = None
         for p, e in factors:
@@ -385,13 +453,16 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                         f"IF %XJ% GEQ {e} GOTO {done}",
                         f"SET /A XPROD=XPROD*({p})",
                         "SET /A XJ=XJ+1", f"GOTO {loop}", f":{done}"]
-            top, prime = b.label("FACP"), b.label("FACPD")
-            b.lines += ["SET /A XD=2", f":{top}", "SET /A XQ=XD*XD",
-                        f"IF %XQ% GTR {p} GOTO {prime}",
-                        f"SET /A XR={p}-({p}/XD)*XD",
-                        "IF %XR% EQU 0 EXIT /B 2",
-                        "SET /A XD=XD+1",
-                        f"GOTO {top}", f":{prime}"]
+            if p <= PRIME_LIMIT:
+                top, prime = b.label("FACP"), b.label("FACPD")
+                b.lines += ["SET /A XD=2", f":{top}", "SET /A XQ=XD*XD",
+                            f"IF %XQ% GTR {p} GOTO {prime}",
+                            f"SET /A XR={p}-({p}/XD)*XD",
+                            "IF %XR% EQU 0 EXIT /B 2",
+                            "SET /A XD=XD+1",
+                            f"GOTO {top}", f":{prime}"]
+            else:
+                _pratt_lines(b, p, proofs.get(p))
             prev = p
         b.lines.append(f"IF %XPROD% NEQ %{pn}N% EXIT /B 2")
         text = ",".join(f"{p}^{e}" for p, e in factors) or "1"
