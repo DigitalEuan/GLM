@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 20 December 2026 (Phase 393 pre-registration: §7.37 declares the typed planner's plan search (its licence rule over the candidate plans) said as GLM-BAT before code -- a certificate step over the search record checks that every licensed reading agrees for an answered verdict, that two licensed readings differ for an ambiguous verdict and that no reading is licensed for a refused verdict, and a wrong record halts at exit 2; the other substrate facts and prime above 10^9 stay unsaid; no run yet).*
+
 *Last altered 20 December 2026 (Phase 392 review: the local Phase 392 commit is reviewed before its push; one redundant program line is removed -- the Pratt chain check's `SET /A XQ={q}` copied each q before comparing it, so the comparison now uses the literal q -- and each program with a Pratt factor falls: factorise 1000000007 from 2,807 to 2,790 machine steps, factorise 2000000014 from 2,821 to 2,804, factorise 10000000019 from 3,775 to 3,749 and factorise 999999999989 from 4,642 to 4,612, while factorise 4294967297 stays 15,709 and factorise 1000000000000 stays 137, largest 15,709 and all six sum to 29,801; the Pratt rule matches `primality_certificate._check_entry` (p >= 2, product of q^e = p-1, each q among earlier certified primes, a^(p-1) mod p = 1, a^((p-1)/q) mod p != 1, last entry equals the factor); the re-read focused test passes (5 passed in 6.30 s); the commit is amended and pushed; up next is the plan search, leaving the other substrate facts and prime above 10^9 unsaid; no held check, stored retake or Lean verification is claimed).*
 
 *Last altered 20 December 2026 (Phase 392: the `factorise` bound is raised to 10^12 with Pratt certificates above 10^9 in §7.36 -- 6 declared questions admitted with the literal read and certificate step computed and no carried step, values 1000000007^1, 2^1,1000000007^1, 10000000019^1, 999999999989^1, 641^1,6700417^1 and 2^12,5^12, programs 2,807, 2,821, 3,775, 4,642, 15,709 and 137 machine steps, largest 15,709 and all six sum to 29,891, a last-step lie refused at step 2, the gate on and off leaves all six answers unchanged, factorise 2199023255552, probability right at rate 1/5 and confidence at distance 1 rate 1/5 (the controls) still return no chain, and a composite factor and a wrong Pratt certificate base halt at exit 2; 5 focused tests pass in 6.26 s; up next is the plan search and the other substrate facts and prime above 10^9 stay unsaid; no stored measurement retaken and no Lean verification claimed).*
@@ -3764,3 +3766,95 @@ re-read focused test passes (5 passed in 6.30 s); the commit is amended
 and pushed.
 
 *Last altered 20 December 2026 (Phase 392 review).*
+
+### 7.37 The plan search's licence rule said as GLM-BAT (Phase 393)
+
+**What is said now (pre-registered before code).** The typed planner's plan
+search -- the rule that answers over the candidate plans it found -- is
+said as a GLM-BAT certificate step. The planner offers the search record
+(the verdict and the values of the licensed outcomes); the machine checks
+the rule over that record and writes the verdict: the agreed value when
+every licensed reading agrees, ``ambiguous`` when two licensed readings
+disagree, and ``refused`` when plans ran and none was licensed. A record
+that breaks the rule halts the run at exit 2. An answered plan of a said
+kind keeps its own chain (``plan_chain`` and ``plan_check``); the search
+certificate is used for an answered plan of another kind, for an ambiguous
+verdict and for a refused verdict. The other substrate facts and prime
+above 10^9 stay unsaid.
+
+**The rule, worked out from the definition.**
+
+* ``runtime/semantic_plan.plan_question`` runs every candidate plan and
+  calls ``accept``: the verdict is ``answered`` when at least one outcome is
+  licensed and every licensed outcome carries the same value (that value is
+  the answer); ``ambiguous`` when two licensed outcomes carry different
+  values; ``refused`` when plans ran and none is licensed; ``fallthrough``
+  when no frame read the question. ``SemanticPlan.lean`` proves the rule
+  order-independent (``accept_perm``) and the answer exactly the common
+  value (``accept_eq_answered_iff``).
+* The machine does not search for a candidate: as with a factorise or
+  Bezout witness, the planner offers the record and the machine checks the
+  rule over it. A record whose licensed values disagree for an answered
+  verdict, whose ambiguous verdict has fewer than two licensed values or no
+  two different ones, or whose refused verdict has a licensed value, stops
+  the run at exit 2.
+* The values are the outcome's own text (``str(o.value)``); a value with a
+  character GLM-BAT cannot say (``<>|&%"^``) has no chain.
+* No new census counter is added; commands outside the slice are unchanged.
+
+**The chain shape.**
+
+* ``typed_ladder.search_chain(planned)``: for a ``Planned`` whose verdict is
+  ``answered``, ``ambiguous`` or ``refused`` and which has a candidate
+  outcome, and whose licensed values are sayable, one ``certificate`` step
+  with empty inputs and detail ``{"kind": "search", "verdict": ...,
+  "candidates": len(outcomes), "licensed": tuple(values)}``. The step's
+  value is the plan search's own verdict: the plan's answer value when
+  answered, ``ambiguous`` or ``refused`` otherwise.
+* ``typed_ladder.search_check(planned)``: the machine's verdict, the reading
+  mode of ``planner_ladder.check_chain`` as in ``plan_check``: admitted only
+  when every step is read or computed, no step is carried, and the last
+  step is computed.
+* ``carried_read._certificate`` branch ``kind == "search"``: for
+  ``answered`` it writes each licensed value to a variable, checks every
+  value equals the first, and writes the first value to ``S<k>``; for
+  ``ambiguous`` it checks at least two licensed values and at least one
+  differing pair, and writes ``ambiguous``; for ``refused`` it checks there
+  is no licensed value and writes ``refused``.
+* ``runtime/semantic_plan.ask_planned``: with ``typed_ladder.ON`` the search
+  certificate gates an answered plan whose ``plan_check`` is ``None``, an
+  ambiguous verdict and a refused verdict; a not-admitted result is refused
+  as ``MACHINE_DRIFT`` and the payload carries the machine summary.
+
+**The declared six questions** (from the typed planner's six declared
+sets): ``does energy have the same dimensions as torque?`` (stress;
+ambiguous, two licensed readings ``False`` and ``True``), ``what is 7
+divided by 0?`` (adversarial; refused), ``is 3/2 prime?`` (adversarial;
+refused), ``convert 3 metres to kilograms`` (adversarial; refused), ``what
+is the atomic weight of carbon?`` (probe-canonical; answered, one licensed
+value ``12011/1000 (= 12.011)``, a ``field`` plan) and ``describe
+speed_of_light`` (probe-canonical; answered, one licensed value
+``describe=speed_of_light``, a ``describe`` plan).
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed at step 1, no carried | |
+| **T2** | the machine's value is the plan search's own verdict | 6 of 6 admitted and last step value equals the plan value (the agreed value when answered, ``ambiguous`` or ``refused`` otherwise) | |
+| **T3** | a lie at the last step of each said question is refused at its step | 6 of 6 not admitted, first drift at step 1, nothing promoted | |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | |
+| **C1** | the questions outside the slice stay unsaid (control) | ``why is the sky blue?`` (fallthrough, no candidate plan) and ``what does velocity mean?`` (licensed value with ``^``, not sayable) return ``None`` from ``search_chain`` and ``search_check``; ``factorise 2199023255552`` and probability right at rate 1/5 return ``None`` from ``plan_chain`` and ``plan_check`` | |
+| **C2** | a wrong record is refused (control) | the ambiguous question with only one licensed value, the answered question with two different licensed values, and the refused question with one licensed value each halt at exit 2 | |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | |
+
+**What was known before this was written.** An exploratory read of the
+typed planner over its six declared sets in Python confirmed the six
+verdicts and the licensed values: 169 answered, 6 refused and 1 ambiguous
+among the 176 questions with a candidate plan; the ambiguous question is
+``does energy have the same dimensions as torque?`` (``verify`` gives
+``False`` and ``verify-si7``/``same-field`` gives ``True``); the two
+answered questions of the slice have the values above. No new GLM-BAT
+program was written or run before this declaration.
+
+*Last altered 20 December 2026 (Phase 393 pre-registration).*
