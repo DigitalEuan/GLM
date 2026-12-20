@@ -149,8 +149,10 @@ Every one of the 4,096 codewords has syndrome weight **0**, so under the paper's
 | TGIC_v2 discrete Hodge conjecture as geometry | toy analogy, not a theorem and not solved or claimed here |
 | UBP constants, Boltzmann temperature, Monster/Hodge-number matches | fitted or analogy, not taken |
 
-**Taken on the answering path:** the exact finite audit `hodge_audit`, marks M1–M6, `tool hodge audit` with two English routes, `tools hodge-audit`, and 12 focused tests. **Left open:** the Hodge conjecture, Lean verification (no Lean file is written this round), and the Lean lane decision for the item.
+**Taken on the answering path:** the exact finite audit `hodge_audit`, marks M1–M6, `tool hodge audit` with two English routes, `tools hodge-audit`, and 12 focused tests. **Left open:** the Hodge conjecture and Lean verification (no Lean file is written this round; the item's four `Ghost*.lean` files are statically checked and their build is the owner's).
 
-The item stays at *tested* in the intake ledger; the Lean lane decision is open (`intake lean-defer catenary_hodge_package --decision "..." --why "..."` or `confirm-build`). No held check ran; the supplied bytes and every stored measurement are untouched.
+The item stays at *tested* in the intake ledger. Its Lean check is deferred to the end of the line (20 December 2026, `intake lean-defer catenary_hodge_package` recorded `lean_deferred`): Lean is not installed here and the owner's `scripts/rebuild_lean.sh` has no build record yet, so `confirm-build` stays the closing step when the build arrives. No held check ran; the supplied bytes and every stored measurement are untouched.
+
+*Last altered 20 December 2026 (Phase 406 pre-step: the item's Lean check is deferred to the end of the line; the four Ghost Lean files stay the owner's build and `confirm-build` closes them).*
 
 *Last altered 20 December 2026 (Phase 405: the pre-registered Hodge folder read is closed; all eight marks H1–H8 are met, the exact audit is in `substrate/ghost_census.py`, and §8 records the taken and refused claims).*

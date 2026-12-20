@@ -346,6 +346,10 @@ it at all. Neither is a reading, and the census counts both.
 
 `hodge/` is taken on 20 December 2026 (Phase 405) in [`CATENARY_HODGE_STUDY.md`](CATENARY_HODGE_STUDY.md): all 95 files are classified, the six repeated names and the 39 MB workspace JSON are named, the finite Golay claims are counted exactly, the false or convention-dependent claims are refused, and the exact audit is reached by `tool hodge audit` and `tools hodge-audit` with 12 focused tests; the Hodge conjecture and the UBP physical law are not taken.
 
+The item's Lean check is deferred to the end of the line on 20 December 2026 (`lean_deferred`): the four files `GhostColumn`, `GhostCensusCount`, `GhostAlignment` and `GhostDistance` pass the static check here, Lean is not installed in this workspace, and the owner's `scripts/rebuild_lean.sh` has no build record yet; `confirm-build` closes the deferral when the build arrives.
+
+*Last altered 20 December 2026 (the item's Lean check is deferred to the end of the line, `confirm-build` still open).*
+
 *Last altered 20 December 2026 (Phase 405: folder `hodge/` moved from `named` to `taken` in `CATENARY_HODGE_STUDY.md`).*
 
 *Last altered 20 December 2026 (Phase 404: folder `02/` moved from `named` to `taken` in `CATENARY_DIMENSION_STUDY.md`).*

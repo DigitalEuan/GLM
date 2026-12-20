@@ -1,6 +1,14 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the Lean lane decision for `catenary_hodge_package` (20 December 2026, Phase 406 pre-step)
+
+**The line.** Take the Lean lane decision for `catenary_hodge_package` (`lean-defer` or `confirm-build`), then move on to the next `source_material/ToDo` item that needs investigation.
+
+**The decision taken.** `intake lean-defer catenary_hodge_package` recorded `lean_deferred` on 20 December 2026. `confirm-build` is not available: Lean is not installed in this workspace and `scripts/logs/lean_build_evidence.json` does not exist, so the four files `GhostColumn`, `GhostCensusCount`, `GhostAlignment` and `GhostDistance` stay the owner's build; `confirm-build` closes the deferral when the record arrives. `intake check` reports 0 errors and names the deferral as a note. `CATENARY_HODGE_STUDY.md` §8, `CATENARY_HODGE_PACKAGE_STUDY.md`, `STATUS.md` and the `catenary_hodge_package` record now say so. The item stays at *tested*; no held check ran and no Lean verification is claimed.
+
+**Up next.** Phase 406: read folder `phantom-hunt-certrep/` of `dimensions_aristotle` (26 files: 8 Python, 5 certificate JSON, `gate_verdicts.json`, 6 logs, `comparison_table.csv`, `MANIFEST.txt`, 2 markdown, 1 TeX, 1 `.DS_Store`) exactly, pre-registered as `DIMENSIONS_CERTIFICATE_STUDY`.
+
 ## No round in flight — the Hodge folder of `catenary_hodge_package` (20 December 2026, Phase 405)
 
 **The line.** Review and push Phase 404 (`c19f16a1`), then take the last unread folder of `catenary_hodge_package`, `hodge/` (TGIC_v2 discrete Hodge dynamics, Literal Data Physics and the Discrete Hodge Conjecture), read it closely, and keep only what is real and useful.

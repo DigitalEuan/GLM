@@ -5186,10 +5186,10 @@ items:
       binary Golay [24,12,8] and GF(4) hexacode [6,3,4] weight enumerators, with the item's failed
       binary call on the hexacode (W(1) = 8 against 64), the 4,096 hexacode shadows, and the weight
       scaling that holds on 937 codewords with MOG columns of weight 0 or 2 and fails on 2,529; and
-      the exact Hodge folder audit of the tree's Golay code in substrate/ghost_census.py with XOR closure,
-      AND closure 1807/262144, 287,661 distinct octad pairs meeting in 11,385 / 170,016 / 106,260
-      with AND in code only on the 11,385 disjoint pairs (15/379), mass-defect minimum 12 for
-      distinct nonzero codewords and 8 with zero or equal pairs, the balanced pattern having 46,080
+      the exact Hodge folder audit of the tree's Golay code in substrate/ghost_census.py with XOR
+      closure, AND closure 1807/262144, 287,661 distinct octad pairs meeting in 11,385 / 170,016 /
+      106,260 with AND in code only on the 11,385 disjoint pairs (15/379), mass-defect minimum 12
+      for distinct nonzero codewords and 8 with zero or equal pairs, the balanced pattern having 46,080
       non-codewords of 46,656, covering radius 4 with exact mean 3433/1024, plain NOISE=0 alignment
       2,048 and top-row flip normalizing 4,096, the truncation ladder showing the 12-14 jump is an
       information-set artifact, the ternary generator control (minimum weight 3, not [12,6,6]), and
@@ -5197,9 +5197,8 @@ items:
     reaches: 'tool ghost-census prints the study four marks before the census and reads it: substrate/ghost_census.py
       behind the line, 262,144 / 2,048 / 260,096 on the tree alignment and 128 / 262,016 on the identity
       labelling; tool macwilliams and the English routes answer from substrate/mog.py with the five
-      MacWilliams marks first; tool hodge audit and its two English routes answer from
-      substrate/ghost_census.py with marks M1-M6 first, and tools hodge-audit answers on the command
-      line'
+      MacWilliams marks first; tool hodge audit and its two English routes answer from substrate/ghost_census.py
+      with marks M1-M6 first, and tools hodge-audit answers on the command line'
     shows: 'the census figure: 2,048 codewords where the package expects 4,096, so 260,096 ghosts,
       and chi-squared about 535.6 on 758 degrees of freedom refuses the bound-state reading; tool
       ghost-census prints 2/4 marks met, I3b and I4b missed; CATENARY_DIMENSION_STUDY §8: 6 of 6 marks
@@ -5207,12 +5206,13 @@ items:
       all 4,096 shadows lie in the hexacode, and the scaling holds on 937 codewords and fails on 2,529;
       CATENARY_HODGE_STUDY §8: 8 of 8 marks H1-H8 met, the hodge audit marks 6/6 met with XOR closure,
       AND closure 1807/262144, 46,080 balanced non-codewords, covering radius 4 with mean 3433/1024,
-      plain DHC alignment 2,048 against top-row flip 4,096, information-set artifact at 12-14,
-      ternary generator minimum weight 3, and zero syndrome energy on all 4,096 codewords'
+      plain DHC alignment 2,048 against top-row flip 4,096, information-set artifact at 12-14, ternary
+      generator minimum weight 3, and zero syndrome energy on all 4,096 codewords'
   disposition:
     decision: declined
-    basis: Its study misses I3, I4 and I3b and 2 of its 5 named tests fail; nothing of it is in the
-      package, and the Lean lane decision is open. It does not help as it stands.
+    basis: Its study misses I3, I4 and I3b and 2 of its 5 named tests fail; nothing of it was in
+      the package at intake, and the Lean check is deferred to the end of the line on 20 December
+      2026 (owner build outstanding, confirm-build). It does not help as it stands.
     date: 10 December 2026
   stage: tested
   studies:
@@ -5253,6 +5253,13 @@ items:
   - GhostCensusCount
   - GhostAlignment
   - GhostDistance
+  lean_deferred:
+    decision: 'The Lean build is the last check of the lane, not a toll gate on the way: owner''s
+      decision of 5 December 2026 (AGENTS.md section 5, ITERATE.md section 0.4).'
+    why: Lean is not installed in this workspace; the four Lean files GhostColumn, GhostCensusCount,
+      GhostAlignment and GhostDistance pass the static check here, and the owner's scripts/rebuild_lean.sh
+      has no build record yet. The check stays outstanding until the owner's build confirms it (confirm-build).
+    date: 20 December 2026
   glm_use:
     command: .venv/bin/python src/GLM.py -q "what is the hodge audit of the golay code"
     date: 20 December 2026
@@ -5283,41 +5290,36 @@ items:
     95 files classified: 31 Python, 20 JSON, 19 markdown, 11 text, 10 PNG, 1 TeX, 3 .DS_Store; six
     repeated names, five identical Python pairs and worklog.md; the 39 MB ubp_study_2026-07-20.json
     is workspace state); marks H1-H8 and M1-M6 met in `substrate/ghost_census.py`: XOR closed and
-    AND closure 115648/16777216 = 1807/262144; 287,661 distinct octad pairs meet in 11,385 / 170,016 /
-    106,260 with AND in code only on the 11,385 disjoint pairs (15/379); mass defect 12: 106260,
+    AND closure 115648/16777216 = 1807/262144; 287,661 distinct octad pairs meet in 11,385 / 170,016
+    / 106,260 with AND in code only on the 11,385 disjoint pairs (15/379); mass defect 12: 106260,
     14: 170016, 16: 11385, minimum 12 over distinct nonzero codewords and 8 with zero or equal pairs;
     balanced pattern (2,2,2,2,2,2) has 576 codewords of 46,656 and 46,080 non-codewords; covering
     radius 4 with vector distances 4,096 / 98,304 / 1,130,496 / 8,290,304 / 7,254,016 and exact mean
     3433/1024; codeword column parities 000000 on 2,048 and 111111 on 2,048, so plain NOISE=0 aligns
-    2,048 (maximum) and the top-row flip normalizes 4,096, while the DHC converse fails in both
-    frames; ladder [4,2,2] 1, [8,4,4] 11/32, tree 1807/262144, information-set 12 closure 1,
-    dependent 12 closure 65/128, 14-prefix 1057/4096; the item paper table contradicts its stored
-    12D 1.0 / 14D 0.2465; the item ternary generator gives 729 words with minimum weight 3 and is
-    not [12,6,6]; all 4,096 codewords have syndrome energy 0, refusing the E = MC² table rows; the
-    item own ldp_emc2_results.json records static E ≠ MC², information E = MC, dynamic E ≠ MC²;
-    `tool hodge audit` with two English routes and `tools hodge-audit` answer with marks M1-M6 first;
-    `tests/test_hodge_audit.py` 12 tests pass and `tests/test_idle_parts.py` 18 pass; folder `hodge/`
-    moves from named to taken; the Hodge conjecture and the UBP physical law are not taken; the item
-    stays at *tested*, supplied bytes and stored measurements are untouched, no held check ran and
-    no Lean verification is claimed.'
-  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the hodge
-    audit of the golay code" -- the exact Hodge folder audit answers through tool hodge audit: marks
-    6/6 met, XOR closed and AND closure 115648/16777216 = 1807/262144, octad pairs meeting in {0:
-    11385, 2: 170016, 4: 106260} with AND in code only 11385 (15/379), mass defect minimum 12 for
-    distinct nonzero (8 with zero/equal), balanced pattern 576 codewords and 46080 non-codewords,
-    covering radius 4 with exact mean 3433/1024, plain DHC alignment 2048 and top-row flip 4096, ladder
-    and truncation controls, zero syndrome energy on all 4096 codewords'
+    2,048 (maximum) and the top-row flip normalizes 4,096, while the DHC converse fails in both frames;
+    ladder [4,2,2] 1, [8,4,4] 11/32, tree 1807/262144, information-set 12 closure 1, dependent 12
+    closure 65/128, 14-prefix 1057/4096; the item paper table contradicts its stored 12D 1.0 / 14D
+    0.2465; the item ternary generator gives 729 words with minimum weight 3 and is not [12,6,6];
+    all 4,096 codewords have syndrome energy 0, refusing the E = MC² table rows; the item own ldp_emc2_results.json
+    records static E ≠ MC², information E = MC, dynamic E ≠ MC²; `tool hodge audit` with two English
+    routes and `tools hodge-audit` answer with marks M1-M6 first; `tests/test_hodge_audit.py` 12 tests
+    pass and `tests/test_idle_parts.py` 18 pass; folder `hodge/` moves from named to taken; the Hodge
+    conjecture and the UBP physical law are not taken; the item stays at *tested*, supplied bytes
+    and stored measurements are untouched, no held check ran and no Lean verification is claimed.'
+  last_action: '20 December 2026: Lean check deferred to the end of the line -- Lean is not installed
+    in this workspace; the four Lean files GhostColumn, GhostCensusCount, GhostAlignment and GhostDistance
+    pass the static check here, and the owner''s scripts/rebuild_lean.sh has no build record yet.
+    The check stays outstanding until the owner''s build confirms it (confirm-build).'
   next_step: 'Phase 405 (20 December 2026) took folder `hodge/` in `CATENARY_HODGE_STUDY.md`: all
-    95 files classified, marks H1-H8 met, `tool hodge audit` with two English routes and
-    `tools hodge-audit` on the path, 12 tests; the exact audit (XOR closure, AND closure 1807/262144,
-    octad pairs and mass defect, balanced pattern 46,080 non-codewords, covering radius 4 and exact
-    mean 3433/1024, DHC alignment 2,048 plain / 4,096 top-row flip, truncation ladder, ternary
-    control, zero syndrome energy on all 4,096 codewords) is available to the GLM. The Hodge
-    conjecture and the UBP physical law are not taken; the supplied bytes and stored measurements
-    are untouched. The Lean lane decision stays open: `intake lean-defer catenary_hodge_package
-    --decision "..." --why "..."` records it while the build is outstanding, or `confirm-build`
-    closes it; folder `01/` is named, folders `02/` and `hodge/` are taken; an acceptance may name
-    only met marks'
+    95 files classified, marks H1-H8 met, `tool hodge audit` with two English routes and `tools hodge-audit`
+    on the path, 12 tests; the exact audit (XOR closure, AND closure 1807/262144, octad pairs and
+    mass defect, balanced pattern 46,080 non-codewords, covering radius 4 and exact mean 3433/1024,
+    DHC alignment 2,048 plain / 4,096 top-row flip, truncation ladder, ternary control, zero syndrome
+    energy on all 4,096 codewords) is available to the GLM. The Hodge conjecture and the UBP physical
+    law are not taken; the supplied bytes and stored measurements are untouched. The Lean check is
+    deferred to the end of the line on 20 December 2026 (`lean_deferred`, recorded by `intake
+    lean-defer`); the owner''s build confirms it later with `intake confirm-build catenary_hodge_package`;
+    folder `01/` is named, folders `02/` and `hodge/` are taken; an acceptance may name only met marks'
 - id: dimensions_aristotle
   path: ToDo/dimensions_aristotle
   kind: full study
