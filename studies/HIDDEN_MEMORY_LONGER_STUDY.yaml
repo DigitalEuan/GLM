@@ -1,0 +1,93 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 20 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: Pre-registered before any module of the round exists; the exact figures follow in §8.
+directives:
+- D13
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - constants.py
+  - evaluation/hidden_memory_heldout.py
+  - reasoning/hidden_memory.py
+  - runtime/toolbox.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - reasoning/hidden_memory_longer.py
+  - tests/test_hidden_memory_longer.py
+  prose: HIDDEN_MEMORY_LONGER_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: HIDDEN_MEMORY_LONGER_STUDY
+junctions: []
+last_altered: 20 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - J1
+  - J2
+  - J3
+  - J4
+  - J5
+  - J6
+  - J7
+  - J8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does a longer walk (`WALK = 5` or `WALK = 6`) or a second-order register (the last two transitions,
+  14 bits) clear the declared floor `MIN_GAIN = 1/100` on the hidden-memory benchmark, with the same build/held-out
+  split, exact tables, Markov control and oracle?
+recomputed_by: '`glm_universal.reasoning.hidden_memory_longer.report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken
+  heading: 1. What the item offers, and what is taken
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-result
+  heading: 8. The result
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: hidden memory — the longer walk and the second-order register, declared before measurement
+verdict: Not yet measured; pre-registered.
+wobble_deps: []
