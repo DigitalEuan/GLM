@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 20 December 2026 (Phase 392 pre-registration: §7.36 declares the factorise bound raised to 10^12 with a Pratt certificate for each prime factor above 10^9 as GLM-BAT before code -- the offered prime factors checked by trial division up to 10^9 and by a Pratt certificate above 10^9, six declared questions, marks T1-T4, C1, C2 and P1; the prime bound stays at 10^9, the other substrate facts and the plan search stay unsaid; no run yet).*
+
 *Last altered 19 December 2026 (Phase 391 review: the local Phase 391 commit is reviewed before its push; no functional gap is found and no program line changes -- the closure XOR rule (the code is the row span of the twelve generator rows of G = [I_12 | B], so the XOR of two codewords is the XOR of the symmetric difference of two row subsets, and rows 0 and 1 differ in the six parity positions 0, 3, 7, 8, 9 and 11 so their XOR has weight 2 + 6 = 8) matches the generated program and the study, and the docs counts agree (each question 131,071 machine steps, largest 131,071, all six sum 786,426, the two-step program 131,086); the 5 tests pass in 124.12 s; the commit is amended and pushed; up next is factorise above 10^9 and the plan search, leaving the other substrate facts unsaid; no held check, stored retake or Lean verification is claimed).*
 
 *Last altered 19 December 2026 (Phase 391: the `closure` substrate fact for XOR is said as GLM-BAT in §7.35 -- 6 declared questions admitted with one certificate step computed and no carried step, value always, each program 131,071 machine steps, largest 131,071 and all six sum to 786,426, a last-step lie refused at step 1, the gate on and off leaves all six answers unchanged, probability right, wrong and refused at rate 1/5 and confidence at distances 1, 2 and 3 rate 1/5 (the controls) still return no chain, and closure with xor and and in one program walk the census once at 131,086 steps; 5 focused tests pass in 126.13 s; up next is factorise above 10^9 and the plan search, leaving the other substrate facts unsaid; no stored reading retaken and no Lean verification claimed).*
@@ -3638,3 +3640,81 @@ The re-read focused test passes (5 passed in 124.12 s); the commit is
 amended and pushed.
 
 *Last altered 19 December 2026 (Phase 391 review).*
+
+### 7.36 The factorise bound raised to 10^12, with Pratt certificates above 10^9 (Phase 392)
+
+**What is said now (pre-registered before code).** The factorise bound rises
+from 10^9 to 10^12. An answered ``factorise`` plan with input at most
+10^12 is said as a chain, and the machine checks its offered prime factors:
+a factor at most 10^9 by trial division as before, and a factor above 10^9
+by a Pratt certificate. The prime bound stays at 10^9, so prime questions
+above 10^9 stay carried; the other substrate facts and the plan search stay
+unsaid.
+
+**The rule, worked out from the definition.**
+
+* The planner's factorise certificate (``reasoning/certificates.py``, trial
+division bound 10^6) splits every integer at most 10^12 completely, since
+the square root of 10^12 is 10^6. So every answered ``factorise`` plan at
+most 10^12 has a product of prime powers equal to n.
+* Trial division of a prime p costs about six machine steps per integer from
+2 to the square root of p; at 10^9 it costs at most 189,755 steps (the
+Phase 366 measurement of ``factorise 999999937``), under the 200,000-step
+budget. A prime factor above 10^9 would cost too much by trial division.
+* A Pratt certificate (``reasoning/primality_certificate.py``, proved in
+``RequestProject/GLM/PrimalityCertificate.lean`` as ``pratt_sound``) is a
+chain of entries ``(p_i, a_i, [(q, e), ...])``: every ``p_i >= 2``, the
+product of ``q^e`` equals ``p_i - 1``, every ``q`` is certified by an
+earlier entry, ``a_i^(p_i - 1) mod p_i = 1`` and
+``a_i^((p_i - 1)/q) mod p_i != 1`` for each ``q``. The last entry is the
+prime p. By Pratt's theorem p is prime.
+* The machine checks each entry in exact integer arithmetic: it multiplies
+``q^e`` and compares it with ``p_i - 1``, checks each ``q`` appears among
+earlier entries, computes each power by repeated squaring modulo ``p_i``
+and tests its value, and checks the last entry is the offered factor.
+* If n is at most 10^12, at most one prime factor is above 10^6 (two such
+factors would multiply above 10^12). So at most one factor needs a
+certificate and all other factors are cheap to check.
+
+**The chain shape.**
+
+* ``_certificate_chain`` accepts a factorise input at most
+  ``FACTOR_LIMIT = 10^12`` (one definition in ``reasoning/carried_read.py``).
+  For each offered factor p above ``PRIME_LIMIT`` (10^9), it stores a Pratt
+  certificate from ``primality_certificate.certify(p)`` in the step detail
+  (``proofs``) when the certificate kind is ``pratt``; if no Pratt
+  certificate is found, it returns no chain.
+* ``carried_read._certificate`` emits the existing trial-division loop for
+  a factor p at most 10^9, and Pratt certificate checks for a factor above
+  10^9. A missing or wrong proof, or a composite factor, halts the run at
+exit 2.
+* No new census counters are added; commands outside the slice are
+unchanged.
+
+**The declared six questions.** ``factorise 1000000007`` (1000000007^1),
+``factorise 2000000014`` (2^1,1000000007^1), ``factorise 10000000019``
+(10000000019^1), ``factorise 999999999989`` (999999999989^1),
+``factorise 4294967297`` (641^1,6700417^1) and ``factorise
+1000000000000`` (2^12,5^12).
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, literal read from the question, last certificate step computed, no carried | to be run |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value | to be run |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | to be run |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | to be run |
+| **C1** | the plans outside the slice stay unsaid (control) | ``factorise 2199023255552`` (answered, above 10^12), probability right at rate 1/5 and confidence at distance 1 rate 1/5 return ``None`` from ``plan_chain`` and ``plan_check`` | to be run |
+| **C2** | a wrong witness is refused (control) | ``factorise 1000000000000`` with offered factors ``((10, 12),)`` halts at exit 2; ``factorise 1000000007`` with the base of the last certificate entry changed to 1 halts at exit 2 | to be run |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | to be run |
+
+**What was known before this was written.** An exploratory read of the
+planner and ``primality_certificate`` in Python confirmed the six question
+answers, that ``certificate.factorise`` splits all six inputs, that
+``primality_certificate.certify`` returns a Pratt certificate for
+1000000007 (9 entries), 10000000019 (12 entries) and 999999999989 (14
+entries), and that the three controls return no chain or stay unsaid. No
+new GLM-BAT program was written or run before this declaration.
+
+*Last altered 20 December 2026 (Phase 392 pre-registration).*
