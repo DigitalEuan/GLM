@@ -1,0 +1,99 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 20 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: Pre-registered before any module of the round exists; the exact audit figures follow
+  in §8.
+directives:
+- D13
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - constants.py
+  - reasoning/deep_holes.py
+  - runtime/toolbox.py
+  - substrate/lattice32.py
+  - substrate/lattice48.py
+  - tools.py
+  lean:
+  - HigherLattices
+  lean_held: []
+  lean_missing: []
+  missing:
+  - reasoning/nowmoment_escalation.py
+  - tests/test_nowmoment_escalation.py
+  prose: NOWMOMENT_ESCALATION_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: NOWMOMENT_ESCALATION_STUDY
+junctions: []
+last_altered: 20 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  - E6
+  - E7
+  - E8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does Phase 2 of `HISTORY_RECORDED_NOW_V4_STUDY` resolve the `octad_pair_hole` deep-hole superposition
+  by escalating to the 32-dimensional Barnes-Wall lattice or the 48-dimensional ternary lattice, and do
+  the code and minimum-distance claims behind that answer hold?
+recomputed_by: '`glm_universal.reasoning.nowmoment_escalation.report`'
+related:
+- NOWMOMENT_V4_PARTS_STUDY
+- NOWMOMENT_V4_STUDY
+- NOW_RECEIPT_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken
+  heading: 1. What the item offers, and what is taken
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-result
+  heading: 8. The result
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: History recorded in the now v4 — the 32D and 48D escalation read exactly
+verdict: Not yet measured; pre-registered.
+wobble_deps: []
