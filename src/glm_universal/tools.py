@@ -15,6 +15,12 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 408: ``tools sortie-six`` reads the
+ sortie-6 package folder read-only: the checksums and import gap, Gate M
+ rebuilt in integers to order 30, four exact rational certificates with their
+ truncated six-decimal bounds, the 10-row flight ledger matched to its log,
+ the quadratic-field certifier gap left open, the twin-root demonstration and
+ the refused perturbations).
 *Last altered 20 December 2026 (Phase 407: ``tools extension-family`` reads the
 explorations folder's 4096 one-bit extensions of G23, the stored table, the
 silent formula and the four stored annealing codes, marks M1-M6 first).*
@@ -5204,6 +5210,66 @@ def _extension_family(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _sortie_six(args) -> int:
+    """The sortie-6 package folder audited exactly, marks first."""
+    from .reasoning import sortie6_audit as s6
+    report = s6.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    hs, im = report["checksums"], report["imports"]
+    print(f"  folder           {report['folder']['files']} files, "
+          f"{report['folder']['bytes']} bytes; checksums "
+          f"{hs['matched']}/{hs['count']} present match; missing "
+          f"{', '.join(hs['missing']) or 'none'}")
+    print(f"  imports          {im['files_with_missing']} of 9 Python files "
+          f"need absent modules {', '.join(im['missing_modules'])}; "
+          f"census json present {im['census_json_present']}")
+    gm = report["gate_m"]
+    print(f"  Gate M           order {gm['N']}: Delta two ways "
+          f"{gm['delta_two_engines']}, tau mod 691 {gm['tau_mod_691']}, "
+          f"norm-2 {gm['theta_norm2']}, norm-4 {gm['shells']['4']}, "
+          f"norm-6 {gm['shells']['6']}; 196560 = 1104 + "
+          f"{gm['octads']}*128 + {gm['pm1']}; E8 match {gm['e8_match']}; "
+          f"stored report {report['gate_m_report']['report_ok']}, log "
+          f"{report['gate_m_report']['log_ok']}")
+    for tag, c in report["certificates"].items():
+        print(f"  certificate      {tag}: d {c['d']}, m {c['m']}, beta "
+              f"{c['beta']}, ok {c['ok']}, bound6 {c['bound6']} "
+              f"(floor {c['floor6']}, nearest {c['nearest6']})")
+    led = report["ledger"]
+    print(f"  ledger           {led['rows']} rows, {len(led['certified'])} "
+          f"certified; rows match {led['cert_rows_match']}, log match "
+          f"{led['log_ok']}; walls {', '.join(led['wall_reasons'])}; "
+          f"float metadata fields {led['float_metadata_fields']}")
+    qf = report["qfields"]
+    ql = qf["ledger"]
+    print(f"  quadratic fields {ql['rows']} rows: Q0 {ql['q0_ok']}/"
+          f"{ql['q0']} ok; Q1 accepted {ql['q1_accepted']} left open; "
+          f"refused {ql['q1_refused']} ({', '.join(ql['refusal_reasons'])}); "
+          f"gcd reduction gap {qf['reduction_gap']}, B=0 skips count "
+          f"{qf['b_zero_skips_root_count']}; report 1/32 "
+          f"{ql['report_mentions_1_32']}, ledger 1/32 "
+          f"{ql['ledger_has_1_32']}")
+    twin = report["twin_pair"]
+    print(f"  twin pair        Sturm count {twin['sturm_positive_roots']}, "
+          f"intervals hold {twin['left_roots']} and {twin['right_roots']}; "
+          f"1100-rung ladder sign changes {twin['ladder_sign_changes']}; "
+          f"Taylor {twin['taylor_ok']}, Mobius {twin['mobius_ok']}, comment "
+          f"typo {twin['comment_typo']}; sqrt2 width <= 2^-19 "
+          f"{twin['sqrt2_width_le_2m19']}")
+    pert = report["perturbations"]
+    print(f"  perturbations    all four refused {pert['all_refused']} "
+          f"(Gate M 1007, certificate U0, checksum hash, ledger bound)")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _ghost_census(args) -> int:
     """The NOISE=0 census on the MOG, with its marks printed first.
 
@@ -9117,6 +9183,16 @@ def _parser() -> argparse.ArgumentParser:
              "the weight-7 count, and the four stored annealing codes (about 4 s)")
     ext_line.add_argument("--json", action="store_true")
     ext_line.set_defaults(handler=_extension_family)
+
+    sortie_line = sub.add_parser(
+        "sortie-six",
+        help="the sortie-6 package folder audited exactly: checksums and import "
+             "gap, Gate M to order 30 with 759 octads, four exact rational "
+             "certificates, the 10-row ledger and run log, the quadratic-field "
+             "certifier gap, the twin-root demonstration and controls "
+             "(about 2.5 s)")
+    sortie_line.add_argument("--json", action="store_true")
+    sortie_line.set_defaults(handler=_sortie_six)
 
     lexicon_line = sub.add_parser(
         "ubp-lexicon",

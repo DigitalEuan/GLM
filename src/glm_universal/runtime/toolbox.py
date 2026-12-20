@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 408: `tool sortie six` answers from
+ `reasoning/sortie6_audit.py` -- the sortie-6 package folder read exactly (the
+ Gate M modular Leech theta window rebuilt to order 30, four stored rational
+ certificates verified, the 10-row flight ledger and run log matched, the
+ quadratic-field certifier gap recorded, the twin-root isolation demonstration
+ and the controls) with English routes; marks M1-M6 in
+ `studies/DIMENSIONS_SORTIE6_STUDY.md`.
 Last altered 20 December 2026 (Phase 407: `tool extension family` answers from
  `reasoning/coset_extensions.py` -- the explorations folder's 4096 one-bit
  extensions of the Golay code G23 audited exactly (minimum distance 7 or 8,
@@ -3706,6 +3713,100 @@ def _extension_family(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _sortie_six(arg: str) -> ToolResult:
+    """``tool sortie six [certificate tag]`` -- the sortie-6 package, marks first.
+
+    Reads the supplied ``sortie6-package/`` folder read-only and checks every
+    exact, finite claim: the checksums and import gap, Gate M rebuilt in
+    integers to order 30, the four stored rational certificates and their
+    exact bounds, the flight ledger and run log, the quadratic-field ledger
+    with the gap in its root reduction, and the twin-root demonstration with
+    four refused perturbations.  About 2.5 s.
+    """
+    from ..reasoning import sortie6_audit as s6
+    report = s6.audit()
+    marks = report["marks"]
+    want = arg.strip()
+    if want:
+        if want not in s6.CERT_TAGS:
+            return ToolResult(
+                False, f"sortie six: refused; '{want}' is not a stored "
+                       f"certificate tag ({', '.join(s6.CERT_TAGS)})")
+        c = report["certificates"][want]
+        passed = sum(1 for v in c["checks"].values() if v)
+        text = (
+            f"sortie six: certificate {want}: d {c['d']}, m {c['m']}, beta "
+            f"{c['beta']}, T_p {c['T_p']}: exact checks passed "
+            f"{passed}/{len(c['checks'])} (ok {c['ok']}); bound6 "
+            f"{c['bound6']} is floor(10^6 sqrt(B))/10^6 {c['checks']['bound6_is_floor']}; "
+            f"nearest six decimals {c['nearest6']} differs "
+            f"{c['nearest_differs']}; bound square {c['bound_square']}; "
+            f"marks {marks['met_count']}/{marks['count']} met"
+        )
+        figures = {
+            "marks met": f"{marks['met_count']}/{marks['count']}",
+            "tag": want,
+            "ok": c["ok"],
+            "checks passed": f"{passed}/{len(c['checks'])}",
+            "bound6": c["bound6"],
+            "nearest six decimals": c["nearest6"],
+            "bound square": c["bound_square"],
+            "floor": c["checks"]["bound6_is_floor"],
+        }
+        return ToolResult(bool(c["ok"]), text, figures)
+    hs, im = report["checksums"], report["imports"]
+    gm = report["gate_m"]
+    certs = report["certificates"]
+    led, qf = report["ledger"], report["qfields"]
+    ql = qf["ledger"]
+    twin, pert = report["twin_pair"], report["perturbations"]
+    floors = [c["bound6"] for c in certs.values()]
+    text = (
+        f"sortie six: marks {marks['met_count']}/{marks['count']} met; "
+        f"folder {report['folder']['files']} files, checksums {hs['matched']}/"
+        f"{hs['count']} present match, missing {hs['missing']}; imports: "
+        f"{im['files_with_missing']} of 9 supplied Python files need absent "
+        f"modules; Gate M to order {gm['N']}: Delta two ways "
+        f"{gm['delta_two_engines']}, tau mod 691 {gm['tau_mod_691']}, "
+        f"norm-4 {gm['shells']['4']}, norm-6 {gm['shells']['6']}, "
+        f"196560 = 1104 + {gm['octads']}*128 + {gm['pm1']}, E8 shells match "
+        f"{gm['e8_match']}; four certificates exact "
+        f"{all(c['ok'] for c in certs.values())} with truncated six-decimal "
+        f"bounds {', '.join(floors)}; ledger {led['rows']} rows, "
+        f"{len(led['certified'])} certified, {len(led['wall_reasons'])} named "
+        f"walls, rows match {led['cert_rows_match']}, log match "
+        f"{led['log_ok']}; quadratic fields: {ql['rows']} rows, Q0 "
+        f"{ql['q0_ok']}/{ql['q0']} ok, Q1 accepted "
+        f"{len(ql['q1_accepted'])} left open (gcd reduction false for "
+        f"irrational roots, B=0 skips the root count), refused "
+        f"{ql['q1_refused']} all '{', '.join(ql['refusal_reasons'])}', "
+        f"report says 1/32 but ledger has no 1/32 row; twin pair: Sturm "
+        f"count {twin['sturm_positive_roots']}, isolating intervals "
+        f"{twin['left_roots']} and {twin['right_roots']}, 1100-rung ladder "
+        f"sees {twin['ladder_sign_changes']} sign changes; four perturbations "
+        f"refused {pert['all_refused']}"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": report["folder"]["files"],
+        "checksums matched": f"{hs['matched']}/{hs['count']}",
+        "missing": list(hs["missing"]),
+        "files with missing imports": im["files_with_missing"],
+        "Gate M order": gm["N"],
+        "octads": gm["octads"],
+        "certificates ok": all(c["ok"] for c in certs.values()),
+        "bound6": dict((k, v["bound6"]) for k, v in certs.items()),
+        "ledger rows": led["rows"],
+        "ledger log match": led["log_ok"],
+        "Q1 accepted left open": list(ql["q1_accepted"]),
+        "Q1 refused": ql["q1_refused"],
+        "twin ladder changes": twin["ladder_sign_changes"],
+        "perturbations refused": pert["all_refused"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _ghost_census(arg: str) -> ToolResult:
     """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
 
@@ -4468,6 +4569,14 @@ TOOLS: Tuple[Tool, ...] = (
          "the four stored annealing codes re-costed", "derive", (),
          "studies/DIMENSIONS_EXPLORATIONS_STUDY.md", _extension_family,
          takes="a mask in 0..4095, or nothing for the whole audit"),
+    Tool("sortie six", "reasoning.sortie6_audit", "the sortie-6 package "
+         "folder audited exactly, marks first: the checksums and import gap, "
+         "Gate M rebuilt to order 30 with 759 octads, four exact rational "
+         "certificates with truncated six-decimal bounds, the 10-row ledger "
+         "matched to its run log, the quadratic-field certifier gap, the "
+         "twin-root demonstration and four refused perturbations", "derive",
+         (), "studies/DIMENSIONS_SORTIE6_STUDY.md", _sortie_six,
+         takes="a certificate tag in certs_sortie6, or nothing for the audit"),
     Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
          "bases folded as one exact table, marks first: 1,838 entries, "
          "1,792 ids, and the grade's rank agreement against popcount",
@@ -4782,6 +4891,13 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?: have)?", "tool extension family"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?profile of mask "
      r"(\d+) (?:in )?(?:the )?extension family", "tool extension family {1}"),
+    # 20 December 2026 (Phase 408): the sortie-6 package.
+    (r"(?:what is |what's |show |read |give me )?(?:the )?sortie six "
+     r"certificate (\S+)", "tool sortie six {1}"),
+    (r"(?:what is |what's |show |read |give me )?(?:the )?sortie six"
+     r"(?: package)?(?: (?:audit|report|study))?", "tool sortie six"),
+    (r"(?:what does |what is |what's |show |read |give me )?(?:the )?"
+     r"gate m(?: (?:window|audit|report|say))?", "tool sortie six"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
      "tool ubp lexicon"),
     (r"(?:what is |what are |what's |read |show |give me )?(?:the )?lean "

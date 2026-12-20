@@ -61,6 +61,7 @@ recomputed_by: (hand-written argument; nothing to recompute)
 related:
 - DIMENSIONS_CERTIFICATE_STUDY
 - DIMENSIONS_EXPLORATIONS_STUDY
+- DIMENSIONS_SORTIE6_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1

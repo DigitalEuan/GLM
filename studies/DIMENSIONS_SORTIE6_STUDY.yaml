@@ -7,7 +7,13 @@
 # Last altered 20 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: Not measured yet.
+deciding_figure: 'All eight marks H1–H8 met: 36 files (472,358 bytes), 13 of 14 checksums match and the
+  PDF is absent, 7 of 9 supplied Python files need absent modules; Gate M to order 30 with the twelve
+  shells 196560, 16773120, 398034000, 4629381120, 34417656000, 187489935360, 814879774800, 2975551488000,
+  9486551299680, 27052945920000, 70486236999360, 169931095326720 and 196560 = 1104 + 759*128 + 98304;
+  four certificates exact with truncated bounds 0.596512, 0.444677, 0.350827, 0.300170; ledger 10 rows
+  (4 certified, 6 walls); qledger 15 rows (Q0 3/3, Q1 2 accepted left open, 10 refused); twin Sturm count
+  2 with 0 sign changes on 1,101 rungs; audit marks M1–M6 met 6/6 in 2.87 s.'
 directives:
 - D13
 - D22
@@ -16,16 +22,17 @@ faculty: unknown
 file_refs:
   code:
   - constants.py
+  - reasoning/sortie6_audit.py
   - runtime/toolbox.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/sortie6_audit.py
-  - tests/test_sortie6_audit.py
+  missing: []
   prose: DIMENSIONS_SORTIE6_STUDY.md
-  test: []
+  test:
+  - test_idle_parts.py
+  - test_sortie6_audit.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -48,7 +55,15 @@ marks:
   - H6
   - H7
   - H8
-  met: []
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
+  - H7
+  - H8
   missed: []
 perturbations: []
 phase: 0
@@ -85,11 +100,26 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: The sortie-6 package — Gate M, four exact certificates, and the quadratic-field gap
-verdict: Not measured yet — this document pre-registers the folder read and its marks; §8 is written after
-  the measurement.
+verdict: 'Gate M, the four stored certificates and the twin-root demonstration stand as exact checks;
+  the quadratic-field certifier does not stand as stated. Gate M rebuilds in exact integers to order 30:
+  Delta is integral and equal to the Euler product, tau(n) = sigma_11(n) mod 691, theta_Leech = E6^2 +
+  1008 Delta has norm-4 = 196560 and norm-6 = 16773120 and matches all twelve stored shells at norms 4..26,
+  196560 = 1104 + 759*128 + 98304 with 759 octads counted on the tree''s own G24, and theta_E8 = E4 matches
+  the four enumerated shells. All four stored sortie-6 rational certificates pass every exact condition;
+  the stored six-decimal bounds are truncations of the exact square roots, so two (0.444677 and 0.300170)
+  are one below the nearest rounding and never overstate. The 10-row flight ledger and run log agree:
+  four certified rows and six named walls. In the quadratic-field ledger (15 rows), Q0 is 3/3 ok, ten
+  Q1 rows fail with `Ubar(T_p) > 0`, and two d=2 Q1 rows are accepted at delta=1/64; but the stated gcd
+  root reduction is false for irrational roots (counterexample `t - sqrt(2)`) and the source skips the
+  root count when B = 0, so the two accepted Q1 rows are left open, not claimed proved or disproved. The
+  report''s `delta = 1/32` statement has no ledger row. The twin-pair demonstration holds: two roots 2^-20
+  apart, Sturm count 2, two disjoint rational isolating intervals each holding one root, and a 1100-rung
+  sign ladder sees zero sign changes. The simplex flight, the VAS and Bareiss runtimes, the missing study
+  PDF, an independent Leech construction and the "no floats anywhere" wording (ledger metadata uses floats)
+  are not taken.'
 wobble_deps: []

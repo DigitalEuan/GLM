@@ -1,6 +1,19 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the sortie-6 package of `dimensions_aristotle` (20 December 2026, Phase 408)
+
+**The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `sortie6-package/` (36 files: the Gate M modular Leech window, four stored rational certificates, the 10-row flight ledger, the quadratic-field probes and the twin-root isolation demonstration).
+
+**Declared before code.** `studies/DIMENSIONS_SORTIE6_STUDY.md` §1–§4 fixes the folder read, the eight marks H1–H8, the controls and the questions before any module of the round; the pre-registration is committed as `ec1b6aab`.
+
+**What was built.** `reasoning/sortie6_audit.py` reads the folder read-only: the 36-file census and 14 checksums, the import gap, Gate M rebuilt in integers to order 30, the four stored certificates verified exactly, the ledger and run log matched, the quadratic-field ledger read with its root-reduction gap recorded, and the twin-root Sturm isolation with its blind 1100-rung ladder; `constants.py` adds `SORTIE6_ITEM`; `runtime/toolbox.py` adds `tool sortie six` with three English routes and a certificate route; `tools.py` adds `tools sortie-six`; `tests/test_sortie6_audit.py` adds 17 tests.
+
+**Seen.** All eight marks H1–H8 and module marks M1–M6 met 6/6 in 2.87 s: 36 files (472,358 bytes), 13 of 14 checksums match and `Designed-Dimensions_Study.pdf` is absent, 7 of 9 supplied Python files need absent modules; Gate M to order 30 with Delta two ways, tau mod 691, the twelve shells 196560..169931095326720, 196560 = 1104 + 759*128 + 98304 with 759 octads and E8 shells 240/2160/6720/17520; four certificates exact with bounds 0.596512, 0.444677, 0.350827, 0.300170 (all truncations); ledger 10 rows (4 certified, 6 walls) matched to the log; qledger 15 rows (Q0 3/3, two d=2 Q1 rows accepted left open, 10 refused `Ubar(T_p) > 0`), the gcd reduction false for irrational roots (`t - sqrt(2)`), the B=0 branch skipping the root count, and the report's unsupported `delta = 1/32` statement; twin pair Sturm count 2 with two isolating intervals and 0 sign changes on 1,101 rungs; four perturbations refused. No held check ran; no stored measurement was retaken; supplied bytes are untouched (36 files, 472,358 bytes); no Lean file was written and no Lean verification is claimed; the item stays at *tested*.
+
+**Up next.** The next unread folder of `dimensions_aristotle`: `Designed-Dimensions_fourth-sortie/`, `Designed-Dimensions_fifth-sortie/`, `sortie3-package/` or `lattice_studies/` (598 files, the largest).
+
+
 ## No round in flight — the explorations folder of `dimensions_aristotle` (20 December 2026, Phase 407)
 
 **The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `explorations/` (4 files: the 4096 one-bit extensions of the Golay code G23, the stored extension-family table and the annealing search runs).
