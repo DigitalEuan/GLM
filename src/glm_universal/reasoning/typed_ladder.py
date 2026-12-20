@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 20 December 2026 (Phase 399: the ``confidence`` substrate
+fact at rate 3/10 is said as a certificate chain;
+studies/CARRIED_READ_STUDY.md §7.43).*
+
 *Last altered 20 December 2026 (Phase 398: the ``probability`` substrate
 fact at rate 3/10 is said as a certificate chain;
 studies/CARRIED_READ_STUDY.md §7.42).*
@@ -185,8 +189,9 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   at every weight 0..24, ``probability`` at rates 0, 1, 3/10, 1/3, 1/4, 1/5,
   1/2, 1/10, 1/100, 1/1000 and 1/10000,
   ``always-right`` at a rate in [0, 1], ``closure`` for XOR, AND and OR,
-  ``perfect`` at 23 and 24, ``confidence`` at rates 1/2, 1/3, 1/4, 1/5,
-  1/10, 1/100, 1/1000 and 1/10000 for distances 0..3, ``unique-fraction``,
+  ``perfect`` at 23 and 24, ``confidence`` at rates 1/2, 3/10, 1/3, 1/4,
+  1/5, 1/10, 1/100, 1/1000 and 1/10000 for distances 0..3,
+  ``unique-fraction``,
   ``descent``,
   and ``kissing``.  The
   other substrate facts stay unsaid.  A plan the machine disagrees with is to be
@@ -442,7 +447,7 @@ def _substrate_chain(planned, o) -> Optional[object]:
     from the Golay census or plain arithmetic; ``None`` for a fact outside
     the said slice (Phases 364, 365, 367, 368, 369, 370, 371, 372, 373, 374,
     375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388,
-    389, 390, 391, 394, 395, 396, 397 and 398)."""
+    389, 390, 391, 394, 395, 396, 397, 398 and 399)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
@@ -517,6 +522,7 @@ def _substrate_chain(planned, o) -> Optional[object]:
         except (TypeError, ValueError, ZeroDivisionError):
             return None
         if not 0 <= dist <= 3 or rate not in (Fraction(1, 2),
+                                               Fraction(3, 10),
                                                Fraction(1, 3),
                                                Fraction(1, 4),
                                                Fraction(1, 5),
