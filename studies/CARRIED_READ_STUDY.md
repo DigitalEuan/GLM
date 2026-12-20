@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 20 December 2026 (Phase 396 pre-registration: §7.40 declares the `probability` substrate fact at rate 1/3 for right, wrong and refused as GLM-BAT, with the rule, the declared six questions and the marks T1-T4, C1, C2 and P1; the other rates and the other substrate facts and the prime bound above 10^9 stay unsaid; no new GLM-BAT program was written or run before this declaration).*
+
 *Last altered 20 December 2026 (Phase 395 review: no functional gap; the rate-1/5 branch matches the rule (posterior 4^(24-d) over the coset weight sum of 4^(24-w), divided by the gcd) and the four exact fractions and the recorded counts agree (programs 151,644, 168,035, 176,247, 180,339, 151,644 and 168,035, largest 180,339, all six sum to 995,944, C2 188,676); one documentation gap is fixed -- the `typed_ladder` module docstring now names rate 1/5 in the `probability` and `confidence` rate lists it gives -- and no program line changes; the re-read focused test passes (5 passed in 124.85 s); `brief --check`, `dates` and `git diff --check` pass; the local commit is amended and pushed).*
 
 *Last altered 20 December 2026 (Phase 395: the `confidence` substrate fact at rate 1/5 for distances 0..3 is said as GLM-BAT in §7.39 -- 6 declared questions admitted with one certificate step computed at step 1 and no carried step, values 281474976710656/284778124738561, 17592186044416/18837634928641, 1099511627776/1542057381121 and 68719476736/216108018001, programs 151,644, 168,035, 176,247, 180,339, 151,644 and 168,035 machine steps, largest 180,339 and all six sum to 995,944, a lie at the last step refused at step 1, the gate on and off leaves all six answers unchanged, the six controls (probability right/wrong/refused and confidence at distances 0..2 at rate 1/3) return no chain, and distances 0 and 1 at rate 1/5 in one program walk the census once at 188,676 steps; 5 focused tests pass in 160.78 s; up next is the other substrate facts and prime above 10^9 unsaid; no held check, stored retake or Lean verification is claimed).*
@@ -455,9 +457,10 @@ questions they withhold nothing, because nothing disagrees.
   `factorise` bound raised to 10^12 with Pratt certificates above 10^9 by
   Phase 392 (§7.36); the plan search's licence rule by Phase 393 (§7.37);
   `probability` at rate 1/5 by Phase 394 (§7.38); `confidence` at rate
-  1/5 by Phase 395 (§7.39); the other substrate facts (probability at
-  other rates, confidence at other rates and distances) and prime above
-  10^9 stay unsaid.
+  1/5 by Phase 395 (§7.39); `probability` at rate 1/3 by Phase 396
+  (§7.40); the other substrate facts (probability at other rates,
+  confidence at other rates and distances) and prime above 10^9 stay
+  unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -4179,3 +4182,100 @@ pass. The local commit is amended and pushed. No held check ran; no
 stored measurement was retaken; no Lean verification is claimed.
 
 *Last altered 20 December 2026 (Phase 395).*
+
+### 7.40 The ``probability`` substrate fact at rate 1/3 for right, wrong and refused, said as GLM-BAT (Phase 396)
+
+**What is said now (pre-registered before code).** One more slice of the
+``probability`` substrate fact is read as a chain and run by the batch
+machine in its reading mode (``reasoning/typed_ladder.py``): the exact
+chance that complete Golay decoding is right, wrong or refuses when each
+bit flips independently at rate 1/3. The other rates and the other
+substrate facts stay unsaid, and the prime bound stays at 10^9.
+
+**The rule, worked out from the definition.** At rate ``p = 1/3`` and
+``q = 2/3`` an error word of weight k has probability ``p^k q^(24-k) =
+2^(24-k) / 3^24``, so the common denominator is ``3^24 = 282429536481``
+and an error word of weight w has weight ``2^(24-w)`` in the numerator.
+Under complete decoding:
+
+* An error of weight k at most 3 is the unique leader of its coset, so
+  decoding is right. There are ``sum_{k=0..3} C(24,k) = 1 + 24 + 276 +
+  2024 = 2325`` such error words, so the right numerator is
+  ``sum_{k=0..3} C(24,k) * 2^(24-k) = 5620367360``. It shares no factor
+  with ``3^24``, so the fraction is ``5620367360/282429536481``.
+* The remaining ``4096 - 2325 = 1771`` cosets have a weight-4 leader and
+  six nearest codewords; decoding refuses every error word in them. By the
+  code's symmetry all 1771 have the weight enumerator of the coset of the
+  fixed weight-4 leader ``e4`` (bits 0..3 set): 6, 64, 360, 960, 1316,
+  960, 360, 64 and 6 words at weights 4, 6, 8, 10, 12, 14, 16, 18 and 20.
+  The coset sum with weights ``2^(24-w)`` is ``68860000``, so the refused
+  numerator is ``1771 * 68860000 = 121951060000``. It shares no factor with
+  ``3^24``, so the reduced fraction is
+  ``121951060000/282429536481``.
+* Every other error word is wrong: ``3^24 - 5620367360 - 121951060000 =
+  154858109121``. Its greatest common divisor with ``3^24`` is 27, so the
+  fraction is ``5735485523/10460353203``.
+
+The machine walks the Golay census over the 4095 nonzero codewords with
+the weight-4 coset counters ``YF4W<w>`` of Phase 379. It checks the census
+count 4096, the minimum weight 8, that the weight-4 coset has 6 words at
+weight 4, and that the coset counters sum to 4096. It computes 3^24 and
+2^24 by one loop and the binomial coefficients C(24,k) for k = 0..3 by a
+loop with a running power of 2 that divides by 2 each step; the weighted
+sum is the right numerator, and C(24,4) = 10626 divided by 6 gives 1771,
+which it checks equals 4096 minus the 2325 unique-leader cosets. It
+computes the refused numerator as 1771 times the weight-4 coset sum with
+weights 2^(24-w), sets wrong to ``3^24`` minus the right and refused
+numerators, divides both numerator and denominator by the gcd and writes
+the exact fraction. It does not copy the planner's claim.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text (one of the three
+  fractions above) as its claim and ``kind = substrate``,
+  ``fact = probability``, ``args = (outcome, 1, 3)`` with the outcome
+  ``right``, ``wrong`` or ``refused`` and the rate 1/3 as numerator 1 and
+  denominator 3.
+* ``_substrate_chain`` accepts ``probability`` with two plan arguments
+  (the outcome and the rate) when the outcome is ``right``, ``wrong`` or
+  ``refused`` and the rate is exactly 0, 1, 1/3, 1/4, 1/5, 1/2, 1/10,
+  1/100, 1/1000 or 1/10000; the step detail carries the outcome and the
+  rate's numerator and denominator as three arguments; the other rates and
+  the other facts outside the slice still return ``None``.
+* ``carried_read._certificate`` adds the rate-1/3 branch: the census walk,
+  the two loops and the gcd reduction as for the other rates.
+* The census gains no new counter (the weight-4 coset counters are shared
+  by the rates); existing programs are unchanged.
+
+**The declared six questions.**
+``what is the probability that the golay decoder is right at a bit-flip
+rate of 1/3`` (right), ``what is the probability that the golay decoder is
+wrong at a bit-flip rate of 1/3`` (wrong), ``what is the probability that
+the golay decoder refuses at a bit-flip rate of 1/3`` (refused), ``what is
+the probability that the golay decoder is right with a bit-flip rate of
+1/3`` (right), ``what is the probability that the golay decoder is wrong
+at a bit flip rate of 1/3`` (wrong) and ``what is the probability that the
+golay decoder refuses with a bit-flip rate of 1/3`` (refused).
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the six declared questions is said and computed | 6 of 6 admitted, one certificate step computed at step 1, no carried | |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value (the three exact fractions) | |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at step 1, nothing promoted | |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | confidence at distances 0, 1, 2 and 3 at rate 1/3, and probability right and wrong at rate 3/10, return ``None`` from ``plan_chain`` and ``plan_check`` | |
+| **C2** | two said facts in one program walk the census once (control) | right and wrong at rate 1/3 in one program: both steps computed, no carried, one census walk, admitted | |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | |
+
+**What was known before this was written.** An exploratory read in Python
+confirmed the three exact fractions (right ``5620367360/282429536481``,
+wrong ``5735485523/10460353203`` and refused
+``121951060000/282429536481``), that the typed planner answers all six
+declared wordings with the ``probability`` substrate plan at rate 1/3, and
+that the six controls (the still-unsaid confidence facts at rate 1/3 and
+probability at rate 3/10) are answered as substrate facts. No new GLM-BAT
+program was written or run before this declaration.
+
+*Last altered 20 December 2026 (Phase 396 pre-registration).*
