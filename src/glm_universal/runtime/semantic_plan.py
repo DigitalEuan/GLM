@@ -1,5 +1,10 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 20 December 2026 (Phase 393: :func:`ask_planned` gates the
+plan search's licence rule from :func:`glm_universal.reasoning.typed_ladder.
+search_check` for an answered plan whose kind has no chain, an ambiguous
+verdict and a refused verdict; studies/CARRIED_READ_STUDY.md §7.37).*
+
 *Last altered 18 December 2026 (Phase 348 review: the :func:`ask_planned`
 docstring names the early hand-off of an across-domains question to the
 engineering frame).*
@@ -2298,10 +2303,15 @@ def ask_planned(session, text: str) -> Solution:
         # the payload, never to the answer text.
         from ..reasoning import typed_ladder as tl
         machine = tl.plan_check(planned, session=session) if tl.ON else None
+        if machine is None and tl.ON:
+            machine = tl.search_check(planned)
         if machine is not None and not machine["admitted"]:
             kind_name = o.plan.compute or o.plan.intent
+            who = (f"the {kind_name} plan"
+                   if o.plan.compute in tl.KINDS or
+                   o.plan.intent in tl.INTENTS else "the plan search")
             reason = (f"{tl.REFUSAL}: the batch machine disagrees with the "
-                      f"{kind_name} plan (GLM.CarriedRead."
+                      f"{who} (GLM.CarriedRead."
                       f"first_lie_drifts); nothing was promoted")
             return Solution(query=query, kind="plan",
                             answer=f"refused: {reason}", ok=False,
@@ -2317,17 +2327,48 @@ def ask_planned(session, text: str) -> Solution:
                         answer=o.answer, steps=steps, expected=expected,
                         payload=payload, ok=True)
     if planned.verdict == "ambiguous":
+        from ..reasoning import typed_ladder as tl
+        machine = tl.search_check(planned) if tl.ON else None
+        if machine is not None and not machine["admitted"]:
+            reason = (f"{tl.REFUSAL}: the batch machine disagrees with the "
+                      f"plan search (GLM.CarriedRead."
+                      f"first_lie_drifts); nothing was promoted")
+            return Solution(query=query, kind="plan",
+                            answer=f"refused: {reason}", ok=False,
+                            error=reason,
+                            payload={"plan": trace, "verdict": "refused",
+                                     "machine": _machine_summary(machine)},
+                            steps=(Step("machine", reason,
+                                        f"drift = {machine['drift']}"),))
+        payload = {"plan": trace, "verdict": "ambiguous"}
+        if machine is not None:
+            payload["machine"] = _machine_summary(machine)
         return Solution(query=query, kind="plan", answer=f"refused: "
                         f"{planned.reason}", ok=False,
                         error=f"ambiguous: {planned.reason}",
-                        payload={"plan": trace, "verdict": "ambiguous"},
+                        payload=payload,
                         steps=(Step("ambiguous", planned.reason,
                                     "|values| > 1"),))
     solution = session.ask(text)
     if planned.verdict == "refused":
+        from ..reasoning import typed_ladder as tl
+        machine = tl.search_check(planned) if tl.ON else None
+        if machine is not None and not machine["admitted"]:
+            reason = (f"{tl.REFUSAL}: the batch machine disagrees with the "
+                      f"plan search (GLM.CarriedRead."
+                      f"first_lie_drifts); nothing was promoted")
+            return Solution(query=query, kind="plan",
+                            answer=f"refused: {reason}", ok=False,
+                            error=reason,
+                            payload={"plan": trace, "verdict": "refused",
+                                     "machine": _machine_summary(machine)},
+                            steps=(Step("machine", reason,
+                                        f"drift = {machine['drift']}"),))
         payload = dict(solution.payload)
         payload["plan"] = trace
         payload["verdict"] = "refused"
+        if machine is not None:
+            payload["machine"] = _machine_summary(machine)
         error = solution.error
         if not solution.ok:
             error = f"{planned.reason} (and the grammar: {solution.error})"

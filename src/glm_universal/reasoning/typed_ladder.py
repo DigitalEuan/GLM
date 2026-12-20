@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 20 December 2026 (Phase 393: the plan search's licence rule
+is said as a certificate chain (:func:`search_chain`, :func:`search_check`);
+studies/CARRIED_READ_STUDY.md §7.37).*
+
 *Last altered 20 December 2026 (Phase 392: the ``factorise`` bound rises to
 10^12, with a Pratt certificate for a prime factor above 10^9;
 studies/CARRIED_READ_STUDY.md §7.36).*
@@ -612,6 +616,58 @@ def plan_check(planned, say: bool = False, session=None
         return None
     files = cr.seed_files(chain, session) if session is not None else None
     c = pl.check_chain(chain, say=say, read=True, files=files)
+    c["chain"] = chain
+    c["last_computed"] = bool(c["computed"]) and \
+        c["computed"][-1] == len(chain.steps)
+    clean = bool(c["admitted"]) and c["last_computed"] and \
+        not c.get("carried")
+    c["admitted"] = clean
+    c["refusal"] = "" if clean else REFUSAL
+    return c
+
+
+def search_chain(planned) -> Optional[object]:
+    """The one-step certificate chain of the plan search's licence rule
+    (Phase 393): the planner offers the search record (the verdict and the
+    licensed outcomes' values) and the machine checks the rule over it.
+    ``None`` for a fallthrough, a record with no candidate outcome, or a
+    licensed value GLM-BAT cannot say."""
+    from .carried_read import _sayable
+    from .stepwise_script import Chain, Step
+    verdict = getattr(planned, "verdict", "")
+    if verdict not in ("answered", "ambiguous", "refused"):
+        return None
+    outcomes = tuple(planned.outcomes)
+    if not outcomes:
+        return None
+    values = tuple(str(o.value) for o in outcomes if o.licensed)
+    if any(not _sayable(v) for v in values):
+        return None
+    if verdict == "answered":
+        if planned.chosen is None or not values:
+            return None
+        claim = str(planned.chosen.value)
+        if not _sayable(claim):
+            return None
+    else:
+        claim = verdict
+    detail = {"kind": "search", "verdict": verdict,
+              "candidates": len(outcomes), "licensed": values}
+    step = Step(1, "certificate", (), claim, "plan search licence",
+                detail, "asked")
+    return Chain(planned.text, (step,), "typed")
+
+
+def search_check(planned, say: bool = False
+                 ) -> Optional[Dict[str, object]]:
+    """The machine's verdict on the plan search's licence rule (Phase
+    393): :func:`planner_ladder.check_chain` in the reading mode, as in
+    :func:`plan_check`; ``None`` when there is no chain."""
+    from . import planner_ladder as pl
+    chain = search_chain(planned)
+    if chain is None:
+        return None
+    c = pl.check_chain(chain, say=say, read=True)
     c["chain"] = chain
     c["last_computed"] = bool(c["computed"]) and \
         c["computed"][-1] == len(chain.steps)

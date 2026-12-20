@@ -1,6 +1,22 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the plan search's licence rule said as GLM-BAT (20 December 2026, Phase 393)
+
+**The line.** After reviewing and pushing Phase 392 (`093cb9ab`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the plan search was still unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.37 declares the rule (the typed planner's plan search, its licence rule over the candidate plans, is said as one GLM-BAT certificate step: the planner offers the search record, the machine checks that every licensed reading agrees for an answered verdict, that two licensed readings differ for an ambiguous verdict and that no reading is licensed for a refused verdict, and a wrong record halts at exit 2), the six questions and the marks T1-T4, C1, C2 and P1.
+
+**What was built.** `reasoning/typed_ladder.py` adds `search_chain` and `search_check`; `reasoning/carried_read.py` checks the search record (kind `search`); `runtime/semantic_plan.py` gates an answered plan whose `plan_check` is `None`, an ambiguous verdict and a refused verdict with `search_check`; `tests/test_typed_plan_search.py` adds 5 tests; `CARRIED_READ_STUDY.md` §7.4 and §7.37, `STATUS.md`, `WORK.yaml`, `WHITEBOARD.md` and the tests README are updated.
+
+**Review.** Fresh-eyes review found no functional gap and removed the temporary W variables from the search certificate (an answered verdict writes the first licensed value to `S<k>` and compares the others with it; an ambiguous verdict compares the pairs of literal values). The programs fall to 9, 6, 6, 6, 6 and 6 machine steps, largest 9 and all six sum to 39; the re-read focused tests pass in 10.20 s.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 are met: all 6 declared questions admitted with one certificate step computed at step 1 and no carried step (2 answered, 1 ambiguous, 3 refused), values `12011/1000 (= 12.011)`, `describe=speed_of_light` and the verdicts `ambiguous` and `refused`, programs 9, 6, 6, 6, 6 and 6 machine steps, largest 9 and all six sum to 39; every last-step lie refused at step 1; gate on and off identical for all six; `why is the sky blue?` and `what does velocity mean?` return no search chain; `factorise 2199023255552` and probability right at rate 1/5 return no plan chain; an ambiguous with one licensed value, an answered with two different licensed values and a refused with a licensed value each halt at exit 2. `test_typed_plan_search.py` 5 passed in 10.20 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was written and no Lean verification is claimed; the other substrate facts (probability and confidence at other rates and distances) and prime above 10^9 stay unsaid; the stored step-count readings wait on the owner's release.
+
+**Up next.** The other substrate facts (probability and confidence at other rates and distances) and prime above 10^9; the next round will declare the slice and the rule before code.
+
 ## No round in flight — the `factorise` bound raised above 10^9 with Pratt certificates (20 December 2026, Phase 392)
 
 **The line.** After reviewing and pushing Phase 391 (`c90d5473`), take the next unblocked named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): factorise above 10^9 was still unsaid.

@@ -50,7 +50,11 @@ Phase 151 carried every value that came from outside the machine.  Here:
   at the even weights 4 and 20 (refused) from the weight-4 coset counts;
   Phase 391: ``closure`` for XOR (always) from the generator rows and the
   census; Phase 392: ``factorise`` inputs up to 10^12, with a prime factor
-  above 10^9 checked by a Pratt certificate) and the exact folds ``even``,
+  above 10^9 checked by a Pratt certificate; Phase 393: the plan search's
+  licence rule over the offered search record: every licensed reading agrees
+  for an answered verdict, two licensed readings differ for an ambiguous
+  verdict and no reading is licensed for a refused verdict) and the exact
+  folds ``even``,
   ``odd``, ``max``, ``min`` are computed (:func:`compute`).
 
 The found line goes to the output stream, which becomes the run's read log,
@@ -66,6 +70,10 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 20 December 2026 (Phase 393: the plan search's licence rule
+is checked from the offered search record (kind ``search``);
+studies/CARRIED_READ_STUDY.md §7.37).*
 
 *Last altered 20 December 2026 (Phase 392, review: the redundant
 ``SET /A XQ={q}`` line is removed from the Pratt chain check; the
@@ -467,6 +475,31 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
         b.lines.append(f"IF %XPROD% NEQ %{pn}N% EXIT /B 2")
         text = ",".join(f"{p}^{e}" for p, e in factors) or "1"
         b.lines.append(f"SET S{k}={text}")
+        return "verdict"
+
+    if kind == "search":
+        verdict = str(d.get("verdict", ""))
+        vals = tuple(str(v) for v in d.get("licensed") or ())
+        if verdict == "answered":
+            b.lines.append(f"IF {len(vals)} LSS 1 EXIT /B 2")
+            b.lines.append(f"SET S{k}={vals[0]}")
+            for v in vals[1:]:
+                b.lines.append(f'IF NOT "%S{k}%"=="{v}" EXIT /B 2')
+            return "verdict"
+        if verdict == "ambiguous":
+            b.lines.append(f"IF {len(vals)} LSS 2 EXIT /B 2")
+            b.lines.append("SET /A XD=0")
+            for i in range(len(vals)):
+                for j in range(i + 1, len(vals)):
+                    b.lines.append(f'IF NOT "{vals[i]}"=="{vals[j]}" '
+                                   "SET /A XD=1")
+            b.lines += ["IF %XD% NEQ 1 EXIT /B 2", f"SET S{k}=ambiguous"]
+            return "verdict"
+        if verdict == "refused":
+            b.lines += [f"IF {len(vals)} NEQ 0 EXIT /B 2",
+                        f"SET S{k}=refused"]
+            return "verdict"
+        b.lines += ["EXIT /B 2"]
         return "verdict"
 
     if kind == "bezout":
