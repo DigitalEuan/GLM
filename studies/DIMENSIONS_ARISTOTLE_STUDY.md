@@ -185,13 +185,17 @@ it at all. Neither is a reading, and the census counts both.
 | `Designed-Dimensions_fourth-sortie/` | 53 files: 22 Python, 12 TeX | unread |
 | `RequestProject/` | 5 Lean files | named |
 | `design-track/` | 23 files: 6 CSV, 5 JSON, 4 text, 4 Python | named |
-| `explorations/` | 4 files: 2 text, 1 Python, 1 C | unread |
+| `explorations/` | 4 files: 2 text, 1 Python, 1 C | taken |
 | `lattice_studies/` | 598 files: 197 JSON, 115 Python, 63 TeX, 59 logs | unread |
 | `phantom-hunt-certrep/` | 26 files: 8 Python, 6 JSON, 6 logs | taken |
 | `sortie3-package/` | 74 files: 29 JSON, 14 Python, 12 TeX | unread |
 | `sortie6-package/` | 36 files: 12 TeX, 9 Python, 5 JSON | unread |
 
 `phantom-hunt-certrep/` is taken on 20 December 2026 (Phase 406) in [`DIMENSIONS_CERTIFICATE_STUDY.md`](DIMENSIONS_CERTIFICATE_STUDY.md): all 26 files are classified (24 of the manifest's 25 entries match sha256 and size, and `report/report.pdf` is listed but absent), the folder's exact engine is rebuilt in `Fraction` and reproduces its 12 Gate 0 and Gate D self-tests, all five stored rational Cohn-Elkies certificates (d=1,2,3,4,8) are verified exactly (Laguerre identity, exact double roots, half-line signs, bound square, 40-digit decimal), the parity law holds with odd degrees 17,13,11,11,11, the E8 shells match 240 sigma_3(n) and the stored log, four perturbations are refused, the folder's opposite-sign dual helper refuses all five, and the exact tripwire clears the achieved densities; the float LP search, the 40-digit Poisson check, the d=23 smoke certificate and the d=24 no-cert row are not taken.
+
+`explorations/` is taken on 20 December 2026 (Phase 407) in [`DIMENSIONS_EXPLORATIONS_STUDY.md`](DIMENSIONS_EXPLORATIONS_STUDY.md): all 4 files are classified with their sizes and SHA-256 hashes (7,522 bytes), the G23 substrate is rebuilt in integers (4096 codewords, distance 7, standard weight enumerator, perfect 3-error-correcting), all 4096 one-bit extensions have minimum distance at least 7 (distances {7: 4095, 8: 1}; mask 4095 is G24) and covering radius at most 4 (all 4096 syndromes hit, max list 6), the stored 8-row `extension_family_output.txt` table is reproduced byte for byte and row for row, the silent weight-4 count equals 35 times the number of weight-7 codewords for every mask (stored silent 0..8855 = 35 x weight-7 counts 0,77,112,125,128,141,176,253), the four stored annealing codes re-cost exactly (ss 180393, 181767, 179697, 177813), and the controls separate (complement pairing, raw enumeration on f = 0, 1, 4095, four perturbations refused); the annealing search itself, the two empty d >= 7 runs, the missing STUDY-REPORT.md and codes outside the extension family are not taken.
+
+*Last altered 20 December 2026 (Phase 407: folder `explorations/` moved from `unread` to `taken` in `DIMENSIONS_EXPLORATIONS_STUDY.md`).*
 
 *Last altered 20 December 2026 (Phase 406: folder `phantom-hunt-certrep/` moved from `unread` to `taken` in `DIMENSIONS_CERTIFICATE_STUDY.md`).*
 

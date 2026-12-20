@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 407: ``tools extension-family`` reads the
+explorations folder's 4096 one-bit extensions of G23, the stored table, the
+silent formula and the four stored annealing codes, marks M1-M6 first).*
+
 *Last altered 20 December 2026 (Phase 406: ``tools cohn-elkies`` reads the
 phantom-hunt folder's five stored rational Cohn-Elkies certificates, the parity
 law, the E8 shells and the controls, marks M1-M6 first).*
@@ -5166,6 +5170,40 @@ def _cohn_elkies(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _extension_family(args) -> int:
+    """The explorations folder's 4096 one-bit extensions of G23, marks first."""
+    from .reasoning import coset_extensions as ce
+    report = ce.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}" if marks["missed"] else ""))
+    print()
+    fam = report["extension_family"]
+    print(f"  masks            {fam['masks']}, distances "
+          f"{fam['distance_counts']}, all syndromes hit "
+          f"{fam['all_syndromes_covered']}, max list {fam['max_list']}")
+    print(f"  stored table     text match {fam['table_text_match']}, rows match "
+          f"{fam['table_rows_match']}, {fam['table_rows']} rows, counts sum "
+          f"{fam['table_counts_sum']}")
+    for r in fam["rows"]:
+        print(f"  {r['codes']:5d} codes      silent wt-4 {r['silent']:5d}  "
+              f"profile {r['profile']}")
+    print(f"  silent formula   35 x weight-7 on all masks "
+          f"{fam['silent_formula_all']}, weight-7 counts "
+          f"{fam['weight7_counts']}")
+    controls = report["controls"]
+    print(f"  controls         complement pairing "
+          f"{controls['complement_pairing']}, G24 {controls['g24']}, dead "
+          f"coordinate {controls['dead_coordinate']}, perturbations refused "
+          f"{report['perturbations_refused']}")
+    print(f"  stored runs      four search codes match {report['runs']['ok']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _ghost_census(args) -> int:
     """The NOISE=0 census on the MOG, with its marks printed first.
 
@@ -9070,6 +9108,15 @@ def _parser() -> argparse.ArgumentParser:
              "the parity law, the E8 shells and the controls (about 3.5 s)")
     cohn_line.add_argument("--json", action="store_true")
     cohn_line.set_defaults(handler=_cohn_elkies)
+
+    ext_line = sub.add_parser(
+        "extension-family",
+        help="the explorations folder's 4096 one-bit extensions of G23 audited "
+             "exactly: minimum distance 7 or 8, covering radius at most 4, the "
+             "stored table reproduced row for row, the silent formula 35 times "
+             "the weight-7 count, and the four stored annealing codes (about 4 s)")
+    ext_line.add_argument("--json", action="store_true")
+    ext_line.set_defaults(handler=_extension_family)
 
     lexicon_line = sub.add_parser(
         "ubp-lexicon",

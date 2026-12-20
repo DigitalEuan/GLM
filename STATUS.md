@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 20 December 2026 (Phase 407, `WORK.yaml` row `supplied-items`: folder `explorations/` of the supplied `dimensions_aristotle` item is read in `DIMENSIONS_EXPLORATIONS_STUDY.md`: all 4 files are classified with sizes and SHA-256 (7,522 bytes); all eight marks H1–H8 hold: the G23 substrate is rebuilt in integers (4096 codewords, distance 7, standard weight enumerator, perfect 3-error-correcting, low 12-bit bijection), all 4096 one-bit extensions have distance at least 7 (distances `{7: 4095, 8: 1}`; only mask 4095 is G24, mask 0 is G23 with a dead coordinate) and covering radius at most 4 (all 4096 syndromes hit, max list 6), the stored 8-row `extension_family_output.txt` table is reproduced byte for byte and row for row (silent values 0..8855 = 35 × weight-7 counts 0,77,112,125,128,141,176,253), the silent formula holds for every mask and the direct definition agrees on `f = 0, 1, 4095`, the four stored annealing codes re-cost exactly (`ss` 180393, 181767, 179697, 177813), and the controls separate (complement pairing, raw enumeration, four perturbations refused); `tool extension family` with two English routes and a mask route and `tools extension-family` answer with marks M1–M6 first, and 11 focused tests pass; folder `explorations/` moves from `unread` to `taken`; the annealing search itself, the two empty `d >= 7` runs, the missing `STUDY-REPORT.md` and codes outside the extension family are not taken; no held check ran, the supplied bytes and stored measurements are untouched, and no Lean verification is claimed).*
+
 *Last altered 20 December 2026 (Phase 406, `WORK.yaml` row `supplied-items`: the Lean check of `catenary_hodge_package` is deferred to the end of the line on 20 December 2026 (`lean_deferred`, `confirm-build` still open), and folder `phantom-hunt-certrep/` of the supplied `dimensions_aristotle` item is read in `DIMENSIONS_CERTIFICATE_STUDY.md`: all 26 files are classified (24 of the MANIFEST 25 entries match sha256 and size, `report/report.pdf` listed but absent); all eight marks H1–H8 hold: the exact engine in `reasoning/cohn_elkies.py` rebuilds the 12 Gate 0 and Gate D self-tests, all five stored rational Cohn–Elkies certificates (d=1,2,3,4,8) verify exactly (Laguerre identity, U0=1, V0>0, exact double roots at T_p and the omegas with G>0 and W>0 beyond, bound square `beta^d / V0^2`, nearest 40-digit decimal), the parity identity `lc(V)=(-1)^m lc(U)` holds with odd degrees 17,13,11,11,11, the E8 shells by direct enumeration are 240,2160,6720,17520,30240,60480 matching 240 sigma_3(n) and the stored log, four perturbations are refused, the folder's opposite-sign dual helper refuses all five, and every exact bound square clears the achieved density square; `tool cohn elkies` with two English routes and `tools cohn-elkies` answer with marks M1–M6 first, and 13 focused tests pass; folder `phantom-hunt-certrep/` moves from `unread` to `taken`; the float LP search, the 40-digit Poisson check, the d=23 smoke certificate and the d=24 no-cert row are not taken; no held check ran, the supplied bytes and stored measurements are untouched, and no Lean verification is claimed).*
 
 *Last altered 20 December 2026 (Phase 405, `WORK.yaml` row `supplied-items`: folder `hodge/` of the supplied `catenary_hodge_package` item is read in `CATENARY_HODGE_STUDY.md`; all eight marks H1–H8 hold: XOR closure and AND closure 115,648/16,777,216 = 1807/262144, the 287,661 distinct octad pairs meet in {0: 11,385, 2: 170,016, 4: 106,260} with AND in code only for the 11,385 disjoint pairs (15/379), the mass-defect minimum is 12 for distinct nonzero codewords and 8 with zero or equal pairs, the balanced pattern has 46,080 non-codewords of 46,656 vectors, the covering radius is 4 with exact mean 3433/1024, plain `NOISE = 0` aligns 2,048 codewords and the top-row flip normalizes 4,096, the ladder and truncation controls show 12–14 is an information-set artifact, the item's ternary generator has minimum weight 3 and is not [12,6,6], and every one of the 4,096 codewords has syndrome energy 0 so the `E = MC²` codeword rows are refused; `substrate/ghost_census.py` holds `hodge_audit`, `tool hodge audit` with two English routes and `tools hodge-audit` answer with marks M1–M6 first, and 12 focused tests pass; folder `hodge/` moves from `named` to `taken`; the item stays at *tested* with the Lean lane decision open; no held check ran, the supplied bytes and stored measurements are untouched, and no Lean verification is claimed).*
@@ -1580,6 +1582,29 @@ that need deeper investigation and fixing/testing.
     stays at *tested*; no held check ran, the supplied bytes and stored
     measurements are untouched and no Lean verification is claimed.
 
+    Phase 407 took the next unread folder of `dimensions_aristotle`,
+    `explorations/`, in
+    [`DIMENSIONS_EXPLORATIONS_STUDY.md`](studies/DIMENSIONS_EXPLORATIONS_STUDY.md): all
+    4 files are classified with sizes and SHA-256 (7,522 bytes), the G23
+    substrate is rebuilt in integers (4096 codewords, distance 7, standard
+    weight enumerator, perfect 3-error-correcting), all 4096 one-bit
+    extensions have distance at least 7 (distances `{7: 4095, 8: 1}`; only
+    mask 4095 is G24, mask 0 is G23 with a dead coordinate) and covering
+    radius at most 4 (all 4096 syndromes hit, max list 6), the stored 8-row
+    `extension_family_output.txt` table is reproduced byte for byte and row
+    for row (silent values 0..8855 = 35 × weight-7 counts
+    0,77,112,125,128,141,176,253), the silent formula holds for every mask,
+    the four stored annealing codes re-cost exactly (`ss` 180393, 181767,
+    179697, 177813), and the controls separate (complement pairing, raw
+    enumeration on `f = 0, 1, 4095`, four perturbations refused).
+    `reasoning/coset_extensions.py` holds the audit, `tool extension family`
+    and `tools extension-family` answer with marks M1–M6 first, 11 focused
+    tests pass, and folder `explorations/` moves from `unread` to `taken`. The
+    annealing search itself, the two empty `d >= 7` runs, the missing
+    `STUDY-REPORT.md` and codes outside the extension family are not taken;
+    the item stays at *tested*; no held check ran, the supplied bytes and
+    stored measurements are untouched and no Lean verification is claimed.
+
 14. **The repository, reorganised to the directive** (the owner's revaluation,
     13 December 2026). The directive is stated at the head of
     [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md): a geometric language
@@ -2022,7 +2047,7 @@ nothing in the owner's answers above closed a different open item.
 | `40_questions` | absorbed | closed 17 December 2026 (Phase 321): `lean_not_owed`, acceptance against `SCHOOL_FORTY_STUDY` with 12 of 12 marks S1-S12, filed in `source_material/done/40_questions.txt` and absorbed into `evaluation/school_forty` and `reasoning/school_forms`; `tool school` asks the forty twice, 25 as supplied and 26 as read, 0 wrong |
 | `attention` | tested | finite claims need Lean verification (owner build), then promotion measured against the GLM |
 | `catenary_hodge_package` | tested | Lean check deferred to the end of the line 20 December 2026 (`lean_deferred`; owner build outstanding, `confirm-build`); folders `01/` named, `02/` and `hodge/` taken; supplied suite needs `mpmath`, which `.venv` does not have |
-| `dimensions_aristotle` | tested | folder `phantom-hunt-certrep/` taken 20 December 2026 (Phase 406, `DIMENSIONS_CERTIFICATE_STUDY`): five stored rational Cohn–Elkies certificates verified exactly, E8 shells, parity law, controls; `tool cohn elkies`; 13 tests; I5 met 17 December 2026 (Phase 325, §9); Lean obligations L1-L5 written; owner build and the remaining marks |
+| `dimensions_aristotle` | tested | folders `phantom-hunt-certrep/` (Phase 406) and `explorations/` (Phase 407) taken: five stored rational Cohn–Elkies certificates verified exactly; the 4096 one-bit extensions of G23 (distances {7: 4095, 8: 1}, covering radius <= 4, stored 8-row table byte for byte, silent = 35 × weight-7, four stored annealing codes re-costed); `tool cohn elkies`, `tool extension family`; 13 + 11 tests; I5 met 17 December 2026 (Phase 325, §9); Lean obligations L1-L5 written; owner build and the remaining marks |
 | `glm_vision_experiments_v14` | absorbed | closed 17 December 2026 (Phase 314): `lean_not_owed`, `glm_use` on `tool vision grid`, acceptance against `VISION_INSPECTION_STUDY` with 11 of 11 marks, filed in `source_material/done/` and absorbed into `reasoning/substrate_inspection`, `reasoning/vision_faculties`, `reasoning/vision_grid` and `runtime/toolbox` |
 | `hidden_memory` | tested | `HiddenMemory.lean` for L1-L4 and the owner build |
 | `hiding_in_floats` | absorbed | closed 17 December 2026 (Phase 323): `lean_not_owed`, `glm_use` on `tool recognize`, acceptance against `EXACT_COMPARE_STUDY` with 23 of 23 marks D1–D5, M1–M6, X1–X6 and C1–C6, filed in `source_material/done/hiding_in_floats` and absorbed into `reasoning/exact_compare`, `reasoning/exact_surd`, `reasoning/exact_input`, `reasoning/exact_bound`, `reasoning/exact_simplex`, `reasoning/elf_program`, `reasoning/reach_program` and `reasoning/cross_domain_atlas` |

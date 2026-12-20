@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 407: `tool extension family` answers from
+ `reasoning/coset_extensions.py` -- the explorations folder's 4096 one-bit
+ extensions of the Golay code G23 audited exactly (minimum distance 7 or 8,
+ covering radius at most 4, the stored table reproduced row for row, the
+ silent formula 35 times the weight-7 count, the four stored annealing codes)
+ -- with English routes; marks M1-M6 in `studies/DIMENSIONS_EXPLORATIONS_STUDY.md`.
 Last altered 20 December 2026 (Phase 406: `tool cohn elkies` answers from
  `reasoning/cohn_elkies.py` -- the phantom-hunt certificate folder's five
  stored rational Cohn-Elkies certificates verified exactly (Laguerre identity,
@@ -3631,6 +3637,75 @@ def _cohn_elkies(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _extension_family(arg: str) -> ToolResult:
+    """``tool extension family [mask]`` -- the 4096 G23 extensions, marks first.
+
+    Reads the supplied ``explorations/`` folder read-only and recomputes every
+    claim exactly: the 4096 extension codes' distances, the covering radius
+    bound, the stored table row for row, the silent formula and the four
+    stored annealing codes.  About 4 s.
+    """
+    from ..reasoning import coset_extensions as ce
+    report = ce.audit()
+    marks = report["marks"]
+    fam = report["extension_family"]
+    want = arg.strip()
+    if want:
+        try:
+            f = int(want)
+        except ValueError:
+            return ToolResult(False, f"extension family: refused; '{want}' is "
+                                     "not a mask in 0..4095")
+        if not 0 <= f < ce.N_MASKS:
+            return ToolResult(False, f"extension family: refused; mask {f} is "
+                                     "outside 0..4095")
+        d = ce.extension_min_distance(f)
+        silent = ce.silent_formula(f)
+        prof = ce.profile(f)
+        text = (
+            f"extension family: mask {f}: minimum distance {d}; silent "
+            f"weight-4 errors {silent} (35 x {silent // 35} weight-7 "
+            f"codewords); profile {prof}; marks "
+            f"{marks['met_count']}/{marks['count']} met"
+        )
+        figures = {
+            "marks met": f"{marks['met_count']}/{marks['count']}",
+            "mask": f,
+            "min distance": d,
+            "silent weight-4": silent,
+            "profile": prof,
+        }
+        return ToolResult(True, text, figures)
+    text = (
+        f"extension family: marks {marks['met_count']}/{marks['count']} met; "
+        f"{fam['masks']} one-bit extensions of G23; distances "
+        f"{fam['distance_counts']} (only mask 4095, the extended Golay code "
+        f"G24, has distance 8); every syndrome holds a word of weight <= 4: "
+        f"{fam['all_syndromes_covered']}; max list {fam['max_list']}; stored "
+        f"table reproduced text {fam['table_text_match']} and rows "
+        f"{fam['table_rows_match']} ({fam['table_rows']} rows, counts sum "
+        f"{fam['table_counts_sum']}); silent values {fam['silent_values']} = "
+        f"35 x weight-7 counts {fam['weight7_counts']}; silent formula on all "
+        f"masks {fam['silent_formula_all']}; controls: complement pairing "
+        f"{report['controls']['complement_pairing']}, four perturbations "
+        f"refused {report['perturbations_refused']}; four stored search codes "
+        f"match {report['runs']['ok']}"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "masks": fam["masks"],
+        "distance counts": dict(fam["distance_counts"]),
+        "all syndromes covered": fam["all_syndromes_covered"],
+        "max list": fam["max_list"],
+        "table text match": fam["table_text_match"],
+        "table rows match": fam["table_rows_match"],
+        "silent formula": fam["silent_formula_all"],
+        "four stored runs": report["runs"]["ok"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _ghost_census(arg: str) -> ToolResult:
     """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
 
@@ -4385,6 +4460,14 @@ TOOLS: Tuple[Tool, ...] = (
          "decimals, the parity law, the E8 shells and the controls", "derive",
          (), "studies/DIMENSIONS_CERTIFICATE_STUDY.md", _cohn_elkies,
          takes="a dimension in {1,2,3,4,8}, or nothing for the whole audit"),
+    Tool("extension family", "reasoning.coset_extensions", "the explorations "
+         "folder's 4096 one-bit extensions of the Golay code G23 audited "
+         "exactly, marks first: every extension has minimum distance at least "
+         "7 and covering radius at most 4, the stored table reproduced row for "
+         "row, the silent weight-4 formula 35 times the weight-7 count, and "
+         "the four stored annealing codes re-costed", "derive", (),
+         "studies/DIMENSIONS_EXPLORATIONS_STUDY.md", _extension_family,
+         takes="a mask in 0..4095, or nothing for the whole audit"),
     Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
          "bases folded as one exact table, marks first: 1,838 entries, "
          "1,792 ids, and the grade's rank agreement against popcount",
@@ -4689,6 +4772,16 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      "tool cohn elkies {1}"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
      r"(?:certificates?|bounds?|audit)", "tool cohn elkies"),
+    # 20 December 2026 (Phase 407): the explorations folder's extension family.
+    (r"(?:what is |what's |show |read |give me )?(?:the )?(?:golay )?"
+     r"extension family(?: of (?:the )?golay code)?"
+     r"(?: audit| table| profile| report| study)?", "tool extension family"),
+    (r"(?:how many |what is |what's |show |read |give me )?(?:the )?"
+     r"(?:number of )?silent (?:weight[- ]?4 )?(?:errors?|vectors?) "
+     r"(?:are )?(?:in|of|does) (?:the )?(?:golay )?extension family"
+     r"(?: have)?", "tool extension family"),
+    (r"(?:what is |what's |show |read |give me )?(?:the )?profile of mask "
+     r"(\d+) (?:in )?(?:the )?extension family", "tool extension family {1}"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
      "tool ubp lexicon"),
     (r"(?:what is |what are |what's |read |show |give me )?(?:the )?lean "

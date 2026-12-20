@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the explorations folder of `dimensions_aristotle` (20 December 2026, Phase 407)
+
+**The line.** Continue the D23 folder reads of `dimensions_aristotle` with the next unread folder, `explorations/` (4 files: the 4096 one-bit extensions of the Golay code G23, the stored extension-family table and the annealing search runs).
+
+**Declared before code.** `studies/DIMENSIONS_EXPLORATIONS_STUDY.md` §1–§4 fixes the folder read, the eight marks H1–H8, the controls and the questions before any module of the round; the pre-registration is committed as `d3abefe5`.
+
+**What was built.** `reasoning/coset_extensions.py` rebuilds the G23 generator `g << i` (`g = 2787`) in integers, sweeps all 4096 masks for the coset counts, silent counts, distances and profiles, reproduces the stored table, re-costs the four stored annealing codes from the runs text, and runs the controls; `constants.py` adds `EXPLORATIONS_ITEM`; `runtime/toolbox.py` adds `tool extension family` with two English routes and a mask route; `tools.py` adds `tools extension-family`; `tests/test_coset_extensions.py` adds 11 tests.
+
+**Seen.** All eight marks H1–H8 and module marks M1–M6 met 6/6 in 3.78 s: G23 has 4096 codewords, distance 7, weight enumerator `1 + 253x^7 + 506x^8 + 1288x^11 + 1288x^12 + 506x^15 + 253x^16 + x^23`, perfect sphere count `4096 * 2048 = 2^23`; all 4096 one-bit extensions have distance at least 7 (`{7: 4095, 8: 1}`; only mask 4095 is G24, mask 0 is G23 with a dead coordinate) and covering radius at most 4 (all 4096 syndromes hit, max list 6); the stored 8-row `extension_family_output.txt` table is reproduced byte for byte and row for row (counts 1, 23, 253, 1771, 1771, 253, 23, 1 sum 4096; silent 0, 2695, 3920, 4375, 4480, 4935, 6160, 8855); `silent(f) = 35 * (# weight-7 codewords)` on all masks (weight-7 counts 0, 77, 112, 125, 128, 141, 176, 253), direct definition agrees on `f = 0, 1, 4095`; the four stored annealing codes re-cost exactly (`maxlist 6`, `dmin 5`, `ss` 180393, 181767, 179697, 177813 and histograms equal); complement pairing holds for all masks; four perturbations refused. `.venv/bin/python src/GLM.py -q "how many silent weight 4 errors in the extension family"` answers through `tool extension family` with marks 6/6; `test_coset_extensions.py` + `test_idle_parts.py` 29 passed in 15.22 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; the supplied folder bytes are untouched (4 files, 7,522 bytes); the simulated-annealing search itself, the two empty `d >= 7` runs, the missing `STUDY-REPORT.md` and codes outside the extension family are not taken; no Lean file was written and no Lean verification is claimed; the item stays at *tested*.
+
+**Up next.** The next unread folder of `dimensions_aristotle`: `Designed-Dimensions_fourth-sortie/`, `Designed-Dimensions_fifth-sortie/`, `sortie3-package/`, `sortie6-package/` or `lattice_studies/` (598 files, the largest).
+
 ## No round in flight — the phantom-hunt certificate folder of `dimensions_aristotle` (20 December 2026, Phase 406)
 
 **The line.** Take the Lean lane decision for `catenary_hodge_package` (`lean-defer` or `confirm-build`), then read folder `phantom-hunt-certrep/` of the next `source_material/ToDo` item that needs investigation, `dimensions_aristotle`, exactly.

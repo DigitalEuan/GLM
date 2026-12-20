@@ -5341,16 +5341,25 @@ items:
       the class they belong to with its six tetrads, its five octads and its profile; and the exact
       phantom-hunt certificate audit of the supplied folder: the five stored rational Cohn-Elkies
       certificates (d=1,2,3,4,8) verified in exact Fractions with odd degrees 17,13,11,11,11, the
-      E8 shells by direct enumeration, the four refused perturbations and the exact tripwire'
+            E8 shells by direct enumeration, the four refused perturbations and the exact tripwire; and the
+      exact extension-family audit of folder explorations: the G23 substrate, the 4096 one-bit
+      extensions (distance 7 or 8, covering radius at most 4, max list 6), the stored 8-row table
+      reproduced byte for byte and row for row, silent = 35 x weight-7 for every mask, and the four
+      stored annealing codes re-costed'
     reaches: '`tool sextet [four coordinates | orbits]` on the answering path, through `reasoning/sextet_atlas`;
       the 2^24 census stays the study''s measurement, not a tool answer; and `tool cohn elkies
       [dimension]` on the answering path through `reasoning/cohn_elkies`, with `tools cohn-elkies`
-      on the command line'
+      on the command line; and `tool extension family [mask]` on the answering path through
+      `reasoning/coset_extensions`, with `tools extension-family` on the command line'
     shows: '`studies/SEXTET_ATLAS_STUDY` §4: all six marks held in 3.5 s -- 1,771 classes, the profile
       on every class, EIO on 10,626 of 10,626, 77 orbits of 23,50 of 50 tetrad queries answered and
       4 of 4 wrong-sized subsets refused; and `DIMENSIONS_CERTIFICATE_STUDY` §8: all eight marks
       H1-H8 met, the certificate audit marks M1-M6 met in 3.47 s -- five stored certificates verified
-      exactly, the parity law, E8 shells, four refused perturbations and the exact tripwire'
+      exactly, the parity law, E8 shells, four refused perturbations and the exact tripwire; and
+      `DIMENSIONS_EXPLORATIONS_STUDY` §8: all eight marks H1-H8 met, the audit marks M1-M6 met in
+      3.78 s -- 4096 extension codes (4095 at distance 7, only mask 4095 at 8), every syndrome hit,
+      max list 6, the 8-row stored table byte for byte, silent = 35 x weight-7 on all masks, four
+      perturbations refused, and the four stored annealing codes re-costed'
   disposition:
     decision: helps
     basis: The 8 December round re-derived the atlas in `tests/test_sextet_atlas.py` (1,771 classes,
@@ -5361,6 +5370,7 @@ items:
   studies:
   - DIMENSIONS_ARISTOTLE_STUDY
   - DIMENSIONS_CERTIFICATE_STUDY
+  - DIMENSIONS_EXPLORATIONS_STUDY
   tests:
   - tests/test_sextet_atlas.py
   test_results:
@@ -5385,19 +5395,18 @@ items:
     date: 10 December 2026
     fingerprint: sha256:f52b06c72165cc8bf428d63f60c90374d544bca23d01f0bc520a8e805010648b
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "show the cohn elkies certificates"
+    command: .venv/bin/python src/GLM.py -q "how many silent weight 4 errors in the extension family"
     date: 20 December 2026
-    shows: 'the phantom-hunt folder audit answers through tool cohn elkies: marks 6/6 met, five stored
-      rational certificates verified exactly (d=1,2,3,4,8; degrees 17,13,11,11,11 all odd), the exact
-      bound centre densities, the E8 shells 240..60480 matching 240 sigma_3(n) and the stored log,
-      the four refused perturbations, the folder opposite-sign helper refused on all five, and the
-      exact tripwire above the achieved densities'
+    shows: 'the explorations folder audit answers through tool extension family: marks 6/6 met, 4096
+      one-bit extensions of G23 with distances {7: 4095, 8: 1} (mask 4095 is G24), every syndrome
+      covered with max list 6, the stored 8-row table reproduced row for row (silent values 0..8855
+      = 35 x weight-7 counts), four perturbations refused, and the four stored annealing codes re-costed'
     status: pass
-    output: 'ANSWER  cohn elkies: marks 6/6 met; five stored rational certificates verified exactly
-      (d=1,2,3,4,8); degrees {''1'': 17, ''2'': 13, ''3'': 11, ''4'': 11, ''8'': 11} all odd, leading-coefficient
-      identity lc(V)=(-1)^m lc(U): True; exact bounds: d=1 0.5501129521326115233398278170814521677134;
-      d=2 0.3821517438090745659917209029358726516348; d=3 0.3919833655673979424974101393282220744057;
-      d=4 0.3370334763120019'
+    output: 'ANSWER  extension family: marks 6/6 met; 4096 one-bit extensions of G23; distances {''7'':
+      4095, ''8'': 1} (only mask 4095, the extended Golay code G24, has distance 8); every syndrome
+      holds a word of weight <= 4: True; max list 6; stored table reproduced text True and rows True
+      (8 rows, counts sum 4096); silent values [0, 2695, 3920, 4375, 4480, 4935, 6160, 8855] = 35
+      x weight-7 counts [0, 77, 112, 1'
   parts:
   - part: the sextet atlas on the answering path
     status: absorbed
@@ -5409,39 +5418,61 @@ items:
     note: the derivation moved out of `tests/test_sextet_atlas.py` into the module, so the two cannot
       drift apart; `tool sextet` answers the census, one tetrad's class, and the 77 orbits of 23.
   evidence:
+  - '20 December 2026 (Phase 407): `DIMENSIONS_EXPLORATIONS_STUDY.md` reads folder `explorations/`
+    in full: all 4 files classified with sizes and SHA-256 (7,522 bytes); the G23 substrate rebuilt
+    in integers (4096 codewords, distance 7, standard weight enumerator, perfect 3-error-correcting,
+    low 12-bit bijection); all 4096 one-bit extensions have distance at least 7 (distances {7: 4095,
+    8: 1}; only mask 4095 is G24 and mask 0 is G23 with a dead coordinate) and covering radius at
+    most 4 (all 4096 syndromes hit, max list 6); the stored 8-row extension_family_output.txt table
+    is reproduced byte for byte and row for row (counts 1,23,253,1771,1771,253,23,1 sum 4096; silent
+    0,2695,3920,4375,4480,4935,6160,8855); the silent weight-4 count equals 35 times the number of
+    weight-7 codewords for all masks (weight-7 counts 0,77,112,125,128,141,176,253) with the direct
+    definition agreeing on f=0,1,4095 and the combinatorial proof stated; the four stored annealing
+    codes re-cost exactly (maxlist 6, dmin 5, ss 180393, 181767, 179697, 177813 with their histograms);
+    controls hold (complement pairing silent(f)+silent(f^4095)=8855 and equal profile on all masks,
+    four perturbations refused); `tool extension family` with two English routes and a mask route
+    and `tools extension-family` answer with marks M1-M6 first; `tests/test_coset_extensions.py` 11
+    tests pass and `tests/test_idle_parts.py` 18 pass; folder `explorations/` moves from unread to
+    taken; the simulated-annealing search itself, the two empty d>=7 runs, the missing STUDY-REPORT.md
+    and codes outside the extension family are not taken; the item stays at tested, no held check
+    ran, supplied bytes and stored measurements are untouched and no Lean verification is claimed.'
   - '20 December 2026 (Phase 406): `DIMENSIONS_CERTIFICATE_STUDY.md` reads folder `phantom-hunt-certrep/`
     in full: all 26 files classified (8 Python, 6 JSON, 6 logs, CSV, text, 2 markdown, TeX, .DS_Store);
     24 of the MANIFEST 25 entries match sha256 and size and report/report.pdf is listed but absent;
-    the exact engine is rebuilt in `Fraction` and reproduces the 12 Gate 0 and Gate D self-tests; all
-    five stored rational Cohn-Elkies certificates (d=1,2,3,4,8) are verified exactly (Laguerre identity,
-    U0=1, V0>0, double root at T_p with G>0 beyond, double zeros at the omegas with W>0 beyond 0,
-    bound square beta^d/V0^2, nearest 40-digit decimal), degrees 17,13,11,11,11 all odd, the parity
-    identity lc(V)=(-1)^m lc(U) holds, the E8 shells by direct enumeration are 240,2160,6720,17520,30240,60480
-    matching 240 sigma_3(n) and the stored gateC log, four perturbations are refused, the folder
-    opposite-sign dual helper refuses all five, and every exact bound square clears the achieved
-    density square; `tool cohn elkies` with two English routes and `tools cohn-elkies` answer with
-    marks M1-M6 first; `tests/test_cohn_elkies.py` 13 tests pass and `tests/test_idle_parts.py` 18
-    pass; folder `phantom-hunt-certrep/` moves from unread to taken; the float LP search, the 40-digit
-    Poisson check, the d=23 smoke certificate and the d=24 no-cert row are not taken; the item stays
-    at tested, no held check ran, supplied bytes and stored measurements are untouched and no Lean
-    verification is claimed.'
-  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the cohn elkies
-    certificates" -- the phantom-hunt folder audit answers through tool cohn elkies: marks 6/6 met,
-    five stored rational certificates verified exactly (d=1,2,3,4,8; degrees 17,13,11,11,11 all odd),
-    the exact bound centre densities, the E8 shells 240..60480 matching 240 sigma_3(n) and the stored
-    log, the four refused perturbations, the folder opposite-sign helper refused on all five, and
-    the exact tripwire above the achieved densities'
-  next_step: 'Phase 406 (20 December 2026) took folder `phantom-hunt-certrep/` in `DIMENSIONS_CERTIFICATE_STUDY.md`:
-    all 26 files classified, marks H1-H8 met, `tool cohn elkies` with two English routes and `tools
-    cohn-elkies` on the path, 13 tests; all five stored rational Cohn-Elkies certificates (d=1,2,3,4,8)
-    are verified exactly with odd degrees 17,13,11,11,11, the parity law, the E8 shells by direct
-    enumeration matching 240 sigma_3(n) and the stored log, four refused perturbations and the exact
-    tripwire above the achieved densities; the float LP search, the 40-digit Poisson check, the
-    d=23 smoke certificate and the d=24 no-cert row are not taken; supplied bytes and stored measurements
-    are untouched. Remaining unread folders: `Designed-Dimensions_fifth-sortie/`, `Designed-Dimensions_fourth-sortie/`,
-    `explorations/`, `lattice_studies/`, `sortie3-package/`, `sortie6-package/`; named folders: `Designed-Dimensions_consolidated/`,
-    `RequestProject/`, `design-track/`; the Lean obligations L1-L5 stay owed to the owner build;
-    marks I1, I2, I4 and I6 still wait'
+    the exact engine is rebuilt in `Fraction` and reproduces the 12 Gate 0 and Gate D self-tests;
+    all five stored rational Cohn-Elkies certificates (d=1,2,3,4,8) are verified exactly (Laguerre
+    identity, U0=1, V0>0, double root at T_p with G>0 beyond, double zeros at the omegas with W>0
+    beyond 0, bound square beta^d/V0^2, nearest 40-digit decimal), degrees 17,13,11,11,11 all odd,
+    the parity identity lc(V)=(-1)^m lc(U) holds, the E8 shells by direct enumeration are 240,2160,6720,17520,30240,60480
+    matching 240 sigma_3(n) and the stored gateC log, four perturbations are refused, the folder opposite-sign
+    dual helper refuses all five, and every exact bound square clears the achieved density square;
+    `tool cohn elkies` with two English routes and `tools cohn-elkies` answer with marks M1-M6 first;
+    `tests/test_cohn_elkies.py` 13 tests pass and `tests/test_idle_parts.py` 18 pass; folder `phantom-hunt-certrep/`
+    moves from unread to taken; the float LP search, the 40-digit Poisson check, the d=23 smoke certificate
+    and the d=24 no-cert row are not taken; the item stays at tested, no held check ran, supplied
+    bytes and stored measurements are untouched and no Lean verification is claimed.'
+  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "how many silent weight
+    4 errors in the extension family" -- the explorations folder audit answers through tool extension
+    family: marks 6/6 met, 4096 one-bit extensions of G23 with distances {7: 4095, 8: 1} (mask 4095
+    is G24), every syndrome covered with max list 6, the stored 8-row table reproduced row for row
+    (silent values 0..8855 = 35 x weight-7 counts), four perturbations refused, and the four stored
+    annealing codes re-costed'
+  next_step: 'Phase 407 (20 December 2026) took folder `explorations/` in `DIMENSIONS_EXPLORATIONS_STUDY.md`:
+  all 4 files classified with sizes and SHA-256 (7,522 bytes), marks H1-H8 met, `tool extension
+  family` with two English routes and a mask route and `tools extension-family` on the path, 11
+  tests; the G23 substrate holds (4096 words, distance 7, standard weight enumerator, perfect);
+  all 4096 one-bit extensions have distance at least 7 (distances {7: 4095, 8: 1}; only mask 4095
+  is G24) and covering radius at most 4 (all 4096 syndromes hit, max list 6); the stored 8-row
+  extension_family_output.txt table is reproduced byte for byte and row for row; silent weight-4
+  counts equal 35 times the weight-7 codeword count (stored silent 0..8855 = 35 x 0,77,112,125,128,141,176,253);
+  the four stored annealing codes re-cost exactly (maxlist 6, dmin 5, ss 180393, 181767, 179697,
+  177813); controls hold (complement pairing, raw enumeration on f=0,1,4095, four perturbations
+  refused); the simulated-annealing search itself, the two empty d>=7 runs, the missing STUDY-REPORT.md
+  and codes outside the extension family are not taken; supplied bytes and stored measurements are
+  untouched. Remaining unread folders: `Designed-Dimensions_fifth-sortie/`, `Designed-Dimensions_fourth-sortie/`,
+  `lattice_studies/`, `sortie3-package/`, `sortie6-package/`; named folders: `Designed-Dimensions_consolidated/`,
+  `RequestProject/`, `design-track/`; the Lean obligations L1-L5 stay owed to the owner build;
+  marks I1, I2, I4 and I6 still wait'
 - id: exact_arithmetic_study
   path: ToDo/exact_arithmetic_study
   kind: full study

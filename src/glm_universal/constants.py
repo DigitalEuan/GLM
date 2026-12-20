@@ -164,6 +164,7 @@ __all__ = [
     "SOURCE_TODO_DIR",
     "SOURCE_DONE_DIR",
     "PHANTOM_HUNT_ITEM",
+    "EXPLORATIONS_ITEM",
     "INTAKE_LEDGER",
     "INTAKE_NEVER_RUN",
     "IDLE_PARTS",
@@ -530,6 +531,12 @@ FORMULA_WHEEL_CANDIDATES: Path = (
 #: logs and the E8 shell log.  Resolved through :func:`source_material_item` so
 #: the path follows the item when it moves to `done`.
 PHANTOM_HUNT_ITEM: str = "dimensions_aristotle/phantom-hunt-certrep"
+
+#: The explorations folder of the supplied `dimensions_aristotle` item (Phase
+#: 407): the 4096 one-bit extensions of the [23,12,7] Golay code G23, the
+#: stored extension-family table and the four stored annealing codes.  Resolved
+#: through :func:`source_material_item` so the path follows the item.
+EXPLORATIONS_ITEM: str = "dimensions_aristotle/explorations"
 
 #: The stored report of the three scored sets (`BUILD_ORDER.md` #3, Phase 276):
 #: written by `evaluation.scored_sets --store`, read by

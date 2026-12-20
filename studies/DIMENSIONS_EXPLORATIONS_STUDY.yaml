@@ -7,7 +7,11 @@
 # Last altered 20 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: Not measured yet.
+deciding_figure: 'All eight marks H1–H8 met: 4096 masks, distances `{7: 4095, 8: 1}`, every syndrome hit,
+  max list 6; the 8 stored table rows reproduce byte for byte with silent values `0, 2695, 3920, 4375,
+  4480, 4935, 6160, 8855` equal to `35 *` the weight-7 counts `0, 77, 112, 125, 128, 141, 176, 253`; the
+  four stored search codes re-cost exactly (`maxlist 6`, `dmin 5`, `ss` 180393, 181767, 179697, 177813);
+  the audit marks M1–M6 are met 6/6.'
 directives:
 - D13
 - D22
@@ -16,16 +20,17 @@ faculty: unknown
 file_refs:
   code:
   - constants.py
+  - reasoning/coset_extensions.py
   - runtime/toolbox.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/coset_extensions.py
-  - tests/test_coset_extensions.py
+  missing: []
   prose: DIMENSIONS_EXPLORATIONS_STUDY.md
-  test: []
+  test:
+  - test_coset_extensions.py
+  - test_idle_parts.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -48,7 +53,15 @@ marks:
   - H6
   - H7
   - H8
-  met: []
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
+  - H7
+  - H8
   missed: []
 perturbations: []
 phase: 0
@@ -86,11 +99,18 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: The explorations folder — the 4096 one-bit extensions of the Golay code G23
-verdict: Not measured yet — this document pre-registers the folder read and its marks; §8 is written after
-  the measurement.
+verdict: Yes, as an exact check. The generator `g << i` with `g = 2787` rebuilds G23 with its standard
+  parameters. All 4096 one-bit extensions have minimum distance at least 7 (4095 have distance 7 and only
+  the all-ones mask 4095, the extended Golay code G24, has distance 8), and every one of the 4096 syndromes
+  holds a word of weight at most 4, so every extension has covering radius at most 4 and the max list
+  is 6. An independent exact enumeration over all 4096 masks reproduces the stored 8-row table row for
+  row and byte for byte. The silent weight-4 count equals 35 times the number of weight-7 codewords of
+  the extension code for every mask, and the direct definition agrees on the control masks. The four stored
+  annealing codes reproduce their stored distance, max list, cost and histogram exactly. The simulated-annealing
+  search itself, the two empty `d >= 7` runs and the missing `STUDY-REPORT.md` are not taken.
 wobble_deps: []

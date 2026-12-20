@@ -60,6 +60,7 @@ question: Does the supplied item `dimensions_aristotle` help the GLM as it offer
 recomputed_by: (hand-written argument; nothing to recompute)
 related:
 - DIMENSIONS_CERTIFICATE_STUDY
+- DIMENSIONS_EXPLORATIONS_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1
