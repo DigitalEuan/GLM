@@ -273,6 +273,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 20 December 2026 (Phase 413): the supplied
                                    # V4 Phase 2 escalation audit.
                                    "nowmoment_escalation",
+                                   # 20 December 2026 (Phase 414): the hidden
+                                   # memory longer-walk and second-order follow-up.
+                                   "hidden_memory_longer",
                                    # 18 December 2026 (Phase 336): the P7 split.
                                    "sparse_chemistry_p7"})
 

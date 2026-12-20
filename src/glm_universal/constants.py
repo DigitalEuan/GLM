@@ -171,6 +171,7 @@ __all__ = [
     "SORTIE3_ITEM",
     "LATTICE_STUDIES_ITEM",
     "HISTORY_RECORDED_NOW_V4_ITEM",
+    "HIDDEN_MEMORY_ITEM",
     "INTAKE_LEDGER",
     "INTAKE_NEVER_RUN",
     "IDLE_PARTS",
@@ -581,6 +582,11 @@ LATTICE_STUDIES_ITEM: str = "dimensions_aristotle/lattice_studies"
 #: claim that the 32D/48D escalation resolves the deep-hole superposition.
 #: Resolved through :func:`source_material_item`.
 HISTORY_RECORDED_NOW_V4_ITEM: str = "ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md"
+
+#: The supplied `hidden_memory` item (Phase 414): its exact benchmark note and
+#: the longer-walk / second-order-register follow-up.  Resolved through
+#: :func:`source_material_item`.
+HIDDEN_MEMORY_ITEM: str = "ToDo/hidden_memory/hidden_memory_information_machine_1.txt"
 
 #: The stored report of the three scored sets (`BUILD_ORDER.md` #3, Phase 276):
 #: written by `evaluation.scored_sets --store`, read by

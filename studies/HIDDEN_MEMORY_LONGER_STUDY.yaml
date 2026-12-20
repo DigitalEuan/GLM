@@ -7,7 +7,10 @@
 # Last altered 20 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: Pre-registered before any module of the round exists; the exact figures follow in §8.
+deciding_figure: At `WALK = 6` the 7-bit register gains `10637/589824` against the floor `1/100`, control
+  gain 0, oracle 1 and history `15947/73728` beaten by `42749/147456`; `WALK = 5` gains `691/122880` under
+  the floor; the 14-bit second-order register at `WALK = 4` gains `-383/49152`; the `WALK = 4` baseline
+  matches all 7 published figures.
 directives:
 - D13
 - D22
@@ -18,16 +21,16 @@ file_refs:
   - constants.py
   - evaluation/hidden_memory_heldout.py
   - reasoning/hidden_memory.py
+  - reasoning/hidden_memory_longer.py
   - runtime/toolbox.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/hidden_memory_longer.py
-  - tests/test_hidden_memory_longer.py
+  missing: []
   prose: HIDDEN_MEMORY_LONGER_STUDY.md
-  test: []
+  test:
+  - test_hidden_memory_longer.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -50,8 +53,16 @@ marks:
   - J6
   - J7
   - J8
-  met: []
-  missed: []
+  met:
+  - J1
+  - J2
+  - J3
+  - J4
+  - J6
+  - J7
+  - J8
+  missed:
+  - J5
 perturbations: []
 phase: 0
 predecessors: []
@@ -84,10 +95,16 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
-title: hidden memory — the longer walk and the second-order register, declared before measurement
-verdict: Not yet measured; pre-registered.
+title: hidden memory — the longer walk clears the floor at WALK = 6, the second-order register does not
+verdict: '**The longer walk clears the floor at `WALK = 6`, while `WALK = 5` and the 14-bit second-order
+  register at `WALK = 4` do not.** At `WALK = 6` the 7-bit register gains `10637/589824` = 0.01803 against
+  the declared floor `1/100`, with control gain 0, oracle 1 and the history baseline beaten (`42749/147456`
+  against `15947/73728`); the bar is met. At `WALK = 5` the gain is `691/122880` = 0.00562, under the
+  floor. The 14-bit second-order register at `WALK = 4` loses `383/49152` = 0.00779. The `WALK = 4` baseline
+  reproduces the published figures exactly. The item now helps: a longer walk gives the memory register
+  a real advantage on this benchmark, and a second-order register is not the mechanism.'
 wobble_deps: []

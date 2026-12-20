@@ -3238,22 +3238,33 @@ items:
     freedom'), explicitly not as evidence of physical friction.
   glm_gain:
     gives: 'the benchmark''s own figures in words: how many rules it has, which family separates and
-      which control does not, whether it is solvable, and its gain against the declared floor'
+      which control does not, whether it is solvable, and its gain against the declared floor; and
+      the longer-walk follow-up: at WALK = 6 the 7-bit register gain 10637/589824 clears the floor
+      1/100, WALK = 5 gain 691/122880 is under it, and the 14-bit second-order register at WALK =
+      4 loses 383/49152, with control gain 0, oracle 1 and history 15947/73728 beaten by 42749/147456'
     reaches: tools hidden-memory, and the frame's eight declared questions (6 answered, 2 refused
-      by name)
+      by name); and tool hidden memory longer with three English routes from reasoning/hidden_memory_longer.py
     shows: the frame's 8 checks pass, and the declared set scores 6 correct, 2 correct refusals, 0
-      wrong; the seven-bit gain 235/49152 is under the floor 1/100
+      wrong; the seven-bit gain 235/49152 is under the floor 1/100; the follow-up prints 5/6 module
+      marks met with J5 missed, WALK = 6 gain 10637/589824 and bar met True, and the second-order
+      gain -383/49152
   disposition:
-    decision: declined
-    basis: Its own study reports H1 unsupported on the benchmark -- the best register's gain stays
-      below the floor -- so the item does not help; the negative result stands in `HIDDEN_MEMORY_STUDY`
-      and its Lean lane is unwritten.
-    date: 10 December 2026
+    decision: helps
+    basis: 'The 9 December 2026 study reported H1 unsupported at WALK = 4, and the item was declined
+      on 10 December 2026. The 20 December 2026 follow-up (Phase 414, HIDDEN_MEMORY_LONGER_STUDY)
+      measured the open question: at WALK = 6 the 7-bit register gains 10637/589824, clears the floor
+      1/100, has control gain 0 and oracle 1, and beats history 15947/73728 with 42749/147456; its
+      bar is met. WALK = 5 gains 691/122880 under the floor, and the 14-bit second-order register
+      at WALK = 4 loses 383/49152. The item now helps through the longer walk; it stays at tested
+      because the owed Lean file and the owner build remain, and no Lean verification is claimed.'
+    date: 20 December 2026
   stage: tested
   studies:
   - HIDDEN_MEMORY_STUDY
+  - HIDDEN_MEMORY_LONGER_STUDY
   tests:
   - tests/test_hidden_memory.py
+  - tests/test_hidden_memory_longer.py
   test_results:
   - test: tests/test_hidden_memory.py
     result: pass
@@ -3313,14 +3324,22 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 26 passed'
     date: 13 December 2026
     fingerprint: sha256:7a0a31208c2fea455e8f5fa8339eede76796cf4343685eb909735548e772331d
+  - test: tests/test_hidden_memory_longer.py
+    result: pass
+    detail: 'passed: 10 tests (Phase 414 longer-walk and second-order follow-up)'
+    date: 20 December 2026
   glm_use:
-    command: python3 -m glm_universal.tools hidden-memory
-    date: 13 December 2026
-    shows: the benchmark verified on 768 rules (12,288 separating cases, the Markov control 0, the
-      oracle exact), 8/8 frame checks, 6 of the 8 declared questions answered with 2 refused by name
-      and 0 wrong, and the 7-bit register's gain 235/49152 marked under the floor 1/100
+    command: .venv/bin/python src/GLM.py -q "does a longer walk clear the hidden memory floor"
+    date: 20 December 2026
+    shows: 'hidden memory longer: at WALK = 6 the 7-bit register gains 10637/589824 and clears the
+      floor 1/100 with control gain 0 and oracle 1; WALK = 5 gains 691/122880 under the floor; the
+      14-bit second-order register at WALK = 4 loses 383/49152'
     status: pass
-    output: history shuffled     17431/98304   (gain -8483/98304)
+    output: 'ANSWER  hidden memory longer: marks 5/6 met, missed J5. baseline WALK = 4 triple gain
+      235/49152 (floor 1/100, not met) longer WALK = 5 triple gain 691/122880 (floor 1/100, not met)
+      longer WALK = 6 triple gain 10637/589824 (floor 1/100, met) second-order WALK = 4, 14-bit register
+      gain -383/49152 (floor 1/100, not met) at WALK = 6 memory beats history 42749/147456 against
+      15947/73728; bar met True a'
   evidence:
   - 'read 9 December 2026: the item is one text file, two sections and no code. Section 1 ("Hidden
     Memory, Probing, and Operational Cost") fixes a benchmark of small exact binary environments --
@@ -3391,10 +3410,31 @@ items:
     is load-bearing for its own table (-0.0214 when reset, -0.0863 when its history is falsified)
     without being an advantage over the simple predictor. A test pins the gain at 235/49152 and asserts
     it is under the floor, so a pass would have to be re-read rather than drift.'
-  last_action: '13 December 2026: tests run again: 1 of 1 passed'
-  next_step: 'I2: `RequestProject/GLM/HiddenMemory.lean` for L1 to L4, then the owner''s build. The
-    benchmark question the round leaves open is whether a longer walk or a second-order register clears
-    the floor; it is not claimed either way'
+  - 'measured 20 December 2026 (Phase 414, HIDDEN_MEMORY_LONGER_STUDY): the open benchmark question
+    answered exactly on the same 672 build and 96 held-out rules. The new fast flat-table routine
+    reproduces all seven published WALK = 4 baseline figures (no memory 4319/16384, memory 1649/6144,
+    history 623/3072, oracle 1, gain 235/49152, control no memory and memory 1). At WALK = 5 the 7-bit
+    register gains 691/122880 (491520 predictions, under the floor, bar false); at WALK = 6 it gains
+    10637/589824 = 0.01803 on 1179648 predictions, clears the floor 1/100, has control gain 0 and
+    oracle 1, beats history 15947/73728 with 42749/147456 and meets its bar. The 14-bit second-order
+    register holding the last two transitions at WALK = 4 loses 383/49152 (196608 predictions, hidden
+    memory 6287/24576 against no memory 4319/16384, control 1 and 1). An independent slow implementation
+    confirms the second-order hidden gain -383/49152 and control 1. The marks J1, J2, J3, J4, J6,
+    J7 and J8 are met and J5 is missed as the finding. tool hidden memory longer with three English
+    routes and tools hidden-memory-longer print marks J1-J6 first (5/6 met) and 10 focused tests pass
+    in 15.13 s; the old 13 December frame and its eight questions are unchanged; the supplied item
+    bytes are unchanged (12341 bytes, cc1e0598...311486); no held check ran and no Lean verification
+    is claimed.'
+  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "does a longer walk
+    clear the hidden memory floor" -- hidden memory longer: at WALK = 6 the 7-bit register gains 10637/589824
+    and clears the floor 1/100 with control gain 0 and oracle 1; WALK = 5 gains 691/122880 under the
+    floor; the 14-bit second-order register at WALK = 4 loses 383/49152'
+  next_step: 'The longer-walk follow-up is done (Phase 414, HIDDEN_MEMORY_LONGER_STUDY): at WALK =
+    6 the 7-bit register gain 10637/589824 clears the floor 1/100 with control gain 0, oracle 1 and
+    history beaten; WALK = 5 gain 691/122880 is under it; the 14-bit second-order register at WALK
+    = 4 loses 383/49152. The item now helps and stays at tested because I2 (`RequestProject/GLM/HiddenMemory.lean`
+    for L1 to L4 and the owner build) remains open; no claims are made for WALK > 6 or for a second-order
+    register at longer walks; no Lean verification is claimed; run no held checks.'
 - id: devops_ladder
   path: done/devops_ladder
   kind: concept note

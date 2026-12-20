@@ -1,6 +1,19 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the `hidden_memory` longer-walk question (20 December 2026, Phase 414)
+
+**The line.** Take the next ToDo item with work that can be done without the owner-side Lean build: the open question of `hidden_memory`, whether a longer walk or a second-order register clears the declared floor `1/100`.
+
+**Declared before code.** `studies/HIDDEN_MEMORY_LONGER_STUDY.md` §1–§4 fixes the question, the eight marks J1–J8, the controls and the boundaries before any module of the round exists; the pre-registration is committed as `af097628`.
+
+**What was built.** `reasoning/hidden_memory_longer.py` measures the hidden-memory benchmark on `WALK = 5` and `WALK = 6` with the 7-bit register and at `WALK = 4` with a 14-bit second-order register holding the last two transitions, using exact flat tables and exact fractions; `constants.py` adds `HIDDEN_MEMORY_ITEM`; `runtime/toolbox.py` adds `tool hidden memory longer` with three English routes; `tools.py` adds `tools hidden-memory-longer`; `tests/test_hidden_memory_longer.py` adds 10 tests; `source_material/INTAKE.yaml` changes the item disposition from declined to helps and records the follow-up.
+
+**Seen.** Marks J1, J2, J3, J4, J6, J7 and J8 met; J5 missed as the finding. The `WALK = 4` baseline matches all seven published figures. At `WALK = 5` the 7-bit gain is `691/122880` (under the floor, bar false); at `WALK = 6` it is `10637/589824` (over the floor, bar met True, control gain 0, oracle 1, history `15947/73728` beaten by `42749/147456`). The 14-bit second-order register at `WALK = 4` gains `-383/49152`; an independent slow implementation confirms that hidden memory figure `6287/24576` against no memory `4319/16384` and the control at 1 and 1. `tool hidden memory longer` and `tools hidden-memory-longer` print marks J1–J6 first (5/6 met, J5 missed), the three English routes reach the toolbox through `src/GLM.py -q` with exit 0, and 10 focused tests pass in 15.13 s. The module has no float site. No supplied bytes changed (12,341 bytes, SHA-256 `cc1e0598…311486`), no held check ran, no stored measurement was retaken, no Lean file was written and no Lean verification is claimed; the old 13 December frame and its eight questions are unchanged; the item stays at *tested* because its Lean file and the owner's build remain.
+
+**Up next.** The remaining owner gate for `hidden_memory` is `HiddenMemory.lean` and the owner's build; no claim is made for `WALK > 6` or a second-order register at longer walks. Other open ToDo work is the two certificate gaps in `cent_compiler_v12`, the named folder of `wobble`, and the owner-side Lean build (`lean_recovery`, `lean_to_add`, `leechlean`, `exact_arithmetic_study`, `wobble`), while the UBP items stay left alone by the owner and `formula_wheel` stays blocked.
+
+
 ## No round in flight — Phase 2 of `HISTORY_RECORDED_NOW_V4_STUDY` (20 December 2026, Phase 413)
 
 **The line.** With no unread folder left in `dimensions_aristotle`, take the next ToDo item that needs investigation: Phase 2 of the supplied `HISTORY_RECORDED_NOW_V4_STUDY` item, its 32D/48D higher-lattice escalation claim for the `octad_pair_hole` deep hole.

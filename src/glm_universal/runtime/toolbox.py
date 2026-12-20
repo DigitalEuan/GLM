@@ -88,6 +88,11 @@ Last altered 18 December 2026 (Phase 354: `tool lean parts` answers from the
  the permuted control loses the rank agreement -- from
  `reasoning/leech_lean.py`, with English routes; marks P1-P5 in
  `studies/LEECH_LEAN_PARTS_STUDY.md`.
+Last altered 20 December 2026 (Phase 414: `tool hidden memory longer` reads
+ the hidden-memory benchmark on WALK = 5 and WALK = 6 and the 14-bit
+ second-order register at WALK = 4 -- exact fractions, costs and controls --
+ from `reasoning/hidden_memory_longer.py`, with English routes; marks J1-J6 in
+ `studies/HIDDEN_MEMORY_LONGER_STUDY.md`.
 Last altered 20 December 2026 (Phase 413: `tool nowmoment escalation` reads
  the supplied V4 Phase 2 claim against the package's exact 32D Barnes-Wall and
  48D ternary lattices -- the deep-hole tie, the binary QR(47) code, the ternary
@@ -3534,6 +3539,41 @@ def _nowmoment_escalation(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _hidden_memory_longer(arg: str) -> ToolResult:
+    """``tool hidden memory longer`` -- the longer-walk follow-up, marks first.
+
+    Reads the exact WALK = 5 and WALK = 6 7-bit results and the WALK = 4
+    14-bit second-order result, with the Markov control and the history
+    baseline.  The marks are declared before the figures; the second-order
+    mark misses and the answer says so.  About 13 s.
+    """
+    from ..reasoning import hidden_memory_longer as hml
+    choice = arg.strip().lower()
+    allowed = ("", "all", "study", "longer", "walk", "second order",
+               "second-order", "register")
+    if choice not in allowed:
+        return ToolResult(False, "hidden memory longer: refused -- choose "
+                          "longer, second order or no argument", {
+                              "usage": "tool hidden memory longer "
+                                       "[longer|second-order]"})
+    report = hml.report()
+    counts = report["marks"]
+    prefix = (f"hidden memory longer: marks {len(counts['met'])}/{counts['marks']} "
+              "met" + (f", missed {', '.join(counts['missed'])}"
+                       if counts["missed"] else ""))
+    lines = hml.summary_lines()
+    if choice == "longer" or choice == "walk":
+        body = lines[:3]
+    elif choice in ("second order", "second-order", "register"):
+        body = (lines[3], lines[4], lines[5])
+    else:
+        body = lines
+    text = prefix + ". " + " ".join(body)
+    figures = dict(report)
+    figures["choice"] = choice or "all"
+    return ToolResult(True, text, figures)
+
+
 def _macwilliams(arg: str) -> ToolResult:
     """``tool macwilliams`` -- the two MacWilliams fixed points, marks first.
 
@@ -5308,6 +5348,14 @@ TOOLS: Tuple[Tool, ...] = (
          "missing lift map", "address", (),
          "studies/NOWMOMENT_ESCALATION_STUDY.md", _nowmoment_escalation,
          takes="32d, 48d, claim or nothing"),
+    # 20 December 2026 (Phase 414): `tool hidden memory longer`, the hidden-memory
+    # benchmark on longer walks and with a second-order register, marks first.
+    Tool("hidden memory longer", "reasoning.hidden_memory_longer",
+         "the hidden-memory benchmark on longer walks and with a second-order "
+         "register, marks first: WALK = 5, WALK = 6 and the 14-bit register at "
+         "WALK = 4, exact fractions, control and history", "derive", (),
+         "studies/HIDDEN_MEMORY_LONGER_STUDY.md", _hidden_memory_longer,
+         takes="longer, second-order or nothing"),
     # 18 December 2026 (Phase 336): `tool chemistry p7`, owner direction D-010
     # -- the 210 unresolved pairs first and the deferred P7 split.
     Tool("chemistry p7", "reasoning.sparse_chemistry_p7", "the sparse "
@@ -5694,6 +5742,13 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"deep[- ]hole tie", "tool nowmoment escalation"),
     (r"what (?:is|are) (?:the )?(?:higher lattice escalation|"
      r"32d and 48d lattices)", "tool nowmoment escalation"),
+    # 20 December 2026 (Phase 414): the hidden-memory longer-walk follow-up.
+    (r"(?:run |show |read |give me )?(?:the )?hidden memory longer"
+     r"(?: walk)?(?: study| report)?", "tool hidden memory longer"),
+    (r"does (?:a )?longer walk clear (?:the )?hidden memory floor",
+     "tool hidden memory longer"),
+    (r"does (?:a )?second[- ]order register clear (?:the )?hidden memory "
+     r"floor", "tool hidden memory longer"),
     # 18 December 2026 (Phase 336): the P7 split (D-010).
     (r"(?:run |show |read |give me )?(?:the )?(?:sparse )?chemistry p7"
      r"(?: split)?(?: study)?", "tool chemistry p7"),

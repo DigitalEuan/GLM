@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 414: ``tools hidden-memory-longer``
+ reads the hidden-memory benchmark on WALK = 5 and WALK = 6 and the 14-bit
+ second-order register at WALK = 4, with exact fractions, the Markov control
+ and the history baseline; marks J1-J6 first).
 *Last altered 20 December 2026 (Phase 413: ``tools nowmoment-escalation`` reads
  the supplied V4 Phase 2 claim exactly: the canonical octad-pair deep hole, the
  zero-padded 32D Barnes-Wall refusal, the binary QR(47) and ternary C(23) code
@@ -5119,6 +5123,34 @@ def _nowmoment_escalation(args) -> int:
 
 
 # ---------------------------------------------------------------------------
+#  the hidden-memory longer-walk and second-order follow-up
+# ---------------------------------------------------------------------------
+
+def _hidden_memory_longer(args) -> int:
+    """The hidden-memory benchmark on longer walks and with a second-order register."""
+    from .reasoning import hidden_memory_longer as hml
+    report = hml.report()
+    got = hml.marks()
+    counts = report["marks"]
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "figures": report}, indent=1, sort_keys=True,
+                         default=str))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    for line in hml.summary_lines():
+        print(f"  {line}")
+    print(f"  marks met            {len(counts['met'])}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
 #  the ghost census
 # ---------------------------------------------------------------------------
 
@@ -9503,6 +9535,13 @@ def _parser() -> argparse.ArgumentParser:
              "the 32D/48D lattices, the code facts and the missing map")
     escalation_line.add_argument("--json", action="store_true")
     escalation_line.set_defaults(handler=_nowmoment_escalation)
+
+    longer_line = sub.add_parser(
+        "hidden-memory-longer",
+        help="the hidden-memory benchmark on WALK = 5 and WALK = 6 and the "
+             "14-bit second-order register at WALK = 4")
+    longer_line.add_argument("--json", action="store_true")
+    longer_line.set_defaults(handler=_hidden_memory_longer)
 
     ghost_line = sub.add_parser(
         "ghost-census",
