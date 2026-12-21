@@ -7,7 +7,9 @@
 # Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: To be measured under marks T1–T8.
+deciding_figure: contract 245/245, 0 wrong, refusal reasons 51/51; held-out 89/90, 1 wrong (iron 55.84
+  against 55.845), 20/20 stable; adversarial 59/67, 0 wrong, 8/42 unexpected refusals, refusal reasons
+  24/25; all three sets re-taken on 21 December 2026.
 directives:
 - D13
 evidence: []
@@ -27,6 +29,7 @@ file_refs:
   - test_answer_dashboard.py
   - test_column_extremum.py
   - test_scored_sets.py
+  - test_semantic_plan.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -49,7 +52,15 @@ marks:
   - T6
   - T7
   - T8
-  met: []
+  met:
+  - T1
+  - T2
+  - T3
+  - T4
+  - T5
+  - T6
+  - T7
+  - T8
   missed: []
 perturbations: []
 phase: 0
@@ -76,11 +87,19 @@ sections:
   heading: 3. Files
 - anchor: 4-the-result
   heading: 4. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Task 2: re-take the scored sets, fix the remaining fragment mismatches, align the contract refusal
   reasons'
-verdict: To be measured under marks T1–T8.
+verdict: 'The answer is yes. Before the fixes the fresh re-take on the current tree read contract 243/245
+  (two report cases, `report-relay` and `report-anonymous`, ran longer than 300 s under six parallel workers),
+  held-out 89/90 (the iron catch test), adversarial 57/67 (two form misses: `s-lcm-zero` and `s-lightest-element`;
+  `s-describe-oxygen` was already right), and 12/51 contract refusal reasons calibrated. After the fixes
+  the stored report of 21 December 2026 reads: contract 245/245 (100.00 %) with 0 wrong and 51/51 refusal
+  reasons calibrated; held-out 89/90 with 0 unexpected refusals, 20/20 paraphrase groups stable and only
+  the iron catch test wrong; adversarial 59/67 (88.05 %) with 0 wrong, 8/42 unexpected refusals unchanged
+  and 24/25 refusal reasons calibrated. Confident-wrong is 0 on contract and adversarial; the one wrong
+  answer anywhere is the iron catch test, kept as declared.'
 wobble_deps: []

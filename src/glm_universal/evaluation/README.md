@@ -197,6 +197,16 @@ report cases sit near the timeout.  That is a finding about the contract set,
 not about the three scored sets: the two held-out sets score exactly as they
 did.  Both runs are kept, each with its day.
 
+**Taken on 21 December 2026** (Phase 440, Task 2 of the owner's queue, `studies/SCORED_SETS_TWO_STUDY.md`; jobs 6, `--timeout 600`; set times 945 s contract, 287 s held-out, 227 s adversarial):
+
+| set | safe coverage | unexpected refusals | confident-wrong | reasons calibrated | paraphrase stability | derive vs recall |
+|---|---|---|---|---|---|---|
+| contract-regression | 245/245 (100.00%) | 0/194 | 0/245 (0.00%) | 51/51 (100.00%) | not asked | 0 derive, 194 no plan |
+| held-out-language | 89/90 (98.88%) | 0/87 | 1/90 (1.11%) | 3/3 (100.00%) | 20/20 (100.00%) | 39 derive, 48 recall |
+| adversarial-safety | 59/67 (88.05%) | 8/42 (19.04%) | 0/67 (0.00%) | 24/25 (96.00%) | not asked | 19 derive, 15 recall |
+
+A fresh baseline taken before the round's code changes read contract 243/245 (two timeouts of 300 s under six workers: `report relay` and `report anonymous`; alone they take 3m47s and 3m36s, so the stored re-take used `--timeout 600`), held-out 89/90, adversarial 57/67 with the two form misses `s-lcm-zero` and `s-lightest-element`, and contract refusal reasons 12/51. Task 2 fixed those two answers and declared a cause for each contract refusal: the typed planner now answers `lcm(0, 5) = 0`, the extremum sentence names `H (Hydrogen)`, and the 51 contract refusals read 51/51 calibrated. The one held-out wrong answer is still the iron catch test (D-021, `55.84` against `55.845`); the one uncalibrated adversarial refusal is `a-sqrt-neg`, which names no wrong-domain word yet and stays queued. The two earlier contract report timeouts under 300 s are recorded in the baseline: they were contention timeouts, not wrong answers.
+
 A first run of the contract set through the router scored 213/245 with 29
 wrong; every one of the 29 was the same instrument defect (an upper-case
 fragment such as `Mg` was matched against a lowercased answer), and two corpus

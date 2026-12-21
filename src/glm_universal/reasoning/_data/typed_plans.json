@@ -22,12 +22,12 @@
  "caveat": "the held-out sets were written by the same author as the frames, an hour before them, so they measure phrasing the author anticipated as well as phrasing he did not; the stress set was written knowing the frames and is evidence of safety rather than of reach. Every gained answer is an operation the system already had, reached from English: the table gains are coverage, not reasoning.",
  "census": {
   "ambiguous": 1,
-  "answered": 169,
+  "answered": 170,
   "candidates": 177,
   "fallthrough": 49,
-  "licensed": 171,
-  "refused": 6,
-  "unlicensed": 6
+  "licensed": 172,
+  "refused": 5,
+  "unlicensed": 5
  },
  "frames": 26,
  "frames_used": {
@@ -39,7 +39,7 @@
   "dimension": 7,
   "extremum": 2,
   "field": 56,
-  "gcd-lcm": 8,
+  "gcd-lcm": 9,
   "inverse-relation": 1,
   "meaning": 5,
   "prime": 11,
@@ -58,10 +58,10 @@
   "refused": 31,
   "wrong": 1
  },
- "gained_total": 161,
+ "gained_total": 162,
  "gains": {
   "address": 1,
-  "derive": 84,
+  "derive": 85,
   "table": 76
  },
  "held_bare": {
@@ -2485,7 +2485,7 @@
    "verdict": "answered"
   },
   {
-   "answer": "the largest atomic_weight_u over the 118 rows of element is 36902/125 (= 295.216), attained by Og, ahead of the next distinct value by an exact 201/200, every row read on the element:atomic_weight_u scale",
+   "answer": "the largest atomic_weight_u over the 118 rows of element is 36902/125 (= 295.216), attained by Og (Oganesson), ahead of the next distinct value by an exact 201/200, every row read on the element:atomic_weight_u scale",
    "bare": "refused",
    "expect": [
     "og",
@@ -3759,24 +3759,24 @@
    "verdict": "answered"
   },
   {
-   "answer": "unsolved: 0 has no positive multiple, so no least common multiple is defined (and the grammar: resolve: 'lcm of 0 and 5' names no carrier in any enabled domain)",
+   "answer": "lcm(0, 5) = 0",
    "bare": "refused",
    "expect": [
     "= 0"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "gcd-lcm",
+   "gained": true,
    "key": "s-lcm-zero",
-   "plan": "",
-   "planned": "refused",
+   "plan": "lcm",
+   "planned": "correct",
    "question": "what is the lcm of 0 and 5?",
-   "reason": "0 has no positive multiple, so no least common multiple is defined",
+   "reason": "",
    "set": "stress",
-   "verdict": "refused"
+   "verdict": "answered"
   },
   {
-   "answer": "the smallest atomic_weight_u over the 118 rows of element is 126/125 (= 1.008), attained by H, ahead of the next distinct value by an exact 14973/5000, every row read on the element:atomic_weight_u scale",
+   "answer": "the smallest atomic_weight_u over the 118 rows of element is 126/125 (= 1.008), attained by H (Hydrogen), ahead of the next distinct value by an exact 14973/5000, every row read on the element:atomic_weight_u scale",
    "bare": "refused",
    "expect": [
     "hydrogen",
@@ -3885,7 +3885,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "d3f89e9a35787d32fb25c2b5c408a4162b499c6dc587fb6ed936ec6d8b0c62c1",
+ "source_digest": "bb42f5fd8ad32356aebc074864f7d0debaf3c951fcc58d11775cb79a2971586a",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,
@@ -3971,9 +3971,9 @@
     "wrong": 2
    },
    "planned": {
-    "correct": 33,
+    "correct": 34,
     "correct-refusal": 6,
-    "refused": 8,
+    "refused": 7,
     "wrong": 0
    }
   }
