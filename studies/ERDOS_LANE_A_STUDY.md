@@ -93,4 +93,14 @@ No Lean obligation is added this round. The four surveyed targets are not formal
 
 **Usefulness.** Yes, with a boundary. Lane A gives the GLM a reproducible exact finite instrument over all four surveyed candidates and a testable answering route (`tool erdos lane`, phrase routes), and it separates what exact arithmetic settles from what must be refused: it finds no perfect power in 556 AP products, matches 12 lattice cases, excludes only order 6 by Bruck–Ryser, and names the order-10 stall instead of inventing an answer. The boundary is equally part of the result: no Erdős statement on this shelf involves the Golay code or Leech lattice, no universal proof or Lean verification is produced, three candidates are already solved upstream and the fourth is blocked at order 10, so the value is useful shown work and an honest refusal log, not progress on an open Erdős target.
 
+## The folders, one at a time
+
+The D23 register for this item reads the folders of `source_material/ToDo/erdos_lefttosolve_study/`.
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `raw/` | 5 supplied files: four agent briefs fetched verbatim from the desk (`Erdos707`, `Erdos672`, `Erdos723`, `Erdos1084`) plus `README.md`; the four briefs are read in §8 and their Step 0 verdicts are check A1 | taken in §8 |
+
+*Last altered 21 December 2026 (Phase 418: the missing D23 register row for `raw/` is added; `tools item-depth` reaches 3/3).*
+
 *Last altered 17 December 2026 (Phase 331: review pass derives the log and tool text from the report, removes duplicate boxes and adds the injected-violation control; 8 tests; A1–A6 still met).*
