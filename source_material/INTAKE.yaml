@@ -5638,6 +5638,7 @@ items:
   - DIMENSIONS_SORTIE4_STUDY
   - DIMENSIONS_SORTIE3_STUDY
   - DIMENSIONS_LATTICE_STUDIES_STUDY
+  - DESIGN_TRACK_STUDY
   tests:
   - tests/test_sextet_atlas.py
   test_results:
@@ -5717,11 +5718,43 @@ items:
     moves from unread to taken; the float LP search, the 40-digit Poisson check, the d=23 smoke certificate
     and the d=24 no-cert row are not taken; the item stays at tested, no held check ran, supplied
     bytes and stored measurements are untouched and no Lean verification is claimed.'
+  - '21 December 2026 (Phase 423): `DESIGN_TRACK_STUDY.md` §8 reads folder `design-track/` in
+    full (23 files: 4 Python, 5 JSON, 6 CSV, 3 Markdown, 4 text, 1 HTML; 879,674 bytes; SHA-256
+    701f78bd8e9fdac17b5bcbba62f1ae2476a10b147117e87f3a3fa5daaec4e15d); marks F1-F8 and module
+    marks F1-F8 met in `substrate/design_track.py`: the cyclic Golay code (4,096 codewords, weight
+    enumerator {0:1, 8:759, 12:2576, 16:759, 24:1}, self-dual, distances 8 and 7, perfect identity),
+    4,096 cosets with leader histogram {0:1, 1:24, 2:276, 3:2024, 4:1771}, 1,771 weight-4 cosets
+    with six leaders and 10,626 tetrads, 1,771 sextets with disjoint covering tetrads, octad pairwise
+    unions and XOR all-ones, canonical profile 15/384/360, 77 orbits of 23 equal to the stored orbit
+    partition, stored catalog and sextet CSV joins with zero mismatch, mirror negative space 1771/4096
+    = 43.2373% (7,254,016 words) and weight atlas matching; Lemma EIO 669,438 parity checks with 0
+    failures over 10,626 branch cases, 3-bit Arm A selecting 10,626/10,626 with 9 touches, Arm B
+    worst 5, Arm C 0 observations / 3 bits, and clarification costs CSV matching all constants and
+    leaders; Arm-A v1 7 incidences / 5 coordinates / 7,084 of 31,878 single flips = 22.2222% with
+    per-branch [0,0,1771,1771,1771,1771] and two dead branches, v2 9 incidences / 6 coordinates /
+    selection 10,626 / single 10,626 (1/3) / double 10,626 (1/3) / triple 0 with silent j -> 5-j;
+    stored checks 26/26, 22/22, 22/22, 43/43 and 3/3, six CSV rows 80/1,771/4,096/1,771/16/16, 16
+    hole classes joined, all 16 corrected rows rank-24 A1^24 at boundary 46 and nearest 48, 14
+    changed classes, 98,304 delivered mismatches to 0, M24 244,823,040 = 2^10 * 3^3 * 5 * 7 * 11 * 23;
+    all 4 supplied Python files parse with 0 float literals and calls and no numpy/random; new module
+    0 float sites; void/census23 geometry, wall-clock time_s, op/latency counters and the protocol
+    bodies old M24 anchor 311,351,040 refused; tool design track (three English routes) and tools
+    design-track answer with marks first; tests/test_design_track.py 10 focused tests pass in 1.06 s;
+    folder design-track/ moves from named to taken; item stays tested, supplied bytes and stored
+    measurements untouched, no held check ran and no Lean verification is claimed.'
   last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the glm substrate
     package" -- the lattice-studies package audit: 598 files with 461 distinct hashes, 228 nested
     packing copies, 4096 Golay codewords, 1771 sextets, 22 Lean files, 115 theorem-index names and
     five refused perturbations'
-  next_step: 'Phase 407 (20 December 2026) took folder `explorations/` in `DIMENSIONS_EXPLORATIONS_STUDY.md`:
+  next_step: 'Phase 423 (21 December 2026) read folder `design-track/` in `DESIGN_TRACK_STUDY.md`:
+    all 23 files classified, marks F1-F8 met, `tool design track` with three English routes and
+    `tools design-track` on the path, 10 tests passing in 1.06 s; the cyclic Golay code, 4,096 cosets,
+    1,771 sextets, Lemma EIO on 10,626 cases, the clarification arms, the v1 seven-incidence defect
+    and corrected v2 protocol, the stored check/CSV/hole joins and the M24 erratum 244,823,040 are
+    verified; stored void/census23 geometry, wall-clock time_s, op/latency counters and the old
+    protocol body M24 anchor are refused; folder design-track/ moves from named to taken; item stays
+    tested, no held check ran, no stored measurement was retaken and no Lean verification is claimed.
+    Previous: Phase 407 (20 December 2026) took folder `explorations/` in `DIMENSIONS_EXPLORATIONS_STUDY.md`:
     all 4 files classified with sizes and SHA-256 (7,522 bytes), marks H1-H8 met, `tool extension
     family` with two English routes and a mask route and `tools extension-family` on the path, 11
     tests; the G23 substrate holds (4096 words, distance 7, standard weight enumerator, perfect);

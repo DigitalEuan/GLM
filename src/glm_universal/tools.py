@@ -15,6 +15,12 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 423: ``tools design-track`` reads
+ the supplied dimensions_aristotle design-track folder exactly -- cyclic
+ Golay, cosets and sextets, clarification arms, head-to-head protocols,
+ stored records and errata, refused stored geometry and clocks -- with
+ marks F1-F8 first).
+
 *Last altered 21 December 2026 (Phase 422: ``tools leech-bridge`` reads
  the supplied leechlean 3_leech_bridge folder exactly -- codebook, 442-file
  move corpus, class map and types, exact move statistics and refused
@@ -5463,6 +5469,74 @@ def _leech_bridge(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _design_track(args) -> int:
+    """The supplied design-track folder, marks F1-F8 first."""
+    from .substrate import design_track as dt
+    report = dt.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    snap = report["folder"]
+    golay = report["golay"]
+    cosets = report["cosets"]
+    sextets = report["sextets"]
+    clar = report["clarification"]
+    head = report["headtohead"]
+    records = report["records"]
+    print("the marks, declared before the figures")
+    print(f"  F1-F8  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    print(f"  folder           {snap['files']} files, {snap['bytes']} bytes, "
+          f"SHA-256 {snap['sha256']} "
+          f"({'unchanged' if snap['matches_recorded'] else 'CHANGED'})")
+    print(f"  cyclic Golay     {golay['codewords_distinct']} codewords, "
+          f"weights {golay['weight_enumerator']}, self-dual "
+          f"{golay['self_dual_basis_pairs'] == 0}, d "
+          f"{golay['minimum_distance']}, punctured "
+          f"{golay['punctured_minimum_distance']}, perfect "
+          f"{golay['perfect_identity']}")
+    print(f"  cosets           {golay['syndromes_hit']} syndromes, histogram "
+          f"{golay['min_weight_histogram']}, weight-4 cosets "
+          f"{golay['weight4_cosets']} with {golay['leaders_per_weight4']}, "
+          f"tetrads {cosets['weight4_leaders']} distinct "
+          f"{cosets['tetrads_distinct']}")
+    print(f"  sextets          {clar['sextets']} sextets, algebra "
+          f"{sextets['sextet_algebra_all']}, orbits "
+          f"{sextets['orbits_derived']} x {sextets['orbit_size_histogram']}, "
+          f"profile {sextets['canonical_profile']}")
+    print(f"  clarification    EIO {clar['eio_cases']} cases / "
+          f"{clar['eio_parity_failures']} failures, Arm A "
+          f"{clar['arm_A']['selection_ok']} cases / "
+          f"{clar['arm_A']['coordinate_touches']} touches / floor "
+          f"{clar['information_floor_bits']} bits, Arm B worst "
+          f"{clar['arm_B']['worst']}, Arm C bits "
+          f"{clar['arm_C']['transmitted_bits']}")
+    print(f"  head-to-head     v1 {head['v1']['mask_incidences']} incidences, "
+          f"{head['v1']['distinct_sensor_coords']} coords, "
+          f"{head['v1']['single_flip_detected']}/{head['v1']['single_flip_total']} "
+          f"= {head['v1']['single_flip_fraction']}; v2 "
+          f"{head['v2']['mask_incidences']} incidences, "
+          f"{head['v2']['distinct_sensor_coords']} coords, single "
+          f"{head['v2']['single_flip_detected']}, double "
+          f"{head['v2']['double_flip_detected']}, triple "
+          f"{head['v2']['triple_flip_detected']}")
+    print(f"  records          checks 26/26, 22/22, 22/22, 43/43, 3/3 pass "
+          f"{records['all_stored_checks_pass']}; rows "
+          f"{records['csv_rows']}; census23 changes "
+          f"{len(records['hole_records']['changed_classes'])}/16 classes, "
+          f"mismatches {records['hole_records']['delivered_mismatches']} -> "
+          f"{records['hole_records']['corrected_mismatches']}; M24 "
+          f"{records['m24_order']['corrected']}")
+    print(f"  refusals         stored void/census23 geometry, wall-clock "
+          f"time_s, op/latency counters, protocol body old M24 anchor; "
+          f"no held check and no Lean verification")
+    print(f"  marks met        {marks['met_count']}/{marks['count']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _cohn_elkies(args) -> int:
     """The phantom-hunt folder's five stored rational certificates, marks first."""
     from .reasoning import cohn_elkies as ce
@@ -9842,6 +9916,15 @@ def _parser() -> argparse.ArgumentParser:
              "float/SVD/KD-tree/random claims (about 7 s)")
     bridge_line.add_argument("--json", action="store_true")
     bridge_line.set_defaults(handler=_leech_bridge)
+
+    design_line = sub.add_parser(
+        "design-track",
+        help="the supplied dimensions_aristotle design-track folder audited "
+             "exactly: cyclic Golay, cosets and sextets, clarification arms, "
+             "head-to-head protocols, stored records and errata, refused "
+             "stored geometry and clocks (about 1 s)")
+    design_line.add_argument("--json", action="store_true")
+    design_line.set_defaults(handler=_design_track)
 
     cohn_line = sub.add_parser(
         "cohn-elkies",

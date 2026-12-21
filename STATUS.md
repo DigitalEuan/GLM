@@ -11,6 +11,7 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 21 December 2026 (Phase 423, `WORK.yaml` row `supplied-items`: folder `design-track/` of the supplied `dimensions_aristotle` item is read in `DESIGN_TRACK_STUDY.md`: all 23 files classified (4 Python, 5 JSON, 6 CSV, 3 Markdown, 4 text, 1 HTML; 879,674 bytes; SHA-256 `701f78bd...e15d`); marks F1–F8 and module marks F1–F8 met; cyclic Golay 4,096 codewords with weight enumerator `{0:1, 8:759, 12:2576, 16:759, 24:1}`, self-dual, minimum distances 8 and 7, perfect identity; 4,096 cosets with leader histogram `{0:1, 1:24, 2:276, 3:2024, 4:1771}`, 1,771 weight-4 cosets with six leaders and 10,626 tetrads, 1,771 sextets with disjoint covering tetrads, octad pairwise unions and XOR all-ones, canonical profile 15 / 384 / 360, 77 orbits of 23 and matching weight atlas; stored `coset_catalog.csv` and `mirror_sextets.csv` match all derived leaders and ranks; Lemma EIO 669,438 parity checks with 0 failures over 10,626 branch cases, 3-bit Arm A selects 10,626/10,626 with 9 touches, Arm B worst 5 best 1, Arm C 0 observations / 3 bits; Arm-A v1 7 incidences, 5 coordinates, detection 7,084/31,878 = 22.2222%, per branch `[0,0,1771,1771,1771,1771]` and the documented 9-touch defect; corrected v2 9 incidences, 6 coordinates, selection 10,626, single 10,626 (1/3), double 10,626 (1/3), triple 0 with silent swap `j -> 5-j`; stored checks 26/26, 22/22, 22/22, 43/43, 3/3; six CSV row counts 80/1,771/4,096/1,771/16/16; 16 hole classes joined, all 16 corrected rows rank-24 `A1^24` at boundary 46 and nearest 48, 14 changed classes (AA and CC0 unchanged), 98,304 delivered mismatches corrected to 0, M24 `244,823,040 = 2^10 * 3^3 * 5 * 7 * 11 * 23`; all 4 supplied Python files parse with 0 float literals and 0 `float()` calls and no numpy or random import; new module 0 float sites; void/census23 geometry, wall-clock `time_s`, op/latency counters and the protocol body's old M24 anchor `311,351,040` are refused; `tool design track` with three English routes and `tools design-track` answer with marks first; `tests/test_design_track.py` 10 focused tests pass in 1.06 s; folder `design-track/` moves from `named` to `taken`; the item stays at *tested*, no held check ran, no stored measurement was retaken and no Lean verification is claimed).*
 *Last altered 21 December 2026 (Phase 422, `WORK.yaml` row `supplied-items`: folder `3_leech_bridge/` of the supplied `leechlean` item is read in `LEECH_BRIDGE_STUDY.md`: all 17 files classified (14 Python, 3 JSON; 24,944,533 bytes; SHA-256 `e17ca96c...c727`); marks F1–F8 and module marks F1–F8 met; the 39,992-part codebook equals `data/codebook.json` on every key and address with all addresses in the tree's Leech lattice; the 442-file move corpus has 80,361 distinct moves over 1,487,183 ticks in 442 sequences, all in Leech and summary matching; the tree class map gives 63,257 class words, rank 24, one zero-class move / 8,824 occurrences and zero homomorphism failures on all 442 sequences; the distinct type census is `{0:1, 2:526, 3:39992, 4:39842}` and weighted `{0:8824, 2:17787, 3:800401, 4:660171}` with zero q-form mismatches; exact distinct mean norm² is `17509696/26787` (654), median 592, top-50 share `581288/1487183` (39%), top five counts/types/norms match the demo; all 14 supplied Python files parse, the new module has 0 float sites, and SVD embedding, KD-tree correction, random corruption, closure null, wall-clock elapsed, old 442-file source snapshot and demo percentages are refused; `tool leech bridge` with three English routes and `tools leech-bridge` answer with marks first; `tests/test_leech_bridge.py` 10 focused tests pass; folder `3_leech_bridge/` moves from `named` to `taken`; the item stays at *lean_written*, no held check ran, no stored measurement was retaken and no Lean verification is claimed).*
 *Last altered 21 December 2026 (Phase 421, `WORK.yaml` row `supplied-items`: folder `01/` of the supplied `catenary_hodge_package` item is read in `CATENARY_FOLDER_ONE_STUDY.md`: all 39 files classified; marks F1–F8 and module marks F1–F8 met; exact ladder enumerators including the true ternary Golay `{0:1, 6:264, 9:440, 12:24}` and the truncated `[14,7,2]`, full binary AND closure (Golay `115648/16777216 = 1807/262144`) and ternary wrong-field controls `3769/531441` XOR and `401/6561` AND against GF(3) additive closure 1, the Gray map bijection and Lee isometry 16/16, 117 block-sum projections, zero-syndrome energy `4096/4096`, `H G^T = 0`, octad intersections `{0,2,4,8}`, capstone axis rows 4/4/5 and 5 Rosetta entries, and the module-2 identity census `262144/128/262016` against the tree alignment `2048/260096`; the sampled or fitted `n_c = 13` midpoint (`beta_and` 6), stored Z4 `0.4x` FAIL, dispersion `R^2 = 0.0001` FAIL, BSC `0.15` sample, Leech 28,936 of 196,560 points with `top3_isotropic` false against a verdict saying isotropic, and UBP physical readings are refused; `tool catenary folder one` with three English routes and `tools catenary-folder-one` answer with marks first; `tests/test_catenary_folder_one.py` 11 focused tests pass in 19.99 s; folder `01/` moves from `named` to `taken`, so all three folders are taken; supplied bytes unchanged (39 files, 1,221,823 bytes, SHA-256 `7a29440f...c97a5`); the item stays at *tested*, no held check ran, no stored measurement was retaken and no Lean verification is claimed).*
 *Last altered 21 December 2026 (Phase 420, `WORK.yaml` row `supplied-items`: after the Phase 419 review bound S3 to the compiler `mult` fixed vectors and removed dead reads (commit `402419a7`), `CENT_SQRT_ROUTE_STUDY.md` closed the `sqrt` mirror loop on `cent_compiler_v12`: `sqrt` has a settled operation contract (`13/13` checks), target interface and registry `implemented_tested`, and `cent transfer sqrt --validate` passes `3/3` fixed vectors via `log-domain-sqrt` with `9/9` checks both automatic and named (adapter `cent_compiler/targets/glm.py:log_domain_sqrt`, output certificate `partial`); the compile velocity certificate stays `partial` with stages `scale`/`div`/`sqrt` at `gap`/`pass`/`gap` and `1/3` passing, `sqrt` stage interface null and reason `no declared log-domain transfer adapter for primitive 'sqrt'`, boundaries both unresolved (`2 -> 3` `no declared stage interface for sqrt`), composition not certified; side by side `scale` has 6 declarations, refused transfer and derived `scale(x, k) = mult(x, k)` `5/5` exact, `div` `3/3`, and exact sample `energy = 3/4`, `mass = 3/8` gives `3/2 -> 4/1 -> 2/1`; handoff names `scripts/rebuild_lean.sh`, `intake confirm-build cent_compiler_v12` and optional compiler wiring; `tool compile sqrt`, its four English routes and `tools compile-sqrt` print marks Q1–Q4 and R1–R4 first (`8/8` met); 12 focused tests pass; `GLM.py -q "show the compiler sqrt route"` exits 0; supplied item unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`), item stays at *lean_written* parked only on the owner-side Lean build and optional compiler wiring; no held check ran, no stored measurement was retaken and no Lean verification is claimed).*
@@ -1600,6 +1601,48 @@ that need deeper investigation and fixing/testing.
     `tools catenary-folder-one` answer with marks F1–F8 first; 11 focused
     tests pass; folder `01/` moves from `named` to `taken`, so all three
     folders are taken; the item stays at *tested*, no held check ran, no
+    stored measurement was retaken and no Lean verification is claimed.
+
+    Phase 423 took folder `design-track/` of the supplied `dimensions_aristotle`
+    item in [`DESIGN_TRACK_STUDY.md`](studies/DESIGN_TRACK_STUDY.md): all 23
+    files are classified (4 Python, 5 JSON, 6 CSV, 3 Markdown, 4 text, 1 HTML;
+    879,674 bytes; SHA-256 `701f78bd...e15d`), marks F1–F8 and module marks
+    F1–F8 are met, and the supplied snapshot is unchanged. The cyclic Golay
+    code has 4,096 distinct codewords, weight enumerator `{0:1, 8:759,
+    12:2576, 16:759, 24:1}`, self-duality on 144 basis pairs and all words,
+    minimum distance 8, punctured distance 7 and the perfect identity
+    `4096 * 2048 = 8388608 = 2^23`; the tree enumerator matches while the cyclic
+    coordinate labelling differs from `mog`. All 12,951 patterns of weight at
+    most 4 hit all 4,096 syndromes with leader histogram `{0:1, 1:24, 2:276,
+    3:2024, 4:1771}`; each of the 1,771 weight-4 cosets has six leaders and
+    the 10,626 tetrads are distinct; every sextet has disjoint covering
+    tetrads, octad pairwise unions and XOR all-ones; the stored catalog and
+    sextet CSVs match all derived leaders, colex ranks and sextet ids; the
+    canonical octad profile is 15 / 384 / 360 and rotation gives 77 orbits of
+    23 equal to the stored partition; the mirror negative space is
+    `1771/4096` = 43.2373% (7,254,016 words) and the weight atlas matches.
+    Lemma EIO has zero failures over 669,438 parity checks (10,626 branch
+    cases); the 3-bit Arm-A matrix selects 10,626/10,626 with 3 observations,
+    3 bits, 1 round and 9 touches; Arm B worst 5 best 1; Arm C 0 observations
+    and 3 bits; the clarification CSV matches all 1,771 rows and constants.
+    Arm-A v1 labels `{0..5}` has 7 incidences, 5 coordinates, detection
+    7,084/31,878 = 22.2222%, per branch `[0,0,1771,1771,1771,1771]` and the
+    documented 9-touch defect; corrected v2 labels `{1..6}` has 9 incidences,
+    6 coordinates, selection 10,626, single detection 10,626 (1/3), double
+    flags 10,626 (1/3), triple 0 and silent swap `j -> 5-j`. Stored checks pass
+    26/26, 22/22, 22/22, 43/43 and 3/3; the six CSV row counts are
+    80/1,771/4,096/1,771/16/16; 16 hole classes join, all 16 corrected rows
+    are boundary 46 / nearest 48 / rank 24 / vertex / `A1^24`, 14 classes
+    changed (AA and CC0 unchanged), 98,304 delivered mismatches correct to 0,
+    and M24 is `244,823,040 = 2^10 * 3^3 * 5 * 7 * 11 * 23`; the old
+    `311,351,040` anchor remains in both protocol bodies beside the erratum and
+    is refused. All 4 supplied Python files parse with 0 float literals and
+    calls and no numpy or random import; the new module has 0 float sites;
+    void/census23 geometry, wall-clock `time_s`, op/latency counters and the
+    old anchor are refused. `tool design track` with three English routes,
+    `tools design-track` and `GLM.py -q "what is in design track"` answer with
+    marks first; 10 focused tests pass in 1.06 s; folder `design-track/` moves
+    from `named` to `taken`; the item stays at *tested*, no held check ran, no
     stored measurement was retaken and no Lean verification is claimed.
 
     Phase 422 took folder `3_leech_bridge/` of the supplied `leechlean` item

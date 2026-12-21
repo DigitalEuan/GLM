@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 423: `tool design track` answers from
+ `substrate/design_track.py` with the exact audit of the supplied
+ `dimensions_aristotle` `design-track` folder -- cyclic Golay, cosets and
+ sextets, clarification arms, head-to-head protocols, stored records and
+ errata, refused stored geometry and wall-clock claims; marks F1-F8 in
+ `studies/DESIGN_TRACK_STUDY.md`).
 Last altered 21 December 2026 (Phase 422: `tool leech bridge` answers from
  `substrate/leech_bridge.py` with the exact audit of the supplied leechlean
  `3_leech_bridge` folder -- codebook, 442-file move corpus, class map and
@@ -3944,6 +3950,107 @@ def _leech_bridge(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _design_track(arg: str) -> ToolResult:
+    """``tool design track`` -- folder ``design-track``, marked first.
+
+    Reads the supplied ``dimensions_aristotle`` ``design-track`` folder
+    read-only and checks its cyclic Golay code, coset census, 1,771 sextets,
+    clarification and head-to-head arithmetic on exact integers: 4,096
+    codewords, 1,771 weight-4 cosets, 10,626 tetrads, Lemma EIO, the 3-bit
+    Arm-A matrix, the v1 seven-incidence defect and the corrected v2 matrix.
+    Stored void/census23 geometry and wall-clock claims are refused.
+    """
+    from ..substrate import design_track as dt
+    report = dt.audit()
+    marks = report["marks"]
+    snap = report["folder"]
+    golay = report["golay"]
+    cosets = report["cosets"]
+    sextets = report["sextets"]
+    clar = report["clarification"]
+    head = report["headtohead"]
+    records = report["records"]
+    text = (
+        f"design track: marks {marks['met_count']}/{marks['count']} met; "
+        f"folder design-track has {snap['files']} files "
+        f"({snap['python']} Python, {snap['json']} JSON, {snap['csv']} CSV), "
+        f"{snap['bytes']} bytes and SHA-256 {snap['sha256']} "
+        f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}; "
+        f"cyclic Golay {golay['codewords_distinct']} codewords, weight "
+        f"enumerator {golay['weight_enumerator']}, self-dual "
+        f"{golay['self_dual_basis_pairs'] == 0}, d {golay['minimum_distance']} "
+        f"and punctured {golay['punctured_minimum_distance']}, perfect "
+        f"{golay['perfect_identity']}; cosets {golay['syndromes_hit']}, "
+        f"leader histogram {golay['min_weight_histogram']}, weight-4 cosets "
+        f"{golay['weight4_cosets']} with {golay['leaders_per_weight4']} "
+        f"leaders, tetrads {cosets['weight4_leaders']} distinct "
+        f"{cosets['tetrads_distinct']}, stored catalog mismatches "
+        f"{cosets['catalog_mismatches']}; sextet algebra "
+        f"{sextets['sextet_algebra_all']}, orbits "
+        f"{sextets['orbits_derived']} x {sextets['orbit_size_histogram']}, "
+        f"canonical octad profile {sextets['canonical_profile']}; EIO cases "
+        f"{clar['eio_cases']} failures {clar['eio_parity_failures']}, Arm A "
+        f"selection {clar['arm_A']['selection_ok']}, touches "
+        f"{clar['arm_A']['coordinate_touches']}, floor "
+        f"{clar['information_floor_bits']} bits, Arm B worst "
+        f"{clar['arm_B']['worst']}, Arm C bits {clar['arm_C']['transmitted_bits']}; "
+        f"v1 {head['v1']['mask_incidences']} incidences / "
+        f"{head['v1']['distinct_sensor_coords']} coords / "
+        f"{head['v1']['single_flip_detected']} of "
+        f"{head['v1']['single_flip_total']} single flips = "
+        f"{head['v1']['single_flip_fraction']}; v2 "
+        f"{head['v2']['mask_incidences']} incidences / "
+        f"{head['v2']['distinct_sensor_coords']} coords / selection "
+        f"{head['v2']['selection_ok']} / single "
+        f"{head['v2']['single_flip_detected']} / double "
+        f"{head['v2']['double_flip_detected']} / triple "
+        f"{head['v2']['triple_flip_detected']}; stored checks "
+        f"26/26, 22/22, 22/22, 43/43, 3/3 pass "
+        f"{records['all_stored_checks_pass']}; census23 corrects "
+        f"{records['hole_records']['delivered_mismatches']} delivered "
+        f"mismatches to {records['hole_records']['corrected_mismatches']}, "
+        f"changes {len(records['hole_records']['changed_classes'])} of 16 "
+        f"classes, all 16 rank-24 A1^24; M24 {records['m24_order']['corrected']} "
+        f"factorization {records['m24_order']['factorization_ok']}; refused "
+        f"void/census23 geometry, wall-clock time_s, op/latency counters and "
+        f"the protocol body's old M24 anchor; no held check and no Lean "
+        f"verification"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": snap["files"],
+        "bytes": snap["bytes"],
+        "folder sha256": snap["sha256"],
+        "Golay codewords": golay["codewords_distinct"],
+        "Golay enumerator": golay["weight_enumerator"],
+        "cosets": golay["syndromes_hit"],
+        "weight 4 cosets": golay["weight4_cosets"],
+        "tetrads": cosets["weight4_leaders"],
+        "sextets": clar["sextets"],
+        "orbits": sextets["orbits_derived"],
+        "orbit size": 23 if 23 in sextets["orbit_size_histogram"] else 0,
+        "octad profile 44": sextets["canonical_profile"]["(4,4)"],
+        "octad profile 311111": sextets["canonical_profile"]["(3,1,1,1,1,1)"],
+        "octad profile 2222": sextets["canonical_profile"]["(2,2,2,2)"],
+        "EIO cases": clar["eio_cases"],
+        "EIO failures": clar["eio_parity_failures"],
+        "Arm A selection": clar["arm_A"]["selection_ok"],
+        "Arm B worst": clar["arm_B"]["worst"],
+        "Arm C bits": clar["arm_C"]["transmitted_bits"],
+        "v1 incidences": head["v1"]["mask_incidences"],
+        "v1 single detected": head["v1"]["single_flip_detected"],
+        "v2 incidences": head["v2"]["mask_incidences"],
+        "v2 single detected": head["v2"]["single_flip_detected"],
+        "v2 double detected": head["v2"]["double_flip_detected"],
+        "v2 triple detected": head["v2"]["triple_flip_detected"],
+        "changed classes": len(records["hole_records"]["changed_classes"]),
+        "corrected mismatches": records["hole_records"]["corrected_mismatches"],
+        "M24 order": records["m24_order"]["corrected"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _cohn_elkies(arg: str) -> ToolResult:
     """``tool cohn elkies [dimension]`` -- the phantom-hunt certificates, marks first.
 
@@ -5706,6 +5813,14 @@ TOOLS: Tuple[Tool, ...] = (
          "studies/LEECH_BRIDGE_STUDY.md", _leech_bridge,
          takes="nothing: the audit reads folder 3_leech_bridge and the tree's "
                 "own Leech lattice"),
+    Tool("design track", "substrate.design_track", "the supplied "
+         "dimensions_aristotle design-track folder audited exactly, marks "
+         "first: the cyclic Golay code, 4,096 cosets, 1,771 sextets, "
+         "clarification arms, the head-to-head protocols and the stored "
+         "records and errata, with stored geometry and clocks refused", "derive",
+         (), "studies/DESIGN_TRACK_STUDY.md", _design_track,
+         takes="nothing: the audit reads folder design-track and the tree's "
+                "own Golay substrate"),
     Tool("cohn elkies", "reasoning.cohn_elkies", "the phantom-hunt "
          "certificate folder's five stored rational Cohn-Elkies certificates "
          "verified exactly, marks first: the Laguerre identity, the exact "
@@ -6125,6 +6240,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's |show |read |give me |run )?(?:in )?(?:the )?"
      r"(?:leechlean )?(?:3_)?leech bridge"
      r"(?: (?:folder )?(?:audit|report|study))?", "tool leech bridge"),
+    # 21 December 2026 (Phase 423): the supplied design-track folder.
+    (r"(?:what is |what's |show |read |give me |run )?(?:in )?(?:the )?"
+     r"design track(?: folder)?"
+     r"(?: (?:audit|report|study))?", "tool design track"),
     # 20 December 2026 (Phase 406): the phantom-hunt exact certificates.
     (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
      r"(?:bound |certificate )?(?:of |in |for )?dimension (\d+)",
