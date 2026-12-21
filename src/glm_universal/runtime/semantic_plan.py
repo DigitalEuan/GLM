@@ -1,5 +1,12 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 21 December 2026 (Phase 441, REACH_WIDEN_STUDY: the ``widen``
+frame adds seven new question classes -- temperature conversion, compound
+feet-and-inches, measured-quantity comparison, median, rational square root,
+isotope atomic mass and nuclide half-life -- and the named reach fixes for the
+inverse-integral wording, the ``ladder`` count word and a molecule asked for
+``atomic weight``; all exact and float-free).*
+
 *Last altered 20 December 2026 (Phase 393: :func:`ask_planned` gates the
 plan search's licence rule from :func:`glm_universal.reasoning.typed_ladder.
 search_check` for an answered plan whose kind has no chain, an ambiguous
@@ -88,6 +95,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from fractions import Fraction
+from math import isqrt
 from typing import (Callable, Dict, List, Mapping, Optional, Sequence, Tuple)
 
 from ..reasoning import certificates as _cert
@@ -705,6 +713,233 @@ def _compute_convert(amount: Fraction, source: Unit,
 def _canonical(quantity: str) -> str:
     return {"length": "metre", "mass": "kilogram", "time": "second"
             }[quantity]
+
+
+# -- the Phase 441 widen computations -----------------------------------------
+
+#: 1 u c^2 in keV, exact as declared by CODATA 2018: 931.49410242 MeV.
+#: A declared constant, not a computed float; the isotope mass is derived
+#: from the register's mass excess and this factor with exact Fractions.
+U_ENERGY_KEV: Fraction = Fraction(93149410242, 100000)
+U_ENERGY_SOURCE = "CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV"
+
+#: The declared Celsius zero in kelvins, read once from scale_conversion.
+_CELSIUS_ZERO = Fraction(27315, 100)
+
+
+def _compute_temperature(amount: Fraction, source: str, target: str
+                         ) -> Tuple[str, str]:
+    if source == "C":
+        celsius = amount
+    elif source == "F":
+        celsius = (amount - 32) * Fraction(5, 9)
+    else:
+        celsius = amount - _CELSIUS_ZERO
+    if target == "C":
+        out = celsius
+    elif target == "F":
+        out = celsius * Fraction(9, 5) + 32
+    else:
+        out = celsius + _CELSIUS_ZERO
+    names = {"C": "Celsius", "F": "Fahrenheit", "K": "Kelvin"}
+    answer = (
+        f"{render_exact(amount)} degrees {names[source]} = "
+        f"{render_exact(out)} degrees {names[target]} -- exact from "
+        f"F = 9/5 C + 32 and K = C + 273.15 (by definition)")
+    return f"{out.numerator}/{out.denominator}", answer
+
+
+def _compute_compound_feet(amount: Fraction, source: Unit
+                          ) -> Tuple[str, str]:
+    if source.quantity != "length":
+        raise Refusal(
+            f"a {source.name} measures {source.quantity} and feet and inches "
+            f"measure length; no conversion relates two different quantities")
+    inch = unit_named("inch")
+    assert inch is not None
+    total_inches = amount * source.factor / inch.factor
+    feet = int(total_inches // 12)
+    remainder = total_inches - 12 * feet
+
+    def _show(value: Fraction) -> str:
+        if value.denominator == 1:
+            return str(value.numerator)
+        return decimal_places(value, 2)
+
+    feet_word = "foot" if feet == 1 else "feet"
+    inch_text = _show(remainder)
+    inch_word = "inch" if remainder == 1 else "inches"
+    total_feet = decimal_places(total_inches / 12, 4)
+    value = f"{feet} {feet_word} {inch_text} {inch_word}"
+    source_word = source.name if amount == 1 else source.plural
+    answer = (
+        f"{render_exact(amount)} {source_word} = {value} "
+        f"({total_feet} feet total) -- exact by the 1959 international yard "
+        f"and pound definitions: 1 foot = 0.3048 metre and 1 inch = 0.0254 "
+        f"metre")
+    return value, answer
+
+
+def _compute_median(*values: Fraction) -> Tuple[str, str]:
+    if not values:
+        raise Refusal("the median needs at least one number")
+    ordered = sorted(values)
+    n = len(ordered)
+    if n % 2:
+        result = ordered[n // 2]
+        why = "the middle value"
+    else:
+        result = (ordered[n // 2 - 1] + ordered[n // 2]) / 2
+        why = "the mean of the two middle values"
+    shown = ", ".join(render_exact(v) for v in values)
+    sorted_text = ", ".join(render_exact(v) for v in ordered)
+    answer = (f"median of {shown} = {render_exact(result)} -- exact from "
+              f"the sorted values {sorted_text}: {why}")
+    return f"{result.numerator}/{result.denominator}", answer
+
+
+def _compute_sqrt(value: Fraction) -> Tuple[str, str]:
+    if value < 0:
+        raise Refusal(
+            f"no rational square root exists for {render_exact(value)}: "
+            f"{render_exact(value)} is negative, so it is not in the domain "
+            f"of a rational square root (wrong-domain)")
+    root_num, root_den = isqrt(value.numerator), isqrt(value.denominator)
+    if (root_num * root_num != value.numerator
+            or root_den * root_den != value.denominator):
+        raise Refusal(
+            f"no rational square root exists for {render_exact(value)}: "
+            f"it is not a perfect square of a rational number (wrong-domain)")
+    root = Fraction(root_num, root_den)
+    root_text = (str(root.numerator) if root.denominator == 1
+                 else f"{root.numerator}/{root.denominator}")
+    extra = "" if root.denominator == 1 else f" (= {render_exact(root)})"
+    answer = (f"the square root of {render_exact(value)} is "
+              f"{root_text}{extra} -- exact: {root_text} squared equals "
+              f"{render_exact(value)}")
+    return root_text, answer
+
+
+def _parse_measure(words: str) -> Optional[Tuple[Fraction, Unit, str]]:
+    m = re.fullmatch(rf"(a|an|one|{_NUMBER})\s+([a-z]+)(?:\s+of\s+.+)?", words)
+    if not m:
+        return None
+    token, unit_word = m.group(1), m.group(2)
+    amount = Fraction(1) if token in ("a", "an", "one") \
+        else parse_number(token)
+    unit = unit_named(unit_word)
+    if amount is None or unit is None:
+        return None
+    return amount, unit, words
+
+
+def _compute_measure_compare(a_amount: Fraction, a_unit: Unit, a_text: str,
+                             b_amount: Fraction, b_unit: Unit, b_text: str,
+                             adjective: str, polar: bool) -> Tuple[str, str]:
+    wanted = {"heavier": "mass", "lighter": "mass",
+              "longer": "length", "shorter": "length"}[adjective]
+    if a_unit.quantity != b_unit.quantity:
+        raise Refusal(
+            f"{a_text} measures {a_unit.quantity} and {b_text} measures "
+            f"{b_unit.quantity}; no conversion relates two different quantities")
+    if a_unit.quantity != wanted:
+        raise Refusal(
+            f"'{adjective}' compares {wanted}, while {a_text} measures "
+            f"{a_unit.quantity}; a {adjective} comparison needs two "
+            f"{wanted} quantities")
+    av, bv = a_amount * a_unit.factor, b_amount * b_unit.factor
+    canonical = _canonical(a_unit.quantity)
+    a_label = canonical if av == 1 else canonical + "s"
+    b_label = canonical if bv == 1 else canonical + "s"
+    a_shown = f"{a_text} = {render_exact(av)} {a_label}"
+    b_shown = f"{b_text} = {render_exact(bv)} {b_label}"
+    if av == bv:
+        word = {"mass": "weight", "length": "length", "time": "time"
+                }[a_unit.quantity]
+        answer = (f"the same {word}: {a_text} and {b_text} are equal -- "
+                  f"{a_shown} and {b_shown} (exact by the declared unit "
+                  f"table)")
+        return "same", answer
+    want_high = adjective in ("heavier", "longer")
+    a_wins = (av > bv) if want_high else (av < bv)
+    winner, loser = ((a_text, b_text) if a_wins else (b_text, a_text))
+    lead = f"{'yes' if a_wins else 'no'}, " if polar else ""
+    answer = (f"{lead}{winner} is {adjective} than {loser} -- {a_shown} "
+              f"and {b_shown} (exact by the declared unit table)")
+    return winner, answer
+
+
+def _compute_isotope_mass(z: int, a: int) -> Tuple[str, str]:
+    from ..data_objects import nuclides as N
+    try:
+        nu = N.nuclide(z, a)
+    except KeyError:
+        raise Refusal(
+            f"AME2020/NUBASE2020 hold no ground state for Z={z}, A={a}") from None
+    if nu.mass_excess is None:
+        raise Refusal(
+            f"AME2020 holds no mass excess for {nu.name}; its atomic mass "
+            f"cannot be derived")
+    if nu.estimated:
+        raise Refusal(
+            f"AME2020 marks the mass excess of {nu.name} as estimated (#), "
+            f"not measured; no measured atomic mass is derived")
+    mass = Fraction(a) + nu.mass_excess / U_ENERGY_KEV
+    shown = decimal_places(mass, 6)
+    answer = (
+        f"atomic mass of {nu.name} = {shown} u -- derived from the AME2020 "
+        f"mass excess {nu.mass_excess_text} keV and {U_ENERGY_SOURCE}: "
+        f"{a} + ({nu.mass_excess_text})/931494.10242; neutral atom")
+    return f"{mass.numerator}/{mass.denominator}", answer
+
+
+def _nuclide_or_refuse(z: int, a: int):
+    from ..data_objects import nuclides as N
+    try:
+        return N.nuclide(z, a)
+    except KeyError:
+        raise Refusal(
+            f"NUBASE2020 holds no ground state for Z={z}, A={a}") from None
+
+
+def _compute_nuclide_half_life(z: int, a: int) -> Tuple[str, str]:
+    nu = _nuclide_or_refuse(z, a)
+    if nu.half_life == "stbl":
+        return "stable", (f"{nu.name} is stable -- NUBASE2020 prints stbl for "
+                          f"its ground state (source-bound recall)")
+    if not nu.half_life or nu.half_life == "p-unst":
+        raise Refusal(
+            f"NUBASE2020 records no half-life value for {nu.name} "
+            f"({nu.half_life or 'empty'}); no number is guessed")
+    value = f"{nu.half_life} {nu.unit}"
+    answer = (f"half-life of {nu.name} is {nu.half_life} {nu.unit} -- read "
+              f"from NUBASE2020 (source-bound recall)")
+    return value, answer
+
+
+def _compute_nuclide_stability(z: int, a: int) -> Tuple[str, str]:
+    nu = _nuclide_or_refuse(z, a)
+    stable = nu.half_life == "stbl"
+    value = "stable" if stable else "unstable"
+    answer = (f"{nu.name} is {'stable' if stable else 'not stable'} -- "
+              f"NUBASE2020 prints {nu.half_life or 'no value'}"
+              f"{' for its ground state' if stable else ''} "
+              f"(source-bound recall)")
+    return value, answer
+
+
+def _compute_molecule_mass(session, row: str) -> Tuple[str, str]:
+    try:
+        got = session.field_surface.field("molar_mass_u", row)
+    except FieldError as error:
+        raise Refusal(str(error)) from None
+    value = f"{got.value.numerator}/{got.value.denominator}" \
+        if isinstance(got.value, Fraction) else str(got.value)
+    answer = (
+        f"{row} is a molecule, not an atom; atomic weight applies to atoms. "
+        f"Its derived molar mass is {got.rendered} u (molar_mass_u of {row}) "
+        f"-- from the molecule table, summed from the element register")
+    return value, answer
 
 
 # ===========================================================================
@@ -1437,6 +1672,16 @@ def frame_inverse_relation(t: str, g: Grounder) -> List[Plan]:
     names the grounded row.  One such row is an answer; several are a set,
     and are refused as such.
     """
+    m = re.fullmatch(r"(?:what is |what's |give |find )?(?:the )?(.+?)"
+                     r" the integral of", t)
+    if m:
+        refs = g.rows(m.group(1))
+        if len(refs) == 1:
+            return [Plan("inverse-relation", "inverse-integral",
+                         (Slot("field", "derivative_of", "integral",
+                               "relation-inverse"),
+                          Slot("row", refs[0].name, m.group(1), refs[0].rule)),
+                         compute="inverse", args=("derivative_of", refs[0].name))]
     m = re.fullmatch(r"(?:what is |what's |give |find )?the ([a-z ]+?) of "
                      r"(.+)", t)
     if not m:
@@ -1543,8 +1788,15 @@ def frame_field(t: str, g: Grounder) -> List[Plan]:
     for pattern, ifield, irow in counting:
         m = re.fullmatch(pattern, t)
         if m:
-            out.extend(_field_plans("count", g, m.group(ifield),
-                                    m.group(irow)))
+            row_words = m.group(irow)
+            changed = True
+            while changed:
+                changed = False
+                for tail in (" have", " ladder"):
+                    if row_words.endswith(tail):
+                        row_words = row_words[:-len(tail)].strip()
+                        changed = True
+            out.extend(_field_plans("count", g, m.group(ifield), row_words))
             if out:
                 return out
     general = (
@@ -1710,6 +1962,213 @@ def frame_describe(t: str, g: Grounder) -> List[Plan]:
                  query=f"describe {refs[0].name}")]
 
 
+def frame_temperature(t: str, g: Grounder) -> List[Plan]:
+    n = _NUMBER
+    sc = r"(?:degrees?\s+)?(celsius|centigrade|fahrenheit|kelvin|c|f|k)"
+    names = {"c": "C", "celsius": "C", "centigrade": "C",
+             "f": "F", "fahrenheit": "F", "k": "K", "kelvin": "K"}
+    amount = None
+    src = dst = ""
+    m = re.fullmatch(rf"convert ({n}) {sc} (?:to|into) {sc}", t)
+    if m:
+        amount, src, dst = parse_number(m.group(1)), m.group(2), m.group(3)
+    else:
+        m = re.fullmatch(rf"what is ({n}) {sc} (?:in|as) {sc}", t)
+        if m:
+            amount, src, dst = parse_number(m.group(1)), m.group(2), m.group(3)
+        else:
+            m = re.fullmatch(rf"how many {sc} (?:is|are) ({n}) {sc}", t)
+            if m:
+                amount = parse_number(m.group(2))
+                src, dst = m.group(3), m.group(1)
+            else:
+                m = re.fullmatch(rf"express ({n}) {sc} as {sc}", t)
+                if m:
+                    amount = parse_number(m.group(1))
+                    src, dst = m.group(2), m.group(3)
+    if amount is None:
+        return []
+    src_key, dst_key = names[src.lower()], names[dst.lower()]
+    return [Plan("widen", "temperature",
+                 (Slot("number", str(amount), str(amount), "literal"),
+                  Slot("unit", src_key, src, "temperature-scale"),
+                  Slot("unit", dst_key, dst, "temperature-scale")),
+                 compute="temperature", args=(amount, src_key, dst_key))]
+
+
+def frame_compound_feet(t: str, g: Grounder) -> List[Plan]:
+    n = _NUMBER
+    patterns = (
+        rf"convert ({n}) ([a-z]+) (?:to|into) feet and inches",
+        rf"what is ({n}) ([a-z]+) in feet and inches",
+        rf"express ({n}) ([a-z]+) as feet and inches",
+        rf"how many feet and inches (?:is|are) ({n}) ([a-z]+)",
+    )
+    for pattern in patterns:
+        m = re.fullmatch(pattern, t)
+        if not m:
+            continue
+        amount = parse_number(m.group(1))
+        unit = unit_named(m.group(2))
+        if amount is None or unit is None:
+            return []
+        return [Plan("widen", "compound-feet",
+                     (Slot("number", str(amount), m.group(1), "literal"),
+                      Slot("unit", unit.name, m.group(2), "unit-table")),
+                     compute="compound-feet", args=(amount, unit))]
+    return []
+
+
+def frame_measure_compare(t: str, g: Grounder) -> List[Plan]:
+    adjective = ""
+    a_text = b_text = ""
+    polar = False
+    m = re.fullmatch(
+        r"(?:which|what) is (heavier|lighter|longer|shorter),? (.+?) or (.+)",
+        t)
+    if m:
+        adjective, a_text, b_text = m.group(1), m.group(2), m.group(3)
+    else:
+        m = re.fullmatch(r"which weighs (more|less),? (.+?) or (.+)", t)
+        if m:
+            adjective = "heavier" if m.group(1) == "more" else "lighter"
+            a_text, b_text = m.group(2), m.group(3)
+        else:
+            m = re.fullmatch(
+                r"is (.+?) (heavier|lighter|longer|shorter) than (.+)", t)
+            if m:
+                a_text, adjective, b_text = m.group(1), m.group(2), m.group(3)
+                polar = True
+    if not adjective:
+        return []
+    a = _parse_measure(a_text)
+    b = _parse_measure(b_text)
+    if a is None or b is None:
+        return []
+    (a_amount, a_unit, _), (b_amount, b_unit, _) = a, b
+    return [Plan(
+        "widen", "measure-compare",
+        (Slot("number", str(a_amount), a_text, "literal"),
+         Slot("unit", a_unit.name, a_text, "unit-table"),
+         Slot("number", str(b_amount), b_text, "literal"),
+         Slot("unit", b_unit.name, b_text, "unit-table"),
+         Slot("comparative", adjective, adjective, "comparative-word")),
+        compute="measure-compare",
+        args=(a_amount, a_unit, a_text, b_amount, b_unit, b_text, adjective,
+              polar))]
+
+
+def frame_median(t: str, g: Grounder) -> List[Plan]:
+    m = re.fullmatch(
+        rf"(?:what is |what's |find |compute |calculate )?(?:the )?median of "
+        rf"({_NUMBER}(?:(?:,| and|, and)\s*{_NUMBER})*)", t)
+    if not m:
+        return []
+    words = re.findall(_NUMBER, m.group(1))
+    values = [parse_number(w) for w in words]
+    if not values or any(v is None for v in values):
+        return []
+    exact = tuple(v for v in values if v is not None)
+    return [Plan("widen", "median",
+                 tuple(Slot("number", str(v), w, "literal")
+                       for v, w in zip(exact, words)),
+                 compute="median", args=exact)]
+
+
+def frame_square_root(t: str, g: Grounder) -> List[Plan]:
+    m = re.fullmatch(
+        rf"(?:what is |what's |find |compute |calculate |give )?(?:the )?"
+        rf"(?:square root|sqrt) of ({_NUMBER})(?: as a rational number)?", t)
+    if not m:
+        return []
+    value = parse_number(m.group(1))
+    if value is None:
+        return []
+    return [Plan("widen", "sqrt",
+                 (Slot("number", str(value), m.group(1), "literal"),),
+                 compute="sqrt", args=(value,))]
+
+
+def _isotope_parts(g: Grounder, element_words: str, a_text: str
+                   ) -> Optional[Tuple[RowRef, int, int]]:
+    refs = g.rows(element_words)
+    if len(refs) != 1:
+        return None
+    if "z" not in g.row_fields(refs[0].name):
+        return None
+    try:
+        z = int(g.surface.field("z", refs[0].name).value)
+    except (FieldError, TypeError, ValueError):
+        return None
+    return refs[0], z, int(a_text)
+
+
+def frame_isotope(t: str, g: Grounder) -> List[Plan]:
+    m = re.fullmatch(
+        r"(?:what is|what's|give|find|state|tell me)\s+(?:the\s+)?"
+        r"(atomic weight|atomic mass)\s+of\s+([a-z]+)-(\d+)", t)
+    if m:
+        parts = _isotope_parts(g, m.group(2), m.group(3))
+        if parts is None:
+            return []
+        ref, z, a = parts
+        return [Plan("widen", "isotope-mass",
+                     (Slot("row", ref.name, m.group(2), ref.rule),
+                      Slot("number", str(a), m.group(3), "mass-number")),
+                     compute="isotope-mass", args=(z, a))]
+    m = re.fullmatch(
+        r"(?:what is|what's|give|find|state|tell me)\s+(?:the\s+)?"
+        r"half[- ]life\s+of\s+([a-z]+)-(\d+)", t)
+    if m:
+        parts = _isotope_parts(g, m.group(1), m.group(2))
+        if parts is None:
+            return []
+        ref, z, a = parts
+        return [Plan("widen", "nuclide-halflife",
+                     (Slot("row", ref.name, m.group(1), ref.rule),
+                      Slot("number", str(a), m.group(2), "mass-number")),
+                     compute="nuclide-halflife", args=(z, a))]
+    m = re.fullmatch(r"is\s+([a-z]+)-(\d+)\s+stable", t)
+    if m:
+        parts = _isotope_parts(g, m.group(1), m.group(2))
+        if parts is None:
+            return []
+        ref, z, a = parts
+        return [Plan("widen", "nuclide-stability",
+                     (Slot("row", ref.name, m.group(1), ref.rule),
+                      Slot("number", str(a), m.group(2), "mass-number")),
+                     compute="nuclide-stability", args=(z, a))]
+    return []
+
+
+def frame_molecule_mass(t: str, g: Grounder) -> List[Plan]:
+    m = re.fullmatch(
+        r"(?:what is|what's|give|find|state|tell me)\s+(?:the\s+)?"
+        r"(atomic weight|atomic mass)\s+of\s+(.+)", t)
+    if not m:
+        return []
+    refs = g.rows(m.group(2))
+    if len(refs) != 1:
+        return []
+    fields = g.row_fields(refs[0].name)
+    if "molar_mass_u" not in fields or "atomic_weight_u" in fields:
+        return []
+    return [Plan("widen", "molecule-mass",
+                 (Slot("row", refs[0].name, m.group(2), refs[0].rule),),
+                 compute="molecule-mass", args=(refs[0].name,))]
+
+
+def frame_widen(t: str, g: Grounder) -> List[Plan]:
+    """The Phase 441 widen classes and named reach fixes."""
+    for reader in (frame_temperature, frame_compound_feet,
+                   frame_measure_compare, frame_median, frame_square_root,
+                   frame_isotope, frame_molecule_mass):
+        plans = reader(t, g)
+        if plans:
+            return plans
+    return []
+
+
 def frame_substrate(t: str, g: Grounder) -> List[Plan]:
     """The absorbed UBP laws: a question about the substrate itself.
 
@@ -1739,6 +2198,7 @@ def frame_substrate(t: str, g: Grounder) -> List[Plan]:
 FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("arithmetic", frame_arithmetic),
     ("school", frame_school),
+    ("widen", frame_widen),
     ("science-fact", frame_science_fact),
     ("elf", frame_elf),
     ("squares", frame_squares),
@@ -1839,10 +2299,16 @@ def _run_surface_compute(session, plan: Plan) -> Outcome:
                               f"answer", kind="compute:inverse",
                        faculty="address")
     table_name = hits[0][0]
-    return Outcome(plan, True, names[0],
-                   f"{names[0]} -- the {table_name} table holds "
-                   f"({names[0]}, {rel}, {target}), so {names[0]} is the "
-                   f"{rel[:-3].replace('_', ' ')} of {target}",
+    if plan.intent == "inverse-integral":
+        answer = (f"{names[0]} -- the {table_name} table holds "
+                  f"({names[0]}, {rel}, {target}); {target} is an integral "
+                  f"of {names[0]}, so {names[0]} is the quantity {target} is "
+                  f"the integral of")
+    else:
+        answer = (f"{names[0]} -- the {table_name} table holds "
+                  f"({names[0]}, {rel}, {target}), so {names[0]} is the "
+                  f"{rel[:-3].replace('_', ' ')} of {target}")
+    return Outcome(plan, True, names[0], answer,
                    kind="compute:inverse",
                    expected={"value": names[0], "relation": rel},
                    faculty="address")
@@ -1889,6 +2355,24 @@ def run_plan(session, plan: Plan) -> Outcome:
                 value, answer = _compute_lcm(*plan.args)         # type: ignore[arg-type]
             elif plan.compute == "convert":
                 value, answer = _compute_convert(*plan.args)     # type: ignore[arg-type]
+            elif plan.compute == "temperature":
+                value, answer = _compute_temperature(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "compound-feet":
+                value, answer = _compute_compound_feet(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "median":
+                value, answer = _compute_median(*plan.args)      # type: ignore[arg-type]
+            elif plan.compute == "sqrt":
+                value, answer = _compute_sqrt(*plan.args)        # type: ignore[arg-type]
+            elif plan.compute == "measure-compare":
+                value, answer = _compute_measure_compare(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "isotope-mass":
+                value, answer = _compute_isotope_mass(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "nuclide-halflife":
+                value, answer = _compute_nuclide_half_life(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "nuclide-stability":
+                value, answer = _compute_nuclide_stability(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "molecule-mass":
+                value, answer = _compute_molecule_mass(session, *plan.args)  # type: ignore[arg-type]
             elif plan.compute == "linear":
                 value, answer = _compute_linear(*plan.args)      # type: ignore[arg-type]
             elif plan.compute == "bezout":
@@ -2121,12 +2605,15 @@ def run_plan(session, plan: Plan) -> Outcome:
         except Refusal as refusal:
             return Outcome(plan, False, "", "", reason=str(refusal),
                            kind=f"compute:{plan.compute}",
-                           faculty="derive")
+                           faculty="table" if plan.compute in (
+                               "nuclide-halflife", "nuclide-stability")
+                           else "derive")
+        recall = plan.compute in ("nuclide-halflife", "nuclide-stability")
         return Outcome(plan, True, value, answer,
                        kind=f"compute:{plan.compute}",
                        expected={"value": value, "computation":
                                  plan.compute},
-                       faculty="derive")
+                       faculty="table" if recall else "derive")
     assert plan.query is not None
     solution = session.ask(plan.query)
     expected = {str(k): str(v) for k, v in solution.expected.items()}

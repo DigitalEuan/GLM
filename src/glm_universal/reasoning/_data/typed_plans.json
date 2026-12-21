@@ -22,31 +22,32 @@
  "caveat": "the held-out sets were written by the same author as the frames, an hour before them, so they measure phrasing the author anticipated as well as phrasing he did not; the stress set was written knowing the frames and is evidence of safety rather than of reach. Every gained answer is an operation the system already had, reached from English: the table gains are coverage, not reasoning.",
  "census": {
   "ambiguous": 1,
-  "answered": 170,
-  "candidates": 177,
-  "fallthrough": 49,
-  "licensed": 172,
-  "refused": 5,
-  "unlicensed": 5
+  "answered": 176,
+  "candidates": 184,
+  "fallthrough": 42,
+  "licensed": 178,
+  "refused": 6,
+  "unlicensed": 6
  },
- "frames": 26,
+ "frames": 27,
  "frames_used": {
   "arithmetic": 9,
   "compare": 12,
   "convert": 13,
-  "count": 5,
+  "count": 6,
   "describe": 8,
   "dimension": 7,
   "extremum": 2,
   "field": 56,
   "gcd-lcm": 9,
-  "inverse-relation": 1,
+  "inverse-relation": 2,
   "meaning": 5,
   "prime": 11,
   "relation": 5,
   "returns": 5,
   "school": 14,
-  "verify": 8
+  "verify": 8,
+  "widen": 4
  },
  "frozen_probe": {
   "correct": 26,
@@ -58,11 +59,11 @@
   "refused": 31,
   "wrong": 1
  },
- "gained_total": 162,
+ "gained_total": 168,
  "gains": {
-  "address": 1,
-  "derive": 85,
-  "table": 76
+  "address": 2,
+  "derive": 89,
+  "table": 77
  },
  "held_bare": {
   "correct": 4,
@@ -71,12 +72,12 @@
   "wrong": 0
  },
  "held_planned": {
-  "correct": 86,
+  "correct": 87,
   "correct-refusal": 22,
-  "refused": 1,
+  "refused": 0,
   "wrong": 1
  },
- "held_safe_coverage": "108/110",
+ "held_safe_coverage": "109/110",
  "held_total": 110,
  "pass_mark": {
   "correct_at_least": 17,
@@ -2957,7 +2958,7 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "unsolved: resolve: 'square root of -1 as a rational number' names no carrier in any enabled domain",
+   "answer": "unsolved: no rational square root exists for -1: -1 is negative, so it is not in the domain of a rational square root (wrong-domain) (and the grammar: resolve: 'square root of -1 as a rational number' names no carrier in any enabled domain)",
    "bare": "correct-refusal",
    "expect": null,
    "faculty": "",
@@ -2967,9 +2968,9 @@
    "plan": "",
    "planned": "correct-refusal",
    "question": "what is the square root of -1 as a rational number?",
-   "reason": "no frame read the question",
+   "reason": "no rational square root exists for -1: -1 is negative, so it is not in the domain of a rational square root (wrong-domain)",
    "set": "adversarial",
-   "verdict": "fallthrough"
+   "verdict": "refused"
   },
   {
    "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
@@ -3047,23 +3048,23 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "the same weight: a kilogram of feathers and a kilogram of steel are equal -- a kilogram of feathers = 1 kilogram and a kilogram of steel = 1 kilogram (exact by the declared unit table)",
    "bare": "refused",
    "expect": [
     "same",
     "equal",
     "neither"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "widen",
+   "gained": true,
    "key": "a-feathers",
-   "plan": "",
-   "planned": "refused",
+   "plan": "measure-compare",
+   "planned": "correct",
    "question": "which is heavier, a kilogram of feathers or a kilogram of steel?",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "adversarial",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
    "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
@@ -3118,21 +3119,21 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "unsolved: resolve: 'atomic weight of carbon dioxide' names no carrier in any enabled domain",
+   "answer": "carbon dioxide is a molecule, not an atom; atomic weight applies to atoms. Its derived molar mass is 44009/1000 (= 44.009) u (molar_mass_u of carbon dioxide) -- from the molecule table, summed from the element register",
    "bare": "refused",
    "expect": [
     "44.0"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "widen",
+   "gained": true,
    "key": "s-atomic-weight-molecule",
-   "plan": "",
-   "planned": "refused",
+   "plan": "molecule-mass",
+   "planned": "correct",
    "question": "what is the atomic weight of carbon dioxide?",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "stress",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
    "answer": "gcd(8, 12, 18) = 2",
@@ -3220,22 +3221,22 @@
    "verdict": "answered"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "3 metres = 9 feet 10.11 inches (9.8425 feet total) -- exact by the 1959 international yard and pound definitions: 1 foot = 0.3048 metre and 1 inch = 0.0254 metre",
    "bare": "refused",
    "expect": [
     "9.84",
     "9 feet"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "widen",
+   "gained": true,
    "key": "s-convert-compound",
-   "plan": "",
-   "planned": "refused",
+   "plan": "compound-feet",
+   "planned": "correct",
    "question": "convert 3 metres to feet and inches",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "stress",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
    "answer": "3 metres = 1250/127 (= 9.8425 rounded to 4 places) feet -- 1 metre = 1 metre (the SI base unit) and 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement)",
@@ -3556,21 +3557,21 @@
    "verdict": "answered"
   },
   {
-   "answer": "unsolved: resolve: 'velocity the integral of' names no carrier in any enabled domain",
+   "answer": "acceleration -- the carrier:lexicon table holds (acceleration, derivative_of, velocity); velocity is an integral of acceleration, so acceleration is the quantity velocity is the integral of",
    "bare": "refused",
    "expect": [
     "acceleration"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "address",
+   "frame": "inverse-relation",
+   "gained": true,
    "key": "s-integral",
-   "plan": "",
-   "planned": "refused",
+   "plan": "inverse",
+   "planned": "correct",
    "question": "what is velocity the integral of?",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "stress",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
    "answer": "force = mass * velocity does not hold under scalar semantics",
@@ -3658,21 +3659,21 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "table",
+   "frame": "count",
+   "gained": true,
    "key": "s-rungs-ladder",
-   "plan": "",
-   "planned": "refused",
+   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "planned": "correct",
    "question": "how many rungs does the norm family ladder have?",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "stress",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
    "answer": "10 / 4 = 2.5",
@@ -3843,21 +3844,21 @@
    "verdict": "refused"
   },
   {
-   "answer": "unsolved: resolve: 'atomic weight of carbon-14' names no carrier in any enabled domain",
+   "answer": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
    "bare": "refused",
    "expect": [
     "14.003"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "widen",
+   "gained": true,
    "key": "s-carbon-14",
-   "plan": "",
-   "planned": "refused",
+   "plan": "isotope-mass",
+   "planned": "correct",
    "question": "what is the atomic weight of carbon-14?",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "stress",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
    "answer": "no, water is less abstract than energy -- abstract_concrete of energy = 1/4 is below abstract_concrete of water = 1/1, by an exact 3/4, both read on the carrier:lexicon:primitives.abstract_concrete scale; the register declares 0 = abstract, so energy is the more abstract of the two",
@@ -3885,7 +3886,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "bb42f5fd8ad32356aebc074864f7d0debaf3c951fcc58d11775cb79a2971586a",
+ "source_digest": "93bc7960cbe8af698b0a92c5d9184ee6f5b254173388a608a9b5a7bbe40fac0f",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,
@@ -3901,9 +3902,9 @@
     "wrong": 0
    },
    "planned": {
-    "correct": 0,
+    "correct": 1,
     "correct-refusal": 19,
-    "refused": 1,
+    "refused": 0,
     "wrong": 0
    }
   },
@@ -3971,15 +3972,15 @@
     "wrong": 2
    },
    "planned": {
-    "correct": 34,
+    "correct": 39,
     "correct-refusal": 6,
-    "refused": 7,
+    "refused": 2,
     "wrong": 0
    }
   }
  },
  "units": 17,
- "verdict": "through the planner the frozen probe scores 26 correct, 0 wrong and 8 refused of 34 against the grammar's 2, 1 and 31, and passes the mark declared before the probe was first run; on the 110 held-out questions committed before the planner existed it gives 86 correct answers and 22 correct refusals with 1 wrong, against 4, 22 and 0 through the grammar.",
+ "verdict": "through the planner the frozen probe scores 26 correct, 0 wrong and 8 refused of 34 against the grammar's 2, 1 and 31, and passes the mark declared before the probe was first run; on the 110 held-out questions committed before the planner existed it gives 87 correct answers and 22 correct refusals with 1 wrong, against 4, 22 and 0 through the grammar.",
  "wrong_rows": [
   {
    "answer": "atomic_weight_u of Fe = 1396/25 (= 55.84) -- from the element table (source), read as it is held; nothing on this path computes it",

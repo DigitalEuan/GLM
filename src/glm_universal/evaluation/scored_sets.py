@@ -83,6 +83,11 @@ it recalled one, and ``no plan`` when the grammar, a frame or a tool answered
 without a typed plan.  Recall is the last three added together.  Reach alone
 is never read as derivation: the split is printed for every set.
 
+*Last altered 21 December 2026 (Phase 441, REACH_WIDEN_STUDY: the
+`wrong-domain` cause words gain `no rational` and `wrong-domain`, so a
+negative rational square-root refusal names its missing precondition under the
+existing cause; every Task 2 reading stays as stored).*
+
 *Last altered 21 December 2026 (Phase 440, SCORED_SETS_TWO_STUDY: each of the
 51 contract refusal cases declares its cause from the nature of its question,
 and the cause words cover the machine's own refusal vocabulary where it names
@@ -171,7 +176,8 @@ CAUSE_WORDS: Mapping[str, Tuple[str, ...]] = {
                         "by an exact zero"),
     "not-two-rows": ("names no carrier", "one answer", "two rows",
                      "one question", "half an answer"),
-    "wrong-domain": ("not an integer", "prime", "integer"),
+    "wrong-domain": ("not an integer", "prime", "integer", "no rational",
+                     "wrong-domain"),
     "missing-value": ("as missing", "records it as missing", "no reading",
                       "missing field", "incomplete", "is missing"),
     "ambiguous": ("ambiguous-name", "names 2 carriers", "two carriers",

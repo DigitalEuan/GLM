@@ -60,7 +60,7 @@ Each class has four answerable questions that are real paraphrases of the class:
 | measured-quantity-compare | `w-meas-1` | which is heavier, 2 kilograms or 3 pounds? | `2 kilograms` | derive |
 | measured-quantity-compare | `w-meas-2` | which is heavier, a kilogram of feathers or a kilogram of steel? | `same` | derive |
 | measured-quantity-compare | `w-meas-3` | which is longer, 2 metres or 7 feet? | `7 feet` | derive |
-| measured-quantity-compare | `w-meas-4` | is 5 kilometres longer than 3 miles? | `3 miles` | derive |
+| measured-quantity-compare | `w-meas-4` | is 5 kilometres longer than 3 miles? | `5 kilometres` | derive |
 | median | `w-med-1` | what is the median of 3, 9 and 7? | `7` | derive |
 | median | `w-med-2` | find the median of 2, 4, 6, 8 | `5` | derive |
 | median | `w-med-3` | what is the median of 10, 2 and 5? | `5` | derive |
@@ -81,6 +81,8 @@ Each class has four answerable questions that are real paraphrases of the class:
 | nuclide-half-life | `w-hl-4` | is carbon-12 stable? | `stable` | recall (`table`) |
 
 The pass mark is declared here, before measurement: **28 of 28 answerable new questions correct, 0 wrong, both refusal controls refused**, and **7 of 7 paraphrase groups stable**.
+
+*Dated correction 21 December 2026, before the new set is measured: the pre-registered fragment of `w-meas-4` was written as `3 miles`, an arithmetic slip in this document's own design. The exact unit table gives 5 kilometres = 5000 metres and 3 miles = 1609.344 × 3 = 4828.032 metres, so 5 kilometres is longer; the right declared fragment is `5 kilometres` and the table above is corrected to it before any measurement. The question and the answer key's world fact were not read off the machine.*
 
 ### 2.2 The computations and the split
 
