@@ -1,6 +1,9 @@
 """The answer dashboard -- safety and coverage reported apart, pinned.
 
-Created 10 December 2026 (the roadmap round, P2's dashboard).  The sets are
+Created 10 December 2026 (the roadmap round, P2's dashboard).  Phase 440
+(Task 2, SCORED_SETS_TWO_STUDY) fixed the lcm answer to carry `= 0`, so the
+declared form miss is now an answered case: stress reads 40/47 with 0 wrong and
+0 form miss, while the declared guard stays pinned and D7 holds.  The sets are
 declared in ``evaluation/heldout``, ``evaluation/cases`` and
 ``reasoning/adversarial_tasks``; the measurement is
 ``reasoning/answer_dashboard``; the marks are those of
@@ -140,23 +143,27 @@ class TestTheOneSetRun:
 
 
 class TestTheFormMissRun:
-    """The one case that is a right value in the wrong form, on the real set."""
+    """A declared form miss counted apart; after Task 2 the lcm answer is right."""
 
-    def test_the_stress_set_holds_one_form_miss_and_no_wrong_answer(self, stress):
+    def test_the_stress_set_has_no_wrong_answer_and_no_form_miss_now(
+            self, stress):
         row = stress["sets_measured"]["stress"]
-        assert (row["wrong"], row["form miss"]) == (0, 1)
-        assert row["form_miss_keys"] == ["s-lcm-zero"]
+        assert (row["wrong"], row["form miss"]) == (0, 0)
+        assert row["form_miss_keys"] == []
         assert stress["wrong"] == []
-        assert [key for _, key, _ in stress["form_miss"]] == ["s-lcm-zero"]
+        assert [key for _, key, _ in stress["form_miss"]] == []
+        #  The declared guard stays: 0 is a declared value, 10 is still not.
+        assert ad.form_miss("stress", "s-lcm-zero", "0") is not None
+        assert ad.form_miss("stress", "s-lcm-zero", "10") is None
 
     def test_the_coverage_does_not_count_it(self, stress):
-        #  A form miss is not coverage: 33 answered + 6 refused right of 47.
-        assert stress["sets_measured"]["stress"]["coverage_text"] == "39/47"
+        #  The lcm answer now carries `= 0`: 34 answered + 6 refused right.
+        assert stress["sets_measured"]["stress"]["coverage_text"] == "40/47"
 
     def test_the_table_prints_the_two_apart(self, stress):
         text = ad.render(stress)
         assert "confidently wrong: none" in text
-        assert "right value in the wrong form: stress s-lcm-zero" in text
+        assert "right value in the wrong form: none" in text
         assert text.splitlines()[0].split()[-2:] == ["safe", "coverage"]
         assert "form" in text.splitlines()[0]
 

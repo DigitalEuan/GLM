@@ -42,6 +42,7 @@ and the figure above are grounded in the body below, and
 runner; this round declares no label of its own.
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md`, P2, byte as supplied
 **Created 10 December 2026.**
+**Last altered 21 December 2026** (Phase 440, Task 2: the scored-sets round fixed `s-lcm-zero` — the typed planner now answers `lcm(0, 5) = 0` under the usual nonnegative convention — so the declared form miss is now an answered case. The `stress` row now reads 34 answered, 6 refused right, 7 refused where an answer was owed, 0 confidently wrong and 0 form miss, safe coverage 40/47. D7 is amended with that dated note: the declared guard in `FORM_MISSES` stays and is still checked (a declared value present as its own number is counted apart, `10` stays wrong), while the live `stress` run reports no form miss and no wrong answer; the historical 11 December 2026 figures are kept in §4).
 **Last altered 16 December 2026** (the census follows the widened 34-question
 probe of Phase 296: 262 cases, 34 / 34 / 60 / 30 / 20 / 47 / 37, 192 answered,
 126/131 safe coverage, 7 of 7 marks).
@@ -181,6 +182,8 @@ with a false one.
 `compositions c-weight-iron` is the wrong answer that is really false: the
 register's reading of iron's weight disagrees with the world, and the answer is
 reported as wrong on every run.
+
+**Amended 21 December 2026 (Phase 440, `SCORED_SETS_TWO_STUDY`, Task 2).** The form miss above is fixed at its source: the typed planner used to refuse `lcm` with 0 while the stepwise chain answered a bare `0`; the planner now answers `lcm(0, 5) = 0` (the least nonnegative common multiple), so `s-lcm-zero` is an answered case and `stress` now reads 34 answered + 6 refused right = safe coverage 40/47, 0 confidently wrong, 0 form miss. `FORM_MISSES` and the guard stay declared and pinned by `test_a_declared_form_miss_needs_the_value_in_the_answer`; D7 now holds when the live `stress` run has no wrong and no form miss and the declared guard still rejects `10` for `0`. The figures above are kept as the 10–16 December 2026 record.
 
 **What did not move.** Safe coverage is now 126/131: the 28 new probe and
 paraphrase cases added in Phase 296 are all answered or refused right, so the

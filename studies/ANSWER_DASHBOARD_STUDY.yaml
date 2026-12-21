@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 16 December 2026 (study_manifest --sync).
+# Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 262 cases in seven sets, 192 answered, 60 refused with their witness, 8 refused where
@@ -33,7 +33,7 @@ follow_ups: []
 hand_fields: []
 id: ANSWER_DASHBOARD_STUDY
 junctions: []
-last_altered: 16 December 2026
+last_altered: 21 December 2026
 layer:
   non_edges: []
   primary: ''

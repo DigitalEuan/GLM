@@ -166,6 +166,7 @@ class TestTheFold:
                              "element")
         assert [r.row for r in top.winners] == ["Og"]
         assert [r.row for r in bottom.winners] == ["H"]
+        assert "attained by H (Hydrogen)" in bottom.sentence
         assert bottom.value < top.value
 
     def test_every_row_attaining_the_end_is_named_and_only_those(self,

@@ -2,6 +2,10 @@
 
 *Created 14 December 2026 (Phase 275, `BUILD_ORDER.md` #3).
 
+*Last altered 21 December 2026 (Phase 440, SCORED_SETS_TWO_STUDY: all 51
+contract refusal cases must declare their own cause from the nature of the
+question, with every cause a declared kind).*
+
 *Last altered 14 December 2026 (Phase 277: the committed report's day is checked
 as a day, not as one date, so the next `--store` run does not fail this file).*
 
@@ -76,6 +80,15 @@ def test_every_declared_cause_is_a_declared_kind():
     known = {item.key for name in sets.SET_ORDER
              for item in sets.set_items(name)}
     assert set(sets.EXPECTED_CAUSE) <= known
+
+
+def test_every_contract_refusal_declares_its_own_cause():
+    """All 51 contract refusals declare a cause read from the question."""
+    contract = sets.set_items(sets.CONTRACT)
+    refusals = [item for item in contract if item.expect is None]
+    assert len(refusals) == 51
+    assert all(item.cause in sets.CAUSE_WORDS for item in refusals)
+    assert len({item.cause for item in refusals}) >= 7
 
 
 def test_the_scoring_rule_is_the_held_out_rule():

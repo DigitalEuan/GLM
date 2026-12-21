@@ -83,6 +83,12 @@ it recalled one, and ``no plan`` when the grammar, a frame or a tool answered
 without a typed plan.  Recall is the last three added together.  Reach alone
 is never read as derivation: the split is printed for every set.
 
+*Last altered 21 December 2026 (Phase 440, SCORED_SETS_TWO_STUDY: each of the
+51 contract refusal cases declares its cause from the nature of its question,
+and the cause words cover the machine's own refusal vocabulary where it names
+that cause, so contract refusal calibration is measured per question instead of
+under the single coarse `boundary` class).*
+
 *Last altered 14 December 2026 (Phase 276: a report can be stored where
 ``derive_dashboard --eval`` reads it, so a dashboard read launches no fresh
 interpreter; the refused-reason tally counts rows by position, never by
@@ -144,22 +150,37 @@ SHARE_PLACES = 2
 #: the question deserves.
 CAUSE_WORDS: Mapping[str, Tuple[str, ...]] = {
     "no-such-name": ("names no carrier", "no such", "not recognised",
-                     "unknown", "names no", "nothing"),
+                     "unknown", "names no", "nothing", "no row named",
+                     "has no field", "no-such-column", "names none"),
     "no-register": ("names no carrier", "no register", "not recognised",
-                    "unknown", "no such", "nothing"),
+                    "unknown", "no such", "nothing", "no column",
+                    "no description derives", "no sentence defines",
+                    "not_on_the_wheel"),
     "category-error": ("names no carrier", "not a", "has no", "no frame read",
-                       "denotes nothing", "cannot", "nothing"),
+                       "denotes nothing", "cannot", "nothing",
+                       "not comparable", "label rather than a quantity"),
     "ill-formed": ("names no carrier", "not recognised", "no frame read",
-                   "missing", "needs", "incomplete", "cannot"),
+                   "missing", "needs", "incomplete", "cannot",
+                   "unrecognised", "not one of", "no-tie", "no tie",
+                   "malformed", "too few", "24 coordinates",
+                   "for one word"),
     "no-conversion": ("no conversion", "different quantities", "cannot",
-                      "denomination"),
-    "undefined-value": ("division by zero", "undefined", "no value", "by 0"),
+                      "denomination", "different-scale", "different scales",
+                      "no common order", "mixed-scale", "declares no unit"),
+    "undefined-value": ("division by zero", "undefined", "no value", "by 0",
+                        "by an exact zero"),
     "not-two-rows": ("names no carrier", "one answer", "two rows",
                      "one question", "half an answer"),
     "wrong-domain": ("not an integer", "prime", "integer"),
+    "missing-value": ("as missing", "records it as missing", "no reading",
+                      "missing field", "incomplete", "is missing"),
+    "ambiguous": ("ambiguous-name", "names 2 carriers", "two carriers",
+                  "ambiguous", "say which register"),
+    "contradicted": ("contradicted", "contradiction", "contradict"),
     "boundary": ("denotes nothing", "no determinate", "not distinguished",
                  "names no", "no such", "not recognised", "unknown",
-                 "no register", "nothing"),
+                 "no register", "nothing", "names no single element",
+                 "no rung certifies", "no deep hole"),
     "gap": ("names no", "not recognised", "not implemented", "no path",
             "missing", "cannot", "no such"),
 }
@@ -199,6 +220,59 @@ EXPECTED_CAUSE: Mapping[str, str] = {
     "s-capital-carbon": "category-error",
     "s-over-zero": "undefined-value",
     "s-metre-seconds": "no-conversion",
+    # contract-regression: the 51 expected refusals, each cause read from the
+    # nature of the question (Phase 440, SCORED_SETS_TWO_STUDY)
+    "analogy-empty-table-position": "boundary",
+    "analogy-conjugate-unplaced": "no-register",
+    "describe-unknown-word": "no-such-name",
+    "trilinear-nonaxes": "ill-formed",
+    "meaning-open-vocabulary": "boundary",
+    "real-divide-by-zero": "undefined-value",
+    "compare-equality": "boundary",
+    "unknown-nonsense": "ill-formed",
+    "report-unknown-subject": "no-such-name",
+    "measure-large-room": "category-error",
+    "measure-expensive-market": "category-error",
+    "measure-hot-walking": "category-error",
+    "comparative-cross-quantity": "category-error",
+    "comparative-wrong-scale-marker": "category-error",
+    "comparative-midpoint-word": "boundary",
+    "derive-undescribed-coordinate": "no-register",
+    "field-unknown-field": "no-such-name",
+    "field-missing-value": "missing-value",
+    "field-unknown-row": "no-such-name",
+    "ordering-nominal": "category-error",
+    "ordering-across-scales": "no-conversion",
+    "ordering-unreadable": "no-such-name",
+    "extremum-holes": "missing-value",
+    "extremum-two-tables": "no-conversion",
+    "extremum-nominal": "category-error",
+    "extremum-absent": "no-such-name",
+    "carrier-tie": "boundary",
+    "carrier-flagged": "contradicted",
+    "carrier-not-a-word": "ill-formed",
+    "carrier-tag-width": "ill-formed",
+    "locate-uncertified": "boundary",
+    "locate-ambiguous": "ambiguous",
+    "locate-unknown": "no-such-name",
+    "locate-junction-crowded": "boundary",
+    "locate-dimension": "ill-formed",
+    "locate-reply-contradicted": "contradicted",
+    "locate-reply-no-tie": "ill-formed",
+    "hole-lattice-point": "boundary",
+    "hole-malformed": "ill-formed",
+    "corpus-unmentioned": "no-register",
+    "corpus-address-phrase": "ill-formed",
+    "study-unknown": "no-register",
+    "sequence-unheld": "no-register",
+    "tool-rule30-claim-open": "ill-formed",
+    "sequence-next-junction": "ill-formed",
+    "nearest-address-ambiguous": "ambiguous",
+    "nearest-tie-contradicted": "contradicted",
+    "nearest-tie-no-tie": "ill-formed",
+    "scales-different-quantity": "no-conversion",
+    "scales-quantity-with-holes": "missing-value",
+    "dynamics-missing-parameter": "ill-formed",
 }
 
 #: Every word that names a kind of obstruction, for the coarse figure.
@@ -243,7 +317,8 @@ def set_items(name: str) -> Tuple[ScoredItem, ...]:
                        tuple(f.lower() for f in case.contains)
                        if case.expect == "answer" else None,
                        tuple(f.lower() for f in case.forbids),
-                       case.classification or "", "", case.note,
+                       EXPECTED_CAUSE.get(case.id, case.classification or ""),
+                       "", case.note,
                        any(case.id.startswith(prefix)
                            for prefix in MEMORY_HEAVY))
             for case in CASES)

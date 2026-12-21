@@ -357,14 +357,17 @@ def _compute_gcd(*values: Fraction) -> Tuple[str, str]:
 def _compute_lcm(*values: Fraction) -> Tuple[str, str]:
     if any(v.denominator != 1 for v in values):
         raise Refusal("a least common multiple is taken of integers")
+    args = ", ".join(str(v) for v in values)
     if any(v == 0 for v in values):
-        raise Refusal("0 has no positive multiple, so no least common "
-                      "multiple is defined")
+        #  The usual convention: 0 is a common multiple of every integer and
+        #  the least nonnegative one, so lcm(0, n) = 0.  (Phase 440, Task 2:
+        #  the answer carries the relation `lcm(0, 5) = 0`; the stepwise chain
+        #  already gave the bare 0.)
+        return ("0", f"lcm({args}) = 0")
     lcm = 1
     for v in values:
         x = abs(v.numerator)
         lcm = lcm * x // _gcd(lcm, x)
-    args = ", ".join(str(v) for v in values)
     return (str(lcm), f"lcm({args}) = {lcm}")
 
 

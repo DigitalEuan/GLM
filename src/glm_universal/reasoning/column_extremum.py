@@ -61,6 +61,8 @@ addressing, and nothing here parses English.
 
 The machine-checked half is ``RequestProject/GLM/ColumnExtremum.lean``.
 
+*Last altered 21 December 2026 (Phase 440, SCORED_SETS_TWO_STUDY: an element winner is named by its long name beside its symbol in the sentence -- `attained by H (Hydrogen)` -- so the answer names the element, not only the symbol).*
+
 *Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
@@ -366,6 +368,7 @@ class Extremum:
     rows: int
     runner_up: Optional[Fraction]     # the next distinct value, or None
     derived: bool
+    winner_names: Tuple[str, ...] = ()  # long names beside element symbols
 
     @property
     def gap(self) -> Optional[Fraction]:
@@ -377,7 +380,12 @@ class Extremum:
     @property
     def sentence(self) -> str:
         """The verdict as one line, with the tie spelled out when there is one."""
-        names = ", ".join(r.row for r in self.winners)
+        if self.winner_names:
+            names = ", ".join(
+                f"{r.row} ({name})" if name and name != r.row else r.row
+                for r, name in zip(self.winners, self.winner_names))
+        else:
+            names = ", ".join(r.row for r in self.winners)
         head = (f"the {self.end} {self.field} over the {self.rows} rows of "
                 f"{self.table} is {self.rendered}, attained by ")
         who = (f"{len(self.winners)} rows -- {names}"
@@ -411,11 +419,20 @@ def extremum(surface, field: str, end: str = "largest",
     runner_up = None
     if rest:
         runner_up = max(rest) if end == "largest" else min(rest)
+    winner_names: Tuple[str, ...] = ()
+    if found.table == "element":
+        long_names: List[str] = []
+        for r in winners:
+            try:
+                long_names.append(str(surface.field("name", r.row).value))
+            except Exception:                        # pragma: no cover
+                long_names.append(r.row)
+        winner_names = tuple(long_names)
     return Extremum(
         field=field, table=found.table, scale=found.scale, end=end,
         value=best, rendered=winners[0].rendered, winners=winners,
         rows=found.rows, runner_up=runner_up,
-        derived=any(r.derived for r in winners))
+        derived=any(r.derived for r in winners), winner_names=winner_names)
 
 
 # ===========================================================================

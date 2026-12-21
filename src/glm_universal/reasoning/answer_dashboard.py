@@ -51,6 +51,12 @@ No float is built on the path (D7).
 
 The tool is ``tool dashboard``: every set, or one named set.
 
+*Last altered 21 December 2026 (Phase 440, SCORED_SETS_TWO_STUDY: Task 2 fixed
+the lcm answer to carry the relation `lcm(0, 5) = 0`; the declared form miss
+`s-lcm-zero` is now an answered case, `stress` reads 40/47 with no wrong and no
+form miss, and D7's claim is amended to keep the declared guard and count while
+noting that no live case is a form miss now).*
+
 *Last altered 16 December 2026 (the census pin follows the widened 34-question
 probe of Phase 296: 262 cases, 34 / 34 / 60 / 30 / 20 / 47 / 37, so D4 holds).*
 *Last altered 11 December 2026 (a right value in the wrong form is counted
@@ -122,8 +128,10 @@ MARKS: Tuple[Tuple[str, str], ...] = (
     #  first run's count was read back: the dashboard had put a right value in
     #  the wrong form beside a false value.  The study's §4 records it.
     ("D7", "a right value in the wrong form is counted apart from a false "
-           "value: `stress` reports exactly one form miss, key `s-lcm-zero`, "
-           "and no confident wrong answer"),
+           "value: the declared guard stays (a declared value present as its "
+           "own number is counted apart, 10 is not 0), and after the lcm "
+           "answer carries `= 0` `stress` reports no form miss and no "
+           "confident wrong answer"),
 )
 
 #: The cases whose answer holds the label's value in another form -- a form
@@ -139,6 +147,10 @@ FORM_MISSES: Tuple[Tuple[str, str, str, str], ...] = (
      "is not met, and the case is counted apart from a false value."),
 )
 
+#: The declared form-miss record.  Declared 11 December 2026, before the second
+#: run; after Task 2 (Phase 440) the lcm answer carries its relation, so no live
+#: case is a form miss now.  The record and its guard stay declared: a declared
+#: form miss still counts apart from a false value, and `10` still stays wrong.
 #: Where a reader runs the contract set: one fresh interpreter per case.
 CONTRACT_COMMAND = ("PYTHONPATH=src python3 -m glm_universal.evaluation "
                     "--jobs 8 --write")
@@ -344,9 +356,11 @@ def dashboard_report(only: Optional[Sequence[str]] = None) -> Dict[str, object]:
     d6 = 1 if (contract_cases and "evaluation" in CONTRACT_COMMAND) else 0
     stress = measured.get("stress")
     d7 = 1 if (stress is not None
-               and int(stress["form miss"]) == 1               # type: ignore[arg-type]
-               and stress["form_miss_keys"] == ["s-lcm-zero"]   # type: ignore[index]
-               and int(stress["wrong"]) == 0) else 0           # type: ignore[arg-type]
+               and int(stress["form miss"]) == 0               # type: ignore[arg-type]
+               and stress["form_miss_keys"] == []               # type: ignore[index]
+               and int(stress["wrong"]) == 0                    # type: ignore[arg-type]
+               and form_miss("stress", "s-lcm-zero", "0") is not None
+               and form_miss("stress", "s-lcm-zero", "10") is None) else 0
 
     marks = [
         {"mark": "D1", "held": sum(d1), "of": len(d1)},
