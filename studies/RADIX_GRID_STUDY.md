@@ -14,7 +14,7 @@
 
 ---
 
-*Created 21 December 2026 by the intake round of Phase 425 (directives D23 and D7): the pre-registration of the D23 folder read of `exact_arithmetic_study/radix_grid_pure_int/`, written before any module of the round exists. It follows `EXACT_ARITHMETIC_STUDY.md` (the parent item study whose folder register leaves this folder named). Amended 21 December 2026 before any module exists: the F5 control now states the true remainder rule (zero exactly for exact cells, non-zero for every noisy cell); the earlier wording wrongly tied non-zero remainder to `g = 1`.*
+*Created 21 December 2026 by the intake round of Phase 425 (directives D23 and D7): the pre-registration of the D23 folder read of `exact_arithmetic_study/radix_grid_pure_int/`, written before any module of the round exists. It follows `EXACT_ARITHMETIC_STUDY.md` (the parent item study whose folder register leaves this folder named). Amended 21 December 2026 before any module exists: the F5 control now states the true remainder rule (zero exactly for exact cells, non-zero for every noisy cell); the earlier wording wrongly tied non-zero remainder to `g = 1`, and the application note's line count is stated as 18 `splitlines` lines (17 newline characters).*
 
 ## 0. What this document is
 
@@ -32,7 +32,7 @@ The folder offers one exact base-10 radix grid and its presentation:
 * **`radix_grid_pure_int.csv`.** The colour table: header `n\d` followed by 1..256, 256 numbered rows of 256 hex colours.
 * **`radix_grid_pure_int.html`.** One HTML table: 257 rows, 513 header cells and 65,536 colour cells, each with a background colour and a title giving `n`, `d`, exactness and delta.
 * **`radix_grid_pure_int.xlsx`.** An Openpyxl-generated workbook with one sheet `Radix Grid`, dimension `A1:IW257`, 257 rows and 257 cells per row. Header and row labels are numeric; colour cells carry a style index into 255 solid fills, each written as `00RRGGBB`.
-* **The two text notes.** `Pure Integer Radix Grid.txt` (91 lines) states the formula, the 8,333 exact-cell count, the vertical exact columns, diagonal voids, sub-harmonic lines and colour gradient. `Mathematical Application.txt` (17 lines) proposes an application to packing unit squares in a minimal square through coprime Pythagorean angles; this is an unsupported application claim, not a grid record.
+* **The two text notes.** `Pure Integer Radix Grid.txt` (91 lines) states the formula, the 8,333 exact-cell count, the vertical exact columns, diagonal voids, sub-harmonic lines and colour gradient. `Mathematical Application.txt` (18 lines by `splitlines`, 17 newline characters with no final newline) proposes an application to packing unit squares in a minimal square through coprime Pythagorean angles; this is an unsupported application claim, not a grid record.
 * **The four PNGs.** `Screenshot_radix_grid_pure_int.png` (1350×967), `radix_coprimes_only.png` (2075×2100), `radix_exact_only.png` (2075×2100) and `radix_ecw_heatmap.png` (2212×1967), all 8-bit RGBA PNG headers.
 
 **Taken this round, after exact verification:**
