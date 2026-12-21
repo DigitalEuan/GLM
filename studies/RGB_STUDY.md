@@ -905,7 +905,9 @@ it at all. Neither is a reading, and the census counts both.
 
 | folder | what it holds | verdict |
 |---|---|---|
-| `scripts/` | 32 Python scripts | named |
+| `scripts/` | 32 Python scripts | taken |
 | `working/` | 116 files: 112 JSON, 2 Python, 2 markdown | named |
 
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
+
+*Last altered 21 December 2026 (Phase 427: folder `scripts/` moves from `named` to `taken`; read in [`RGB_SCRIPTS_STUDY.md`](RGB_SCRIPTS_STUDY.md); `working/` stays `named`).*

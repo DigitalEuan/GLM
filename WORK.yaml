@@ -215,6 +215,18 @@
 # -- Lean derivation certificates under RequestProject/GLM/Derivation/ and
 # reusable exact dynamics templates, with `derived` unchanged at 8 of 12).
 
+# Also 21 December 2026 (Phase 427: the supplied `rgb_study` folder
+# `scripts/` is read in `RGB_SCRIPTS_STUDY.md`: all 32 Python files classified
+# (6,232 lines, 0 float literals/calls, 22 path joins, 13 numeric divisions,
+# 20 `/home/ubuntu` refs in 9 scripts), exact RGB packing/bins/bounds and
+# top-256 oracle re-derived, 2,400 variant lists and 8 sparse queries with 0
+# mismatches, 262,144 centre max-radius bounds None, certificate 4 declared /
+# 2 emitted / 2 unreachable states, Step 38/40/42/44 byte equations, Step 39
+# gate and Step 44 compact 58-byte schema verified, six finite defects
+# recorded, PIL/runtime/stored-working/benchmark claims refused,
+# `tool rgb scripts` and `tools rgb-scripts` added, folder moved from `named`
+# to `taken`; the owner Lean build is still owed).
+
 # Also 21 December 2026 (Phase 426: the supplied `exact_arithmetic_study`
 # folder `exact_arithmetic_study/` is read in `EXACT_VISIBILITY_STUDY.md`:
 # all 117 files classified, the 15-case exact branch re-derived over four

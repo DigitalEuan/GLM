@@ -15,6 +15,12 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 427: ``tools rgb-scripts`` reads
+ the supplied rgb_study scripts folder exactly -- exact RGB core, oracle
+ and certificate, query variants, sparse index, byte equations, use gate
+ and compact schema, with finite defects recorded and PIL/runtime claims
+ refused -- with marks F1-F8 first).
+
 *Last altered 21 December 2026 (Phase 426: ``tools exact-visibility`` reads
  the supplied exact_arithmetic_study folder exactly -- the 15-case exact
  branch over four archives, 67,500 run CSV rows, cap/round-trip/JS/Hénon
@@ -5703,6 +5709,62 @@ def _exact_visibility(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _rgb_scripts(args) -> int:
+    """The supplied rgb_study scripts folder, marks F1-F8 first."""
+    from .reasoning import rgb_scripts as rs
+    report = rs.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    snap = report["folder"]
+    st = report["static"]
+    geo = report["geometry"]
+    var = report["variants"]
+    sp = report["sparse"]
+    by = report["bytes"]
+    docs = report["documents"]
+    print("the marks, declared before the figures")
+    print(f"  F1-F8  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    print(f"  folder           {snap['files']} files, {snap['bytes']} bytes, "
+          f"SHA-256 {snap['sha256']} "
+          f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}")
+    print(f"  static           {st['totals']['lines']} lines, "
+          f"{st['totals']['float_literals']} float literals, "
+          f"{st['totals']['float_calls']} float calls, "
+          f"{st['totals']['path_joins']} path joins, "
+          f"{st['totals']['numeric_divisions']} numeric divisions "
+          f"({st['image_scaling_divisions']} scaling, "
+          f"{st['timing_metric_divisions']} timing), {st['PIL_files']} PIL files")
+    print(f"  geometry         {geo['big_palette']}-colour palette "
+          f"{geo['big_queries']} queries top-256 equal brute force; emitted "
+          f"{geo['emitted_states']}, unreachable {geo['unreachable_states']}; "
+          f"all {geo['centres_checked']} centres no max-radius bound")
+    print(f"  variants/sparse  {var['configurations']} configs, "
+          f"{var['lists_compared']} variant lists {var['mismatches']} mismatches; "
+          f"sparse {sp['queries']} queries {sp['mismatches']} mismatches")
+    print(f"  bytes/schema     raw {by['raw_bytes']}, minimum "
+          f"{by['minimum_payload']}, explicit {by['explicit_payload']}, "
+          f"bitmap {by['bitmap_bytes']}, header "
+          f"{by['payload_header_bytes']}, wrapped {by['wrapped_size']}, "
+          f"compact {by['compact_model_bytes']} bytes, gate rejected "
+          f"{by['gate_single_failures_rejected']}, schema rejected "
+          f"{by['schema_rejections']}")
+    print(f"  documents        defects recorded "
+          f"{docs['all_defects_recorded']} (27 vs 32 scripts, 10 absent "
+          f"script refs, 4 declared/2 emitted certificate states, "
+          f"inconclusive documented not emitted, 13 numeric divisions, "
+          f"20 /home/ubuntu paths and absent data)")
+    print("  refusals         PIL/image/audio/puzzle/stored-working/"
+          "wall-clock/RSS/benchmark claims; supplied scripts not run; "
+          "no held check and no Lean verification")
+    print(f"  marks met        {marks['met_count']}/{marks['count']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _cohn_elkies(args) -> int:
     """The phantom-hunt folder's five stored rational certificates, marks first."""
     from .reasoning import cohn_elkies as ce
@@ -10118,6 +10180,15 @@ def _parser() -> argparse.ArgumentParser:
              "with float and empirical claims refused")
     exact_visibility_line.add_argument("--json", action="store_true")
     exact_visibility_line.set_defaults(handler=_exact_visibility)
+
+    rgb_scripts_line = sub.add_parser(
+        "rgb-scripts",
+        help="the supplied rgb_study scripts folder audited exactly: exact "
+             "RGB core, oracle and certificate, query variants, sparse index, "
+             "byte equations, use gate and compact schema, finite defects, "
+             "with PIL/runtime/external-data claims refused")
+    rgb_scripts_line.add_argument("--json", action="store_true")
+    rgb_scripts_line.set_defaults(handler=_rgb_scripts)
 
     cohn_line = sub.add_parser(
         "cohn-elkies",

@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 17 December 2026 (study_manifest --sync).
+# Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: The bound reads 464 of 9,654 addresses to certify `address of seven`'s list and 5 of
@@ -47,7 +47,7 @@ hand_fields:
 - file_refs.test
 id: RGB_STUDY
 junctions: []
-last_altered: 17 December 2026
+last_altered: 21 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -85,7 +85,8 @@ question: Does the supplied item `rgb_study` — an exact 256 × 256 × 256 RGB 
   certificates, byte accounting, a model-use gate and reversible read perspectives — offer the GLM a claim
   it does not already make, and what exactly can be taken from it?
 recomputed_by: '`glm_universal.reasoning.rgb_space.rgb_space_report`'
-related: []
+related:
+- RGB_SCRIPTS_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1

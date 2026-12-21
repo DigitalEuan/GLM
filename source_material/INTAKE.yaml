@@ -10181,6 +10181,7 @@ items:
   stage: study_drafted
   studies:
   - RGB_STUDY
+  - RGB_SCRIPTS_STUDY
   glm_use:
     command: .venv/bin/python src/GLM.py -q "what is the rgb space"
     date: 13 December 2026
@@ -10192,13 +10193,17 @@ items:
       16777216 addresses, identity True, 4096 values in 12288 bytes, replay True; 64 frontier queries,
       0 mismatches, 64 of 64 certified tie-complete; RGB-nearest sets all at Hamming 8 on 3372 of
       4096, the control 281 of 4096 [read as `tool rgb space`]'
-  last_action: '17 December 2026 (Phase 329): U4 met (RGB_STUDY §22) -- the completed targeted `tools
-    queryesc --write` refresh wrote `reasoning/_data/query_escalation.json`; `evaluation --case report-query-escalation`
-    passes 1/1, so the pinned set holds on all 245 cases (244 in the Phase 292 run). R2 was met 17
-    December 2026 (RGB_STUDY §21).'
-  next_step: 'U4 is met (17 December 2026, RGB_STUDY §22): `report-query-escalation` passes 1/1 after
-    the targeted queryesc refresh, and R2 was met 17 December 2026 (RGB_STUDY §21). The item''s own
-    data stage remains study_drafted; the census and full retake stay locked.'
+  last_action: '21 December 2026 (Phase 427): folder `scripts/` read in `RGB_SCRIPTS_STUDY.md`:
+    32 Python files, 329,106 bytes, SHA-256 5b1a828f...7958, marks F1-F8 met; exact RGB core,
+    oracle/certificate (4 declared states, 2 emitted, 2 unreachable), query variants, sparse index,
+    Step 38/40/42/44 byte equations, Step 39 gate and Step 44 compact schema verified; six finite
+    defects recorded; supplied scripts not run/imported; PIL/runtime/stored-working claims refused;
+    `tool rgb scripts` and `tools rgb-scripts` added. U4 remains met and R2 remains met from Phase 329/325.'
+  next_step: 'Phase 427 (21 December 2026) read folder `scripts/` in `RGB_SCRIPTS_STUDY.md`; marks
+    F1-F8 are met and `scripts/` moves from `named` to `taken` in `RGB_STUDY.md`, while `working/`
+    (116 stored files) stays `named`. U4 is met (17 December 2026, RGB_STUDY §22) and R2 is met
+    (17 December 2026, RGB_STUDY §21); the item''s data stage remains study_drafted; the census and
+    full retake stay locked, and the owner-side Lean build remains outstanding.'
 - id: ARC_AGI
   path: done/ARC_AGI
   kind: code

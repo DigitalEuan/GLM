@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 427: `tool rgb scripts` answers from
+ `reasoning/rgb_scripts.py` with the exact audit of the supplied
+ `rgb_study/scripts` folder -- exact RGB core/oracle/certificate, query
+ variants, sparse index, byte equations, gate and compact schema, finite
+ defects and refused PIL/runtime claims; marks F1-F8 in
+ `studies/RGB_SCRIPTS_STUDY.md`).
 Last altered 21 December 2026 (Phase 423: `tool design track` answers from
  `substrate/design_track.py` with the exact audit of the supplied
  `dimensions_aristotle` `design-track` folder -- cyclic Golay, cosets and
@@ -4286,6 +4292,91 @@ def _exact_visibility(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _rgb_scripts(arg: str) -> ToolResult:
+    """``tool rgb scripts`` -- the supplied rgb_study/scripts folder, marked first.
+
+    Reads the supplied folder read-only and reports the 32-file snapshot,
+    static census, exact RGB geometry/oracle/certificate, query variants and
+    sparse index, byte equations and compact schema, finite defects and
+    refusals.  No supplied script is run or imported.
+    """
+    from ..reasoning import rgb_scripts as rs
+    report = rs.audit()
+    marks = report["marks"]
+    snap = report["folder"]
+    st = report["static"]
+    geo = report["geometry"]
+    var = report["variants"]
+    sp = report["sparse"]
+    by = report["bytes"]
+    docs = report["documents"]
+    text = (
+        f"rgb scripts: marks {marks['met_count']}/{marks['count']} met; "
+        f"folder rgb_study/scripts has {snap['files']} Python files, "
+        f"{snap['bytes']} bytes and SHA-256 {snap['sha256']} "
+        f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}; "
+        f"static {st['totals']['lines']} lines, {st['totals']['float_literals']} "
+        f"float literals, {st['totals']['float_calls']} float calls, "
+        f"{st['totals']['path_joins']} path joins and "
+        f"{st['totals']['numeric_divisions']} numeric divisions "
+        f"({st['image_scaling_divisions']} scaling, "
+        f"{st['timing_metric_divisions']} timing), {st['PIL_files']} PIL files; "
+        f"RGB core {geo['big_palette']}-colour palette {geo['big_queries']} "
+        f"queries top-256 equal brute force, states {geo['emitted_states']}, "
+        f"unreachable {geo['unreachable_states']}, all "
+        f"{geo['centres_checked']} centres have no max-radius bound; variants "
+        f"{var['configurations']} configs, {var['lists_compared']} lists "
+        f"{var['mismatches']} mismatches; sparse {sp['queries']} queries "
+        f"{sp['mismatches']} mismatches; bytes raw {by['raw_bytes']}, minimum "
+        f"{by['minimum_payload']}, explicit {by['explicit_payload']}, bitmap "
+        f"{by['bitmap_bytes']}, header {by['payload_header_bytes']}, wrapped "
+        f"{by['wrapped_size']}, compact model {by['compact_model_bytes']} "
+        f"bytes, gate rejected {by['gate_single_failures_rejected']}, schema "
+        f"rejected {by['schema_rejections']}; defects recorded "
+        f"{docs['all_defects_recorded']} (27 vs 32 scripts, 10 absent script "
+        f"references, 4 declared/2 emitted certificate states, inconclusive "
+        f"documented not emitted, 13 numeric divisions, 20 /home/ubuntu paths "
+        f"and absent data); refused PIL/image/audio/puzzle/stored-working/"
+        f"wall-clock/RSS/benchmark claims; supplied scripts not run; no held "
+        f"check and no Lean verification"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": snap["files"],
+        "bytes": snap["bytes"],
+        "folder sha256": snap["sha256"],
+        "python files": snap["python"],
+        "lines": st["totals"]["lines"],
+        "float literals": st["totals"]["float_literals"],
+        "float calls": st["totals"]["float_calls"],
+        "numeric divisions": st["totals"]["numeric_divisions"],
+        "path joins": st["totals"]["path_joins"],
+        "PIL files": st["PIL_files"],
+        "big queries": geo["big_queries"],
+        "big palette": geo["big_palette"],
+        "certificate states emitted": geo["emitted_states"],
+        "certificate states unreachable": geo["unreachable_states"],
+        "variant lists compared": var["lists_compared"],
+        "variant mismatches": var["mismatches"],
+        "sparse queries": sp["queries"],
+        "sparse mismatches": sp["mismatches"],
+        "byte raw": by["raw_bytes"],
+        "byte minimum": by["minimum_payload"],
+        "byte explicit": by["explicit_payload"],
+        "bitmap bytes": by["bitmap_bytes"],
+        "header bytes": by["payload_header_bytes"],
+        "wrapped size": by["wrapped_size"],
+        "compact model bytes": by["compact_model_bytes"],
+        "gate rejected": by["gate_single_failures_rejected"],
+        "schema rejections": by["schema_rejections"],
+        "defects recorded": docs["all_defects_recorded"],
+        "held checks": False,
+        "lean verified": False,
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _cohn_elkies(arg: str) -> ToolResult:
     """``tool cohn elkies [dimension]`` -- the phantom-hunt certificates, marks first.
 
@@ -6081,6 +6172,14 @@ TOOLS: Tuple[Tool, ...] = (
          "float, empirical, figure, log and wall-clock claims refused",
          "derive", (), "studies/EXACT_VISIBILITY_STUDY.md", _exact_visibility,
          takes="nothing: the audit reads folder exact_arithmetic_study"),
+    Tool("rgb scripts", "reasoning.rgb_scripts", "the supplied rgb_study "
+         "scripts folder audited exactly, marks first: 32-file snapshot, "
+         "static census, exact RGB packing/bins/bounds/top-256 oracle/"
+         "certificate, query variants, sparse index, byte equations, use "
+         "gate and compact model schema, with six finite defects recorded "
+         "and PIL/audio/runtime/external-data claims refused",
+         "derive", (), "studies/RGB_SCRIPTS_STUDY.md", _rgb_scripts,
+         takes="nothing: the audit reads folder rgb_study/scripts"),
     Tool("cohn elkies", "reasoning.cohn_elkies", "the phantom-hunt "
          "certificate folder's five stored rational Cohn-Elkies certificates "
          "verified exactly, marks first: the Laguerre identity, the exact "
@@ -6518,6 +6617,12 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:show |read |give me |run )?(?:the )?exact visibility"
      r"(?: (?:audit|report|study))?", "tool exact visibility"),
     (r"exact visibility (?:audit|report|study)", "tool exact visibility"),
+    # 21 December 2026 (Phase 427): the supplied rgb_study scripts folder.
+    (r"(?:what is |what's )?(?:in )?(?:the )?rgb (?:study )?scripts"
+     r"(?: folder)?", "tool rgb scripts"),
+    (r"(?:show |read |give me |run )?(?:the )?rgb (?:study )?scripts"
+     r"(?: (?:audit|report|study))?", "tool rgb scripts"),
+    (r"rgb (?:study )?scripts (?:audit|report|study)", "tool rgb scripts"),
     # 20 December 2026 (Phase 406): the phantom-hunt exact certificates.
     (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
      r"(?:bound |certificate )?(?:of |in |for )?dimension (\d+)",
