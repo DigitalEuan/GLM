@@ -282,6 +282,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 20 December 2026 (Phase 417): the cent
                                    # compiler unread-folder audit.
                                    "cent_unread_folders",
+                                   # 21 December 2026 (Phase 419): the cent
+                                   # compiler derived scale-route audit.
+                                   "cent_scale_route",
                                    # 18 December 2026 (Phase 336): the P7 split.
                                    "sparse_chemistry_p7"})
 

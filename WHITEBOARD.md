@@ -1,7 +1,19 @@
 # Whiteboard — the round in progress
 
 
-## No round in flight — the cent compiler's three unread folders (20 December 2026, Phase 417)
+## No round in flight — the cent compiler derived scale route (21 December 2026, Phase 419)
+
+**The line.** Continue with the next `source_material/ToDo` work that does not need the owner-side Lean build, taking the owner's better-solution input on `scale`: scale is already settled in the compiler's own declarations and exact multiplication, so derive the route from fixed-factor multiplication instead of adding a manual transfer contract.
+
+**Declared before code.** `studies/CENT_SCALE_ROUTE_STUDY.md` §1–§4 fixes the question, the six marks S1–S4, A1 and I1, the controls and the boundaries before any module of the round exists; the pre-registration is committed as `389ddb7f`. Phase 418 (separate commit `cf83cb78`) added the missing D23 register row for `erdos_lefttosolve_study/raw`, so `tools item-depth` reads `3/3`.
+
+**What was built.** `reasoning/cent_scale_route.py` audits the six supplied declaration files, the refused `scale` lookup against the passing `mult` validation, the velocity formula's `scale` stage and the derived rule `scale(x, k) = mult(x, k)` on five fixed vectors; `tool compile scale` with four English routes and `tools compile-scale` put it on the answering path; `tests/test_cent_scale_route.py` adds 10 focused tests.
+
+**Seen.** Six declaration files settle `scale` with 9/9 checks and the registry says `implemented_tested`; `cent transfer scale` is refused as an unknown operation contract (10 known names) while `cent transfer mult` passes 3/3 fixed vectors via `log-domain-arithmetic` with 9/9 checks; the velocity formula is partial with 1/3 stages, scale gap factor `2/1`, div 3/3 and sqrt gap; the derived rule gives 5/5 exact vectors, maps the stage to `mult(energy, 2)`, gives `3/2` for `energy = 3/4`, and the wrong-factor control fails; limits: mult adapter positive-only with tolerance `1/10000`, scale still refuses, compile stays partial, no manual contract or supplied edit; 10 focused tests pass in 2.63 s; `GLM.py -q "show the compiler scale route"` exits 0 with marks 4/4; supplied item unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`).
+
+**Next.** The compiler-side change that wires `sqrt` (and `scale`, if a clean certificate is wanted) into the supplied compile transfer map, the owner's `scripts/rebuild_lean.sh` and `confirm-build cent_compiler_v12`, and the next owner-free `source_material/ToDo` work (for example a named folder of `catenary_hodge_package` or `rgb_study`).
+
+## Closed — the cent compiler's three unread folders (20 December 2026, Phase 417)
 
 **The line.** Continue with the next `source_material/ToDo` work that does not need the owner-side Lean build: read the three folders of `cent_compiler_v12` that its D23 register still called `unread` — `patches/`, `review/` and `tools/` — and make their working records available to the GLM.
 

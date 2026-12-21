@@ -1207,6 +1207,8 @@ The three remaining unread folders are read exactly in [`CENT_UNREAD_FOLDERS_STU
 
 The three folders are now on the GLM's answering path through `tool compile patches`, `tool compile capabilities` and `tool compile refutations` (three English routes each) and `tools compile-folders`; `tests/test_cent_unread_folders.py` holds 9 tests. No held check ran and no Lean verification is claimed.
 
+Phase 419 ([`CENT_SCALE_ROUTE_STUDY.md`](CENT_SCALE_ROUTE_STUDY.md); marks S1, S2, S3, S4, A1 and I1 met) takes the owner's better-solution direction on the `scale` mismatch: `scale` is settled in six compiler declaration files, and the derived rule `scale(x, k) = mult(x, k)` reuses the passing `mult` route (`3/3` fixed vectors, `log-domain-arithmetic`) on five exact vectors, with no manual contract or supplied edit. The compiler-side compile transfer map still needs `sqrt` (and `scale`, if a clean certificate is wanted) wired, and `tool compile scale` plus `tools compile-scale` answer the derived route. No held check ran and no Lean verification is claimed.
+
 ## The folders, one at a time
 
 

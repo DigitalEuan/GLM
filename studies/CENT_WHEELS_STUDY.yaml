@@ -209,6 +209,7 @@ question: Of the formula wheels supplied with `cent_compiler_v12`, which are sou
   in the new domains that it refuses without them, with no answer wrong?
 recomputed_by: '`glm_universal.wheels.cent_wheels_study.cent_wheels_report`'
 related:
+- CENT_SCALE_ROUTE_STUDY
 - CENT_UNREAD_FOLDERS_STUDY
 reversibility:
   class: unknown

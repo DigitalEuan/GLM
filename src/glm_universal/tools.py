@@ -15,6 +15,9 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 419: ``tools compile-scale`` reads the
+ cent compiler's derived scale route -- fixed-factor multiplication without a
+ manual contract -- with marks S1-S4 first).
 *Last altered 20 December 2026 (Phase 417: ``tools compile-folders`` reads the
  three unread folders of the cent compiler -- patches, refutation ledger and
  capability registry -- with marks P1-C2 first).
@@ -5214,6 +5217,34 @@ def _compile_folders(args) -> int:
 
 
 # ---------------------------------------------------------------------------
+#  the cent compiler derived scale route
+# ---------------------------------------------------------------------------
+
+def _compile_scale(args) -> int:
+    """The cent compiler's scale route derived from fixed-factor multiplication."""
+    from .reasoning import cent_scale_route as route
+    report = route.report()
+    got = route.marks()
+    counts = report["marks"]
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "figures": report}, indent=1, sort_keys=True,
+                         default=str))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    for line in route.summary_lines():
+        print(f"  {line}")
+    print(f"  marks met            {len(counts['met'])}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
 #  the ghost census
 # ---------------------------------------------------------------------------
 
@@ -9620,6 +9651,13 @@ def _parser() -> argparse.ArgumentParser:
              "ledger and capability registry")
     folders_line.add_argument("--json", action="store_true")
     folders_line.set_defaults(handler=_compile_folders)
+
+    scale_line = sub.add_parser(
+        "compile-scale",
+        help="the cent compiler's derived scale route: fixed-factor "
+             "multiplication without a manual contract")
+    scale_line.add_argument("--json", action="store_true")
+    scale_line.set_defaults(handler=_compile_scale)
 
     ghost_line = sub.add_parser(
         "ghost-census",

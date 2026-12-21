@@ -1,0 +1,107 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 21 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'Six declaration files checked with all nine declaration checks true; `cent transfer
+  scale` refused as an unknown operation contract (10 known names); `cent transfer mult` passes 3/3 fixed
+  vectors with 9/9 checks via `log-domain-arithmetic`; the velocity formula has 1/3 stages passing with
+  its `scale` stage at factor `2/1` and gap; the derived rule gives 5/5 exact scale vectors, maps the
+  stage to `mult(energy, 2)` and gives `3/2` for `energy = 3/4`; 10 focused tests pass. The supplied item
+  is unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`.'
+directives:
+- D13
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - cent_bridge.py
+  - reasoning/cent_scale_route.py
+  - runtime/toolbox.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: CENT_SCALE_ROUTE_STUDY.md
+  test:
+  - test_cent_scale_route.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CENT_SCALE_ROUTE_STUDY
+junctions: []
+last_altered: 21 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - S1
+  - S2
+  - S3
+  - S4
+  - A1
+  - I1
+  met:
+  - S1
+  - S2
+  - S3
+  - S4
+  - A1
+  - I1
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: The supplied `cent_compiler_v12` capability registry calls `scale` `implemented_tested`, but
+  its transfer lookup refuses `scale` as an unknown operation contract and its compile certificate marks
+  the `scale` stage as a gap. Is `scale` already settled by the compiler's own declarations and the GLM's
+  exact arithmetic, and can a derived route replace the manual contract the earlier studies proposed,
+  without editing the supplied compiler or running the owner-side Lean build?
+recomputed_by: '`glm_universal.reasoning.cent_scale_route.report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken
+  heading: 1. What the item offers, and what is taken
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: cent compiler scale route — fixed-factor multiplication, derived without a manual contract
+verdict: 'Measured exactly and read only: `scale` is settled by six of the compiler''s own declaration
+  files and marked `implemented_tested` in its registry; the transfer gap is only the missing operation
+  contract and adapter, while `mult` passes 3/3 fixed vectors through `log-domain-arithmetic`; the derived
+  rule `scale(x, k) = mult(x, k)` gives exact results on 5/5 fixed vectors without a manual contract or
+  supplied edit, and its limits (positive-only adapter, partial compile transfer) are recorded. All six
+  marks S1–S4, A1 and I1 are met.'
+wobble_deps: []

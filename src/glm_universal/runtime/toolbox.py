@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 419: `tool compile scale` answers how the
+ cent compiler's `scale` gap is handled by fixed-factor multiplication -- no
+ manual contract -- from `reasoning/cent_scale_route.py` with English routes;
+ marks S1, S2, S3 and S4 in `studies/CENT_SCALE_ROUTE_STUDY.md`.
 Last altered 20 December 2026 (Phase 417: three tools for the cent compiler's
  unread folders -- `tool compile patches`, `tool compile capabilities` and
  `tool compile refutations` -- answer from `reasoning/cent_unread_folders.py`
@@ -1829,6 +1833,23 @@ def _compile_capabilities(arg: str) -> ToolResult:
 def _compile_refutations(arg: str) -> ToolResult:
     """``tool compile refutations`` -- the supplied Tier-D refutation ledger."""
     return _compile_topic(arg, "refutations")
+
+
+def _compile_scale(arg: str) -> ToolResult:
+    """``tool compile scale`` -- the derived fixed-factor multiplication route."""
+    del arg
+    from ..reasoning import cent_scale_route as route
+    try:
+        report = route.report()
+        text = route.topic_text("scale")
+    except route.ScaleRouteRefusal as refusal:
+        return ToolResult(False, f"compile scale: refused: {refusal}")
+    counts = report["marks"]
+    prefix = (f"compile scale: marks {len(counts['met'])}/{counts['marks']} met"
+              + (f", missed {', '.join(counts['missed'])}"
+                 if counts["missed"] else ""))
+    return ToolResult(not counts["missed"], prefix + ". " + text,
+                      dict(report))
 
 
 def _inspect(arg: str) -> ToolResult:
@@ -5223,6 +5244,12 @@ TOOLS: Tuple[Tool, ...] = (
          "retired lead", "derive", (),
          "studies/CENT_UNREAD_FOLDERS_STUDY.md", _compile_refutations,
          takes="nothing"),
+    Tool("compile scale", "reasoning.cent_scale_route", "the supplied cent "
+         "compiler scale gap answered without a manual contract: the own "
+         "declarations settle scale, mult passes 3/3 fixed vectors, and the "
+         "derived rule scale(x, k) = mult(x, k) holds on exact vectors",
+         "derive", (), "studies/CENT_SCALE_ROUTE_STUDY.md", _compile_scale,
+         takes="nothing"),
     Tool("inspect", "reasoning.substrate_inspection", "the GLM looking at its "
          "own substrate: a register row's carrier, kind index, decode verdict, "
          "exact squared length, nearest three rows and the operations that "
@@ -5718,6 +5745,15 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:run|solve|give|show) (?:the )?(?:coupled )?packing step "
      r"(?:for |on )?(?:the )?(?:n\s*=?\s*)?(\d+)(?: grid)?",
      "tool simplex packing {1}"),
+    # 21 December 2026 (Phase 419): the derived scale route; no manual contract.
+    (r"(?:show |read |give me |run )?(?:the )?compile(?:r)? scale(?: route)?",
+     "tool compile scale"),
+    (r"how (?:does|do) (?:the )?(?:cent )?compile(?:r)? (?:handle )?scale",
+     "tool compile scale"),
+    (r"how is scale handled (?:in|by) (?:the )?(?:cent )?compile(?:r)?",
+     "tool compile scale"),
+    (r"why (?:does|do) (?:the )?(?:cent )?compile(?:r)? need (?:a )?manual "
+     r"scale(?: contract)?", "tool compile scale"),
     # 20 December 2026 (Phase 417): the three unread compiler folders.
     (r"(?:show |read |give me |run )?(?:the )?compile(?:r)? patches(?: "
      r"audit)?", "tool compile patches"),

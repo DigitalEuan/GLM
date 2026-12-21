@@ -4,9 +4,9 @@
 
 **Question.** The supplied `cent_compiler_v12` capability registry calls `scale` `implemented_tested`, but its transfer lookup refuses `scale` as an unknown operation contract and its compile certificate marks the `scale` stage as a gap. Is `scale` already settled by the compiler's own declarations and the GLM's exact arithmetic, and can a derived route replace the manual contract the earlier studies proposed, without editing the supplied compiler or running the owner-side Lean build?
 
-**Verdict.** To be measured at close.
+**Verdict.** Measured exactly and read only: `scale` is settled by six of the compiler's own declaration files and marked `implemented_tested` in its registry; the transfer gap is only the missing operation contract and adapter, while `mult` passes 3/3 fixed vectors through `log-domain-arithmetic`; the derived rule `scale(x, k) = mult(x, k)` gives exact results on 5/5 fixed vectors without a manual contract or supplied edit, and its limits (positive-only adapter, partial compile transfer) are recorded. All six marks S1–S4, A1 and I1 are met.
 
-**Deciding figure.** To be measured at close.
+**Deciding figure.** Six declaration files checked with all nine declaration checks true; `cent transfer scale` refused as an unknown operation contract (10 known names); `cent transfer mult` passes 3/3 fixed vectors with 9/9 checks via `log-domain-arithmetic`; the velocity formula has 1/3 stages passing with its `scale` stage at factor `2/1` and gap; the derived rule gives 5/5 exact scale vectors, maps the stage to `mult(energy, 2)` and gives `3/2` for `energy = 3/4`; 10 focused tests pass. The supplied item is unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`.
 
 **Recomputed by.** `glm_universal.reasoning.cent_scale_route.report`
 
@@ -15,6 +15,8 @@
 ---
 
 *Created 21 December 2026 by the intake round of Phase 419 (directives D13, D22 and D23): the pre-registration of the open `scale` question left by `CENT_CERTIFICATE_GAPS_STUDY.md` and `CENT_UNREAD_FOLDERS_STUDY.md`, written before any module of this round exists. The owner's input for this round is that `scale` is properly settled in the GLM system and should not need a manual contract; this study tests the better solution named that way, a route derived from fixed-factor multiplication.*
+
+*Last altered 21 December 2026 (Phase 419: the result, tables, checks, boundaries and marks S1–I1 are recorded in §8).*
 
 ## 0. What this document is
 
@@ -97,4 +99,69 @@ No Lean obligation is added this round. The item's owner-side `scripts/rebuild_l
 
 ## 8. The measurement
 
-To be recorded after the module and tests exist.
+All values below come from `cent_scale_route.report()` and the focused checks.
+
+### 8.1 The compiler's own declarations (S1)
+
+Six supplied files are read as text: `vocabulary.py`, `material_contracts.py`, `grammar.py`, `evaluator.py`, `program.py` and `discovery.py`. All nine declaration checks hold:
+
+| check | value read |
+|---|---|
+| vocabulary contract | `scale` is `atomic`, `classical`, `numeric -> numeric`, parameter `factor: rational`, domain `explicit rational factor (no implied 1/2)`, error `invalid_input` |
+| capability registry | status `implemented_tested`; atomic; classical; inputs `numeric`; output `numeric`; params `factor: rational`; same domain |
+| material interface | one `x` input port, one `y` output port; parameter `factor` rational `any exact rational` (`fixed declared gain`); operating range `exact rational or certified interval input` |
+| grammar | a constant multiplication emits `COp("scale", ...)` on either side; division by a constant emits `scale` with factor `1/k` |
+| evaluator | `_h_scale` reads `factor = q(p["factor"])` and returns `x * factor` |
+| program | arity `(1, 1)` and required parameter `{"factor": True}` |
+| discovery | basis `exact rational factor applied to one numeric value` |
+
+### 8.2 The gap is lookup and adapter only (S2)
+
+* `cent transfer scale --validate` is refused with `unknown operation contract 'scale'; known: difference, div, exp, log, mult, quantized_carry, reciprocal, sign, sqrt, sum` (10 names).
+* The registry still gives `scale` status `implemented_tested`; the `glm-reference` target declares 10 operations and has no `scale` adapter.
+* `cent transfer mult --validate` passes: status `pass`, 3 of 3 fixed vectors passed, mechanism `log-domain-arithmetic`, candidate `mult-to-glm-reference-via-log-domain-arithmetic`, adapter `cent_compiler/targets/glm.py:log_domain_mult`, 9 of 9 checks passed. Its output certificate status is `partial`, so no clean certificate is claimed.
+* On `velocity = (2 * energy / mass)^(1/2)`, compile transfer status is `partial` with 1 of 3 stages passing: stage 1 is `scale` with output `_scale1`, factor `2/1`, operation `null`, status `gap`, reason `no declared log-domain transfer adapter for primitive 'scale'`; `div` passes 3/3; `sqrt` is a gap.
+
+### 8.3 The derived multiplication route (S3)
+
+The declared rule is `scale(x, k) = mult(x, k)`. The five fixed vectors hold exactly:
+
+| vector | x | k | expected | got |
+|---|---|---|---|---|
+| `scale-positive-integer` | `3/4` | `2/1` | `3/2` | `3/2` |
+| `scale-negative-factor` | `3/4` | `-2/1` | `-3/2` | `-3/2` |
+| `scale-fraction` | `5/3` | `2/5` | `2/3` | `2/3` |
+| `scale-zero-factor` | `7/5` | `0/1` | `0/1` | `0/1` |
+| `scale-identity` | `-4/7` | `1/1` | `-4/7` | `-4/7` |
+
+The compiler's own three `mult` fixed vectors agree exactly with `a * b`: `3/4 * 2/3 = 1/2`, `1/2 * 1/3 = 1/6`, `2 * 1/2 = 1/1`. The velocity formula's `scale` stage with factor `2` maps to `mult(energy, 2)` and gives `3/2` for `energy = 3/4`. The GLM planner answers `what is (3/4) * 2` as number `3/2`. The wrong-factor control with factor `3` gives `9/4` against expected `3/2` and fails as required.
+
+### 8.4 What the route settles and what it leaves (S4)
+
+* The route adds no operation contract to supplied code (`manual_contract_added` false) and edits no supplied byte.
+* `cent transfer scale` still refuses, and the compile transfer status stays `partial`; no clean square-root certificate is claimed.
+* The compiler's `mult` reference interface accepts `positive exact rational` inputs only with tolerance `1/10000`; exact rational multiplication also covers negative and zero values, which is why the GLM exact route is the wider part of the answer.
+
+### 8.5 Reachability and checks (A1)
+
+* `reasoning/cent_scale_route.py` reports S1–S4 before the figures, caches its report, and has no float site or certain float division.
+* `tool compile scale` answers through its English routes (`show the compiler scale route`, `how does the cent compiler handle scale`, `how is scale handled in the cent compiler`, `why does the compiler need a manual scale contract`); `GLM.py -q "show the compiler scale route"` exits 0 as `SURFACE toolbox (phrased, after the planner refused)` with `compile scale: marks 4/4 met.`.
+* `tools compile-scale` prints the marks first and `--json` parses; `tests/test_cent_scale_route.py`: 10 passed in 2.63 s.
+
+### 8.6 Integrity and record (I1)
+
+* Supplied item snapshot before and after: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14a000c317bfef30bcb64f564692c22f13f7b706c294690e3414d2`; no supplied byte changed and no file was created there. Supplied scripts and compiler ran with `PYTHONDONTWRITEBYTECODE=1`.
+* No held check ran, no stored measurement was retaken, no Lean file was written and no Lean verification is claimed.
+* Phase 418 (separate commit) added the D23 register row for `erdos_lefttosolve_study/raw`; `tools item-depth` reads `marks 3/3 read here met`, 0 unread recent folders and 0 missing rows.
+* The item stays at *lean_written*; its owner-side `scripts/rebuild_lean.sh` and `confirm-build cent_compiler_v12` remain open.
+
+| Mark | Result | Evidence |
+|---|---|---|
+| S1 | met | 6 declaration files, 9/9 checks, registry status `implemented_tested` |
+| S2 | met | scale refused (10 known names); mult 3/3 fixed vectors, 9/9 checks, `log-domain-arithmetic`; velocity 1/3 stages, scale gap factor 2, div 3/3, sqrt gap |
+| S3 | met | 5/5 exact fixed vectors; mult fixed vectors agree; velocity sample `3/2`; wrong-factor control fails |
+| S4 | met | no manual contract or edit; scale still refuses; compile partial; positive-only mult adapter recorded |
+| A1 | met | 10 tests pass; tool, English routes and CLI answer; no float site |
+| I1 | met | supplied snapshot unchanged; no held check; record updated; stage stays `lean_written` |
+
+**Still open.** The compiler-side change that wires `sqrt` (and `scale`, if a clean square-root certificate is wanted) into the supplied compile transfer map, and the owner's Lean build and `confirm-build cent_compiler_v12` step. The derived scale route itself is settled for the GLM without that change: no manual `scale` contract is needed.
