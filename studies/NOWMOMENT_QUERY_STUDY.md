@@ -4,9 +4,9 @@
 
 **Question.** Does Phase 1 of the supplied `HISTORY_RECORDED_NOW_V4_STUDY` work — is the Construction Ladder query loop a query resolver on the GLM's own carriers, do the item's six rows, accumulator states and tax values stand, and is a nonsense string refused as a real query is?
 
-**Verdict.** To be measured under marks Q1-Q8.
+**Verdict.** No — the Phase 1 query loop works over the package's own carriers, but the item's six rows do not stand as queries: its own rule gives 1 of 6, the accumulator states lie outside its own interval `[0,1)`, the TAX column is not reproduced from any declared carrier, `0xBB67AE` has six nearest codewords, and the loop reads the carrier, not the wording, so a nonsense string given a real query's carrier traces identically (marks Q1–Q6 missed, Q7 and Q8 met).
 
-**Deciding figure.** To be measured under marks Q1-Q8.
+**Deciding figure.** 2 of 8 marks met: the loop names 125 of the 142 declared carriers itself at `Z` with 0 wrong; 0 of 6 states lie in `[0,1)`; 0 of 6 TAX values are reproduced; 18 of 18 nonsense pairs trace identically to the real query; the six questions resolve 1 of 6 through the declared map.
 
 **Recomputed by.** `glm_universal.reasoning.nowmoment_query.report`
 
@@ -65,14 +65,14 @@ The item states the rule — *"the first rung with ambiguity ≤ 1 (a unique res
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **Q1** | the six rows follow the item's own rule | every row's resolving rung is the first rung whose stated ambiguity is a number at most 1 | not measured yet |
-| **Q2** | the accumulator states lie in the item's own interval | all six states lie in `[0,1)` and share denominator `2**29` | not measured yet |
-| **Q3** | the TAX column is recomputed from a declared carrier | the item's formula reproduces the six integer TAX values on declared carriers, or a declared carrier's exact TAX equals one of them | not measured yet |
-| **Q4** | the nearest-codeword query is unique | the exact Golay decode of `0xBB67AE` returns one nearest codeword | not measured yet |
-| **Q5** | the loop resolves the six questions as queries | all six questions resolve to a named carrier through the loop | not measured yet |
-| **Q6** | the loop refuses a nonsense string as a real query is refused | a nonsense string with no carrier, and one given a real query's carrier, is refused where the real query is refused or refused before the loop | not measured yet |
-| **Q7** | the loop works over carriers | on the 142 declared carriers the loop names the carrier itself at the first singleton cell, with 0 wrong and a recorded refusal count | not measured yet |
-| **Q8** | reachability, exactness and integrity | `reasoning/nowmoment_query.py`, `tool nowmoment query` with English routes, `tools nowmoment-query`, focused tests; the new module has 0 float sites; the supplied item's bytes are unchanged; no held check ran, no stored measurement was retaken and no Lean verification is claimed | not measured yet |
+| **Q1** | the six rows follow the item's own rule | every row's resolving rung is the first rung whose stated ambiguity is a number at most 1 | missed |
+| **Q2** | the accumulator states lie in the item's own interval | all six states lie in `[0,1)` and share denominator `2**29` | missed |
+| **Q3** | the TAX column is recomputed from a declared carrier | the item's formula reproduces the six integer TAX values on declared carriers, or a declared carrier's exact TAX equals one of them | missed |
+| **Q4** | the nearest-codeword query is unique | the exact Golay decode of `0xBB67AE` returns one nearest codeword | missed |
+| **Q5** | the loop resolves the six questions as queries | all six questions resolve to a named carrier through the loop | missed |
+| **Q6** | the loop refuses a nonsense string as a real query is refused | a nonsense string with no carrier, and one given a real query's carrier, is refused where the real query is refused or refused before the loop | missed |
+| **Q7** | the loop works over carriers | on the 142 declared carriers the loop names the carrier itself at the first singleton cell, with 0 wrong and a recorded refusal count | met |
+| **Q8** | reachability, exactness and integrity | `reasoning/nowmoment_query.py`, `tool nowmoment query` with English routes, `tools nowmoment-query`, focused tests; the new module has 0 float sites; the supplied item's bytes are unchanged; no held check ran, no stored measurement was retaken and no Lean verification is claimed | met |
 
 A missed mark is the finding, not a fault of the line. Q1 to Q6 may miss; the audit reports them as the item's findings.
 
@@ -144,4 +144,63 @@ No Lean file is written this round. The finite claims are exact integer and rati
 
 ## 8. The result
 
-To be written after the measurement.
+Measured 21 December 2026 by `glm_universal.reasoning.nowmoment_query.report`: **2 of 8 marks met** (Q7, Q8); Q1–Q6 miss, and each miss is a finding of the round. The supplied item's bytes are unchanged (22,972 bytes, sha256 `00ab6519…1219de`).
+
+### 8.1 The six rows under the item's own rule (Q1)
+
+The item's rule yields **1 of 6** rows (consistent 1, impossible 3, unquantified rung 2): its table resolves 3 rows at `Z`, 2 at `D` and 1 at `C`, while `Z` states 4,096 cosets, `D` and `A` state no number, and only `C` (0 to 1) lets the rule act. This agrees with `NOWMOMENT_V4_STUDY`. Q1 misses.
+
+### 8.2 The accumulator states (Q2)
+
+The six states are exact fractions over `536870912 = 2**29`: `4928643813/536870912`, `5539696561/536870912`, `6249871159/536870912`, `6498408105/536870912`, `7436554593/536870912` and `5872732273/536870912`. All six share the stated denominator, all six are **above 1** (each exceeds 1 by between `4391772901/536870912` and `5335861361/536870912`), so **0 of 6** lie in the item's own accumulator interval `[0,1)`; their fractional parts are six distinct values. The package's accumulator state is a fraction in `[0,1)` (`now_receipt`). Q2 misses.
+
+### 8.3 The TAX column (Q3)
+
+On the 142 declared carriers, `now_receipt.tax_of` gives **135 carriers with TAX at least 1**, but **0 with an integer TAX at least 1**; the only integer TAX values are `0` on `mathematics:golay_codeword_0` and `mathematics:hexacode_word_0`. The largest numerator has 67 digits. **0 of the six item TAX integers** equals any declared carrier's exact TAX, and 0 of 6 are reproduced: the item supplies no carrier, no quantum and no rounding rule, so its integers cannot be recomputed. Q3 misses.
+
+### 8.4 The word `0xBB67AE` (Q4)
+
+Its Hamming weight is 16. `golay_decode.decode_complete(0xBB67AE)` gives coset weight **4**, status `ambiguous`, **six** nearest codewords `0x7b77ac`, `0x9b46a6`, `0xaf6bae`, `0xb3258e`, `0xb9e73e`, `0xba67eb`, and `corrected = None`. The zero mask decodes as a codeword with one candidate (control). Resolving at `Z` implies a unique nearest codeword, and there are six. Q4 misses.
+
+### 8.5 The loop over the declared carriers (Q7)
+
+The loop walks the rungs in the item's order `Z, D, A, C, B` and resolves at the first cell holding exactly one of the 142 declared carriers. On those carriers themselves: **125 resolved**, all at `Z`, all naming **the carrier itself** (`named self` 125, **wrong 0**); **17 refused** (`physics:absorptance`, `physics:acoustic_absorption`, `physics:acoustic_intensity_level`, `physics:acoustic_power_level`, `physics:albedo`, `mathematics:filled_1x24` … `mathematics:filled_24x1`, `mathematics:high_denominator_2x3`, `mathematics:rational_root_thirds`, `mathematics:golay_codeword_0`, `mathematics:hexacode_word_0`). `chemistry:Si` resolves at `Z` naming `chemistry:Si`; its exact `NowMoment` is coordinate `0xfdffff`, coset weight 1, codeword `False`, 1 candidate, tax `714155831670156941469307/1677721600000000`. Q7 is met.
+
+### 8.6 The six questions through the declared map (Q5)
+
+| # | question | declared carrier | loop result |
+|---|---|---|---|
+| 1 | velocity of cell (1,1,0) | two named carriers (`physics:velocity`, `lexicon:velocity`) | no unique carrier; not run |
+| 2 | Retrieve the silicon atom | `chemistry:Si` | **resolved at `Z`** naming `chemistry:Si` |
+| 3 | coset weight of sqrt(2) | none | no carrier; refused before the loop |
+| 4 | nearest codeword to 0xBB67AE | 0/1 carrier of the word (weight 16) | refused: `Z` 0, `D` 0, `A` 14, `C` 0, `B` 14 |
+| 5 | TAX of the Taylor-Green field | none | no carrier; refused before the loop |
+| 6 | Resolve the deep hole superposition | `octad_pair_hole()` centre carrier | refused: `Z` 0, `D` 0, `A` 14, `C` 13, `B` 14 |
+
+The declared map is this study's own (§4.5); the item supplies none. Through it **1 of 6** questions resolves (refused 2, no unique carrier 1, no carrier 2). Q5 misses.
+
+### 8.7 The nonsense control (Q6)
+
+All **6 of 6** declared nonsense strings name no declared subject and are refused **before** the loop; none enters the loop. Given a real question's carrier, the loop sees only the carrier: the six nonsense strings paired with the three real carriers (questions 2, 4, 6) give **18 of 18 identical traces** to the real question with the same carrier. For the silicon carrier all six nonsense strings resolve at `Z` naming `chemistry:Si`, exactly as the real question does; for the hex carrier and the hole centre all six are refused with the identical trace. The control therefore shows the loop **cannot separate a real question from a nonsense string**: it reads the carrier, not the wording. Q6 misses.
+
+### 8.8 Reachability and integrity (Q8)
+
+`tool nowmoment query [rows|questions|nonsense|clean|chemistry:Si|hex 0xBB67AE|24 coordinates]` prints the marks first; `tools nowmoment-query [what] [--json]` answers in text and JSON; four English routes reach the tool; the answer was read through `src/GLM.py -q "show the nowmoment query loop"`; `tests/test_nowmoment_query.py` has 11 tests and passes; the new module has `module_float_sites == {}` and `module_certain_float_divisions == ()`; the supplied item is unchanged; no held check ran, no stored measurement was retaken and no Lean verification is claimed. Q8 is met.
+
+### 8.9 What this means for the GLM
+
+What stands from Phase 1: **the query loop as a carrier resolver works exactly**: given a carrier, the rungs in the item's order name that carrier itself at `Z` with no wrong answer (125 of 142; 17 refused because their cell is shared or empty), and the `NowMoment` state (mask, coset weight, codewords, tax) of a resolved carrier is exact. What does not stand: the item's six rows as queries. Its own rule gives 1 of 6; its accumulator states lie outside its own `[0,1)` interval; its TAX column cannot be recomputed from any declared carrier; `0xBB67AE` has six nearest codewords, not one; and the loop has no wording layer, so a nonsense string given a real carrier behaves exactly as the real question.
+
+**Next development tasks.**
+
+1. Do not claim the item's 6 of 6 as a query result; close the Phase 1 part of the intake record at *closed* with this study as the evidence, and leave the item at *study drafted*.
+2. If a wording layer is wanted, it must be a separate declared text-to-carrier step with its own control (a nonsense string must not reach a real carrier); the item supplies none, and this round does not invent one.
+3. Use the working carrier loop (`nowmoment_query.resolve_carrier`, `now_receipt.capture_now`) where the GLM already holds a carrier and needs its rung trace and exact `NowMoment` state; `tool nowmoment query chemistry:Si` and `tools nowmoment-query` reach it.
+4. The owner-side Lean build for the owed Lean files remains outstanding; no Lean verification is claimed, and no held check is released by this round.
+
+### 8.10 Deviations and notes
+
+* The item's "ambiguity ≤ 1" is read as "a cell holding exactly one declared carrier" (§4.1); an empty cell names nothing. This is the earlier Construction Ladder study's stopping rule and is declared before the code.
+* The question-to-carrier map is this study's declared reading (§4.5), not the item's; Q5 is therefore a test of the loop on declared carriers and of the declared map, and the study says so.
+* No supplied file is edited; `source_material/INTAKE.yaml` is the only file changed under `source_material/`.
+* `studies/NOWMOMENT_QUERY_STUDY.yaml` is regenerated by `glm_universal.corpus.study_manifest --sync` after this section is written.

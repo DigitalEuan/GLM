@@ -7,7 +7,9 @@
 # Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: To be measured under marks Q1-Q8.
+deciding_figure: '2 of 8 marks met: the loop names 125 of the 142 declared carriers itself at `Z` with
+  0 wrong; 0 of 6 states lie in `[0,1)`; 0 of 6 TAX values are reproduced; 18 of 18 nonsense pairs trace
+  identically to the real query; the six questions resolve 1 of 6 through the declared map.'
 directives:
 - D7
 - D13
@@ -15,18 +17,20 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - corpus/study_manifest.py
   - reasoning/ladder_escalation.py
+  - reasoning/now_receipt.py
+  - reasoning/nowmoment_query.py
   - runtime/toolbox.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/nowmoment_query.py
-  - tests/test_nowmoment_query.py
+  missing: []
   prose: NOWMOMENT_QUERY_STUDY.md
   test:
   - test_connected_machine.py
+  - test_nowmoment_query.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -49,8 +53,16 @@ marks:
   - Q6
   - Q7
   - Q8
-  met: []
-  missed: []
+  met:
+  - Q7
+  - Q8
+  missed:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - Q5
+  - Q6
 perturbations: []
 phase: 0
 predecessors: []
@@ -87,10 +99,14 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: negative
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'History recorded in the now v4 — Phase 1: the query loop read over carriers'
-verdict: To be measured under marks Q1-Q8.
+verdict: 'No — the Phase 1 query loop works over the package''s own carriers, but the item''s six rows
+  do not stand as queries: its own rule gives 1 of 6, the accumulator states lie outside its own interval
+  `[0,1)`, the TAX column is not reproduced from any declared carrier, `0xBB67AE` has six nearest codewords,
+  and the loop reads the carrier, not the wording, so a nonsense string given a real query''s carrier
+  traces identically (marks Q1–Q6 missed, Q7 and Q8 met).'
 wobble_deps: []

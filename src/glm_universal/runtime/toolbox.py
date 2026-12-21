@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 435: `tool nowmoment query [what]` answers
+from `reasoning/nowmoment_query.py` -- the supplied V4 Phase 1 query loop read
+over the package's own carriers: the six rows' rule, accumulator states and
+TAX, the loop in the item's order, and the missing nonsense control; marks
+Q1-Q8 first).
 Last altered 21 December 2026 (Phase 434: `tool leech ablation [topic]` answers
 from `reasoning/leech_ablation.py` -- the pre-registered held-out next-part
 diagnostic comparing plain text, raw 24-integer features, the current Leech
@@ -3696,6 +3701,62 @@ def _nowmoment_escalation(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _nowmoment_query(arg: str) -> ToolResult:
+    """``tool nowmoment query`` -- the supplied V4 Phase 1 query loop, marks first.
+
+    With no argument it audits the six rows and runs the loop over the 142
+    declared carriers, with the nonsense control, in about 12 s.  With one
+    declared carrier it runs the loop once and reports the resolving rung and
+    the exact NowMoment state; a carrier the loop cannot name is refused by
+    the loop, and malformed input is refused at the door.
+    """
+    from ..reasoning import nowmoment_query as nq
+    choice = arg.strip()
+    low = choice.lower()
+    if low in ("", "all", "study", "rows", "questions", "nonsense", "clean"):
+        report = nq.report()
+        counts = report["marks"]
+        prefix = (f"nowmoment query: marks {counts['met']}/{counts['marks']} "
+                  "met" + (f", missed {', '.join(counts['missed'])}"
+                           if counts["missed"] else ""))
+        lines = nq.summary_lines(report)
+        if low == "rows":
+            body = lines[0:4]
+        elif low == "questions":
+            body = lines[4:6]
+        elif low == "nonsense":
+            body = lines[6:8]
+        elif low == "clean":
+            body = lines[4:5]
+        else:
+            body = lines
+        figures = dict(report)
+        figures["choice"] = low or "all"
+        return ToolResult(True, prefix + ". " + " ".join(body), figures)
+    try:
+        parsed = nq.parse_carrier(choice)
+    except ValueError as error:
+        return ToolResult(False, f"nowmoment query: refused -- {error}", {
+            "usage": "tool nowmoment query [rows|questions|nonsense|clean|"
+                     "chemistry:Si|hex 0xBB67AE|24 coordinates]"})
+    loop = nq.resolve_carrier(parsed["carrier"])
+    now = nq.now_report(parsed["carrier"])
+    trace = ", ".join(f"{entry['rung']} {entry['ambiguity']} "
+                      f"({entry['cell']})" for entry in loop["trace"])
+    if loop["resolved"]:
+        text = (f"nowmoment query: carrier {parsed['label']} resolves at "
+                f"{loop['rung']} naming {loop['named']}; NowMoment coordinate "
+                f"{now['coordinate']}, coset weight {now['coset_weight']}, "
+                f"codeword {now['is_codeword']}, candidates "
+                f"{now['candidates']}, tax {now['tax']}; trace {trace}")
+    else:
+        text = (f"nowmoment query: carrier {parsed['label']} refused by the "
+                "loop -- no rung names exactly one declared carrier; "
+                f"trace {trace}")
+    return ToolResult(True, text, {"choice": parsed["label"],
+                                   "loop": loop, "now": now})
+
+
 def _hidden_memory_longer(arg: str) -> ToolResult:
     """``tool hidden memory longer`` -- the longer-walk follow-up, marks first.
 
@@ -6823,6 +6884,18 @@ TOOLS: Tuple[Tool, ...] = (
          "missing lift map", "address", (),
          "studies/NOWMOMENT_ESCALATION_STUDY.md", _nowmoment_escalation,
          takes="32d, 48d, claim or nothing"),
+    # 21 December 2026 (Phase 435): `tool nowmoment query`, the supplied V4
+    # Phase 1 query loop read over the package's own carriers, marks first --
+    # the six rows' rule, states and TAX, the loop in the item's order, and
+    # the nonsense control.
+    Tool("nowmoment query", "reasoning.nowmoment_query",
+         "the supplied V4 Phase 1 query loop read over the package's own "
+         "carriers, marks first: the six rows' rule, accumulator states and "
+         "TAX, the loop in the item's order, and the nonsense control",
+         "address, refusal", (), "studies/NOWMOMENT_QUERY_STUDY.md",
+         _nowmoment_query,
+         takes="a carrier (chemistry:Si, hex 0xBB67AE, 24 coordinates), "
+               "rows, questions, nonsense, clean or nothing"),
     # 20 December 2026 (Phase 414): `tool hidden memory longer`, the hidden-memory
     # benchmark on longer walks and with a second-order register, marks first.
     Tool("hidden memory longer", "reasoning.hidden_memory_longer",
@@ -7365,6 +7438,17 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"deep[- ]hole tie", "tool nowmoment escalation"),
     (r"what (?:is|are) (?:the )?(?:higher lattice escalation|"
      r"32d and 48d lattices)", "tool nowmoment escalation"),
+    # 21 December 2026 (Phase 435): the V4 Phase 1 query loop, asked plainly.
+    (r"(?:resolve |run |show )?(?:the )?nowmoment query carrier (.+)",
+     "tool nowmoment query {1}"),
+    (r"(?:run |show )?(?:the )?nowmoment query (hex 0[xX][0-9a-fA-F]{6})",
+     "tool nowmoment query {1}"),
+    (r"(?:run |show |read |give me )?(?:the )?nowmoment query(?: loop)?"
+     r"(?: audit| study)?", "tool nowmoment query"),
+    (r"does (?:the )?nowmoment query (?:loop )?(?:work|resolve)(?: (?:the )?"
+     r"six (?:questions|rows))?", "tool nowmoment query"),
+    (r"does (?:the )?nowmoment query (?:refuse|reject) (?:a )?nonsense "
+     r"string", "tool nowmoment query nonsense"),
     # 20 December 2026 (Phase 414): the hidden-memory longer-walk follow-up.
     (r"(?:run |show |read |give me )?(?:the )?hidden memory longer"
      r"(?: walk)?(?: study| report)?", "tool hidden memory longer"),

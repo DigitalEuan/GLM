@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 435: ``tools nowmoment-query [what]``
+ answers the supplied V4 Phase 1 query loop over the package's own carriers --
+ the six rows, the loop in the item's order and the nonsense control -- with
+ marks Q1-Q8 first, in text and JSON).
 *Last altered 21 December 2026 (Phase 434: ``tools leech-ablation [topic]``
  answers the pre-registered held-out next-part diagnostic with exact counts,
  marks B1-B8 first, in text and JSON).
@@ -5192,6 +5196,59 @@ def _nowmoment_escalation(args) -> int:
         print(f"  {line}")
     print(f"  marks met            {counts['met']}/{counts['marks']}, "
           f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+def _nowmoment_query(args) -> int:
+    """The supplied V4 Phase 1 query loop read over the package's own carriers."""
+    from .reasoning import nowmoment_query as nq
+    raw = getattr(args, "what", "")
+    what = " ".join(raw) if isinstance(raw, list) else (raw or "")
+    low = what.strip().lower()
+    if low in ("", "all", "study", "rows", "questions", "nonsense", "clean"):
+        report = nq.report()
+        got = nq.marks(report)
+        counts = report["marks"]
+        if args.json:
+            print(json.dumps({"marks": counts,
+                              "detail": {name: {"statement": statement,
+                                                "held": held}
+                                         for name, statement, held in got},
+                              "figures": report}, indent=1, sort_keys=True,
+                             default=str))
+            return 0
+        print("the marks, declared before the figures")
+        for name, statement, held in got:
+            print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+        print()
+        for line in nq.summary_lines(report):
+            print(f"  {line}")
+        print(f"  marks met            {counts['met']}/{counts['marks']}, "
+              f"missed: {', '.join(counts['missed'])}")
+        return 0
+    try:
+        parsed = nq.parse_carrier(what)
+    except ValueError as error:
+        print(f"nowmoment query: refused -- {error}")
+        return 1
+    loop = nq.resolve_carrier(parsed["carrier"])
+    now = nq.now_report(parsed["carrier"])
+    trace = ", ".join(f"{entry['rung']} {entry['ambiguity']} "
+                      f"({entry['cell']})" for entry in loop["trace"])
+    if args.json:
+        print(json.dumps({"carrier": parsed["label"], "loop": loop,
+                          "now": now}, indent=1, sort_keys=True, default=str))
+        return 0
+    if loop["resolved"]:
+        print(f"carrier {parsed['label']}: resolves at {loop['rung']} "
+              f"naming {loop['named']}")
+    else:
+        print(f"carrier {parsed['label']}: refused by the loop -- no rung "
+              "names exactly one declared carrier")
+    print(f"  NowMoment: coordinate {now['coordinate']}, coset weight "
+          f"{now['coset_weight']}, codeword {now['is_codeword']}, candidates "
+          f"{now['candidates']}, tax {now['tax']}")
+    print(f"  trace: {trace}")
     return 0
 
 
@@ -10556,6 +10613,18 @@ def _parser() -> argparse.ArgumentParser:
              "the 32D/48D lattices, the code facts and the missing map")
     escalation_line.add_argument("--json", action="store_true")
     escalation_line.set_defaults(handler=_nowmoment_escalation)
+
+    query_line = sub.add_parser(
+        "nowmoment-query",
+        help="the supplied V4 Phase 1 query loop over the package's own "
+             "carriers: the six rows, the loop's rung trace and the nonsense "
+             "control, marks Q1-Q8 first")
+    query_line.add_argument("what", nargs="*", default=[],
+                            help="a carrier (chemistry:Si, 'hex 0xBB67AE', 24 "
+                                 "comma-separated coordinates), a topic (rows, "
+                                 "questions, nonsense, clean) or nothing")
+    query_line.add_argument("--json", action="store_true")
+    query_line.set_defaults(handler=_nowmoment_query)
 
     longer_line = sub.add_parser(
         "hidden-memory-longer",
