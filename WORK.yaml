@@ -39,6 +39,7 @@
 # measured, 8 of 8 marks met; window measured, named open questions and
 # outside-head evidence in `DIALOGUE_REST_STUDY.md`).
 #
+# Last altered 21 December 2026 (Phase 439: `DERIVED_COUNT_TWO_STUDY.md` pre-registers Task 1 part 2, the typed derivation planner's six solvable tasks and the symbolic school forms under marks H1-H8).
 # Last altered 21 December 2026 (Phase 438: owner decisions D-017 to D-023 recorded; the three VNA traces and the audio file are brought into `source_material/ToDo/`; `DERIVED_COUNT_STUDY.md` pre-registered and measured Task 1 part 1, growing the derived count honestly under marks G1-G8: derived 10 of 14 -> 19 of 23 (82.60%), rule 17 of 17, reach unchanged).
 # Last altered 21 December 2026 (Phase 437: `DIMENSIONS_REQUEST_STUDY.md` read the last named folder `RequestProject/` of `dimensions_aristotle` against the tree; marks R1, R3, R4, R5, R7 and R8 plus R2 and R6 met 8/8; 4 of 8 headline results already proved in the tree, 4 new; folder moves from named to taken; the plan review is in §8.10).
 # Last altered 21 December 2026 (Phase 436: `LEECH_ROUND_STUDY.md` audited the supplied leechlean round folder `2_LEECHLEAN_STUDY/` against the tree; marks R1, R3, R5, R8 met, R2, R4, R6, R7 missed; the claimed port is absent, the Lean half stands, the compile logs contradict the claim, the 15/15 help is unreachable, the stored report arithmetic is consistent; folder moves from named to taken).
@@ -1749,16 +1750,15 @@ last_altered: 20 December 2026  # Phase 403: confidence at rate 3/5; named subst
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: machine-reading
-  phase: 438
-  focus: "Task 1 part 1 of the owner's development queue, grow the derived count honestly: declare the rule, values and marks G1-G8 before code in `DERIVED_COUNT_STUDY.md`; count the three declared derivations the ledger does not yet list (`stepwise-power-36`, `thermal-voltage-300`, `fb-trace-resistance`), and declare six new records for derivations the question path already answers with a `derive` plan (molar mass of water, definite integral, sine limit, projectile height, photon energy, metres in feet), each re-derived in a fresh interpreter before it enters `faculty_ledger`."
-  next_action: "Phase 438 measured Task 1 part 1: marks G1-G8 met 8/8, the ledger rises from derived 10 of 14 (71.42%) to derived 19 of 23 (82.60%) with 17 of 17 declared records re-derived in fresh interpreters and 0 refused, and reach is unchanged (question path 33 of 34, 0 wrong, 1 refusal, 34 paraphrases stable). Continue Task 1 in later small parts (the typed derivation planner's six solvable tasks, the symbolic school forms like terms / quadratic roots / derivative, the arithmetic / gcd-lcm / prime / conversion answers, further stack outputs); then Task 2 (fix scored-set failures and align refusal reasons: contract 12 of 51 refusal reasons, adversarial 56 of 67 safe with 8 of 42 expected answers refused and 3 wrong; re-take the scored sets on the current tree, leave the iron answer alone, fix fragment mismatches, name the real missing precondition) and Task 3 (widen reasoning reach with new question classes and paraphrases, report derived vs recalled). Parked: formula_wheel Priority 2 waits on the recorded VNA files; rgb_study waits on the recorded audio and puzzle rows and the RGB caveat; HISTORY_RECORDED_NOW_V4_STUDY wording layer is a later-stage investigation; cent_compiler_v12/tests is left aside; the iron answer stays as a known catch test. Holds stay: ubp_system_kb, ubp_lang_kb_combined_v4, the owner Lean build and the standing checks."
+  phase: 439
+  focus: "Task 1 part 2 of the owner's development queue, grow the derived count honestly: declare the rule, values and marks H1-H8 before code in `DERIVED_COUNT_TWO_STUDY.md`; list the typed derivation planner's six solvable tasks (`task-S1` to `task-S6`, records already under the derive rule) in `faculty_ledger`, declare four new fresh-interpreter records for the symbolic school forms the question path already answers with a `derive` plan (like terms `3`, quadratic roots `5`, derivative `15`, indefinite integral `2`), keep reach unchanged, and record the explanation of the four non-derived rows in `DERIVED_COUNT_STUDY.md` §9."
+  next_action: "Phase 439 pre-registers Task 1 part 2; after the measurement the ledger rises from derived 19 of 23 to 29 of 33 and the rule reads 21 of 21. Task 2 (fix scored-set failures and align refusal reasons) and Task 3 (widen reasoning reach) stay queued. Parked: formula_wheel Priority 2, rgb_study wiring, HISTORY_RECORDED_NOW_V4_STUDY wording layer, cent_compiler_v12/tests left aside, the iron 55.84 answer as a known catch test; holds stay: ubp_system_kb, ubp_lang_kb_combined_v4, the owner Lean build and the standing checks."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
+    - studies/DERIVED_COUNT_TWO_STUDY.md
     - studies/DERIVED_COUNT_STUDY.md
-    - studies/CENT_WHEELS_STUDY.md
-    - source_material/INTAKE.yaml
     - src/glm_universal/reasoning/derive_rule.py
     - src/glm_universal/reasoning/blockers.py
     - src/glm_universal/tests/test_derive_rule.py
