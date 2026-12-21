@@ -309,6 +309,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 21 December 2026 (Phase 427): the supplied
                                    # rgb_study scripts folder audit.
                                    "rgb_scripts",
+                                   # 21 December 2026 (Phase 428): the supplied
+                                   # rgb_study working folder audit.
+                                   "rgb_working",
                                    # 21 December 2026 (Phase 421): the existing
                                    # tools from Phases 354 and 404-412 were
                                    # missing from this literal set, which made

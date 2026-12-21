@@ -87,6 +87,7 @@ question: Does the supplied item `rgb_study` — an exact 256 × 256 × 256 RGB 
 recomputed_by: '`glm_universal.reasoning.rgb_space.rgb_space_report`'
 related:
 - RGB_SCRIPTS_STUDY
+- RGB_WORKING_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1

@@ -10159,7 +10159,7 @@ items:
     retrieval certificates (certified_complete, certified_tie_complete, exact_exhaustive, inconclusive),
     exact storage accounting in bytes (3 per literal address, 1 per rank, model bytes charged separately),
     a conservative model-use gate, and reversible read perspectives (audio temporal deltas) tested
-    on five real images, real stereo PCM16 audio and 1,000 real puzzle rows. 27 scripts in scripts/,
+    on five real images, real stereo PCM16 audio and 1,000 real puzzle rows. 32 scripts in scripts/,
     every result stored in working/ with its SHA-256; the README and Whiteboard.md record each step
     and its negative controls.'
   glm_gain:
@@ -10182,6 +10182,7 @@ items:
   studies:
   - RGB_STUDY
   - RGB_SCRIPTS_STUDY
+  - RGB_WORKING_STUDY
   glm_use:
     command: .venv/bin/python src/GLM.py -q "what is the rgb space"
     date: 13 December 2026
@@ -10193,17 +10194,22 @@ items:
       16777216 addresses, identity True, 4096 values in 12288 bytes, replay True; 64 frontier queries,
       0 mismatches, 64 of 64 certified tie-complete; RGB-nearest sets all at Hamming 8 on 3372 of
       4096, the control 281 of 4096 [read as `tool rgb space`]'
-  last_action: '21 December 2026 (Phase 427): folder `scripts/` read in `RGB_SCRIPTS_STUDY.md`:
-    32 Python files, 329,106 bytes, SHA-256 5b1a828f...7958, marks F1-F8 met; exact RGB core,
-    oracle/certificate (4 declared states, 2 emitted, 2 unreachable), query variants, sparse index,
-    Step 38/40/42/44 byte equations, Step 39 gate and Step 44 compact schema verified; six finite
-    defects recorded; supplied scripts not run/imported; PIL/runtime/stored-working claims refused;
-    `tool rgb scripts` and `tools rgb-scripts` added. U4 remains met and R2 remains met from Phase 329/325.'
-  next_step: 'Phase 427 (21 December 2026) read folder `scripts/` in `RGB_SCRIPTS_STUDY.md`; marks
-    F1-F8 are met and `scripts/` moves from `named` to `taken` in `RGB_STUDY.md`, while `working/`
-    (116 stored files) stays `named`. U4 is met (17 December 2026, RGB_STUDY §22) and R2 is met
-    (17 December 2026, RGB_STUDY §21); the item''s data stage remains study_drafted; the census and
-    full retake stay locked, and the owner-side Lean build remains outstanding.'
+  last_action: '21 December 2026 (Phase 428): folder `working/` read in `RGB_WORKING_STUDY.md`:
+    116 files (112 JSON, 2 Python, 2 markdown), 52,934,766 bytes, SHA-256 fd6146c9...a8b7, marks
+    W1-W8 met; all 112 JSON artifacts verified exactly, 237 /home/ubuntu references rewired (35 to
+    14 existing workspace paths, 202 external targets marked absent), repaired certificate reaches
+    all 4 declared states on the 343-colour fixture; README/Whiteboard Step 41 full SHA typo
+    corrected in the record (claimed c59f...bb9..., actual c59f...fb9...), 17 absent working
+    references and 10 absent script references recorded, intake offers corrected 27 to 32 scripts;
+    supplied bytes unchanged, no script run/imported, no stored measurement retaken, timing and
+    benchmark claims refused; `tool rgb working` and `tools rgb-working` added. U4 and R2 remain met.'
+  next_step: 'Phase 428 (21 December 2026) read folder `working/` in `RGB_WORKING_STUDY.md`; marks
+    W1-W8 are met and `working/` moves from `named` to `taken` in `RGB_STUDY.md`. Both owner-free
+    RGB folders (`scripts/` and `working/`) are now taken; the remaining gaps are the absent
+    external images/audio and output paths, the 17 absent working and 10 absent script references
+    in supplied prose, the two supplied-document hash typos left untouched, runtime/PIL/replay and
+    benchmark measurements, and the owner-side Lean build. The item''s data stage remains
+    study_drafted; the census and full retake stay locked.'
 - id: ARC_AGI
   path: done/ARC_AGI
   kind: code

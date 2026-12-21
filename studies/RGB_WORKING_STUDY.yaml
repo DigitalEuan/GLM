@@ -1,23 +1,30 @@
 # GLM study manifest (glm-study-manifest/v1)
-# Pre-registration written before the module exists; run
-# `python3 -m glm_universal.corpus.study_manifest --sync` after the study closes.
-# Last altered 21 December 2026 (Phase 428 pre-registration).
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: To be completed after measurement; marks W1-W8 are declared before the module exists.
-directives:
-- D23
-- D7
+deciding_figure: 8 of 8 marks W1-W8 met; 116 files (112 JSON, 2 Python, 2 markdown), 52,934,766 bytes,
+  SHA-256 `fd6146c9...a8b7`; 112 JSON files in 32 families, 0 invariant failures; 237 `/home/ubuntu` references
+  in 105 files with 35 resolved to 14 paths and 202 absent to 10 paths; repaired certificate 7/43/72/6
+  over 128 queries; README 13/14 and Whiteboard 19/20 hash claims; script count 32 repaired in intake;
+  `tool rgb working` and `tools rgb-working` answer with marks W1-W8 first.
+directives: []
 evidence: []
 faculty: unknown
 file_refs:
-  code: []
+  code:
+  - reasoning/rgb_working.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: RGB_WORKING_STUDY.md
-  test: []
+  test:
+  - test_connected_machine.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -40,18 +47,27 @@ marks:
   - W6
   - W7
   - W8
-  met: []
+  met:
+  - W1
+  - W2
+  - W3
+  - W4
+  - W5
+  - W6
+  - W7
+  - W8
   missed: []
 perturbations: []
 phase: 0
 predecessors: []
-question: Does the supplied `rgb_study/working/` folder give the GLM exact reusable stored evidence,
-  can its `/home/ubuntu` paths be rewired portably, and can the certificate and document/script-count
-  defects be repaired without editing supplied bytes or claiming benchmarks?
+question: Does the supplied `rgb_study/working/` folder — 116 stored artifacts (112 JSON, 2 Python, 2
+  markdown) from the RGB shell, certificate, top-k, memory, persistence, replay and compact-model rounds
+  — give the GLM exact reusable stored evidence, can its `/home/ubuntu` paths be rewired portably, and
+  can the certificate and document/script-count defects be repaired without editing supplied bytes or
+  claiming benchmarks?
 recomputed_by: '`glm_universal.reasoning.rgb_working.audit`'
 related:
 - RGB_STUDY
-- RGB_SCRIPTS_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1
@@ -76,10 +92,20 @@ sections:
   heading: 7. What the GLM gains
 - anchor: 8-result-after-measurement
   heading: 8. Result after measurement
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: RGB Study Working — 116 stored artifacts, exact stored-record audit and repaired certificate
-verdict: Pre-registration; result to be written after measurement.
+verdict: 'The folder is read exactly and all 112 JSON artifacts verify with zero invariant failures: 116
+  files, 52,934,766 bytes and SHA-256 `fd6146c9...a8b7` unchanged with no cache; 237 `/home/ubuntu` references
+  in 105 files rewired portably (35 references to 14 existing workspace paths resolve, 202 references
+  to 10 external paths are marked absent); the repaired certificate reaches all four declared states on
+  a deterministic 343-colour fixture (7 `certified_complete`, 43 `certified_tie_complete`, 72 `exact_exhaustive`,
+  6 `inconclusive`) while the supplied certificate still emits only two. Document defects are recorded
+  and the allowed intake record repairs the script count from 27 to 32: README 13 of 14 claims match,
+  Whiteboard 19 of 20 match, both mismatches are the Step 41 full SHA typo (`...bb9...` claimed vs `...fb9...`
+  actual), 17 working references (15 files, 2 directories) and 10 script references are absent. Supplied
+  bytes are unchanged; no supplied script is run or imported; no stored measurement is retaken; timing,
+  RSS, PIL, audio, puzzle, replay and benchmark claims are refused. All eight marks W1-W8 are met.'
 wobble_deps: []

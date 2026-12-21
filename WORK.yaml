@@ -215,6 +215,19 @@
 # -- Lean derivation certificates under RequestProject/GLM/Derivation/ and
 # reusable exact dynamics templates, with `derived` unchanged at 8 of 12).
 
+# Also 21 December 2026 (Phase 428: the supplied `rgb_study` folder
+# `working/` is read in `RGB_WORKING_STUDY.md`: 116 files (112 JSON, 2 Python,
+# 2 markdown), 52,934,766 bytes, SHA-256 `fd6146c9...a8b7`; all 112 JSON
+# artifacts in 32 families verify with 0 invariant failures; 237 `/home/ubuntu`
+# references in 105 files rewired (35 to 14 resolved workspace paths, 202
+# absent external targets to 10 paths); repaired certificate reaches all 4
+# states (7/43/72/6 over 128 queries) while supplied emits 2; README 14/13,
+# Whiteboard 20/19 with Step 41 full SHA typo recorded, 17 absent working refs
+# and 10 absent script refs, intake script count 27 to 32 repaired; supplied
+# bytes unchanged, no script run/imported, no measurement retaken, timing and
+# benchmark claims refused; `tool rgb working` and `tools rgb-working` added,
+# folder moved from `named` to `taken`; the owner Lean build is still owed).
+
 # Also 21 December 2026 (Phase 427: the supplied `rgb_study` folder
 # `scripts/` is read in `RGB_SCRIPTS_STUDY.md`: all 32 Python files classified
 # (6,232 lines, 0 float literals/calls, 22 path joins, 13 numeric divisions,

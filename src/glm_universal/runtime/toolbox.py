@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 428: `tool rgb working` answers from
+ `reasoning/rgb_working.py` with the exact stored-record audit of the
+ supplied `rgb_study/working` folder -- 112 JSON artifacts, portable
+ rewiring, repaired certificate and document repairs, with timing and
+ benchmark claims refused; marks W1-W8 in `studies/RGB_WORKING_STUDY.md`).
 Last altered 21 December 2026 (Phase 427: `tool rgb scripts` answers from
  `reasoning/rgb_scripts.py` with the exact audit of the supplied
  `rgb_study/scripts` folder -- exact RGB core/oracle/certificate, query
@@ -4377,6 +4382,92 @@ def _rgb_scripts(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _rgb_working(arg: str) -> ToolResult:
+    """``tool rgb working`` -- the supplied rgb_study/working folder, marked first.
+
+    Reads the supplied folder read-only and reports the 116-file snapshot,
+    all 112 stored JSON artifacts checked exactly, the portable rewire of all
+    237 /home/ubuntu references, document defects and repairs, the repaired
+    four-state certificate and refusals.  No supplied script is run or
+    imported and no stored measurement is retaken.
+    """
+    from ..reasoning import rgb_working as rw
+    report = rw.audit()
+    marks = report["marks"]
+    snap = report["folder"]
+    st = report["static"]
+    sv = report["stored"]
+    rwdata = report["rewire"]
+    docs = report["documents"]
+    cert = report["certificate"]
+    counts = sv["counts"]
+    states = cert["fixture_states"]
+    text = (
+        f"rgb working: marks {marks['met_count']}/{marks['count']} met; "
+        f"folder rgb_study/working has {snap['files']} files "
+        f"({snap['json']} JSON, {snap['python']} Python, {snap['markdown']} markdown), "
+        f"{snap['bytes']} bytes and SHA-256 {snap['sha256']} "
+        f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}; "
+        f"stored {sv['verified_json_files']} JSON files in {sv['format_families']} "
+        f"families, {sv['invariant_failure_count']} invariant failures "
+        f"(Step 35 blocks {counts.get('step35_blocks')}, Step 36 methods "
+        f"{counts.get('step36_methods')}, Step 37 rows {counts.get('step37_rows')}, "
+        f"Step 38 rows {counts.get('step38_rows')}, Step 41 stream metrics "
+        f"{counts.get('step41_stream_metrics')}, top-k cases "
+        f"{counts.get('topk_cases')} and comparisons {counts.get('topk_comparisons')}); "
+        f"rewire {rwdata['references']} /home/ubuntu references in "
+        f"{rwdata['files']} files ({rwdata['resolved_references']} resolved to "
+        f"{rwdata['resolved_unique_paths']} paths, {rwdata['unresolved_references']} "
+        f"absent external references to {rwdata['unresolved_unique_paths']} paths); "
+        f"certificate repaired states "
+        f"{states.get('certified_complete')} complete, "
+        f"{states.get('certified_tie_complete')} tie-complete, "
+        f"{states.get('exact_exhaustive')} exhaustive, "
+        f"{states.get('inconclusive')} inconclusive (supplied emits 2); "
+        f"documents README {docs['readme_matching']}/{docs['readme_claims']}, "
+        f"Whiteboard {docs['whiteboard_matching']}/{docs['whiteboard_claims']}, "
+        f"{docs['missing_working_count']} absent working references, "
+        f"{docs['missing_script_count']} absent script references, script count "
+        f"27 to 32 repaired {docs['script_count_defect_repaired']}; refused "
+        f"timing/RSS/throughput/PIL/image/audio/puzzle/replay/benchmark claims; "
+        f"supplied scripts and working Python not run; no held check and no "
+        f"Lean verification"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": snap["files"],
+        "json files": snap["json"],
+        "python files": snap["python"],
+        "markdown files": snap["markdown"],
+        "bytes": snap["bytes"],
+        "folder sha256": snap["sha256"],
+        "stored json verified": sv["verified_json_files"],
+        "format families": sv["format_families"],
+        "invariant failures": sv["invariant_failure_count"],
+        "step35 blocks": counts.get("step35_blocks"),
+        "step36 methods": counts.get("step36_methods"),
+        "step37 rows": counts.get("step37_rows"),
+        "step38 rows": counts.get("step38_rows"),
+        "step41 stream metrics": counts.get("step41_stream_metrics"),
+        "topk cases": counts.get("topk_cases"),
+        "topk comparisons": counts.get("topk_comparisons"),
+        "rewire references": rwdata["references"],
+        "rewire files": rwdata["files"],
+        "rewire resolved references": rwdata["resolved_references"],
+        "rewire unresolved references": rwdata["unresolved_references"],
+        "certificate fixture states": dict(states),
+        "readme claims ok": docs["readme_matching"],
+        "whiteboard claims ok": docs["whiteboard_matching"],
+        "missing working references": docs["missing_working_count"],
+        "missing script references": docs["missing_script_count"],
+        "script count repaired": docs["script_count_defect_repaired"],
+        "held checks": False,
+        "lean verified": False,
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _cohn_elkies(arg: str) -> ToolResult:
     """``tool cohn elkies [dimension]`` -- the phantom-hunt certificates, marks first.
 
@@ -6180,6 +6271,13 @@ TOOLS: Tuple[Tool, ...] = (
          "and PIL/audio/runtime/external-data claims refused",
          "derive", (), "studies/RGB_SCRIPTS_STUDY.md", _rgb_scripts,
          takes="nothing: the audit reads folder rgb_study/scripts"),
+    Tool("rgb working", "reasoning.rgb_working", "the supplied rgb_study "
+         "working folder audited exactly as stored records, marks first: "
+         "116-file snapshot, 112 JSON artifacts verified, 237 /home/ubuntu "
+         "references rewired, repaired four-state certificate, document "
+         "repairs, with timing/RSS/PIL/audio/benchmark claims refused",
+         "derive", (), "studies/RGB_WORKING_STUDY.md", _rgb_working,
+         takes="nothing: the audit reads folder rgb_study/working"),
     Tool("cohn elkies", "reasoning.cohn_elkies", "the phantom-hunt "
          "certificate folder's five stored rational Cohn-Elkies certificates "
          "verified exactly, marks first: the Laguerre identity, the exact "
@@ -6623,6 +6721,12 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:show |read |give me |run )?(?:the )?rgb (?:study )?scripts"
      r"(?: (?:audit|report|study))?", "tool rgb scripts"),
     (r"rgb (?:study )?scripts (?:audit|report|study)", "tool rgb scripts"),
+    # 21 December 2026 (Phase 428): the supplied rgb_study working folder.
+    (r"(?:what is |what's )?(?:in )?(?:the )?rgb (?:study )?working"
+     r"(?: folder)?", "tool rgb working"),
+    (r"(?:show |read |give me |run )?(?:the )?rgb (?:study )?working"
+     r"(?: (?:audit|report|study))?", "tool rgb working"),
+    (r"rgb (?:study )?working (?:audit|report|study)", "tool rgb working"),
     # 20 December 2026 (Phase 406): the phantom-hunt exact certificates.
     (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
      r"(?:bound |certificate )?(?:of |in |for )?dimension (\d+)",

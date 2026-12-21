@@ -15,6 +15,11 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 428: ``tools rgb-working`` reads
+ the supplied rgb_study working folder exactly as stored records -- 112 JSON
+ artifacts, portable rewiring, repaired certificate and document repairs,
+ with timing/benchmark claims refused -- with marks W1-W8 first).
+
 *Last altered 21 December 2026 (Phase 427: ``tools rgb-scripts`` reads
  the supplied rgb_study scripts folder exactly -- exact RGB core, oracle
  and certificate, query variants, sparse index, byte equations, use gate
@@ -5765,6 +5770,71 @@ def _rgb_scripts(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _rgb_working(args) -> int:
+    """The supplied rgb_study working folder, marks W1-W8 first."""
+    from .reasoning import rgb_working as rw
+    report = rw.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    snap = report["folder"]
+    st = report["static"]
+    sv = report["stored"]
+    rwdata = report["rewire"]
+    docs = report["documents"]
+    cert = report["certificate"]
+    counts = sv["counts"]
+    states = cert["fixture_states"]
+    print("the marks, declared before the figures")
+    print(f"  W1-W8  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    print(f"  folder           {snap['files']} files ({snap['json']} JSON, "
+          f"{snap['python']} Python, {snap['markdown']} markdown), "
+          f"{snap['bytes']} bytes, SHA-256 {snap['sha256']} "
+          f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}")
+    print(f"  stored JSON      {sv['verified_json_files']} files in "
+          f"{sv['format_families']} families, {sv['invariant_failure_count']} "
+          f"failures; Step 35 blocks {counts.get('step35_blocks')}, Step 36 "
+          f"methods {counts.get('step36_methods')}, Step 37 rows "
+          f"{counts.get('step37_rows')}, Step 38 rows {counts.get('step38_rows')}, "
+          f"Step 41 stream metrics {counts.get('step41_stream_metrics')}, "
+          f"top-k cases {counts.get('topk_cases')}, comparisons "
+          f"{counts.get('topk_comparisons')}")
+    print(f"  rewire           {rwdata['references']} references in "
+          f"{rwdata['files']} files, {rwdata['unique_paths']} unique paths; "
+          f"{rwdata['resolved_references']} resolved to "
+          f"{rwdata['resolved_unique_paths']} paths, "
+          f"{rwdata['unresolved_references']} absent external to "
+          f"{rwdata['unresolved_unique_paths']} paths")
+    print(f"  certificate      repaired states "
+          f"{states.get('certified_complete')}/"
+          f"{states.get('certified_tie_complete')}/"
+          f"{states.get('exact_exhaustive')}/"
+          f"{states.get('inconclusive')}; "
+          f"non-inconclusive oracle "
+          f"{cert['non_inconclusive_oracle_matches']}/"
+          f"{cert['non_inconclusive_checked']}; supplied still emits 2")
+    print(f"  documents        README {docs['readme_matching']}/"
+          f"{docs['readme_claims']}, Whiteboard "
+          f"{docs['whiteboard_matching']}/{docs['whiteboard_claims']}, "
+          f"{docs['missing_working_count']} missing working refs, "
+          f"{docs['missing_script_count']} missing script refs, script count "
+          f"32 repaired {docs['script_count_defect_repaired']}")
+    print(f"  static files     {len(st['python_files'])} Python scripts, "
+          f"{st['python_lines']} lines, {st['python_float_calls']} float call, "
+          f"{st['python_float_literals']} float literals, "
+          f"{st['python_slash_operators']} slash operators; "
+          f"{len(st['markdown_files'])} markdown files")
+    print("  refusals         timing/RSS/throughput/PIL/image/audio/puzzle/"
+          "replay/benchmark claims; supplied scripts and working Python not run; "
+          "no held check and no Lean verification")
+    print(f"  marks met        {marks['met_count']}/{marks['count']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _cohn_elkies(args) -> int:
     """The phantom-hunt folder's five stored rational certificates, marks first."""
     from .reasoning import cohn_elkies as ce
@@ -10189,6 +10259,15 @@ def _parser() -> argparse.ArgumentParser:
              "with PIL/runtime/external-data claims refused")
     rgb_scripts_line.add_argument("--json", action="store_true")
     rgb_scripts_line.set_defaults(handler=_rgb_scripts)
+
+    rgb_working_line = sub.add_parser(
+        "rgb-working",
+        help="the supplied rgb_study working folder audited exactly as stored "
+             "records: 112 JSON artifacts, portable rewiring, repaired "
+             "certificate and document repairs, with timing/benchmark claims "
+             "refused")
+    rgb_working_line.add_argument("--json", action="store_true")
+    rgb_working_line.set_defaults(handler=_rgb_working)
 
     cohn_line = sub.add_parser(
         "cohn-elkies",
