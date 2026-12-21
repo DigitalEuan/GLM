@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 436: `tool leech round [files|port|lean|report|questions]`
+answers from `reasoning/leech_round.py` -- the supplied leechlean round folder
+`2_LEECHLEAN_STUDY/` audited against the tree, marks R1-R8 first -- with
+English routes; marks R1-R8 in `studies/LEECH_ROUND_STUDY.md`).
 Last altered 21 December 2026 (Phase 435: `tool nowmoment query [what]` answers
 from `reasoning/nowmoment_query.py` -- the supplied V4 Phase 1 query loop read
 over the package's own carriers: the six rows' rule, accumulator states and
@@ -3757,6 +3761,36 @@ def _nowmoment_query(arg: str) -> ToolResult:
                                    "loop": loop, "now": now})
 
 
+def _leech_round(arg: str) -> ToolResult:
+    """``tool leech round [files|port|lean|report|questions]`` -- the round audit.
+
+    Reads the supplied round folder ``2_LEECHLEAN_STUDY/`` as text and JSON
+    only and prints the marks R1-R8 before the figures.
+    """
+    from ..reasoning import leech_round as lr
+    choice = arg.strip().lower()
+    if choice in ("", "all", "study"):
+        topic = ""
+    elif choice in lr.TOPICS:
+        topic = choice
+    else:
+        return ToolResult(
+            False,
+            f"leech round: refused -- '{arg.strip()}' is not one of files, "
+            "port, lean, report, questions",
+            {"usage": "tool leech round "
+                      "[files|port|lean|report|questions]"})
+    report = lr.report()
+    counts = report["marks"]
+    prefix = (f"leech round: marks {counts['met']}/{counts['marks']} met"
+              + (f", missed {', '.join(counts['missed'])}"
+                 if counts["missed"] else ""))
+    body = " ".join(lr.topic_lines(report, topic))
+    figures = dict(report)
+    figures["choice"] = topic or "all"
+    return ToolResult(True, prefix + ". " + body, figures)
+
+
 def _hidden_memory_longer(arg: str) -> ToolResult:
     """``tool hidden memory longer`` -- the longer-walk follow-up, marks first.
 
@@ -6896,6 +6930,17 @@ TOOLS: Tuple[Tool, ...] = (
          _nowmoment_query,
          takes="a carrier (chemistry:Si, hex 0xBB67AE, 24 coordinates), "
                "rows, questions, nonsense, clean or nothing"),
+    # 21 December 2026 (Phase 436): `tool leech round`, the supplied leechlean
+    # round folder `2_LEECHLEAN_STUDY/` audited against the tree, marks first
+    # -- the folder digest, the claimed port, the Lean half, the logs and the
+    # record, the stored report's arithmetic and the 15 questions.
+    Tool("leech round", "reasoning.leech_round",
+         "the supplied leechlean round folder 2_LEECHLEAN_STUDY audited "
+         "against the tree, marks first: the folder digest, the claimed "
+         "port, the Lean half, the logs and record, the stored report's "
+         "arithmetic and the 15 questions and 6 controls", "address", (),
+         "studies/LEECH_ROUND_STUDY.md", _leech_round,
+         takes="files, port, lean, report, questions or nothing"),
     # 20 December 2026 (Phase 414): `tool hidden memory longer`, the hidden-memory
     # benchmark on longer walks and with a second-order register, marks first.
     Tool("hidden memory longer", "reasoning.hidden_memory_longer",
@@ -7449,6 +7494,15 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"six (?:questions|rows))?", "tool nowmoment query"),
     (r"does (?:the )?nowmoment query (?:refuse|reject) (?:a )?nonsense "
      r"string", "tool nowmoment query nonsense"),
+    # 21 December 2026 (Phase 436): the supplied leechlean round folder audit.
+    (r"(?:run |show |read |give me )?(?:the )?leech(?:lean)? round"
+     r"(?: folder)?(?: audit| study)?", "tool leech round"),
+    (r"does (?:the )?leechlean round(?: folder)? (?:hold|stand)",
+     "tool leech round"),
+    (r"is (?:the )?leechlean port (?:in|installed in) (?:the )?tree",
+     "tool leech round port"),
+    (r"(?:what|list|show)(?: are| is)? (?:the )?leechlean round questions",
+     "tool leech round questions"),
     # 20 December 2026 (Phase 414): the hidden-memory longer-walk follow-up.
     (r"(?:run |show |read |give me )?(?:the )?hidden memory longer"
      r"(?: walk)?(?: study| report)?", "tool hidden memory longer"),

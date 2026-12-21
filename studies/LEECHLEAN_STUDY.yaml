@@ -66,6 +66,7 @@ related:
 - LEECH_BRIDGE_STUDY
 - LEECH_DEMO_STUDY
 - LEECH_ENGINE_STUDY
+- LEECH_ROUND_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1

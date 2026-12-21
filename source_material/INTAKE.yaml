@@ -505,27 +505,27 @@ items:
       32D Barnes-Wall and 48D ternary lattices: the deep hole is equidistant at raw 16/16 with separation
       64, the zero-padded carrier fails Barnes-Wall at the coarse resolution, QR(47) is the binary
       [48,24,12] code with Construction A minimum 2, the ternary Pless C(23) [48,24,15] has extremal
-      neighbour N2 minimum 6 and A_48 96, and no supplied lift breaks the tie; and the Phase 1
-      query loop audited over the package''s own carriers: the loop in the item''s order (Z, D,
-      A, C, B) resolves at the first cell holding exactly one of the 142 declared carriers and
-      names the carrier itself with no wrong answer (125 resolved at Z, 17 refused), with the
-      exact NowMoment state; the nonsense control shows the loop reads the carrier, not the
-      wording'
+      neighbour N2 minimum 6 and A_48 96, and no supplied lift breaks the tie; and the Phase 1 query
+      loop audited over the package''s own carriers: the loop in the item''s order (Z, D, A, C, B)
+      resolves at the first cell holding exactly one of the 142 declared carriers and names the carrier
+      itself with no wrong answer (125 resolved at Z, 17 refused), with the exact NowMoment state;
+      the nonsense control shows the loop reads the carrier, not the wording'
     reaches: tool nowmoment ladder prints the rungs, the rows and the rule, and declares its five
       marks before the figures; reasoning/nowmoment_ladder.py behind it; tool nowmoment v4 (network
       and rollback) answers from reasoning/now_v4_parts.py; tool nowmoment escalation prints the Phase
-      2 audit and the exact lattice facts, marks E1-E6 first, from reasoning/nowmoment_escalation.py; tool nowmoment query (rows,
-      questions, nonsense, clean or a carrier such as chemistry:Si or hex 0xBB67AE) answers from
-      reasoning/nowmoment_query.py, marks Q1-Q8 first, with English routes and tools nowmoment-query
+      2 audit and the exact lattice facts, marks E1-E6 first, from reasoning/nowmoment_escalation.py;
+      tool nowmoment query (rows, questions, nonsense, clean or a carrier such as chemistry:Si or
+      hex 0xBB67AE) answers from reasoning/nowmoment_query.py, marks Q1-Q8 first, with English routes
+      and tools nowmoment-query
     shows: 'nowmoment_ladder.audit: the rule own rate is 1 of 6 against the item 6 of 6; tool nowmoment-ladder
       prints 3/5 marks met and misses N3 and N4; NOWMOMENT_V4_PARTS_STUDY holds 6 of 6 marks P1-P6,
       and tool nowmoment v4 prints 6/6 marks with 181/70 emitted and the four-node total TAX strictly
       increasing; nowmoment_escalation.report: marks 3/6 met, missed E3, E4 and E6, the 48D tie distances
-      stay 16/16 and no padded vector is in C(23) or QR(47); nowmoment_query.report: marks 2/8
-      met (Q7, Q8), missed Q1-Q6 -- the item rule gives 1/6 rows, 0 of 6 accumulator states lie
-      in [0,1), 0 of 6 TAX values are reproduced, 0xBB67AE decodes at coset weight 4 with 6 nearest
-      codewords, the six questions resolve 1/6 through the declared map, and 18 of 18 nonsense
-      pairs given a real query carrier trace identically'
+      stay 16/16 and no padded vector is in C(23) or QR(47); nowmoment_query.report: marks 2/8 met
+      (Q7, Q8), missed Q1-Q6 -- the item rule gives 1/6 rows, 0 of 6 accumulator states lie in [0,1),
+      0 of 6 TAX values are reproduced, 0xBB67AE decodes at coset weight 4 with 6 nearest codewords,
+      the six questions resolve 1/6 through the declared map, and 18 of 18 nonsense pairs given a
+      real query carrier trace identically'
   disposition:
     decision: helps
     basis: 'Its own rule yields 1 of 6 where the item claims 6 of 6 (audited 9 December 2026, `NOWMOMENT_V4_STUDY`);
@@ -535,11 +535,11 @@ items:
       2026 (Phase 413, NOWMOMENT_ESCALATION_STUDY): the exact 32D/48D lattices work, while the item
       misidentifies QR(47) as ternary and its stronger-minimum-distance tie-break does not follow
       without a lift map; Phase 1 was audited on 21 December 2026 (Phase 435, NOWMOMENT_QUERY_STUDY):
-      the carrier loop itself works exactly (125 of 142 carriers named themselves at Z with 0
-      wrong), while the six rows do not stand as queries (rule 1/6, accumulator states outside
-      [0,1), TAX column not reproduced, 0xBB67AE ambiguous with six nearest codewords) and the
-      nonsense control shows the loop reads the carrier, not the wording (marks Q1-Q6 missed,
-      Q7 and Q8 met); no Lean verification is claimed.'
+      the carrier loop itself works exactly (125 of 142 carriers named themselves at Z with 0 wrong),
+      while the six rows do not stand as queries (rule 1/6, accumulator states outside [0,1), TAX
+      column not reproduced, 0xBB67AE ambiguous with six nearest codewords) and the nonsense control
+      shows the loop reads the carrier, not the wording (marks Q1-Q6 missed, Q7 and Q8 met); no Lean
+      verification is claimed.'
     date: 21 December 2026
   stage: study_drafted
   studies:
@@ -626,13 +626,13 @@ items:
     note: '21 December 2026 (Phase 435): audited over the package own carriers. The loop in the item
       order (Z, D, A, C, B) works over carriers exactly: on the 142 declared carriers 125 resolve
       at Z naming themselves, 0 wrong, 17 refused; chemistry:Si resolves at Z with its exact NowMoment.
-      The six rows do not stand as queries: the item rule gives 1/6, all six accumulator states
-      lie above 1 outside [0,1), the TAX column is not reproduced from any declared carrier (0 of
-      6; no declared carrier has integer TAX >= 1), 0xBB67AE has coset weight 4 with six nearest
-      codewords, and through the declared question map (the item supplies none) 1 of 6 resolves.
-      The nonsense control is filled: 6 of 6 nonsense strings name no carrier and are refused
-      before the loop, and given a real query carrier 18 of 18 pairs trace identically -- the loop
-      reads the carrier, not the wording. Marks Q1-Q6 missed, Q7 and Q8 met (2 of 8).'
+      The six rows do not stand as queries: the item rule gives 1/6, all six accumulator states lie
+      above 1 outside [0,1), the TAX column is not reproduced from any declared carrier (0 of 6; no
+      declared carrier has integer TAX >= 1), 0xBB67AE has coset weight 4 with six nearest codewords,
+      and through the declared question map (the item supplies none) 1 of 6 resolves. The nonsense
+      control is filled: 6 of 6 nonsense strings name no carrier and are refused before the loop,
+      and given a real query carrier 18 of 18 pairs trace identically -- the loop reads the carrier,
+      not the wording. Marks Q1-Q6 missed, Q7 and Q8 met (2 of 8).'
   - part: the 32D/48D higher-lattice escalation
     status: closed
     studies:
@@ -692,36 +692,35 @@ items:
     verification is claimed and no held check runs.'
   - 'audited 21 December 2026 (Phase 435, NOWMOMENT_QUERY_STUDY): the Phase 1 query loop read over
     the package own carriers. The six rows: the item own rule yields 1/6 (Z 3, D 2, C 1); the six
-    accumulator states share denominator 536870912 = 2**29 and all lie above 1 (0 of 6 in [0,1))
-    with six distinct fractional parts; 0 of 6 TAX integers are reproduced (on the 142 declared
-    carriers 135 have TAX >= 1, only two have an integer TAX, both 0, the largest numerator has
-    67 digits); 0xBB67AE has Hamming weight 16, coset weight 4, six nearest codewords and no unique
-    correction. The loop walks Z, D, A, C, B and resolves at the first cell holding exactly one
-    declared carrier: on the 142 carriers themselves 125 resolve, all at Z, all naming themselves,
-    0 wrong, 17 refused; chemistry:Si resolves at Z with coordinate 0xfdffff, coset weight 1 and
-    tax 714155831670156941469307/1677721600000000. Through the declared question-to-carrier map
-    (the item gives none): silicon resolves at Z naming chemistry:Si; velocity has two named
-    carriers; sqrt(2) and the Taylor-Green field have no carrier; the 0xBB67AE and deep-hole
-    centre carriers are refused with traces Z 0 / D 0 / A 14 / C 0 / B 14 and Z 0 / D 0 / A 14 /
-    C 13 / B 14. Nonsense control: 6 of 6 declared nonsense strings name no carrier and are refused
-    before the loop; given a real question carrier 18 of 18 pairs (six strings x three carriers)
-    trace identically to the real question, and all six resolve at Z as chemistry:Si does. Marks
-    Q1-Q6 missed, Q7 and Q8 met (2 of 8); test_nowmoment_query.py has 11 tests; tool nowmoment
-    query, tools nowmoment-query and four English routes reach it; the supplied item bytes are
-    unchanged; no held check ran and no Lean verification is claimed.'
+    accumulator states share denominator 536870912 = 2**29 and all lie above 1 (0 of 6 in [0,1)) with
+    six distinct fractional parts; 0 of 6 TAX integers are reproduced (on the 142 declared carriers
+    135 have TAX >= 1, only two have an integer TAX, both 0, the largest numerator has 67 digits);
+    0xBB67AE has Hamming weight 16, coset weight 4, six nearest codewords and no unique correction.
+    The loop walks Z, D, A, C, B and resolves at the first cell holding exactly one declared carrier:
+    on the 142 carriers themselves 125 resolve, all at Z, all naming themselves, 0 wrong, 17 refused;
+    chemistry:Si resolves at Z with coordinate 0xfdffff, coset weight 1 and tax 714155831670156941469307/1677721600000000.
+    Through the declared question-to-carrier map (the item gives none): silicon resolves at Z naming
+    chemistry:Si; velocity has two named carriers; sqrt(2) and the Taylor-Green field have no carrier;
+    the 0xBB67AE and deep-hole centre carriers are refused with traces Z 0 / D 0 / A 14 / C 0 / B
+    14 and Z 0 / D 0 / A 14 / C 13 / B 14. Nonsense control: 6 of 6 declared nonsense strings name
+    no carrier and are refused before the loop; given a real question carrier 18 of 18 pairs (six
+    strings x three carriers) trace identically to the real question, and all six resolve at Z as
+    chemistry:Si does. Marks Q1-Q6 missed, Q7 and Q8 met (2 of 8); test_nowmoment_query.py has 11
+    tests; tool nowmoment query, tools nowmoment-query and four English routes reach it; the supplied
+    item bytes are unchanged; no held check ran and no Lean verification is claimed.'
   last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the nowmoment
     query loop" -- nowmoment query answers from reasoning/nowmoment_query.py: marks 2/8 met, missed
     Q1-Q6; the loop names 125 of 142 declared carriers itself at Z with 0 wrong, 0 of 6 states in
     [0,1), 0 of 6 TAX reproduced, 18 of 18 nonsense pairs trace identically, the six questions resolve
     1 of 6'
   next_step: 'Phase 1 query loop closed as audited (21 December 2026, Phase 435, NOWMOMENT_QUERY_STUDY:
-    marks Q7 and Q8 met, Q1-Q6 missed as findings; 11 tests; `tool nowmoment query`). The carrier loop
-    works exactly over carriers (125 of 142 named themselves at Z, 0 wrong); the item six rows do
-    not stand as queries, and the nonsense control shows the loop reads the carrier, not the
-    wording. A wording layer would be a new declared text-to-carrier step with its own control
-    (the item supplies none). All four open parts are now taken; the item stays at study drafted
-    pending any owner decision on a text-to-carrier advance; owner Lean build remains; no Lean
-    verification is claimed; run no held checks.'
+    marks Q7 and Q8 met, Q1-Q6 missed as findings; 11 tests; `tool nowmoment query`). The carrier
+    loop works exactly over carriers (125 of 142 named themselves at Z, 0 wrong); the item six rows
+    do not stand as queries, and the nonsense control shows the loop reads the carrier, not the wording.
+    A wording layer would be a new declared text-to-carrier step with its own control (the item supplies
+    none). All four open parts are now taken; the item stays at study drafted pending any owner decision
+    on a text-to-carrier advance; owner Lean build remains; no Lean verification is claimed; run no
+    held checks.'
 - id: R_Calculus
   path: done/R_Calculus
   kind: code
@@ -4768,8 +4767,10 @@ items:
   - LEECH_ENGINE_STUDY
   - LEECH_DEMO_STUDY
   - LEECH_ABLATION_STUDY
+  - LEECH_ROUND_STUDY
   tests:
   - tests/test_leech_lean.py
+  - tests/test_leech_round.py
   test_results:
   - test: tests/test_leech_lean.py
     result: pass
@@ -4786,6 +4787,11 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 8 passed'
     date: 9 December 2026
     fingerprint: sha256:51ee21392268506d698da0e00c69669ca2d4a23627eab16f2d39753c71ef3f47
+  - test: tests/test_leech_round.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 21 December 2026
+    fingerprint: sha256:a783577fa7b4758aa883480170e3147cacecb696dfaafa223d7d6d283db1b39e
   lean:
   - RequestProject.GLM.IntakeChecks.Derivability
   - RequestProject.GLM.IntakeChecks.LeechLeanCodec
@@ -4795,17 +4801,18 @@ items:
   - RequestProject.GLM.IntakeChecks.SporadicOrderCheck
   lean_check: '9 December 2026: OK'
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "what is the leechlean demo"
+    command: .venv/bin/python src/GLM.py -q "show the leechlean round"
     date: 21 December 2026
-    shows: 'the leechlean demo exact audit answers through tool leech demo: marks 6/6 and study G
-      8/8 met; sample 1686 tokens byte-exact, stitched 1746 ticks, 80361 directed moves, proof journey
-      216 ticks, 8 claims and six perturbations refused, no new application gain claimed'
+    shows: 'the supplied leechlean round folder 2_LEECHLEAN_STUDY audited against the tree: marks
+      R1, R3, R5, R8 met and R2, R4, R6, R7 missed; the claimed port is absent, the Lean half stands,
+      the compile claim contradicts the logs, the 15/15 help cannot be reached, the stored report
+      arithmetic is consistent'
     status: pass
-    output: 'ANSWER  leech demo: marks 6/6 met; study G 8/8 met; folder: 10 files (36459 bytes, digest
-      cdea94f45eb6...2c24), 4 Python/4 text/2 Lean, all parse, no cache, 0 Python /home/z, 1 old /home/z
-      path in demo_output; sample: 1686 tokens, all in Leech, byte-exact, energy 42200; correction:
-      kw:theorem type 2, 1670/1686 = 835/843 prints 99.1%; stitching: 1746 ticks (1053 structural),
-      1741 context, 0 part-kn'
+    output: 'ANSWER  leech round: marks 4/8 met, missed R2, R4, R6, R7. folder: 25 files, 646404 bytes,
+      digest ff8f24f24e27...; 7 py, 6 lean, 3 md, 2 log, 2 txt, 2 yaml, 1 json, 1 patch, 1 webloc;
+      unchanged after report (True) claimed port: 0 same, 2 different, 6 absent of 8 paths; tree leech_lean.py
+      is 403 lines against the supplied 916; tool leechlean present (False), routes 0, evaluation
+      cases 0, provisiona'
   evidence:
   - 'repaired 9 December 2026, the import the record named: `2_LEECHLEAN_STUDY/LeechLeanCodec.lean`
     line 49 imported `RequestProject.GLM.IntakeChecks.LechLeanGolay`, which is not a module of this
@@ -4900,27 +4907,47 @@ items:
     = 835/843 prints 99.1%; 8 claims and six perturbations refused; no new application gain claimed;
     tool leech demo (eight topics/routes), tools leech-demo and 8 focused tests; folder demo/ moves
     from named to taken; item stays lean_written.'
-  last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the leechlean
-    demo" -- the leechlean demo exact audit answers through tool leech demo: marks 6/6 and study G
-    8/8 met; sample 1686 tokens byte-exact, stitched 1746 ticks, 80361 directed moves, proof journey
-    216 ticks, 8 claims and six perturbations refused, no new application gain claimed'
-  next_step: 'Phase 433 (21 December 2026) took folder `demo/` in `LEECH_DEMO_STUDY.md`: the 10 files
-    (4 Python, 4 stored outputs, 2 Lean; 36,459 bytes; SHA-256 cdea94f4...2c24) are read in full and
-    the finite demo claims re-derived exactly; marks M1-M6 and G1-G8 met 8/8; the sample file equals
-    the current `Golay/Code.lean` with 1,686 tokens, all on the Leech lattice, byte-exact round trip,
-    energy 42,200 and path squared 450,896; the stitched file is exactly the rename plus corollary
-    with 1,746 ticks (1,053 structural), re-derived 1,741 context-verified, 0 part-known, 5 new, 1,736
-    known joins and 9 new, four new parts and byte-exact projection; the directed move repertoire
-    has 80,361 moves over 1,487,183 ticks, top six match, and the proof journey has 216 ticks, net
-    squared 368 and tortuosity 154.1; `kw:theorem` is class type 2 and 1,670/1,686 = 835/843 prints
-    99.1%; the random shuffle, correction run, class-pairing sample, sampled query, move models, corpus
-    medians and old 442-file snapshot are refused, eight claims and six perturbations in all; no new
-    application gain is claimed; `tool leech demo` with seven topic routes, `tools leech-demo` and
-    8 focused tests put the result on the path. Folder `demo/` moves from named to taken. Remaining
-    from this item: `2_LEECHLEAN_STUDY/` needs the owner-side Lean build (run `scripts/rebuild_lean.sh`,
-    then `confirm-build leechlean`) to reach *Lean verified*; any application gain needs a pre-registered
-    use test against the current tree and a plain-text baseline. No held check ran, no stored measurement
-    was retaken and no Lean verification is claimed.'
+  - '21 December 2026 (Phase 436): `LEECH_ROUND_STUDY.md` audits the supplied round folder `2_LEECHLEAN_STUDY/`
+    against the tree (25 files, 646,404 bytes, digest ff8f24f24e27a6a016f7a6602eebeede22b3f0646db919c00284e7d81243784b);
+    marks R1, R3, R5 and R8 met and R2, R4, R6, R7 missed. The round''s claimed port is not in the
+    tree: the tree''s `reasoning/leech_lean.py` is the 403-line part-address book of Phase 354 (the
+    supplied port is 916 lines), `leech_lean_tools.py`, `leech_lean_study.py`, the data core `_data/leech_lean_core.json.gz`
+    and the four test files are absent, `tool leechlean` has no entry and 0 English routes, `evaluation/cases.py`
+    and `wheels/_data/provisional.json` mention leechlean 0 times, and the tree holds 438 Lean files
+    against the round''s 442. The Lean half stands: six files, five byte-identical and `LeechLeanCodec.lean`
+    differing only by the repaired import (`LechLeanGolay` -> `LeechLeanGolay`), all six in `AxiomAuditAll.lean`,
+    98 declarations with 0 code `sorry`, `admit`, custom `axiom` or `native_decide`. The round''s
+    compile claim contradicts its own logs (`EXIT 137`, `ABORT`), its study records I2 pending, its
+    record stays at stage `tested` with 3 gaps and `intake_check_final.txt` ends `45 records; 53 error(s),
+    8 note(s): FAILED`, and its reported 15 of 15 help cannot be reached: all 15 questions (12 distinct
+    commands) and 6 controls are refused on the current surface (0 of 15 answered, 5 of 6 held, the
+    corrupted control not flagged). The stored report is arithmetically consistent (15/15 right, 0
+    wrong, baseline 0/15, 6 controls, 42.5% and 51.6%, margin 91 per-mille). Supplied Python files
+    are read statically: 6 of 7 have 0 float sites, the item battery imports numpy, two library files
+    import random. Folder `2_LEECHLEAN_STUDY/` moves from named to taken; item stays at lean_written;
+    `tool leech round`, `tools leech-round` and 10 focused tests pass; no held check ran, no stored
+    measurement was retaken and no Lean verification is claimed.'
+  last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the leechlean
+    round" -- the supplied leechlean round folder 2_LEECHLEAN_STUDY audited against the tree: marks
+    R1, R3, R5, R8 met and R2, R4, R6, R7 missed; the claimed port is absent, the Lean half stands,
+    the compile claim contradicts the logs, the 15/15 help cannot be reached, the stored report arithmetic
+    is consistent'
+  next_step: 'Phase 436 (21 December 2026) audited the supplied leechlean round folder `2_LEECHLEAN_STUDY/`
+    against the tree in `LEECH_ROUND_STUDY.md`: marks R1, R3, R5 and R8 met and R2, R4, R6, R7 missed
+    (4 of 8); the folder holds 25 files and 646,404 bytes at digest ff8f24f2...784b; the round''s
+    claimed port is not in the tree (tree `leech_lean.py` 403 lines against the supplied 916; tools,
+    study, data core and four test files absent; no `tool leechlean`, routes, evaluation cases or
+    provisional entry; 438 tree Lean files against the round''s 442); the Lean half stands (six files,
+    five byte-identical, codec repaired import, 98 declarations, 0 code sorry, admit, custom axiom
+    or native_decide); the compile claim contradicts the logs (EXIT 137, ABORT), the gate did not
+    close (stage tested, 3 gaps, 45 records; 53 error(s) FAILED), and the reported 15 of 15 help cannot
+    be reached (all 15 questions and 6 controls refused, 0 of 15 answered, 5 of 6 held); the stored
+    report is arithmetically consistent (15/15, 0 wrong, baseline 0/15, 6 controls, 42.5% and 51.6%,
+    margin 91 per-mille); supplied Python static exactness 6 of 7 exact (numpy battery); folder `2_LEECHLEAN_STUDY/`
+    moves from named to taken; item stays at lean_written. Remaining from this item: the owner-side
+    Lean build (scripts/rebuild_lean.sh, then confirm-build leechlean); if the port is wanted it is
+    a fresh declared round; do not cite the round''s 15 of 15 or its compile claim as a result. No
+    held check ran, no stored measurement was retaken and no Lean verification is claimed.'
 - id: squares_in_squares
   path: done/squares_in_squares
   kind: code

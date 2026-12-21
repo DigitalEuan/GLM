@@ -4,9 +4,9 @@
 
 **Question.** Does the supplied folder `source_material/ToDo/leechlean/2_LEECHLEAN_STUDY` stand as a closed round that installed the leechlean port, its tests, its Lean compile and its `tool leechlean` surface in the tree, and can its audit be made reachable to the GLM?
 
-**Verdict.** To be measured under marks R1–R8.
+**Verdict.** No — the supplied round folder does not stand as a closed round: marks R1, R3, R5 and R8 are met and R2, R4, R6 and R7 miss (4 of 8). Its claimed port is not in the tree, its compile claim contradicts its own logs (`EXIT 137` and `ABORT`), its 15 of 15 help cannot be reached (all 15 questions and 6 controls are refused), and its gate did not close (stage `tested`, 3 gaps, 53 errors). What stands is its six Lean files, five byte-identical and the codec with the repaired import, and the stored report's consistent integer arithmetic.
 
-**Deciding figure.** To be measured under marks R1–R8.
+**Deciding figure.** 4 of 8 marks R1–R8 met (R1, R3, R5, R8; R2, R4, R6, R7 missed): 25 files and 646,404 bytes at digest `ff8f24f2...784b`; 0 of 8 claimed port paths same in the tree (2 different, 6 absent); 6 of 6 Lean files in the tree and in `AxiomAuditAll.lean` with 98 declarations and 0 code `sorry`, `admit`, custom `axiom` or `native_decide`; 0 of 15 questions answered and 6 of 6 controls refused on the current surface; stored report 15/15 right, 0 wrong, baseline 0/15 and 6 controls, with 42.5% and 51.6% and a margin of 91 per-mille consistent.
 
 **Recomputed by.** `glm_universal.reasoning.leech_round.report`
 
@@ -30,7 +30,7 @@ This round reads that claim against the current tree, exactly and without runnin
 
 **The round's claims, as written in the folder:**
 
-* **The port is installed.** `SUMMARY.md` says the port is "installed at absorption": `reasoning/leech_lean.py`, `reasoning/leech_lean_tools.py`, `reasoning/leech_lean_study.py`, a `Tool("leechlean", …)` entry with English routes, five tool-kind cases in `evaluation/cases.py`, and a `wheels/_data/provisional.json` entry. The supplied `leechlean_round_final.patch` shows 36 `diff --git` sections, 13 new files, and a data core (`_data/leech_lean_core.json.gz`) declared binary with no content in the patch.
+* **The port is installed.** `SUMMARY.md` says the port is "installed at absorption": `reasoning/leech_lean.py`, `reasoning/leech_lean_tools.py`, `reasoning/leech_lean_study.py`, a `Tool("leechlean", …)` entry with English routes, five tool-kind cases in `evaluation/cases.py`, and a `wheels/_data/provisional.json` entry. The supplied `leechlean_round_final.patch` shows 37 `diff --git` sections, 13 new files, and a data core (`_data/leech_lean_core.json.gz`) declared binary with no content in the patch.
 * **The measured help.** `leechlean_report.json` records 15 of 15 questions right, 0 wrong, 0 of 15 baseline right, 6 of 6 controls refused or flagged, and a 30-file leave-one-file-out sample with the move model at `51.6%` against the part model at `42.5%` (margin `91` per-mille points, `all_checks_hold: true`). Its `LEECHLEAN_STUDY.md` carries marks I1 met, I2 pending one step, I3 met, I4 pending.
 * **The Lean compile.** `SUMMARY.md` item 1 says the round "compiled both new Lean check files standalone"; the same file's item 3 says the codec's standalone compile "OOM'd in the 4 GB sandbox" and is "the one open Lean step". The folder's logs read `EXIT 137` (`leechlean_codec_compile.log`) and `ABORT: the standalone Lean compile has not recorded its pass` (`leechlean_complete.log`).
 * **The gate chain.** `SUMMARY.md` says "the gate chain (`retest` → `advance lean_written` → `accept` → `absorb-ahead`) did not run to completion in this session"; `intake_record_final.txt` records `stage: tested` with 3 gaps, and `intake_check_final.txt` ends `45 records; 53 error(s), 8 note(s): FAILED`.
@@ -54,14 +54,14 @@ This round reads that claim against the current tree, exactly and without runnin
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **R1** | the folder and its classification | the folder holds 25 files and 646,404 bytes, the digest of §4.1 is the recorded one, and the digest is the same before and after the report | pending |
-| **R2** | the claimed port stands in the tree | `reasoning/leech_lean.py` is the supplied 916-line port (not a different file), `leech_lean_tools.py`, `leech_lean_study.py`, the data core and the four test files are present, `tool leechlean` and its English routes exist, and `provisional.json` and `evaluation/cases.py` name leechlean | pending |
-| **R3** | the Lean half stands in the tree | the six supplied Lean files are in `src/lean/RequestProject/GLM/IntakeChecks/`, five byte-identical and the codec differing only by the repaired import; all six are named in `AxiomAuditAll.lean`; the code of every supplied file has 0 `sorry`, 0 `admit`, 0 custom `axiom` and 0 `native_decide` | pending |
-| **R4** | the Lean compile claim agrees with the logs and the record | the codec compile log records a pass, the complete log does not abort, and the round's summary and study agree that both files compiled clean | pending |
-| **R5** | the stored report is internally consistent | the stored grades, baseline, controls, counts and percentages agree by exact integer arithmetic with the report's own counts, checks and deciding figure | pending |
-| **R6** | the reported help is reached through the current surface | all 15 supplied questions are answered right through `tool leechlean` and the flagged control is flagged instead of refused | pending |
-| **R7** | the round closed its own intake gate | the final record is past `tested` with no gap and the final intake check passes (no error) | pending |
-| **R8** | reachability, exactness and integrity | `reasoning/leech_round.py`, `tool leech round [files\|port\|lean\|report\|questions]`, four English routes, `tools leech-round`, focused tests; the new module has 0 float sites; the supplied folder's bytes are unchanged; no held check ran, no stored measurement was retaken and no Lean verification is claimed; the register row in `LEECHLEAN_STUDY.md` moves `2_LEECHLEAN_STUDY/` from `named` | pending |
+| **R1** | the folder and its classification | the folder holds 25 files and 646,404 bytes, the digest of §4.1 is the recorded one, and the digest is the same before and after the report | met |
+| **R2** | the claimed port stands in the tree | `reasoning/leech_lean.py` is the supplied 916-line port (not a different file), `leech_lean_tools.py`, `leech_lean_study.py`, the data core and the four test files are present, `tool leechlean` and its English routes exist, and `provisional.json` and `evaluation/cases.py` name leechlean | missed |
+| **R3** | the Lean half stands in the tree | the six supplied Lean files are in `src/lean/RequestProject/GLM/IntakeChecks/`, five byte-identical and the codec differing only by the repaired import; all six are named in `AxiomAuditAll.lean`; the code of every supplied file has 0 `sorry`, 0 `admit`, 0 custom `axiom` and 0 `native_decide` | met |
+| **R4** | the Lean compile claim agrees with the logs and the record | the codec compile log records a pass, the complete log does not abort, and the round's summary and study agree that both files compiled clean | missed |
+| **R5** | the stored report is internally consistent | the stored grades, baseline, controls, counts and percentages agree by exact integer arithmetic with the report's own counts, checks and deciding figure | met |
+| **R6** | the reported help is reached through the current surface | all 15 supplied questions are answered right through `tool leechlean` and the flagged control is flagged instead of refused | missed |
+| **R7** | the round closed its own intake gate | the final record is past `tested` with no gap and the final intake check passes (no error) | missed |
+| **R8** | reachability, exactness and integrity | `reasoning/leech_round.py`, `tool leech round [files\|port\|lean\|report\|questions]`, four English routes, `tools leech-round`, focused tests; the new module has 0 float sites; the supplied folder's bytes are unchanged; no held check ran, no stored measurement was retaken and no Lean verification is claimed; the register row in `LEECHLEAN_STUDY.md` moves `2_LEECHLEAN_STUDY/` from `named` | met |
 
 A missed mark is the finding, not a fault of the line. A missed mark in R2, R4, R6 or R7 reports the supplied round, not this round's own work.
 
@@ -149,3 +149,73 @@ No Lean file is written or changed this round. The six supplied Lean files are r
 * `studies/LEECHLEAN_STUDY.md` — the register row for `2_LEECHLEAN_STUDY/` and the dated note.
 * `source_material/INTAKE.yaml` — the `leechlean` record: the study, the test and the next step.
 * `STATUS.md`, `WORK.yaml`, `WHITEBOARD.md` — the round's record.
+
+## 8. The result
+
+Measured 21 December 2026 by `glm_universal.reasoning.leech_round.report`: **4 of 8 marks met** (R1, R3, R5, R8); R2, R4, R6 and R7 miss, and each miss is a finding about the supplied round, not about this audit. The folder's bytes are unchanged (25 files, 646,404 bytes, digest `ff8f24f24e27a6a016f7a6602eebeede22b3f0646db919c00284e7d81243784b`).
+
+### 8.1 The folder and its classification (R1)
+
+The folder holds **25 files in 646,404 bytes**: 7 Python, 6 Lean, 3 markdown, 2 YAML, 2 text, 2 logs, 1 JSON, 1 patch and 1 `.webloc`. The digest of §4.1 is `ff8f24f2…784b` before and after the report, and the tree's digest and file count are unchanged. R1 is met.
+
+### 8.2 The claimed port in the tree (R2)
+
+| supplied | tree path | supplied | tree | status |
+|---|---|---|---|---|
+| `leech_lean.py` | `reasoning/leech_lean.py` | 916 lines, 34,838 bytes | 403 lines, 14,552 bytes | different |
+| `leech_lean_tools.py` | `reasoning/leech_lean_tools.py` | 443 lines | — | absent |
+| `leech_lean_study.py` | `reasoning/leech_lean_study.py` | 347 lines | — | absent |
+| (not in folder; named in patch) | `reasoning/_data/leech_lean_core.json.gz` | — | — | absent |
+| `test_leech_lean.py` | `tests/test_leech_lean.py` | 218 lines | 116 lines | different |
+| `test_leech_lean_tools.py` | `tests/test_leech_lean_tools.py` | 170 lines | — | absent |
+| `test_leech_lean_study.py` | `tests/test_leech_lean_study.py` | 75 lines | — | absent |
+| `test_leechlean_in_glm.py` | `tests/test_leechlean_in_glm.py` | 332 lines | — | absent |
+
+**0 of 8** claimed paths are the same in the tree, 2 are different and 6 are absent. The tree's `reasoning/leech_lean.py` is the Phase 354 part-address book (its first line names the part address book), not the supplied 916-line engine adapter; the tree's `tests/test_leech_lean.py` is the 8-test Lean audit of 9 December 2026, not the supplied 218-line port test. `tool_named("leechlean")` is `None`, no English route targets `tool leechlean` (0), `evaluation/cases.py` mentions `leechlean` 0 times, and `wheels/_data/provisional.json` mentions it 0 times. The supplied patch has 37 `diff --git` sections, 13 new files and 2 binary files (the data core has no content in the patch). The tree holds **438** `.lean` files, not the round's 442. R2 misses.
+
+### 8.3 The Lean half in the tree (R3)
+
+All six supplied Lean files are in `src/lean/RequestProject/GLM/IntakeChecks/`: `LeechLeanGolay.lean` (217 lines, 20 declarations), `Derivability.lean` (70, 6), `NextTerm.lean` (153, 11), `RuleThirtyBits.lean` (80, 9) and `SporadicOrderCheck.lean` (83, 30) are **byte-identical**; `LeechLeanCodec.lean` (831 lines, 22 declarations) is **different** only by the documented import repair: the supplied file imports `RequestProject.GLM.IntakeChecks.LechLeanGolay` (missing an `e`), and the tree's imports `RequestProject.GLM.IntakeChecks.LeechLeanGolay` with a three-line comment. `AxiomAuditAll.lean` names all six modules (6/6). On the stripped code the six files give **98 declarations**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`** and **0 `native_decide`**; the unstripped text has 2 `sorry` hits and 6 `native_decide` hits, all inside the comments that say there are none. R3 is met.
+
+### 8.4 The compile claim against the logs and the record (R4)
+
+The round's own evidence contradicts its claim. `SUMMARY.md` item 1 says the round "compiled both new Lean check files standalone"; item 3 of the same file says the codec's standalone compile "OOM'd in the 4 GB sandbox" and is "the one open Lean step". The folder's logs read `EXIT 137` (`leechlean_codec_compile.log`) and `ABORT: the standalone Lean compile has not recorded its pass` (`leechlean_complete.log`). The study records **I2 pending one step** and **I4** pending, with I1 and I3 met. R4 misses.
+
+### 8.5 The stored report's arithmetic (R5)
+
+`leechlean_report.json` is internally consistent by exact integer arithmetic: 15 of 15 grades `right`, 0 `wrong`, 15 of 15 baseline `refused` (0 right), 6 controls (5 `refused` and `n5_corrupted_as_clean` `flagged`); `(36442 × 1000) // 85603 = 425` → `42.5%`; `(42575 × 1000) // 82419 = 516` → `51.6%`; margin `516 − 425 = 91` per-mille points, matching the stored strings; all five stored checks match the numbers, and the deciding figure carries all seven declared fragments. This says the stored record is consistent, **not** that its 15 of 15 was recomputed: the module that measured it is not in the tree (R2). R5 is met.
+
+### 8.6 The 15 questions and 6 controls on the current surface (R6)
+
+The supplied study's 15 question strings (12 distinct commands: q1 = q4, q8 = q9 = q15) and 6 control strings are read from `leech_lean_study.py`. Sent through `runtime.toolbox.run_tool` on the current tree: **0 of 15 answered, 15 refused** (`refused: no tool named 'leechlean …'`); **6 of 6 controls refused**, 0 flagged, **5 of 6 controls held** under the declared rule, and the corrupted-as-clean control `n5` expected `flagged` but got `refused`, so it is not held. The reported 15 of 15 cannot be reached, let alone reproduced. R6 misses.
+
+### 8.7 The round's own gate (R7)
+
+`intake_record_final.txt` records `stage: tested` with **3 gaps** (no recorded result for each of the three staged tests), and its next step is to finish the codec compile and run `complete_leechlean_intake`; `intake_check_final.txt` ends `45 records; 53 error(s), 8 note(s): FAILED`. `SUMMARY.md` says the gate chain did not run to completion in the session. R7 misses.
+
+### 8.8 The supplied Python, statically
+
+Six of the seven supplied Python files have no float site and no certain float division (`module_float_sites == {}`, 0 divisions): the three port modules and the three staged tests. The item battery `test_leechlean_in_glm.py` has float sites (it imports `numpy`). Two supplied library files import `random` (`leech_lean.py` inside a function, `leech_lean_study.py` at the top). No supplied module is imported or executed by this round.
+
+### 8.9 Reachability and integrity (R8)
+
+`tool leech round [files|port|lean|report|questions]` prints the marks first; `tools leech-round [what] [--json]` answers in text and JSON; four English routes reach the tool; the answer is read through `src/GLM.py -q "show the leechlean round"`; `tests/test_leech_round.py` has 10 tests and passes; the new module has `module_float_sites == {}` and `module_certain_float_divisions == ()`; the supplied folder is unchanged; the register row in `LEECHLEAN_STUDY.md` moves `2_LEECHLEAN_STUDY/` from `named` to `taken`; the item stays at *Lean written*; no held check ran, no stored measurement was retaken and no Lean verification is claimed. R8 is met.
+
+### 8.10 What this means for the GLM
+
+What stands from the supplied round: **its six Lean files** are in the tree and audited (five byte-identical, the codec with the repaired import, 98 declarations, 0 code hole or axiom substitute), and **its stored report is arithmetically consistent** (15/15, baseline 0/15, six controls, 42.5% against 51.6%, margin 91 per-mille). What does not stand: the claimed port is not installed (the tree's `leech_lean.py` is the earlier part-address book, and the port modules, data core, tests, `tool leechlean`, routes, evaluation cases and provisional entry are absent), the compile claim contradicts its own logs (`EXIT 137`, `ABORT`), the reported 15 of 15 help cannot be reached (0 of 15 answered, 6 of 6 controls refused), and the round did not close its gate (`tested`, 3 gaps, 53 errors).
+
+**Next development tasks.**
+
+1. Do not cite the round's 15 of 15 or its compile claim as a result: the study records R2, R4, R6 and R7 missed, and the item stays at *Lean written*.
+2. If the port is wanted, it is a fresh declared round: install the three modules, the data core, the four test files, `tool leechlean` with routes and the evaluation cases as its own work, with the supplied port's `random` imports and the standalone compile of `LeechLeanCodec.lean` settled in that round.
+3. The owner-side build is still open: `scripts/rebuild_lean.sh` and `intake confirm-build leechlean`; no Lean verification is claimed here. The tree's own part lexer and address book stay reached through `tool lean parts`.
+4. Reuse this audit's reading of the folder: `tool leech round port` says whether the claimed port stands, `tool leech round lean` reads the Lean half, and `tool leech round questions` lists the supplied questions' state.
+
+### 8.11 Deviations and notes
+
+* The supplied folder's patch count is 37 `diff --git` sections (the §1 text first wrote 36); the count is measured and corrected here.
+* A control is held when its outcome matches its declared expectation; `n5_corrupted_as_clean` expects `flagged` and is therefore not held under refusal.
+* The supplied folder's own study marks are parsed from `LEECHLEAN_STUDY.yaml` (`met: I1, I3`); the mark rows of §3 are this round's R1–R8.
+* No supplied file is edited; `source_material/INTAKE.yaml` is the only file changed under `source_material/`.
+* `studies/LEECH_ROUND_STUDY.yaml` is regenerated by `glm_universal.corpus.study_manifest --sync` after this section is written.

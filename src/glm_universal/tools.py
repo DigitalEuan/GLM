@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 436: ``tools leech-round [what]``
+ answers the supplied leechlean round folder ``2_LEECHLEAN_STUDY/`` audited
+ against the tree -- folder, port, Lean half, logs and record, stored report
+ and questions -- with marks R1-R8 first, in text and JSON).
 *Last altered 21 December 2026 (Phase 435: ``tools nowmoment-query [what]``
  answers the supplied V4 Phase 1 query loop over the package's own carriers --
  the six rows, the loop in the item's order and the nonsense control -- with
@@ -5193,6 +5197,42 @@ def _nowmoment_escalation(args) -> int:
         print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
     print()
     for line in esc.summary_lines(report):
+        print(f"  {line}")
+    print(f"  marks met            {counts['met']}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+def _leech_round(args) -> int:
+    """The supplied leechlean round folder audited against the tree."""
+    from .reasoning import leech_round as lr
+    raw = getattr(args, "what", "")
+    what = " ".join(raw) if isinstance(raw, list) else (raw or "")
+    low = what.strip().lower()
+    if low in ("", "all", "study"):
+        topic = ""
+    elif low in lr.TOPICS:
+        topic = low
+    else:
+        print(f"leech round: refused -- {what.strip()!r} is not one of "
+              "files, port, lean, report, questions")
+        return 1
+    report = lr.report()
+    got = lr.marks(report)
+    counts = report["marks"]
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement,
+                                            "held": held}
+                                     for name, statement, held in got},
+                          "figures": report}, indent=1, sort_keys=True,
+                         default=str))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    for line in lr.topic_lines(report, topic):
         print(f"  {line}")
     print(f"  marks met            {counts['met']}/{counts['marks']}, "
           f"missed: {', '.join(counts['missed'])}")
@@ -10625,6 +10665,17 @@ def _parser() -> argparse.ArgumentParser:
                                  "questions, nonsense, clean) or nothing")
     query_line.add_argument("--json", action="store_true")
     query_line.set_defaults(handler=_nowmoment_query)
+
+    round_line = sub.add_parser(
+        "leech-round",
+        help="the supplied leechlean round folder 2_LEECHLEAN_STUDY audited "
+             "against the tree: folder, port, Lean half, logs and record, "
+             "stored report and questions, marks R1-R8 first")
+    round_line.add_argument("what", nargs="*", default=[],
+                            help="a topic (files, port, lean, report, "
+                                 "questions) or nothing")
+    round_line.add_argument("--json", action="store_true")
+    round_line.set_defaults(handler=_leech_round)
 
     longer_line = sub.add_parser(
         "hidden-memory-longer",
