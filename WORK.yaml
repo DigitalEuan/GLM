@@ -39,6 +39,7 @@
 # measured, 8 of 8 marks met; window measured, named open questions and
 # outside-head evidence in `DIALOGUE_REST_STUDY.md`).
 #
+# Last altered 21 December 2026 (Phase 440: owner policy D-024 logged; Task 1 paused; `SCORED_SETS_TWO_STUDY.md` pre-registers Task 2 under marks T1-T8: re-take the three scored sets on the current tree, keep the iron 55.84 catch test, fix the remaining fragment mismatches, align the 51 contract refusal reasons).
 # Last altered 21 December 2026 (Phase 439: `DERIVED_COUNT_TWO_STUDY.md` pre-registers and measures Task 1 part 2 under marks H1-H8 8 of 8: derived 19 of 23 -> 29 of 33 (87.87%), rule 21 of 21, reach unchanged, four non-derived rows explained in `DERIVED_COUNT_STUDY.md` §9).
 # Last altered 21 December 2026 (Phase 438: owner decisions D-017 to D-023 recorded; the three VNA traces and the audio file are brought into `source_material/ToDo/`; `DERIVED_COUNT_STUDY.md` pre-registered and measured Task 1 part 1, growing the derived count honestly under marks G1-G8: derived 10 of 14 -> 19 of 23 (82.60%), rule 17 of 17, reach unchanged).
 # Last altered 21 December 2026 (Phase 437: `DIMENSIONS_REQUEST_STUDY.md` read the last named folder `RequestProject/` of `dimensions_aristotle` against the tree; marks R1, R3, R4, R5, R7 and R8 plus R2 and R6 met 8/8; 4 of 8 headline results already proved in the tree, 4 new; folder moves from named to taken; the plan review is in §8.10).
@@ -1750,20 +1751,24 @@ last_altered: 20 December 2026  # Phase 403: confidence at rate 3/5; named subst
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: machine-reading
-  phase: 439
-  focus: "Task 1 part 2 of the owner's development queue, grow the derived count honestly: declare the rule, values and marks H1-H8 before code in `DERIVED_COUNT_TWO_STUDY.md`; list the typed derivation planner's six solvable tasks (`task-S1` to `task-S6`, records already under the derive rule) in `faculty_ledger`, declare four new fresh-interpreter records for the symbolic school forms the question path already answers with a `derive` plan (like terms `3`, quadratic roots `5`, derivative `15`, indefinite integral `2`), keep reach unchanged, and record the explanation of the four non-derived rows in `DERIVED_COUNT_STUDY.md` §9."
-  next_action: "Phase 439 measured Task 1 part 2: marks H1-H8 met 8/8, the ledger rises from derived 19 of 23 (82.60%) to derived 29 of 33 (87.87%) with 29 derived rows (two measured, 21 `derive_rule` records, six planner task records), rule 21 of 21 and planner tasks 6 derived / 24 held / 0 refused of 30, reach unchanged, and the four non-derived rows explained in `DERIVED_COUNT_STUDY.md` §9 with no class changed. Continue Task 1 in later small parts (the arithmetic, gcd-lcm, prime and conversion answers, further stack outputs); then Task 2 (fix scored-set failures and align refusal reasons: contract 12 of 51 refusal reasons, adversarial 56 of 67 safe with 8 of 42 expected answers refused and 3 wrong; re-take the scored sets on the current tree, leave the iron answer alone, fix fragment mismatches, name the real missing precondition) and Task 3 (widen reasoning reach with new question classes and paraphrases, report derived vs recalled). Parked: formula_wheel Priority 2 waits on the recorded VNA files; rgb_study waits on the recorded audio and puzzle rows and the RGB caveat; HISTORY_RECORDED_NOW_V4_STUDY wording layer is a later-stage investigation; cent_compiler_v12/tests is left aside; the iron 55.84 answer as a known catch test; holds stay: ubp_system_kb, ubp_lang_kb_combined_v4, the owner Lean build and the standing checks."
+  phase: 440
+  focus: "Task 2 of the owner's development queue, in small focused batches (Task 1 paused at derived 29 of 33, rule 21 of 21): declare the rule and marks T1-T8 before code in `SCORED_SETS_TWO_STUDY.md`; re-take the three scored sets on the current tree; keep iron's `55.84` against the declared `55.845` as the intentional catch test; fix the remaining fragment mismatches on the scored sets; and align the 51 contract-set refusal reasons so every refusal names the real missing precondition, with confident-wrong 0 apart from the named iron catch test."
+  next_action: "Phase 440 pre-registers Task 2 under marks T1-T8 and takes the fresh baseline; after the measurement the stored report carries 21 December 2026, the remaining fragment mismatches are fixed and the contract refusal calibration reads 51/51. Task 3 (widen reasoning reach with new question classes and paraphrases, report derived vs recalled) stays queued; Task 1 later parts wait. Parked: formula_wheel Priority 2, rgb_study wiring, HISTORY_RECORDED_NOW_V4_STUDY wording layer, cent_compiler_v12/tests left aside, the iron 55.84 answer as a known catch test; holds stay: ubp_system_kb, ubp_lang_kb_combined_v4, the owner Lean build and the standing checks."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
-    - studies/DERIVED_COUNT_TWO_STUDY.md
-    - studies/DERIVED_COUNT_STUDY.md
-    - src/glm_universal/reasoning/derive_rule.py
-    - src/glm_universal/reasoning/blockers.py
-    - src/glm_universal/tests/test_derive_rule.py
-    - src/glm_universal/tests/test_derive_dashboard.py
-    - src/glm_universal/tests/README.md
+    - studies/SCORED_SETS_TWO_STUDY.md
+    - studies/ANSWER_DASHBOARD_STUDY.md
+    - src/glm_universal/evaluation/scored_sets.py
+    - src/glm_universal/runtime/semantic_plan.py
+    - src/glm_universal/reasoning/column_extremum.py
+    - src/glm_universal/reasoning/answer_dashboard.py
+    - src/glm_universal/tests/test_scored_sets.py
+    - src/glm_universal/tests/test_answer_dashboard.py
+    - src/glm_universal/tests/test_column_extremum.py
+    - src/glm_universal/evaluation/README.md
+    - src/glm_universal/_derived/scored_sets_report.json
   checks:
     - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_derive_rule.py src/glm_universal/tests/test_derive_dashboard.py src/glm_universal/tests/test_blockers.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
@@ -1888,6 +1893,11 @@ decisions:
     row: release-checks
     decision: "`ubp_system_kb`, `ubp_lang_kb_combined_v4`, the owner-side Lean build and the standing checks remain on hold; do not work on them."
     why: "The owner restated the holds on 21 December 2026."
+  - id: D-024
+    date: 21 December 2026
+    row: machine-reading
+    decision: "Recall vs. derivation policy: recall is fine and expected for irreducible facts, constants, definitions, and external media/data sources (e.g. `.wav`, `.png`/`.jpg`, `.csv`). The goal is not to erase the fixed recall baseline, but to derive when the GLM can calculate or compose without internet or user-supplied inputs, recall when a value is genuinely stored or source-bound, and refuse cleanly with the exact missing precondition when neither applies."
+    why: "The owner's policy note of 21 December 2026, logged while pausing Task 1 and moving to Task 2."
 
 open_questions:
   - id: Q-001
