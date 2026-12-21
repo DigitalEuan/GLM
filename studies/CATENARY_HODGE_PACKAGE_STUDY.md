@@ -338,7 +338,7 @@ it at all. Neither is a reading, and the census counts both.
 
 | folder | what it holds | verdict |
 |---|---|---|
-| `01/` | 39 files: 21 Python, 7 JSON, 6 PNG | named |
+| `01/` | 39 files: 21 Python, 7 JSON, 6 PNG | taken |
 | `02/` | 11 files: 4 Python, 3 markdown, 3 JSON | taken |
 | `hodge/` | 95 files: 31 Python, 20 JSON, 19 markdown | taken |
 
@@ -346,7 +346,11 @@ it at all. Neither is a reading, and the census counts both.
 
 `hodge/` is taken on 20 December 2026 (Phase 405) in [`CATENARY_HODGE_STUDY.md`](CATENARY_HODGE_STUDY.md): all 95 files are classified, the six repeated names and the 39 MB workspace JSON are named, the finite Golay claims are counted exactly, the false or convention-dependent claims are refused, and the exact audit is reached by `tool hodge audit` and `tools hodge-audit` with 12 focused tests; the Hodge conjecture and the UBP physical law are not taken.
 
+`01/` is taken on 21 December 2026 (Phase 421) in [`CATENARY_FOLDER_ONE_STUDY.md`](CATENARY_FOLDER_ONE_STUDY.md): all 39 files are classified (21 Python, 7 JSON, 6 PNG, 2 Markdown, 3 `.DS_Store`), marks F1–F8 are met, the ladder enumerators and full closure counts are exact (including ternary Golay `{0: 1, 6: 264, 9: 440, 12: 24}` and the truncated `[14,7,2]`), the Gray map, 117 block-sum projections, zero-syndrome energy, `H G^T = 0` and octad intersections are exact, the module-2 identity census agrees with the tree's census, the sampled or fitted critical dimension, Z4 closure, dispersion, BSC and Leech claims are refused, and the result is reached by `tool catenary folder one` and `tools catenary-folder-one` with 11 focused tests; the UBP physical reading and Lean verification are not taken.
+
 The item's Lean check is deferred to the end of the line on 20 December 2026 (`lean_deferred`): the four files `GhostColumn`, `GhostCensusCount`, `GhostAlignment` and `GhostDistance` pass the static check here, Lean is not installed in this workspace, and the owner's `scripts/rebuild_lean.sh` has no build record yet; `confirm-build` closes the deferral when the build arrives.
+
+*Last altered 21 December 2026 (Phase 421: folder `01/` moved from `named` to `taken` in `CATENARY_FOLDER_ONE_STUDY.md`).*
 
 *Last altered 20 December 2026 (the item's Lean check is deferred to the end of the line, `confirm-build` still open).*
 

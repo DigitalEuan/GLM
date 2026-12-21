@@ -15,6 +15,9 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 421: ``tools catenary-folder-one``
+ reads the supplied Catenary-Hodge folder 01 exactly, marks F1-F8 first).
+
 *Last altered 21 December 2026 (Phase 420: ``tools compile-sqrt`` reads the
  cent compiler's passing sqrt adapter and unwired compile stage, side by side
  with the derived scale route and exact three-stage handoff, with marks
@@ -5354,6 +5357,56 @@ def _hodge_audit(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _catenary_folder_one(args) -> int:
+    """The supplied Catenary-Hodge folder 01, marks F1-F8 first."""
+    from .substrate import catenary_folder_one as folder
+    report = folder.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    snap = report["folder"]
+    ladder = report["ladder"]
+    gray = report["gray_and_projection"]
+    energy = report["energy_and_capstone"]
+    module2 = report["module2"]
+    fits = report["stored_fits"]
+    leech = fits["leech"]
+    print("the marks, declared before the figures")
+    print(f"  F1-F8  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    print(f"  folder 01        {snap['files']} files, {snap['bytes']} bytes, "
+          f"SHA-256 {snap['sha256']} "
+          f"({'unchanged' if snap['matches_recorded'] else 'CHANGED'})")
+    print(f"  ladder           [4,2,2] {ladder['4_2_2']['and_rate']}, "
+          f"[8,4,4] {ladder['8_4_4']['and_rate']}, [14,7,2] d="
+          f"{ladder['14_7']['d']} AND {ladder['14_7']['and_rate']}, "
+          f"Golay {ladder['24_12_8']['and_rate']}")
+    t = ladder["12_6_6"]
+    print(f"  ternary [12,6,6] {t['weight_enumerator']}; GF(3) additive "
+          f"closure {t['add_rate']}; wrong-field XOR "
+          f"{t['bitwise_xor_rate']} / AND {t['bitwise_and_rate']}")
+    print(f"  Gray / blocks    Lee isometry "
+          f"{gray['gray']['isometry_pairs']}/16; "
+          f"{gray['projections']['unique_projections']} unique projections")
+    print(f"  energy / capstone zero syndrome "
+          f"{energy['zero_energy_codewords']}/4096, H G^T = 0 "
+          f"{energy['H_GT_zero_mod2']}, octad intersections "
+          f"{energy['octad_intersection_weights']}")
+    print(f"  module 2         identity {module2['identity']['noise_zero']}/"
+          f"{module2['identity']['codewords']}/"
+          f"{module2['identity']['ghosts']}; tree "
+          f"{module2['tree']['codewords']}/{module2['tree']['ghosts']}")
+    print(f"  stored fits      n_c {fits['n_c']['computed']}; Z4 0.4x FAIL; "
+          f"dispersion R^2 {fits['dispersion']['r_squared_E2_vs_RHS']} FAIL; "
+          f"Leech {leech['n_leech_points']}/196560 points, top3_isotropic "
+          f"{leech['top3_isotropic_stored']} against a verdict saying isotropic")
+    print(f"  marks met        {marks['met_count']}/{marks['count']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _cohn_elkies(args) -> int:
     """The phantom-hunt folder's five stored rational certificates, marks first."""
     from .reasoning import cohn_elkies as ce
@@ -9716,6 +9769,14 @@ def _parser() -> argparse.ArgumentParser:
              "alignment, ladder and codeword energy")
     hodge_line.add_argument("--json", action="store_true")
     hodge_line.set_defaults(handler=_hodge_audit)
+
+    folder_line = sub.add_parser(
+        "catenary-folder-one",
+        help="the supplied Catenary-Hodge folder 01 audited exactly: ladder "
+             "enumerators and closure, ternary Golay, Gray map, projections, "
+             "energy, capstone, census cross-check and refused fits (about 18 s)")
+    folder_line.add_argument("--json", action="store_true")
+    folder_line.set_defaults(handler=_catenary_folder_one)
 
     cohn_line = sub.add_parser(
         "cohn-elkies",

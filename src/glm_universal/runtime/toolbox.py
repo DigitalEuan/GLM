@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 421: `tool catenary folder one` answers
+ from `substrate/catenary_folder_one.py` with the exact audit of the supplied
+ Catenary-Hodge folder 01 and its sampled, fitted and refused claims; marks
+ F1-F8 in `studies/CATENARY_FOLDER_ONE_STUDY.md`).
 Last altered 21 December 2026 (Phase 420: `tool compile sqrt` compares the
  cent compiler's passing `log-domain-sqrt` adapter and unwired compile stage
  with the derived `scale` route, the three velocity stages and the handoff;
@@ -3792,6 +3796,79 @@ def _hodge_audit(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _catenary_folder_one(arg: str) -> ToolResult:
+    """``tool catenary folder one`` -- the supplied folder 01, marked first.
+
+    Reads the folder read-only and the tree's own Golay and ternary Golay
+    codes: the ladder enumerators and exact closure counts, the ternary
+    wrong-field control, the Gray map and 117 block-sum projections, the
+    zero-syndrome energy and capstone, the ghost census cross-check, and the
+    sampled or fitted claims refused as laws.  About 18 s.
+    """
+    from ..substrate import catenary_folder_one as folder
+    report = folder.audit()
+    marks = report["marks"]
+    snap = report["folder"]
+    ladder = report["ladder"]
+    gray = report["gray_and_projection"]
+    energy = report["energy_and_capstone"]
+    module2 = report["module2"]
+    fits = report["stored_fits"]
+    t = ladder["12_6_6"]
+    l8 = ladder["8_4_4"]
+    l14 = ladder["14_7"]
+    l24 = ladder["24_12_8"]
+    leech = fits["leech"]
+    text = (
+        f"catenary folder one: marks {marks['met_count']}/{marks['count']} "
+        f"met; folder 01 has {snap['files']} files ({snap['python']} Python, "
+        f"{snap['json']} JSON, {snap['png']} PNG, {snap['markdown']} "
+        f"Markdown, {snap['ds_store']} .DS_Store), {snap['bytes']} bytes and "
+        f"SHA-256 {snap['sha256']} {'unchanged' if snap['matches_recorded'] else 'CHANGED'}; "
+        f"ladder [4,2,2] AND 16/16 = 1, [8,4,4] {l8['and_in_code']}/"
+        f"{l8['and_total']} = {l8['and_rate']}, [14,7,2] d=2 and tree-frame "
+        f"AND {l14['and_in_code']}/{l14['and_total']} = {l14['and_rate']}, "
+        f"Golay [24,12,8] {l24['and_in_code']}/{l24['and_total']} = "
+        f"{l24['and_rate']}; ternary [12,6,6] {t['weight_enumerator']} with "
+        f"GF(3) additive closure {t['add_rate']} and wrong-field bitwise XOR "
+        f"{t['bitwise_xor_rate']} and AND {t['bitwise_and_rate']}; Gray map "
+        f"bijection and Lee isometry {gray['gray']['isometry_pairs']}/16; "
+        f"{gray['projections']['unique_projections']} block-sum projections; "
+        f"zero syndrome {energy['zero_energy_codewords']}/4096 and H G^T = 0: "
+        f"{energy['H_GT_zero_mod2']}; octad intersections "
+        f"{energy['octad_intersection_weights']}; module 2 identity "
+        f"{module2['identity']['noise_zero']}/"
+        f"{module2['identity']['codewords']}/"
+        f"{module2['identity']['ghosts']} and tree "
+        f"{module2['tree']['codewords']}/{module2['tree']['ghosts']}; "
+        f"n_c 13 is the d/n midpoint (beta_and 6, stored beta_proj 13), "
+        f"stored Z4 0.4x FAIL, stored dispersion R^2 "
+        f"{fits['dispersion']['r_squared_E2_vs_RHS']} FAIL, Leech "
+        f"{leech['n_leech_points']} of {leech['full_kissing_shell']} points "
+        f"with top3_isotropic {leech['top3_isotropic_stored']} against a "
+        f"verdict that says isotropic"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": snap["files"],
+        "folder sha256": snap["sha256"],
+        "ternary weight enumerator": t["weight_enumerator"],
+        "Golay AND in code": l24["and_in_code"],
+        "tree truncated AND": l14["and_in_code"],
+        "Gray isometry pairs": gray["gray"]["isometry_pairs"],
+        "unique projections": gray["projections"]["unique_projections"],
+        "zero-energy codewords": energy["zero_energy_codewords"],
+        "H G^T zero": energy["H_GT_zero_mod2"],
+        "module2 tree codewords": module2["tree"]["codewords"],
+        "n_c from d/n": fits["n_c"]["computed"]["from_d_over_n"],
+        "dispersion R2": fits["dispersion"]["r_squared_E2_vs_RHS"],
+        "Leech points": leech["n_leech_points"],
+        "Leech isotropic stored": leech["top3_isotropic_stored"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _cohn_elkies(arg: str) -> ToolResult:
     """``tool cohn elkies [dimension]`` -- the phantom-hunt certificates, marks first.
 
@@ -5538,6 +5615,14 @@ TOOLS: Tuple[Tool, ...] = (
          "truncation controls, and zero-energy codewords", "address", (),
          "studies/CATENARY_HODGE_STUDY.md", _hodge_audit,
          takes="nothing: the audit is read on the tree's own Golay code"),
+    Tool("catenary folder one", "substrate.catenary_folder_one", "the supplied "
+         "Catenary-Hodge folder 01 audited exactly, marks first: the ladder "
+         "enumerators and full closure counts, the ternary Golay and its "
+         "wrong-field control, the Gray map and block-sum projections, the "
+         "zero-syndrome energy and capstone, the ghost census cross-check, "
+         "and the sampled or fitted claims refused", "derive", (),
+         "studies/CATENARY_FOLDER_ONE_STUDY.md", _catenary_folder_one,
+         takes="nothing: the audit reads folder 01 and the tree's own codes"),
     Tool("cohn elkies", "reasoning.cohn_elkies", "the phantom-hunt "
          "certificate folder's five stored rational Cohn-Elkies certificates "
          "verified exactly, marks first: the Laguerre identity, the exact "
@@ -5949,6 +6034,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?:golay code|hexacode))?", "tool macwilliams"),
     (r"(?:what is |what's |read |show |give me |run )?(?:the )?hodge audit"
      r"(?: of (?:the )?golay code)?", "tool hodge audit"),
+    # 21 December 2026 (Phase 421): the supplied Catenary-Hodge folder 01.
+    (r"(?:what is |what's |show |read |give me |run )?(?:in )?(?:the )?"
+     r"(?:catenary )?(?:hodge )?folder (?:one|01)"
+     r"(?: (?:audit|report|study))?", "tool catenary folder one"),
     # 20 December 2026 (Phase 406): the phantom-hunt exact certificates.
     (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
      r"(?:bound |certificate )?(?:of |in |for )?dimension (\d+)",

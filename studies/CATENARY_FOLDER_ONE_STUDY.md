@@ -4,9 +4,9 @@
 
 **Question.** Does folder `01/` of the supplied `catenary_hodge_package` item — its five modules and the three-axis capstone — give the GLM exact instruments, and do its finite claims hold on the tree's own Golay and ternary Golay substrate?
 
-**Verdict.** To be measured at close.
+**Verdict.** The exact finite claims hold and the fitted claims are refused. Folder `01/` is read in full (39 files); the ladder enumerators reproduce, including the true ternary Golay `{0: 1, 6: 264, 9: 440, 12: 24}` and the truncated `[14,7,2]`; full binary AND closure is counted (Golay `1807/262144`) and the ternary `0.004` / `0.054` figures are wrong-field samples; the Gray map is a bijection and Lee isometry, there are 117 block-sum projections, all 4,096 codewords have zero syndrome, `H G^T = 0`, and the octad intersections lie in `{0, 2, 4, 8}`; the ghost census agrees with the identity counts `262,144 / 128 / 262,016`; `n_c = 13` is the midpoint of the `d/n` drop (6 from `beta_and`), the stored Z4 `0.4x` closure and dispersion `R^2 = 0.0001` are FAIL samples, and the Leech verdict says isotropic while its own flag is false on 28,936 of 196,560 points. All eight marks F1–F8 are met.
 
-**Deciding figure.** To be measured at close.
+**Deciding figure.** 8 of 8 marks F1–F8 met; folder `01/` has 39 files, 1,221,823 bytes and SHA-256 `7a29440f...c97a5`; ternary Golay `{0: 1, 6: 264, 9: 440, 12: 24}`; Golay AND closure `115648/16777216 = 1807/262144`; wrong-field ternary XOR `3769/531441` and AND `401/6561` against GF(3) additive closure `1`; 117 block-sum projections; zero-syndrome energy `4096/4096`; identity census `262144/128/262016` and tree `2048/260096`; `tool catenary folder one` and `tools catenary-folder-one` answer with marks F1–F8 first.
 
 **Recomputed by.** `glm_universal.substrate.catenary_folder_one.audit`
 
@@ -107,4 +107,47 @@ No Lean file is written this round. The finite claims are integer and `Fraction`
 
 ## 8. The measurement
 
-To be recorded after the module and tests exist.
+**Closed 21 December 2026 (Phase 421).** All eight marks F1–F8 are met. The read-only audit lives in `glm_universal.substrate.catenary_folder_one.audit`; `tool catenary folder one` and the CLI `tools catenary-folder-one` print the marks first. The verdict is narrow: the exact finite Golay, ternary-Golay, Gray-map and census facts go on the answering path; the sampled critical dimension, Z4 closure, dispersion fit, Leech harmonics and UBP readings do not.
+
+| Mark | Outcome |
+|---|---|
+| F1 | met |
+| F2 | met |
+| F3 | met |
+| F4 | met |
+| F5 | met |
+| F6 | met |
+| F7 | met |
+| F8 | met |
+
+### 8.1 The folder read (F1)
+
+All 39 files are classified: 21 Python files (six package `__init__.py` files, five module files, one capstone, four engine files, one vendor engine and one duplicate under `scripts/`, one visualisation file, `run_all.py` and `tests/test_catenary_hodge.py`), 7 stored JSON result files, 6 PNG figures, 2 Markdown files (`README.md` and `UBP_SKILL_1.md`) and 3 `.DS_Store` files. The folder is 1,221,823 bytes with SHA-256 `7a29440f90b5aca0e96699d178a624b46552d2cab330f94286759e70095c97a5`; the audit snapshot matches before and after, there is no `__pycache__`, and no supplied byte is edited.
+
+### 8.2 The ladder enumerators (F2)
+
+The tree's own codes give the five rungs exactly: `[4,2,2]` has 4 words and `{0: 1, 2: 2, 4: 1}`; `[8,4,4]` has 16 words and `{0: 1, 4: 14, 8: 1}`; the ternary `[12,6,6]` has 729 words, minimum weight 6 and `{0: 1, 6: 264, 9: 440, 12: 24}`, and its matrix matches the supplied `B12_TERNARY` parsed by AST without importing it; the truncation of the first seven tree generator rows to 14 columns has 128 words, minimum weight 2 and `{0: 1, 2: 12, 3: 20, 4: 26, 5: 40, 6: 20, 7: 4, 8: 5}`, so `[14,7,2]` is the honest rung and `[14,7,4]` is refused; the tree Golay `[24,12,8]` has 4,096 words and `{0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}`. Every stored enumerator matches.
+
+### 8.3 Closure counted in full (F3)
+
+The exact ordered-pair AND closures are `16/16 = 1` for `[4,2,2]`, `88/256 = 11/32` for `[8,4,4]`, `5248/16384 = 41/128` for the tree's `[14,7]` truncation and `115648/16777216 = 1807/262144` for the Golay code. On the ternary Golay code, GF(3) addition is closed on all `531441/531441` pairs, while the item's bitwise XOR and AND are wrong-field operations: exact XOR keeps `3769/531441` pairs and exact AND keeps `32481/531441 = 401/6561`; the stored sampled values `0.004` and `0.054` are not these exact rates and are named as samples.
+
+### 8.4 Gray map and block sums (F4)
+
+The Gray map `0->00, 1->01, 2->11, 3->10` is a bijection on all four symbols, round-trips every symbol and is a Lee-Hamming isometry on all `16/16` symbol pairs, hence on all 2^24 paired vectors; the stored round-trip flag is true. The tree's 4,096 Golay codewords have exactly 117 unique `(X,Y,Z)` block-sum projections summing to 4,096. The stored Z4 closure ratio is `0.4x` against the `>2x` target, a stored FAIL, and the stored NRCI metric trace is zero with `non_zero_curvature: false`.
+
+### 8.5 Energy, capstone and octads (F5)
+
+All `4096/4096` Golay codewords have syndrome 0 (4,095 nonzero codewords), matching the stored Push-9 alignment. The tree's `H G^T` is the zero matrix modulo 2; the full octad pair intersection set is `{0, 2, 4, 8}` (all pair intersections are in `{0, 2, 4, 8}`), and the stored capstone has axis rows `4 / 4 / 5`, 5 Rosetta entries, 80 cells, and all `d^2 = 0` flags true.
+
+### 8.6 The ghost census cross-check (F6)
+
+The item's stored identity counts `262,144 / 128 / 262,016` match the tree's exact identity census; the tree MOG alignment gives `2,048` codewords and `260,096` ghosts. The item's sampled radius says mean ghost radius `3.73` against random `3.34` (`ghost_radius_lower_than_random: false`) and its octad sample is `UNIFORM`; the tree exact census gives ghost mean `436/127` against the random control `484837/130048`, and its exact octad occupancy is uniform (`chi^2 = 365690880/682687` on 758 dof). Both readings are recorded; the stored samples are not retaken.
+
+### 8.7 What is refused (F7)
+
+The critical dimension `n_c = 13` is the midpoint of the steepest adjacent-table slope in the stored `d/n` column (`1/2, 1/2, 1/2, 1/7, 1/3`); `beta_and` selects 6 and the stored sampled `beta_proj` selects 13. It is table geometry, not a derived dimension law. The stored Z4 improvement `0.4x` is a FAIL; the stored dispersion `R^2` values `0.00010364523632599987` and `0.00035281238787654434` are far below 0.95 and falsify the ansatz; the stored BSC decode melting point `0.15` is below `1/6` and is a sample. The Leech cloud is 28,936 points of the 196,560 minimal-vector shell; its stored `top3_isotropic` is `false` while its verdict sentence says "has isotropic top-3 eigenvalues" (a contradiction), its eigenvalues are `1.4164... / 1.3985... / 1.3806...`, and `power_fraction_below_Y` is `0.0` on 21,127 sphere points; none is taken as a physical law. The ternary histogram `{0: 1, 6: 264, 9: 440, 12: 24}` matches the tree exactly, the first-12 binary histogram is the binomial row `C(12,k)`, and `ternary_binary_match` is `false` as stored. The UBP constants, NRCI, BSC and integrated curvature are constructed or float readings and are not taken; the exact algebraic identities `Y*Y_INV = 1` and `L = w/13` do not make them derived laws.
+
+### 8.8 The line to the GLM (F8)
+
+The audit is `substrate/catenary_folder_one.py`, with no float site and no certain float division; it reads the supplied folder through `ast.literal_eval` and JSON with `parse_float=str`, never imports a supplied module, and counts in integers and `Fraction`. `tool catenary folder one` answers through three English routes (`what is in catenary hodge folder 01`, `show the catenary folder one audit`, `read the catenary hodge folder one report`), and `tools catenary-folder-one` answers on the command line with `--json`. `tests/test_catenary_folder_one.py` passes 11 focused tests in 19.99 s; `test_connected_machine.py` names the module in its literal set; no held check ran, no stored measurement was retaken, no supplied byte changed, and no Lean verification is claimed. The item stays at *tested* with its four `Ghost*.lean` files still the owner's build.

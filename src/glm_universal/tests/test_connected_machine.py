@@ -288,6 +288,17 @@ class TestTheToolbox(unittest.TestCase):
                                    # 21 December 2026 (Phase 420): the cent
                                    # compiler sqrt route and handoff audit.
                                    "cent_sqrt_route",
+                                   # 21 December 2026 (Phase 421): the supplied
+                                   # Catenary-Hodge folder 01 exact audit.
+                                   "catenary_folder_one",
+                                   # 21 December 2026 (Phase 421): the existing
+                                   # tools from Phases 354 and 404-412 were
+                                   # missing from this literal set, which made
+                                   # this test fail before the new audit.
+                                   "leech_lean", "mog", "cohn_elkies",
+                                   "coset_extensions", "sortie3_audit",
+                                   "sortie4_audit", "sortie5_audit",
+                                   "sortie6_audit", "lattice_studies_audit",
                                    # 18 December 2026 (Phase 336): the P7 split.
                                    "sparse_chemistry_p7"})
 

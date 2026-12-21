@@ -11,6 +11,7 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 21 December 2026 (Phase 421, `WORK.yaml` row `supplied-items`: folder `01/` of the supplied `catenary_hodge_package` item is read in `CATENARY_FOLDER_ONE_STUDY.md`: all 39 files classified; marks F1–F8 and module marks F1–F8 met; exact ladder enumerators including the true ternary Golay `{0:1, 6:264, 9:440, 12:24}` and the truncated `[14,7,2]`, full binary AND closure (Golay `115648/16777216 = 1807/262144`) and ternary wrong-field controls `3769/531441` XOR and `401/6561` AND against GF(3) additive closure 1, the Gray map bijection and Lee isometry 16/16, 117 block-sum projections, zero-syndrome energy `4096/4096`, `H G^T = 0`, octad intersections `{0,2,4,8}`, capstone axis rows 4/4/5 and 5 Rosetta entries, and the module-2 identity census `262144/128/262016` against the tree alignment `2048/260096`; the sampled or fitted `n_c = 13` midpoint (`beta_and` 6), stored Z4 `0.4x` FAIL, dispersion `R^2 = 0.0001` FAIL, BSC `0.15` sample, Leech 28,936 of 196,560 points with `top3_isotropic` false against a verdict saying isotropic, and UBP physical readings are refused; `tool catenary folder one` with three English routes and `tools catenary-folder-one` answer with marks first; `tests/test_catenary_folder_one.py` 11 focused tests pass in 19.99 s; folder `01/` moves from `named` to `taken`, so all three folders are taken; supplied bytes unchanged (39 files, 1,221,823 bytes, SHA-256 `7a29440f...c97a5`); the item stays at *tested*, no held check ran, no stored measurement was retaken and no Lean verification is claimed).*
 *Last altered 21 December 2026 (Phase 420, `WORK.yaml` row `supplied-items`: after the Phase 419 review bound S3 to the compiler `mult` fixed vectors and removed dead reads (commit `402419a7`), `CENT_SQRT_ROUTE_STUDY.md` closed the `sqrt` mirror loop on `cent_compiler_v12`: `sqrt` has a settled operation contract (`13/13` checks), target interface and registry `implemented_tested`, and `cent transfer sqrt --validate` passes `3/3` fixed vectors via `log-domain-sqrt` with `9/9` checks both automatic and named (adapter `cent_compiler/targets/glm.py:log_domain_sqrt`, output certificate `partial`); the compile velocity certificate stays `partial` with stages `scale`/`div`/`sqrt` at `gap`/`pass`/`gap` and `1/3` passing, `sqrt` stage interface null and reason `no declared log-domain transfer adapter for primitive 'sqrt'`, boundaries both unresolved (`2 -> 3` `no declared stage interface for sqrt`), composition not certified; side by side `scale` has 6 declarations, refused transfer and derived `scale(x, k) = mult(x, k)` `5/5` exact, `div` `3/3`, and exact sample `energy = 3/4`, `mass = 3/8` gives `3/2 -> 4/1 -> 2/1`; handoff names `scripts/rebuild_lean.sh`, `intake confirm-build cent_compiler_v12` and optional compiler wiring; `tool compile sqrt`, its four English routes and `tools compile-sqrt` print marks Q1–Q4 and R1–R4 first (`8/8` met); 12 focused tests pass; `GLM.py -q "show the compiler sqrt route"` exits 0; supplied item unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`), item stays at *lean_written* parked only on the owner-side Lean build and optional compiler wiring; no held check ran, no stored measurement was retaken and no Lean verification is claimed).*
 *Last altered 21 December 2026 (Phase 419, `WORK.yaml` row `supplied-items`: the cent compiler scale gap is answered without a manual contract in `CENT_SCALE_ROUTE_STUDY.md`: six compiler declaration files settle `scale` (vocabulary, material interface, grammar, evaluator, program, discovery) and the registry says `implemented_tested`; `cent transfer scale` is refused as an unknown operation contract (10 known names) while `cent transfer mult` passes 3/3 fixed vectors via `log-domain-arithmetic` with 9/9 checks; the velocity formula stays partial (1/3 stages) with scale gap factor `2/1`, div 3/3 and sqrt gap; the derived rule `scale(x, k) = mult(x, k)` gives 5/5 exact vectors, maps the stage to `mult(energy, 2)`, gives `3/2` for `energy = 3/4` and the wrong-factor control fails; limits: mult adapter positive-only tolerance `1/10000`, scale still refuses, compile stays partial, no manual contract or supplied edit; `tool compile scale`, its English routes and `tools compile-scale` print marks S1–S4 first (4/4 met); 10 focused tests pass in 2.63 s; `GLM.py -q "show the compiler scale route"` exits 0; supplied item unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`), item stays at *lean_written*, no held check ran and no Lean verification is claimed).*
 
@@ -1569,6 +1570,36 @@ that need deeper investigation and fixing/testing.
     `named` to `taken`. The Hodge conjecture and the UBP physical law are not
     taken; the item stays at *tested* with the Lean lane decision open; no held
     check ran and no Lean verification is claimed.
+
+    Phase 421 took the last named folder `01/` of the supplied
+    `catenary_hodge_package` item in
+    [`CATENARY_FOLDER_ONE_STUDY.md`](studies/CATENARY_FOLDER_ONE_STUDY.md):
+    all 39 files are classified and the supplied snapshot is unchanged;
+    marks F1–F8 and module marks F1–F8 are met. The tree's ladder enumerators
+    reproduce: `[4,2,2]`, `[8,4,4]`, ternary `[12,6,6]`
+    `{0: 1, 6: 264, 9: 440, 12: 24}`, the truncated rung `[14,7,2]`
+    `{0: 1, 2: 12, 3: 20, 4: 26, 5: 40, 6: 20, 7: 4, 8: 5}` (minimum 2, not
+    4) and Golay `[24,12,8]`. Binary AND closure is counted in full: 1,
+    `11/32`, tree-frame `41/128`, Golay `1807/262144`; ternary GF(3)
+    addition closes all `531441/531441` pairs, while the item's bitwise XOR
+    and AND are wrong-field rates `3769/531441` and `401/6561` against the
+    stored samples `0.004` and `0.054`. The Gray map is a bijection and
+    Lee–Hamming isometry on all 16 symbol pairs, the tree has 117 unique
+    block-sum projections, all 4,096 codewords have zero syndrome, `H G^T =
+    0`, the octad intersections lie in `{0, 2, 4, 8}`, the capstone has axis
+    rows 4 / 4 / 5, 5 Rosetta entries and 80 cells, and the module-2
+    identity counts `262144/128/262016` match the tree's identity census
+    while the tree MOG alignment gives `2048/260096`. The sampled or fitted
+    claims are refused: `n_c = 13` is the midpoint of the `d/n` drop (6 from
+    `beta_and`), the stored Z4 `0.4x` closure and dispersion `R^2 = 0.0001`
+    are FAIL samples, the BSC `0.15` is a sample, the Leech cloud is 28,936
+    of 196,560 points with `top3_isotropic: false` against a verdict saying
+    isotropic, and UBP constants and physical readings are not taken.
+    `tool catenary folder one` with three English routes and
+    `tools catenary-folder-one` answer with marks F1–F8 first; 11 focused
+    tests pass; folder `01/` moves from `named` to `taken`, so all three
+    folders are taken; the item stays at *tested*, no held check ran, no
+    stored measurement was retaken and no Lean verification is claimed.
 
     Phase 406 deferred the Lean check of `catenary_hodge_package` to the end of the
     line (`intake lean-defer`, 20 December 2026; the owner build is still

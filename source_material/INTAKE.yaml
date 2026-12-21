@@ -5445,6 +5445,7 @@ items:
       nonzero codewords 12 (8 with the zero vector or equal pairs); balanced pattern (2,2,2,2,2,2):
       576 codewords of 46656 vector'
   evidence:
+  - '21 December 2026 (Phase 421): `CATENARY_FOLDER_ONE_STUDY.md` §8 reads folder `01/` in full (39 files: 21 Python, 7 JSON, 6 PNG, 2 Markdown, 3 .DS_Store; 1,221,823 bytes; SHA-256 7a29440f90b5aca0e96699d178a624b46552d2cab330f94286759e70095c97a5); marks F1-F8 and module marks F1-F8 met in `substrate/catenary_folder_one.py`: tree ladder enumerators [4,2,2] {0:1,2:2,4:1}, [8,4,4] {0:1,4:14,8:1}, ternary [12,6,6] {0:1,6:264,9:440,12:24} (min 6, matrix matches supplied B12), truncated [14,7,2] {0:1,2:12,3:20,4:26,5:40,6:20,7:4,8:5} (min 2, not [14,7,4]), Golay [24,12,8] {0:1,8:759,12:2576,16:759,24:1}; exact binary AND closures 16/16 = 1, 88/256 = 11/32, tree-frame 5248/16384 = 41/128, Golay 115648/16777216 = 1807/262144; ternary GF(3) additive closure 1 on 531441 pairs against wrong-field bitwise XOR 3769/531441 and AND 401/6561 (stored 0.004 / 0.054 named as samples); Gray map bijection and Lee-Hamming isometry 16/16; 117 unique block-sum projections summing to 4096; stored Z4 0.4x closure FAIL and zero NRCI trace; all 4096 codewords have zero syndrome (4095 nonzero), H G^T = 0 mod 2, octad intersections {0,2,4,8}; capstone axis rows 4/4/5, 5 Rosetta entries, 80 cells and d^2=0 flags true; module-2 identity counts 262144/128/262016 match the tree identity census while tree MOG alignment gives 2048/260096, tree ghost mean 436/127 against random 484837/130048 and uniform octads; n_c=13 is the d/n midpoint (beta_and 6, stored beta_proj 13), stored dispersion R^2 0.000103645... and 0.000352812... are FAIL samples, BSC 0.15 stored sample, Leech 28936 of 196560 points with top3_isotropic false against a verdict saying isotropic, ternary histogram matches tree and first-12 binary histogram is binomial; tool catenary folder one (three English routes) and tools catenary-folder-one answer with marks first; tests/test_catenary_folder_one.py 11 focused tests pass in 19.99 s; folder 01/ moves from named to taken; item stays at tested, supplied bytes and stored measurements untouched, no held check ran and no Lean verification is claimed.'
   - '20 December 2026 (Phase 404): `CATENARY_DIMENSION_STUDY.md` §8 reads folder `02/` in full (11
     of 11 files classified); marks R1-R6 and M1-M5 met in `substrate/mog.py`: `macwilliams_transform`
     and `macwilliams_report` in exact Fractions prove the binary Golay [24,12,8] and GF(4) hexacode
@@ -5479,16 +5480,20 @@ items:
     in this workspace; the four Lean files GhostColumn, GhostCensusCount, GhostAlignment and GhostDistance
     pass the static check here, and the owner''s scripts/rebuild_lean.sh has no build record yet.
     The check stays outstanding until the owner''s build confirms it (confirm-build).'
-  next_step: 'Phase 405 (20 December 2026) took folder `hodge/` in `CATENARY_HODGE_STUDY.md`: all
-    95 files classified, marks H1-H8 met, `tool hodge audit` with two English routes and `tools hodge-audit`
-    on the path, 12 tests; the exact audit (XOR closure, AND closure 1807/262144, octad pairs and
-    mass defect, balanced pattern 46,080 non-codewords, covering radius 4 and exact mean 3433/1024,
-    DHC alignment 2,048 plain / 4,096 top-row flip, truncation ladder, ternary control, zero syndrome
-    energy on all 4,096 codewords) is available to the GLM. The Hodge conjecture and the UBP physical
-    law are not taken; the supplied bytes and stored measurements are untouched. The Lean check is
-    deferred to the end of the line on 20 December 2026 (`lean_deferred`, recorded by `intake lean-defer`);
-    the owner''s build confirms it later with `intake confirm-build catenary_hodge_package`; folder
-    `01/` is named, folders `02/` and `hodge/` are taken; an acceptance may name only met marks'
+  next_step: 'Phase 421 (21 December 2026) took the last named folder `01/` in `CATENARY_FOLDER_ONE_STUDY.md`:
+    all 39 files classified, marks F1-F8 met, `tool catenary folder one` with three English routes and
+    `tools catenary-folder-one` on the path, 11 tests; the exact audit (ladder enumerators including
+    true ternary Golay {0:1,6:264,9:440,12:24} and truncated [14,7,2], full binary AND closures,
+    ternary GF(3) additive closure with wrong-field XOR/AND controls, Gray map bijection and Lee
+    isometry, 117 block-sum projections, zero-syndrome 4096/4096, H G^T = 0, octad intersections
+    {0,2,4,8}, capstone 4/4/5 rows and 5 Rosetta entries, identity ghost census 262144/128/262016
+    against tree 2048/260096) is available to the GLM, while the sampled or fitted n_c=13 midpoint,
+    Z4 0.4x FAIL, dispersion R^2 FAIL, BSC 0.15 sample, Leech isotropic contradiction on 28936 of
+    196560 points and UBP physical readings are refused. All three folders are now taken (01/, 02/,
+    hodge/); the Hodge conjecture and UBP physical law are not taken; supplied bytes and stored
+    measurements are untouched. The Lean check is deferred to the end of the line on 20 December
+    2026 (`lean_deferred`, recorded by `intake lean-defer`); the owner''s build confirms it later
+    with `intake confirm-build catenary_hodge_package`; an acceptance may name only met marks'
 - id: dimensions_aristotle
   path: ToDo/dimensions_aristotle
   kind: full study
