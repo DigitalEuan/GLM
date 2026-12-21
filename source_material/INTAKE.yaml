@@ -5792,6 +5792,7 @@ items:
   stage: lean_written
   studies:
   - EXACT_ARITHMETIC_STUDY
+  - RADIX_GRID_STUDY
   tests:
   - item:exact_arithmetic_study/exact_arithmetic_study.py --out results --steps 250
   - item:exact_arithmetic_study/roundtrip_battery.py
@@ -5816,13 +5817,27 @@ items:
       none
     status: pass
     output: 'exact: 9 of 9 certified, 0 wrong | binary64: 1 right | GLM: 9 of 9 answered'
+  evidence:
+  - 'read 21 December 2026 (Phase 425, `RADIX_GRID_STUDY`): folder `radix_grid_pure_int/`
+    has 13 files (4 PNG, 2 Python, 2 text, one JSON, one CSV, one HTML, one XLSX,
+    plus `.DS_Store` 6,148 bytes), 2,822,374 bytes, SHA-256 `19454a1f...a634`;
+    all 65,536 cells in `radix_grid_pure_int.json` reproduce the integer formula
+    exactly (8,333 exact, 57,203 noisy, 39,895 coprime, max ECW 7, 255 colours,
+    no `#FFFF00`); CSV, HTML and XLSX records agree on all 65,536 colours; the
+    supplied generator has 0 floats and the figure script is not run (5 float
+    literals, numpy/matplotlib, undefined `grid`); PNG pixels, workbook
+    formatting/timestamps, qualitative entropy and the squares-packing application
+    are refused; `tool radix grid` with three English routes and `tools radix-grid`
+    answer with marks F1-F8 first; folder register moves `named` to `taken`.'
   last_action: '6 December 2026: GLM use pass: PYTHONPATH=src .venv/bin/python -m glm_universal.reasoning.exact_arithmetic_study
     -- the nine decisions of the study''s §4 answered through the GLM, where its §8 baseline answered
     none'
   next_step: 'owner: run scripts/rebuild_lean.sh; when its build record verifies ExactArithmetic,
     `advance exact_arithmetic_study lean_verified`, then the absorption decision. I1 and I3 are met
-    (6 December 2026) and the query kind answers the nine decisions; I2 (the build) and I4 (four pre-existing
-    failures) are not claimed'
+    (6 December 2026), and the D23 folder read `radix_grid_pure_int/` is taken (21 December 2026,
+    `RADIX_GRID_STUDY`): its exact integer grid, CSV/HTML/XLSX agreement and `tool radix grid` are
+    available while PNG/formatting/entropy/application claims remain refused; I2 (the build) and
+    I4 (four pre-existing failures) are not claimed'
 - id: pi_phi_e_deepdive_results
   path: done/pi+phi_e_deepdive_results
   kind: Lean

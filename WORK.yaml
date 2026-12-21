@@ -215,6 +215,16 @@
 # -- Lean derivation certificates under RequestProject/GLM/Derivation/ and
 # reusable exact dynamics templates, with `derived` unchanged at 8 of 12).
 
+# Also 21 December 2026 (Phase 425: the supplied `exact_arithmetic_study`
+# folder `radix_grid_pure_int/` is read in `RADIX_GRID_STUDY.md`: all 13
+# files classified, all 65,536 base-10 cells re-derived with integers only
+# (8,333 exact, 57,203 noisy, 39,895 coprime, max ECW 7, 255 colours),
+# CSV/HTML/XLSX records checked cell for cell including XLSX style fills,
+# finite document claims verified and the absent yellow endpoint recorded,
+# PNG/formatting/timestamps/qualitative-entropy/squares-packing claims
+# refused, `tool radix grid` and `tools radix-grid` added, folder moved
+# from `named` to `taken`; the owner Lean build is still owed).
+
 # Also 21 December 2026 (Phase 424: the supplied `wobble` folder
 # `Exact Integer Wobble/` is read in `EXACT_WOBBLE_STUDY.md`: all 14 files
 # classified, the `mantissa.py` duplicate and static source defects recorded,

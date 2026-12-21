@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## Closed — the exact_arithmetic_study Radix Grid folder exact audit (21 December 2026, Phase 425)
+
+**The line.** Take the next `source_material/ToDo` work that does not need the owner-side Lean build: read folder `radix_grid_pure_int/` of `exact_arithmetic_study` exactly under D23, and make only its exact claims available to the GLM.
+
+**Declared before code.** `studies/RADIX_GRID_STUDY.md` §1–§4 fixes the question, the eight marks F1–F8, the controls and the limits before any module of the round exists; the pre-registration is committed as `ca94e752`, with two pre-measurement amendments (`c367c7a8`, `b4c8b947`) correcting the remainder rule and the application-note line count.
+
+**What was built.** `reasoning/radix_grid.py` audits the folder read-only with integers only: the 13-file snapshot and four PNG headers, the static facts of the pure-integer generator and figure script, all 65,536 cells re-derived from the integer formula, the exact/noisy/coprime counts and ECW histogram, CSV/HTML/XLSX agreement including XLSX style fills, the finite document claims and the absent yellow endpoint, and the refused PNG, formatting, entropy and application claims. `runtime/toolbox.py` adds `tool radix grid` with three English routes; `tools.py` adds `tools radix-grid`; `tests/test_radix_grid.py` adds 10 focused tests; `test_connected_machine.py` names the module; the `EXACT_ARITHMETIC_STUDY` register moves `radix_grid_pure_int/` from `named` to `taken`.
+
+**Seen.** Folder `radix_grid_pure_int/` 13 files (4 PNG, 2 Python, 2 text, one JSON, one CSV, one HTML, one XLSX plus `.DS_Store` 6,148 bytes), 2,822,374 bytes, SHA-256 `19454a1f...a634` unchanged; marks F1–F8 met. The generator has 89 lines, imports `csv`, `json`, `math`, 0 float literals/calls, default k=6 and executed k=12; the figure script has 67 lines, imports `math`, `matplotlib`, `numpy`, 5 float literals, one float division by 255.0 and a loaded but undefined `grid`, and is not run. All 65,536 JSON cells match the formula on all ten fields: 8,333 exact, 57,203 noisy, 39,895 coprime, max ECW 7, ECW histogram `{0:8333, 1:10962, 2:15619, 3:15365, 4:9574, 5:4424, 6:1134, 7:125}`, 255 hex colours, green 8,333, red 1,363, yellow 0, noisy intensity 1..255; zero remainder exactly on exact cells, non-zero on all 57,203 noisy cells (20,121 with `g > 1`); 39,895 reduced colour classes constant. CSV 257×257, HTML 257 rows/513 headers/65,536 cells and XLSX sheet `Radix Grid` (`A1:IW257`, 9 members, 255 solid style fills) all agree on 65,536 colours. The 8,333 exact count, 21 smooth-denominator columns, 256-cell exact diagonal with only `(1,1)` coprime, 128 ratio-1/2 and 128 ratio-2 exact cells hold; the `#FFFF00` endpoint is absent; qualitative entropy, squares packing, PNG pixels, `.DS_Store`, workbook formatting/timestamps and supplied-script execution are refused. `tool radix grid`, three English routes and `tools radix-grid` answer with marks first; 10 focused tests pass; no held check ran and no Lean verification is claimed.
+
+**Next.** The owner-side Lean build remains outstanding (`scripts/rebuild_lean.sh`); other owner-free ToDo work includes the remaining named folder `exact_arithmetic_study/exact_arithmetic_study/` and `rgb_study` folders `scripts/` and `working/`, or the next open row of `WORK.yaml`; the UBP items stay refused.
+
 ## Closed — the wobble Exact Integer Wobble folder exact audit (21 December 2026, Phase 424)
 
 **The line.** Take the next `source_material/ToDo` work that does not need the owner-side Lean build: read folder `Exact Integer Wobble/` of `wobble` exactly under D23, and make only its exact claims available to the GLM.

@@ -1,0 +1,114 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 21 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 8 of 8 marks F1-F8 met; 13 files, 2,822,374 bytes, SHA-256 `19454a1f...a634`; 65,536/65,536
+  cells match the integer formula (8,333 exact, 57,203 noisy, 39,895 coprime, max ECW 7, ECW histogram
+  8333/10962/15619/15365/9574/4424/1134/125, 255 colours, green 8,333, red 1,363, yellow 0); CSV, HTML
+  and XLSX 65,536/65,536 colours agree; `tool radix grid` and `tools radix-grid` answer with marks F1-F8
+  first.
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/exact_arithmetic_study.py
+  - reasoning/radix_grid.py
+  - runtime/toolbox.py
+  - tools.py
+  lean:
+  - ExactArithmetic
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: RADIX_GRID_STUDY.md
+  test:
+  - test_connected_machine.py
+  - test_radix_grid.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: RADIX_GRID_STUDY
+junctions: []
+last_altered: 21 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  met:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does folder `radix_grid_pure_int/` of the supplied `exact_arithmetic_study` item — a 256×256
+  base-10 exactness grid, its pure-integer generator, three presentation formats, four figures and two
+  notes — give the GLM exact reusable instruments, and do its finite integer and colour records hold when
+  re-derived from the stored inputs?
+recomputed_by: '`glm_universal.reasoning.radix_grid.audit`'
+related:
+- EXACT_ARITHMETIC_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-folder-offers-and-what-is-taken
+  heading: 1. What the folder offers, and what is taken
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Folder Radix Grid Pure Int — exact integer base-10 radix grid, audited exactly
+verdict: 'The exact finite integer and colour records hold and the PNG, formatting, entropy and application
+  claims are refused. Folder `radix_grid_pure_int/` is read in full (13 files: 4 PNG, 2 Python, 2 text,
+  one JSON, one CSV, one HTML, one XLSX plus `.DS_Store` 6,148 bytes; 2,822,374 bytes; SHA-256 `19454a1f...a634`).
+  The generator is pure integer with 0 float literals and 0 float calls (default `precision_k=6`, executed
+  12), while the figure script is not run (5 float literals, numpy/matplotlib, undefined `grid`). All
+  65,536 cells in JSON, CSV, HTML and XLSX reproduce the integer formula: 8,333 exact, 57,203 noisy, 39,895
+  coprime, maximum ECW 7 and 255 colours. PNG pixels, workbook formatting and timestamps, the absent `#FFFF00`
+  endpoint, qualitative entropy wording and the squares-packing application are refused. All eight marks
+  F1-F8 are met.'
+wobble_deps: []

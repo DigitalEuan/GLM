@@ -4146,6 +4146,74 @@ def _exact_wobble(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _radix_grid(arg: str) -> ToolResult:
+    """``tool radix grid`` -- folder ``radix_grid_pure_int``, marked first.
+
+    Reads the supplied ``exact_arithmetic_study`` folder read-only and
+    re-derives its 256 by 256 base-10 exactness grid: exactness, remainder,
+    delta string, floor intensity, hex colour and binary remainder weight,
+    with CSV, HTML and XLSX records checked cell for cell.  PNG pixels,
+    workbook formatting and timestamps, the absent yellow endpoint,
+    qualitative entropy wording and the squares-packing application are
+    refused.
+    """
+    from ..reasoning import radix_grid as rg
+    report = rg.audit()
+    marks = report["marks"]
+    snap = report["folder"]
+    grid = report["grid"]
+    cross = report["cross_format"]
+    docs = report["documents"]
+    text = (
+        f"radix grid: marks {marks['met_count']}/{marks['count']} met; "
+        f"folder radix_grid_pure_int has {snap['files']} files "
+        f"({snap['python']} Python, {snap['text']} text, {snap['png']} PNG, "
+        f"one JSON, one CSV, one HTML, one XLSX plus .DS_Store), "
+        f"{snap['bytes']} bytes and SHA-256 {snap['sha256']} "
+        f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}; "
+        f"all {grid['cells_ok']}/{grid['cells']} cells match the integer "
+        f"formula (exact {grid['exact']}, noisy {grid['noisy']}, coprime "
+        f"{grid['coprime']}, max ECW {grid['max_ecw']}, colours "
+        f"{grid['hex_colors_unique']}, green {grid['green']}, red "
+        f"{grid['red']}, yellow {grid['yellow']}); CSV "
+        f"{cross['csv']['colors_ok']}/{cross['csv']['color_cells']}, HTML "
+        f"{cross['html']['cells_ok']}/{cross['html']['matched']}, XLSX "
+        f"{cross['xlsx']['colors_ok']}/{cross['xlsx']['color_cells']} colours "
+        f"agree; documents exact count {docs['exact_count_matches']}, "
+        f"smooth columns {docs['smooth_columns_all_exact']}, diagonal "
+        f"{docs['diagonal_all_exact']}, ratios "
+        f"{docs['ratio_half_all_exact']}/{docs['ratio_double_all_exact']}; "
+        f"refused PNG pixels/.DS_Store, XLSX formatting/timestamps, absent "
+        f"#FFFF00 endpoint, qualitative entropy and squares packing; supplied "
+        f"scripts not run; no held check and no Lean verification"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": snap["files"],
+        "bytes": snap["bytes"],
+        "folder sha256": snap["sha256"],
+        "exact cells": grid["exact"],
+        "noisy cells": grid["noisy"],
+        "coprime cells": grid["coprime"],
+        "max ECW": grid["max_ecw"],
+        "green cells": grid["green"],
+        "red cells": grid["red"],
+        "yellow cells": grid["yellow"],
+        "CSV colours": cross["csv"]["colors_ok"],
+        "HTML cells": cross["html"]["cells_ok"],
+        "XLSX colours": cross["xlsx"]["colors_ok"],
+        "XLSX solid fills": cross["xlsx"]["solid_fills"],
+        "documents finite ok": docs["all_finite_ok"],
+        "smooth denominators": docs["smooth_denominator_count"],
+        "qualitative entropy refused": docs["qualitative_entropy_refused"],
+        "application refused": docs["application_refused"],
+        "held checks": False,
+        "lean verified": False,
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _cohn_elkies(arg: str) -> ToolResult:
     """``tool cohn elkies [dimension]`` -- the phantom-hunt certificates, marks first.
 
@@ -5924,6 +5992,14 @@ TOOLS: Tuple[Tool, ...] = (
          "derive", (), "studies/EXACT_WOBBLE_STUDY.md", _exact_wobble,
          takes="nothing: the audit reads folder Exact Integer Wobble and the "
                 "tree's own mantissa and Golay models"),
+    Tool("radix grid", "reasoning.radix_grid", "the supplied "
+         "exact_arithmetic_study radix_grid_pure_int folder audited "
+         "exactly, marks first: all 65,536 base-10 cells re-derived, "
+         "exact/noisy/coprime counts and ECW, CSV, HTML and XLSX colour "
+         "records checked cell for cell, with PNG, formatting, entropy "
+         "wording and squares-packing claims refused", "derive", (),
+         "studies/RADIX_GRID_STUDY.md", _radix_grid,
+         takes="nothing: the audit reads folder radix_grid_pure_int"),
     Tool("cohn elkies", "reasoning.cohn_elkies", "the phantom-hunt "
          "certificate folder's five stored rational Cohn-Elkies certificates "
          "verified exactly, marks first: the Laguerre identity, the exact "
@@ -6351,6 +6427,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's |show |read |give me |run )?(?:in )?(?:the )?"
      r"exact(?: integer)? wobble(?: folder)?"
      r"(?: (?:audit|report|study))?", "tool exact wobble"),
+    # 21 December 2026 (Phase 425): the supplied Radix Grid folder.
+    (r"(?:what is |what's |show |read |give me |run )?(?:in )?(?:the )?"
+     r"(?:pure integer )?radix grid(?: folder)?"
+     r"(?: (?:audit|report|study))?", "tool radix grid"),
     # 20 December 2026 (Phase 406): the phantom-hunt exact certificates.
     (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
      r"(?:bound |certificate )?(?:of |in |for )?dimension (\d+)",

@@ -313,6 +313,6 @@ it at all. Neither is a reading, and the census counts both.
 | `aep/` | 3 files: 2 text and one without a suffix | no code |
 | `architectural_mathematical_findings/` | 3 files: 2 text and one without a suffix | no code |
 | `exact_arithmetic_study/` | 117 files: 61 CSV, 20 JSON, 9 Python, 9 text | named |
-| `radix_grid_pure_int/` | 13 files: 4 PNG, 2 Python, 2 text, one HTML | named |
+| `radix_grid_pure_int/` | 13 files: 4 PNG, 2 Python, 2 text, one JSON, one CSV, one HTML, one XLSX plus `.DS_Store` | taken |
 
-*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
+*Last altered 21 December 2026 (Phase 425: folder `radix_grid_pure_int/` read in `RADIX_GRID_STUDY.md`, register `named` to `taken`; the D23 register of 13 December 2026 kept).*

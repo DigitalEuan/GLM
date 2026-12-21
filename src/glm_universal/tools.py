@@ -15,6 +15,12 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 425: ``tools radix-grid`` reads
+ the supplied exact_arithmetic_study radix_grid_pure_int folder exactly --
+ all 65,536 base-10 cells re-derived, CSV/HTML/XLSX colours checked cell
+ for cell, with PNG, formatting, entropy wording and squares packing
+ refused -- with marks F1-F8 first).
+
 *Last altered 21 December 2026 (Phase 424: ``tools exact-wobble`` reads
  the supplied wobble Exact Integer Wobble folder exactly -- exact integer
  entries, extended mantissa/harmony/Cesaro/Golay/prime records, awareness
@@ -5602,6 +5608,51 @@ def _exact_wobble(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _radix_grid(args) -> int:
+    """The supplied Radix Grid folder, marks F1-F8 first."""
+    from .reasoning import radix_grid as rg
+    report = rg.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    snap = report["folder"]
+    grid = report["grid"]
+    cross = report["cross_format"]
+    docs = report["documents"]
+    print("the marks, declared before the figures")
+    print(f"  F1-F8  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    print(f"  folder           {snap['files']} files, {snap['bytes']} bytes, "
+          f"SHA-256 {snap['sha256']} "
+          f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}")
+    print(f"  grid             {grid['cells_ok']}/{grid['cells']} cells match "
+          f"the integer formula; exact {grid['exact']}, noisy "
+          f"{grid['noisy']}, coprime {grid['coprime']}, max ECW "
+          f"{grid['max_ecw']}, colours {grid['hex_colors_unique']} "
+          f"(green {grid['green']}, red {grid['red']}, yellow "
+          f"{grid['yellow']})")
+    print(f"  cross-format     CSV {cross['csv']['colors_ok']}/"
+          f"{cross['csv']['color_cells']} colours, HTML "
+          f"{cross['html']['cells_ok']}/{cross['html']['matched']} cells, "
+          f"XLSX {cross['xlsx']['colors_ok']}/"
+          f"{cross['xlsx']['color_cells']} colours in "
+          f"{cross['xlsx']['solid_fills']} solid fills")
+    print(f"  documents        exact count {docs['exact_count_matches']}, "
+          f"smooth columns {docs['smooth_columns_all_exact']} "
+          f"({docs['smooth_denominator_count']}), diagonal "
+          f"{docs['diagonal_all_exact']}, ratios "
+          f"{docs['ratio_half_all_exact']}/{docs['ratio_double_all_exact']}, "
+          f"yellow absent {docs['yellow_endpoint_absent']}")
+    print(f"  refusals         PNG pixels/.DS_Store, XLSX formatting and "
+          f"timestamps, absent #FFFF00 endpoint, qualitative entropy and "
+          f"squares packing; no held check and no Lean verification")
+    print(f"  marks met        {marks['met_count']}/{marks['count']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _cohn_elkies(args) -> int:
     """The phantom-hunt folder's five stored rational certificates, marks first."""
     from .reasoning import cohn_elkies as ce
@@ -9999,6 +10050,15 @@ def _parser() -> argparse.ArgumentParser:
              "and exact sequence samples, float and optical claims refused")
     wobble_line.add_argument("--json", action="store_true")
     wobble_line.set_defaults(handler=_exact_wobble)
+
+    radix_line = sub.add_parser(
+        "radix-grid",
+        help="the supplied exact_arithmetic_study radix_grid_pure_int "
+             "folder audited exactly: all 65,536 base-10 cells re-derived, "
+             "CSV/HTML/XLSX colours checked cell for cell, with PNG, "
+             "formatting, entropy wording and squares packing refused")
+    radix_line.add_argument("--json", action="store_true")
+    radix_line.set_defaults(handler=_radix_grid)
 
     cohn_line = sub.add_parser(
         "cohn-elkies",

@@ -300,6 +300,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 21 December 2026 (Phase 424): the supplied
                                    # wobble Exact Integer Wobble folder audit.
                                    "exact_wobble",
+                                   # 21 December 2026 (Phase 425): the supplied
+                                   # exact_arithmetic_study Radix Grid folder audit.
+                                   "radix_grid",
                                    # 21 December 2026 (Phase 421): the existing
                                    # tools from Phases 354 and 404-412 were
                                    # missing from this literal set, which made
