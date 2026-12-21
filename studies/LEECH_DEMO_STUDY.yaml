@@ -1,0 +1,94 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Pre-registration for the D23 folder read of `leechlean/demo/`.
+# Last altered 21 December 2026 (Phase 433 pre-registration).
+
+controls: []
+deciding_figure: To be measured under marks G1-G8.
+directives:
+- D13
+- D22
+- D23
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/leech_demo_audit.py
+  - constants.py
+  - runtime/toolbox.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: LEECH_DEMO_STUDY.md
+  test:
+  - test_leech_demo_audit.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: LEECH_DEMO_STUDY
+junctions: []
+last_altered: 21 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - G1
+  - G2
+  - G3
+  - G4
+  - G5
+  - G6
+  - G7
+  - G8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors:
+- LEECHLEAN_STUDY
+question: Does folder `demo/` of the supplied `leechlean` item give the GLM exact reusable
+  evidence, and do its finite claims hold when re-derived without importing or running any
+  supplied script?
+recomputed_by: '`glm_universal.reasoning.leech_demo_audit.audit`'
+related:
+- LEECHLEAN_STUDY
+- LEECH_ENGINE_STUDY
+- LEECH_BRIDGE_STUDY
+- LEECH_LEAN_PARTS_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-folder-offers-and-what-is-taken
+  heading: 1. What the folder offers, and what is taken
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-result
+  heading: 8. The result
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The leechlean demo folder — four demos, the sample file, the stitched file and the move journey
+verdict: 'Pre-registration: measurement to follow. The marks G1-G8 are declared before the audit
+  module exists.'
+wobble_deps: []
