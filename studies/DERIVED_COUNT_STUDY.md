@@ -1,0 +1,121 @@
+# Growing the derived count honestly: Task 1 part 1, counting what the stack already derives
+
+## Tier 0 — the coarse read
+
+**Question.** Can the round ledger's derived count grow honestly — by listing three derivations the rule already re-derives but the ledger does not count, and declaring six new records for answers the live question path already returns with a `derive` plan — with every value re-derived in a fresh interpreter before it counts?
+
+**Verdict.** To be measured under marks G1–G8.
+
+**Deciding figure.** To be measured under marks G1–G8.
+
+**Recomputed by.** `glm_universal.reasoning.blockers.faculty_ledger`
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+---
+
+*Created 21 December 2026 by the development round of Phase 438 (directives D7 and D13; owner direction D-022): the pre-registration of Task 1 part 1, written before any record or ledger row is added.*
+
+## 0. What this document is
+
+Task 1 of the owner's active development queue of 21 December 2026 is **grow the derived count honestly**. `AIM.md` names the aim: grow `derive`, widen `reach`, never `confident-wrong`. The round ledger (`reasoning.blockers.faculty_ledger`) classes every measured result by its mechanism: `table` (the register holds the answer), `addressed` (geometry recovers a label the register still holds) and `derived` (no register holds the answer; the system composes it from premises). Only `derived` counts toward the aim.
+
+The ledger on 21 December 2026 reads **1 table, 3 addressed and 10 derived of 14 rows** — 10/14 = 71.42 %. The four non-derived rows are classed by mechanism and are recall: they cannot become `derived` without changing what they are. **100 % of these 14 rows is therefore not possible.** The count grows instead by adding honest `derived` rows, each backed by a declared derivation record that a fresh interpreter re-derives from its declared premises alone (`reasoning.derive_rule`). A record counts only when `derive_rule.verify` returns `derived`; a value with no re-derivation, a wrong value or a float is refused.
+
+The tree already holds 11 declared records and all 11 verify as `derived`, but the ledger lists only the 8 that arrived with the laws of 14 and 15 December 2026. Three verified records — `stepwise-power-36`, `thermal-voltage-300` and `fb-trace-resistance` — are not listed in the ledger at all. And several answers the live question path already returns with a `derive` plan are not yet declared records. This round is **part 1** and takes two small steps:
+
+1. list the three already-declared, already-verified derivations in the ledger;
+2. declare six new records for derivations the question path already performs on the 34-question probe, and list them in the ledger only after the fresh interpreter re-derives each value.
+
+Later parts of Task 1 remain queued: the typed derivation planner's six solvable benchmark tasks, the school operations that are not a single exact number (like terms, quadratic roots, derivative), the arithmetic/gcd/prime examples, and further stack outputs. Task 2 (scored-set failures and refusal reasons) and Task 3 (reach) stay queued.
+
+## 1. Why these nine rows, and why honesty allows them
+
+* **The three unlisted records** already sit in `reasoning.derive_rule.DECLARED`; `derive_rule.verify` re-derives each in a fresh interpreter today. They were measured before the ledger was built (the typed chain planner's power answer, the thermal voltage and the fb trace resistance) and were simply never given a ledger row. Listing them is not new capability; it is a fair count of what the rule already checks.
+* **The six new records** are answers the live `ask_routed` path already returns with a `derive` plan on the probe questions: the molar mass of water (`theme` field frame recomputed on read), the definite integral, the sine limit, the projectile height, the photon energy and the conversion of 3 metres to feet. No register holds these answers; each is computed from premises. Each new record's value must equal the stack's own exact output, and each is re-derived in a fresh interpreter from its declared premises alone.
+* **The ledger's `addressed` and `table` rows stay exactly as they are.** No class is changed to inflate the share.
+
+## 2. The questions
+
+* **G1.** Do the three already-declared records not listed (`stepwise-power-36`, `thermal-voltage-300`, `fb-trace-resistance`) each gain a ledger row classed `derived`, with the record id in the reason, and are the existing 14 rows unchanged?
+* **G2.** Do six new declared records exist for derivations the live probe answers with a `derive` plan — molar mass of water `3603/200`, definite integral `12`, sine limit `5`, projectile height `5`, photon energy exact `1989/4000000000000000000000`, and 3 metres in feet `1250/127` — and does each value equal the stack's own exact output?
+* **G3.** Does `derive_rule.verify` return `derived` for every one of the six new records and all declared records, from the declared premises alone in a fresh interpreter, with 0 refused?
+* **G4.** Does the ledger now read `derived` 19 of 23 (82.60 %), with `table` 1 and `addressed` 3, and does every derived row name a fresh-interpreter check?
+* **G5.** Do the controls hold: a planted wrong value is refused by `verify`, a record with no script is refused, a float value is refused, the rule's own four checks still pass, and a new record whose value differs by one from the stack output is refused?
+* **G6.** Is reach unchanged: on the 34-question probe the question path reads 33 correct, 0 wrong, 1 refused, with 34 of 34 paraphrases stable; the grammar alone reads 2 correct, 1 wrong and 31 refused; the typed planner answers 23 canonical questions and the plan split stays `derive` 14 / `table` 9; no confident-wrong?
+* **G7.** Is the change exact and scoped: `derive_rule.py` and `blockers.py` have 0 float sites and 0 certain float divisions; the focused tests pass; the blocked `blockers.json` cache is re-taken by its own command and recorded; no held check runs and no Lean verification is claimed?
+* **G8.** Are the owner decisions D-017 to D-023 recorded in `WORK.yaml`, the three `.s1p` files and the `.mp3` file recorded with size and SHA-256 and unchanged, and `cent_compiler_v12/tests` left aside in the `CENT_WHEELS_STUDY` register, with no parked wiring done this round?
+
+## 3. The marks, declared before the code
+
+| Mark | What is measured | Met when | Result |
+|---|---|---|---|
+| **G1** | the three unlisted declared records | each gains a ledger row classed `derived` citing its record id; the existing 14 rows keep their classes and order | — |
+| **G2** | six new declared records from live `derive` answers | the six records exist with the six values named in §2; each value equals the live stack output exactly | — |
+| **G3** | fresh-interpreter re-derivation | `derive_rule.verify` returns `derived` for each of the 17 records, 0 refused, and each value is re-derived from its declared premises alone | — |
+| **G4** | the raised ledger | `faculty_ledger` reads table 1, addressed 3, derived 19 of 23 (82.60 %), each derived row naming its fresh-interpreter check | — |
+| **G5** | controls and refusals | planted wrong value refused, no-script record refused, float value refused, rule's own 4 checks hold, and a new record one away from the stack output is refused | — |
+| **G6** | reach unchanged | question path 33 / 34 correct, 0 wrong, 1 refusal, 34 / 34 paraphrases stable; grammar alone 2 / 34 with 1 wrong; typed planner 23; plan split derive 14 / table 9 | — |
+| **G7** | exactness, tests and scope | the two touched modules have 0 float sites and 0 certain float divisions; focused tests pass; `blockers.json` is re-taken and fresh; no held check ran and no Lean verification is claimed | — |
+| **G8** | decisions and parked data | D-017 to D-023 recorded; three `.s1p` files and the `.mp3` file recorded with size and SHA-256 and unchanged; `tests/` left aside in the register; no parked wiring done | — |
+
+A missed mark is the finding, not a fault of the line.
+
+## 4. Exact protocol
+
+### 4.1 The three ledger rows for existing records
+
+`faculty_ledger()` gains three rows, each `"class": "derived"`, `"measured_in": "glm_universal.reasoning.derive_rule"`, with a reason that names the record id: `stepwise-power-36`, `thermal-voltage-300` and `fb-trace-resistance`. The existing 14 rows keep their text, order and class.
+
+### 4.2 The six new declared records
+
+Each is a `Derivation` in `reasoning.derive_rule.DECLARED` whose `value` is an exact `Fraction`, whose `premises` are declared numbers as text, whose `produced_by` names the live command that produced the answer, and whose `rederive` is a plain-Python script over `Fraction` only (no import of this package).
+
+| record id | live answer | exact value | premises | re-derivation |
+|---|---|---|---|---|
+| `molar-mass-water-3603-200` | `what is the molar mass of water?` → `3603/200 (= 18.015)` | `3603/200` | H `1008/1000`, O `15999/1000`, counts 2 and 1 | `2*H + 1*O` |
+| `integral-3x2-2x-0-2` | `evaluate the definite integral: the integral from 0 to 2 of (3x^2 + 2x) dx` → `12` | `12` | coefficients `3` and `2`, lower `0`, upper `2` | `3*upper^3/3 + 2*upper^2/2 - F(lower)` |
+| `sine-limit-5x-x` | `what is the value of the limit as x goes to 0 of sin(5x)/x` → `5` | `5` | `a = 5`, `b = 1` | `a / b` under `sin(t)/t -> 1` |
+| `projectile-height-30-20-10` | projectile at 30°, 20 m/s, g = 10 m/s² → `5 m` | `5` | speed `20`, exact `sin(30°) = 1/2`, gravity `10` | `(speed * sin_angle)^2 / (2 * gravity)` |
+| `photon-energy-400nm` | photon at 400 nm, h = 6.63e-34 J s, c = 3e8 m/s → `4.97e-19 J` rounded | `1989/4000000000000000000000` | h `6.63e-34`, c `3e8`, wavelength 400 nm = `1/2500000` m | `h * c / wavelength` (exact rational; the form's declared rounding gives 4.97e-19) |
+| `metres-3-in-feet` | `convert 3 metres to feet` → `1250/127 (= 9.8425 rounded to 4 places)` | `1250/127` | length `3`, foot factor `381/1250` m | `length / foot_in_metres` |
+
+Their ledger rows are added only when `derive_rule.verify` returns `derived` for each; each row's reason names its record id.
+
+### 4.3 The ledger and the share
+
+`faculty_ledger()` then holds 23 rows: 1 `table`, 3 `addressed`, 19 `derived`. The derived share is computed as a `Fraction` by `derive_dashboard.share` and printed as the exact fraction `19/23` and the decimal `82.60` (truncated to two places, as the dashboard already does). The rule reads `17 of 17` re-derived.
+
+### 4.4 The cached blockers measurement
+
+`reasoning/blockers.py` is in the digest of its own cached measurement `reasoning/_data/blockers.json`. Adding ledger rows changes that digest, so the cache is re-taken with its own command (`tools blockers --write`) so the cache stays fresh; the probe questions, their paraphrases, the pass mark and the scoring rule are unchanged, so the probe figures must stay 2 correct / 1 wrong / 31 refused on the grammar and 31 stable of 34. The re-take is recorded with its effect; it is not a corpus check or a pinned take.
+
+## 5. Controls and refusals
+
+* **Wrong-value control.** A new record whose value is one away from its re-derivation (for example `3604/200` for the water molar mass) is refused by `verify`.
+* **Silent record control.** A record with no script is refused and never counts.
+* **Float control.** A `Derivation` built with a float value raises `RuleError`.
+* **Rule control.** `derive_rule.check()` still reports 4 of 4 marks and its count equals the declared 17 of 17.
+* **No-change control.** The 14 existing ledger rows keep their classes (`table` 1, `addressed` 3, the original 10 `derived`) and the probe's 34 questions are unchanged.
+* **Refusals.** No held check runs; no stored measurement other than the module's own `blockers.json` cache is re-taken; no Lean verification is claimed; the parked data is not wired.
+
+## 6. What is left for later parts of Task 1
+
+The typed derivation planner's six solvable benchmark tasks (its 24 controls are refusals, held not derived); the school operations whose answer is symbolic or a pair (like terms, quadratic roots, derivative); the arithmetic, gcd-lcm and prime examples; other stack derivations with exact values; and comparing the ledger's derived count against the live census engine by engine. Each later part declares before code and adds rows only after a fresh interpreter re-derives the value.
+
+## 7. Files
+
+* `studies/DERIVED_COUNT_STUDY.md` — this study; `studies/DERIVED_COUNT_STUDY.yaml` — its manifest.
+* `src/glm_universal/reasoning/derive_rule.py` — the six new declared records and the updated docstring.
+* `src/glm_universal/reasoning/blockers.py` — three rows for the existing records and six for the new records; the cached measurement re-taken into `src/glm_universal/reasoning/_data/blockers.json`.
+* `src/glm_universal/tests/test_derive_rule.py` — the 17 records, the six values against the stack, and the controls.
+* `src/glm_universal/tests/test_derive_dashboard.py` — the raised ledger and share, the report and JSON figures.
+* `src/glm_universal/tests/README.md` — the row notes for the two test files.
+* `studies/CENT_WHEELS_STUDY.md` — the `tests/` register row and a dated note (D-020).
+* `source_material/ToDo/formula_wheel/` — the three supplied `.s1p` files (read only); `source_material/ToDo/rgb_study/kittenstrike1-quothello-therequot-158832.mp3` — the supplied audio file (read only).
+* `source_material/INTAKE.yaml` — the `formula_wheel` and `rgb_study` records updated with the parked data.
+* `STATUS.md`, `WORK.yaml`, `WHITEBOARD.md` — the round's record.
+
+## 8. The result
+
+To be written after the implementation is measured.

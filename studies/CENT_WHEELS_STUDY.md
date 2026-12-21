@@ -1229,9 +1229,11 @@ it at all. Neither is a reading, and the census counts both.
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | taken in §16 |
 | `review/` | one Python file | taken in §16 |
-| `tests/` | 35 files: 34 Python | named |
+| `tests/` | 35 files: 34 Python; the compiler's own tests, partly read in `CENT_OPEN_PARTS_STUDY.md` (27 suites, 1,061 checks) | named (left aside by the owner's direction of 21 December 2026: the GLM holds its own tests once the module is in place) |
 | `tools/` | one Python file | taken in §16 |
 | `wheels/` | 41 JSON wheel tables, the fifteen cent wheels | taken |
+
+*Last altered 21 December 2026 (owner direction, `WORK.yaml` D-020: folder `tests/` is left aside as named; the GLM holds its own tests once the module is in place and the queue moves on to development; no supplied byte changed).*
 
 *Last altered 20 December 2026 (Phase 417: §16 reads `patches/`, `review/` and `tools/`; the three register rows move from unread to taken).*
 

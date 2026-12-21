@@ -39,6 +39,7 @@
 # measured, 8 of 8 marks met; window measured, named open questions and
 # outside-head evidence in `DIALOGUE_REST_STUDY.md`).
 #
+# Last altered 21 December 2026 (Phase 438: owner decisions D-017 to D-023 recorded; the three VNA traces and the audio file are brought into `source_material/ToDo/`; `DERIVED_COUNT_STUDY.md` pre-registered Task 1 part 1, growing the derived count honestly under marks G1-G8).
 # Last altered 21 December 2026 (Phase 437: `DIMENSIONS_REQUEST_STUDY.md` read the last named folder `RequestProject/` of `dimensions_aristotle` against the tree; marks R1, R3, R4, R5, R7 and R8 plus R2 and R6 met 8/8; 4 of 8 headline results already proved in the tree, 4 new; folder moves from named to taken; the plan review is in §8.10).
 # Last altered 21 December 2026 (Phase 436: `LEECH_ROUND_STUDY.md` audited the supplied leechlean round folder `2_LEECHLEAN_STUDY/` against the tree; marks R1, R3, R5, R8 met, R2, R4, R6, R7 missed; the claimed port is absent, the Lean half stands, the compile logs contradict the claim, the 15/15 help is unreachable, the stored report arithmetic is consistent; folder moves from named to taken).
 # Last altered 21 December 2026 (Phase 435: `NOWMOMENT_QUERY_STUDY.md` closed Phase 1 of the supplied `HISTORY_RECORDED_NOW_V4_STUDY` item over the package's own carriers; the loop names 125 of 142 declared carriers itself at Z with 0 wrong, the item's six rows do not stand as queries (rule 1/6, states outside [0,1), TAX not reproduced, 0xBB67AE ambiguous), and the nonsense control shows the loop reads the carrier, not the wording; marks Q7 and Q8 met, Q1-Q6 missed as findings, 11 tests, `tool nowmoment query`).
@@ -1748,23 +1749,27 @@ last_altered: 20 December 2026  # Phase 403: confidence at rate 3/5; named subst
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: machine-reading
-  phase: 403
-  focus: "Say the `confidence` substrate fact at bit-flip rate 3/5 for distances 0..3 as GLM-BAT on the `machine-reading` line and close the named rate list: declare the rule, the 6 questions and marks T1-T4, C1, C2 and P1 before code in `CARRIED_READ_STUDY.md` §7.47, add the rate-3/5 branch to `carried_read._certificate` (the census and confidence coset counters, posterior 3^d 2^(24-d) over the coset weight sum of 3^w 2^(24-w), gcd reduction), accept rate 3/5 in `typed_ladder._substrate_chain`, admit all 6 questions with one certificate step computed at step 1 and no carried step, refuse a last-step lie at step 1, leave the answers unchanged with the gate on and off, keep the six rate-1/6 controls returning no chain, and walk the census once for distances 0 and 1 in one program."
-  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: the named substrate rate list is complete, so the next round turns to other development, with other rates (such as 1/6) and the prime bound above 10^9 unsaid; the `llvq` citation and the stored step-count readings wait on the owner's release."
+  phase: 438
+  focus: "Task 1 part 1 of the owner's development queue, grow the derived count honestly: declare the rule, values and marks G1-G8 before code in `DERIVED_COUNT_STUDY.md`; count the three declared derivations the ledger does not yet list (`stepwise-power-36`, `thermal-voltage-300`, `fb-trace-resistance`), and declare six new records for derivations the question path already answers with a `derive` plan (molar mass of water, definite integral, sine limit, projectile height, photon energy, metres in feet), each re-derived in a fresh interpreter before it enters `faculty_ledger`."
+  next_action: "Phase 438 pre-registers Task 1 part 1; after the measurement the ledger rises from derived 10 of 14 to 19 of 23 and the rule reads 17 of 17. Later parts of Task 1 (the planner's six solvable tasks, like terms, quadratic roots, derivative, gcd-lcm, prime, conversion examples) and Task 2 (fix scored-set failures and align refusal reasons) and Task 3 (widen reasoning reach) stay queued. Parked: formula_wheel Priority 2 waits on the recorded VNA files; rgb_study waits on the recorded audio and puzzle rows and the RGB caveat; HISTORY_RECORDED_NOW_V4_STUDY wording layer is a later-stage investigation; cent_compiler_v12/tests is left aside; the iron answer stays as a known catch test. Holds stay: ubp_system_kb, ubp_lang_kb_combined_v4, the owner Lean build and the standing checks."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
-    - studies/CARRIED_READ_STUDY.md
-    - src/glm_universal/reasoning/tool_machine.py
-    - src/glm_universal/reasoning/typed_ladder.py
-    - src/glm_universal/reasoning/carried_read.py
-    - src/glm_universal/tests/test_typed_confidence_three_fifths.py
+    - studies/DERIVED_COUNT_STUDY.md
+    - studies/CENT_WHEELS_STUDY.md
+    - source_material/INTAKE.yaml
+    - src/glm_universal/reasoning/derive_rule.py
+    - src/glm_universal/reasoning/blockers.py
+    - src/glm_universal/tests/test_derive_rule.py
+    - src/glm_universal/tests/test_derive_dashboard.py
     - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_typed_confidence_three_fifths.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_derive_rule.py src/glm_universal/tests/test_derive_dashboard.py src/glm_universal/tests/test_blockers.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"
     - "git diff --check"
 
 decisions:
@@ -1848,6 +1853,41 @@ decisions:
     row: supplied-items
     decision: "`cent_compiler_v12` scale: do not add a manual scale transfer contract. Treat scale as settled in the GLM system and derive the route from fixed-factor multiplication (`scale(x, k) = mult(x, k)`) using the compiler's existing declarations and passing `mult` route."
     why: "The owner's input that scale is properly settled in the GLM system and that a better solution exists than manually setting it."
+  - id: D-017
+    date: 21 December 2026
+    row: supplied-items
+    decision: "`formula_wheel` Priority 2 VNA data: record the three calibrated `.s1p` files in `source_material/ToDo/formula_wheel/` exactly as supplied (`ring slot measured.s1p` 10,103 bytes SHA-256 `d916949bdcce147e2d246d9674469042f35bc7b79a3e0683b64b5bf9aad20f4d`, `short.s1p` 14,037 bytes SHA-256 `b1b77b240976102c23265d308dc34440f7269641a19329a726138b14b6029d78`, `delay_short.s1p` 18,331 bytes SHA-256 `ddb0a75da7872675b1b89aeb199056a05f370e4f0d8d90ee346166e3efaa8e67`, from the scikit-rf data set). Wiring the blind ranking is queued for later; Priority 2 stays deferred and no measured RF validation is claimed."
+    why: "The owner supplied the calibrated VNA traces the ranking part was waiting for, and parked the wiring."
+  - id: D-018
+    date: 21 December 2026
+    row: supplied-items
+    decision: "`rgb_study`: bring the supplied audio file in from GitHub to `source_material/ToDo/rgb_study/kittenstrike1-quothello-therequot-158832.mp3` (43,467 bytes, 42.4 KB, SHA-256 `4fd527d163cbb492af6287bc6ee0eb54478dc40085460b68b91ad652b3305cf5`, from Pixabay); convert it to PCM16 `.wav` if needed at wiring time. Use `source_material/done/hiding_in_floats/elf/puzzles.csv` for the puzzle rows. The RGB colour metric as a semantic distance works only for carefully assigned words. Wiring is queued for later."
+    why: "The owner supplied the missing audio input, named the puzzle rows, and gave the RGB caveat; the wiring is parked."
+  - id: D-019
+    date: 21 December 2026
+    row: supplied-items
+    decision: "`HISTORY_RECORDED_NOW_V4_STUDY`: leave the possible text-to-carrier wording layer as-is for now; it is a later-stage investigation because the GLM system is changing rapidly."
+    why: "The owner's direction to park the wording layer."
+  - id: D-020
+    date: 21 December 2026
+    row: platform
+    decision: "`cent_compiler_v12/tests`: leave this named folder aside. The GLM holds its own tests once the module is in place; take no folder read. Move on."
+    why: "The owner asked for this confirmation and for the queue to move to development."
+  - id: D-021
+    date: 21 December 2026
+    row: machine-reading
+    decision: "Iron atomic weight: leave the held-out answer 55.84 against 55.845 in place as a known catch test; its reason is clear."
+    why: "The owner's direction not to change the iron answer while strengthening the scored sets."
+  - id: D-022
+    date: 21 December 2026
+    row: machine-reading
+    decision: "Active development queue, in order: (1) grow the derived count honestly (started in Phase 438, in small batches); (2) fix scored-set failures and align refusal reasons (contract refusal reasons 12 of 51; adversarial set 56 of 67 safe, 8 of 42 expected answers refused, 3 wrong; re-take the scored sets on the current tree, leave the iron answer alone, fix fragment mismatches, name the real missing precondition); (3) widen reasoning reach (new question classes with paraphrases, lower unexpected refusals, report derived vs recalled for each new class). Keep confident-wrong at 0 and finish with a plain-English summary."
+    why: "The owner's development order of 21 December 2026 to make the GLM a reasoning machine rather than a lookup table."
+  - id: D-023
+    date: 21 December 2026
+    row: release-checks
+    decision: "`ubp_system_kb`, `ubp_lang_kb_combined_v4`, the owner-side Lean build and the standing checks remain on hold; do not work on them."
+    why: "The owner restated the holds on 21 December 2026."
 
 open_questions:
   - id: Q-001

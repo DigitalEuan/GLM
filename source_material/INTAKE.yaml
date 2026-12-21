@@ -2363,17 +2363,19 @@ items:
     folder and the register before and after a fresh load. Layer counts are unchanged (reference 41/41
     both policies, raw EXT10 41/41 agreement, EXT10 + rank/P/T/C and full carrier 19/41 held and 31/41
     agreeing, 40/40 carriers round-trip); 5 tests pass.'
-  last_action: '18 December 2026 (Phase 333): the Phase 332 split is reviewed -- the adapter disables
-    bytecode writing while loading the supplied script, so the item folder stays byte-identical without
-    a `__pycache__`; the protocol hash has one definition, the case-sense helper is shared, the module
-    text states the eleven-field schema, and the read-only test snapshots the whole supplied folder
-    and register; 5 focused tests pass; the record stays study_drafted with Priority 2 and Priority
-    5 deferred and blocked'
-  next_step: D-008 4.1 and 4.2 are done (FORMULA_WHEEL_LAYERS_STUDY, 4 of 4 marks L1-L4, 5 tests).
-    Priority 2 (blind RF ranking on calibrated VNA S11(f) traces / real load) and Priority 5 (explicit
-    physical operators in Lean) remain deferred and blocked in this ledger; claim no measured RF validation
-    or Lean verification; the supplied 06 and 08 scripts still fail on unsupplied modules; run no
-    held checks.
+  - 'recorded 21 December 2026 (owner direction; wiring queued): the three calibrated VNA S11(f) files
+    are now in the item folder -- `ring slot measured.s1p` (10,103 bytes, SHA-256 d916949bdcce...0f4d),
+    `short.s1p` (14,037 bytes, SHA-256 b1b77b240976...9d78) and `delay_short.s1p` (18,331 bytes, SHA-256
+    ddb0a75da787...8e67), from the scikit-rf data set, byte-identical to the attached files; the blind-ranking
+    wiring waits on the queued development work and no measured RF validation is claimed.'
+  last_action: '21 December 2026: the owner supplied three calibrated VNA S11(f) files (`ring slot measured.s1p`,
+    `short.s1p`, `delay_short.s1p`), brought in from the scikit-rf data set and recorded with size and
+    SHA-256; Priority 2 wiring is queued and not done this round'
+  next_step: '21 December 2026: the owner supplied the calibrated VNA S11(f) files, so the Priority 2
+    data gap is closed and the blind-ranking wiring is queued; no measured RF validation is claimed.
+    Earlier (D-008 4.1 and 4.2 done, FORMULA_WHEEL_LAYERS_STUDY, 4 of 4 marks L1-L4, 5 tests): Priority
+    2 (blind RF ranking) and Priority 5 (explicit physical operators in Lean) remain deferred and blocked
+    in this ledger; the supplied 06 and 08 scripts still fail on unsupplied modules; run no held checks.'
 - id: glm_vision_experiments_v14
   path: done/glm_vision_experiments_v14.py
   kind: code
@@ -10384,12 +10386,16 @@ items:
     certificate 7/43/72/6, rewire and documents), no float values, 14 focused tests pass, specific
     GLM questions exit 0, and `intake use` records the passing Step 41 run. Marks A1-A6 met; supplied
     bytes unchanged; no script run or measurement retaken.'
-  next_step: Phase 430 (21 December 2026) answered stored-result topics in `RGB_WORKING_USE_STUDY.md`;
-    marks A1-A6 are met and the intake `glm_use` records the passing Step 41 GLM question. Remaining
-    gaps are the absent external images/audio and output paths, the 17 absent working and 10 absent
-    script references in supplied prose, the two supplied-document hash typos left untouched, runtime/PIL/replay
-    and benchmark measurements, and the owner-side Lean build. The item's data stage remains study_drafted;
-    the census and full retake stay locked.
+  next_step: '21 December 2026: the owner supplied the missing audio input `kittenstrike1-quothello-therequot-158832.mp3`,
+    brought in from GitHub to `source_material/ToDo/rgb_study/` (43,467 bytes, 42.4 KB, SHA-256 4fd527d163cb...b5cf5,
+    from Pixabay; convert to PCM16 `.wav` if needed at wiring time), named `source_material/done/hiding_in_floats/elf/puzzles.csv`
+    for the puzzle rows, and stated that the RGB colour metric as a semantic distance works only for
+    carefully assigned words. The wiring is queued; the item data stage stays study_drafted and no
+    run, retake or held check is claimed. Earlier (Phase 430, RGB_WORKING_USE_STUDY.md): marks A1-A6
+    are met and the intake `glm_use` records the passing Step 41 GLM question; remaining gaps are the
+    absent external images/audio and output paths, the 17 absent working and 10 absent script references
+    in supplied prose, the two supplied-document hash typos left untouched, runtime/PIL/replay and benchmark
+    measurements, and the owner-side Lean build; the census and full retake stay locked.'
 - id: ARC_AGI
   path: done/ARC_AGI
   kind: code
