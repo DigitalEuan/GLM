@@ -1,0 +1,115 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 21 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 8 of 8 marks F1-F8 met; 14 files, 2,656,989 bytes, SHA-256 `f846800b...80ab7`; 59/59
+  exact entries and 7/7 exact generators; 41 mantissa rows, 50 harmony rows, 7 Cesaro bounds, Golay 4,096
+  with mean `3433/1024`, 7 NRCI regimes and 24 extended primes; 7/7 awareness pairs with 48 bits lost;
+  Protocol I 19,995 transitions / max 14 / Gray 1; 9/9 ordered null and 11/11 TMM samples; `tool exact
+  wobble` and `tools exact-wobble` answer with marks F1-F8 first.
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - intake/compat/phase1_convergence.py
+  - reasoning/exact_wobble.py
+  - reasoning/mantissa.py
+  - runtime/toolbox.py
+  - tools.py
+  lean:
+  - WobbleBits
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: EXACT_WOBBLE_STUDY.md
+  test:
+  - test_connected_machine.py
+  - test_exact_wobble.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: EXACT_WOBBLE_STUDY
+junctions: []
+last_altered: 21 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  met:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does folder `Exact Integer Wobble/` of the supplied `wobble` item — its exact-integer modulator
+  study, mantissa module, seven JSON records and two evidence notes — give the GLM exact reusable instruments,
+  and do its finite integer claims hold when re-derived from the stored inputs?
+recomputed_by: '`glm_universal.reasoning.exact_wobble.audit`'
+related:
+- WOBBLE_BIT_REVERSIBILITY_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-folder-offers-and-what-is-taken
+  heading: 1. What the folder offers, and what is taken
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Folder Exact Integer Wobble — exact integer wobble, mantissa and number-theory records, audited
+  exactly
+verdict: 'The exact finite integer and rational claims hold and the float, optical, persistence and wall-clock
+  claims are refused. Folder `Exact Integer Wobble/` is read in full (14 files: 2 Python, 7 JSON, 2 Markdown,
+  2 PNG plus `.DS_Store` 6,148 bytes; 2,656,989 bytes; SHA-256 `f846800b...80ab7`). The supplied `mantissa.py`
+  is byte-identical to the tree''s `reasoning/mantissa.py`; the supplied `exact_integer_study.py` is not
+  run and its static defects are recorded. All 59 exact study entries, the 41 mantissa rows, 50 harmony
+  rows, 7 Cesaro bounds, Golay census, 7 NRCI regimes, 24 extended prime rows and 7 GLM awareness projection
+  pairs reproduce exactly; Protocol I and the 9 ordered null and 11 TMM sequence samples reproduce exactly.
+  Float entropies, reflectance optics, Protocol IV persistence, NRCI transcendental taxes, capped sentinel
+  periods, PNG pixels and wall-clock are refused. All eight marks F1-F8 are met.'
+wobble_deps: []

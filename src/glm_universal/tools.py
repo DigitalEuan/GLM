@@ -15,6 +15,12 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 424: ``tools exact-wobble`` reads
+ the supplied wobble Exact Integer Wobble folder exactly -- exact integer
+ entries, extended mantissa/harmony/Cesaro/Golay/prime records, awareness
+ projections, Protocol I and exact sequence samples, with float and
+ optical claims refused -- with marks F1-F8 first).
+
 *Last altered 21 December 2026 (Phase 423: ``tools design-track`` reads
  the supplied dimensions_aristotle design-track folder exactly -- cyclic
  Golay, cosets and sextets, clarification arms, head-to-head protocols,
@@ -5537,6 +5543,65 @@ def _design_track(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _exact_wobble(args) -> int:
+    """The supplied Exact Integer Wobble folder, marks F1-F8 first."""
+    from .reasoning import exact_wobble as ew
+    report = ew.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    snap = report["folder"]
+    exact_study = report["exact_study"]
+    ext = report["extended"]
+    awareness = report["awareness"]
+    protocols = report["protocols"]
+    optics = report["optics"]
+    float_study = report["float_study"]
+    print("the marks, declared before the figures")
+    print(f"  F1-F8  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    print(f"  folder           {snap['files']} files, {snap['bytes']} bytes, "
+          f"SHA-256 {snap['sha256']} "
+          f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}")
+    print(f"  mantissa         supplied copy identical to tree "
+          f"{report['static']['mantissa_identical']}; supplied study "
+          f"not run (float literals {report['static']['study_float_literals']}, "
+          f"float calls {report['static']['study_float_calls']})")
+    print(f"  exact study      {exact_study['rows_ok']}/"
+          f"{exact_study['rows_total']} entries, {exact_study['mean_run_ok']} "
+          f"mean runs, twin pairs {exact_study['twin_ok']}/"
+          f"{exact_study['twin_pairs']}, constant generators "
+          f"{exact_study['constant_pairs_ok']}/7, comparative means "
+          f"{exact_study['comparative_ok']}")
+    print(f"  extended         mantissa {ext['mantissa_ok']} "
+          f"({ext['mantissa_dyadic']} dyadic, {ext['mantissa_odd_prime']} "
+          f"odd prime), harmony {ext['harmony_ok']}/50, Cesaro "
+          f"{ext['cesaro_ok']}/7, Golay {ext['golay']['syndromes_hit']} "
+          f"mean {ext['golay']['exact_mean']}, NRCI {ext['nrci_ok']}/7, "
+          f"extended primes {ext['extended_primes_ok']}/24, Sturmian "
+          f"targets {ext['sturmian_rows']}")
+    print(f"  awareness        rows {awareness['rows_ok']}/7, bits lost "
+          f"{awareness['bits_lost']}")
+    print(f"  protocols        Protocol I {protocols['protocol_i']['standard_transitions']} "
+          f"positional transitions, mean "
+          f"{protocols['protocol_i']['standard_mean']}, max "
+          f"{protocols['protocol_i']['standard_max']}, Gray "
+          f"{protocols['protocol_i']['gray_transitions']}; null ordered "
+          f"samples {optics['null']['ordered_samples_ok']}/9; TMM "
+          f"samples {optics['tmm']['samples_ok']}/11")
+    print(f"  float study      defect {float_study['negative_stream_counts']} "
+          f"negative stream counts, {float_study['sum_not_600']}/57 sums "
+          f"not 600")
+    print(f"  refusals         float entropies/means, optics and persistence, "
+          f"NRCI transcendental taxes, capped sentinel periods, PNG pixels "
+          f"and wall-clock; no held check and no Lean verification")
+    print(f"  marks met        {marks['met_count']}/{marks['count']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _cohn_elkies(args) -> int:
     """The phantom-hunt folder's five stored rational certificates, marks first."""
     from .reasoning import cohn_elkies as ce
@@ -9925,6 +9990,15 @@ def _parser() -> argparse.ArgumentParser:
              "stored geometry and clocks (about 1 s)")
     design_line.add_argument("--json", action="store_true")
     design_line.set_defaults(handler=_design_track)
+
+    wobble_line = sub.add_parser(
+        "exact-wobble",
+        help="the supplied wobble Exact Integer Wobble folder audited "
+             "exactly: exact integer entries, extended mantissa/harmony/"
+             "Cesaro/Golay/prime records, awareness projections, Protocol I "
+             "and exact sequence samples, float and optical claims refused")
+    wobble_line.add_argument("--json", action="store_true")
+    wobble_line.set_defaults(handler=_exact_wobble)
 
     cohn_line = sub.add_parser(
         "cohn-elkies",

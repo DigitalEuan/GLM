@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 15 December 2026 (study_manifest --sync).
+# Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'The bit-cost instrument answers 3 of 3 declared questions exactly and holds its three
@@ -51,7 +51,7 @@ follow_ups: []
 hand_fields: []
 id: WOBBLE_BIT_REVERSIBILITY_STUDY
 junctions: []
-last_altered: 15 December 2026
+last_altered: 21 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -74,7 +74,8 @@ predecessors: []
 question: Does the supplied item `wobble` help the GLM as it offers, once its tests pass, its finite claims
   are proved in Lean and its help is measured?
 recomputed_by: '`glm_universal.reasoning.bit_cost.bit_cost_report`'
-related: []
+related:
+- EXACT_WOBBLE_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1

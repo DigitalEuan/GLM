@@ -6292,6 +6292,7 @@ items:
   stage: lean_written
   studies:
   - WOBBLE_BIT_REVERSIBILITY_STUDY
+  - EXACT_WOBBLE_STUDY
   tests:
   - item:bit_reversibility_study.py
   - item:Exact Integer Wobble/exact_integer_study.py
@@ -6548,13 +6549,29 @@ items:
     bound and the integer residue are new. `lean_check` passes: 432 files (181 module files), 9776
     declarations. This is the static check only -- no Lean toolchain here, so no proof is typechecked
     and no file is Lean verified until the owner''s `scripts/rebuild_lean.sh` writes its build record.'
+  - 'read 21 December 2026 (Phase 424, `EXACT_WOBBLE_STUDY`): folder `Exact Integer Wobble/`
+    has 14 files (2 Python, 7 JSON, 2 Markdown, 2 PNG, plus `.DS_Store`), 2,656,989 bytes,
+    SHA-256 `f846800b...80ab7`; `mantissa.py` is byte-identical to `reasoning/mantissa.py`,
+    while `exact_integer_study.py` is not run (3 float literals, 13 float calls, 2 `/home/z`
+    paths, absent `phase1_convergence`); all 59 exact study entries and 71 mean-run decimals
+    match, including the four exact constant generators and exact integer comparative means;
+    the extended records reproduce 41 mantissa rows, 50 harmony rows, 7 Cesaro bounds, the
+    Golay census 4,096 with exact mean `3433/1024`, 2,325 unique / 1,771 ambiguous, 7 NRCI
+    regimes and 24 extended odd primes; 7 GLM awareness projection pairs match with 48 bits
+    lost by IEEE; Protocol I gives 19,995 positional transitions (mean `3999/2000`), max 14
+    and Gray 1; 9 ordered null and 11 TMM samples match exactly, while the earlier float study
+    has 4 negative stream counts and 57 sums not 600; float entropies, reflectance optics,
+    Protocol IV persistence, NRCI transcendental taxes, capped sentinel periods, PNG pixels
+    and wall-clock are refused; `tool exact wobble` with three English routes and `tools
+    exact-wobble` answer with marks F1-F8 first; folder register moves `named` to `taken`.'
   last_action: '15 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the bit cost
     of the 24-bit binary counter" -- 3 of 3 declared questions answered (bar 2); positional mean 16777215/8388608
     flips per step = 2 - 2^(1-24); Gray 1 flip per step; random-pair null 12; checks hold True'
-  next_step: 'I3 is taken (15 December 2026, WOBBLE_BIT_REVERSIBILITY_STUDY §9): `reasoning/bit_cost`
-    and `tool bit cost` answer 3 of 3 declared questions with the three check values exact (`2 - 2^(1-24)`
-    = 16777215/8388608, Gray 1, random-pair null 12), and I1 is met. Next: I2, the owner''s `scripts/rebuild_lean.sh`
-    for the written Lean claims; then I4.'
+  next_step: 'I3 is taken (15 December 2026, WOBBLE_BIT_REVERSIBILITY_STUDY §9), and the D23
+    folder read `Exact Integer Wobble/` is taken (21 December 2026, `EXACT_WOBBLE_STUDY`):
+    its exact integer and rational records and `tool exact wobble` are available, while its
+    float entropies, reflectance optics, persistence and NRCI transcendental values remain
+    refused. Next: I2, the owner''s `scripts/rebuild_lean.sh` for the written Lean claims; then I4.'
 - id: hiding_in_floats
   path: done/hiding_in_floats
   kind: full study

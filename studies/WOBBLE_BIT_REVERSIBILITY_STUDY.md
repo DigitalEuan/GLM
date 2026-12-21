@@ -34,7 +34,7 @@ Four studies in one folder on exact integer wobble, floating-point drift and del
 
 **Left open** (not taken in this round):
 
-* The number-theory studies. `Exact Integer Wobble/GLM_Complete_Number_Theory_Evidence.md` is the closed study `GLM_Complete_Number_Theory_Evidence` (verdict: the claim is narrower and testable), `glm_study_findings_catalog.md` is `GLM_STUDY_CATALOG_AUDIT` and `glm_unification_blueprint.md` is the closed `glm_unification_blueprint` item. Their prime-entropy and twin-prime figures (0.244 against 0.355, standard deviations 0.247 and 0.160; twin pairs 0.029 apart) do not separate: the standard deviations are larger than the gap, so the round does not take them as evidence either way.
+* The number-theory studies. `Exact Integer Wobble/GLM_Complete_Number_Theory_Evidence.md` is the closed study `GLM_Complete_Number_Theory_Evidence` (verdict: the claim is narrower and testable), `glm_study_findings_catalog.md` is `GLM_STUDY_CATALOG_AUDIT` and `glm_unification_blueprint.md` is the closed `glm_unification_blueprint` item. Their prime-entropy and twin-prime figures (0.244 against 0.355, standard deviations 0.247 and 0.160; twin pairs 0.029 apart) do not separate: the standard deviations are larger than the gap, so the round does not take them as evidence either way. **Phase 424** read the folder in [`EXACT_WOBBLE_STUDY.md`](EXACT_WOBBLE_STUDY.md): its finite exact integer and rational records are taken there, while its float entropies, reflectance optics and persistence claims remain refused.
 * `extended_number_theory.json`: its seven sections (sturmian, mantissa, harmony, golay_census, cesaro, nrci, reversible) name families the Lean tree already proves (`Sturmian.lean`, `Mantissa.lean`, `Harmony.lean`, `Golay/Census.lean`, `Golay/Cesaro.lean`, `Reversible.lean`), so it adds no claim.
 * Protocols II, III and IV as measurements: bits as topological defects, the reversible-gate erasure counts and the carrier classification are restatements of `Reversible.lean`'s own facts and are left as the item's claims until a round asks a question of them.
 * The two HTML schematics and the two figures: exposition.
@@ -172,8 +172,7 @@ Seen: **12 passed**. `tool bit cost` answers through `GLM.py -q "what is the
 bit cost of the 24-bit binary counter"` and `intake use wobble` records that
 run. I2 (the Lean build) is still the owner's step.
 
-**What this does not say.** The number-theory claims stay left open in §1.
-No Lean build ran, so no file is Lean verified and the item is not absorbed.
+**What this does not say.** The number-theory claims stayed left open in §1 until Phase 424 read the folder in [`EXACT_WOBBLE_STUDY.md`](EXACT_WOBBLE_STUDY.md); the float entropy and optical claims remain refused. No Lean build ran, so no file is Lean verified and the item is not absorbed.
 
 ## The folders, one at a time
 
@@ -186,6 +185,6 @@ it at all. Neither is a reading, and the census counts both.
 
 | folder | what it holds | verdict |
 |---|---|---|
-| `Exact Integer Wobble/` | 14 files: 7 JSON, 2 Python, 2 markdown, 2 PNG | named |
+| `Exact Integer Wobble/` | 14 files: 7 JSON, 2 Python, 2 markdown, 2 PNG | taken |
 
-*Last altered 15 December 2026 (Phase 292: §9 -- I3 taken, `reasoning/bit_cost` and `tool bit cost`; D23 folder register of 13 December 2026 kept).*
+*Last altered 21 December 2026 (Phase 424: D23 folder `Exact Integer Wobble/` read in `EXACT_WOBBLE_STUDY.md`, register `named` to `taken`; §9 I3 taken on 15 December 2026; D23 folder register of 13 December 2026 kept).*

@@ -4051,6 +4051,101 @@ def _design_track(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _exact_wobble(arg: str) -> ToolResult:
+    """``tool exact wobble`` -- folder ``Exact Integer Wobble``, marked first.
+
+    Reads the supplied ``wobble`` folder ``Exact Integer Wobble`` read-only
+    and re-derives its exact integer and rational records: 59 exact study
+    entries, the extended mantissa/harmony/Cesaro/Golay/prime records, seven
+    GLM awareness projection pairs, Protocol I, nine ordered null samples and
+    eleven TMM sequence samples.  Float entropies, reflectance optics, NRCI
+    transcendental values, protocol IV persistence and wall-clock claims are
+    refused.
+    """
+    from ..reasoning import exact_wobble as ew
+    report = ew.audit()
+    marks = report["marks"]
+    snap = report["folder"]
+    exact_study = report["exact_study"]
+    ext = report["extended"]
+    awareness = report["awareness"]
+    protocols = report["protocols"]
+    optics = report["optics"]
+    float_study = report["float_study"]
+    text = (
+        f"exact wobble: marks {marks['met_count']}/{marks['count']} met; "
+        f"folder Exact Integer Wobble has {snap['files']} files "
+        f"({snap['python']} Python, {snap['json']} JSON, "
+        f"{snap['markdown']} markdown, {snap['png']} PNG), "
+        f"{snap['bytes']} bytes and SHA-256 {snap['sha256']} "
+        f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}; "
+        f"mantissa identical to tree {report['static']['mantissa_identical']}, "
+        f"supplied study not run (float literals "
+        f"{report['static']['study_float_literals']}, float calls "
+        f"{report['static']['study_float_calls']}, /home/z paths "
+        f"{report['static']['study_home_z_paths']}); exact entries "
+        f"{exact_study['rows_ok']}/{exact_study['rows_total']} with "
+        f"{exact_study['mean_run_ok']} mean runs, twin pairs "
+        f"{exact_study['twin_ok']}/{exact_study['twin_pairs']}, constant "
+        f"generators {exact_study['constant_pairs_ok']}/7, comparative "
+        f"means {exact_study['comparative_ok']}; extended mantissa "
+        f"{ext['mantissa_ok']} ({ext['mantissa_dyadic']} dyadic, "
+        f"{ext['mantissa_odd_prime']} odd prime), harmony "
+        f"{ext['harmony_ok']}/50, Cesaro {ext['cesaro_ok']}/7, Golay "
+        f"{ext['golay']['syndromes_hit']} with mean {ext['golay']['exact_mean']} "
+        f"and unique/ambiguous {ext['golay']['unique']}/"
+        f"{ext['golay']['ambiguous']}, NRCI regimes {ext['nrci_ok']}/7, "
+        f"extended primes {ext['extended_primes_ok']}/24, Sturmian targets "
+        f"{ext['sturmian_rows']}; awareness rows {awareness['rows_ok']}/7 "
+        f"({awareness['bits_lost']} bits lost by IEEE); Protocol I "
+        f"{protocols['protocol_i']['standard_transitions']} positional "
+        f"transitions, mean {protocols['protocol_i']['standard_mean']}, "
+        f"max {protocols['protocol_i']['standard_max']}, Gray "
+        f"{protocols['protocol_i']['gray_transitions']}; null ordered "
+        f"samples {optics['null']['ordered_samples_ok']}/9 with shuffled "
+        f"differing {optics['null']['shuffled_differ']}/9; TMM samples "
+        f"{optics['tmm']['samples_ok']}/11; earlier float study defect "
+        f"{float_study['negative_stream_counts']} negative counts and "
+        f"{float_study['sum_not_600']} sums not 600; refused float "
+        f"entropies, optics/persistence, NRCI transcendental taxes, capped "
+        f"sentinel periods, PNG pixels and wall-clock; no held check and "
+        f"no Lean verification"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": snap["files"],
+        "bytes": snap["bytes"],
+        "folder sha256": snap["sha256"],
+        "mantissa identical": report["static"]["mantissa_identical"],
+        "exact entries": exact_study["rows_ok"],
+        "exact mean runs": exact_study["mean_run_ok"],
+        "twin pairs": exact_study["twin_ok"],
+        "constant generators": exact_study["constant_pairs_ok"],
+        "extended mantissa": ext["mantissa_ok"],
+        "harmony rows": ext["harmony_ok"],
+        "Cesaro rows": ext["cesaro_ok"],
+        "Golay codewords": ext["golay"]["tree_codewords"],
+        "Golay mean": ext["golay"]["exact_mean"],
+        "unique cosets": ext["golay"]["unique"],
+        "ambiguous cosets": ext["golay"]["ambiguous"],
+        "NRCI regimes": ext["nrci_ok"],
+        "extended primes": ext["extended_primes_ok"],
+        "Sturmian targets": ext["sturmian_rows"],
+        "awareness rows": awareness["rows_ok"],
+        "bits lost": awareness["bits_lost"],
+        "protocol I transitions": protocols["protocol_i"]["standard_transitions"],
+        "protocol I max cliff": protocols["protocol_i"]["standard_max"],
+        "null targets": optics["null"]["targets"],
+        "null ordered samples": optics["null"]["ordered_samples_ok"],
+        "TMM targets": optics["tmm"]["targets"],
+        "TMM samples": optics["tmm"]["samples_ok"],
+        "float defect negatives": float_study["negative_stream_counts"],
+        "float defect sums": float_study["sum_not_600"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _cohn_elkies(arg: str) -> ToolResult:
     """``tool cohn elkies [dimension]`` -- the phantom-hunt certificates, marks first.
 
@@ -5821,6 +5916,14 @@ TOOLS: Tuple[Tool, ...] = (
          (), "studies/DESIGN_TRACK_STUDY.md", _design_track,
          takes="nothing: the audit reads folder design-track and the tree's "
                 "own Golay substrate"),
+    Tool("exact wobble", "reasoning.exact_wobble", "the supplied wobble "
+         "Exact Integer Wobble folder audited exactly, marks first: the "
+         "exact-integer study entries, extended mantissa/harmony/Cesaro/"
+         "Golay/prime records, awareness projections, Protocol I and the "
+         "exact sequence samples, with float and optical claims refused",
+         "derive", (), "studies/EXACT_WOBBLE_STUDY.md", _exact_wobble,
+         takes="nothing: the audit reads folder Exact Integer Wobble and the "
+                "tree's own mantissa and Golay models"),
     Tool("cohn elkies", "reasoning.cohn_elkies", "the phantom-hunt "
          "certificate folder's five stored rational Cohn-Elkies certificates "
          "verified exactly, marks first: the Laguerre identity, the exact "
@@ -6244,6 +6347,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's |show |read |give me |run )?(?:in )?(?:the )?"
      r"design track(?: folder)?"
      r"(?: (?:audit|report|study))?", "tool design track"),
+    # 21 December 2026 (Phase 424): the supplied Exact Integer Wobble folder.
+    (r"(?:what is |what's |show |read |give me |run )?(?:in )?(?:the )?"
+     r"exact(?: integer)? wobble(?: folder)?"
+     r"(?: (?:audit|report|study))?", "tool exact wobble"),
     # 20 December 2026 (Phase 406): the phantom-hunt exact certificates.
     (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
      r"(?:bound |certificate )?(?:of |in |for )?dimension (\d+)",
