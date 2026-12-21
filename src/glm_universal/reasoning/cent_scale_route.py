@@ -242,8 +242,6 @@ def _transfer_view(folder: Path, capabilities: Mapping[str, Any]) -> Dict[str, o
     for check in checks:
         if isinstance(check, Mapping) and check.get("name") == "executable adapter":
             adapter_detail = str(check.get("detail") or "")
-    metrics = mult.get("metrics") or {}
-    del metrics
     candidate = mult.get("validated_candidate") or {}
     cert = mult.get("output_certificate") or {}
     fixed_vectors = _mult_fixed_vectors(mult)
@@ -265,8 +263,6 @@ def _transfer_view(folder: Path, capabilities: Mapping[str, Any]) -> Dict[str, o
     if scale_node is None or scale_stage is None:
         raise ScaleRouteRefusal("the velocity formula has no scale stage")
     scale_factor = _qpair(scale_node.get("const") or {})
-    stage_metrics = (scale_stage.get("metrics") or {})
-    del stage_metrics
     div_metrics = (div_stage or {}).get("metrics") or {}
     stage_pass = sum(
         1 for stage in stages
@@ -398,6 +394,7 @@ def _route_view(transfer: Mapping[str, Any]) -> Dict[str, object]:
         ),
         "wrong_factor_control_rejects": control_rejects,
         "derived_op_is_mult": RULE == "scale(x, k) = mult(x, k)",
+        "mult_fixed_vectors_agree": bool(transfer["mult_fixed_exact"]),
     }
     return {
         "rule": RULE,
@@ -408,7 +405,8 @@ def _route_view(transfer: Mapping[str, Any]) -> Dict[str, object]:
             "factor": _qt(factor),
             "result": _qt(sample_result),
             "derived_operation": "mult",
-            "derived_inputs": ["energy", "const:2"],
+            "derived_inputs": [
+                str(velocity["scale_stage"]["input"]), f"const:{factor}"],
         },
         "wrong_factor_control": {
             "factor": _qt(wrong_factor),
@@ -424,7 +422,6 @@ def _route_view(transfer: Mapping[str, Any]) -> Dict[str, object]:
 def _limits_view(transfer: Mapping[str, Any], route: Mapping[str, object],
                  supplied_unchanged: bool) -> Dict[str, object]:
     checks = {
-        "no_manual_contract": True,
         "supplied_unchanged": bool(supplied_unchanged),
         "scale_still_refused": bool(transfer["scale_refused"]),
         "compile_transfer_partial": (

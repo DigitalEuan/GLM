@@ -124,6 +124,7 @@ def test_the_derived_route_is_exact_fixed_factor_multiplication():
     }
     assert r["wrong_factor_control"]["fails_as_required"] is True
     assert r["wrong_factor_control"]["got"] == "9/4"
+    assert r["checks"]["mult_fixed_vectors_agree"] is True
     assert r["all_checks"] is True
 
 
