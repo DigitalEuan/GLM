@@ -15,6 +15,11 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 422: ``tools leech-bridge`` reads
+ the supplied leechlean 3_leech_bridge folder exactly -- codebook, 442-file
+ move corpus, class map and types, exact move statistics and refused
+ float/SVD/KD-tree/random claims -- with marks F1-F8 first).
+
 *Last altered 21 December 2026 (Phase 421: ``tools catenary-folder-one``
  reads the supplied Catenary-Hodge folder 01 exactly, marks F1-F8 first).
 
@@ -5407,6 +5412,57 @@ def _catenary_folder_one(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _leech_bridge(args) -> int:
+    """The supplied leechlean 3_leech_bridge folder, marks F1-F8 first."""
+    from .substrate import leech_bridge as bridge
+    report = bridge.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    snap = report["folder"]
+    cb = report["codebook"]
+    corpus = report["corpus"]
+    classes = report["class_map"]
+    types = report["class_types"]
+    stats = report["stats"]
+    print("the marks, declared before the figures")
+    print(f"  F1-F8  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    print(f"  folder           {snap['files']} files, {snap['bytes']} bytes, "
+          f"SHA-256 {snap['sha256']} "
+          f"({'unchanged' if snap['matches_recorded'] else 'CHANGED'})")
+    print(f"  codebook         {cb['entries']} entries, "
+          f"{cb['distinct_addresses']} distinct, all in Leech "
+          f"{cb['all_in_leech']}, equal to data {cb['keys_equal_data']} "
+          f"and {cb['shared_addresses_match_data']}")
+    print(f"  move corpus      {corpus['moves']} distinct moves over "
+          f"{corpus['total_occurrences']} ticks in {corpus['sequences']} "
+          f"sequences, all in Leech {corpus['all_in_leech']}, summary "
+          f"matches {corpus['summary_matches']}")
+    print(f"  class map        {classes['distinct_class_words']} class words, "
+          f"F2 rank {classes['f2_rank']}, zero class "
+          f"{classes['zero_class_distinct']} move / "
+          f"{classes['zero_class_occurrences']} occurrences, homomorphism "
+          f"failures {classes['homomorphism_failures']} on "
+          f"{classes['homomorphism_sequences']} sequences")
+    print(f"  class types      distinct {types['distinct_census']}, weighted "
+          f"{types['weighted_census']}, q mismatches "
+          f"{types['q_mismatches']}")
+    print(f"  move statistics  mean norm2 {stats['mean_norm2']} "
+          f"({stats['mean_norm2_rounded']}), median "
+          f"{stats['median_norm2']}, top 50 share "
+          f"{stats['top50_share']} = {stats['top50_percent_rounded']}%, "
+          f"demo match {stats['matches_demo']}")
+    print(f"  refusals         SVD embedding, KD-tree correction, random "
+          f"corruption, closure null, wall-clock elapsed, old 442-file "
+          f"snapshot and demo percentages")
+    print(f"  marks met        {marks['met_count']}/{marks['count']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _cohn_elkies(args) -> int:
     """The phantom-hunt folder's five stored rational certificates, marks first."""
     from .reasoning import cohn_elkies as ce
@@ -9777,6 +9833,15 @@ def _parser() -> argparse.ArgumentParser:
              "energy, capstone, census cross-check and refused fits (about 18 s)")
     folder_line.add_argument("--json", action="store_true")
     folder_line.set_defaults(handler=_catenary_folder_one)
+
+    bridge_line = sub.add_parser(
+        "leech-bridge",
+        help="the supplied leechlean 3_leech_bridge folder audited exactly: "
+             "39,992-part codebook, 442-file move corpus, 63,257 class words "
+             "with rank 24, type census, exact move statistics and refused "
+             "float/SVD/KD-tree/random claims (about 7 s)")
+    bridge_line.add_argument("--json", action="store_true")
+    bridge_line.set_defaults(handler=_leech_bridge)
 
     cohn_line = sub.add_parser(
         "cohn-elkies",

@@ -140,11 +140,15 @@ it at all. Neither is a reading, and the census counts both.
 | folder | what it holds | verdict |
 |---|---|---|
 | `2_LEECHLEAN_STUDY/` | 25 files: 7 Python, 6 Lean, 3 markdown, 2 logs | named |
-| `3_leech_bridge/` | 17 files: 14 Python, 3 JSON | named |
+| `3_leech_bridge/` | 17 files: 14 Python, 3 JSON | taken |
 | `data/` | 17 files: 15 JSON and one `.npz` | no code |
 | `demo/` | 10 files: 4 Python, 4 text, 2 Lean | named |
 | `docs/` | 4 Word documents | no code |
 | `figures/` | 18 PNG figures | no code |
 | `leechlean/` | 14 Python files, the engine | named |
+
+`3_leech_bridge/` is taken on 21 December 2026 (Phase 422) in [`LEECH_BRIDGE_STUDY.md`](LEECH_BRIDGE_STUDY.md): all 17 files are classified (14 Python, 3 JSON), marks F1-F8 are met, the 39,992-part codebook equals the supplied data codebook on every key and address with every address in the tree's Leech lattice, the 442-file move corpus has 80,361 distinct moves over 1,487,183 ticks all in the lattice and matches its summary, the class map gives 63,257 class words of rank 24 with one zero-class move (8,824 occurrences) and zero homomorphism failures on all 442 sequences, the distinct type census `{0: 1, 2: 526, 3: 39992, 4: 39842}` and q-form checks hold, and the exact move statistics match the rounded demo top five and mean/median/top-50 figures; the supplied float, SVD, KD-tree, random, wall-clock and old 442-file snapshot claims are refused, and the result is reached by `tool leech bridge` and `tools leech-bridge` with 10 focused tests.
+
+*Last altered 21 December 2026 (Phase 422: folder `3_leech_bridge/` moved from `named` to `taken` in `LEECH_BRIDGE_STUDY.md`).*
 
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

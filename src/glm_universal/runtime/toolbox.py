@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 422: `tool leech bridge` answers from
+ `substrate/leech_bridge.py` with the exact audit of the supplied leechlean
+ `3_leech_bridge` folder -- codebook, 442-file move corpus, class map and
+ types, move statistics, refused float/SVD/KD-tree/random claims; marks
+ F1-F8 in `studies/LEECH_BRIDGE_STUDY.md`).
 Last altered 21 December 2026 (Phase 421: `tool catenary folder one` answers
  from `substrate/catenary_folder_one.py` with the exact audit of the supplied
  Catenary-Hodge folder 01 and its sampled, fitted and refused claims; marks
@@ -3869,6 +3874,76 @@ def _catenary_folder_one(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _leech_bridge(arg: str) -> ToolResult:
+    """``tool leech bridge`` -- folder ``3_leech_bridge``, marked first.
+
+    Reads the supplied ``leechlean`` bridge folder read-only and checks its
+    codebook, exported 442-file move corpus and class map on the tree's own
+    Leech lattice: 39,992 codebook parts, 80,361 moves over 1,487,183 ticks,
+    63,257 class words, rank 24, the exact type census and the exact move
+    statistics, with the float, SVD, KD-tree and random claims refused.
+    """
+    from ..substrate import leech_bridge as bridge
+    report = bridge.audit()
+    marks = report["marks"]
+    snap = report["folder"]
+    cb = report["codebook"]
+    corpus = report["corpus"]
+    classes = report["class_map"]
+    types = report["class_types"]
+    stats = report["stats"]
+    text = (
+        f"leech bridge: marks {marks['met_count']}/{marks['count']} met; "
+        f"folder 3_leech_bridge has {snap['files']} files "
+        f"({snap['python']} Python, {snap['json']} JSON), {snap['bytes']} "
+        f"bytes and SHA-256 {snap['sha256']} "
+        f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}; "
+        f"codebook {cb['entries']} entries at {cb['distinct_addresses']} "
+        f"distinct Leech addresses (equal to data/codebook.json: "
+        f"{cb['keys_equal_data'] and cb['shared_addresses_match_data']}); "
+        f"move corpus {corpus['moves']} distinct moves over "
+        f"{corpus['total_occurrences']} ticks in {corpus['sequences']} "
+        f"sequences, all in Leech {corpus['all_in_leech']}, summary matches "
+        f"{corpus['summary_matches']}; class map "
+        f"{classes['distinct_class_words']} words, F2 rank "
+        f"{classes['f2_rank']}, zero class {classes['zero_class_distinct']} "
+        f"move / {classes['zero_class_occurrences']} occurrences, "
+        f"homomorphism failures {classes['homomorphism_failures']} on "
+        f"{classes['homomorphism_sequences']} sequences; type census "
+        f"{types['distinct_census']} distinct {types['weighted_census']} "
+        f"weighted, q mismatches {types['q_mismatches']}; mean norm2 "
+        f"{stats['mean_norm2']} ({stats['mean_norm2_rounded']}), median "
+        f"{stats['median_norm2']}, top 50 share {stats['top50_share']} = "
+        f"{stats['top50_percent_rounded']}%, top five match demo "
+        f"{stats['matches_demo']}; refused SVD embedding, KD-tree "
+        f"correction, random corruption, closure null, wall-clock elapsed, "
+        f"old 442-file source snapshot and demo percentages; no held check "
+        f"and no Lean verification"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": snap["files"],
+        "folder sha256": snap["sha256"],
+        "codebook entries": cb["entries"],
+        "corpus moves": corpus["moves"],
+        "total moves": corpus["total_occurrences"],
+        "sequences": corpus["sequences"],
+        "class words": classes["distinct_class_words"],
+        "F2 rank": classes["f2_rank"],
+        "zero class occurrences": classes["zero_class_occurrences"],
+        "type 2 distinct": types["distinct_census"].get(2, 0),
+        "type 3 distinct": types["distinct_census"].get(3, 0),
+        "type 4 distinct": types["distinct_census"].get(4, 0),
+        "q mismatches": types["q_mismatches"],
+        "mean norm2": stats["mean_norm2"],
+        "median norm2": stats["median_norm2"],
+        "top 50 share": stats["top50_share"],
+        "demo match": stats["matches_demo"],
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _cohn_elkies(arg: str) -> ToolResult:
     """``tool cohn elkies [dimension]`` -- the phantom-hunt certificates, marks first.
 
@@ -5623,6 +5698,14 @@ TOOLS: Tuple[Tool, ...] = (
          "and the sampled or fitted claims refused", "derive", (),
          "studies/CATENARY_FOLDER_ONE_STUDY.md", _catenary_folder_one,
          takes="nothing: the audit reads folder 01 and the tree's own codes"),
+    Tool("leech bridge", "substrate.leech_bridge", "the supplied leechlean "
+         "3_leech_bridge folder audited exactly, marks first: the 39,992-part "
+         "codebook, the 442-file move corpus, the 63,257 class words with "
+         "rank 24, the type census, the exact move statistics and the "
+         "float/SVD/KD-tree/random claims refused", "derive", (),
+         "studies/LEECH_BRIDGE_STUDY.md", _leech_bridge,
+         takes="nothing: the audit reads folder 3_leech_bridge and the tree's "
+                "own Leech lattice"),
     Tool("cohn elkies", "reasoning.cohn_elkies", "the phantom-hunt "
          "certificate folder's five stored rational Cohn-Elkies certificates "
          "verified exactly, marks first: the Laguerre identity, the exact "
@@ -6038,6 +6121,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's |show |read |give me |run )?(?:in )?(?:the )?"
      r"(?:catenary )?(?:hodge )?folder (?:one|01)"
      r"(?: (?:audit|report|study))?", "tool catenary folder one"),
+    # 21 December 2026 (Phase 422): the supplied leechlean bridge folder.
+    (r"(?:what is |what's |show |read |give me |run )?(?:in )?(?:the )?"
+     r"(?:leechlean )?(?:3_)?leech bridge"
+     r"(?: (?:folder )?(?:audit|report|study))?", "tool leech bridge"),
     # 20 December 2026 (Phase 406): the phantom-hunt exact certificates.
     (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
      r"(?:bound |certificate )?(?:of |in |for )?dimension (\d+)",

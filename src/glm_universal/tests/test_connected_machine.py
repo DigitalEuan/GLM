@@ -291,6 +291,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 21 December 2026 (Phase 421): the supplied
                                    # Catenary-Hodge folder 01 exact audit.
                                    "catenary_folder_one",
+                                   # 21 December 2026 (Phase 422): the supplied
+                                   # leechlean 3_leech_bridge folder audit.
+                                   "leech_bridge",
                                    # 21 December 2026 (Phase 421): the existing
                                    # tools from Phases 354 and 404-412 were
                                    # missing from this literal set, which made

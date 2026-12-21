@@ -4783,16 +4783,28 @@ items:
     agreement between energy and count is 474685303/526258160 undisplaced against the permuted control
     88452717/174879037; marks P1-P5 met; the part address book is reached by `tool lean parts` (recorded
     in `glm_use`). The owner''s build for I2 and the full Python bridge remain open.'
+  - '21 December 2026 (Phase 422): `LEECH_BRIDGE_STUDY.md` §8 reads folder `3_leech_bridge/` in full (17 files: 14 Python, 3 JSON; 24,944,533 bytes; SHA-256 e17ca96c601c487d1c7521cdcce37319bfc08831039b241cefcc044f2b51c727); marks F1-F8 and module marks F1-F8 met in `substrate/leech_bridge.py`: the 39,992-part codebook equals `data/codebook.json` on every key and address with 39,992 distinct addresses all in the tree''s Leech lattice; the 442-file move corpus has 80,361 distinct moves over 1,487,183 ticks in 442 sequences, every vector in Leech, no missing reference and the summary matches (source tokens 1,487,625 = ticks + files, bytes 19,911,027); the tree class map gives 63,257 class words, F2 rank 24, one zero-class move (the zero vector) with 8,824 occurrences and zero homomorphism failures on all 442 sequences; the distinct type census is {0:1, 2:526, 3:39992, 4:39842} and weighted {0:8824, 2:17787, 3:800401, 4:660171} with zero q-form mismatches; exact distinct mean norm2 17509696/26787 (654), median 592, top-50 share 581288/1487183 (39%), top five counts/types/norms match the demo; all 14 supplied Python files parse, the new module has 0 float sites, and the SVD embedding, KD-tree correction, random corruption, closure null, wall-clock elapsed, old 442-file source snapshot and demo percentages are refused; tool leech bridge (three English routes) and tools leech-bridge answer with marks first; tests/test_leech_bridge.py 10 focused tests pass in 9.44 s; folder 3_leech_bridge/ moves from named to taken; item stays at lean_written, supplied bytes and stored measurements untouched, no held check ran and no Lean verification is claimed.'
   last_action: '18 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what are the lean
     parts" -- the supplied leechlean part lexer and codebook answer through tool lean parts: 438 of
     438 Lean files round-trip byte-exact, 39,992 codebook parts at 39,992 distinct Leech addresses,
     29,386 of 34,366 corpus token parts held, and the permuted control loses the rank agreement (marks
     P1-P5 met)'
-  next_step: 'owner: run `scripts/rebuild_lean.sh`; when its build record verifies the six files,
-    `confirm-build leechlean` takes it to *Lean verified*. I3 is taken (18 December 2026, `LEECH_LEAN_PARTS_STUDY.md`,
+  next_step: 'Phase 422 (21 December 2026) took folder `3_leech_bridge/` in `LEECH_BRIDGE_STUDY.md`:
+    all 17 files classified, marks F1-F8 met, `tool leech bridge` with three English routes and
+    `tools leech-bridge` on the path, 10 tests; the exact audit reads the 39,992-part codebook as equal
+    to data/codebook.json on every key and address (all in the tree''s Leech lattice), the 442-file
+    move corpus (80,361 distinct moves, 1,487,183 ticks, summary matches), the tree class map (63,257
+    class words, rank 24, one zero-class move with 8,824 occurrences, zero homomorphism failures on all
+    442 sequences), the distinct type census {0:1, 2:526, 3:39992, 4:39842} with zero q-form mismatches,
+    and the exact move statistics (mean 17509696/26787, median 592, top-50 share 581288/1487183) behind
+    the rounded demo top five; the supplied SVD embedding, KD-tree correction, random corruption,
+    closure null, wall-clock elapsed, old 442-file source snapshot and demo percentages are refused.
+    Owner: run `scripts/rebuild_lean.sh`; when its build record verifies the six files, `confirm-build
+    leechlean` takes it to *Lean verified*. I3 is taken (18 December 2026, `LEECH_LEAN_PARTS_STUDY.md`,
     marks P1-P5 met, `tool lean parts`): 438 of 438 Lean files round-trip byte-exact, the codebook''s
     39,992 parts stand at 39,992 distinct Leech addresses, and the permuted control loses the rank
-    agreement; the full Python bridge is left.'
+    agreement; the remaining Python bridge folders (`2_LEECHLEAN_STUDY/`, `demo/`, `leechlean/`) stay
+    named, no held check ran and no Lean verification is claimed.'
 - id: squares_in_squares
   path: done/squares_in_squares
   kind: code
