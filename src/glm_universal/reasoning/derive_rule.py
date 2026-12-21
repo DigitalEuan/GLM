@@ -2,7 +2,13 @@
 `derive`: a fresh interpreter re-derives it, and every claim matches.
 
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24). Last altered 21 December 2026 (Phase 438, DERIVED_COUNT_STUDY:
+directive D24). Last altered 21 December 2026 (Phase 439, DERIVED_COUNT_TWO_STUDY:
+four records for the symbolic school answers the question path already returns -- like
+terms at x = 1 (3), the sum of a quadratic's roots (5), a derivative at x = 1
+(15) and an indefinite integral at x = 1 with C = 0 (2) -- each re-derived in a
+fresh interpreter from its declared coefficients alone).*
+
+*Last altered 21 December 2026 (Phase 438, DERIVED_COUNT_STUDY:
 six records for derivations the question path already answers with a `derive`
 plan -- the molar mass of water, a definite integral, a sine limit, a
 projectile's height, a photon's energy and a length in feet -- each re-derived
@@ -426,6 +432,75 @@ DECLARED: Tuple[Derivation, ...] = (
             "length = Fraction(p['length'])\n"
             "foot = Fraction(p['foot_in_metres'])\n"
             "value = length / foot")),
+    #  Four symbolic school answers the question path already returns with a
+    #  `derive` plan (Phase 439, DERIVED_COUNT_TWO_STUDY).  The value is the
+    #  exact numeric consequence of the stack's symbolic answer at a declared
+    #  point (or the sum of its roots), worked out again in a fresh interpreter
+    #  from the declared coefficients alone.
+    Derivation(
+        id="like-terms-2-3x-4-5x",
+        claim=("2(3x - 4) + 5x simplifies to 11x - 8, whose value at x = 1 "
+               "is 6 - 8 + 5 = 3"),
+        value=Fraction(3),
+        premises={"a": "2", "b": "3", "c": "4", "d": "5", "point": "1"},
+        produced_by='GLM.py -q "simplify the expression: 2(3x - 4) + 5x"',
+        rederive=_script(
+            "a = Fraction(p['a'])\n"
+            "b = Fraction(p['b'])\n"
+            "c = Fraction(p['c'])\n"
+            "d = Fraction(p['d'])\n"
+            "x = Fraction(p['point'])\n"
+            "value = a * b * x - a * c + d * x")),
+    Derivation(
+        id="quadratic-roots-2-3",
+        claim=("x^2 - 5x + 6 = 0 has discriminant 1 and roots x = 2 and "
+               "x = 3, whose sum is 5"),
+        value=Fraction(5),
+        premises={"a": "1", "b": "-5", "c": "6"},
+        produced_by='GLM.py -q "find the roots of x^2 - 5x + 6 = 0"',
+        rederive=_script(
+            "from math import isqrt\n"
+            "a = Fraction(p['a'])\n"
+            "b = Fraction(p['b'])\n"
+            "c = Fraction(p['c'])\n"
+            "disc = b * b - 4 * a * c\n"
+            "assert disc >= 0 and disc.denominator == 1, 'no rational roots'\n"
+            "root = Fraction(isqrt(disc.numerator))\n"
+            "assert root * root == disc, 'the discriminant is not a square'\n"
+            "low = (-b - root) / (2 * a)\n"
+            "high = (-b + root) / (2 * a)\n"
+            "value = low + high")),
+    Derivation(
+        id="derivative-4x3-2x2-7x-9",
+        claim=("the derivative of 4x^3 - 2x^2 + 7x - 9 is 12x^2 - 4x + 7, "
+               "whose value at x = 1 is 12 - 4 + 7 = 15"),
+        value=Fraction(15),
+        premises={"a3": "4", "a2": "-2", "a1": "7", "a0": "-9",
+                  "point": "1"},
+        produced_by=('GLM.py -q "find the derivative of f(x) = 4x^3 - 2x^2 + '
+                     '7x - 9"'),
+        rederive=_script(
+            "a3 = Fraction(p['a3'])\n"
+            "a2 = Fraction(p['a2'])\n"
+            "a1 = Fraction(p['a1'])\n"
+            "x = Fraction(p['point'])\n"
+            "d2 = 3 * a3\n"
+            "d1 = 2 * a2\n"
+            "d0 = a1\n"
+            "value = d2 * x * x + d1 * x + d0")),
+    Derivation(
+        id="indefinite-integral-3x2-2x",
+        claim=("the indefinite integral of 3x^2 + 2x is x^3 + x^2 + C, whose "
+               "antiderivative with C = 0 has value 1 + 1 = 2 at x = 1"),
+        value=Fraction(2),
+        premises={"a2": "3", "a1": "2", "point": "1"},
+        produced_by=('GLM.py -q "what is the indefinite integral of 3x^2 + '
+                     '2x dx?"'),
+        rederive=_script(
+            "a2 = Fraction(p['a2'])\n"
+            "a1 = Fraction(p['a1'])\n"
+            "x = Fraction(p['point'])\n"
+            "value = a2 * x ** 3 / 3 + a1 * x ** 2 / 2")),
 )
 
 

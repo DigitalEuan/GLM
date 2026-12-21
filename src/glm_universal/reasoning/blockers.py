@@ -50,14 +50,17 @@ assigns every measured result to exactly one of:
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
     recovered.  Two results reach this class by measurement (equation checking,
-    and the norm family's containment order), and seventeen reach it by the rule
-    of :mod:`reasoning.derive_rule`: a registered record whose value a fresh
-    interpreter works out again from the declared premises alone.
+    and the norm family's containment order), and twenty-seven reach it by the
+    rule of :mod:`reasoning.derive_rule` and :mod:`reasoning.derive_tasks`: a
+    registered record whose value a fresh interpreter works out again from the
+    declared premises alone.
 
 Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 21 December 2026 (Phase 439, DERIVED_COUNT_TWO_STUDY: the ledger gains six rows for the typed derivation planner's solvable benchmark tasks (records task-S1 to task-S6: speed 6 m/s, density 8 g/cm^3, 2.5 km in metres 2500 m, greatest height 8/5 m, molar mass 18 g/mol, oxygen mass fraction 8/9) and four rows for the symbolic school answers the question path returns with a `derive` plan (like terms 3 at x = 1, quadratic roots 5 as a sum, a derivative 15 at x = 1, an indefinite integral 2 at x = 1 with C = 0), each added only after `reasoning.derive_rule.verify` returned `derived`; the probe and its pass mark are unchanged).*
 
 *Last altered 21 December 2026 (Phase 438, DERIVED_COUNT_STUDY: the ledger gains three rows for declared records it did not list (the typed chain planner's 36 W, the thermal voltage at 300 K and the fb trace resistance) and six rows for derivations the question path already answers with a `derive` plan (the molar mass of water 3603/200, a definite integral 12, a sine limit 5, a projectile height 5 m, a photon energy 1989/4000000000000000000000 J and 3 metres in feet 1250/127); each was added only after `reasoning.derive_rule.verify` re-derived its value in a fresh interpreter; the probe and its pass mark are unchanged).*
 
@@ -913,6 +916,87 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
                  "381/1250 metre, and a fresh interpreter re-derives "
                  "1250/127 from the declared length and factor alone "
                  "(record metres-3-in-feet)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  The typed derivation planner's six solvable benchmark tasks
+        #  (Phase 439, DERIVED_COUNT_TWO_STUDY).  Each record is built by
+        #  `reasoning.derive_tasks` and checked by `derive_rule.verify` in a
+        #  fresh interpreter; the 24 controls are held refusals and do not
+        #  enter the ledger.
+        {"result": "the train's speed from 150 m in 25 s (6 m/s)",
+         "class": "derived",
+         "why": ("the typed derivation planner applies speed = distance / "
+                 "time, and a fresh interpreter re-derives 6 m/s from the "
+                 "declared premises alone (record task-S1)"),
+         "measured_in": "glm_universal.reasoning.derive_tasks"},
+        {"result": "the block's density from 2400 g and 300 cm^3 "
+                   "(8 g/cm^3)",
+         "class": "derived",
+         "why": ("the typed derivation planner applies density = mass / "
+                 "volume, and a fresh interpreter re-derives 8 g/cm^3 from "
+                 "the declared premises alone (record task-S2)"),
+         "measured_in": "glm_universal.reasoning.derive_tasks"},
+        {"result": "2.5 km in metres (2500 m)",
+         "class": "derived",
+         "why": ("the typed derivation planner multiplies the length by the "
+                 "declared factor, and a fresh interpreter re-derives 2500 m "
+                 "from the declared premises alone (record task-S3)"),
+         "measured_in": "glm_universal.reasoning.derive_tasks"},
+        {"result": "the greatest of 1.5 m, 140 cm and 1600 mm "
+                   "(8/5 m = 1.6 m)",
+         "class": "derived",
+         "why": ("the typed derivation planner converts each height to m and "
+                 "takes the greatest, and a fresh interpreter re-derives "
+                 "8/5 m from the declared premises alone (record task-S4)"),
+         "measured_in": "glm_universal.reasoning.derive_tasks"},
+        {"result": "the molar mass of H2O on the declared masses "
+                   "(18 g/mol)",
+         "class": "derived",
+         "why": ("the typed derivation planner sums the element masses by "
+                 "count, and a fresh interpreter re-derives 18 g/mol from "
+                 "the declared premises alone (record task-S5)"),
+         "measured_in": "glm_universal.reasoning.derive_tasks"},
+        {"result": "the oxygen mass fraction of H2O on the declared "
+                   "masses (8/9)",
+         "class": "derived",
+         "why": ("the typed derivation planner divides the oxygen mass by "
+                 "the molar mass, and a fresh interpreter re-derives 8/9 "
+                 "from the declared premises alone (record task-S6)"),
+         "measured_in": "glm_universal.reasoning.derive_tasks"},
+        #  Four symbolic school answers the question path returns with a
+        #  `derive` plan (Phase 439, DERIVED_COUNT_TWO_STUDY).  Each value is
+        #  the exact numeric consequence of the stack's symbolic answer at a
+        #  declared point (or the sum of its roots), re-derived in a fresh
+        #  interpreter from the declared coefficients alone.
+        {"result": "2(3x - 4) + 5x simplified to 11x - 8 (3 at x = 1)",
+         "class": "derived",
+         "why": ("the school form collects like terms to 11x - 8, and a "
+                 "fresh interpreter re-derives the value 3 at x = 1 from "
+                 "the declared coefficients alone (record "
+                 "like-terms-2-3x-4-5x)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the roots of x^2 - 5x + 6 = 0 (x = 2 and x = 3, "
+                   "sum 5)",
+         "class": "derived",
+         "why": ("the school form finds the exact rational roots 2 and 3 "
+                 "from the discriminant 1, and a fresh interpreter "
+                 "re-derives their sum 5 from the declared coefficients "
+                 "alone (record quadratic-roots-2-3)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the derivative of 4x^3 - 2x^2 + 7x - 9 "
+                   "(12x^2 - 4x + 7, 15 at x = 1)",
+         "class": "derived",
+         "why": ("the school form differentiates the polynomial to "
+                 "12x^2 - 4x + 7, and a fresh interpreter re-derives its "
+                 "value 15 at x = 1 from the declared coefficients alone "
+                 "(record derivative-4x3-2x2-7x-9)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the indefinite integral of 3x^2 + 2x "
+                   "(x^3 + x^2 + C; 2 at x = 1 with C = 0)",
+         "class": "derived",
+         "why": ("the school form integrates the polynomial to "
+                 "x^3 + x^2 + C, and a fresh interpreter re-derives 2 at "
+                 "x = 1 with C = 0 from the declared coefficients alone "
+                 "(record indefinite-integral-3x2-2x)"),
          "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 

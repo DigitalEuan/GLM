@@ -3,6 +3,13 @@ interpreter re-derives it.
 
 *Created 14 December 2026 (Phase 271, directive D24, step 2 of the review).*
 
+*Last altered 21 December 2026 (Phase 439, DERIVED_COUNT_TWO_STUDY: four records
+for the symbolic school answers the question path already returns with a `derive`
+plan -- like terms (3 at x = 1), quadratic roots (sum 5), derivative (15 at
+x = 1) and indefinite integral (2 at x = 1 with C = 0) -- each held to the live
+stack's symbolic answer and to its fresh-interpreter re-derivation; the rule
+reads 21 of 21.*
+
 *Last altered 21 December 2026 (Phase 438, DERIVED_COUNT_STUDY: six records for
 answers the question path already returns with a `derive` plan -- the molar
 mass of water, a definite integral, a sine limit, a projectile's height, a
@@ -38,12 +45,13 @@ def test_the_declared_derivations_are_re_derived():
         "layer-energy-torque-3-8", "molar-mass-water-3603-200",
         "integral-3x2-2x-0-2", "sine-limit-5x-x",
         "projectile-height-30-20-10", "photon-energy-400nm",
-        "metres-3-in-feet"]
+        "metres-3-in-feet", "like-terms-2-3x-4-5x", "quadratic-roots-2-3",
+        "derivative-4x3-2x2-7x-9", "indefinite-integral-3x2-2x"]
     for item in checked:
         assert item.status == "derived", item.detail
         assert item.rederived == item.value
         assert item.counts
-    assert rule.count() == {"derived": 17, "of": 17}
+    assert rule.count() == {"derived": 21, "of": 21}
 
 
 def test_the_values_are_the_tree_s_own():
@@ -71,6 +79,10 @@ def test_the_values_are_the_tree_s_own():
     assert values["photon-energy-400nm"] == Fraction(
         1989, 4000000000000000000000)
     assert values["metres-3-in-feet"] == Fraction(1250, 127)
+    assert values["like-terms-2-3x-4-5x"] == 3
+    assert values["quadratic-roots-2-3"] == 5
+    assert values["derivative-4x3-2x2-7x-9"] == 15
+    assert values["indefinite-integral-3x2-2x"] == 2
 
 
 def test_each_new_record_is_its_law_s_own_output():
@@ -188,6 +200,50 @@ def test_the_six_new_records_are_the_stack_s_own_answers():
         assert plan["faculty"] == "derive", record_id
 
 
+def test_the_symbolic_school_records_are_the_stack_s_own_answers():
+    """Each symbolic record is the stack's answer, valued at its declared point."""
+    from glm_universal.runtime.router import ask_routed
+    from glm_universal.runtime.session import GeometricSession
+
+    session = GeometricSession()
+    declared = (
+        ("like-terms-2-3x-4-5x",
+         "simplify the expression: 2(3x - 4) + 5x", "= 11x - 8", "11x - 8"),
+        ("quadratic-roots-2-3",
+         "find the roots of x^2 - 5x + 6 = 0", "x = 2, x = 3",
+         "x = 2, x = 3"),
+        ("derivative-4x3-2x2-7x-9",
+         "find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9",
+         "= 12x^2 - 4x + 7", "12x^2 - 4x + 7"),
+        ("indefinite-integral-3x2-2x",
+         "what is the indefinite integral of 3x^2 + 2x dx?",
+         "= x^3 + x^2 + C", "x^3 + x^2 + C"),
+    )
+    for record_id, question, fragment, symbolic in declared:
+        got = ask_routed(session, question)
+        assert got.ok, record_id
+        assert fragment in got.answer, (record_id, got.answer)
+        plan = got.payload.get("plan")
+        if isinstance(plan, tuple):
+            plan = plan[0]
+        assert plan["faculty"] == "derive", record_id
+        assert plan["value"] == symbolic, record_id
+
+
+def test_a_symbolic_record_one_away_from_its_proof_is_refused():
+    """The derivative record is refused when its value is 14 instead of 15."""
+    source = [row for row in rule.DECLARED
+              if row.id == "derivative-4x3-2x2-7x-9"][0]
+    near = rule.Derivation(
+        id="planted-derivative-one-away", claim="one away from the value",
+        value=source.value - 1, premises=source.premises,
+        produced_by="planted", rederive=source.rederive)
+    got = rule.verify(near)
+    assert got.status == "refused" and not got.counts
+    assert got.rederived == Fraction(15)
+    assert "disagrees" in got.detail
+
+
 def test_a_new_record_one_away_from_the_stack_output_is_refused():
     """The water molar mass record is refused when its value is 1/200 off."""
     source = [row for row in rule.DECLARED
@@ -244,14 +300,14 @@ def test_the_record_refuses_a_float_value_and_an_unnamed_source():
 
 def test_the_report_names_every_record_and_its_verdict():
     text = rule.report()
-    assert text.startswith("DERIVE RULE (D24)  17 of 17")
+    assert text.startswith("DERIVE RULE (D24)  21 of 21")
     for row in rule.DECLARED:
         assert row.id in text
-    assert text.count("[derived]") == 17
+    assert text.count("[derived]") == 21
 
 
 def test_the_rule_s_own_checks_all_hold():
     got = rule.check()
     assert got["met"] == len(got["marks"]) == 4
     assert all(got["marks"].values())
-    assert got["count"] == {"derived": 17, "of": 17}
+    assert got["count"] == {"derived": 21, "of": 21}

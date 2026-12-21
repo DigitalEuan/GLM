@@ -16,6 +16,7 @@
 
 *Created 21 December 2026 by the development round of Phase 438 (directives D7 and D13; owner direction D-022): the pre-registration of Task 1 part 1, written before any record or ledger row is added.*
 
+*Last altered 21 December 2026 (Phase 439: §9 added, the plain-English explanation of the one table row and the three addressed rows and the walls there).*
 *Last altered 21 December 2026 (Phase 438: the result, the tables and the marks are recorded in §8).*
 
 ## 0. What this document is
@@ -164,3 +165,22 @@ Owner decisions D-017 to D-023 are recorded in `WORK.yaml`. The three calibrated
 ### 8.8 What this means for the aim, and what comes next
 
 The honest count moved without a new capability or a changed class: every new row is a derivation the stack already performs, checked by the existing rule. **100 % of the old 14 rows is not realistic** while the table and addressed rows are classed by mechanism — they are recall. The derived count can keep rising as more stack derivations get declared records: the typed derivation planner's six solvable benchmark tasks and its laws already re-derived elsewhere, the school forms with symbolic answers (like terms, quadratic roots, derivative), the arithmetic, gcd-lcm, prime and conversion answers, and further stack outputs. Task 1 later parts, Task 2 (fix scored-set failures and refusal reasons) and Task 3 (widen reach) remain queued in order.
+
+## 9. What the one table row and the three addressed rows are, and the walls there
+
+*(Added 21 December 2026, Phase 439, at the owner's request: a plain-English explanation of the sentence in §0.)*
+
+The ledger sorts a result by **how** the system gets the answer, not by how hard the question sounds. Two of the three classes are recall:
+
+* **table (1 row)** — "register lookup by exact name (the describe solver)". The solver reads the name in the question, matches it exactly against the register index, and returns the stored row. No geometry is used and no value is computed. The answer was already in the register, so this is recall by mechanism.
+* **addressed (3 rows)** — retrieval of a perturbed carrier; classification of a perturbed carrier; dimensional exponent recovery. Here the question is not exactly the stored key: it is the key plus a small declared offset. The lattice geometry (the "address") works out **which** stored carrier was meant, and then the same register supplies the label or the exponents. Geometry recovers which row was meant; it does not build a new value from premises. The answer is still a label the register holds, so this too is recall by mechanism.
+
+So the sentence "One table row and three addressed rows are recall by their mechanism; they cannot become derived without changing what they are." means: these four rows are not under-counted derivations, and they are not derivations that need one more feature. They describe four things the system does that are ways of finding stored values. A `derived` row in this ledger is one where no register holds the answer and the system composes it from premises (by rule, with a fresh interpreter able to work the value out again). The four rows cannot meet that test while they still do what their row describes. Relabelling them as derived would say something untrue about the mechanism, so the ledger does not do it.
+
+The walls are:
+
+1. **The mechanism wall.** For these four rows the answer (the label, or the exponents) is in the register. Fetching a stored value is recall even when geometry finds it or the label is read out of a cell. To become derived, the answer would have to stop being stored and start being computed from other facts. That is a different capability, not a relabel. If the stack gains such a computed result, it would be a **new** row with its own fresh-interpreter record (or measurement); the old retrieval row would remain, as the recall baseline.
+2. **The ledger rule wall.** The share is a count of rows in declared classes. Each row's class is fixed by its measured mechanism and pinned by tests (`test_blockers.py`, `test_derive_dashboard.py`). Changing a class without changing the mechanism would make the share lie. The honest way to raise the share is the one Task 1 uses: add new derived rows for derivations that really are computed. That lowers the weight of the four recall rows in the percentage without pretending they are something else.
+3. **What is not a wall.** The share is not capped at those four rows forever. The ledger can grow to any size by adding honest derived rows; the four rows stay as a small, permanent recall baseline. "Can it reach 100 %" depends on the denominator: it is 100 % of the declared ledger only if every row in it is derived, and these four rows are in it. The share can approach 100 % as derived rows are added, but the four rows never change class while they remain the same mechanism.
+
+The sensible reading for the owner: the derived count measures how much the machine computes rather than looks up, on a fixed declared ledger. The two recall kinds are kept in the ledger on purpose, so the figure cannot hide the recall the machine still does.

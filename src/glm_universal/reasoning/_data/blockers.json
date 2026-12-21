@@ -46,7 +46,7 @@
  "claim": "what is demonstrated here is coverage and mechanism, not reasoning: the probe measures how much open natural language the system takes at all, the ledger says which of table lookup, geometric addressing and derivation each measured result actually is, and the blockers name what stands between the two.",
  "figures": {
   "escalation.refused": 101,
-  "faculty.derived_count": 19,
+  "faculty.derived_count": 29,
   "lexicon.coverage": "62/127",
   "lexicon.coverage_with_forms": "74/127",
   "lexicon.out_of_lexicon": 65,
@@ -200,6 +200,66 @@
    "measured_in": "glm_universal.reasoning.derive_rule",
    "result": "3 metres in feet (1250/127 = 9.8425 rounded)",
    "why": "the convert frame divides by the exact foot factor 381/1250 metre, and a fresh interpreter re-derives 1250/127 from the declared length and factor alone (record metres-3-in-feet)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_tasks",
+   "result": "the train's speed from 150 m in 25 s (6 m/s)",
+   "why": "the typed derivation planner applies speed = distance / time, and a fresh interpreter re-derives 6 m/s from the declared premises alone (record task-S1)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_tasks",
+   "result": "the block's density from 2400 g and 300 cm^3 (8 g/cm^3)",
+   "why": "the typed derivation planner applies density = mass / volume, and a fresh interpreter re-derives 8 g/cm^3 from the declared premises alone (record task-S2)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_tasks",
+   "result": "2.5 km in metres (2500 m)",
+   "why": "the typed derivation planner multiplies the length by the declared factor, and a fresh interpreter re-derives 2500 m from the declared premises alone (record task-S3)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_tasks",
+   "result": "the greatest of 1.5 m, 140 cm and 1600 mm (8/5 m = 1.6 m)",
+   "why": "the typed derivation planner converts each height to m and takes the greatest, and a fresh interpreter re-derives 8/5 m from the declared premises alone (record task-S4)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_tasks",
+   "result": "the molar mass of H2O on the declared masses (18 g/mol)",
+   "why": "the typed derivation planner sums the element masses by count, and a fresh interpreter re-derives 18 g/mol from the declared premises alone (record task-S5)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_tasks",
+   "result": "the oxygen mass fraction of H2O on the declared masses (8/9)",
+   "why": "the typed derivation planner divides the oxygen mass by the molar mass, and a fresh interpreter re-derives 8/9 from the declared premises alone (record task-S6)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "2(3x - 4) + 5x simplified to 11x - 8 (3 at x = 1)",
+   "why": "the school form collects like terms to 11x - 8, and a fresh interpreter re-derives the value 3 at x = 1 from the declared coefficients alone (record like-terms-2-3x-4-5x)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the roots of x^2 - 5x + 6 = 0 (x = 2 and x = 3, sum 5)",
+   "why": "the school form finds the exact rational roots 2 and 3 from the discriminant 1, and a fresh interpreter re-derives their sum 5 from the declared coefficients alone (record quadratic-roots-2-3)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the derivative of 4x^3 - 2x^2 + 7x - 9 (12x^2 - 4x + 7, 15 at x = 1)",
+   "why": "the school form differentiates the polynomial to 12x^2 - 4x + 7, and a fresh interpreter re-derives its value 15 at x = 1 from the declared coefficients alone (record derivative-4x3-2x2-7x-9)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the indefinite integral of 3x^2 + 2x (x^3 + x^2 + C; 2 at x = 1 with C = 0)",
+   "why": "the school form integrates the polynomial to x^3 + x^2 + C, and a fresh interpreter re-derives 2 at x = 1 with C = 0 from the declared coefficients alone (record indefinite-integral-3x2-2x)"
   }
  ],
  "lexicon": {
@@ -1143,7 +1203,7 @@
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "8c110077b3828953c17c79e4bee48cce12415b951d8eb2f2d28874d035705145",
+ "source_digest": "3c5b38e1160c6e8ac431fd6799c629d859770a0968ad5b8ad44151ff5eeee4b9",
  "unrecognised": 17,
  "vocabulary": {
   "baseline": {

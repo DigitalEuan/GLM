@@ -7,7 +7,9 @@
 # Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: To be measured under marks H1–H8.
+deciding_figure: derived 29 of 33 rows (87.87 %) and 21 of 21 declared records re-derived (planner tasks
+  6 derived / 24 held / 0 refused of 30); question path 33 of 34 correct, 0 wrong, 1 refused, 34 of 34
+  paraphrases stable; grammar alone 2 of 34 with 1 wrong; plan split derive 14 / table 9.
 directives:
 - D7
 - D13
@@ -24,6 +26,7 @@ file_refs:
   missing: []
   prose: DERIVED_COUNT_TWO_STUDY.md
   test:
+  - test_blockers.py
   - test_derive_dashboard.py
   - test_derive_rule.py
   wheel: []
@@ -48,7 +51,15 @@ marks:
   - H6
   - H7
   - H8
-  met: []
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
+  - H7
+  - H8
   missed: []
 perturbations: []
 phase: 0
@@ -84,10 +95,14 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Growing the derived count honestly, part 2: the planner''s six tasks and the symbolic school forms'
-verdict: To be measured under marks H1–H8.
+verdict: 'Yes. The round ledger rises from derived 19 of 23 to 29 of 33 (87.87 %) and the derive rule
+  reads 21 of 21, re-derived in fresh interpreters with 0 refused: the typed derivation planner''s six
+  solvable benchmark tasks gain their rows, and four new records match the live question path''s symbolic
+  school answers valued at a declared point (like terms 3, quadratic roots sum 5, derivative 15, indefinite
+  integral 2). The table row and the three addressed rows stay recall and unchanged; reach is unchanged.'
 wobble_deps: []
