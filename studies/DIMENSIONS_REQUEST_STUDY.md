@@ -1,0 +1,121 @@
+# The supplied `RequestProject` Lean files of `dimensions_aristotle` read against the tree
+
+## Tier 0 — the coarse read
+
+**Question.** Does the supplied folder `source_material/ToDo/dimensions_aristotle/RequestProject` hold the Lean proof the `dimensions_aristotle` item claims, what of it does the current tree already prove, and can its audit be made reachable to the GLM?
+
+**Verdict.** To be measured under marks R1–R8.
+
+**Deciding figure.** To be measured under marks R1–R8.
+
+**Recomputed by.** `glm_universal.reasoning.dimensions_request.report`
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+---
+
+*Created 21 December 2026 by the intake round of Phase 437 (directives D7, D13 and D23): the pre-registration of the D23 folder read of `dimensions_aristotle/RequestProject/`, written before the module of the round exists.*
+
+## 0. What this document is
+
+A **pre-registration** for one folder read under D23. The supplied item `dimensions_aristotle` is at *tested* in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml). Its earlier studies took the atlas and the six-label budget ([`DIMENSIONS_ARISTOTLE_STUDY.md`](DIMENSIONS_ARISTOTLE_STUDY.md)), the certificate, fifth- and fourth-sortie folders, the lattice studies, the design track, the consolidated paper and the other folders of the item; nine of the item's ten folders are taken.
+
+The last folder, `RequestProject/`, is marked `named`: the study names it and its Lean claim but has not read the files. The folder holds five Lean files (plus an empty `.gitkeep`) that claim the parameter-free bounds for binary codes, the Golay code as a substrate, the Golay optimality theorem (`GLM.golay_optimal`: no 4096-word substrate, linear or not, with any decoder, beats Golay on the binary symmetric channel with `p ≤ 1/2`), and the sextet "mirror" and side-information results.
+
+This round reads that folder exactly and statically, without a Lean toolchain, without importing or running anything supplied, and without claiming Lean verification. It checks what the files say and declare, what the current tree already proves, and what placing them in the tree would meet.
+
+## 1. What the folder offers, and what is claimed
+
+**The folder's files (six, read only):** `Main.lean` (24 lines; a Lake root that imports `Mathlib` and sets options, with no declaration), and the four modules under `GLM/`:
+
+* `GLM/Bounds.lean` (378 lines): parameter-free limits for any binary substrate — the Hamming sphere size `card_sphere`, the quasi-perfect bound `successProb_le_qpBound`, the sphere-packing bound `card_mul_ballVol_le_of_corrects`, the negative-space floor `card_near_le`, `card_corrected_next_shell_le`, the side-information floor `card_mul_ballVol_le_side_info`, and the quasi-perfect equality `successProb_eq_qpBound_of_quasiPerfect`;
+* `GLM/Golay.lean` (136 lines): the extended binary Golay code `G₂₄` built from the quadratic-residue generator `g(x) = x¹¹ + x⁹ + x⁷ + x⁶ + x⁵ + x + 1`, its encoder, syndrome, leader table and decoder, with the finite facts settled by `native_decide`;
+* `GLM/GolayOptimal.lean` (384 lines): the exact BSC success probability `golay_successProb`, the optimality theorem `golay_optimal`, the weight-4 impossibility `no_substrate_corrects_all_weight4`, the weight-≤3 correction `golay_corrects_weight_le3`, the one-sixth ceiling `weight4_resolvable_le`, the exact sextet share `golay_weight4_resolved`, and the negative-space floor `negative_space_floor` (7,254,016 words, 43.24 %, at distance `≥ 4`);
+* `GLM/Mirror.lean` (486 lines): the negative space — `golaySextet`, `card_golaySextet` (six per coset), `golaySextet_disjoint` (disjoint supports), `golaySextet_cover` (all 24 coordinates), `golay_candidates_card`, the universal side-information floor `side_info_floor_universal` (at least 4 observations), `golay_side_info_needs_six` and `golay_side_info_six_suffice` (exactly 6 observations, 3 bits), and the parity law `dot_golayEncode` ("Lemma EIO");
+
+The four modules form an import chain: `Bounds` imports `Mathlib`; `Golay` imports `Bounds`; `GolayOptimal` imports `Golay`; `Mirror` imports `GolayOptimal`; all four declare `namespace GLM`. The folder's own `lean-toolchain` at the item root reads `leanprover/lean4:v4.28.0`, the tree's toolchain.
+
+**What the tree already holds.** `RequestProject/GLM/DesignedSubstrate.lean` (Phase 133, 499 lines) proves the Golay substrate optimality on the tree's own Golay code (`GLM.Golay24.golay_optimal`, `golay_attains`, `decoder_sum_le`, `negative_space_floor`, `negative_space_floor_4096`, `weight4_resolved_le`, `weight4_resolved_le_4096`), and `Golay/Sextet.lean` proves the sextet structure (`ties_card_eq_six`, `sextet_partition`, `covering_radius_eq_four`); `Golay/Code.lean`, `GolayWeightEnum.lean`, `Golay/Census.lean`, `Golay/CubeMirror.lean` and `ProtectedTag.lean` hold the code, the weight enumerator, the census, the cube mirror and the seven-bit sender tag.
+
+**What is taken this round** is the exact, checkable reading of the folder (marks R1–R8 below): its 6 files and digest, the static audit of the five Lean files, the match between the docstrings' named claims and the declarations, the comparison with the tree's files and names, the map from the folder's main results to the tree's existing proofs or to "new", the exact arithmetic of its finite claims, the placement reading (free paths, no qualified-name collision, toolchain), and the audit's own reachability.
+
+**Left open (not taken):** any addition of the four files to the tree, any Lean build or verification (no toolchain here), any absorption of the item (it stays at *tested*), any held check, any stored measurement.
+
+## 2. The questions
+
+* **R1.** What is in folder `RequestProject/`, and do its supplied bytes stay unchanged?
+* **R2.** Do the five Lean files parse as a consistent module chain, and what do they declare — with any `sorry`, `admit`, custom `axiom` or `native_decide` in code?
+* **R3.** Does every claim name in a docstring exist as a declaration in that file?
+* **R4.** Is the folder already in the tree, and does any declaration clash by fully qualified name?
+* **R5.** Which main results does the tree already prove, and which are new?
+* **R6.** Do the finite arithmetic claims of the docstrings hold exactly?
+* **R7.** Is the placement clean — free paths, matching toolchain, a root `Main.lean` that declares nothing — with no file installed and no Lean claim?
+* **R8.** Is this audit reachable, exact and clean: a module with 0 float sites, `tool dimensions request`, English routes, `tools dimensions-request`, focused tests, supplied bytes unchanged, the folder register row moved, no held check, no stored retake, no Lean claim?
+
+## 3. The marks, declared before the code
+
+| Mark | What is measured | Met when | Result |
+|---|---|---|---|
+| **R1** | the folder and its classification | the folder holds 6 files in 66,396 bytes (5 Lean, 1 empty `.gitkeep`), the digest of §4.1 is the recorded one, and it is the same before and after the report | pending |
+| **R2** | the static Lean audit | the five files read as text; the four `GLM` modules carry `module` and the declared import chain; the declarations count is recorded per file; the code has 0 `sorry`, 0 `admit` and 0 custom `axiom`, and the `native_decide` count is recorded per file | pending |
+| **R3** | docstrings and declarations agree | every backticked `GLM.<name>` in the docstrings of `Bounds`, `GolayOptimal` and `Mirror` is a declaration of that file; the objects named in `Golay` are declarations of that file | pending |
+| **R4** | the tree comparison | the four target paths are absent, `AxiomAuditAll.lean` names none of them, 0 supplied declarations clash by fully qualified name, and the bare-name overlap is counted with its tree files | pending |
+| **R5** | the overlap with what the tree proves | each of the eight declared headline results is either matched to an existing declaration in the named tree file or is new and absent from the tree by name; the counts are recorded | pending |
+| **R6** | the finite arithmetic claims | the weight enumerator sums to 4096, `C(24,4) = 10,626`, `10,626 = 6 × 1,771`, `2325 = C(24,0)+…+C(24,3)`, `2²⁴ − 4096 × 2325 = 7,254,016`, the negative-space share is `1771/4096` (43.24 %, 43.2 % per-mille), the weight-4 share is `1/6`, and four / six observations give 2 / 3 bits | pending |
+| **R7** | the placement reading | the four target paths are free, the item's and tree's toolchain both read `leanprover/lean4:v4.28.0`, `Main.lean` has 0 declarations and imports `Mathlib` only, no file is installed and no Lean verification is claimed | pending |
+| **R8** | reachability, exactness and integrity | `reasoning/dimensions_request.py`, `tool dimensions request [files\|lean\|claims\|numbers\|place]`, four English routes, `tools dimensions-request`, focused tests; the new module has 0 float sites; the supplied folder's bytes are unchanged; the register row in `DIMENSIONS_ARISTOTLE_STUDY.md` moves `RequestProject/` from `named`; no held check ran, no stored measurement was retaken and no Lean verification is claimed | pending |
+
+A missed mark is the finding, not a fault of the line.
+
+## 4. Exact protocol
+
+### 4.1 The folder digest and classification
+
+The folder is `source_material/ToDo/dimensions_aristotle/RequestProject`. Every file under it is read as bytes, sorted by its relative POSIX path. A file's kind is its suffix without the dot (`.gitkeep` is kind `gitkeep`). The folder digest is the SHA-256 of the concatenation, in sorted path order, of `path.encode("utf-8")`, the 8-byte little-endian length of the bytes, and the bytes; it is computed before and after the report and both must equal.
+
+### 4.2 The static Lean audit
+
+The five files are read as text and their comments stripped (nested `/- … -/` blocks and `-- …` lines). On the stripped code the audit counts declarations (`^\s*(?:private |protected )?(?:theorem|lemma|def|abbrev|structure|inductive|instance)\b`), and occurrences of `\bsorry\b`, `\badmit\b`, `^\s*(?:private\s+)?axiom\b` and `\bnative_decide\b`; it also counts raw text hits of `native_decide`. Per file it records the lines, the `module` header, the `import`/`public import` lines, the `namespace` line and the declarations by name.
+
+### 4.3 Docstring names
+
+For `Bounds`, `GolayOptimal` and `Mirror`, every backticked `GLM.<name>` in the file's text is collected, and each must be declared in that file's stripped code. For `Golay` the objects named in its docstring (`golayRow`, `golayEncode`, `golaySyndrome`, `golayCode`, `golayLeader`, `golayDecode`) are checked the same way. Missing names are recorded.
+
+### 4.4 The tree comparison and the overlap map
+
+The four target paths `src/lean/RequestProject/GLM/Bounds.lean`, `Golay.lean`, `GolayOptimal.lean`, `Mirror.lean` are tested for existence. The tree's `AxiomAuditAll.lean` is read for the four module names. For every declaration in the five supplied files, the bare-name overlap with all `.lean` files under `src/lean` is counted, and the fully qualified name is built from the supplied file's `namespace GLM` and the tree declaration's own namespace (the nearest `namespace` in force, with `end` closing it): a **clash** is a supplied `GLM.<name>` equal to a tree qualified name.
+
+The eight declared headline results are a fixed table `HEADLINES`: two in `Bounds` (`successProb_le_qpBound`, `card_mul_ballVol_le_side_info`), four in `GolayOptimal` (`golay_optimal`, `negative_space_floor`, `weight4_resolvable_le`, `golay_weight_enumerator`) and two in `Mirror` (`side_info_floor_universal`, `golay_side_info_needs_six`). Each row is `(supplied file, supplied name, tree file, tree name)` or `(…, None, None)` for a result the tree does not hold. A mapped row is met when the supplied file declares the supplied name, the tree file exists and declares the tree name; a new row is met when the supplied name is declared in the supplied file and no tree Lean file declares that bare name.
+
+The tree's own Golay files are recorded by size and lines: `DesignedSubstrate.lean`, `Golay/Code.lean`, `Golay/Sextet.lean`, `Golay/Census.lean`, `Golay/CubeMirror.lean`, `GolayWeightEnum.lean` and `ProtectedTag.lean`.
+
+### 4.5 The exact arithmetic
+
+On the stripped files' own docstring numbers and the declared count `C(n, k)` by integer arithmetic: the Golay weight enumerator `{0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}` sums to 4096; the weight-`i` pattern counts for `i = 0..4` are `1, 24, 276, 2024, 10626`; `2325 = 1 + 24 + 276 + 2024`; `10626 = 6 × 1771`; `4096 × 10626 = 43,524,096`; `2²⁴ = 16,777,216`; `2²⁴ − 4096 × 2325 = 4096 × 1771 = 7,254,016`; the exact share `7,254,016 / 2²⁴` is the fraction `1771/4096`, which as a percentage rounds to `43.24 %` and at one decimal (`floor(per-mille)`) reads `43.2 %`; the weight-4 corrected share is `1771/10626 = 1/6` (and `4096 × 1771 / (4096 × 10626) = 1/6`); a choice among 4 observations needs `ceil(log2 4) = 2` bits and among 6 needs `ceil(log2 6) = 3` bits. Both `43.24` and `43.2` are read in the folder's text, and the Mirror docstring's `4 possible observation values` / `2 bits` and `3 bits` strings are present.
+
+### 4.6 The placement reading
+
+Recorded: the four target paths and whether each is free; the item root's `lean-toolchain` and the tree's `lean-toolchain`; whether the item root has `lakefile.toml` and `lake-manifest.json`; `Main.lean`'s declaration count and its imports; whether the tree has a root `Main.lean` or a `RequestProject/GLM/Main.lean`; the tree's Lean file count; `AxiomAuditAll.lean`'s import count; and the fact that this round installs no file and claims no Lean verification.
+
+## 5. Controls and refusals
+
+* **Known-match control.** The mapped rows for `golay_optimal` and `negative_space_floor` match declarations the tree's `DesignedSubstrate.lean` holds in `GLM.Golay24`.
+* **Known-new control.** A headline row marked new must have no tree declaration of that name; `successProb_le_qpBound` has none.
+* **No-clash control.** Bare names repeat across the tree and the folder, but the fully qualified names must not clash; the count is reported.
+* **Refusals.** The tool refuses an unknown topic. No supplied module or Lean file is imported, built or executed; no held check runs; no stored measurement is retaken; no Lean verification is claimed.
+
+## 6. Lean obligations
+
+No Lean file is written or changed this round. The five supplied Lean files are read statically and compared with the tree's files and `AxiomAuditAll.lean`. No Lean verification is claimed; any addition of the files to the build and its `scripts/rebuild_lean.sh` record remain the owner's work.
+
+## 7. Files
+
+* `source_material/ToDo/dimensions_aristotle/RequestProject/` — the supplied folder, read only (bytes unchanged).
+* `studies/DIMENSIONS_REQUEST_STUDY.md` — this study; `studies/DIMENSIONS_REQUEST_STUDY.yaml` — its manifest.
+* `src/glm_universal/reasoning/dimensions_request.py` — the folder digest, the static Lean audit, the docstring match, the tree comparison, the overlap map, the arithmetic and the marks.
+* `src/glm_universal/runtime/toolbox.py` — `tool dimensions request [files|lean|claims|numbers|place]` and its English routes.
+* `src/glm_universal/tools.py` — `tools dimensions-request [what] [--json]`.
+* `src/glm_universal/tests/test_dimensions_request.py` — the focused tests; `src/glm_universal/tests/README.md` — its row; `src/glm_universal/tests/test_connected_machine.py` — its tool-module set gains `dimensions_request`.
+* `studies/DIMENSIONS_ARISTOTLE_STUDY.md` — the register row for `RequestProject/` and the dated note.
+* `source_material/INTAKE.yaml` — the `dimensions_aristotle` record: the study, the test and the next step.
+* `STATUS.md`, `WORK.yaml`, `WHITEBOARD.md` — the round's record.
