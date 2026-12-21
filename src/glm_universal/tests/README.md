@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 21 December 2026 (Phase 438, DERIVED_COUNT_STUDY): the row for `test_derive_rule.py` counts 14 tests -- six records more, one for each derivation the question path already answers with a `derive` plan (molar mass of water 3603/200, definite integral 12, sine limit 5, projectile height 5 m, photon energy 1989/4000000000000000000000 J, 3 metres in feet 1250/127), each re-derived in a fresh interpreter and held to the live stack answer, with a one-away control refused; the row for `test_derive_dashboard.py` still counts 12 tests; the rule reads 17 of 17 and the ledger reads 19 of 23 derived (82.60%); reach is unchanged (question path 33 of 34, 0 wrong, 1 refusal, all 34 paraphrases kept; grammar alone 2 of 34 with 1 wrong; typed planner 23; plan split derive 14 / table 9); `test_blockers.py` still counts 14 tests and the cached blockers measurement is fresh at derived_count 19.*
+
 *Last altered 19 December 2026 (Phase 375 review): no functional gap; one redundant positive-remainder program line is removed, the re-read counts are 131,104 / 786,624 and C2 131,205, and the test count stays 5.*
 
 *Last altered 19 December 2026 (Phase 376 review): no functional gap; the descent rule uses the exact flip-weight formula over the 12 parity columns and skips the unit columns, the re-read counts are 64 / 128 and C2 126, and the test count stays 5.*
@@ -687,7 +689,7 @@ if this README drifts from them.
 | `test_derivation_tasks.py` | 12 | Tests for the 30 pre-registered derivation tasks (roadmap P3) | — |
 | `test_derive_dashboard.py` | 12 | Tests for `reasoning.derive_dashboard` -- the aim's instrument | — |
 | `test_derive_facade.py` | 11 | Tests for `reasoning.derive_facade` -- one derive door, folded through the | — |
-| `test_derive_rule.py` | 12 | Tests for `reasoning.derive_rule` -- a derive counts only when a fresh | — |
+| `test_derive_rule.py` | 14 | Tests for `reasoning.derive_rule` -- a derive counts only when a fresh | — |
 | `test_derive_tasks.py` | 8 | Tests for `reasoning.derive_tasks` -- the planner's thirty tasks under the | — |
 | `test_formula_wheel_ranking.py` | 10 | Tests for the formula-wheel instrument check and the rank instrument | — |
 | `test_friction_four.py` | 11 | The fourth friction line: the address sample and the attractor census | — |

@@ -46,7 +46,7 @@
  "claim": "what is demonstrated here is coverage and mechanism, not reasoning: the probe measures how much open natural language the system takes at all, the ledger says which of table lookup, geometric addressing and derivation each measured result actually is, and the blockers name what stands between the two.",
  "figures": {
   "escalation.refused": 101,
-  "faculty.derived_count": 10,
+  "faculty.derived_count": 19,
   "lexicon.coverage": "62/127",
   "lexicon.coverage_with_forms": "74/127",
   "lexicon.out_of_lexicon": 65,
@@ -55,9 +55,9 @@
   "probe.canonical.wrong": 1,
   "probe.stable": 31,
   "probe.unrecognised": 17,
-  "python.chance": "95/1434",
+  "python.chance": "31/478",
   "python.digest_control": 11,
-  "python.nearest_shares_module": 59,
+  "python.nearest_shares_module": 60,
   "vocabulary.prediction_held": true,
   "vocabulary.score_moved_by": 0,
   "vocabulary.words_added": 54
@@ -146,6 +146,60 @@
    "measured_in": "glm_universal.reasoning.derive_rule",
    "result": "the squared Griess distance of energy from torque (3/8)",
    "why": "the layer-escalation instrument reports 3/8 with the substrate layer first and dimension, tensor_rank and nominal_kind carrying the difference; a fresh interpreter re-derives (1 + 1 + 1)/8 = 3/8 from the declared coordinate differences and scale alone (record layer-energy-torque-3-8)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the power from voltage 12 V and resistance 4 ohm (36 W)",
+   "why": "the typed chain planner composes the unasked current 3 A through P = V I, and a fresh interpreter re-derives 36 W from the declared voltage and resistance alone (record stepwise-power-36)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the thermal voltage at 300 K (k_B T / q)",
+   "why": "the thermal voltage is k_B T / q from the SI constants exactly, and a fresh interpreter re-derives it at 300 K from the declared constants alone (record thermal-voltage-300)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the fb trace resistance at 22.9 mm (687/15625000 ohm)",
+   "why": "the trace resistance is rho L / (w t), and a fresh interpreter re-derives 687/15625000 ohm from the declared geometry and copper resistivity alone (record fb-trace-resistance)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the molar mass of water (3603/200 = 18.015)",
+   "why": "the molar mass is recomputed on read from the formula and the element register as 2 x 1.008 + 15.999, and a fresh interpreter re-derives 3603/200 from the declared weights and counts alone (record molar-mass-water-3603-200)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the definite integral of 3x^2 + 2x from 0 to 2 (12)",
+   "why": "the school form integrates exactly as F(2) - F(0), and a fresh interpreter re-derives 12 from the declared coefficients and limits alone (record integral-3x2-2x-0-2)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the limit of sin(5x)/x as x goes to 0 (5)",
+   "why": "the school form applies sin(t)/t -> 1 at t = 0 to give a / b, and a fresh interpreter re-derives 5 from the declared numbers alone (record sine-limit-5x-x)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the projectile's maximum height at 30 degrees, 20 m/s and g = 10 m/s^2 (5 m)",
+   "why": "the school form squares the exact sine 1/2 and divides by twice gravity, and a fresh interpreter re-derives 5 m from the declared speed, exact sine and gravity alone (record projectile-height-30-20-10)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the exact energy of a 400 nm photon (1989/4000000000000000000000 J), rounded to 4.97e-19 J",
+   "why": "the school form computes h c / lambda exactly and rounds it by its declared 3-significant-figure rule; a fresh interpreter re-derives the exact rational 1989/4000000000000000000000 J from the declared constants and wavelength alone (record photon-energy-400nm)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "3 metres in feet (1250/127 = 9.8425 rounded)",
+   "why": "the convert frame divides by the exact foot factor 381/1250 metre, and a fresh interpreter re-derives 1250/127 from the declared length and factor alone (record metres-3-in-feet)"
   }
  ],
  "lexicon": {
@@ -1048,11 +1102,11 @@
   "beats_chance": true,
   "beats_control": true,
   "chance": {
-   "__fraction__": "95/1434"
+   "__fraction__": "31/478"
   },
   "digest_control": 11,
   "expected_by_chance": {
-   "__fraction__": "3800/239"
+   "__fraction__": "3720/239"
   },
   "features": [
    "arguments",
@@ -1082,14 +1136,14 @@
   ],
   "functions": 240,
   "modules": 19,
-  "nearest_shares_module": 59,
+  "nearest_shares_module": 60,
   "rate": {
-   "__fraction__": "59/240"
+   "__fraction__": "1/4"
   },
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "1f21ad665977c74c32038a6c0ee978ef9d520e78097290c60c35dfc4c5090172",
+ "source_digest": "8c110077b3828953c17c79e4bee48cce12415b951d8eb2f2d28874d035705145",
  "unrecognised": 17,
  "vocabulary": {
   "baseline": {

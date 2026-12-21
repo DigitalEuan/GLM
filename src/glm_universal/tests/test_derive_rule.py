@@ -3,6 +3,12 @@ interpreter re-derives it.
 
 *Created 14 December 2026 (Phase 271, directive D24, step 2 of the review).*
 
+*Last altered 21 December 2026 (Phase 438, DERIVED_COUNT_STUDY: six records for
+answers the question path already returns with a `derive` plan -- the molar
+mass of water, a definite integral, a sine limit, a projectile's height, a
+photon's energy and a length in feet -- each held to the live stack's own
+answer and to its fresh-interpreter re-derivation; the rule reads 17 of 17.*
+
 *Last altered 15 December 2026 (Phase 295: two records for already-measured
 results -- the dynamics template's gradient-descent multiplier
 (`gd-multiplier-2-5-3`) and the layer-escalation instrument's distance for
@@ -29,12 +35,15 @@ def test_the_declared_derivations_are_re_derived():
         "ring-eigenvalue-m3", "step-delta-transmission-8-13",
         "fft-8-butterflies", "uniform-density-1-5", "ud-kraft-0-01-011",
         "rate-posterior-3-20", "gd-multiplier-2-5-3",
-        "layer-energy-torque-3-8"]
+        "layer-energy-torque-3-8", "molar-mass-water-3603-200",
+        "integral-3x2-2x-0-2", "sine-limit-5x-x",
+        "projectile-height-30-20-10", "photon-energy-400nm",
+        "metres-3-in-feet"]
     for item in checked:
         assert item.status == "derived", item.detail
         assert item.rederived == item.value
         assert item.counts
-    assert rule.count() == {"derived": 11, "of": 11}
+    assert rule.count() == {"derived": 17, "of": 17}
 
 
 def test_the_values_are_the_tree_s_own():
@@ -55,6 +64,13 @@ def test_the_values_are_the_tree_s_own():
     assert values["rate-posterior-3-20"] == 23940
     assert values["gd-multiplier-2-5-3"] == Fraction(-1, 5)
     assert values["layer-energy-torque-3-8"] == Fraction(3, 8)
+    assert values["molar-mass-water-3603-200"] == Fraction(3603, 200)
+    assert values["integral-3x2-2x-0-2"] == 12
+    assert values["sine-limit-5x-x"] == 5
+    assert values["projectile-height-30-20-10"] == 5
+    assert values["photon-energy-400nm"] == Fraction(
+        1989, 4000000000000000000000)
+    assert values["metres-3-in-feet"] == Fraction(1250, 127)
 
 
 def test_each_new_record_is_its_law_s_own_output():
@@ -136,6 +152,56 @@ def test_the_layer_separation_record_is_the_instrument_s_own_output():
     assert diffs == ["1", "-1", "-1"]
 
 
+def test_the_six_new_records_are_the_stack_s_own_answers():
+    """Each new record is what the live question path already answers."""
+    from glm_universal.runtime.router import ask_routed
+    from glm_universal.runtime.session import GeometricSession
+
+    session = GeometricSession()
+    declared = (
+        ("molar-mass-water-3603-200",
+         "what is the molar mass of water?", "3603/200"),
+        ("integral-3x2-2x-0-2",
+         "evaluate the definite integral: the integral from 0 to 2 of "
+         "(3x^2 + 2x) dx", "= 12"),
+        ("sine-limit-5x-x",
+         "what is the value of the limit as x goes to 0 of sin(5x)/x",
+         "-> 5"),
+        ("projectile-height-30-20-10",
+         "a projectile is launched from level ground at an angle of 30 "
+         "degrees with an initial speed of 20 m/s. Ignoring air resistance "
+         "and using g = 10 m/s^2, what is the maximum height reached?",
+         "= 5 m"),
+        ("photon-energy-400nm",
+         "a photon has a wavelength of 400 nm. Using Planck's constant "
+         "h = 6.63e-34 J s and c = 3e8 m/s, what is its approximate energy?",
+         "4.97e-19"),
+        ("metres-3-in-feet", "convert 3 metres to feet", "1250/127"),
+    )
+    for record_id, question, fragment in declared:
+        got = ask_routed(session, question)
+        assert got.ok, record_id
+        assert fragment in got.answer, (record_id, got.answer)
+        plan = got.payload.get("plan")
+        if isinstance(plan, tuple):
+            plan = plan[0]
+        assert plan["faculty"] == "derive", record_id
+
+
+def test_a_new_record_one_away_from_the_stack_output_is_refused():
+    """The water molar mass record is refused when its value is 1/200 off."""
+    source = [row for row in rule.DECLARED
+              if row.id == "molar-mass-water-3603-200"][0]
+    near = rule.Derivation(
+        id="planted-water-one-away", claim="one away from the stack answer",
+        value=source.value + Fraction(1, 200), premises=source.premises,
+        produced_by="planted", rederive=source.rederive)
+    got = rule.verify(near)
+    assert got.status == "refused" and not got.counts
+    assert got.rederived == Fraction(3603, 200)
+    assert "disagrees" in got.detail
+
+
 def test_a_claim_one_away_from_its_proof_is_refused():
     """The rule can fail: the re-derivation disagrees, and both are named."""
     tampered = rule.Derivation(
@@ -178,14 +244,14 @@ def test_the_record_refuses_a_float_value_and_an_unnamed_source():
 
 def test_the_report_names_every_record_and_its_verdict():
     text = rule.report()
-    assert text.startswith("DERIVE RULE (D24)  11 of 11")
+    assert text.startswith("DERIVE RULE (D24)  17 of 17")
     for row in rule.DECLARED:
         assert row.id in text
-    assert text.count("[derived]") == 11
+    assert text.count("[derived]") == 17
 
 
 def test_the_rule_s_own_checks_all_hold():
     got = rule.check()
     assert got["met"] == len(got["marks"]) == 4
     assert all(got["marks"].values())
-    assert got["count"] == {"derived": 11, "of": 11}
+    assert got["count"] == {"derived": 17, "of": 17}

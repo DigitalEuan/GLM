@@ -4,9 +4,9 @@
 
 **Question.** Can the round ledger's derived count grow honestly — by listing three derivations the rule already re-derives but the ledger does not count, and declaring six new records for answers the live question path already returns with a `derive` plan — with every value re-derived in a fresh interpreter before it counts?
 
-**Verdict.** To be measured under marks G1–G8.
+**Verdict.** Yes. The round ledger rises from derived 10 of 14 to 19 of 23 (82.60 %) and the derive rule reads 17 of 17, re-derived in fresh interpreters with 0 refused: the three declared records the ledger did not list gain their rows, and six new records match the live question path's own `derive` answers (the molar mass of water, a definite integral, a sine limit, a projectile height, a photon energy and metres in feet). The four non-derived rows stay table (1) and addressed (3), so 100 % of the old 14 rows is not possible; reach and confident-wrong are unchanged.
 
-**Deciding figure.** To be measured under marks G1–G8.
+**Deciding figure.** derived 19 of 23 rows (82.60 %) and 17 of 17 declared records re-derived; question path 33 of 34 correct, 0 wrong, 1 refused, 34 of 34 paraphrases stable; grammar alone 2 of 34 with 1 wrong; plan split derive 14 / table 9.
 
 **Recomputed by.** `glm_universal.reasoning.blockers.faculty_ledger`
 
@@ -15,6 +15,8 @@
 ---
 
 *Created 21 December 2026 by the development round of Phase 438 (directives D7 and D13; owner direction D-022): the pre-registration of Task 1 part 1, written before any record or ledger row is added.*
+
+*Last altered 21 December 2026 (Phase 438: the result, the tables and the marks are recorded in §8).*
 
 ## 0. What this document is
 
@@ -50,14 +52,14 @@ Later parts of Task 1 remain queued: the typed derivation planner's six solvable
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **G1** | the three unlisted declared records | each gains a ledger row classed `derived` citing its record id; the existing 14 rows keep their classes and order | — |
-| **G2** | six new declared records from live `derive` answers | the six records exist with the six values named in §2; each value equals the live stack output exactly | — |
-| **G3** | fresh-interpreter re-derivation | `derive_rule.verify` returns `derived` for each of the 17 records, 0 refused, and each value is re-derived from its declared premises alone | — |
-| **G4** | the raised ledger | `faculty_ledger` reads table 1, addressed 3, derived 19 of 23 (82.60 %), each derived row naming its fresh-interpreter check | — |
-| **G5** | controls and refusals | planted wrong value refused, no-script record refused, float value refused, rule's own 4 checks hold, and a new record one away from the stack output is refused | — |
-| **G6** | reach unchanged | question path 33 / 34 correct, 0 wrong, 1 refusal, 34 / 34 paraphrases stable; grammar alone 2 / 34 with 1 wrong; typed planner 23; plan split derive 14 / table 9 | — |
-| **G7** | exactness, tests and scope | the two touched modules have 0 float sites and 0 certain float divisions; focused tests pass; `blockers.json` is re-taken and fresh; no held check ran and no Lean verification is claimed | — |
-| **G8** | decisions and parked data | D-017 to D-023 recorded; three `.s1p` files and the `.mp3` file recorded with size and SHA-256 and unchanged; `tests/` left aside in the register; no parked wiring done | — |
+| **G1** | the three unlisted declared records | each gains a ledger row classed `derived` citing its record id; the existing 14 rows keep their classes and order | met |
+| **G2** | six new declared records from live `derive` answers | the six records exist with the six values named in §2; each value equals the live stack output exactly | met |
+| **G3** | fresh-interpreter re-derivation | `derive_rule.verify` returns `derived` for each of the 17 records, 0 refused, and each value is re-derived from its declared premises alone | met |
+| **G4** | the raised ledger | `faculty_ledger` reads table 1, addressed 3, derived 19 of 23 (82.60 %), each derived row naming its fresh-interpreter check | met |
+| **G5** | controls and refusals | planted wrong value refused, no-script record refused, float value refused, rule's own 4 checks hold, and a new record one away from the stack output is refused | met |
+| **G6** | reach unchanged | question path 33 / 34 correct, 0 wrong, 1 refusal, 34 / 34 paraphrases stable; grammar alone 2 / 34 with 1 wrong; typed planner 23; plan split derive 14 / table 9 | met |
+| **G7** | exactness, tests and scope | the two touched modules have 0 float sites and 0 certain float divisions; focused tests pass; `blockers.json` is re-taken and fresh; no held check ran and no Lean verification is claimed | met |
+| **G8** | decisions and parked data | D-017 to D-023 recorded; three `.s1p` files and the `.mp3` file recorded with size and SHA-256 and unchanged; `tests/` left aside in the register; no parked wiring done | met |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -118,4 +120,47 @@ The typed derivation planner's six solvable benchmark tasks (its 24 controls are
 
 ## 8. The result
 
-To be written after the implementation is measured.
+Measured 21 December 2026 by `glm_universal.reasoning.blockers.faculty_ledger` and `glm_universal.reasoning.derive_rule.ledger`: **8 of 8 marks met** (G1–G8). The ledger reads **table 1, addressed 3, derived 19 of 23 (82.60 %)** and the derive rule reads **17 of 17**, 0 refused.
+
+### 8.1 The three unlisted declared records (G1)
+
+`faculty_ledger()` gains three rows classed `derived`, each `measured_in` `glm_universal.reasoning.derive_rule`, citing its record id: `stepwise-power-36` (the typed chain planner's 36 W from 12 V and 4 ohm), `thermal-voltage-300` (k_B T / q at 300 K) and `fb-trace-resistance` (687/15625000 ohm). The existing 14 rows keep their class, order and text. G1 is met.
+
+### 8.2 The six new declared records (G2, G3)
+
+Each new record in `derive_rule.DECLARED` is the live question path's own answer, and each value was re-derived in a fresh interpreter from the declared premises alone:
+
+| record id | live answer | exact value | verify |
+|---|---|---|---|
+| `molar-mass-water-3603-200` | `3603/200 (= 18.015)` | `3603/200` | derived |
+| `integral-3x2-2x-0-2` | `F(2) - F(0) = 12` | `12` | derived |
+| `sine-limit-5x-x` | `sin(5x)/x -> 5` | `5` | derived |
+| `projectile-height-30-20-10` | `... = 5 m` | `5` | derived |
+| `photon-energy-400nm` | `4.97e-19 J` (rounded from the exact rational) | `1989/4000000000000000000000` | derived |
+| `metres-3-in-feet` | `1250/127 (= 9.8425 rounded)` | `1250/127` | derived |
+
+A focused test asks the six questions through `ask_routed` and checks each answer contains its fragment and its plan carries `faculty` `derive`; it passes. G2 and G3 are met.
+
+### 8.3 The raised ledger (G4)
+
+`faculty_ledger()` holds **23 rows: `table` 1, `addressed` 3, `derived` 19**. `derive_dashboard.share` reads the exact fraction `19/23` and the decimal `82.60` (truncated to two places). Every derived row is either one of the two measured results (equation checking and the norm family's containment order) or names a `derive_rule` record re-derived in a fresh interpreter. G4 is met.
+
+### 8.4 Controls and refusals (G5)
+
+A planted record for the water molar mass one step away (`3604/200`) is refused by `verify` with `rederived` `3603/200` and `disagrees` in its detail; a record with no script is refused; a `Derivation` built with a float value raises `RuleError`; `derive_rule.check()` reports 4 of 4 marks and its count equals `{"derived": 17, "of": 17}`. G5 is met.
+
+### 8.5 Reach unchanged (G6)
+
+On the 34-question probe the question path reads **33 correct, 0 wrong, 1 refused**, with **34 of 34 paraphrases stable**; the grammar alone reads **2 correct, 1 wrong and 31 refused**; the typed planner answers 23 canonical questions and the plan split is `derive` 14 / `table` 9 (frames 7, meaning composition 3, grammar 1 refusal). No confident-wrong. G6 is met.
+
+### 8.6 Exactness, tests and scope (G7)
+
+`derive_rule.py` and `blockers.py` each have `module_float_sites == {}` and `module_certain_float_divisions == ()`. The cached blockers measurement is re-taken by its own command (`tools blockers --write`), digest `8c110077b3828953c17c79e4bee48cce12415b951d8eb2f2d28874d035705145`, and reads `faculty.derived_count` 19 with the probe figures unchanged. The focused tests (`test_derive_rule.py`, `test_derive_dashboard.py`, `test_blockers.py`) pass: 40 passed in 53.36 s; `test_derive_rule.py` holds 14 tests now. No held check ran (the corpus checks, cache census, pinned takes and sign-off gates stay held by the owner) and no Lean verification is claimed. G7 is met.
+
+### 8.7 Decisions and parked data (G8)
+
+Owner decisions D-017 to D-023 are recorded in `WORK.yaml`. The three calibrated VNA files are in `source_material/ToDo/formula_wheel/` exactly as supplied (`ring slot measured.s1p` 10,103 B, SHA-256 `d916949b...0f4d`; `short.s1p` 14,037 B, SHA-256 `b1b77b24...9d78`; `delay_short.s1p` 18,331 B, SHA-256 `ddb0a75d...8e67`). The audio file is in `source_material/ToDo/rgb_study/kittenstrike1-quothello-therequot-158832.mp3` (43,467 B, SHA-256 `4fd527d1...b5cf5`). The `formula_wheel` and `rgb_study` intake records carry the parked notes; `CENT_WHEELS_STUDY.md` leaves `tests/` aside as named by D-020; `HISTORY_RECORDED_NOW_V4_STUDY` stays as-is; the iron answer stays 55.84; the ubp items, the Lean build and the standing checks stay on hold. No parked wiring is done this round. G8 is met.
+
+### 8.8 What this means for the aim, and what comes next
+
+The honest count moved without a new capability or a changed class: every new row is a derivation the stack already performs, checked by the existing rule. **100 % of the old 14 rows is not realistic** while the table and addressed rows are classed by mechanism — they are recall. The derived count can keep rising as more stack derivations get declared records: the typed derivation planner's six solvable benchmark tasks and its laws already re-derived elsewhere, the school forms with symbolic answers (like terms, quadratic roots, derivative), the arithmetic, gcd-lcm, prime and conversion answers, and further stack outputs. Task 1 later parts, Task 2 (fix scored-set failures and refusal reasons) and Task 3 (widen reach) remain queued in order.

@@ -50,14 +50,16 @@ assigns every measured result to exactly one of:
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
     recovered.  Two results reach this class by measurement (equation checking,
-    and the norm family's containment order), and eight reach it by the rule of
-    :mod:`reasoning.derive_rule`: a registered record whose value a fresh
+    and the norm family's containment order), and seventeen reach it by the rule
+    of :mod:`reasoning.derive_rule`: a registered record whose value a fresh
     interpreter works out again from the declared premises alone.
 
 Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 21 December 2026 (Phase 438, DERIVED_COUNT_STUDY: the ledger gains three rows for declared records it did not list (the typed chain planner's 36 W, the thermal voltage at 300 K and the fb trace resistance) and six rows for derivations the question path already answers with a `derive` plan (the molar mass of water 3603/200, a definite integral 12, a sine limit 5, a projectile height 5 m, a photon energy 1989/4000000000000000000000 J and 3 metres in feet 1250/127); each was added only after `reasoning.derive_rule.verify` re-derived its value in a fresh interpreter; the probe and its pass mark are unchanged).*
 
 *Last altered 15 December 2026 (Phase 296: the probe gains seven questions and their declared paraphrases, one for each of the seven school operations added on 15 December 2026 -- like terms, quadratic roots, a derivative, a definite integral, a sine limit, a projectile's exact sine and a photon's declared rounding -- in the domain `school operations`; the pass mark is declared before the widened probe is run at 17 of 34 with at most 1 wrong).*
 
@@ -841,6 +843,76 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
                  "re-derives (1 + 1 + 1)/8 = 3/8 from the declared coordinate "
                  "differences and scale alone (record "
                  "layer-energy-torque-3-8)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  Three declared records the ledger had not listed yet, each already
+        #  re-derived in a fresh interpreter (Phase 438, DERIVED_COUNT_STUDY).
+        {"result": "the power from voltage 12 V and resistance 4 ohm (36 W)",
+         "class": "derived",
+         "why": ("the typed chain planner composes the unasked current 3 A "
+                 "through P = V I, and a fresh interpreter re-derives 36 W "
+                 "from the declared voltage and resistance alone (record "
+                 "stepwise-power-36)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the thermal voltage at 300 K (k_B T / q)",
+         "class": "derived",
+         "why": ("the thermal voltage is k_B T / q from the SI constants "
+                 "exactly, and a fresh interpreter re-derives it at 300 K "
+                 "from the declared constants alone (record "
+                 "thermal-voltage-300)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the fb trace resistance at 22.9 mm (687/15625000 ohm)",
+         "class": "derived",
+         "why": ("the trace resistance is rho L / (w t), and a fresh "
+                 "interpreter re-derives 687/15625000 ohm from the declared "
+                 "geometry and copper resistivity alone (record "
+                 "fb-trace-resistance)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  Six derivations the question path already answers with a `derive`
+        #  plan, each added here only after `derive_rule.verify` re-derived
+        #  its value in a fresh interpreter (Phase 438, DERIVED_COUNT_STUDY).
+        {"result": "the molar mass of water (3603/200 = 18.015)",
+         "class": "derived",
+         "why": ("the molar mass is recomputed on read from the formula and "
+                 "the element register as 2 x 1.008 + 15.999, and a fresh "
+                 "interpreter re-derives 3603/200 from the declared weights "
+                 "and counts alone (record molar-mass-water-3603-200)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the definite integral of 3x^2 + 2x from 0 to 2 (12)",
+         "class": "derived",
+         "why": ("the school form integrates exactly as F(2) - F(0), and a "
+                 "fresh interpreter re-derives 12 from the declared "
+                 "coefficients and limits alone (record "
+                 "integral-3x2-2x-0-2)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the limit of sin(5x)/x as x goes to 0 (5)",
+         "class": "derived",
+         "why": ("the school form applies sin(t)/t -> 1 at t = 0 to give "
+                 "a / b, and a fresh interpreter re-derives 5 from the "
+                 "declared numbers alone (record sine-limit-5x-x)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the projectile's maximum height at 30 degrees, 20 m/s "
+                   "and g = 10 m/s^2 (5 m)",
+         "class": "derived",
+         "why": ("the school form squares the exact sine 1/2 and divides by "
+                 "twice gravity, and a fresh interpreter re-derives 5 m from "
+                 "the declared speed, exact sine and gravity alone (record "
+                 "projectile-height-30-20-10)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the exact energy of a 400 nm photon "
+                   "(1989/4000000000000000000000 J), rounded to 4.97e-19 J",
+         "class": "derived",
+         "why": ("the school form computes h c / lambda exactly and rounds "
+                 "it by its declared 3-significant-figure rule; a fresh "
+                 "interpreter re-derives the exact rational "
+                 "1989/4000000000000000000000 J from the declared constants "
+                 "and wavelength alone (record photon-energy-400nm)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "3 metres in feet (1250/127 = 9.8425 rounded)",
+         "class": "derived",
+         "why": ("the convert frame divides by the exact foot factor "
+                 "381/1250 metre, and a fresh interpreter re-derives "
+                 "1250/127 from the declared length and factor alone "
+                 "(record metres-3-in-feet)"),
          "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 

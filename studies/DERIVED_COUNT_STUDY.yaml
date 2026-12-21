@@ -7,7 +7,9 @@
 # Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: To be measured under marks G1–G8.
+deciding_figure: derived 19 of 23 rows (82.60 %) and 17 of 17 declared records re-derived; question path
+  33 of 34 correct, 0 wrong, 1 refused, 34 of 34 paraphrases stable; grammar alone 2 of 34 with 1 wrong;
+  plan split derive 14 / table 9.
 directives:
 - D7
 - D13
@@ -23,6 +25,7 @@ file_refs:
   missing: []
   prose: DERIVED_COUNT_STUDY.md
   test:
+  - test_blockers.py
   - test_derive_dashboard.py
   - test_derive_rule.py
   wheel: []
@@ -47,7 +50,15 @@ marks:
   - G6
   - G7
   - G8
-  met: []
+  met:
+  - G1
+  - G2
+  - G3
+  - G4
+  - G5
+  - G6
+  - G7
+  - G8
   missed: []
 perturbations: []
 phase: 0
@@ -82,10 +93,15 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Growing the derived count honestly: Task 1 part 1, counting what the stack already derives'
-verdict: To be measured under marks G1–G8.
+verdict: 'Yes. The round ledger rises from derived 10 of 14 to 19 of 23 (82.60 %) and the derive rule
+  reads 17 of 17, re-derived in fresh interpreters with 0 refused: the three declared records the ledger
+  did not list gain their rows, and six new records match the live question path''s own `derive` answers
+  (the molar mass of water, a definite integral, a sine limit, a projectile height, a photon energy and
+  metres in feet). The four non-derived rows stay table (1) and addressed (3), so 100 % of the old 14
+  rows is not possible; reach and confident-wrong are unchanged.'
 wobble_deps: []

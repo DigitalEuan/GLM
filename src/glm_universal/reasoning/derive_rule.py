@@ -2,7 +2,13 @@
 `derive`: a fresh interpreter re-derives it, and every claim matches.
 
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24). Last altered 15 December 2026 (Phase 295: two records for
+directive D24). Last altered 21 December 2026 (Phase 438, DERIVED_COUNT_STUDY:
+six records for derivations the question path already answers with a `derive`
+plan -- the molar mass of water, a definite integral, a sine limit, a
+projectile's height, a photon's energy and a length in feet -- each re-derived
+in a fresh interpreter from its declared premises alone).*
+
+*Last altered 15 December 2026 (Phase 295: two records for
 already-measured results of the dynamics templates and the layer-escalation
 instrument -- the gradient-descent multiplier at eta = 2/5 and a = 3, -1/5,
 and the squared Griess distance of energy from torque, 3/8, each worked out
@@ -331,6 +337,95 @@ DECLARED: Tuple[Derivation, ...] = (
             "diffs = [Fraction(x) for x in p['diffs'].split(',')]\n"
             "scale = Fraction(p['scale'])\n"
             "value = sum(x * x for x in diffs) / scale")),
+    #  Six derivations the question path already answers with a `derive` plan
+    #  (Phase 438, DERIVED_COUNT_STUDY).  Each value is the live stack's own
+    #  exact output, worked out again in a fresh interpreter from the declared
+    #  premises alone.
+    Derivation(
+        id="molar-mass-water-3603-200",
+        claim=("the molar mass of water is recomputed on read from the "
+               "formula and the element register as 2*1.008 + 15.999 = "
+               "3603/200 = 18.015"),
+        value=Fraction(3603, 200),
+        premises={"H": "1008/1000", "O": "15999/1000",
+                  "h_count": "2", "o_count": "1"},
+        produced_by='GLM.py -q "what is the molar mass of water?"',
+        rederive=_script(
+            "h = int(p['h_count'])\n"
+            "o = int(p['o_count'])\n"
+            "value = h * Fraction(p['H']) + o * Fraction(p['O'])")),
+    Derivation(
+        id="integral-3x2-2x-0-2",
+        claim=("the definite integral of 3x^2 + 2x from 0 to 2 is "
+               "F(2) - F(0) = 8 + 4 = 12"),
+        value=Fraction(12),
+        premises={"a": "3", "b": "2", "lower": "0", "upper": "2"},
+        produced_by=('GLM.py -q "evaluate the definite integral: the integral '
+                     'from 0 to 2 of (3x^2 + 2x) dx"'),
+        rederive=_script(
+            "a = Fraction(p['a'])\n"
+            "b = Fraction(p['b'])\n"
+            "lower = Fraction(p['lower'])\n"
+            "upper = Fraction(p['upper'])\n"
+            "def F(x):\n"
+            "    return a * x ** 3 / 3 + b * x ** 2 / 2\n"
+            "value = F(upper) - F(lower)")),
+    Derivation(
+        id="sine-limit-5x-x",
+        claim=("the limit of sin(5x)/x as x goes to 0 is a/b = 5, by the "
+               "declared identity sin(t)/t -> 1 at t = 0"),
+        value=Fraction(5),
+        premises={"a": "5", "b": "1"},
+        produced_by=('GLM.py -q "what is the value of the limit as x goes to '
+                     '0 of sin(5x)/x"'),
+        rederive=_script(
+            "a = Fraction(p['a'])\n"
+            "b = Fraction(p['b'])\n"
+            "value = a / b")),
+    Derivation(
+        id="projectile-height-30-20-10",
+        claim=("a projectile launched at 30 degrees with speed 20 m/s and "
+               "g = 10 m/s^2 reaches (20 * sin 30 degrees)^2 / 20 = 5 m, "
+               "with the exact sine 1/2"),
+        value=Fraction(5),
+        premises={"speed": "20", "sin_angle": "1/2", "gravity": "10"},
+        produced_by=('GLM.py -q "a projectile is launched from level ground at '
+                     'an angle of 30 degrees with an initial speed of 20 m/s. '
+                     'Ignoring air resistance and using g = 10 m/s^2, what is '
+                     'the maximum height reached?"'),
+        rederive=_script(
+            "speed = Fraction(p['speed'])\n"
+            "sin_angle = Fraction(p['sin_angle'])\n"
+            "gravity = Fraction(p['gravity'])\n"
+            "value = (speed * sin_angle) ** 2 / (2 * gravity)")),
+    Derivation(
+        id="photon-energy-400nm",
+        claim=("the exact rational energy of a 400 nm photon with h = "
+               "6.63e-34 J s and c = 3e8 m/s is h*c/lambda = "
+               "1989/4000000000000000000000 J = 4.9725e-19 J, which the form "
+               "rounds to 4.97e-19 by its declared 3-significant-figure rule"),
+        value=Fraction(1989, 4000000000000000000000),
+        premises={"h": "6.63e-34", "c": "3e8",
+                  "wavelength": "1/2500000"},
+        produced_by=('GLM.py -q "a photon has a wavelength of 400 nm. Using '
+                     'Planck\'s constant h = 6.63e-34 J s and c = 3e8 m/s, '
+                     'what is its approximate energy?"'),
+        rederive=_script(
+            "h = Fraction(p['h'])\n"
+            "c = Fraction(p['c'])\n"
+            "wavelength = Fraction(p['wavelength'])\n"
+            "value = h * c / wavelength")),
+    Derivation(
+        id="metres-3-in-feet",
+        claim=("3 metres in feet is 3 / (381/1250) = 1250/127, shown as "
+               "9.8425 rounded to four places, from the exact foot factor"),
+        value=Fraction(1250, 127),
+        premises={"length": "3", "foot_in_metres": "381/1250"},
+        produced_by='GLM.py -q "convert 3 metres to feet"',
+        rederive=_script(
+            "length = Fraction(p['length'])\n"
+            "foot = Fraction(p['foot_in_metres'])\n"
+            "value = length / foot")),
 )
 
 

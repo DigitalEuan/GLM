@@ -2,6 +2,12 @@
 
 *Created 14 December 2026 (Phase 270, directive D24).*
 
+*Last altered 21 December 2026 (Phase 438, DERIVED_COUNT_STUDY: Task 1 part 1
+raises the ledger to derived 19 of 23, an exact share of 19/23 = 82.60 %, and
+the derive rule to 17 of 17; reach is unchanged at 33 of 34 with 0 wrong and
+1 refusal, all 34 paraphrases kept, typed planner 23 and the plan split derive
+14 / table 9).*
+
 *Last altered 17 December 2026 (Phase 327: the meaning composition reader is
 named apart from the typed planner and the grammar, so the question path reads
 typed planner 23, nl composition 3, frames 7 and grammar 1 refusal on the
@@ -75,11 +81,11 @@ def reach():
 def test_the_round_ledger_is_the_tree_s_ledger():
     """The three classes, and the exact share of the ledger."""
     ledger = dash.declare_ledger()
-    assert ledger == {"table": 1, "addressed": 3, "derived": 10}
+    assert ledger == {"table": 1, "addressed": 3, "derived": 19}
     ratio = dash.share(ledger)
-    assert ratio["fraction"] == "10/14"
-    assert ratio["percent"] == "71.42"
-    assert Fraction(ratio["percent"]) <= Fraction(10, 14) * 100
+    assert ratio["fraction"] == "19/23"
+    assert ratio["percent"] == "82.60"
+    assert Fraction(ratio["percent"]) <= Fraction(19, 23) * 100
 
 
 def test_a_zero_ledger_has_a_declared_share_and_no_division():
@@ -206,9 +212,9 @@ def test_the_report_prints_the_figures_and_writes_nothing(reach):
     with redirect_stdout(buffer):
         assert dash.main([], reach=reach) == 0
     text = buffer.getvalue()
-    assert "10/14 (71.42%)" in text
+    assert "19/23 (82.60%)" in text
     assert "DERIVED (works it out)" in text
-    assert "11 of 11" in text
+    assert "17 of 17" in text
     assert "6 of 30 as values; 24 refusals held; 0 refused" in text
     assert "3. Language reach" in text
     assert "the grammar alone" in text and "the question path" in text
@@ -232,10 +238,10 @@ def test_the_report_prints_the_figures_and_writes_nothing(reach):
 
 def test_the_json_form_is_the_same_figures():
     got = dash.figures()
-    assert got["ledger"]["derived"] == 10
-    assert got["share"]["percent"] == "71.42"
+    assert got["ledger"]["derived"] == 19
+    assert got["share"]["percent"] == "82.60"
     assert got["targets"]["confident_wrong"] == "0, always"
-    assert got["rule"] == {"derived": 11, "of": 11}
+    assert got["rule"] == {"derived": 17, "of": 17}
     assert got["tasks"] == {"derived": 6, "held": 24, "refused": 0,
                            "of": 30}
 
@@ -264,8 +270,8 @@ def test_the_json_form_carries_both_reach_figures(reach):
     assert path["by_faculty"]["canonical"] == {"derive": 14, "table": 9}
     assert got["reach"]["targets"]["language_probe_wrong"] == "<= 1 / 34"
     #  The figures the other tests pin are untouched by the new form.
-    assert got["ledger"] == {"table": 1, "addressed": 3, "derived": 10}
-    assert got["share"]["fraction"] == "10/14"
+    assert got["ledger"] == {"table": 1, "addressed": 3, "derived": 19}
+    assert got["share"]["fraction"] == "19/23"
 
 
 def _one_set_report():
