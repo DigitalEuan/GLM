@@ -1,7 +1,19 @@
 # Whiteboard — the round in progress
 
 
-## No round in flight — the cent compiler derived scale route (21 December 2026, Phase 419)
+## No round in flight — the cent compiler sqrt route and handoff (21 December 2026, Phase 420)
+
+**The line.** Close the `sqrt` mirror loop on `cent_compiler_v12` before switching to `catenary_hodge_package/01`, comparing `scale` and `sqrt` side by side on `velocity = (2 * energy / mass)^(1/2)` and leaving one clean handoff for any future compiler wiring or owner-side Lean build.
+
+**Declared before code.** `studies/CENT_SQRT_ROUTE_STUDY.md` fixes the question, the ten marks Q1–Q4, R1–R4, A1 and I1, the controls and the handoff before any module of the round exists; the pre-registration is committed as `69d46761`. The Phase 419 review commit `402419a7` first bound S3 to the compiler `mult` fixed vectors and removed dead reads.
+
+**What was built.** `reasoning/cent_sqrt_route.py` audits the supplied `sqrt` contract, target interface, registry and direct transfer, the compile velocity stages and boundaries, the side-by-side `scale` route and the three-stage exact-boundary summary; `tool compile sqrt` with four English routes and `tools compile-sqrt` put it on the answering path; `tests/test_cent_sqrt_route.py` adds 12 focused tests; the result and handoff are recorded in `CENT_SQRT_ROUTE_STUDY.md` §8 and the manifests and records are updated.
+
+**Seen.** `sqrt` contract `13/13` checks; direct `sqrt` transfer `3/3` fixed vectors via `log-domain-sqrt` with `9/9` checks automatic and named, adapter `cent_compiler/targets/glm.py:log_domain_sqrt`, output certificate `partial`; compile velocity stages `scale`/`div`/`sqrt` show `gap`/`pass`/`gap` with `1/3` passing, `sqrt` stage reason `no declared log-domain transfer adapter for primitive 'sqrt'`, boundary `2 -> 3` unresolved `no declared stage interface for sqrt`, composition not certified; side by side `scale` has 6 declarations, refused transfer, derived `scale(x, k) = mult(x, k)` `5/5` exact, `div` `3/3`; exact sample `energy = 3/4`, `mass = 3/8` gives `_scale1 = 3/2`, `_div2 = 4/1`, `velocity = 2/1`; handoff names `scripts/rebuild_lean.sh`, `intake confirm-build cent_compiler_v12` and optional compiler wiring; 12 focused tests pass; `GLM.py -q "show the compiler sqrt route"` exits 0 with marks `8/8`; supplied item unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`); item stays `lean_written`.
+
+**Next.** `cent_compiler_v12` is parked cleanly waiting only on the owner-side Lean build and optional compiler-side wiring (stage interfaces for `scale` and `sqrt`, and mapping compile `sqrt` to the existing validated `log-domain-sqrt` adapter). The next task is `catenary_hodge_package/01`; no held check ran, no stored measurement was retaken and no Lean verification is claimed.
+
+## Closed — the cent compiler derived scale route (21 December 2026, Phase 419)
 
 **The line.** Continue with the next `source_material/ToDo` work that does not need the owner-side Lean build, taking the owner's better-solution input on `scale`: scale is already settled in the compiler's own declarations and exact multiplication, so derive the route from fixed-factor multiplication instead of adding a manual transfer contract.
 

@@ -210,6 +210,7 @@ question: Of the formula wheels supplied with `cent_compiler_v12`, which are sou
 recomputed_by: '`glm_universal.wheels.cent_wheels_study.cent_wheels_report`'
 related:
 - CENT_SCALE_ROUTE_STUDY
+- CENT_SQRT_ROUTE_STUDY
 - CENT_UNREAD_FOLDERS_STUDY
 reversibility:
   class: unknown

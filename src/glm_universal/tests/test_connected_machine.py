@@ -285,6 +285,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 21 December 2026 (Phase 419): the cent
                                    # compiler derived scale-route audit.
                                    "cent_scale_route",
+                                   # 21 December 2026 (Phase 420): the cent
+                                   # compiler sqrt route and handoff audit.
+                                   "cent_sqrt_route",
                                    # 18 December 2026 (Phase 336): the P7 split.
                                    "sparse_chemistry_p7"})
 

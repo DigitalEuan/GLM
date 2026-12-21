@@ -1209,6 +1209,8 @@ The three folders are now on the GLM's answering path through `tool compile patc
 
 Phase 419 ([`CENT_SCALE_ROUTE_STUDY.md`](CENT_SCALE_ROUTE_STUDY.md); marks S1, S2, S3, S4, A1 and I1 met) takes the owner's better-solution direction on the `scale` mismatch: `scale` is settled in six compiler declaration files, and the derived rule `scale(x, k) = mult(x, k)` reuses the passing `mult` route (`3/3` fixed vectors, `log-domain-arithmetic`) on five exact vectors, with no manual contract or supplied edit. The compiler-side compile transfer map still needs `sqrt` (and `scale`, if a clean certificate is wanted) wired, and `tool compile scale` plus `tools compile-scale` answer the derived route. No held check ran and no Lean verification is claimed.
 
+Phase 420 ([`CENT_SQRT_ROUTE_STUDY.md`](CENT_SQRT_ROUTE_STUDY.md); marks Q1–Q4, R1–R4, A1 and I1 met) closes the `sqrt` mirror loop: `sqrt` is settled by its operation contract (`13/13` checks) and passes direct transfer `3/3` fixed vectors via `log-domain-sqrt` with `9/9` checks (automatic and named, adapter `cent_compiler/targets/glm.py:log_domain_sqrt`), but the compile certificate's `sqrt` stage is a gap and boundary `2 -> 3` is unresolved. Side by side, `scale` has six declaration files and a refused transfer, `div` passes `3/3`, and the exact boundary sample `energy = 3/4`, `mass = 3/8` gives `3/2 -> 4/1 -> 2/1`; the handoff names the owner Lean build and optional compiler wiring. `tool compile sqrt` and `tools compile-sqrt` answer with marks `8/8` first. No held check ran and no Lean verification is claimed; `cent_compiler_v12` stays at `lean_written` and is parked waiting only on the owner-side Lean build and optional compiler-side wiring.
+
 ## The folders, one at a time
 
 

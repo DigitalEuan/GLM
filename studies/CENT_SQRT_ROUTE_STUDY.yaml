@@ -1,0 +1,118 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 21 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '`sqrt` contract 13/13 checks; direct transfer 3/3 fixed vectors and 9/9 checks via `log-domain-sqrt`
+  with adapter `cent_compiler/targets/glm.py:log_domain_sqrt`; compile velocity stages `scale`/`div`/`sqrt`
+  have statuses `gap`/`pass`/`gap` with 1/3 passing and 2 unresolved boundaries; the exact sample chain
+  gives `_scale1 = 3/2`, `_div2 = 4/1`, `velocity = 2/1`; 12 focused tests pass. The supplied item is
+  unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`.'
+directives:
+- D7
+- D13
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - cent_bridge.py
+  - reasoning/cent_sqrt_route.py
+  - runtime/toolbox.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: CENT_SQRT_ROUTE_STUDY.md
+  test:
+  - test_cent_sqrt_route.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CENT_SQRT_ROUTE_STUDY
+junctions: []
+last_altered: 21 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - R1
+  - R2
+  - R3
+  - R4
+  - A1
+  - I1
+  met:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - R1
+  - R2
+  - R3
+  - R4
+  - A1
+  - I1
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: The supplied `cent_compiler_v12` compile certificate marks both the `scale` and the `sqrt` stages
+  of `velocity = (2 * energy / mass)^(1/2)` as gaps, yet `cent transfer sqrt --validate` passes 3/3 fixed
+  vectors through `log-domain-sqrt`. Is `sqrt` already settled by a passing operation contract and adapter
+  and blocked only by the missing compile-stage wiring, and what exact boundary handoff do the three stages
+  leave for future compiler wiring or the owner-side Lean build, without editing supplied bytes or claiming
+  Lean verification?
+recomputed_by: '`glm_universal.reasoning.cent_sqrt_route.report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken
+  heading: 1. What the item offers, and what is taken
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: cent compiler sqrt route — a passing adapter unwired in the compile certificate
+verdict: 'Measured exactly and read only: `sqrt` is settled by its own operation contract, target interface
+  and registry entry, and `cent transfer sqrt --validate` passes 3/3 fixed vectors through `log-domain-sqrt`
+  with 9/9 checks, also when no mechanism is named. Yet the velocity compile certificate still marks stage
+  3 `sqrt` as a gap and leaves boundary 2 -> 3 unresolved, because the compile transfer map has no stage
+  interface or adapter mapping for it. Side by side, `scale` has its meaning settled in 6 declarations
+  but its transfer refused and is derived as `scale(x, k) = mult(x, k)`, `div` passes 3/3, and the exact-boundary
+  sample `energy = 3/4`, `mass = 3/8` gives `3/2 -> 4 -> 2`. The handoff names the owner Lean build and
+  optional compiler-side wiring. All ten marks Q1–Q4, R1–R4, A1 and I1 are met.'
+wobble_deps: []

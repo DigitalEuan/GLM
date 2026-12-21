@@ -1066,12 +1066,15 @@ items:
       capability registry (29 atomic and 12 composite primitives, 41 implemented_tested contracts)
       with the scale registry/transfer mismatch; and the derived scale route without a manual contract:
       six declaration files settle scale, mult passes 3/3 fixed vectors, and scale(x, k) = mult(x, k)
-      holds on five exact vectors -- with the compiler''s own boundary (a declared proposal, not a fabricated
-      device) carried in every answer'
+      holds on five exact vectors; and the sqrt mirror route: the operation contract and log-domain-sqrt
+      adapter pass 3/3 fixed vectors with 9/9 checks, its compile stage is unwired, side by side
+      with the derived scale route and the exact three-stage handoff -- with the compiler''s own boundary
+      (a declared proposal, not a fabricated device) carried in every answer'
     reaches: tool compile <formula>, tool compile gaps, tool compile patches, tool compile capabilities,
-      tool compile refutations and tool compile scale on the answering path, through cent_bridge.compile_formula,
-      transfer_validate, refutation_ledger and capability_registry and reasoning/cent_scale_route.py;
-      tools compile-scale prints the scale marks first; the fifteen formula wheels still answer through
+      tool compile refutations, tool compile scale and tool compile sqrt on the answering path, through
+      cent_bridge.compile_formula, transfer_validate, refutation_ledger and capability_registry and
+      reasoning/cent_scale_route.py and reasoning/cent_sqrt_route.py; tools compile-scale and tools
+      compile-sqrt print the scale and sqrt marks first; the fifteen formula wheels still answer through
       tool derive
     shows: 'CENT_COMPILER_STUDY §4, CENT_CERTIFICATE_GAPS_STUDY §8, CENT_UNREAD_FOLDERS_STUDY §8 and
       CENT_SCALE_ROUTE_STUDY §8: 5 of 5 formulas compiled, 4 clean and 1 partial; stages scale(gap),
@@ -1083,7 +1086,14 @@ items:
       implemented_tested, tiers 13/8/5/3; derived scale route 6 declaration files, mult 3/3 fixed
       vectors and 9/9 checks via log-domain-arithmetic, velocity scale stage factor 2, 5/5 exact
       scale vectors, wrong-factor control fails, positive-only mult adapter recorded, no manual
-      contract or edit; module 4/4 and study 6/6 marks met'
+      contract or edit; module 4/4 and study 6/6 marks met; CENT_SQRT_ROUTE_STUDY §8: sqrt contract
+      13/13 checks, target interface positive exact rational with law root = exp((1/2) * log(x)),
+      direct transfer 3/3 via log-domain-sqrt with 9/9 checks both automatic and named, adapter
+      cent_compiler/targets/glm.py:log_domain_sqrt, output certificate partial; compile velocity
+      stages scale/div/sqrt statuses gap/pass/gap, 1/3 passing, 2 unresolved boundaries; exact
+      sample energy 3/4 and mass 3/8 gives 3/2 -> 4/1 -> 2/1; handoff names scripts/rebuild_lean.sh
+      plus intake confirm-build cent_compiler_v12 and optional compiler wiring; module 8/8 and
+      study 10/10 marks met'
   disposition:
     decision: helps
     basis: The wheels are installed provisionally by the owner's decision and `tool derive` answers
@@ -1100,7 +1110,13 @@ items:
       settled in six compiler declaration files and exact multiplication; the derived rule scale(x, k) = mult(x, k)
       gives 5/5 exact vectors, uses the passing mult route (3/3 fixed vectors) and adds no manual
       contract or supplied edit; the positive-only mult adapter and partial compile transfer are
-      recorded as limits; the item stays at lean_written.
+      recorded as limits; the item stays at lean_written. Phase 420 (CENT_SQRT_ROUTE_STUDY) closed
+      the sqrt mirror loop -- sqrt is settled by its operation contract and passes 3/3 fixed vectors
+      via log-domain-sqrt with 9/9 checks, while its compile stage and stage interface are unwired;
+      side by side scale is refused and derived via mult, div passes 3/3, and the exact-boundary
+      sample gives 3/2 -> 4/1 -> 2/1; the handoff names the owner Lean build and optional compiler
+      wiring; no supplied edit and no new Lean obligation, so the item stays at lean_written and
+      is parked cleanly waiting only on the owner-side Lean build and optional compiler wiring.
     date: 21 December 2026
   stage: lean_written
   studies:
@@ -1111,6 +1127,7 @@ items:
   - CENT_CERTIFICATE_GAPS_STUDY
   - CENT_UNREAD_FOLDERS_STUDY
   - CENT_SCALE_ROUTE_STUDY
+  - CENT_SQRT_ROUTE_STUDY
   tests:
   - tests/test_physical_compiler.py
   - item:cent test
@@ -1121,6 +1138,7 @@ items:
   - tests/test_cent_certificate_gaps.py
   - tests/test_cent_unread_folders.py
   - tests/test_cent_scale_route.py
+  - tests/test_cent_sqrt_route.py
   test_results:
   - test: item:cent test
     result: pass
@@ -1730,6 +1748,10 @@ items:
     result: pass
     detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
     date: 21 December 2026
+  - test: tests/test_cent_sqrt_route.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 21 December 2026
   lean:
   - Wheels/CentWheels
   - IntakeChecks/Derivability
@@ -1767,24 +1789,28 @@ items:
     W22-03 settled not derivable; 16 of 17 marks met or reported, E2 not met (the supplied W4 also
     omits the repository case W4-M1)'
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "show the compiler scale route"
+    command: .venv/bin/python src/GLM.py -q "show the compiler sqrt route"
     date: 21 December 2026
-    shows: 'the derived scale route on the answering path: scale is settled by six declaration files
-      and marked implemented_tested; cent transfer scale is refused as an unknown operation contract
-      while mult passes 3/3 fixed vectors via log-domain-arithmetic; the velocity formula has 1/3
-      stages passing with the scale stage factor 2 a gap; the derived rule scale(x, k) = mult(x, k)
-      gives 5/5 exact fixed vectors, maps the stage to mult(energy, 2), and limits: mult adapter
-      is positive-only with tolerance 1/10000, no manual contract or edit is added'
+    shows: 'the sqrt route and handoff on the answering path: sqrt contract settled with 13/13 checks,
+      direct transfer 3/3 fixed vectors via log-domain-sqrt with 9/9 checks both automatic and named,
+      compile velocity partial 1/3 with sqrt stage gap and unresolved boundary, side by side scale
+      six declarations refused and derived via mult, div 3/3, exact boundary sample 3/2 -> 4/1 ->
+      2/1, handoff owner commands and optional compiler wiring'
     status: pass
-    output: 'ANSWER  compile scale: marks 4/4 met. scale is settled by the compiler''s own declarations
-      in 6 files and marked implemented_tested in the registry; cent transfer scale is refused
-      as an unknown operation contract, while cent transfer mult passes 3/3 fixed vectors via log-domain-arithmetic
-      (9/9 checks, cent_compiler/targets/glm.py:log_domain_mult); the velocity formula is partial
-      with 1/3 stages passing and its scale stage factor 2/1 is a gap; the derived rule scale(x,
-      k) = mult(x, k) gives 5/5 exact fixed vectors, maps the scale stage to mult(energy, 2), and
-      gives 3/2 for energy 3/4; no manual contract or compiler edit is added; limits: mult adapter
-      is positive-only with tolerance 1/10000, scale still refuses and the compile transfer stays
-      partial'
+    output: 'ANSWER  compile sqrt: marks 8/8 met. sqrt has a settled compiler operation contract
+      (nonnegative rational to nonnegative rational or certified enclosure, reference sqrt_q(x),
+      tolerance 1/10000; registry implemented_tested), and cent transfer sqrt passes 3/3 fixed
+      vectors via log-domain-sqrt (9/9 checks, adapter cent_compiler/targets/glm.py:log_domain_sqrt,
+      output certificate partial), both with no mechanism named and with log-domain-sqrt named;
+      yet the velocity compile certificate is partial with 1/3 stages passing, the sqrt stage is
+      a gap (no declared log-domain transfer adapter for primitive ''sqrt''), the boundary 2 ->
+      3 is unresolved (no declared stage interface for sqrt), and composition is not certified.
+      Side by side, scale has 6 declaration files and a refused transfer as an unknown operation
+      contract, and is derived as scale(x, k) = mult(x, k) on 5/5 exact vectors; div passes 3/3
+      fixed vectors. The exact boundary sample energy 3/4, mass 3/8 gives 3/2 -> 4/1 -> 2/1.
+      Handoff: the owner runs scripts/rebuild_lean.sh and intake confirm-build cent_compiler_v12;
+      optional compiler wiring adds stage interfaces and maps sqrt to the existing log-domain-sqrt
+      adapter; no supplied edit or new Lean obligation is made and the item stays lean_written'
   acceptance:
     study: CENT_WHEELS_STUDY
     criterion: A supplied formula wheel (W16–W42) is absorbed when, after rule R, it has at least
@@ -1996,25 +2022,26 @@ items:
       so the span statement is over Q for exponents as well
     - 'W22-03 (diffusion_coefficient = diffusion_flux / concentration_gradient): settle whether it
       is derivable; the engine says no, the wheel says yes'
-  last_action: '21 December 2026: Phase 419 audited the cent compiler scale gap in CENT_SCALE_ROUTE_STUDY
-    and derived a route without a manual contract: six compiler declaration files settle scale
-    (vocabulary atomic classical numeric->numeric factor: rational, material x->y, grammar constant
-    multiply/divide, evaluator x*factor, arity 1/1, discovery basis) and the registry says implemented_tested;
-    cent transfer scale is refused as an unknown operation contract (10 known names) while cent
-    transfer mult passes 3/3 fixed vectors via log-domain-arithmetic with 9/9 checks; the velocity
-    formula stays partial (1/3 stages) with scale gap factor 2, div 3/3 and sqrt gap; the derived
-    rule scale(x, k) = mult(x, k) gives 5/5 exact vectors, maps the scale stage to mult(energy,
-    2), gives 3/2 for energy 3/4 and the wrong-factor control fails; limits: mult adapter positive-only
-    tolerance 1/10000, scale still refuses, compile stays partial, no manual contract or supplied
-    edit; tool compile scale, English routes and tools compile-scale on the path; 10 focused tests
-    pass; supplied item unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 71094ca3ba14...);
-    Phase 418 closed the erdos_lefttosolve_study/raw register row so tools item-depth reads 3/3;
+  last_action: '21 December 2026: after the Phase 419 review bound S3 to the compiler mult fixed vectors
+    and removed dead reads (commit 402419a7), Phase 420 closed the sqrt mirror loop in CENT_SQRT_ROUTE_STUDY:
+    sqrt contract settled with 13/13 checks, direct transfer 3/3 fixed vectors via log-domain-sqrt
+    with 9/9 checks both automatic and named, adapter cent_compiler/targets/glm.py:log_domain_sqrt,
+    output certificate partial; compile velocity stages scale/div/sqrt statuses gap/pass/gap, 1/3
+    passing, sqrt stage interface null and gap reason no declared log-domain transfer adapter for
+    primitive sqrt, boundary 2 -> 3 unresolved no declared stage interface for sqrt, composition
+    not certified; side by side scale 6 declarations refused and derived scale(x, k) = mult(x, k)
+    5/5 exact, div 3/3; exact boundary sample energy 3/4 and mass 3/8 gives 3/2 -> 4/1 -> 2/1;
+    handoff names scripts/rebuild_lean.sh plus intake confirm-build cent_compiler_v12 and optional
+    compiler wiring (stage interfaces, map sqrt to log-domain-sqrt); tool compile sqrt, four English
+    routes and tools compile-sqrt answer 8/8 marks first; 12 focused tests pass; supplied item
+    unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 71094ca3ba14...); item stays lean_written
+    parked on owner Lean build and optional compiler wiring; no held check ran, no retake and no
+    Lean verification is claimed'
+  next_step: 'cent_compiler_v12 is parked cleanly waiting only on the owner-side Lean build (`scripts/rebuild_lean.sh`,
+    then `python3 -m glm_universal.intake confirm-build cent_compiler_v12`) and optional compiler-side
+    wiring (stage interfaces for scale and sqrt, and mapping compile sqrt to the existing validated
+    log-domain-sqrt adapter); the next task is catenary_hodge_package/01; the item stays at lean_written;
     no held check ran and no Lean verification is claimed'
-  next_step: 'the derived scale route answers scale without a manual contract (scale(x, k) = mult(x,
-    k)); the compiler-side change that remains is wiring sqrt (and scale, if a clean certificate
-    is wanted) into the supplied compile transfer map; owner: run scripts/rebuild_lean.sh; when
-    its build record verifies the Lean files, `python3 -m glm_universal.intake confirm-build cent_compiler_v12`;
-    the item stays at lean_written; no held check ran and no Lean verification is claimed'
 - id: conversation_experiment
   path: done/conversation_experiment
   kind: code

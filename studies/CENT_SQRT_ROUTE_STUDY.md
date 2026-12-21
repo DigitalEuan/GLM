@@ -4,9 +4,9 @@
 
 **Question.** The supplied `cent_compiler_v12` compile certificate marks both the `scale` and the `sqrt` stages of `velocity = (2 * energy / mass)^(1/2)` as gaps, yet `cent transfer sqrt --validate` passes 3/3 fixed vectors through `log-domain-sqrt`. Is `sqrt` already settled by a passing operation contract and adapter and blocked only by the missing compile-stage wiring, and what exact boundary handoff do the three stages leave for future compiler wiring or the owner-side Lean build, without editing supplied bytes or claiming Lean verification?
 
-**Verdict.** To be measured at close.
+**Verdict.** Measured exactly and read only: `sqrt` is settled by its own operation contract, target interface and registry entry, and `cent transfer sqrt --validate` passes 3/3 fixed vectors through `log-domain-sqrt` with 9/9 checks, also when no mechanism is named. Yet the velocity compile certificate still marks stage 3 `sqrt` as a gap and leaves boundary 2 -> 3 unresolved, because the compile transfer map has no stage interface or adapter mapping for it. Side by side, `scale` has its meaning settled in 6 declarations but its transfer refused and is derived as `scale(x, k) = mult(x, k)`, `div` passes 3/3, and the exact-boundary sample `energy = 3/4`, `mass = 3/8` gives `3/2 -> 4 -> 2`. The handoff names the owner Lean build and optional compiler-side wiring. All ten marks Q1–Q4, R1–R4, A1 and I1 are met.
 
-**Deciding figure.** To be measured at close.
+**Deciding figure.** `sqrt` contract 13/13 checks; direct transfer 3/3 fixed vectors and 9/9 checks via `log-domain-sqrt` with adapter `cent_compiler/targets/glm.py:log_domain_sqrt`; compile velocity stages `scale`/`div`/`sqrt` have statuses `gap`/`pass`/`gap` with 1/3 passing and 2 unresolved boundaries; the exact sample chain gives `_scale1 = 3/2`, `_div2 = 4/1`, `velocity = 2/1`; 12 focused tests pass. The supplied item is unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`.
 
 **Recomputed by.** `glm_universal.reasoning.cent_sqrt_route.report`
 
@@ -15,6 +15,8 @@
 ---
 
 *Created 21 December 2026 by the intake round of Phase 420 (directives D13, D22 and D23): the pre-registration of the open `sqrt` question left by `CENT_CERTIFICATE_GAPS_STUDY.md`, `CENT_UNREAD_FOLDERS_STUDY.md` and `CENT_SCALE_ROUTE_STUDY.md`, written before any module of this round exists. This study closes the `sqrt` mirror loop on `cent_compiler_v12` and compares `scale` and `sqrt` side by side on the square-root velocity certificate before the next item `catenary_hodge_package/01` is taken.*
+
+*Last altered 21 December 2026 (Phase 420: the result, side-by-side comparison, exact-boundary summary, handoff and marks Q1–R4, A1 and I1 are recorded in §8).*
 
 ## 0. What this document is
 
@@ -103,4 +105,102 @@ No Lean obligation is added this round. The item's owner-side `scripts/rebuild_l
 
 ## 8. The measurement
 
-To be recorded after the module and tests exist.
+All values below come from `cent_sqrt_route.report()` and the focused checks.
+
+### 8.1 The supplied `sqrt` contract is settled (Q1)
+
+The operation payload and target interface give:
+
+| item | value read |
+|---|---|
+| operation | id `sqrt`, name `square root`; input `x: nonnegative rational`; output `root: nonnegative rational or certified enclosure`; semantics `root is the nonnegative value whose square is x.` |
+| reference | kind `exact-interval`; expression `sqrt_q(x)`; path `cent_compiler/interval.py` |
+| tolerance and test | tolerance `1/10000`; test `sqrt-four` input `4`, expected `2`, tolerance `0` |
+| target interface | `glm-reference` declares 10 operations including `sqrt`; input `x: positive exact rational`, `precision` integer in `1..64`, `tolerance` positive exact rational; outputs `root: certified rational enclosure`, `checker: independent sqrt_q enclosure`, `passed: boolean for overlap and declared width`; law `root = exp((1/2) * log(x))` |
+| registry | status `implemented_tested`; kind `composite`; tier `composite`; domain `x >= 0`; inputs `numeric`; output `interval`; params `precision: int = 64`; notes `exact point interval for rational roots, otherwise certified` |
+
+All 13 contract checks hold. The operation domain is `nonnegative rational`, while the target interface accepts `positive exact rational`; the zero boundary is recorded as a limit in §8.5.
+
+### 8.2 The direct `sqrt` transfer passes exactly (Q2)
+
+* `cent transfer sqrt --validate` with no mechanism named: status `pass`, ok true, 3/3 fixed vectors passed, mechanism `log-domain-sqrt`, candidate `sqrt-to-glm-reference-via-log-domain-sqrt`, adapter `cent_compiler/targets/glm.py:log_domain_sqrt` with entrypoint `log_domain_sqrt` and operation kind `certified_enclosure`, 9/9 checks passed, output certificate status `partial`.
+* The same call with `mechanism="log-domain-sqrt"` named: status `pass`, 3/3 fixed vectors, the same mechanism, candidate and adapter, 9/9 checks passed.
+* The fixed vectors are `sqrt-two` (`x = 2/1`), `sqrt-half` (`x = 1/2`) and `sqrt-nine` (`x = 9/1`), each passed at precision 20 with tolerance `1/10000`. For every vector, exact rational arithmetic confirms that the source and target root enclosures overlap, each width is at most `1/10000`, and the target enclosure brackets the nonnegative square root (`lo >= 0`, `lo^2 <= x <= hi^2`).
+
+The mechanism is `log-domain-sqrt`, not `log-domain-arithmetic`, and the output certificate stays `partial`.
+
+### 8.3 The compile `sqrt` stage is a gap from missing wiring (Q3)
+
+Compiling `velocity = (2 * energy / mass)^(1/2)` gives compile transfer status `partial`, output certificate status `partial`, failed checks `validated transfer handoff` and `stage boundary contracts`, and 1/3 stages passing:
+
+| stage | index | inputs -> output | status | operation / mechanism | note |
+|---|---|---|---|---|---|
+| `scale` | 1 | `energy` -> `_scale1` | gap | none | factor `2/1`; interface null; reason `no declared log-domain transfer adapter for primitive 'scale'` |
+| `div` | 2 | `_scale1`, `mass` -> `_div2` | pass | `div` / `log-domain-arithmetic` | 3/3 fixed vectors; certificate `pass`; interface operation `div` |
+| `sqrt` | 3 | `_div2` -> `velocity` | gap | none | interface null; reason `no declared log-domain transfer adapter for primitive 'sqrt'` |
+
+Both boundaries are `unresolved`: boundary 1 -> 2 has wire `_scale1` and reason `no declared stage interface for scale`; boundary 2 -> 3 has wire `_div2` and reason `no declared stage interface for sqrt`. The boundary metrics are 0 compatible, 2 unresolved and 0 incompatible. Composition is not validated: `1/3 stage(s) have validated handoffs; composition is not certified`.
+
+The `sqrt` gap is therefore not a missing contract or adapter: the contract and the passing `log-domain-sqrt` adapter exist, and the compile transfer map does not wire them into stage 3 or declare the stage interface.
+
+### 8.4 Side by side and the exact-boundary summary (Q4, R3)
+
+| aspect | `scale` | `sqrt` |
+|---|---|---|
+| meaning | settled in 6 compiler declaration files; registry `implemented_tested` | operation contract settled: 13/13 checks; registry `implemented_tested` composite |
+| transfer lookup / adapter | refused as `unknown operation contract 'scale'` (10 known names); no `scale` adapter | passes 3/3 fixed vectors via `log-domain-sqrt`, 9/9 checks, adapter `cent_compiler/targets/glm.py:log_domain_sqrt` |
+| compile stage | stage 1 `scale`, gap, factor `2/1` | stage 3 `sqrt`, gap, interface null |
+| GLM route | derived exactly as `scale(x, k) = mult(x, k)`: 5/5 fixed vectors, including negative and zero | no derived route needed; existing direct adapter passes |
+| remaining barrier | needs meaning carried to a transfer contract or the derived `mult` route in compiler wiring | needs compile-stage wiring and a declared stage interface only |
+
+`div` already passes its compile stage 3/3 fixed vectors via `log-domain-arithmetic`. The exact-boundary summary for all three stages uses `Fraction` arithmetic only:
+
+| boundary / stage | exact rational calculation | result |
+|---|---|---|
+| stage 1 `scale` (`energy * factor`, derived via `mult`) | `3/4 * 2/1` | `_scale1 = 3/2` |
+| stage 2 `div` (`_scale1 / mass`) | `(3/2) / (3/8)` | `_div2 = 4/1` |
+| stage 3 `sqrt` (exact rational root of `_div2`) | `sqrt(4/1)` | `velocity = 2/1` |
+
+The sample is exact arithmetic evidence across the boundaries; it is not a composed compiler execution. The compiler's own `sqrt-four` test agrees (`4 -> 2`).
+
+**Handoff for future compiler wiring or the owner-side Lean build.**
+
+* Owner-side Lean build: run `scripts/rebuild_lean.sh` on the owner machine, then `intake confirm-build cent_compiler_v12`. No new Lean obligation is written here, no Lean verification is claimed, and the item stays at *lean_written*.
+* Optional compiler-side wiring: declare a stage interface for `scale` at boundary 1 -> 2 (wire `_scale1`) and for `sqrt` at boundary 2 -> 3 (wire `_div2`); map compile primitive `sqrt` to the existing validated candidate `sqrt-to-glm-reference-via-log-domain-sqrt` via mechanism `log-domain-sqrt` and adapter `cent_compiler/targets/glm.py:log_domain_sqrt`; choose the scale route for compiler wiring, either the derived exact rule `scale(x, k) = mult(x, k)` from `CENT_SCALE_ROUTE_STUDY` (owner direction D-016) or another declared contract. If both stages and both boundaries validate, the compile transfer can move from `partial` 1/3 to clean; that is not claimed here.
+* Parked state: `cent_compiler_v12` is parked cleanly waiting only on the owner-side Lean build and optional compiler-side wiring. No supplied byte is edited and no held check is run.
+
+### 8.5 Limits and integrity (R4, I1)
+
+* The supplied item snapshot before and after all probes is unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14a000c317bfef30bcb64f564692c22f13f7b706c294690e3414d2`; no supplied byte changed and no file was created there. Probes ran through `cent_bridge` subprocesses with `PYTHONDONTWRITEBYTECODE=1`.
+* `sqrt` target interface accepts positive exact rationals while the operation declares `x >= 0`: zero is not covered by the target interface or the three fixed vectors. Irrational roots are certified rational enclosures within tolerance `1/10000`, not exact point values, and the direct output certificate is `partial`.
+* Compile transfer remains `partial` with 1/3 stages passing; no clean compile certificate or composed execution is claimed.
+* `scale` still refuses its transfer lookup, and its derived exact route covers negative and zero values; the positive-only limit of the compiler's `mult` adapter from `CENT_SCALE_ROUTE_STUDY` still stands for compiler-side use.
+* No new Lean obligation was written, no Lean verification is claimed, no held check ran and no stored measurement was retaken.
+* The item stays at *lean_written*; its owner-side `scripts/rebuild_lean.sh` and `intake confirm-build cent_compiler_v12` remain open, and optional compiler wiring remains open.
+
+### 8.6 Reachability and checks (A1)
+
+* `reasoning/cent_sqrt_route.py` reports the eight module marks Q1–Q4 and R1–R4 before the figures, caches its report, and has no float site or certain float division.
+* `tool compile sqrt` answers through its English routes (`show the compiler sqrt route`, `how does the cent compiler handle sqrt`, `how is sqrt handled in the cent compiler`, `why is sqrt unwired in the compile certificate`); `GLM.py -q "show the compiler sqrt route"` exits 0 as `SURFACE toolbox (phrased, after the planner refused)` with `compile sqrt: marks 8/8 met.`.
+* `tools compile-sqrt` prints the marks first and `--json` parses; `tests/test_cent_sqrt_route.py`: 12 passed.
+
+### 8.7 Integrity and record (I1)
+
+* Supplied snapshot unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14...`); no supplied byte changed.
+* No held check ran, no stored measurement was retaken, no Lean file was written and no Lean verification is claimed.
+* Study record, manifest, register and stamps are updated; the next item `catenary_hodge_package/01` is not edited here; `cent_compiler_v12` stays at *lean_written* and is parked waiting only on the owner-side Lean build and optional compiler-side wiring.
+
+| Mark | Result | Evidence |
+|---|---|---|
+| Q1 | met | operation contract, target interface and registry: 13/13 checks |
+| Q2 | met | direct transfer 3/3 fixed vectors via `log-domain-sqrt`, 9/9 checks, automatic and named; exact enclosures within `1/10000` |
+| Q3 | met | stage 3 `sqrt` gap reason, interface null; boundary 2 -> 3 unresolved; composition not certified; 1/3 stages |
+| Q4 | met | side-by-side comparison and three-stage exact-boundary summary with handoff |
+| R1 | met | direct transfer result `pass`, 3/3, 9/9, adapter `cent_compiler/targets/glm.py:log_domain_sqrt`, certificate `partial` |
+| R2 | met | stages `scale`/`div`/`sqrt` = `gap`/`pass`/`gap`; div 3/3; boundary 2 -> 3 unresolved; compile `partial` 1/3 |
+| R3 | met | exact chain `3/4 * 2 = 3/2`, `(3/2)/(3/8) = 4/1`, `sqrt(4/1) = 2/1`; scale 5/5, sqrt 3/3, div 3/3 |
+| R4 | met | supplied snapshot unchanged; zero-domain gap, enclosure tolerance and partial output certificate recorded; no edit, no held check, no new Lean obligation; item parked at `lean_written` |
+| A1 | met | 12 tests pass; tool, 4 English routes and CLI answer with marks first; no float site |
+| I1 | met | supplied snapshot unchanged; no held check or retake; record updated; item stays `lean_written` |
+
+**Still open.** The owner-side `scripts/rebuild_lean.sh` and `intake confirm-build cent_compiler_v12` step, and the optional compiler-side wiring that would declare the `scale` and `sqrt` stage interfaces and map compile `sqrt` to its passing `log-domain-sqrt` adapter. The `sqrt` route itself is already settled for the GLM without that change.

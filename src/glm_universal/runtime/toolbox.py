@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 420: `tool compile sqrt` compares the
+ cent compiler's passing `log-domain-sqrt` adapter and unwired compile stage
+ with the derived `scale` route, the three velocity stages and the handoff;
+ marks Q1-Q4 and R1-R4 in `studies/CENT_SQRT_ROUTE_STUDY.md`).
 Last altered 21 December 2026 (Phase 419: `tool compile scale` answers how the
  cent compiler's `scale` gap is handled by fixed-factor multiplication -- no
  manual contract -- from `reasoning/cent_scale_route.py` with English routes;
@@ -1846,6 +1850,23 @@ def _compile_scale(arg: str) -> ToolResult:
         return ToolResult(False, f"compile scale: refused: {refusal}")
     counts = report["marks"]
     prefix = (f"compile scale: marks {len(counts['met'])}/{counts['marks']} met"
+              + (f", missed {', '.join(counts['missed'])}"
+                 if counts["missed"] else ""))
+    return ToolResult(not counts["missed"], prefix + ". " + text,
+                      dict(report))
+
+
+def _compile_sqrt(arg: str) -> ToolResult:
+    """``tool compile sqrt`` -- the passing sqrt adapter and unwired stage."""
+    del arg
+    from ..reasoning import cent_sqrt_route as route
+    try:
+        report = route.report()
+        text = route.topic_text("sqrt")
+    except route.SqrtRouteRefusal as refusal:
+        return ToolResult(False, f"compile sqrt: refused: {refusal}")
+    counts = report["marks"]
+    prefix = (f"compile sqrt: marks {len(counts['met'])}/{counts['marks']} met"
               + (f", missed {', '.join(counts['missed'])}"
                  if counts["missed"] else ""))
     return ToolResult(not counts["missed"], prefix + ". " + text,
@@ -5250,6 +5271,12 @@ TOOLS: Tuple[Tool, ...] = (
          "derived rule scale(x, k) = mult(x, k) holds on exact vectors",
          "derive", (), "studies/CENT_SCALE_ROUTE_STUDY.md", _compile_scale,
          takes="nothing"),
+    Tool("compile sqrt", "reasoning.cent_sqrt_route", "the supplied cent "
+         "compiler sqrt route: its contract and log-domain-sqrt adapter pass "
+         "3/3 fixed vectors, its compile stage is unwired, side by side with "
+         "the derived scale route and the exact three-stage handoff",
+         "derive", (), "studies/CENT_SQRT_ROUTE_STUDY.md", _compile_sqrt,
+         takes="nothing"),
     Tool("inspect", "reasoning.substrate_inspection", "the GLM looking at its "
          "own substrate: a register row's carrier, kind index, decode verdict, "
          "exact squared length, nearest three rows and the operations that "
@@ -5754,6 +5781,16 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      "tool compile scale"),
     (r"why (?:does|do) (?:the )?(?:cent )?compile(?:r)? need (?:a )?manual "
      r"scale(?: contract)?", "tool compile scale"),
+    # 21 December 2026 (Phase 420): the passing sqrt adapter, unwired stage.
+    (r"(?:show |read |give me |run )?(?:the )?compile(?:r)? sqrt(?: route)?",
+     "tool compile sqrt"),
+    (r"how (?:does|do) (?:the )?(?:cent )?compile(?:r)? (?:handle )?sqrt",
+     "tool compile sqrt"),
+    (r"how is sqrt handled (?:in|by) (?:the )?(?:cent )?compile(?:r)?",
+     "tool compile sqrt"),
+    (r"why is (?:the )?sqrt(?: stage)? (?:a gap|unwired)(?: in (?:the )?"
+     r"(?:compile(?:r)? )?(?:certificate|compile certificate))?",
+     "tool compile sqrt"),
     # 20 December 2026 (Phase 417): the three unread compiler folders.
     (r"(?:show |read |give me |run )?(?:the )?compile(?:r)? patches(?: "
      r"audit)?", "tool compile patches"),

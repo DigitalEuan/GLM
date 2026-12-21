@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 420: ``tools compile-sqrt`` reads the
+ cent compiler's passing sqrt adapter and unwired compile stage, side by side
+ with the derived scale route and exact three-stage handoff, with marks
+ Q1-Q4 and R1-R4 first).
 *Last altered 21 December 2026 (Phase 419: ``tools compile-scale`` reads the
  cent compiler's derived scale route -- fixed-factor multiplication without a
  manual contract -- with marks S1-S4 first).
@@ -5244,6 +5248,30 @@ def _compile_scale(args) -> int:
     return 0
 
 
+def _compile_sqrt(args) -> int:
+    """The cent compiler's sqrt route and three-stage handoff."""
+    from .reasoning import cent_sqrt_route as route
+    report = route.report()
+    got = route.marks()
+    counts = report["marks"]
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "figures": report}, indent=1, sort_keys=True,
+                         default=str))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    for line in route.summary_lines():
+        print(f"  {line}")
+    print(f"  marks met            {len(counts['met'])}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
 # ---------------------------------------------------------------------------
 #  the ghost census
 # ---------------------------------------------------------------------------
@@ -9658,6 +9686,13 @@ def _parser() -> argparse.ArgumentParser:
              "multiplication without a manual contract")
     scale_line.add_argument("--json", action="store_true")
     scale_line.set_defaults(handler=_compile_scale)
+
+    sqrt_line = sub.add_parser(
+        "compile-sqrt",
+        help="the cent compiler's passing sqrt adapter and unwired compile "
+             "stage, side by side with the derived scale route and handoff")
+    sqrt_line.add_argument("--json", action="store_true")
+    sqrt_line.set_defaults(handler=_compile_sqrt)
 
     ghost_line = sub.add_parser(
         "ghost-census",
