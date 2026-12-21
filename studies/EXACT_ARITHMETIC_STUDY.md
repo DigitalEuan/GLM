@@ -312,7 +312,7 @@ it at all. Neither is a reading, and the census counts both.
 | `Division histories as geometric traces/` | one HTML document | no code |
 | `aep/` | 3 files: 2 text and one without a suffix | no code |
 | `architectural_mathematical_findings/` | 3 files: 2 text and one without a suffix | no code |
-| `exact_arithmetic_study/` | 117 files: 61 CSV, 20 JSON, 9 Python, 9 text | named |
+| `exact_arithmetic_study/` | 117 files: 61 CSV, 20 JSON, 9 Python, 9 text, 8 PNG, 5 Markdown, 3 JS plus two `.DS_Store` | taken |
 | `radix_grid_pure_int/` | 13 files: 4 PNG, 2 Python, 2 text, one JSON, one CSV, one HTML, one XLSX plus `.DS_Store` | taken |
 
-*Last altered 21 December 2026 (Phase 425: folder `radix_grid_pure_int/` read in `RADIX_GRID_STUDY.md`, register `named` to `taken`; the D23 register of 13 December 2026 kept).*
+*Last altered 21 December 2026 (Phase 426: folder `exact_arithmetic_study/` read in `EXACT_VISIBILITY_STUDY.md`, register `named` to `taken`; Phase 425 read `radix_grid_pure_int/` in `RADIX_GRID_STUDY.md`; the D23 register of 13 December 2026 kept).*

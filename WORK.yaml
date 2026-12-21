@@ -215,6 +215,17 @@
 # -- Lean derivation certificates under RequestProject/GLM/Derivation/ and
 # reusable exact dynamics templates, with `derived` unchanged at 8 of 12).
 
+# Also 21 December 2026 (Phase 426: the supplied `exact_arithmetic_study`
+# folder `exact_arithmetic_study/` is read in `EXACT_VISIBILITY_STUDY.md`:
+# all 117 files classified, the 15-case exact branch re-derived over four
+# archives (60/60 records), all 67,500 run-CSV rows match exact denominator
+# bits, five cap deaths and the 80-cell round-trip matrix, JS E/D/G/A checks,
+# certified-Henon counts and analysis tables verified, nine finite document
+# and label defects recorded including 12 vs 15 cases, float/empirical/PNG/
+# log/wall-clock claims refused, `tool exact visibility` and
+# `tools exact-visibility` added, folder moved from `named` to `taken`; the
+# owner Lean build is still owed).
+
 # Also 21 December 2026 (Phase 425: the supplied `exact_arithmetic_study`
 # folder `radix_grid_pure_int/` is read in `RADIX_GRID_STUDY.md`: all 13
 # files classified, all 65,536 base-10 cells re-derived with integers only

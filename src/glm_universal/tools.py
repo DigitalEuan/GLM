@@ -15,6 +15,12 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 426: ``tools exact-visibility`` reads
+ the supplied exact_arithmetic_study folder exactly -- the 15-case exact
+ branch over four archives, 67,500 run CSV rows, cap/round-trip/JS/Hénon
+ controls, finite defects recorded, with float and empirical claims refused --
+ with marks F1-F8 first).
+
 *Last altered 21 December 2026 (Phase 425: ``tools radix-grid`` reads
  the supplied exact_arithmetic_study radix_grid_pure_int folder exactly --
  all 65,536 base-10 cells re-derived, CSV/HTML/XLSX colours checked cell
@@ -5653,6 +5659,50 @@ def _radix_grid(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _exact_visibility(args) -> int:
+    """The supplied exact_arithmetic_study folder, marks F1-F8 first."""
+    from .reasoning import exact_visibility as ev
+    report = ev.audit()
+    marks = report["marks"]
+    if args.json:
+        print(json.dumps(report, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    snap = report["folder"]
+    ex = report["exact_summary"]
+    csvr = report["csv"]
+    ctrl = report["controls"]
+    docs = report["documents"]
+    rt = ctrl["roundtrip"]
+    print("the marks, declared before the figures")
+    print(f"  F1-F8  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    print(f"  folder           {snap['files']} files, {snap['bytes']} bytes, "
+          f"SHA-256 {snap['sha256']} "
+          f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}")
+    print(f"  exact summary    {ex['records_ok']}/{ex['records_checked']} "
+          f"case records match over {len(ex['archives'])} archives; "
+          f"events empty {ex['events_exact_empty']}/60")
+    print(f"  CSV              {csvr['run_rows_ok']}/{csvr['run_rows']} run rows "
+          f"match; control first19 {csvr['control']['first19_match']}, "
+          f"freeze {csvr['control']['frozen_value']}")
+    print(f"  controls         cap deaths {[15, 17, 19, 21, 23]}, roundtrip "
+          f"booleans {rt['cells'] - rt['boolean_failures']}/{rt['cells']}, "
+          f"JS exact checks {ctrl['js_check']['ok']}, certified Henon "
+          f"{ctrl['certified_henon']['records']} records, analysis tables "
+          f"{ctrl['analysis_tables']['ok']}")
+    print(f"  documents        defects recorded "
+          f"{docs['all_defects_recorded']} (12 vs 15 cases, finite decimal "
+          f"inputs, cap keys off by one, rounded multiplier heads, "
+          f"non-decreasing bits label, stored-only giant control rows)")
+    print(f"  refusals         float/decimal/mpmath/Node/empirical, "
+          f"PNG/log/wall-clock/qualitative claims; supplied scripts not run; "
+          f"no held check and no Lean verification")
+    print(f"  marks met        {marks['met_count']}/{marks['count']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _cohn_elkies(args) -> int:
     """The phantom-hunt folder's five stored rational certificates, marks first."""
     from .reasoning import cohn_elkies as ce
@@ -10059,6 +10109,15 @@ def _parser() -> argparse.ArgumentParser:
              "formatting, entropy wording and squares packing refused")
     radix_line.add_argument("--json", action="store_true")
     radix_line.set_defaults(handler=_radix_grid)
+
+    exact_visibility_line = sub.add_parser(
+        "exact-visibility",
+        help="the supplied exact_arithmetic_study folder audited exactly: "
+             "the 15-case exact branch over four archives, 67,500 run CSV "
+             "rows, cap/round-trip/JS/Henon controls and finite defects, "
+             "with float and empirical claims refused")
+    exact_visibility_line.add_argument("--json", action="store_true")
+    exact_visibility_line.set_defaults(handler=_exact_visibility)
 
     cohn_line = sub.add_parser(
         "cohn-elkies",

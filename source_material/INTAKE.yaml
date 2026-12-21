@@ -5776,13 +5776,14 @@ items:
   offers: 'exact arithmetic as evidence rather than as more digits: division histories as geometric
     traces, where an exact quotient exists and where a float or a rational approximation must be refused;
     the exact stability threshold eta = 2/a, the conservation identity of the telescoping correction,
-    the replicator odds law and denominator-growth certificates, over 12 cases x 6 semantics under
-    a pre-registration, with controls, an independent JS check and a stated limit (no finite precision
-    certifies a basin decision past its horizon)'
+    the replicator odds law and denominator-growth certificates, over 15 cases x 6 semantics under
+    a pre-registration (the reports say 12 cases; the runner and all four summaries have 15), with
+    controls, an independent JS check and a stated limit (no finite precision certifies a basin
+    decision past its horizon)'
   glm_gain:
     gives: 'exact arithmetic as evidence: division histories as geometric traces, the exact stability
       threshold eta = 2/a, the conservation identity and denominator-growth certificates'
-    reaches: as the query kind that answers the nine decisions, and the battery's 12 cases x 6 semantics
+    reaches: as the query kind that answers the nine decisions, and the battery's 15 cases x 6 semantics
     shows: I1 and I3 met on the pre-registered cases, and the build record for the Lean
   disposition:
     decision: helps
@@ -5793,6 +5794,7 @@ items:
   studies:
   - EXACT_ARITHMETIC_STUDY
   - RADIX_GRID_STUDY
+  - EXACT_VISIBILITY_STUDY
   tests:
   - item:exact_arithmetic_study/exact_arithmetic_study.py --out results --steps 250
   - item:exact_arithmetic_study/roundtrip_battery.py
@@ -5818,6 +5820,19 @@ items:
     status: pass
     output: 'exact: 9 of 9 certified, 0 wrong | binary64: 1 right | GLM: 9 of 9 answered'
   evidence:
+  - 'read 21 December 2026 (Phase 426, `EXACT_VISIBILITY_STUDY`): folder `exact_arithmetic_study/`
+    has 117 files (61 CSV, 20 JSON, 9 Python, 9 text, 8 PNG, 5 Markdown, 3 JS plus two `.DS_Store`
+    6,148 bytes each), 33,533,333 bytes, SHA-256 `5880ab84...2354`; all 15 cases in all four
+    archives (60/60 exact summary records) reproduce the exact branch (deaths 19, None, 14, 17,
+    20, None x6 GD, None, 16, None, 17, None; events empty 60/60; GD exact classes 6/6), all
+    67,500 run-CSV rows match exact denominator bits, and all 80 round-trip booleans, five cap
+    deaths (actual caps 2^16..2^24, key names off by one), JS E/D/G/A checks, certified-Henon
+    counts and analysis-table joins hold; nine finite defects are recorded (reports say 12 cases
+    vs 15, finite decimal inputs `-1/(7×10^30)` / `-1/(3×10^30)` / `+1/(3×10^30)`, threshold text,
+    diffusion finite decimals, cap keys, rounded multiplier heads, non-decreasing bits label,
+    stored-only giant control bits); float/decimal/mpmath/Node/empirical/PNG/log/wall-clock claims
+    are refused; `tool exact visibility` with three English routes and `tools exact-visibility`
+    answer with marks F1-F8 first; folder register moves `named` to `taken`.'
   - 'read 21 December 2026 (Phase 425, `RADIX_GRID_STUDY`): folder `radix_grid_pure_int/`
     has 13 files (4 PNG, 2 Python, 2 text, one JSON, one CSV, one HTML, one XLSX,
     plus `.DS_Store` 6,148 bytes), 2,822,374 bytes, SHA-256 `19454a1f...a634`;
@@ -5834,9 +5849,11 @@ items:
     none'
   next_step: 'owner: run scripts/rebuild_lean.sh; when its build record verifies ExactArithmetic,
     `advance exact_arithmetic_study lean_verified`, then the absorption decision. I1 and I3 are met
-    (6 December 2026), and the D23 folder read `radix_grid_pure_int/` is taken (21 December 2026,
-    `RADIX_GRID_STUDY`): its exact integer grid, CSV/HTML/XLSX agreement and `tool radix grid` are
-    available while PNG/formatting/entropy/application claims remain refused; I2 (the build) and
+    (6 December 2026), and both D23 folder reads are taken (21 December 2026): `radix_grid_pure_int/`
+    in `RADIX_GRID_STUDY` and `exact_arithmetic_study/` in `EXACT_VISIBILITY_STUDY` (the latter
+    verifies the 15-case exact branch, 67,500 run-CSV rows, cap/round-trip/JS/Hénon controls and
+    records nine finite defects while refusing float/empirical/figure/log claims; `tool exact
+    visibility` and `tools exact-visibility` answer with marks F1-F8 first); I2 (the build) and
     I4 (four pre-existing failures) are not claimed'
 - id: pi_phi_e_deepdive_results
   path: done/pi+phi_e_deepdive_results

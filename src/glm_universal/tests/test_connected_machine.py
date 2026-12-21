@@ -303,6 +303,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 21 December 2026 (Phase 425): the supplied
                                    # exact_arithmetic_study Radix Grid folder audit.
                                    "radix_grid",
+                                   # 21 December 2026 (Phase 426): the supplied
+                                   # exact_arithmetic_study folder audit.
+                                   "exact_visibility",
                                    # 21 December 2026 (Phase 421): the existing
                                    # tools from Phases 354 and 404-412 were
                                    # missing from this literal set, which made

@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## Closed — the exact_arithmetic_study exact visibility folder exact audit (21 December 2026, Phase 426)
+
+**The line.** Take the next `source_material/ToDo` work that does not need the owner-side Lean build: read folder `exact_arithmetic_study/` of `exact_arithmetic_study` exactly under D23, and make only its exact claims available to the GLM.
+
+**Declared before code.** `studies/EXACT_VISIBILITY_STUDY.md` §1–§4 fixes the question, the eight marks F1–F8, the controls and the limits before any module of the round exists; the pre-registration is committed as `05d6b94c`.
+
+**What was built.** `reasoning/exact_visibility.py` audits the folder read-only with integers and `Fraction` only: the 117-file snapshot and eight PNG headers, static Python/JS facts without running scripts, the 15-case exact branch over four archives (60/60 records), all 67,500 run-CSV rows plus the control CSV, five cap deaths, the 80-cell round-trip matrix, JS E/D/G/A exact checks, certified-Hénon summary counts, analysis-table joins, finite document defects and input deltas, and refused float/empirical/figure/log claims. `runtime/toolbox.py` adds `tool exact visibility` with three English routes; `tools.py` adds `tools exact-visibility`; `tests/test_exact_visibility.py` adds 10 focused tests; `test_connected_machine.py` names the module; the `EXACT_ARITHMETIC_STUDY` register moves `exact_arithmetic_study/` from `named` to `taken`.
+
+**Seen.** Folder `exact_arithmetic_study/` 117 files (61 CSV, 20 JSON, 9 Python, 9 text, 8 PNG, 5 Markdown, 3 JS plus two `.DS_Store` 6,148 bytes each), 33,533,333 bytes, SHA-256 `5880ab84...2354` unchanged; marks F1–F8 met. The nine Python files parse (2,805 lines, 116 float literals, 45 float calls) and the three JS files are text only (70/455/20 lines). All 60 exact summary records match (15 cases x 4 archives; deaths 19, None, 14, 17, 20, None for six GD, None, 16, None, 17, None; exact events empty 60/60; monotone false only for `gd_G-stagnation`; mass true only for `diff_P-nominal`; GD exact classes 6/6). All 67,500 run-CSV rows match exact denominator bits; the control CSV matches first 19 bits and freezes at 9,738,873 after step 23. The five cap deaths 15/17/19/21/23 match actual caps `2^16..2^24` (stored keys off by one); all 80 round-trip booleans and 8 failure counts match (float64 max residual stored-only); JS E/D/G/A checks, certified Hénon 17 records (3 escapes, 1 premature, 14 non-null vacuous) and analysis tables hold. Nine finite defects are recorded: reports say 12 cases vs 15; finite input deltas `-1/(7×10^30)`, `-1/(3×10^30)`, `+1/(3×10^30)`; threshold text mismatch; diffusion finite decimals; cap keys off by one; two rounded multiplier heads; non-decreasing bits label; stored-only giant control bits. Float/decimal/mpmath/Node/empirical/PNG/log/wall-clock claims and supplied-script execution are refused. Extreme findings are recorded, not repaired. 10 focused tests pass; no held check ran and no Lean verification is claimed.
+
+**Next.** The owner-side Lean build remains outstanding (`scripts/rebuild_lean.sh`); other owner-free ToDo work includes `rgb_study/scripts/` and `rgb_study/working/`, the remaining named folders of other supplied items, or the next open row of `WORK.yaml`; the UBP items stay refused.
+
 ## Closed — the exact_arithmetic_study Radix Grid folder exact audit (21 December 2026, Phase 425)
 
 **The line.** Take the next `source_material/ToDo` work that does not need the owner-side Lean build: read folder `radix_grid_pure_int/` of `exact_arithmetic_study` exactly under D23, and make only its exact claims available to the GLM.

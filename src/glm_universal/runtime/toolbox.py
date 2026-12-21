@@ -4214,6 +4214,78 @@ def _radix_grid(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _exact_visibility(arg: str) -> ToolResult:
+    """``tool exact visibility`` -- the exact study folder, marked first.
+
+    Reads the supplied ``exact_arithmetic_study`` folder read-only and
+    re-derives the exact branch of all 15 cases over four archives, checks
+    all 60 run CSVs (67,500 rows) and the control CSV, the five cap deaths,
+    the 80-cell round-trip matrix, JS exact checks, certified-Henon summary
+    and analysis-table joins, and records finite document defects while
+    refusing float, empirical, figure, log and wall-clock claims.
+    """
+    from ..reasoning import exact_visibility as ev
+    report = ev.audit()
+    marks = report["marks"]
+    snap = report["folder"]
+    ex = report["exact_summary"]
+    csvr = report["csv"]
+    ctrl = report["controls"]
+    docs = report["documents"]
+    rt = ctrl["roundtrip"]
+    caps = [ctrl["denominator_caps"]["records"][k]["derived_death_step"]
+            for k in ("cap_2^17", "cap_2^19", "cap_2^21", "cap_2^23",
+                      "cap_2^25")]
+    text = (
+        f"exact visibility: marks {marks['met_count']}/{marks['count']} met; "
+        f"folder exact_arithmetic_study has {snap['files']} files "
+        f"({snap['csv']} CSV, {snap['json']} JSON, {snap['python']} Python, "
+        f"{snap['text']} text, {snap['png']} PNG, {snap['markdown']} Markdown, "
+        f"{snap['js']} JS plus .DS_Store), {snap['bytes']} bytes and SHA-256 "
+        f"{snap['sha256']} "
+        f"{'unchanged' if snap['matches_recorded'] else 'CHANGED'}; "
+        f"exact summary {ex['records_ok']}/{ex['records_checked']} case "
+        f"records match over {len(ex['archives'])} archives; CSV "
+        f"{csvr['run_rows_ok']}/{csvr['run_rows']} run rows match exact "
+        f"denominator bits, control CSV first19 {csvr['control']['first19_match']} "
+        f"and freeze {csvr['control']['frozen_value']}; controls cap deaths "
+        f"{caps}, roundtrip booleans "
+        f"{rt['cells'] - rt['boolean_failures']}/{rt['cells']}, "
+        f"JS E/D/G/A {ctrl['js_check']['ok']}, certified Henon "
+        f"{ctrl['certified_henon']['records']} records, analysis tables "
+        f"{ctrl['analysis_tables']['ok']}; documents defects recorded "
+        f"{docs['all_defects_recorded']} (12 vs 15 cases, finite decimal "
+        f"inputs, cap keys off by one, rounded multiplier heads, "
+        f"non-decreasing bits label, stored-only giant control rows); refused "
+        f"float/decimal/mpmath/Node/empirical, PNG/log/wall-clock/qualitative "
+        f"claims; supplied scripts not run; no held check and no Lean "
+        f"verification"
+    )
+    figures = {
+        "marks met": f"{marks['met_count']}/{marks['count']}",
+        "missed": list(marks["missed"]),
+        "files": snap["files"],
+        "bytes": snap["bytes"],
+        "folder sha256": snap["sha256"],
+        "exact summary records": ex["records_ok"],
+        "exact summary checked": ex["records_checked"],
+        "exact events empty": ex["events_exact_empty"],
+        "run CSV rows": csvr["run_rows_ok"],
+        "run CSV total": csvr["run_rows"],
+        "control CSV frozen": csvr["control"]["frozen_value"],
+        "cap deaths": caps,
+        "roundtrip cells": rt["cells"],
+        "roundtrip boolean failures": rt["boolean_failures"],
+        "JS exact checks": ctrl["js_check"]["ok"],
+        "certified Henon records": ctrl["certified_henon"]["records"],
+        "analysis tables ok": ctrl["analysis_tables"]["ok"],
+        "documents defects recorded": docs["all_defects_recorded"],
+        "held checks": False,
+        "lean verified": False,
+    }
+    return ToolResult(marks["met_count"] == marks["count"], text, figures)
+
+
 def _cohn_elkies(arg: str) -> ToolResult:
     """``tool cohn elkies [dimension]`` -- the phantom-hunt certificates, marks first.
 
@@ -6000,6 +6072,15 @@ TOOLS: Tuple[Tool, ...] = (
          "wording and squares-packing claims refused", "derive", (),
          "studies/RADIX_GRID_STUDY.md", _radix_grid,
          takes="nothing: the audit reads folder radix_grid_pure_int"),
+    Tool("exact visibility", "reasoning.exact_visibility", "the supplied "
+         "exact_arithmetic_study folder audited exactly, marks first: the "
+         "15-case exact branch over four archives (60/60 records), all "
+         "67,500 run-CSV rows and the control CSV, five cap deaths, the "
+         "80-cell round-trip matrix, JS exact checks, certified-Henon "
+         "counts and analysis tables, with finite defects recorded and "
+         "float, empirical, figure, log and wall-clock claims refused",
+         "derive", (), "studies/EXACT_VISIBILITY_STUDY.md", _exact_visibility,
+         takes="nothing: the audit reads folder exact_arithmetic_study"),
     Tool("cohn elkies", "reasoning.cohn_elkies", "the phantom-hunt "
          "certificate folder's five stored rational Cohn-Elkies certificates "
          "verified exactly, marks first: the Laguerre identity, the exact "
@@ -6431,6 +6512,12 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's |show |read |give me |run )?(?:in )?(?:the )?"
      r"(?:pure integer )?radix grid(?: folder)?"
      r"(?: (?:audit|report|study))?", "tool radix grid"),
+    # 21 December 2026 (Phase 426): the supplied exact_arithmetic_study folder.
+    (r"(?:what is |what's )?(?:in )?(?:the )?exact visibility(?: folder)?",
+     "tool exact visibility"),
+    (r"(?:show |read |give me |run )?(?:the )?exact visibility"
+     r"(?: (?:audit|report|study))?", "tool exact visibility"),
+    (r"exact visibility (?:audit|report|study)", "tool exact visibility"),
     # 20 December 2026 (Phase 406): the phantom-hunt exact certificates.
     (r"(?:what is |what's |show |read |give me )?(?:the )?cohn elkies "
      r"(?:bound |certificate )?(?:of |in |for )?dimension (\d+)",
