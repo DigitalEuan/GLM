@@ -571,6 +571,14 @@ SORTIE4_ITEM: str = (
 #: study shell.  Resolved through :func:`source_material_item`.
 SORTIE3_ITEM: str = "dimensions_aristotle/sortie3-package"
 
+#: The consolidated edition package of the supplied `dimensions_aristotle`
+#: item (Phase 431): 140 exact rational certificates, the sortie-3 and
+#: sortie-4 ledgers, the frontier and comparison tables, the gate verdicts,
+#: the TeX source and the package manifest.  Resolved through
+#: :func:`source_material_item`.
+CONSOLIDATED_ITEM: str = (
+    "dimensions_aristotle/Designed-Dimensions_consolidated")
+
 #: The lattice-studies package of the supplied `dimensions_aristotle` item
 #: (Phase 412): the consolidated GLM substrate record, the reference
 #: implementation, 21 Lean files, five phase reports, 90 experiment files and

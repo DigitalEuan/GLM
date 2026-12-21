@@ -6048,6 +6048,109 @@ def _sortie_five(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _dimensions_consolidated(args) -> int:
+    """The consolidated dimensions package audited exactly, marks first."""
+    from .reasoning import dimensions_consolidated_audit as da
+    report = da.audit()
+    marks = report["marks"]
+    want = getattr(args, "what", "").strip().lower()
+    allowed = {"", "folder", "certs", "ledger", "tables", "source", "docs",
+               "shared"}
+    if want not in allowed:
+        print(f"dimensions consolidated: refused; '{args.what}' is not one of "
+              "folder, certs, ledger, tables, source, docs or shared")
+        return 1
+    if args.json:
+        payload = report
+        if want == "certs":
+            payload = {"marks": marks, "certificates": report["certificates"]}
+        elif want == "ledger":
+            payload = {"marks": marks, "ledger": report["ledger"]}
+        elif want == "tables":
+            payload = {"marks": marks, "tables": report["tables"]}
+        elif want == "source":
+            payload = {"marks": marks, "source": report["source"]}
+        elif want == "docs":
+            payload = {"marks": marks, "docs": report["docs"]}
+        elif want == "shared":
+            payload = {"marks": marks, "shared": report["shared"]}
+        elif want == "folder":
+            payload = {"marks": marks, "folder": report["folder"],
+                       "manifest": report["manifest"],
+                       "checksums": report["checksums"]}
+        print(json.dumps(payload, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    f, man, chk = report["folder"], report["manifest"], report["checksums"]
+    if want in ("", "folder"):
+        print(f"  folder            {f['files']} files, {f['bytes']} bytes; "
+              f"manifest {man['entries']} entries: {man['matched']} match, "
+              f"absent {man['absent']}, {len(man['extra'])} extra; checksums "
+              f"{chk['entries']} entries: {chk['matched']} match")
+    src, c = report["source"], report["certificates"]
+    if want in ("", "source"):
+        print(f"  source            {src['python_files']} Python files "
+              f"({src['top_count']} top, {src['src_count']} in src); "
+              f"{src['blocked_count']} need absent libraries; "
+              f"{src['home_path_total']} hardcoded /home/z paths; "
+              f"{src['float_file_count']} files carry float or clock sites; "
+              f"README determinism claim contradicted "
+              f"{src['readme_determinism_contradicted']}")
+    if want in ("", "certs"):
+        rec = c["record"]
+        best = c["best_by_d"]
+        best_text = ", ".join(
+            f"d={d} {v['bound6']}"
+            for d, v in sorted(best.items(), key=lambda kv: int(kv[0])))
+        print(f"  certificates      {c['counts']['total']} exact "
+              f"({c['counts']['sortie2']} sortie-2, {c['counts']['sortie3']} "
+              f"sortie-3, {c['counts']['sortie4']} sortie-4), all pass "
+              f"{c['all_ok']}, tripwire clears {c['tripwire_all_ok']}; "
+              f"d=4 record {rec['round6']} (floor {rec['floor6']}); best "
+              f"{best_text}")
+    led = report["ledger"]
+    if want in ("", "ledger"):
+        s3, s4 = led["sortie3"], led["sortie4"]
+        col = "; ".join(
+            f"{x['tag']} file {x['cert_round6']} best {x['best_round6']}"
+            for x in s3["collisions"])
+        print(f"  ledgers           sortie-3 {s3['rows']} rows "
+              f"({s3['ok_rows']} ok, {s3['failed_rows']} failed, "
+              f"{len(s3['collisions'])} collision: {col}); sortie-4 "
+              f"{s4['rows']} rows ({s4['ok_rows']} ok, "
+              f"{s4['failed_rows']} failed, all match files "
+              f"{s4['all_cert_rows_match']})")
+    tab = report["tables"]
+    if want in ("", "tables"):
+        print(f"  tables            frontier {tab['frontier_rows']} rows "
+              f"ok {tab['frontier_all_ok']}; comparison "
+              f"{tab['comparison_rows']} rows ok {tab['comparison_all_ok']}; "
+              f"gates {tab['all_gates_true']}; smoke "
+              f"{tab['smoke_bound_round6']}; report anchors "
+              f"{tab['report_anchors_ok']}")
+    doc = report["docs"]
+    if want in ("", "docs"):
+        print(f"  docs              {doc['tex_files']} TeX files, "
+              f"{doc['labels']} labels, {doc['refs']} refs, "
+              f"{len(doc['undefined_refs'])} undefined, {doc['figures']} figures, "
+              f"{len(doc['unused_figures'])} unused; defects: "
+              f"{'; '.join(doc['defects'])}")
+    sh = report["shared"]
+    if want in ("", "shared"):
+        print(f"  shared            sortie-3 certs match {sh['s3_cert_matches']}/24; "
+              f"sortie-2 certs match {sh['s2_cert_matches']}/5; sortie-4 "
+              f"certs match nested archive {sh['s4_cert_matches_lattice']}/111 "
+              f"and earlier cert folders {sh['s4_cert_matches_outside_lattice']}")
+    if want == "":
+        print(f"  perturbations     all refused {report['perturbations']['all_refused']}")
+        print(f"  (about {report['time_ms'] // 1000} s)")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _sortie_four(args) -> int:
     """The fourth-sortie folder audited exactly, marks first."""
     from .reasoning import sortie4_audit as s4
@@ -10350,6 +10453,18 @@ def _parser() -> argparse.ArgumentParser:
              "perturbations (about 1 s)")
     ls_line.add_argument("--json", action="store_true")
     ls_line.set_defaults(handler=_lattice_studies)
+
+    dc_line = sub.add_parser(
+        "dimensions-consolidated",
+        help="the consolidated dimensions package audited exactly: 199 files "
+             "with manifest/checksum defects, 21 Python files scanned, 140 "
+             "exact certificates, two ledgers, tables, gates, TeX source, "
+             "cross-folder copies and refused perturbations (about 80 s)")
+    dc_line.add_argument("what", nargs="?",
+                         help="folder, certs, ledger, tables, source, docs or "
+                              "shared")
+    dc_line.add_argument("--json", action="store_true")
+    dc_line.set_defaults(handler=_dimensions_consolidated)
 
     s4_line = sub.add_parser(
         "sortie-four",

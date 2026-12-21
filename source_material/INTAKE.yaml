@@ -5674,6 +5674,7 @@ items:
   - DIMENSIONS_SORTIE3_STUDY
   - DIMENSIONS_LATTICE_STUDIES_STUDY
   - DESIGN_TRACK_STUDY
+  - DIMENSIONS_CONSOLIDATED_STUDY
   tests:
   - tests/test_sextet_atlas.py
   test_results:
@@ -5698,17 +5699,17 @@ items:
     date: 10 December 2026
     fingerprint: sha256:f52b06c72165cc8bf428d63f60c90374d544bca23d01f0bc520a8e805010648b
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "what is the glm substrate package"
-    date: 20 December 2026
-    shows: 'the lattice-studies package audit: 598 files with 461 distinct hashes, 228 nested packing
-      copies, 4096 Golay codewords, 1771 sextets, 22 Lean files, 115 theorem-index names and five
-      refused perturbations'
+    command: .venv/bin/python src/GLM.py -q "which designed dimensions consolidated certificates verify"
+    date: 21 December 2026
+    shows: 'the consolidated dimensions package audit: 140 exact rational certificates (5 sortie-2,
+      24 sortie-3, 111 sortie-4), d=4 record 0.262035, 76-row and 183-row ledgers, 17-row frontier
+      table, 13 TeX files with 4 unused figures and recorded package defects'
     status: pass
-    output: 'ANSWER  lattice studies: marks 6/6 met; folder 598 files (11707829 bytes), {''BibTeX'':
-      5, ''C'': 7, ''HTML'': 6, ''JSON'': 197, ''Lean'': 22, ''PNG'': 24, ''Python'': 115, ''TeX'':
-      63, ''aux'': 1, ''csv'': 13, ''jsonl'': 8, ''log'': 59, ''markdown'': 31, ''none'': 5, ''out'':
-      10, ''sha256'': 3, ''text'': 27, ''toc'': 1, ''toml'': 1}; top areas {''RequestProject'': 23,
-      ''experiments'': 90, ''glm_package'': 4, ''reports'': 8, ''root'': 5, ''sourc'
+    output: 'ANSWER  dimensions consolidated: marks 6/6 met; certificates: 140 exact (5 sortie-2,
+      24 sortie-3, 111 sortie-4), all pass True, tripwire clears achieved density True; d=4 record
+      P_d4_m11_b1.2_tp0.95_z1.15 is 0.262035 (floor 0.262034); best by dimension: d=1 0.539906 (R_d1_m11_b1.0),
+      d=2 0.363743 (R_d2_m11_b1.0), d=3 0.298533 (P_d3_m11_c0.4_b1.1_tp0.95), d=4 0.262035 (P_d4_m11_b1.2_tp0.95_z1.15),
+      d'
   parts:
   - part: the sextet atlas on the answering path
     status: absorbed
@@ -5776,11 +5777,20 @@ items:
     design-track answer with marks first; tests/test_design_track.py 10 focused tests pass in 1.06
     s; folder design-track/ moves from named to taken; item stays tested, supplied bytes and stored
     measurements untouched, no held check ran and no Lean verification is claimed.'
-  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the glm substrate
-    package" -- the lattice-studies package audit: 598 files with 461 distinct hashes, 228 nested
-    packing copies, 4096 Golay codewords, 1771 sextets, 22 Lean files, 115 theorem-index names and
-    five refused perturbations'
-  next_step: 'Phase 423 (21 December 2026) read folder `design-track/` in `DESIGN_TRACK_STUDY.md`:
+  last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "which designed dimensions
+    consolidated certificates verify" -- the consolidated dimensions package audit: 140 exact rational
+    certificates (5 sortie-2, 24 sortie-3, 111 sortie-4), d=4 record 0.262035, 76-row and 183-row
+    ledgers, 17-row frontier table, 13 TeX files with 4 unused figures and recorded package defects'
+  next_step: 'Phase 431 (21 December 2026) took folder `Designed-Dimensions_consolidated/`
+    in `DIMENSIONS_CONSOLIDATED_STUDY.md`: all 199 files classified, marks H1-H8 met, 140 exact
+    rational certificates (5 sortie-2, 24 sortie-3, 111 sortie-4), d=4 record 0.262035, the
+    76-row sortie-3 and 183-row sortie-4 ledgers, the 17-row frontier table, six-row comparison
+    table and six gate flags hold, 13 TeX files with 4 unused figures and 5 recorded package
+    defects, 6 perturbations refused; `tool dimensions consolidated` with seven topic routes and
+    `tools dimensions-consolidated` on the path, 8 focused tests pass; 111 sortie-4 certificates
+    match only the nested lattice_studies archive; item stays tested, no held check ran, no
+    stored measurement was retaken and no Lean verification is claimed. Previous: Phase 423
+    (21 December 2026) read folder `design-track/` in `DESIGN_TRACK_STUDY.md`:
     all 23 files classified, marks F1-F8 met, `tool design track` with three English routes and `tools
     design-track` on the path, 10 tests passing in 1.06 s; the cyclic Golay code, 4,096 cosets, 1,771
     sextets, Lemma EIO on 10,626 cases, the clarification arms, the v1 seven-incidence defect and
@@ -10227,19 +10237,19 @@ items:
       final relation hits 0/4284 and 0/4284, context coverage 1/4284 and 2/4284; mapping roundtrips
       True [read as `tool '
   last_action: '21 December 2026 (Phase 430): `RGB_WORKING_USE_STUDY.md` makes the verified stored
-    results available to the GLM by topic: 12 topics in `content_answer`, exact stored values
-    (Step 41 hits 826/75000 absolute and 23062/75000 temporal, Step 42 14 views, Step 43 16 views
-    and horizons [1,2,4,7], Step 44 4 views with 329718/231183 model bytes saved, top-k 21 cases
-    and 92 comparisons, memory decision, adaptive selections, 8 review statuses/answers, Step 32-40
-    counts and totals, certificate 7/43/72/6, rewire and documents), no float values, 14 focused
-    tests pass, specific GLM questions exit 0, and `intake use` records the passing Step 41 run.
-    Marks A1-A6 met; supplied bytes unchanged; no script run or measurement retaken.'
-  next_step: 'Phase 430 (21 December 2026) answered stored-result topics in `RGB_WORKING_USE_STUDY.md`;
+    results available to the GLM by topic: 12 topics in `content_answer`, exact stored values (Step
+    41 hits 826/75000 absolute and 23062/75000 temporal, Step 42 14 views, Step 43 16 views and horizons
+    [1,2,4,7], Step 44 4 views with 329718/231183 model bytes saved, top-k 21 cases and 92 comparisons,
+    memory decision, adaptive selections, 8 review statuses/answers, Step 32-40 counts and totals,
+    certificate 7/43/72/6, rewire and documents), no float values, 14 focused tests pass, specific
+    GLM questions exit 0, and `intake use` records the passing Step 41 run. Marks A1-A6 met; supplied
+    bytes unchanged; no script run or measurement retaken.'
+  next_step: Phase 430 (21 December 2026) answered stored-result topics in `RGB_WORKING_USE_STUDY.md`;
     marks A1-A6 are met and the intake `glm_use` records the passing Step 41 GLM question. Remaining
     gaps are the absent external images/audio and output paths, the 17 absent working and 10 absent
-    script references in supplied prose, the two supplied-document hash typos left untouched,
-    runtime/PIL/replay and benchmark measurements, and the owner-side Lean build. The item''s data
-    stage remains study_drafted; the census and full retake stay locked.'
+    script references in supplied prose, the two supplied-document hash typos left untouched, runtime/PIL/replay
+    and benchmark measurements, and the owner-side Lean build. The item's data stage remains study_drafted;
+    the census and full retake stay locked.
 - id: ARC_AGI
   path: done/ARC_AGI
   kind: code

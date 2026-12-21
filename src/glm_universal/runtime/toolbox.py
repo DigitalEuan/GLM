@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 431: `tool dimensions consolidated [what]`
+answers from `reasoning/dimensions_consolidated_audit.py` -- the 199-file
+package with 140 exact certificates, two ledgers, tables, TeX source and
+recorded defects; marks M1-M6 first).
 Last altered 21 December 2026 (Phase 430: `tool rgb working [topic]` answers
  twelve stored-result topics -- step41, step42, step43, step44, topk, memory,
  adaptive, review, steps32_40, certificate, rewire and documents -- with
@@ -4875,6 +4879,195 @@ def _sortie_five(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _dimensions_consolidated(arg: str) -> ToolResult:
+    """``tool dimensions consolidated [folder|certs|ledger|tables|source|docs|shared]``.
+
+    Reads ``Designed-Dimensions_consolidated/`` read-only: 199 files, the
+    manifest and checksums, source scan, 140 exact rational certificates,
+    both ledgers, frontier and comparison tables, gate verdicts, TeX source,
+    cross-folder copies and refused perturbations.  About 80 s.
+    """
+    from ..reasoning import dimensions_consolidated_audit as da
+    r = da.audit()
+    marks = r["marks"]
+    head = f"dimensions consolidated: marks {marks['met_count']}/{marks['count']} met"
+    want = arg.strip().lower()
+    allowed = {"", "folder", "certs", "ledger", "tables", "source",
+               "docs", "shared"}
+    if want not in allowed:
+        return ToolResult(
+            False, f"dimensions consolidated: refused; '{arg.strip()}' is not "
+                   "one of folder, certs, ledger, tables, source, docs or "
+                   "shared")
+    f = r["folder"]
+    man = r["manifest"]
+    chk = r["checksums"]
+    src = r["source"]
+    c = r["certificates"]
+    led = r["ledger"]
+    tab = r["tables"]
+    doc = r["docs"]
+    sh = r["shared"]
+    if want == "folder":
+        text = (
+            f"{head}; folder: {f['files']} files, {f['bytes']} bytes; "
+            f"manifest {man['entries']} entries: {man['present']} present, "
+            f"{man['matched']} match, {len(man['stale'])} stale, absent "
+            f"{', '.join(man['absent'])}; extra {', '.join(man['extra'])}; "
+            f"checksums {chk['entries']} entries: {chk['matched']} match, "
+            f"absent {len(chk['absent'])}, extra {len(chk['extra'])}"
+        )
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "files": f["files"], "bytes": f["bytes"],
+                "manifest matched": man["matched"],
+                "manifest absent": len(man["absent"])}
+    elif want == "certs":
+        best = c["best_by_d"]
+        best_text = ", ".join(
+            f"d={d} {v['bound6']} ({v['tag']})"
+            for d, v in sorted(best.items(), key=lambda kv: int(kv[0])))
+        rec = c["record"]
+        text = (
+            f"{head}; certificates: {c['counts']['total']} exact "
+            f"({c['counts']['sortie2']} sortie-2, {c['counts']['sortie3']} "
+            f"sortie-3, {c['counts']['sortie4']} sortie-4), all pass "
+            f"{c['all_ok']}, tripwire clears achieved density "
+            f"{c['tripwire_all_ok']}; d=4 record {rec['tag']} is "
+            f"{rec['round6']} (floor {rec['floor6']}); best by dimension: "
+            f"{best_text}"
+        )
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "certificates": c["counts"]["total"],
+                "d=4 record": rec["round6"],
+                "all pass": c["all_ok"]}
+    elif want == "ledger":
+        s3, s4 = led["sortie3"], led["sortie4"]
+        col = "; ".join(
+            f"{x['tag']} file {x['cert_round6']} best {x['best_round6']}"
+            for x in s3["collisions"])
+        text = (
+            f"{head}; sortie-3 ledger: {s3['rows']} rows, {s3['ok_rows']} "
+            f"ok, {s3['failed_rows']} failed, {s3['distinct_tags']} distinct "
+            f"tags, {s3['distinct_ok_tags']} distinct ok tags, "
+            f"{s3['cert_files']} certificate files, {s3['extra_bodies_verified']} "
+            f"extra ledger bodies verified, all ok rows {s3['all_ok_rows_verified']}, "
+            f"time total {s3['time_total']} s; collisions: {col or 'none'}; "
+            f"sortie-4 ledger: {s4['rows']} rows, {s4['ok_rows']} ok, "
+            f"{s4['failed_rows']} failed, {s4['cert_files']} certificate "
+            f"files, all cert rows match {s4['all_cert_rows_match']}, time "
+            f"total {s4['time_total']} s"
+        )
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "sortie-3 ok": s3["ok_rows"],
+                "sortie-4 ok": s4["ok_rows"],
+                "sortie-4 certs match": s4["all_cert_rows_match"]}
+    elif want == "tables":
+        text = (
+            f"{head}; frontier table: {tab['frontier_rows']} rows, all "
+            f"match {tab['frontier_all_ok']}, mismatches {tab['frontier_mismatches']}; "
+            f"comparison table: {tab['comparison_rows']} rows, 5 certified, "
+            f"all certified rows match {tab['comparison_all_ok']}; gates "
+            f"{tab['all_gates_true']}, best bodies match {tab['best_bodies_ok']}; "
+            f"d=23 smoke {tab['smoke_bound_round6']} ok {tab['smoke_ok']}; "
+            f"SORTIE3 report anchors hold {tab['report_anchors_ok']}"
+        )
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "frontier rows": tab["frontier_rows"],
+                "frontier ok": tab["frontier_all_ok"],
+                "comparison ok": tab["comparison_all_ok"],
+                "gates": tab["all_gates_true"]}
+    elif want == "source":
+        t = src["totals"]
+        text = (
+            f"{head}; source: {src['python_files']} Python files "
+            f"({src['top_count']} top, {src['src_count']} in phantom-hunt/src), "
+            f"{src['blocked_count']} need absent libraries, {src['float_file_count']} "
+            f"carry float, clock or math sites; totals float literals "
+            f"{t['float_literals']}, float calls {t['float_calls']}, clock calls "
+            f"{t['clock_calls']}, math calls {t['math_calls']}, random sites "
+            f"{t['random_sites']}, hash sites {t['hash_sites']}; "
+            f"{src['home_path_total']} hardcoded /home/z paths in "
+            f"{len(src['home_path_files'])} files; README no RNG/no hashing "
+            f"claim contradicted {src['readme_determinism_contradicted']}"
+        )
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "python files": src["python_files"],
+                "blocked": src["blocked_count"],
+                "determinism contradicted": src["readme_determinism_contradicted"]}
+    elif want == "docs":
+        text = (
+            f"{head}; TeX: {doc['tex_files']} files, {doc['labels']} labels, "
+            f"{doc['refs']} references, {len(doc['undefined_refs'])} undefined, "
+            f"{doc['figures']} figures, {doc['includes']} included, "
+            f"{len(doc['missing_includes'])} missing, {len(doc['unused_figures'])} "
+            f"unused ({', '.join(doc['unused_figures'])}); defects: "
+            f"{'; '.join(doc['defects'])}"
+        )
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "tex files": doc["tex_files"],
+                "labels": doc["labels"],
+                "undefined refs": len(doc["undefined_refs"]),
+                "defects": len(doc["defects"])}
+    elif want == "shared":
+        per = ", ".join(
+            f"{k}: {v['same_relative']} same relative, "
+            f"{v['content_matches_any_path']} content matches"
+            for k, v in sorted(sh["per_folder"].items()))
+        text = (
+            f"{head}; cross-folder: sortie-3 certificates matching "
+            f"sortie3-package {sh['s3_cert_matches']} of 24; sortie-2 "
+            f"certificates matching phantom-hunt-certrep {sh['s2_cert_matches']} "
+            f"of 5; sortie-4 certificates matching the nested lattice_studies "
+            f"archive {sh['s4_cert_matches_lattice']} of 111, matching other "
+            f"earlier cert folders {sh['s4_cert_matches_outside_lattice']}; "
+            f"per folder: {per}"
+        )
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "sortie3 cert matches": sh["s3_cert_matches"],
+                "sortie2 cert matches": sh["s2_cert_matches"],
+                "sortie4 nested matches": sh["s4_cert_matches_lattice"]}
+    else:
+        best = c["best_by_d"]
+        rec = c["record"]
+        s3, s4 = led["sortie3"], led["sortie4"]
+        text = (
+            f"{head}; {f['files']} files, {f['bytes']} bytes; manifest "
+            f"{man['entries']} entries, {man['matched']} match, {len(man['absent'])} "
+            f"absent, {len(man['extra'])} extra; source {src['python_files']} "
+            f"Python files, {src['blocked_count']} need absent libraries, "
+            f"{src['home_path_total']} hardcoded /home/z paths, README "
+            f"determinism claim contradicted {src['readme_determinism_contradicted']}; "
+            f"certificates {c['counts']['total']} exact ({c['counts']['sortie2']} "
+            f"+ {c['counts']['sortie3']} + {c['counts']['sortie4']}), all pass "
+            f"{c['all_ok']}, tripwire all clear {c['tripwire_all_ok']}, d=4 record "
+            f"{rec['round6']} (floor {rec['floor6']}); ledgers: sortie-3 "
+            f"{s3['rows']} rows ({s3['ok_rows']} ok, {s3['failed_rows']} failed, "
+            f"collision {s3['collisions'][0]['tag'] if s3['collisions'] else 'none'}), "
+            f"sortie-4 {s4['rows']} rows ({s4['ok_rows']} ok, {s4['failed_rows']} "
+            f"failed, all match files {s4['all_cert_rows_match']}); frontier "
+            f"{tab['frontier_rows']} rows ok {tab['frontier_all_ok']}, "
+            f"comparison ok {tab['comparison_all_ok']}, gates {tab['all_gates_true']}, "
+            f"smoke {tab['smoke_bound_round6']}; TeX {doc['tex_files']} files, "
+            f"{doc['labels']} labels, {doc['refs']} refs, {len(doc['undefined_refs'])} "
+            f"undefined, {len(doc['unused_figures'])} unused figures; {len(doc['defects'])} "
+            f"defects; sortie-4 certificates match nested archive "
+            f"{sh['s4_cert_matches_lattice']}, earlier cert folders "
+            f"{sh['s4_cert_matches_outside_lattice']}; perturbations refused "
+            f"{r['perturbations']['all_refused']}"
+        )
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "files": f["files"], "bytes": f["bytes"],
+                "certificates": c["counts"]["total"],
+                "all certificates pass": c["all_ok"],
+                "d=4 record": rec["round6"],
+                "sortie-3 ok rows": s3["ok_rows"],
+                "sortie-4 ok rows": s4["ok_rows"],
+                "frontier ok": tab["frontier_all_ok"],
+                "defects": len(doc["defects"]),
+                "perturbations refused": r["perturbations"]["all_refused"]}
+    return ToolResult(marks["met_count"] == marks["count"], text, figs)
+
+
 def _sortie_four(arg: str) -> ToolResult:
     """``tool sortie four [core|certs|ledger|golay|manifest]``.
 
@@ -6338,6 +6531,16 @@ TOOLS: Tuple[Tool, ...] = (
          "and five refused perturbations", "derive",
          (), "studies/DIMENSIONS_SORTIE4_STUDY.md", _sortie_four,
          takes="core, certs, ledger, golay or manifest, or nothing for the audit"),
+    Tool("dimensions consolidated", "reasoning.dimensions_consolidated_audit",
+         "the consolidated dimensions package audited exactly, marks first: "
+         "199 files with manifest/checksum defects, 21 Python files scanned, "
+         "140 exact rational certificates (5 sortie-2, 24 sortie-3, 111 "
+         "sortie-4), the two ledgers joined to their files, the frontier and "
+         "comparison tables, gate verdicts, 13 TeX files, cross-folder copies "
+         "and five refused perturbations", "derive",
+         (), "studies/DIMENSIONS_CONSOLIDATED_STUDY.md",
+         _dimensions_consolidated,
+         takes="folder, certs, ledger, tables, source, docs or shared, or nothing for the audit"),
     Tool("sortie three", "reasoning.sortie3_audit", "the third-sortie "
          "package audited exactly, marks first: 74 files and full checksums, "
          "five sortie-3 modules against nine carried files, W2 source claims, "
@@ -6833,6 +7036,29 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"fifth sortie (?:say|show|audit)", "tool sortie five"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?six contact "
      r"(?:construction|linear solve|even sector)", "tool sortie five"),
+    # 21 December 2026 (Phase 431): the consolidated dimensions package.
+    (r"(?:what is |what's |show |read |give me )?(?:the )?designed dimensions "
+     r"consolidated(?: (?:audit|package|report|study))?",
+     "tool dimensions consolidated"),
+    (r"(?:what does |what is |what's |show |read |give me )?(?:the )?"
+     r"consolidated dimensions package (?:say|show|audit)",
+     "tool dimensions consolidated"),
+    (r"(?:which|what) designed dimensions consolidated certificates "
+     r"(?:verify|pass|hold)", "tool dimensions consolidated certs"),
+    (r"(?:what is |what's )?(?:the )?best designed dimensions consolidated "
+     r"(?:bound|certificate)", "tool dimensions consolidated certs"),
+    (r"(?:what is |what's )?(?:the )?designed dimensions (?:consolidated )?"
+     r"d ?= ?4 record(?: bound)?", "tool dimensions consolidated certs"),
+    (r"(?:what are |show )?(?:the )?designed dimensions consolidated ledger "
+     r"counts", "tool dimensions consolidated ledger"),
+    (r"(?:what are |show )?(?:the )?designed dimensions consolidated "
+     r"(?:tables|gates)", "tool dimensions consolidated tables"),
+    (r"(?:what )?defects does (?:the )?designed dimensions consolidated "
+     r"(?:package )?have", "tool dimensions consolidated docs"),
+    (r"(?:what does |which files does )(?:the )?designed dimensions consolidated "
+     r"(?:package )?share", "tool dimensions consolidated shared"),
+    (r"(?:what does |what is )(?:the )?designed dimensions consolidated "
+     r"source (?:scan|report)", "tool dimensions consolidated source"),
     # 20 December 2026 (Phase 410): the fourth-sortie folder.
     (r"(?:what is |what's |show |read |give me )?(?:the )?(?:sortie four|"
      r"fourth sortie)(?: (?:audit|report|study))?", "tool sortie four"),

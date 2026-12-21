@@ -1,6 +1,10 @@
 # Whiteboard — the round in progress
 
 
+## Closed — dimensions_aristotle consolidated package exact audit (21 December 2026, Phase 431)
+
+Folder `source_material/ToDo/dimensions_aristotle/Designed-Dimensions_consolidated/` is read in `studies/DIMENSIONS_CONSOLIDATED_STUDY.md`. All 199 files (4,242,711 bytes) are classified. `MANIFEST.txt` and `CHECKSUMS.sha256` each list 198 entries: 196 match, 2 are absent (`Designed-Dimensions_Study.pdf` and a `__pycache__` `.pyc`), and 3 are extra. All 140 stored rational certificates verify exactly: 5 sortie-2, 24 sortie-3 and 111 sortie-4, with the d=4 record `0.262035` (floor `0.262034`) and every tripwire clear. The sortie-3 ledger has 76 rows (26 ok, 50 failed, collision `R_d3_m11` file `0.301443` vs best `0.271386`); the sortie-4 ledger has 183 rows (111 ok, 72 failed, all 111 match their files). The 17-row frontier table, six-row comparison table, six gates and `28.515043` smoke bound hold. The 13 TeX files have 133 labels, 303 references, 0 undefined references, 12 figures and 4 unused figures. Defects recorded: absent PDF, absent pyc, README determinism claim contradicted by 15 random sites, 9 hardcoded `/home/z` paths and 4 unused figures. All 111 sortie-4 certificates match only the nested `lattice_studies` archive, not earlier certificate folders. Six perturbations are refused. `tool dimensions consolidated` (seven topic routes), `tools dimensions-consolidated`, 8 focused tests and `intake use` put the results on the answering path. No held check ran and no Lean verification is claimed.
+
 ## Closed — rgb_study working stored results answered by topic (21 December 2026, Phase 430)
 
 **The line.** The user's check showed that the folder audit gave only a fixed summary; the logical next step is to answer specific GLM questions from the verified stored records, without running supplied code or retaking measurements.

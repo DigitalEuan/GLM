@@ -4,9 +4,9 @@
 
 **Question.** Does folder `Designed-Dimensions_consolidated/` of the supplied `dimensions_aristotle` item give the GLM exact checkable results, and do its claims hold: the 140 stored rational certificates, the sortie-3 and sortie-4 ledgers, the frontier and comparison tables, the gate verdicts, the TeX package and the package manifest?
 
-**Verdict.** Pending measurement.
+**Verdict.** The exact certificate content holds. All 140 stored rational certificates pass their exact conditions and the achieved-density tripwire: 5 sortie-2, 24 sortie-3 and 111 sortie-4 certificates. The sortie-4 ledger has 183 rows (111 certified, 72 failed) and its 111 certified rows match the 111 certificate files exactly. The sortie-3 ledger has 76 rows (26 ok, 50 failed) and reproduces the `R_d3_m11_b1.0` tag collision: the file holds `0.301443`, while the best ledger body is `0.271386`. The 17-row frontier table, six-row comparison table, six gate verdicts, the `28.515043` d=23 smoke bound and the report anchors hold. The TeX package has 13 files, 133 labels and 303 references, with 0 undefined references and 0 missing figures. The package carries defects: `Designed-Dimensions_Study.pdf` and a `__pycache__` `.pyc` are listed but absent; the README's "No RNG, no hashing, anywhere" statement is contradicted by 15 random sites; 9 hardcoded `/home/z` paths occur in 8 files; and 4 figures are not included in the TeX. The 111 sortie-4 pins use a swept contact `T_p_cert` (70 equal `floor5(8*pi*beta)`, 41 equal `T_p`), not the fixed floor5 contact of the earlier formats; every `U` is certified at `T_p_cert`. All eight marks H1-H8 and audit marks M1-M6 are met 6/6.
 
-**Deciding figure.** Pending measurement.
+**Deciding figure.** 199 files (4,242,711 bytes); 140 exact certificates; d=4 record `P_d4_m11_b1.2_tp0.95_z1.15` at `0.262035` (floor `0.262034`); sortie-3 26 ok / 50 failed; sortie-4 111 exact matches / 72 failed; 13 TeX files, 303 references, 4 unused figures; 6 perturbations refused.
 
 **Recomputed by.** `glm_universal.reasoning.dimensions_consolidated_audit.audit`
 
@@ -102,4 +102,60 @@ No Lean file is written this round. The finite claims (polynomial identities, ex
 
 ## 8. The result
 
-Pending measurement.
+All eight marks H1-H8 are met and the audit marks M1-M6 are met 6/6. The measurement is `glm_universal.reasoning.dimensions_consolidated_audit.audit`.
+
+### 8.1 The folder read, manifest and checksums (H1, M1)
+
+The folder holds **199 files, 4,242,711 bytes**: 141 JSON (140 certificates and `gate_verdicts.json`), 21 Python, 13 TeX, 12 PNG, 3 markdown, 2 CSV, 2 JSONL, one text, one BibTeX, one HTML, one `CHECKSUMS.sha256` and one `.DS_Store`.
+
+`MANIFEST.txt` has **198 entries**: **196 present and 196 matching** their full SHA-256 and byte size, **2 absent** (`Designed-Dimensions_Study.pdf` and `phantom-hunt/src/__pycache__/sortie4_pinned.cpython-312.pyc`), and **3 extra** (`.DS_Store`, `CHECKSUMS.sha256`, `MANIFEST.txt`). `CHECKSUMS.sha256` also lists 198 entries with the same 196 matches, 2 absent and 3 extra. No supplied file was edited and no `__pycache__` was made in the folder.
+
+### 8.2 Source inventory and claims (H2, M2)
+
+The **21 Python files** split into **6 top-level scripts** and **15 `phantom-hunt/src/` modules**; 5 are sortie-3 modules and `sortie4_pinned.py` is present. The AST scan finds **12 files** that import absent libraries (scipy, sympy, mpmath, matplotlib), **21 files** with float, clock or math sites, and totals: 618 float literals, 200 float calls, 77 clock calls, 28 math calls, 15 random sites, 0 hash sites and 23 write sites. **9 hardcoded `/home/z` paths** occur in **8 files**. The README's "No RNG, no hashing, anywhere" statement is contradicted by the 15 random sites; the float scout wording is also outrun by the source float sites.
+
+### 8.3 The 140 stored certificates (H3, M3)
+
+All **140 certificates verify exactly**: **5 sortie-2** (`d=1,2,3,4,8`), **24 sortie-3**, and **111 sortie-4 pinned**. Every certificate passes its format's exact conditions and every bound square clears the achieved density:
+
+* **sortie-2 (5):** Laguerre identity, `U(0)=1`, `V(0)=V0>0`, double contact, positive dual, exact bound square, nearest 40-digit decimal and odd degree;
+* **sortie-3 (24):** alternating Laguerre relation, odd degree, double roots, `T_p = floor5(8*pi*beta)`, leading-coefficient parity, bound square and stored tripwire;
+* **sortie-4 pinned (111):** alternating Laguerre relation, odd degree, `U(0)=1`, `V(0)=V0>0`, exact double contact at **`T_p_cert`**, dual double-root census equal to `nomega`, leading-coefficient parity and bound square.
+
+**Format finding.** The pre-registration assumed `T_p = floor5(8*pi*beta)` for every certificate. The 111 pinned certificates do not all use that rule: **70** have `T_p_cert = floor5(8*pi*beta)` and **41** have `T_p_cert = T_p`; every `U` is certified at `T_p_cert`, and `T_p_cert < 8*pi*beta`. The verifier checks the pinned format's actual condition and records this difference.
+
+The best certified bound per dimension is:
+
+| d | best certificate | bound (6 dp) | floor (6 dp) |
+|---|---|---|---|
+| 1 | `R_d1_m11_b1.0` | 0.539906 | 0.539905 |
+| 2 | `R_d2_m11_b1.0` | 0.363743 | 0.363743 |
+| 3 | `P_d3_m11_c0.4_b1.1_tp0.95` | 0.298533 | 0.298533 |
+| 4 | `P_d4_m11_b1.2_tp0.95_z1.15` | **0.262035** | **0.262034** |
+| 8 | `d8_cert` | 0.271338 | 0.271337 |
+| 23 | `P2_d23_b0.95_tp0.97_z1.5` | 1108.743693 | 1108.743692 |
+
+The d=4 record certificate verifies exactly and its rounded bound `0.262035` and the count `111` agree with the README. The separate gate smoke bound for d=23 is `28.515043`; it is stored in `gate_verdicts.json`, not as one of the 140 certificate files.
+
+### 8.4 The two ledgers against the files (H4, M4)
+
+* **Sortie-3 ledger:** **76 rows**, **26 ok**, **50 failed**, 70 distinct tags, 24 distinct ok tags, 24 certificate files; all 26 ok bodies verify, including **2 extra ledger bodies**; tags match; the total time is `4411/5` s. The duplicate tags are `R_d3_m11_b1.0`, `R_d3_m15_b1.0` and `R_d3_m19_b1.0` (three rows each); the known collision is reproduced: the `R_d3_m11_b1.0` file rounds to `0.301443`, while the best ledger body rounds to `0.271386`.
+* **Sortie-4 ledger:** **183 rows**, **111 ok**, **72 failed**, 183 distinct tags, 111 certificate files; all 111 certified rows match their certificate file exactly (degree, beta, `T_p`, `T_p_cert`, `V0`, `a_laguerre`, bound square, engine and tripwire); total time `2617/10` s.
+
+### 8.5 Tables, gates and anchors (H5, M4)
+
+The **17-row frontier table** matches the sortie-3 best ledger bodies on every row, including the `gate-smoke-d23-m9` row at `28.515043` (degree 9, no omega, V0 dash). The **six-row comparison table** has five `CERTIFIED` rows (d=1,2,3,4,8) whose degree, beta, rounded bound and tripwire all match the sortie-2 certificates, plus the no-cert row. All **six gate flags** (`gate0`, `gateA`-`gateE`) are true; the five `best` bodies match the sortie-2 certificates; the d=23 smoke bound rounds to `28.515043`; and all seven checked `SORTIE3_REPORT` anchors are present.
+
+### 8.6 TeX and package defects (H6, M5)
+
+The **13 TeX files** have **133 labels**, **303 references**, **0 duplicate labels**, **0 undefined references**, and **8 `\includegraphics` uses**; all included files exist. There are **12 PNG figures**, with **4 unused figures** not named or included in the TeX (`fig1_forbidden_zone.png`, `fig2_magic_margin.png`, `fig3_noise_balls.png`, `fig4_workflow.png`). The README says 55 pages; the PDF is absent, so that page count is not checked. The five recorded defects are: PDF listed but absent; `__pycache__` `.pyc` listed but absent; README no-RNG/no-hashing statement contradicted; hardcoded `/home/z` output paths; figures not included in TeX.
+
+### 8.7 Cross-folder relation (H7, M5)
+
+The **24 sortie-3 certificates** are byte-identical to the 24 certificates in `sortie3-package/`, and the **5 sortie-2 certificates** match the 5 files in `phantom-hunt-certrep/certs/` by content. The **111 sortie-4 certificates** have **no match** in the other earlier certificate folders, and all 111 match the nested archive copy under `lattice_studies/source_material/paper/consolidated/phantom-hunt/certs/sortie4/`. Relative-path comparisons also give 18 same-relative files with `Designed-Dimensions_fourth-sortie`, 55 with `sortie3-package`, 27 with `Designed-Dimensions_fifth-sortie` and 5 with `sortie6-package`; `lattice_studies` holds 198 of the 199 consolidated files by content.
+
+### 8.8 Controls and perturbations (H8, M6)
+
+Every one of the 140 verified bounds clears its dimension's exact achieved-density square, with 0 tripwire violations. Six perturbations are refused: a changed Laguerre coefficient in a sortie-4 certificate, a changed bound square, a changed `T_p_cert`, a flipped sortie-4 ledger bound, a changed frontier-table bound, and a changed README anchor. The focused test file passes 8 tests; `tool dimensions consolidated` and `tools dimensions-consolidated` answer from the exact audit with marks first.
+
+No held check ran, no supplied script was imported or run, no stored measurement was retaken and no Lean verification is claimed.
