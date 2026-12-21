@@ -1,0 +1,85 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Pre-registration written before the module exists; run
+# `python3 -m glm_universal.corpus.study_manifest --sync` after the study closes.
+# Last altered 21 December 2026 (Phase 428 pre-registration).
+
+controls: []
+deciding_figure: To be completed after measurement; marks W1-W8 are declared before the module exists.
+directives:
+- D23
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code: []
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: RGB_WORKING_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: RGB_WORKING_STUDY
+junctions: []
+last_altered: 21 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - W1
+  - W2
+  - W3
+  - W4
+  - W5
+  - W6
+  - W7
+  - W8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does the supplied `rgb_study/working/` folder give the GLM exact reusable stored evidence,
+  can its `/home/ubuntu` paths be rewired portably, and can the certificate and document/script-count
+  defects be repaired without editing supplied bytes or claiming benchmarks?
+recomputed_by: '`glm_universal.reasoning.rgb_working.audit`'
+related:
+- RGB_STUDY
+- RGB_SCRIPTS_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-folder-offers-and-what-is-taken
+  heading: 1. What the folder offers, and what is taken
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-refusals
+  heading: 6. Refusals
+- anchor: 7-what-the-glm-gains
+  heading: 7. What the GLM gains
+- anchor: 8-result-after-measurement
+  heading: 8. Result after measurement
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: RGB Study Working — 116 stored artifacts, exact stored-record audit and repaired certificate
+verdict: Pre-registration; result to be written after measurement.
+wobble_deps: []
