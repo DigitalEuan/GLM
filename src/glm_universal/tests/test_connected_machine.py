@@ -4,6 +4,10 @@
 of formula wheels (:mod:`glm_universal.engineering.union`), held to the marks
 ``studies/CONNECTED_MACHINE_STUDY.md`` declared before any of them existed.
 
+*Last altered 21 December 2026 (Phase 434): the tool module set gains
+``leech_ablation`` (``tool leech ablation``), the pre-registered leechlean
+held-out next-part diagnostic.*
+
 *Last altered 17 December 2026 (Phase 314): the tool module set gains
 ``vision_grid`` (``tool vision grid``) and ``cross_domain_atlas`` (``tool
 atlas``).*
@@ -321,6 +325,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # folder audit.
                                    "leech_engine_audit",
                                    "leech_demo_audit",
+                                   # 21 December 2026 (Phase 434): the
+                                   # pre-registered leechlean diagnostic.
+                                   "leech_ablation",
                                    # 21 December 2026 (Phase 421): the existing
                                    # tools from Phases 354 and 404-412 were
                                    # missing from this literal set, which made

@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 434: `tool leech ablation [topic]` answers
+from `reasoning/leech_ablation.py` -- the pre-registered held-out next-part
+diagnostic comparing plain text, raw 24-integer features, the current Leech
+codebook, current class words, a unique 24-bit class assignment and a random
+class control; marks B1-B8 first).
 Last altered 21 December 2026 (Phase 433: `tool leech demo [topic]` answers from
 `reasoning/leech_demo_audit.py` -- the supplied leechlean demo folder's four
 scripts, four stored outputs, sample file and stitched file, with exact
@@ -5230,6 +5235,95 @@ def _leech_demo(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figs)
 
 
+def _leech_ablation(arg: str) -> ToolResult:
+    """``tool leech ablation [diagnostic|schemes|result|refusals]``.
+
+    Runs the pre-registered held-out next-part diagnostic over the current
+    438-file Lean tree and the supplied codebook read as data only. Exact
+    counts and marks B1-B8; no held check and no stored measurement retake.
+    """
+    from ..reasoning import leech_ablation as la
+    r = la.report()
+    marks = r["marks"]
+    want = arg.strip().lower()
+    allowed = {"", "diagnostic", "schemes", "result", "refusals"}
+    if want not in allowed:
+        return ToolResult(
+            False, f"leech ablation: refused; '{arg.strip()}' is not one of "
+                   "diagnostic, schemes, result or refusals")
+    head = f"leech ablation: marks {marks['met_count']}/{marks['count']} met"
+    sp, tr, ct = r["split"], r["training"], r["context"]
+    ev = r["evaluation"]
+    schemes = ev["schemes"]
+    topic = want or "diagnostic"
+    if topic == "schemes":
+        text = (
+            f"{head}; six representations on the same {ev['total']} held-out "
+            "transitions: plain_text exact current-part bigram; raw_features "
+            "24 integer role+landmark channels from training files only; "
+            "current_codebook supplied 24-integer Leech addresses; "
+            "current_class 24-bit class words by Hamming; unique_class "
+            "injective repair of the current class words; random_class the "
+            "same unique words permuted by a fixed seed. The five "
+            f"representation schemes use K={ct['K']} nearest other context "
+            "parts by their own distance and pool training continuations")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "schemes": len(la.SCHEMES), "total": ev["total"]}
+    elif topic == "result":
+        parts = []
+        for name in la.SCHEMES:
+            row = schemes[name]
+            parts.append(f"{name} {row['hits']}/{row['total']} "
+                         f"({row['percent_1dp']}%)")
+        text = f"{head}; result: " + "; ".join(parts)
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "total": ev["total"],
+                "hits": dict(ev["hits"]),
+                "best": ev["differences"]["best"]}
+    elif topic == "refusals":
+        hy, st, ref = r["hygiene"], r["self_static"], r["refusals"]
+        text = (
+            f"{head}; refusals: supplied codebook unchanged "
+            f"{hy['codebook_unchanged']}, Lean digest unchanged "
+            f"{hy['source_files_unchanged']}, no supplied cache "
+            f"{hy['no_cache']}, item unchanged {hy['item_unchanged']}; three "
+            f"perturbations refused {r['perturbations']['all_refused']}; "
+            f"held checks run {ref['held_checks_run']}; Lean verified "
+            f"{ref['lean_verified']}; stored measurement retaken "
+            f"{not ref['stored_measurement_not_retaken']}; stored move "
+            f"models read {not ref['stored_move_models_not_read']}; module "
+            f"float sites {st['float_sites']}, certain float divisions "
+            f"{st['certain_float_divisions']}")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "perturbations refused": r["perturbations"]["all_refused"],
+                "item unchanged": hy["item_unchanged"],
+                "held checks run": ref["held_checks_run"],
+                "Lean verified": ref["lean_verified"]}
+    else:
+        ca, fe = r["class_assignments"], r["features"]
+        text = (
+            f"{head}; split {sp['train_count']} train / {sp['test_count']} "
+            f"test files (disjoint {sp['disjoint']}, complete "
+            f"{sp['complete']}); {tr['transitions']} training transitions; "
+            f"context top {ct['size']} parts, K={ct['K']}; raw {fe['dimensions']} "
+            f"integer channels ({len(fe['roles'])} roles + "
+            f"{len(fe['landmarks'])} landmarks), training files only; "
+            f"codebook {r['codebook']['parts']} distinct addresses; current "
+            f"classes {ca['occupied_classes']} occupied, unique "
+            f"{ca['unique_distinct']} words, {ca['changed_from_current']} "
+            f"repaired, {ca['context_words_changed']} in the context set; "
+            f"result: {r['verdict']}; no application gain is claimed")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "split train": sp["train_count"],
+                "split test": sp["test_count"],
+                "total": ev["total"],
+                "plain text hits": ev["hits"]["plain_text"],
+                "best": ev["differences"]["best"],
+                "perturbations refused": r["perturbations"]["all_refused"],
+                "application gain claimed": r["application_gain_claimed"]}
+    return ToolResult(marks["met_count"] == marks["count"], text, figs)
+
+
 def _dimensions_consolidated(arg: str) -> ToolResult:
     """``tool dimensions consolidated [folder|certs|ledger|tables|source|docs|shared]``.
 
@@ -6882,6 +6976,14 @@ TOOLS: Tuple[Tool, ...] = (
          "and five refused perturbations", "derive",
          (), "studies/DIMENSIONS_SORTIE4_STUDY.md", _sortie_four,
          takes="core, certs, ledger, golay or manifest, or nothing for the audit"),
+    Tool("leech ablation", "reasoning.leech_ablation",
+         "the pre-registered held-out next-part diagnostic, marks first: "
+         "plain text, 24 integer features, current Leech codebook, current "
+         "class words, unique 24-bit class assignment and random-class control "
+         "on the current 438-file tree; exact counts, three perturbations and "
+         "no stored measurement retake", "derive", (),
+         "studies/LEECH_ABLATION_STUDY.md", _leech_ablation,
+         takes="diagnostic, schemes, result or refusals, or nothing for the audit"),
     Tool("leech demo", "reasoning.leech_demo_audit",
          "the supplied leechlean demo folder audited exactly, marks first: "
          "10 files (4 Python, 4 stored outputs, 2 Lean), sample file equal to "
@@ -7405,6 +7507,17 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"fifth sortie (?:say|show|audit)", "tool sortie five"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?six contact "
      r"(?:construction|linear solve|even sector)", "tool sortie five"),
+    # 21 December 2026 (Phase 434): the pre-registered leechlean diagnostic.
+    (r"(?:what (?:is|does) |what's |show |read |give me )?(?:the )?leechlean "
+     r"(?:diagnostic|ablation)(?: (?:audit|report|study))?",
+     "tool leech ablation"),
+    (r"(?:what does |what is |show )?(?:the )?leechlean "
+     r"(?:diagnostic|ablation) (?:compare|schemes?)",
+     "tool leech ablation schemes"),
+    (r"(?:what is |what's |show )?(?:the )?leechlean (?:diagnostic|ablation) "
+     r"results?", "tool leech ablation result"),
+    (r"(?:what does |what is |show )?(?:the )?leechlean "
+     r"(?:diagnostic|ablation) refuse", "tool leech ablation refusals"),
     # 21 December 2026 (Phase 433): the supplied leechlean demo folder.
     (r"(?:show |what is )?(?:the )?leechlean demo folder",
      "tool leech demo folder"),

@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 434: ``tools leech-ablation [topic]``
+ answers the pre-registered held-out next-part diagnostic with exact counts,
+ marks B1-B8 first, in text and JSON).
+
 *Last altered 21 December 2026 (Phase 433: ``tools leech-demo [topic]``
  answers the supplied leechlean demo audit with exact re-derivations, refused
  random/sampled/model figures and marks first, in text and JSON).
@@ -6273,6 +6277,74 @@ def _leech_demo(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _leech_ablation(args) -> int:
+    """The pre-registered leechlean diagnostic, marks first."""
+    from .reasoning import leech_ablation as la
+    report = la.report()
+    marks = report["marks"]
+    want = (getattr(args, "what", "") or "").strip().lower()
+    allowed = {"", "diagnostic", "schemes", "result", "refusals"}
+    if want not in allowed:
+        print(f"leech ablation: refused; '{args.what}' is not one of "
+              "diagnostic, schemes, result or refusals")
+        return 1
+    if args.json:
+        payload = report
+        if want == "result":
+            payload = {"marks": marks, "evaluation": report["evaluation"],
+                       "verdict": report["verdict"]}
+        elif want == "schemes":
+            payload = {"marks": marks, "schemes": [
+                {"name": n, **report["evaluation"]["schemes"][n]}
+                for n in la.SCHEMES]}
+        elif want == "refusals":
+            payload = {"marks": marks,
+                       "perturbations": report["perturbations"],
+                       "hygiene": report["hygiene"],
+                       "refusals": report["refusals"],
+                       "self_static": report["self_static"]}
+        print(json.dumps(payload, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  B1-B8  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print()
+    sp, tr, ct = report["split"], report["training"], report["context"]
+    ev = report["evaluation"]
+    if want in ("", "diagnostic"):
+        print(f"  split             {sp['train_count']} train / "
+              f"{sp['test_count']} test files; {tr['transitions']} training "
+              f"transitions; context {ct['size']}, K={ct['K']}")
+        print(f"  raw features      {report['features']['dimensions']} integer "
+              f"channels from {report['training']['train_files']} training files; "
+              f"test files used {report['features']['test_files_used']}")
+        ca = report["class_assignments"]
+        print(f"  classes           current {ca['occupied_classes']} occupied, "
+              f"unique {ca['unique_distinct']} words, "
+              f"{ca['changed_from_current']} repaired; random same multiset "
+              f"{ca['random_same_multiset']}")
+    if want in ("", "result"):
+        for name in la.SCHEMES:
+            row = ev["schemes"][name]
+            print(f"  {name:16}  {row['hits']}/{row['total']} "
+                  f"({row['percent_1dp']}%)")
+        print(f"  verdict           {report['verdict']}")
+    if want in ("", "schemes"):
+        print("  schemes           plain text exact bigram; raw features 24 "
+              "integer channels; current codebook 24 Leech coordinates; "
+              "current class, unique class and random class by Hamming")
+    if want in ("", "refusals"):
+        hy, ref = report["hygiene"], report["refusals"]
+        print(f"  controls          item unchanged {hy['item_unchanged']}; "
+              f"perturbations all refused "
+              f"{report['perturbations']['all_refused']}; held checks run "
+              f"{ref['held_checks_run']}; Lean verified "
+              f"{ref['lean_verified']}; application gain claimed "
+              f"{report['application_gain_claimed']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _dimensions_consolidated(args) -> int:
     """The consolidated dimensions package audited exactly, marks first."""
     from .reasoning import dimensions_consolidated_audit as da
@@ -10689,6 +10761,17 @@ def _parser() -> argparse.ArgumentParser:
                               "correction or refusals")
     le_line.add_argument("--json", action="store_true")
     le_line.set_defaults(handler=_leech_engine)
+
+    la_line = sub.add_parser(
+        "leech-ablation",
+        help="the pre-registered leechlean held-out next-part diagnostic: "
+             "plain text, 24 integer features, current Leech codebook, "
+             "current class words, unique 24-bit class assignment and "
+             "random-class control, with exact counts and marks B1-B8")
+    la_line.add_argument("what", nargs="?", default="",
+                         help="diagnostic, schemes, result or refusals")
+    la_line.add_argument("--json", action="store_true")
+    la_line.set_defaults(handler=_leech_ablation)
 
     ld_line = sub.add_parser(
         "leech-demo",

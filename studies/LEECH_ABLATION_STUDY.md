@@ -4,9 +4,9 @@
 
 **Question.** On a held-out split of the current tree's Lean files, how do plain text, raw 24-integer features, the current Leech codebook, the current 24-bit class words, and a unique 24-bit class assignment compare at next-part prediction, and does a random permutation of the class words fall away?
 
-**Verdict.** To be measured under marks B1-B8.
+**Verdict.** Plain text has the most hits: 93,743 of 228,075 held-out transitions (41.1 %). Raw 24-integer features reach 77,656 (34.0 %), the current Leech codebook 77,147 (33.8 %), current class words 71,392 (31.3 %), the unique class assignment 71,392 (31.3 %), and the random-class control 74,869 (32.8 %). The codebook sits 509 hits behind the raw features and 16,596 behind plain text. Class collisions are minor: the unique repair changes 602 of 39,992 parts (7 in the context set) and no hit count. The random permutation has 3,477 more hits than the current class words. All eight marks B1-B8 are met; no application gain is claimed.
 
-**Deciding figure.** To be measured under marks B1-B8.
+**Deciding figure.** 8/8 marks B1-B8 met; 438 files (73 held-out, 365 train); 1,273,250 training transitions; 228,075 evaluated held-out transitions; 1,024 context parts; plain text 93,743 (41.1 %), raw features 77,656 (34.0 %), current codebook 77,147 (33.8 %), current class 71,392 (31.3 %), unique class 71,392 (31.3 %), random class 74,869 (32.8 %).
 
 **Recomputed by.** `glm_universal.reasoning.leech_ablation.report`
 
@@ -122,6 +122,26 @@ No Lean file is created or changed this round. The diagnostic is finite integer 
 
 ## 8. The result
 
-To be measured. B1-B8 are declared before the module exists.
+**Measured 21 December 2026 (Phase 434).** **B1, B2, B3, B4, B5, B6, B7 and B8 met.** All eight marks are met 8/8. The supplied item and the Lean tree are unchanged; no held check ran, no stored measurement was retaken and no Lean verification is claimed.
 
-*Last altered 21 December 2026 (Phase 434 pre-registration: exact protocol and marks B1-B8 declared before code).*
+* **Corpus and split (B1).** The current Lean tree has 438 `.lean` files; every one lexes back to its exact text (365 of 365 training files and 73 of 73 test files). The declared SHA-256 path rule gives 365 training files and 73 test files, disjoint and complete. The training files hold 1,273,250 held-codebook token transitions. The supplied codebook bytes, the Lean tree digest and the supplied item's cache status are unchanged before and after; the codebook digest is `e1a3ad26b91a9d43b8e42b6ba0091048cc17c80edd5904183e4aa129bfe833b0`.
+* **Raw features (B2).** The context vocabulary is the top 1,024 token parts by training outgoing transition count. Every one has a 24-integer vector: 8 role coordinates and 16 landmark co-occurrence coordinates with window 40. The training files supply 720,077 structural tokens; the top landmarks begin `sym:,` (51,612), `sym:(` (50,534) and `sym:)` (50,534). All vectors are 24 integers, and no test file is read to build them.
+* **Codebook and classes (B3).** The codebook has 39,992 parts, 39,992 distinct Leech addresses, every address in `leech2.in_leech`, and every energy equals `norm2 // 8`. The current class words occupy 39,390 classes with occupancy `{1:38801, 2:577, 3:11, 4:1}`. The unique assignment has 39,992 distinct 24-bit words, keeps the first part key of each current class, and changes 602 parts from the current words (7 of them in the 1,024-part context set). To keep every first owner's word, all current class words are reserved before a colliding part takes a word outside the current occupied set; only 7 repaired words touch the context vocabulary, and none changes a prediction. The random control has the same word multiset and differs from the unique assignment.
+* **Prediction (B4, B5).** On the same 228,075 held-out transitions the exact top-1 results are:
+
+| scheme | hits | total | exact hit rate | 1dp |
+|---|---:|---:|---:|---:|
+| `plain_text` | 93,743 | 228,075 | `93743/228075` | 41.1 % |
+| `raw_features` | 77,656 | 228,075 | `77656/228075` | 34.0 % |
+| `current_codebook` | 77,147 | 228,075 | `77147/228075` | 33.8 % |
+| `current_class` | 71,392 | 228,075 | `71392/228075` | 31.3 % |
+| `unique_class` | 71,392 | 228,075 | `71392/228075` | 31.3 % |
+| `random_class` | 74,869 | 228,075 | `74869/228075` | 32.8 % |
+
+  The exact differences are: raw features minus plain text `-16087`; current codebook minus plain text `-16596`; current class minus plain text `-22351`; unique class minus plain text `-22351`; random class minus plain text `-18874`; unique class minus current class `0`; random class minus unique class `+3477`. Plain text has the most hits. The current codebook has 509 fewer hits than the raw features and 5,755 more than the current class words. The unique repair changes no hits here, though it changes 7 context words. The random-class control has 3,477 more hits than the current class words; therefore this Hamming class geometry does not carry the current class placement, and the random control is not the floor on this task. The only claim made is the measured comparison above.
+* **Controls, refusals and exactness (B6, B7).** The three declared perturbations are refused: a changed transition count, a duplicate unique class word, and a random control that equals the unique assignment. The stored old-corpus move models are not read, no stored measurement is retaken, no held check runs and no Lean verification is claimed. The new module has 0 float sites, 0 certain float divisions, no supplied import and no NumPy, SciPy, random, statistics or decimal import. The supplied files are unchanged and no cache exists under the supplied item.
+* **Answering path and tests (B8).** `tool leech ablation [topic]` has the topics `diagnostic`, `schemes`, `result` and `refusals`, with four English routes; `tools leech-ablation [what] --json` answers in text and JSON; 8 focused tests in `tests/test_leech_ablation.py` pass. The result answers the user's diagnostic question without claiming an application or speed gain.
+
+**What this says about the next step.** On this held-out next-part task, plain text is the strongest of the six. The current codebook is close to the raw 24-integer features (509 hits behind) and well ahead of the current class words. The class layer is not carrying more predictive signal than a random permutation of its words on this test, and making the class words unique does not change the result because the collisions are few and none of the 7 context repairs changes a prediction. A next attempt should not treat the current class words as a useful semantic space; it should test deliberate class placement on a task that uses the algebra (XOR, pairing, batch comparison), not assume that uniqueness alone helps.
+
+*Last altered 21 December 2026 (Phase 434: §8 result and Tier 0 completed; marks B1-B8 met).*

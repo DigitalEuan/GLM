@@ -4709,6 +4709,7 @@ items:
   - LEECHLEAN_STUDY
   - LEECH_ENGINE_STUDY
   - LEECH_DEMO_STUDY
+  - LEECH_ABLATION_STUDY
   tests:
   - tests/test_leech_lean.py
   test_results:
@@ -4818,6 +4819,7 @@ items:
     claimed. New module 0 float sites and 0 certain float divisions; `tool leech engine` with seven
     topics and routes, `tools leech-engine`, 8 focused tests; folder leechlean/ moves from named to
     taken; item stays at lean_written.'
+  - '21 December 2026 (Phase 434): `LEECH_ABLATION_STUDY.md` measures the pre-registered held-out next-part diagnostic on the current 438-file tree (365 train, 73 test; 1,273,250 training transitions; 228,075 evaluated held-out transitions; 1,024 context parts); marks B1-B8 met 8/8. Plain text 93,743/228,075 (41.1 %), raw 24-integer features 77,656 (34.0 %), current Leech codebook 77,147 (33.8 %), current class words 71,392 (31.3 %), unique 24-bit class assignment 71,392 (31.3 %), random-class control 74,869 (32.8 %); unique repair changes 602 words (7 in context) and no hit count; random beats current class by 3,477; three perturbations refused; new module 0 float sites; supplied files unchanged, no held check ran, no stored measurement was retaken and no Lean verification is claimed; tool leech ablation, tools leech-ablation and 8 focused tests.'
   - '21 December 2026 (Phase 433): `LEECH_DEMO_STUDY.md` §8 reads folder `demo/` in full (10 files:
     4 Python, 4 text, 2 Lean; 36,459 bytes; SHA-256 cdea94f45eb64850f509eeaf12e820931550f4382d974db43cfdbc20a9042c24);
     all four Python files parse (442 lines; 3 float literals, 3 float calls, 5 random calls, 1 write

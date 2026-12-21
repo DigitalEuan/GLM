@@ -62,6 +62,7 @@ question: Does the supplied item `leechlean` help the GLM as it offers, once its
   claims are proved in Lean and its help is measured?
 recomputed_by: '`glm_universal.lean_check.check_tree`'
 related:
+- LEECH_ABLATION_STUDY
 - LEECH_BRIDGE_STUDY
 - LEECH_DEMO_STUDY
 - LEECH_ENGINE_STUDY
