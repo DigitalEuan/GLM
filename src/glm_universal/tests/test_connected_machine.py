@@ -312,6 +312,12 @@ class TestTheToolbox(unittest.TestCase):
                                    # 21 December 2026 (Phase 428): the supplied
                                    # rgb_study working folder audit.
                                    "rgb_working",
+                                   # 21 December 2026 (Phase 431): the supplied
+                                   # consolidated dimensions folder audit.
+                                   "dimensions_consolidated_audit",
+                                   # 21 December 2026 (Phase 432): the supplied
+                                   # leechlean engine folder audit.
+                                   "leech_engine_audit",
                                    # 21 December 2026 (Phase 421): the existing
                                    # tools from Phases 354 and 404-412 were
                                    # missing from this literal set, which made

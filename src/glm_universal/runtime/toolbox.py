@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 432: `tool leech engine [topic]` answers from
+`reasoning/leech_engine_audit.py` -- the supplied 14-file leechlean Python
+engine, its stored codebook, cosets, experiments, graph, correction records,
+exact refusals and perturbations; marks M1-M6 first, with the two pre-registered
+clauses H5 and H6 recorded as missed on the actual stored records).
 Last altered 21 December 2026 (Phase 431: `tool dimensions consolidated [what]`
 answers from `reasoning/dimensions_consolidated_audit.py` -- the 199-file
 package with 140 exact certificates, two ledgers, tables, TeX source and
@@ -4879,6 +4884,173 @@ def _sortie_five(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figures)
 
 
+def _leech_engine(arg: str) -> ToolResult:
+    """``tool leech engine [engine|codebook|cosets|experiments|graph|correction|refusals]``.
+
+    Reads the supplied ``leechlean/leechlean/`` folder and its stored data
+    read-only: 14 Python files, the 39,992-part codebook, coset counts, exact
+    experiment arithmetic, the file graph and shared joins, correction record
+    identities, refusals and perturbations. About 4 s.
+    """
+    from ..reasoning import leech_engine_audit as le
+    r = le.audit()
+    marks = r["marks"]
+    sm = r["study_marks"]
+    want = arg.strip().lower()
+    allowed = {"", "engine", "codebook", "cosets", "experiments", "graph",
+               "correction", "refusals"}
+    if want not in allowed:
+        return ToolResult(
+            False, f"leech engine: refused; '{arg.strip()}' is not one of "
+                   "engine, codebook, cosets, experiments, graph, correction "
+                   "or refusals")
+    head = (f"leech engine: marks {marks['met_count']}/{marks['count']} met; "
+            f"study H {sm['met_count']}/{sm['count']} met "
+            f"(pre-registered H5 and H6 missed on the stored records)")
+    topic = want or "engine"
+    f = r["folder"]
+    src = r["source"]
+    t = src["totals"]
+    cb = r["codebook"]
+    co = r["coset"]
+    ex = r["experiments"]
+    codec, dyn, lib = ex["codec"], ex["dynamics"], ex["library"]
+    st = lib["stitch"]
+    smp = ex["sample"]
+    gr = r["graph"]
+    sub, eg, sh = gr["file_subgraph"], gr["exp_graph"], gr["shared_joins"]
+    corr = r["correction"]
+    ci = corr["internal"]
+    pert = r["perturbations"]
+    ref = r["refusals"]
+    refused_claims = [k for k, v in ref.items()
+                      if k not in ("held_checks_run", "lean_verified") and v]
+    if topic == "codebook":
+        top = ", ".join(f"{x['part']}={x['count']}"
+                        for x in cb["top5"])
+        text = (
+            f"{head}; codebook: {cb['check']['entries']} entries, "
+            f"{cb['check']['distinct_addresses']} distinct Leech addresses, "
+            f"all energies exact, {cb['check']['granularity_counts']}, "
+            f"token total {cb['token_count_total']}, {cb['check']['displaced']} "
+            f"displaced; top five {top}; top 50, coverage "
+            f"{cb['coverage_calc']}, 16 landmarks and shell histogram match "
+            f"the summary; stored float fields refused")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "codebook entries": cb["check"]["entries"],
+                "distinct addresses": cb["check"]["distinct_addresses"],
+                "token total": cb["token_count_total"],
+                "displaced": cb["check"]["displaced"]}
+    elif topic == "cosets":
+        pair = co["min_distance_pair"]
+        text = (
+            f"{head}; cosets: {co['occupied_classes']} occupied classes, "
+            f"occupancy {co['occupancy_histogram']}, class types "
+            f"{co['class_types_of_codebook']}, granularity by type matches; "
+            f"minimum squared distance exactly 32 by type-1 pair "
+            f"{pair['part_a']} / {pair['part_b']}; stored 32.00000000000001 "
+            f"is a float artefact; mean parts per class "
+            f"{co['parts_over_occupied']} = {co['parts_per_class_mean_reduced']}")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "occupied classes": co["occupied_classes"],
+                "minimum distance squared": co["min_distance2"],
+                "mean parts per class": co["parts_per_class_mean_reduced"]}
+    elif topic == "experiments":
+        text = (
+            f"{head}; codec: {codec['files']} files, "
+            f"{codec['exact_round_trips']} exact round trips, "
+            f"{codec['n_tokens']} tokens, address stream "
+            f"{codec['address_stream_bytes_int8']} bytes, ratio "
+            f"{codec['expansion_factor_exact']}; dynamics: weighted energy "
+            f"{dyn['weighted_energy']} matches stored, exact mean "
+            f"{dyn['mean_energy_per_tick']}; library: {lib['parts']} token "
+            f"parts, {lib['edges']} unique edges, {lib['contexts']} contexts, "
+            f"edge counts {lib['edge_count_total']} = tokens minus files; "
+            f"stitch: {st['ticks']} ticks, {st['join_seq_len']} joins, "
+            f"{st['new_parts']} new parts, 8 context examples match; sample: "
+            f"first {smp['ticks']} ticks match {smp['file']} tokens, addresses "
+            f"and energies")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "codec files": codec["files"],
+                "tokens": codec["n_tokens"],
+                "library edges": lib["edges"],
+                "stitch ticks": st["ticks"],
+                "sample match": smp["sample_ok"]}
+    elif topic == "graph":
+        text = (
+            f"{head}; file subgraph: {sub['nodes']} nodes, {sub['edges']} "
+            f"edges, all addresses, energies, constituents, norms and class "
+            f"types exact; exp graph: {eg['n_parts']} structural codebook "
+            f"parts and constituent census match; shared joins: "
+            f"{sh['matched']} of {sh['total']} match library core counts, "
+            f"{sh['refused']} refused because the graph counts structural "
+            f"joins and library core counts all-token tick joins")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "subgraph nodes": sub["nodes"],
+                "subgraph edges": sub["edges"],
+                "shared joins matched": sh["matched"],
+                "shared joins refused": sh["refused"]}
+    elif topic == "correction":
+        text = (
+            f"{head}; correction: {ci['conditions']} conditions, "
+            f"{ci['n_tokens']} tokens, {ci['n_files']} files; internal exact "
+            f"counts hold; each sieve sums {ci['sieve_total']} (the "
+            f"pre-registration said 2800, so H6 is recorded missed); "
+            f"{corr['stored_rate_fields_refused']} stored rate fields and the "
+            f"random sampled run are refused because the sample and seed are "
+            f"not stored")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "conditions": ci["conditions"],
+                "sieve total": ci["sieve_total"],
+                "internal identities": ci["internal_identities_ok"],
+                "sampled run refused": corr["sampled_run_refused"]}
+    elif topic == "refusals":
+        text = (
+            f"{head}; refused: {len(refused_claims)} claims including float "
+            f"embedding, Pearson correlations, KD-tree correction, random "
+            f"corruption, closure null, q-invariance, fingerprint PCA/k-means, "
+            f"quantizer means, wall clock, old 442-file snapshot, move recompute "
+            f"and correction rates; six perturbations refused "
+            f"{pert['all_refused']}; held checks run "
+            f"{ref['held_checks_run']}; Lean verified {ref['lean_verified']}")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "refused claims": len(refused_claims),
+                "perturbations refused": pert["all_refused"],
+                "held checks run": ref["held_checks_run"],
+                "Lean verified": ref["lean_verified"]}
+    else:
+        text = (
+            f"{head}; folder: {f['files']} Python files, {f['bytes']} bytes, "
+            f"digest {f['sha256'][:12]}...{f['sha256'][-4:]}, all parse, no "
+            f"cache, {t['hardcoded_home']} /home/z paths, {t['clock_calls']} "
+            f"clock calls, {t['write_calls']} write site; source not float-free: "
+            f"{t['float_literals']} float literals, {t['float_calls']} float "
+            f"calls, {t['random_calls']} random calls, {t['hash_calls']} hash "
+            f"call, {len(src['numpy_files'])} numpy files, "
+            f"{len(src['scipy_files'])} scipy files; codebook "
+            f"{cb['check']['entries']} distinct Leech addresses, token total "
+            f"{cb['token_count_total']}; cosets {co['occupied_classes']} "
+            f"occupied, minimum distance squared 32; codec "
+            f"{codec['exact_round_trips']}/{codec['files']} exact, library "
+            f"{lib['edges']} edges, stitch {st['ticks']} ticks, sample "
+            f"{smp['ticks']} ticks match; subgraph {sub['nodes']} nodes / "
+            f"{sub['edges']} edges exact; shared joins {sh['matched']} of "
+            f"{sh['total']} match ({sh['refused']} refused); correction "
+            f"{ci['conditions']} conditions exact internally, sieve total "
+            f"{ci['sieve_total']}; {len(refused_claims)} claims and six "
+            f"perturbations refused {pert['all_refused']}; no held check ran "
+            f"and no Lean verification is claimed")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "study marks met": f"{sm['met_count']}/{sm['count']}",
+                "files": f["files"], "bytes": f["bytes"],
+                "codebook entries": cb["check"]["entries"],
+                "occupied classes": co["occupied_classes"],
+                "subgraph nodes": sub["nodes"],
+                "shared joins matched": sh["matched"],
+                "perturbations refused": pert["all_refused"]}
+    return ToolResult(marks["met_count"] == marks["count"], text, figs)
+
+
 def _dimensions_consolidated(arg: str) -> ToolResult:
     """``tool dimensions consolidated [folder|certs|ledger|tables|source|docs|shared]``.
 
@@ -6531,6 +6703,15 @@ TOOLS: Tuple[Tool, ...] = (
          "and five refused perturbations", "derive",
          (), "studies/DIMENSIONS_SORTIE4_STUDY.md", _sortie_four,
          takes="core, certs, ledger, golay or manifest, or nothing for the audit"),
+    Tool("leech engine", "reasoning.leech_engine_audit",
+         "the supplied leechlean engine folder audited exactly, marks first: "
+         "14 Python files scanned (not float-free), 39,992-part codebook, "
+         "39,390 occupied cosets with minimum distance squared 32, exact "
+         "codec, energy, library and stitch arithmetic, 120-tick sample match, "
+         "137-node/415-edge file subgraph, 5 of 25 shared joins matched and 20 "
+         "refused, correction identities, refusals and six perturbations",
+         "derive", (), "studies/LEECH_ENGINE_STUDY.md", _leech_engine,
+         takes="engine, codebook, cosets, experiments, graph, correction or refusals, or nothing for the audit"),
     Tool("dimensions consolidated", "reasoning.dimensions_consolidated_audit",
          "the consolidated dimensions package audited exactly, marks first: "
          "199 files with manifest/checksum defects, 21 Python files scanned, "
@@ -7036,6 +7217,21 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"fifth sortie (?:say|show|audit)", "tool sortie five"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?six contact "
      r"(?:construction|linear solve|even sector)", "tool sortie five"),
+    # 21 December 2026 (Phase 432): the supplied leechlean engine folder.
+    (r"(?:what is |what's |show |read |give me )?(?:the )?leechlean engine"
+     r"(?: (?:audit|folder|package|report|study))?", "tool leech engine"),
+    (r"(?:show |what is )?(?:the )?leechlean engine codebook",
+     "tool leech engine codebook"),
+    (r"(?:what are |show )?(?:the )?leechlean engine coset (?:counts|count)",
+     "tool leech engine cosets"),
+    (r"(?:what are |show )?(?:the )?leechlean engine (?:stored )?"
+     r"experiments", "tool leech engine experiments"),
+    (r"(?:what does |what is |show )(?:the )?leechlean engine graph "
+     r"(?:show|say)?", "tool leech engine graph"),
+    (r"(?:what do |what does |show )(?:the )?leechlean engine correction "
+     r"records(?: show| say)?", "tool leech engine correction"),
+    (r"(?:what does |what is )(?:the )?leechlean engine refuse",
+     "tool leech engine refusals"),
     # 21 December 2026 (Phase 431): the consolidated dimensions package.
     (r"(?:what is |what's |show |read |give me )?(?:the )?designed dimensions "
      r"consolidated(?: (?:audit|package|report|study))?",

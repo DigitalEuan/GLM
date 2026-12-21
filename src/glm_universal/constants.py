@@ -571,6 +571,17 @@ SORTIE4_ITEM: str = (
 #: study shell.  Resolved through :func:`source_material_item`.
 SORTIE3_ITEM: str = "dimensions_aristotle/sortie3-package"
 
+#: The engine folder of the supplied `leechlean` item (Phase 432): the
+#: 14-file Python package behind the Leech-lattice addressing system, its
+#: codebook, coset layer, correction layer, library graph and move algebra.
+#: Resolved through :func:`source_material_item`.
+LEECH_ENGINE_ITEM: str = "leechlean/leechlean"
+
+#: The sibling stored data folder of the supplied `leechlean` item (Phase
+#: 432): the codebook, 15 stored JSON records and the NPZ library core.
+#: Resolved through :func:`source_material_item`.
+LEECH_ENGINE_DATA: str = "leechlean/data"
+
 #: The consolidated edition package of the supplied `dimensions_aristotle`
 #: item (Phase 431): 140 exact rational certificates, the sortie-3 and
 #: sortie-4 ledgers, the frontier and comparison tables, the gate verdicts,

@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 432: ``tools leech-engine [topic]``
+ answers the supplied leechlean engine audit with exact records, refusals and
+ marks first, in text and JSON).
+
 *Last altered 21 December 2026 (Phase 430: ``tools rgb-working [topic]``
  answers twelve stored-result topics with exact values from the verified
  stored JSON, in text and JSON).
@@ -6048,6 +6052,112 @@ def _sortie_five(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _leech_engine(args) -> int:
+    """The supplied leechlean engine folder audited exactly, marks first."""
+    from .reasoning import leech_engine_audit as le
+    report = le.audit()
+    marks = report["marks"]
+    sm = report["study_marks"]
+    want = getattr(args, "what", "").strip().lower()
+    allowed = {"", "engine", "codebook", "cosets", "experiments", "graph",
+               "correction", "refusals"}
+    if want not in allowed:
+        print(f"leech engine: refused; '{args.what}' is not one of engine, "
+              "codebook, cosets, experiments, graph, correction or refusals")
+        return 1
+    if args.json:
+        payload = report
+        if want in ("codebook", "cosets", "experiments", "graph",
+                    "correction"):
+            report_key = {"cosets": "coset"}.get(want, want)
+            payload = {"marks": marks, "study_marks": sm,
+                       want: report[report_key]}
+        elif want == "refusals":
+            payload = {"marks": marks, "study_marks": sm,
+                       "perturbations": report["perturbations"],
+                       "refusals": report["refusals"],
+                       "preregistration_mismatches":
+                           report["preregistration_mismatches"]}
+        elif want == "engine":
+            payload = {"marks": marks, "study_marks": sm,
+                       "folder": report["folder"],
+                       "source": report["source"]}
+        print(json.dumps(payload, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print(f"  H1-H8  {sm['met_count']}/{sm['count']} met"
+          + (f", missed: {', '.join(sm['missed'])}"
+             if sm["missed"] else ""))
+    print()
+    f, src = report["folder"], report["source"]
+    t = src["totals"]
+    if want in ("", "engine"):
+        print(f"  folder            {f['files']} files, {f['bytes']} bytes, "
+              f"digest {f['sha256'][:12]}...{f['sha256'][-4:]}, all parse "
+              f"{f['all_parse']}, no cache {f['no_cache']}")
+        print(f"  source            {src['python_files']} Python files; float "
+              f"literals {t['float_literals']}, float calls {t['float_calls']}, "
+              f"random {t['random_calls']}, hash {t['hash_calls']}, write "
+              f"{t['write_calls']}, clock {t['clock_calls']}, /home/z "
+              f"{t['hardcoded_home']}; not float-free")
+    cb = report["codebook"]
+    if want in ("", "codebook"):
+        print(f"  codebook          {cb['check']['entries']} entries, "
+              f"{cb['check']['distinct_addresses']} distinct Leech addresses, "
+              f"token total {cb['token_count_total']}, displaced "
+              f"{cb['check']['displaced']}, top 50 match "
+              f"{cb['top50_matches']}, coverage match {cb['coverage_match']}, "
+              f"landmarks match {cb['landmarks_match']}")
+    co = report["coset"]
+    if want in ("", "cosets"):
+        print(f"  cosets            {co['occupied_classes']} occupied, "
+              f"occupancy {co['occupancy_histogram']}, min distance squared "
+              f"{co['min_distance2']} (stored 32.00000000000001 refused), mean "
+              f"parts/class {co['parts_per_class_mean_reduced']}")
+    ex = report["experiments"]
+    if want in ("", "experiments"):
+        codec, dyn, lib = ex["codec"], ex["dynamics"], ex["library"]
+        st, smp = lib["stitch"], ex["sample"]
+        print(f"  experiments       codec {codec['exact_round_trips']}/"
+              f"{codec['files']} exact, {codec['n_tokens']} tokens, ratio "
+              f"{codec['expansion_factor_exact']}; energy "
+              f"{dyn['weighted_energy']}; library {lib['edges']} edges, "
+              f"{lib['contexts']} contexts; stitch {st['ticks']} ticks, "
+              f"{st['new_parts']} new parts; sample {smp['ticks']} ticks "
+              f"match {smp['file']}")
+    gr = report["graph"]
+    if want in ("", "graph"):
+        sub, eg, sh = gr["file_subgraph"], gr["exp_graph"], gr["shared_joins"]
+        print(f"  graph             subgraph {sub['nodes']} nodes / "
+              f"{sub['edges']} edges exact {sub['exact']}; exp graph "
+              f"{eg['n_parts']} parts match {eg['n_parts_matches']}, census "
+              f"match {eg['constituent_census_matches']}; shared joins "
+              f"{sh['matched']}/{sh['total']} match, {sh['refused']} refused")
+    corr = report["correction"]
+    if want in ("", "correction"):
+        ci = corr["internal"]
+        print(f"  correction        {ci['conditions']} conditions, "
+              f"{ci['n_tokens']} tokens, internal identities "
+              f"{ci['internal_identities_ok']}, sieve total "
+              f"{ci['sieve_total']} (pre-registration said 2800), "
+              f"stored rate fields refused {corr['stored_rate_fields_refused']}")
+    if want in ("", "refusals"):
+        ref = report["refusals"]
+        refused = [k for k, v in ref.items()
+                   if k not in ("held_checks_run", "lean_verified") and v]
+        print(f"  refusals          {len(refused)} claims refused; perturbations "
+              f"all refused {report['perturbations']['all_refused']}; held "
+              f"checks run {ref['held_checks_run']}; Lean verified "
+              f"{ref['lean_verified']}")
+    if want == "":
+        print("  pre-registration  H5: 5 of 25 shared joins match, 20 refused; "
+              "H6: sieve sums are 1500, not 2800")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _dimensions_consolidated(args) -> int:
     """The consolidated dimensions package audited exactly, marks first."""
     from .reasoning import dimensions_consolidated_audit as da
@@ -10453,6 +10563,17 @@ def _parser() -> argparse.ArgumentParser:
              "perturbations (about 1 s)")
     ls_line.add_argument("--json", action="store_true")
     ls_line.set_defaults(handler=_lattice_studies)
+
+    le_line = sub.add_parser(
+        "leech-engine",
+        help="the supplied leechlean engine folder audited exactly: 14 Python "
+             "files scanned, codebook, cosets, experiment arithmetic, graph, "
+             "correction identities, refusals and perturbations (about 4 s)")
+    le_line.add_argument("what", nargs="?",
+                         help="engine, codebook, cosets, experiments, graph, "
+                              "correction or refusals")
+    le_line.add_argument("--json", action="store_true")
+    le_line.set_defaults(handler=_leech_engine)
 
     dc_line = sub.add_parser(
         "dimensions-consolidated",

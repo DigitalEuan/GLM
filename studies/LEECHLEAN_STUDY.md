@@ -145,9 +145,13 @@ it at all. Neither is a reading, and the census counts both.
 | `demo/` | 10 files: 4 Python, 4 text, 2 Lean | named |
 | `docs/` | 4 Word documents | no code |
 | `figures/` | 18 PNG figures | no code |
-| `leechlean/` | 14 Python files, the engine | named |
+| `leechlean/` | 14 Python files, the engine | taken |
 
 `3_leech_bridge/` is taken on 21 December 2026 (Phase 422) in [`LEECH_BRIDGE_STUDY.md`](LEECH_BRIDGE_STUDY.md): all 17 files are classified (14 Python, 3 JSON), marks F1-F8 are met, the 39,992-part codebook equals the supplied data codebook on every key and address with every address in the tree's Leech lattice, the 442-file move corpus has 80,361 distinct moves over 1,487,183 ticks all in the lattice and matches its summary, the class map gives 63,257 class words of rank 24 with one zero-class move (8,824 occurrences) and zero homomorphism failures on all 442 sequences, the distinct type census `{0: 1, 2: 526, 3: 39992, 4: 39842}` and q-form checks hold, and the exact move statistics match the rounded demo top five and mean/median/top-50 figures; the supplied float, SVD, KD-tree, random, wall-clock and old 442-file snapshot claims are refused, and the result is reached by `tool leech bridge` and `tools leech-bridge` with 10 focused tests.
+
+`leechlean/` is taken on 21 December 2026 (Phase 432) in [`LEECH_ENGINE_STUDY.md`](LEECH_ENGINE_STUDY.md): the 14 Python files (125,648 bytes, SHA-256 `d9543bd6...93bd`) are read statically and their sibling stored data is audited exactly; audit marks M1-M6 are met 6/6 and study marks H1-H8 6/8 with two pre-registered clauses H5 and H6 missed on the stored records (5 of 25 shared joins match, 20 refused; correction sieve sums are 1,500 not 2,800); the codebook has 39,992 distinct Leech addresses, 39,390 occupied cosets with minimum squared distance 32, 442 exact codec round trips, 55,269 contexts, 1,746 stitch ticks and 120 sample ticks matching `Code.lean`; the file subgraph has 137 nodes and 415 exact edges; 12 claim families and six perturbations are refused; the engine is not float-free and no Lean verification is claimed; `tool leech engine` and `tools leech-engine` with 8 focused tests put the result on the path.
+
+*Last altered 21 December 2026 (Phase 432: folder `leechlean/` moved from `named` to `taken` in `LEECH_ENGINE_STUDY.md`).*
 
 *Last altered 21 December 2026 (Phase 422: folder `3_leech_bridge/` moved from `named` to `taken` in `LEECH_BRIDGE_STUDY.md`).*
 
