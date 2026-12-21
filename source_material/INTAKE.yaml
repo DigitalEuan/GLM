@@ -4708,6 +4708,7 @@ items:
   studies:
   - LEECHLEAN_STUDY
   - LEECH_ENGINE_STUDY
+  - LEECH_DEMO_STUDY
   tests:
   - tests/test_leech_lean.py
   test_results:
@@ -4735,16 +4736,17 @@ items:
   - RequestProject.GLM.IntakeChecks.SporadicOrderCheck
   lean_check: '9 December 2026: OK'
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "what is the leechlean engine"
+    command: .venv/bin/python src/GLM.py -q "what is the leechlean demo"
     date: 21 December 2026
-    shows: 'leech engine: marks 6/6 met; study H 6/8 met (pre-registered H5 and H6 missed on the stored
-      records)'
+    shows: 'the leechlean demo exact audit answers through tool leech demo: marks 6/6 and study G
+      8/8 met; sample 1686 tokens byte-exact, stitched 1746 ticks, 80361 directed moves, proof journey
+      216 ticks, 8 claims and six perturbations refused, no new application gain claimed'
     status: pass
-    output: 'ANSWER  leech engine: marks 6/6 met; study H 6/8 met (pre-registered H5 and H6 missed
-      on the stored records); folder: 14 Python files, 125648 bytes, digest d9543bd6f3ff...93bd, all
-      parse, no cache, 0 /home/z paths, 0 clock calls, 1 write site; source not float-free: 52 float
-      literals, 21 float calls, 24 random calls, 1 hash call, 11 numpy files, 2 scipy files; codebook
-      39992 distinct Leech address'
+    output: 'ANSWER  leech demo: marks 6/6 met; study G 8/8 met; folder: 10 files (36459 bytes, digest
+      cdea94f45eb6...2c24), 4 Python/4 text/2 Lean, all parse, no cache, 0 Python /home/z, 1 old /home/z
+      path in demo_output; sample: 1686 tokens, all in Leech, byte-exact, energy 42200; correction:
+      kw:theorem type 2, 1670/1686 = 835/843 prints 99.1%; stitching: 1746 ticks (1053 structural),
+      1741 context, 0 part-kn'
   evidence:
   - 'repaired 9 December 2026, the import the record named: `2_LEECHLEAN_STUDY/LeechLeanCodec.lean`
     line 49 imported `RequestProject.GLM.IntakeChecks.LechLeanGolay`, which is not a module of this
@@ -4816,23 +4818,41 @@ items:
     claimed. New module 0 float sites and 0 certain float divisions; `tool leech engine` with seven
     topics and routes, `tools leech-engine`, 8 focused tests; folder leechlean/ moves from named to
     taken; item stays at lean_written.'
+  - '21 December 2026 (Phase 433): `LEECH_DEMO_STUDY.md` §8 reads folder `demo/` in full (10 files:
+    4 Python, 4 text, 2 Lean; 36,459 bytes; SHA-256 cdea94f45eb64850f509eeaf12e820931550f4382d974db43cfdbc20a9042c24);
+    all four Python files parse (442 lines; 3 float literals, 3 float calls, 5 random calls, 1 write
+    site, 4 numpy imports, 4 leechlean imports; 0 Python /home/z paths; 1 old /home/z path in demo_output.txt);
+    marks M1-M6 and G1-G8 met 8/8. Sample equals current Golay/Code.lean byte-exact: 1,686 tokens,
+    all in Leech, byte-exact round trip, energy 42,200, path squared 450,896, work integral exact;
+    stitched file exact transform: 1,746 ticks (1,053 structural), 1,741 context, 0 part-known, 5
+    new, 1,736 known joins, 9 new, 4 new parts, projection byte-exact, six contexts match; directed
+    moves 80,361 over 1,487,183 ticks, top six match, mean 17509696/26787, median 592, top 50 581288/1487183,
+    class census {0:1, 2:526, 3:39992, 4:39842}; journey 216 ticks (39+177), energy means 950/39 and
+    4282/177, move mean 11344/43, net squared 368, tortuosity 3545/23; kw:theorem type 2, 1670/1686
+    = 835/843 prints 99.1%; 8 claims and six perturbations refused; no new application gain claimed;
+    tool leech demo (eight topics/routes), tools leech-demo and 8 focused tests; folder demo/ moves
+    from named to taken; item stays lean_written.'
   last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the leechlean
-    engine" -- leech engine: marks 6/6 met; study H 6/8 met (pre-registered H5 and H6 missed on the
-    stored records)'
-  next_step: 'Phase 432 (21 December 2026) took folder `leechlean/leechlean/` in `LEECH_ENGINE_STUDY.md`:
-    the 14-file Python engine is read statically (125,648 bytes, SHA-256 d9543bd6...93bd, 3,095 lines,
-    all parse, no cache, 0 /home/z paths, 0 clock calls, 1 write site) and its sibling stored records
-    are audited exactly; audit marks M1-M6 6/6 met and study marks H1-H8 6/8 met with H5 and H6 missed
-    on the stored records (5 of 25 shared joins match, 20 refused; correction sieve sums 1,500 not
-    2,800); codebook 39,992 distinct Leech addresses and 1,487,625 tokens, cosets 39,390 occupied
-    and minimum distance squared 32, codec 442 exact round trips, library 80,375 edges/55,269 contexts,
-    stitch 1,746 ticks/4 new parts, 120 sample ticks match Code.lean, file subgraph 137 nodes/415
-    edges exact; engine not float-free; 12 claim families and six perturbations refused; `tool leech
-    engine` with seven topics and English routes, `tools leech-engine` and 8 focused tests; folder
-    `leechlean/` moves from named to taken. Remaining from this item: folder `demo/` can still be
-    read without the owner build (10 files); `2_LEECHLEAN_STUDY/` needs the owner-side Lean build
-    (run `scripts/rebuild_lean.sh`, then `confirm-build leechlean`) to reach *Lean verified*. No held
-    check ran, no stored measurement was retaken and no Lean verification is claimed.'
+    demo" -- the leechlean demo exact audit answers through tool leech demo: marks 6/6 and study G
+    8/8 met; sample 1686 tokens byte-exact, stitched 1746 ticks, 80361 directed moves, proof journey
+    216 ticks, 8 claims and six perturbations refused, no new application gain claimed'
+  next_step: 'Phase 433 (21 December 2026) took folder `demo/` in `LEECH_DEMO_STUDY.md`: the 10 files
+    (4 Python, 4 stored outputs, 2 Lean; 36,459 bytes; SHA-256 cdea94f4...2c24) are read in full and
+    the finite demo claims re-derived exactly; marks M1-M6 and G1-G8 met 8/8; the sample file equals
+    the current `Golay/Code.lean` with 1,686 tokens, all on the Leech lattice, byte-exact round trip,
+    energy 42,200 and path squared 450,896; the stitched file is exactly the rename plus corollary
+    with 1,746 ticks (1,053 structural), re-derived 1,741 context-verified, 0 part-known, 5 new,
+    1,736 known joins and 9 new, four new parts and byte-exact projection; the directed move repertoire
+    has 80,361 moves over 1,487,183 ticks, top six match, and the proof journey has 216 ticks, net
+    squared 368 and tortuosity 154.1; `kw:theorem` is class type 2 and 1,670/1,686 = 835/843 prints
+    99.1%; the random shuffle, correction run, class-pairing sample, sampled query, move models,
+    corpus medians and old 442-file snapshot are refused, eight claims and six perturbations in all;
+    no new application gain is claimed; `tool leech demo` with seven topic routes, `tools leech-demo`
+    and 8 focused tests put the result on the path. Folder `demo/` moves from named to taken. Remaining
+    from this item: `2_LEECHLEAN_STUDY/` needs the owner-side Lean build (run `scripts/rebuild_lean.sh`,
+    then `confirm-build leechlean`) to reach *Lean verified*; any application gain needs a pre-registered
+    use test against the current tree and a plain-text baseline. No held check ran, no stored measurement
+    was retaken and no Lean verification is claimed.'
 - id: squares_in_squares
   path: done/squares_in_squares
   kind: code

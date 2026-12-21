@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 433: `tool leech demo [topic]` answers from
+`reasoning/leech_demo_audit.py` -- the supplied leechlean demo folder's four
+scripts, four stored outputs, sample file and stitched file, with exact
+re-derivations, refused random/sampled/model figures and six perturbations;
+marks M1-M6 and study marks G1-G8 first).
 Last altered 21 December 2026 (Phase 432: `tool leech engine [topic]` answers from
 `reasoning/leech_engine_audit.py` -- the supplied 14-file leechlean Python
 engine, its stored codebook, cosets, experiments, graph, correction records,
@@ -5051,6 +5056,180 @@ def _leech_engine(arg: str) -> ToolResult:
     return ToolResult(marks["met_count"] == marks["count"], text, figs)
 
 
+def _leech_demo(arg: str) -> ToolResult:
+    """``tool leech demo [demo|folder|sample|correction|stitching|moves|journey|refusals]``.
+
+    Reads the supplied ``leechlean/demo/`` folder and its sibling stored data
+    read-only: 10 files, the sample file, the stitched file, the move
+    repertoire, the proof journey, refusals and six perturbations. About 3 s.
+    """
+    from ..reasoning import leech_demo_audit as ld
+    r = ld.audit()
+    marks, sm = r["marks"], r["study_marks"]
+    want = arg.strip().lower()
+    allowed = {"", "demo", "folder", "sample", "correction", "stitching",
+               "moves", "journey", "refusals"}
+    if want not in allowed:
+        return ToolResult(
+            False, f"leech demo: refused; '{arg.strip()}' is not one of demo, "
+                   "folder, sample, correction, stitching, moves, journey "
+                   "or refusals")
+    head = (f"leech demo: marks {marks['met_count']}/{marks['count']} met; "
+            f"study G {sm['met_count']}/{sm['count']} met")
+    topic = want or "demo"
+    f, src = r["folder"], r["source"]
+    t = src["totals"]
+    smp, corr = r["sample"], r["correction"]
+    st, mv, jr = r["stitching"], r["moves"], r["journey"]
+    pert, ref = r["perturbations"], r["refusals"]
+    refused_claims = [k for k, v in ref.items()
+                      if k not in ("held_checks_run", "lean_verified") and v]
+    if topic == "folder":
+        text = (
+            f"{head}; folder: {f['files']} files, {f['bytes']} bytes, "
+            f"digest {f['sha256'][:12]}...{f['sha256'][-4:]}, kinds "
+            f"{f['kinds']}, all parse {f['all_parse']}, no cache "
+            f"{f['no_cache']}; {src['python_files']} Python files, "
+            f"{t['lines']} lines, {t['float_literals']} float literals, "
+            f"{t['float_calls']} float calls, {t['random_calls']} random "
+            f"calls, {t['write_calls']} write site, {src['numpy_imports']} "
+            f"numpy imports, {src['leechlean_imports']} leechlean imports, "
+            f"0 Python /home/z paths; 1 old /home/z path in demo_output.txt "
+            f"refused; not float-free; new module float sites "
+            f"{r['self_static']['float_sites']}")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "files": f["files"], "bytes": f["bytes"],
+                "old home paths": f["old_home_paths"]}
+    elif topic == "sample":
+        text = (
+            f"{head}; sample: {smp['file']} equals current {smp['tree_file']} "
+            f"{smp['tree_bytes_equal']}; {smp['tokens']} tokens, "
+            f"{smp['addresses_in_lattice']} addresses in Leech, byte-exact "
+            f"round trip {smp['roundtrip_byte_exact']}, energy "
+            f"{smp['energy_total']} lattice units ({smp['bits']} bits), path "
+            f"squared {smp['path2']}, work integral matches output "
+            f"{smp['work_matches_output']} and on lattice "
+            f"{smp['work_on_lattice']}, first six ticks match "
+            f"{smp['first6_match_output']}; shuffled control 407056 and ratio "
+            f"1.108 refused")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "sample tokens": smp["tokens"],
+                "energy": smp["energy_total"],
+                "round trip": smp["roundtrip_byte_exact"],
+                "shuffled refused": smp["shuffled_control_refused"]}
+    elif topic == "correction":
+        sc = corr["stored_correction"]
+        text = (
+            f"{head}; correction: sample ticks {corr['ticks']}, "
+            f"kw:theorem class type {corr['kw_theorem_class_type']} "
+            f"(type 2 {corr['class_type_is_2']}), 1670/1686 = "
+            f"{sc.get('fraction')} prints {sc.get('percent_1dp')}%; stored "
+            f"sieve, syndrome, detection and correction arithmetic holds; the "
+            f"random slip run with NumPy seed 7 is refused")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "class type": corr["kw_theorem_class_type"],
+                "fraction": sc.get("fraction"),
+                "random run refused": corr["random_run_refused"]}
+    elif topic == "stitching":
+        text = (
+            f"{head}; stitching: transform exact {st['transform_exact']}, "
+            f"{st['ticks']} ticks ({st['structural_ticks']} structural), "
+            f"classification context {st['tick_counts']['context_verified']}/"
+            f"part {st['tick_counts']['part_known']}/new "
+            f"{st['tick_counts']['new']} and joins known "
+            f"{st['join_counts']['known']}/new {st['join_counts']['new']}, "
+            f"status sequences match {st['tick_seq_match'] and st['join_seq_match']}; "
+            f"{len(st['new_parts'])} new parts count sum "
+            f"{st['new_parts_count_sum']}, addresses valid distinct clear "
+            f"{st['new_parts_ok']}; projection byte-exact "
+            f"{st['projection_byte_exact']}, six contexts match "
+            f"{st['context_examples_match']}; sampled query refused")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "stitch ticks": st["ticks"],
+                "new parts": len(st["new_parts"]),
+                "projection exact": st["projection_byte_exact"],
+                "query refused": st["sampled_query_refused"]}
+    elif topic == "moves":
+        text = (
+            f"{head}; moves: {mv['distinct_moves']} distinct directed moves "
+            f"over {mv['total_moves']} ticks; mean |d|^2 {mv['mean_norm2']} "
+            f"(prints {mv['mean_norm2_rounded']}), median "
+            f"{mv['median_norm2']}, top 50 share {mv['top50_share']} "
+            f"(prints {mv['top50_percent_rounded']}%); top six match "
+            f"{mv['top6_matches_output']}; {mv['distinct_move_classes']} "
+            f"class words, class census {mv['class_type_census']}; class law "
+            f"on two most common moves {mv['class_law_top2']}; random null "
+            f"954 and random pairing sample refused")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "distinct moves": mv["distinct_moves"],
+                "total moves": mv["total_moves"],
+                "top six match": mv["top6_matches_output"],
+                "class law": mv["class_law_top2"]}
+    elif topic == "journey":
+        text = (
+            f"{head}; journey: syn_eq_iff_isCodeword_symmDiff "
+            f"{jr['ticks']} ticks ({jr['statement_ticks']} statement + "
+            f"{jr['proof_ticks']} proof); energy means "
+            f"{jr['energy_statement']} -> {jr['energy_proof']} (both print "
+            f"24); move mean {jr['move_mean']} (prints "
+            f"{jr['move_mean_rounded']}); class types {jr['class_types']}; "
+            f"net squared {jr['net2']}; tortuosity {jr['tortuosity']} "
+            f"(prints {jr['tortuosity_1dp']}); first eight moves known "
+            f"{jr['first8_all_known']}; stored model accuracies and corpus "
+            f"medians refused")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "journey ticks": jr["ticks"],
+                "net squared": jr["net2"],
+                "tortuosity": jr["tortuosity_1dp"],
+                "stored models refused": jr["stored_move_models_refused"]}
+    elif topic == "refusals":
+        text = (
+            f"{head}; refused: {len(refused_claims)} claims including the "
+            f"random shuffle, correction random run, class pairing sample, "
+            f"sampled query, stored move models, corpus medians, old 442-file "
+            f"snapshot and old /home/z path; six perturbations refused "
+            f"{pert['all_refused']}; held checks run "
+            f"{ref['held_checks_run']}; Lean verified "
+            f"{ref['lean_verified']}; new application gain claimed "
+            f"{r['application_gain_claimed']}")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "refused claims": len(refused_claims),
+                "perturbations refused": pert["all_refused"],
+                "held checks run": ref["held_checks_run"],
+                "Lean verified": ref["lean_verified"]}
+    else:
+        text = (
+            f"{head}; folder: {f['files']} files "
+            f"({f['bytes']} bytes, digest {f['sha256'][:12]}..."
+            f"{f['sha256'][-4:]}), 4 Python/4 text/2 Lean, all parse, no "
+            f"cache, 0 Python /home/z, 1 old /home/z path in demo_output; "
+            f"sample: {smp['tokens']} tokens, all in Leech, byte-exact, "
+            f"energy {smp['energy_total']}; correction: kw:theorem type 2, "
+            f"1670/1686 = {corr['stored_correction'].get('fraction')} prints "
+            f"{corr['stored_correction'].get('percent_1dp')}%; stitching: "
+            f"{st['ticks']} ticks ({st['structural_ticks']} structural), "
+            f"{st['tick_counts']['context_verified']} context, "
+            f"{st['tick_counts']['part_known']} part-known, "
+            f"{st['tick_counts']['new']} new, {st['join_counts']['known']} "
+            f"known joins, {st['join_counts']['new']} new, "
+            f"{len(st['new_parts'])} new parts, projection exact; moves: "
+            f"{mv['distinct_moves']} over {mv['total_moves']}, top six match; "
+            f"journey: {jr['ticks']} ticks, net squared {jr['net2']}, "
+            f"tortuosity {jr['tortuosity_1dp']}; {len(refused_claims)} claims "
+            f"and six perturbations refused; no new application gain is "
+            f"claimed")
+        figs = {"marks met": f"{marks['met_count']}/{marks['count']}",
+                "study marks met": f"{sm['met_count']}/{sm['count']}",
+                "files": f["files"], "bytes": f["bytes"],
+                "sample tokens": smp["tokens"],
+                "stitch ticks": st["ticks"],
+                "distinct moves": mv["distinct_moves"],
+                "journey ticks": jr["ticks"],
+                "perturbations refused": pert["all_refused"],
+                "application gain claimed": r["application_gain_claimed"]}
+    return ToolResult(marks["met_count"] == marks["count"], text, figs)
+
+
 def _dimensions_consolidated(arg: str) -> ToolResult:
     """``tool dimensions consolidated [folder|certs|ledger|tables|source|docs|shared]``.
 
@@ -6703,6 +6882,15 @@ TOOLS: Tuple[Tool, ...] = (
          "and five refused perturbations", "derive",
          (), "studies/DIMENSIONS_SORTIE4_STUDY.md", _sortie_four,
          takes="core, certs, ledger, golay or manifest, or nothing for the audit"),
+    Tool("leech demo", "reasoning.leech_demo_audit",
+         "the supplied leechlean demo folder audited exactly, marks first: "
+         "10 files (4 Python, 4 stored outputs, 2 Lean), sample file equal to "
+         "Code.lean with 1,686 Leeched tokens and exact round trip, exact "
+         "stitching classification and new parts, 80,361 directed moves and "
+         "the 216-tick proof journey, refused random/sampled/model figures and "
+         "six perturbations", "derive", (), "studies/LEECH_DEMO_STUDY.md",
+         _leech_demo,
+         takes="demo, folder, sample, correction, stitching, moves, journey or refusals, or nothing for the audit"),
     Tool("leech engine", "reasoning.leech_engine_audit",
          "the supplied leechlean engine folder audited exactly, marks first: "
          "14 Python files scanned (not float-free), 39,992-part codebook, "
@@ -7217,6 +7405,23 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"fifth sortie (?:say|show|audit)", "tool sortie five"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?six contact "
      r"(?:construction|linear solve|even sector)", "tool sortie five"),
+    # 21 December 2026 (Phase 433): the supplied leechlean demo folder.
+    (r"(?:show |what is )?(?:the )?leechlean demo folder",
+     "tool leech demo folder"),
+    (r"(?:what is |what's |show |read |give me )?(?:the )?leechlean demo"
+     r"(?: (?:audit|package|report|study))?", "tool leech demo"),
+    (r"(?:show |what is )?(?:the )?leechlean demo sample",
+     "tool leech demo sample"),
+    (r"(?:what does |what is |show )(?:the )?leechlean demo correction "
+     r"(?:show|say)?", "tool leech demo correction"),
+    (r"(?:what does |what is |show )(?:the )?leechlean demo stitching "
+     r"(?:show|say)?", "tool leech demo stitching"),
+    (r"(?:what does |what is |show )(?:the )?leechlean demo moves? "
+     r"(?:show|say)?", "tool leech demo moves"),
+    (r"(?:what does |what is |show )(?:the )?leechlean demo journey "
+     r"(?:show|say)?", "tool leech demo journey"),
+    (r"(?:what does |what is )(?:the )?leechlean demo refuse",
+     "tool leech demo refusals"),
     # 21 December 2026 (Phase 432): the supplied leechlean engine folder.
     (r"(?:what is |what's |show |read |give me )?(?:the )?leechlean engine"
      r"(?: (?:audit|folder|package|report|study))?", "tool leech engine"),

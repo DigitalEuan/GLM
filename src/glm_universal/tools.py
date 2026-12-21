@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 433: ``tools leech-demo [topic]``
+ answers the supplied leechlean demo audit with exact re-derivations, refused
+ random/sampled/model figures and marks first, in text and JSON).
+
 *Last altered 21 December 2026 (Phase 432: ``tools leech-engine [topic]``
  answers the supplied leechlean engine audit with exact records, refusals and
  marks first, in text and JSON).
@@ -6158,6 +6162,117 @@ def _leech_engine(args) -> int:
     return 0 if marks["met_count"] == marks["count"] else 1
 
 
+def _leech_demo(args) -> int:
+    """The supplied leechlean demo folder audited exactly, marks first."""
+    from .reasoning import leech_demo_audit as ld
+    report = ld.audit()
+    marks = report["marks"]
+    sm = report["study_marks"]
+    want = (getattr(args, "what", "") or "").strip().lower()
+    allowed = {"", "demo", "folder", "sample", "correction", "stitching",
+               "moves", "journey", "refusals"}
+    if want not in allowed:
+        print(f"leech demo: refused; '{args.what}' is not one of demo, "
+              "folder, sample, correction, stitching, moves, journey or "
+              "refusals")
+        return 1
+    if args.json:
+        payload = report
+        if want in ("sample", "correction", "stitching", "moves",
+                    "journey"):
+            payload = {"marks": marks, "study_marks": sm,
+                       want: report[want]}
+        elif want == "folder":
+            payload = {"marks": marks, "study_marks": sm,
+                       "folder": report["folder"],
+                       "source": report["source"]}
+        elif want == "refusals":
+            payload = {"marks": marks, "study_marks": sm,
+                       "perturbations": report["perturbations"],
+                       "refusals": report["refusals"],
+                       "application_gain_claimed":
+                           report["application_gain_claimed"]}
+        print(json.dumps(payload, indent=1, sort_keys=True, default=str))
+        return 0 if marks["met_count"] == marks["count"] else 1
+    print("the marks, declared before the figures")
+    print(f"  M1-M6  {marks['met_count']}/{marks['count']} met"
+          + (f", missed: {', '.join(marks['missed'])}"
+             if marks["missed"] else ""))
+    print(f"  G1-G8  {sm['met_count']}/{sm['count']} met"
+          + (f", missed: {', '.join(sm['missed'])}"
+             if sm["missed"] else ""))
+    print()
+    f, src = report["folder"], report["source"]
+    t = src["totals"]
+    if want in ("", "demo", "folder"):
+        print(f"  folder            {f['files']} files, {f['bytes']} bytes, "
+              f"digest {f['sha256'][:12]}...{f['sha256'][-4:]}, kinds "
+              f"{f['kinds']}, all parse {f['all_parse']}, no cache "
+              f"{f['no_cache']}; {src['python_files']} Python files, "
+              f"{t['lines']} lines, float literals {t['float_literals']}, "
+              f"float calls {t['float_calls']}, random {t['random_calls']}, "
+              f"write {t['write_calls']}; 0 Python /home/z paths, 1 old "
+              f"/home/z path in demo_output.txt")
+    smp = report["sample"]
+    if want in ("", "demo", "sample"):
+        print(f"  sample            {smp['file']} equals {smp['tree_file']} "
+              f"{smp['tree_bytes_equal']}; {smp['tokens']} tokens, "
+              f"{smp['addresses_in_lattice']} addresses in Leech, round trip "
+              f"exact {smp['roundtrip_byte_exact']}, energy "
+              f"{smp['energy_total']} ({smp['bits']} bits), path squared "
+              f"{smp['path2']}, work matches {smp['work_matches_output']}, "
+              f"first six match {smp['first6_match_output']}; shuffled "
+              f"control refused")
+    corr = report["correction"]
+    if want in ("", "demo", "correction"):
+        sc = corr["stored_correction"]
+        print(f"  correction        ticks {corr['ticks']}, kw:theorem class "
+              f"type {corr['kw_theorem_class_type']}, 1670/1686 = "
+              f"{sc.get('fraction')} prints {sc.get('percent_1dp')}%; stored "
+              f"count arithmetic holds; random slip run refused")
+    st = report["stitching"]
+    if want in ("", "demo", "stitching"):
+        print(f"  stitching         transform exact {st['transform_exact']}, "
+              f"{st['ticks']} ticks ({st['structural_ticks']} structural), "
+              f"context {st['tick_counts']['context_verified']}, part "
+              f"{st['tick_counts']['part_known']}, new "
+              f"{st['tick_counts']['new']}, known joins "
+              f"{st['join_counts']['known']}, new joins "
+              f"{st['join_counts']['new']}; {len(st['new_parts'])} new parts, "
+              f"projection exact {st['projection_byte_exact']}, six contexts "
+              f"match {st['context_examples_match']}; sampled query refused")
+    mv = report["moves"]
+    if want in ("", "demo", "moves"):
+        print(f"  moves             {mv['distinct_moves']} distinct directed "
+              f"moves over {mv['total_moves']} ticks; mean "
+              f"{mv['mean_norm2']} prints {mv['mean_norm2_rounded']}, median "
+              f"{mv['median_norm2']}, top 50 share {mv['top50_share']} "
+              f"prints {mv['top50_percent_rounded']}%; top six match "
+              f"{mv['top6_matches_output']}; {mv['distinct_move_classes']} "
+              f"class words, census {mv['class_type_census']}; class law "
+              f"{mv['class_law_top2']}; random null and pairing refused")
+    jr = report["journey"]
+    if want in ("", "demo", "journey"):
+        print(f"  journey           {jr['ticks']} ticks ({jr['statement_ticks']} "
+              f"statement + {jr['proof_ticks']} proof); energy means "
+              f"{jr['energy_statement']} -> {jr['energy_proof']} both print "
+              f"24; move mean {jr['move_mean']} prints "
+              f"{jr['move_mean_rounded']}; class types "
+              f"{jr['class_types']}; net squared {jr['net2']}; tortuosity "
+              f"{jr['tortuosity_1dp']}; first eight known "
+              f"{jr['first8_all_known']}; stored models and medians refused")
+    if want in ("", "demo", "refusals"):
+        ref = report["refusals"]
+        refused = [k for k, v in ref.items()
+                   if k not in ("held_checks_run", "lean_verified") and v]
+        print(f"  refusals          {len(refused)} claims refused; perturbations "
+              f"all refused {report['perturbations']['all_refused']}; held "
+              f"checks run {ref['held_checks_run']}; Lean verified "
+              f"{ref['lean_verified']}; application gain claimed "
+              f"{report['application_gain_claimed']}")
+    return 0 if marks["met_count"] == marks["count"] else 1
+
+
 def _dimensions_consolidated(args) -> int:
     """The consolidated dimensions package audited exactly, marks first."""
     from .reasoning import dimensions_consolidated_audit as da
@@ -10574,6 +10689,18 @@ def _parser() -> argparse.ArgumentParser:
                               "correction or refusals")
     le_line.add_argument("--json", action="store_true")
     le_line.set_defaults(handler=_leech_engine)
+
+    ld_line = sub.add_parser(
+        "leech-demo",
+        help="the supplied leechlean demo folder audited exactly: 10 files, "
+             "sample encode/decode, correction arithmetic, stitching "
+             "classification, directed moves, proof journey, refusals and six "
+             "perturbations (about 3 s)")
+    ld_line.add_argument("what", nargs="?", default="",
+                         help="demo, folder, sample, correction, stitching, "
+                              "moves, journey or refusals")
+    ld_line.add_argument("--json", action="store_true")
+    ld_line.set_defaults(handler=_leech_demo)
 
     dc_line = sub.add_parser(
         "dimensions-consolidated",

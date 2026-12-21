@@ -316,8 +316,11 @@ class TestTheToolbox(unittest.TestCase):
                                    # consolidated dimensions folder audit.
                                    "dimensions_consolidated_audit",
                                    # 21 December 2026 (Phase 432): the supplied
-                                   # leechlean engine folder audit.
+                                   # leechlean engine folder audit; Phase 433
+                                   # (21 December 2026) adds the leechlean demo
+                                   # folder audit.
                                    "leech_engine_audit",
+                                   "leech_demo_audit",
                                    # 21 December 2026 (Phase 421): the existing
                                    # tools from Phases 354 and 404-412 were
                                    # missing from this literal set, which made

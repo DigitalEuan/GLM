@@ -582,6 +582,11 @@ LEECH_ENGINE_ITEM: str = "leechlean/leechlean"
 #: Resolved through :func:`source_material_item`.
 LEECH_ENGINE_DATA: str = "leechlean/data"
 
+#: The demo folder of the supplied `leechlean` item (Phase 433): four
+#: Python demo scripts, four stored output files, the sample Lean file and
+#: the stitched Lean file.  Resolved through :func:`source_material_item`.
+LEECH_DEMO_ITEM: str = "leechlean/demo"
+
 #: The consolidated edition package of the supplied `dimensions_aristotle`
 #: item (Phase 431): 140 exact rational certificates, the sortie-3 and
 #: sortie-4 ledgers, the frontier and comparison tables, the gate verdicts,
