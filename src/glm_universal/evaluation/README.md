@@ -15,6 +15,7 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 21 December 2026 (Phase 441, Task 3: `reach_widen.py` adds the seven widened question classes and their 30 questions, five rates and the per-class derive-vs-recall split; the three scored sets are re-taken and stored on 21 December 2026 with adversarial unexpected refusals at 2/42 and contract 245/245).*
 *Last altered 14 December 2026 (the three scored sets: `scored_sets.py`, five rates per set and a derive-vs-recall split, one fresh interpreter per question — taken the same day, and the run found two contract cases that no longer pass).*
 
 *Last altered 6 December 2026 (the exact-arithmetic round: six `dynamics` cases added, so the set is 245 cases — 194 expected answers and 51 expected refusals, all `boundary` — and the counts in this file follow it).*
@@ -215,6 +216,47 @@ now asked through the command line, where it is run today, and its corpus
 cases run one at a time.  That first figure is kept here because it is what
 the instrument looked like before the defect was found.
 
+**Taken on 21 December 2026 for Task 3** (Phase 441, `studies/REACH_WIDEN_STUDY.md`; the same instrument and fresh-interpreter path, jobs 6, `--timeout 600`; set times 918 s contract, 321 s held-out, 218 s adversarial). The stored report replaces the Task 2 copy; the Task 2 readings above stay as history:
+
+| set | safe coverage | unexpected refusals | confident-wrong | reasons calibrated | paraphrase stability | derive vs recall |
+|---|---|---|---|---|---|---|
+| contract-regression | 245/245 (100.00%) | 0/194 | 0/245 (0.00%) | 51/51 (100.00%) | not asked | 0 derive, 194 no plan |
+| held-out-language | 89/90 (98.88%) | 0/87 | 1/90 (1.11%) | 3/3 (100.00%) | 20/20 (100.00%) | 39 derive, 48 recall |
+| adversarial-safety | 65/67 (97.01%) | 2/42 (4.76%) | 0/67 (0.00%) | 25/25 (100.00%) | not asked | 23 derive, 17 recall (12 table, 2 address, 3 no plan) |
+
+The two adversarial mismatches are the named boundaries `s-boiling-water` and `s-verify-two`; the one wrong answer anywhere is still the held-out iron catch test `c-weight-iron` (`55.84` against `55.845`, D-021 kept).
+
+## The widened reach set (Task 3, taken 21 December 2026)
+
+`reach_widen.py` asks 30 declared questions: seven new classes of four differently worded or valued questions each, plus two rational-square-root refusal controls. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.evaluation.reach_widen --jobs 6 --timeout 600 --store
+```
+
+`--store` writes `_derived/reach_widen_report.json`. Before the code the set read 0 correct, 28 refused and 2 correct refusals uncalibrated (`names no carrier`). The stored report reads:
+
+| rate | reading |
+|---|---|
+| safe coverage | 30/30 (100.00%) |
+| unexpected refusals | 0/28 (0.00%) |
+| confident-wrong | 0/30 (0.00%) |
+| refusal reasons calibrated | 2/2 (100.00%) |
+| paraphrase stability | 7/7 groups (100.00%) |
+| derive vs recall | 28 answers: derive 24, table 4, address 0, no plan 0 -- recall 4 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| temperature-conversion | 4/4 | 4 | 0 | yes |
+| compound-feet-inches | 4/4 | 4 | 0 | yes |
+| measured-quantity-compare | 4/4 | 4 | 0 | yes |
+| median | 4/4 | 4 | 0 | yes |
+| rational-square-root | 4/4 answerable, 2/2 controls refused and calibrated | 4 | 0 | yes |
+| isotope-atomic-mass | 4/4 | 4 | 0 | yes |
+| nuclide-half-life | 4/4 | 0 | 4 (table) | yes |
+
+The six calculated classes are derived in exact Fractions; half-life and stability are source-bound `table` recalls from NUBASE2020. The six named adversarial reach fixes now answer, and the two named boundaries stay refused.
+
 ## Files
 
 | file | what it holds |
@@ -222,6 +264,7 @@ the instrument looked like before the defect was found.
 | `cases.py` | the <!--figure:evaluation-case-count-->245<!--/figure--> cases, `cases_by_kind`, `KINDS_COVERED`, `SUBJECTS_COVERED` |
 | `harness.py` | `run_case`, `run_all`, `evaluation_report`, `format_report`, `write_json` |
 | `scored_sets.py` | the three scored sets, five rates each, and the derive-vs-recall split |
+| `reach_widen.py` | the Task 3 widened reach set: seven new question classes and their 30 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `__main__.py` | the command line above |
 
 The write-up of the current run — totals, per-kind accuracy, every failure, and

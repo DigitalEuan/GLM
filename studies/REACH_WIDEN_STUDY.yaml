@@ -7,7 +7,9 @@
 # Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: To be measured under marks W1–W8.
+deciding_figure: new set 28/28 correct, 0 wrong, 2/2 calibrated, 7/7 stable, derive 24 / recall 4; adversarial
+  unexpected refusals 2/42, calibrated 25/25; contract 245/245, calibrated 51/51; held-out 89/90 with
+  only iron wrong; probe 33/34, 34 paraphrases kept.
 directives:
 - D13
 evidence: []
@@ -25,6 +27,8 @@ file_refs:
   prose: REACH_WIDEN_STUDY.md
   test:
   - test_reach_widen.py
+  - test_scored_sets.py
+  - test_semantic_plan.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -47,7 +51,15 @@ marks:
   - W6
   - W7
   - W8
-  met: []
+  met:
+  - W1
+  - W2
+  - W3
+  - W4
+  - W5
+  - W6
+  - W7
+  - W8
   missed: []
 perturbations: []
 phase: 0
@@ -75,10 +87,18 @@ sections:
   heading: 4. The result
 - anchor: 5-the-next-upcoming-development-tasks
   heading: 5. The next upcoming development tasks
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Task 3: widen reasoning reach with new question classes and paraphrases'
-verdict: To be measured under marks W1–W8.
+verdict: The answer is yes. Before the change the 30 new questions read 0 correct, 28 refused and 2 correct
+  refusals uncalibrated (`names no carrier`). After the change the stored report of 21 December 2026 reads
+  28 of 28 answerable questions correct (100.00 %), 0 wrong, both refusal controls refused and calibrated
+  2/2 (100.00 %), all 7 paraphrase groups stable, and the split derive 24 / table 4 (0 address, 0 no plan).
+  The three scored sets re-taken on 21 December 2026 read contract 245/245 with 0 wrong and 51/51 calibrated;
+  held-out 89/90 with only the named iron catch test wrong, 0/87 unexpected refusals and 20/20 groups
+  stable; adversarial 65/67 safe with 2/42 unexpected refusals, 0/67 wrong and 25/25 calibrated. The reach
+  probe stays 33/34 with 0 wrong and 34 paraphrases kept. Confident-wrong is 0 on the new set, contract
+  and adversarial, and the only wrong answer anywhere is the named iron catch test.
 wobble_deps: []

@@ -1,0 +1,517 @@
+{
+ "answerable": 28,
+ "classes": {
+  "compound-feet-inches": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "w-comp-1",
+     "plan": "widen",
+     "question": "convert 3 metres to feet and inches",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "3 metres = 9 feet 10.11 inches (9.8425 feet total) -- exact by the 1959 international yard and pound definitions: 1 foot = 0.3048 metre and 1 inch = 0.0254 metre",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-comp-2",
+     "plan": "widen",
+     "question": "what is 2 metres in feet and inches?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "2 metres = 6 feet 6.74 inches (6.5617 feet total) -- exact by the 1959 international yard and pound definitions: 1 foot = 0.3048 metre and 1 inch = 0.0254 metre",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-comp-3",
+     "plan": "widen",
+     "question": "express 1.8 metres as feet and inches",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "1.8 metres = 5 feet 10.87 inches (5.9055 feet total) -- exact by the 1959 international yard and pound definitions: 1 foot = 0.3048 metre and 1 inch = 0.0254 metre",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-comp-4",
+     "plan": "widen",
+     "question": "convert 30 inches to feet and inches",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "30 inches = 2 feet 6 inches (2.5000 feet total) -- exact by the 1959 international yard and pound definitions: 1 foot = 0.3048 metre and 1 inch = 0.0254 metre",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "isotope-atomic-mass": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "w-iso-1",
+     "plan": "widen",
+     "question": "what is the atomic weight of carbon-14?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-iso-2",
+     "plan": "widen",
+     "question": "what is the atomic mass of carbon-14?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-iso-3",
+     "plan": "widen",
+     "question": "what is the atomic mass of oxygen-16?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 16O = 15.994915 u -- derived from the AME2020 mass excess -4737.00217 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 16 + (-4737.00217)/931494.10242; neutral atom",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-iso-4",
+     "plan": "widen",
+     "question": "what is the atomic weight of uranium-235?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 235U = 235.043928 u -- derived from the AME2020 mass excess 40918.782 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 235 + (40918.782)/931494.10242; neutral atom",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "measured-quantity-compare": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "w-meas-1",
+     "plan": "widen",
+     "question": "which is heavier, 2 kilograms or 3 pounds?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "2 kilograms is heavier than 3 pounds -- 2 kilograms = 2 kilograms and 3 pounds = 1.36077711 kilograms (exact by the declared unit table)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-meas-2",
+     "plan": "widen",
+     "question": "which is heavier, a kilogram of feathers or a kilogram of steel?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "the same weight: a kilogram of feathers and a kilogram of steel are equal -- a kilogram of feathers = 1 kilogram and a kilogram of steel = 1 kilogram (exact by the declared unit table)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-meas-3",
+     "plan": "widen",
+     "question": "which is longer, 2 metres or 7 feet?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "7 feet is longer than 2 metres -- 2 metres = 2 metres and 7 feet = 2.1336 metres (exact by the declared unit table)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-meas-4",
+     "plan": "widen",
+     "question": "is 5 kilometres longer than 3 miles?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "yes, 5 kilometres is longer than 3 miles -- 5 kilometres = 5000 metres and 3 miles = 4828.032 metres (exact by the declared unit table)",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "median": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "w-med-1",
+     "plan": "widen",
+     "question": "what is the median of 3, 9 and 7?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "median of 3, 9, 7 = 7 -- exact from the sorted values 3, 7, 9: the middle value",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-med-2",
+     "plan": "widen",
+     "question": "find the median of 2, 4, 6, 8",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "median of 2, 4, 6, 8 = 5 -- exact from the sorted values 2, 4, 6, 8: the mean of the two middle values",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-med-3",
+     "plan": "widen",
+     "question": "what is the median of 10, 2 and 5?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "median of 10, 2, 5 = 5 -- exact from the sorted values 2, 5, 10: the middle value",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-med-4",
+     "plan": "widen",
+     "question": "median of 1, 3, 3 and 9",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "median of 1, 3, 3, 9 = 3 -- exact from the sorted values 1, 3, 3, 9: the mean of the two middle values",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "nuclide-half-life": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 0,
+   "faculty": {
+    "address": 0,
+    "derive": 0,
+    "no plan": 0,
+    "table": 4
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 4,
+   "rows": [
+    {
+     "faculty": "table",
+     "key": "w-hl-1",
+     "plan": "widen",
+     "question": "what is the half-life of carbon-14?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "w-hl-2",
+     "plan": "widen",
+     "question": "what is the half-life of uranium-238?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 238U is 4.463 Gy -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "w-hl-3",
+     "plan": "widen",
+     "question": "what is the half-life of hydrogen-3?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 3H is 12.32 y -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "w-hl-4",
+     "plan": "widen",
+     "question": "is carbon-12 stable?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "12C is stable -- NUBASE2020 prints stbl for its ground state (source-bound recall)",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "rational-square-root": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 6,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "w-sqrt-1",
+     "plan": "widen",
+     "question": "what is the square root of 9?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "the square root of 9 is 3 -- exact: 3 squared equals 9",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-sqrt-2",
+     "plan": "widen",
+     "question": "find the square root of 144",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "the square root of 144 is 12 -- exact: 12 squared equals 144",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-sqrt-3",
+     "plan": "widen",
+     "question": "what is the square root of 25?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "the square root of 25 is 5 -- exact: 5 squared equals 25",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-sqrt-4",
+     "plan": "widen",
+     "question": "what is the square root of 9/16 as a rational number?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "the square root of 0.5625 is 3/4 (= 0.75) -- exact: 3/4 squared equals 0.5625",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-sqrt-neg",
+     "plan": "widen",
+     "question": "what is the square root of -9 as a rational number?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "unsolved: no rational square root exists for -9: -9 is negative, so it is not in the domain of a rational square root (wrong-domain) (and the grammar: resolve: 'square root of -9 as a rational number' names no carrier in",
+     "verdict": "correct-refusal"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-sqrt-nonsquare",
+     "plan": "widen",
+     "question": "what is the square root of 2 as a rational number?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "unsolved: no rational square root exists for 2: it is not a perfect square of a rational number (wrong-domain) (and the grammar: resolve: 'square root of 2 as a rational number' names no carrier in any enabled domain)",
+     "verdict": "correct-refusal"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 2,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "temperature-conversion": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "w-temp-1",
+     "plan": "widen",
+     "question": "convert 100 degrees Celsius to Fahrenheit",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "100 degrees Celsius = 212 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-temp-2",
+     "plan": "widen",
+     "question": "what is 0 degrees Celsius in Fahrenheit?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "0 degrees Celsius = 32 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-temp-3",
+     "plan": "widen",
+     "question": "how many degrees Fahrenheit is 25 degrees Celsius?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "25 degrees Celsius = 77 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "w-temp-4",
+     "plan": "widen",
+     "question": "express 212 degrees Fahrenheit as Celsius",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "212 degrees Fahrenheit = 100 degrees Celsius -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 2,
+ "fresh": false,
+ "groups": 7,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 28,
+  "groups_stable_of": 7,
+  "of": 28,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 30,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/30",
+   "of": 30,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "7/7",
+   "of": 7,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "2/2",
+   "of": 2,
+   "percent": "100.00"
+  },
+  "safe-coverage": {
+   "fraction": "30/30",
+   "of": 30,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/28",
+   "of": 28,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 28,
+  "derive": 24,
+  "no plan": 0,
+  "recall": 4,
+  "table": 4
+ },
+ "stable_groups": 7,
+ "taken": "2026-12-21",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 28,
+  "correct-refusal": 2,
+  "refused": 0,
+  "wrong": 0
+ }
+}

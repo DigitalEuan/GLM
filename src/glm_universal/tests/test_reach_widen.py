@@ -15,7 +15,7 @@ from glm_universal.runtime import router
 from glm_universal.runtime import semantic_plan as SP
 from glm_universal.runtime.session import GeometricSession
 
-PACKAGE = Path(__file__).resolve().parents[2]
+PACKAGE = Path(__file__).resolve().parents[2] / "glm_universal"
 
 
 class TestTheDeclaredSet:
