@@ -1,0 +1,84 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 21 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: Pending measurement.
+directives:
+- D13
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - constants.py
+  - runtime/toolbox.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - reasoning/dimensions_consolidated_audit.py
+  - tests/test_dimensions_consolidated_audit.py
+  prose: DIMENSIONS_CONSOLIDATED_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DIMENSIONS_CONSOLIDATED_STUDY
+junctions: []
+last_altered: 21 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared: []
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'Does folder `Designed-Dimensions_consolidated/` of the supplied `dimensions_aristotle` item
+  give the GLM exact checkable results, and do its claims hold: the 140 stored rational certificates,
+  the sortie-3 and sortie-4 ledgers, the frontier and comparison tables, the gate verdicts, the TeX package
+  and the package manifest?'
+recomputed_by: '`glm_universal.reasoning.dimensions_consolidated_audit.audit`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-folder-offers-and-what-is-taken
+  heading: 1. What the folder offers, and what is taken
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-result
+  heading: 8. The result
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: The consolidated edition — 140 exact certificates, their ledgers, and the package defects
+verdict: Pending measurement.
+wobble_deps: []
