@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 430: ``tools rgb-working [topic]``
+ answers twelve stored-result topics with exact values from the verified
+ stored JSON, in text and JSON).
+
 *Last altered 21 December 2026 (Phase 428: ``tools rgb-working`` reads
  the supplied rgb_study working folder exactly as stored records -- 112 JSON
  artifacts, portable rewiring, repaired certificate and document repairs,
@@ -5771,8 +5775,22 @@ def _rgb_scripts(args) -> int:
 
 
 def _rgb_working(args) -> int:
-    """The supplied rgb_study working folder, marks W1-W8 first."""
+    """The supplied rgb_study working folder, marks W1-W8 first, or one topic."""
     from .reasoning import rgb_working as rw
+    topic = getattr(args, "topic", None)
+    if topic:
+        answer = rw.content_answer(topic)
+        if not answer.get("known"):
+            if args.json:
+                print(json.dumps(answer, indent=1, sort_keys=True))
+            else:
+                print("rgb working: refused; " + str(answer.get("message")))
+            return 1
+        if args.json:
+            print(json.dumps(answer, indent=1, sort_keys=True))
+        else:
+            print("rgb working: " + rw.content_text(str(answer["topic"]), answer["answer"]))
+        return 0
     report = rw.audit()
     marks = report["marks"]
     if args.json:
@@ -10263,9 +10281,13 @@ def _parser() -> argparse.ArgumentParser:
     rgb_working_line = sub.add_parser(
         "rgb-working",
         help="the supplied rgb_study working folder audited exactly as stored "
-             "records: 112 JSON artifacts, portable rewiring, repaired "
-             "certificate and document repairs, with timing/benchmark claims "
-             "refused")
+             "records, or one declared topic answered from those records: "
+             "step41, step42, step43, step44, topk, memory, adaptive, review, "
+             "steps32_40, certificate, rewire, documents; 112 JSON artifacts, "
+             "portable rewiring, repaired certificate and document repairs, "
+             "with timing/benchmark claims refused")
+    rgb_working_line.add_argument("topic", nargs="?",
+                                  help="one declared stored-result topic")
     rgb_working_line.add_argument("--json", action="store_true")
     rgb_working_line.set_defaults(handler=_rgb_working)
 

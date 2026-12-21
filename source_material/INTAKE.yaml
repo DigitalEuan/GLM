@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 20 December 2026
+last_altered: 21 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: done/GLM_IMPROVEMENT_ROADMAP.md
@@ -1065,10 +1065,10 @@ items:
       ledger (13 instances, 8 generated negatives, 10 derived obligations, 1 retired lead) and the
       capability registry (29 atomic and 12 composite primitives, 41 implemented_tested contracts)
       with the scale registry/transfer mismatch; and the derived scale route without a manual contract:
-      six declaration files settle scale, mult passes 3/3 fixed vectors, and scale(x, k) = mult(x, k)
-      holds on five exact vectors; and the sqrt mirror route: the operation contract and log-domain-sqrt
-      adapter pass 3/3 fixed vectors with 9/9 checks, its compile stage is unwired, side by side
-      with the derived scale route and the exact three-stage handoff -- with the compiler''s own boundary
+      six declaration files settle scale, mult passes 3/3 fixed vectors, and scale(x, k) = mult(x,
+      k) holds on five exact vectors; and the sqrt mirror route: the operation contract and log-domain-sqrt
+      adapter pass 3/3 fixed vectors with 9/9 checks, its compile stage is unwired, side by side with
+      the derived scale route and the exact three-stage handoff -- with the compiler''s own boundary
       (a declared proposal, not a fabricated device) carried in every answer'
     reaches: tool compile <formula>, tool compile gaps, tool compile patches, tool compile capabilities,
       tool compile refutations, tool compile scale and tool compile sqrt on the answering path, through
@@ -1079,21 +1079,20 @@ items:
     shows: 'CENT_COMPILER_STUDY §4, CENT_CERTIFICATE_GAPS_STUDY §8, CENT_UNREAD_FOLDERS_STUDY §8 and
       CENT_SCALE_ROUTE_STUDY §8: 5 of 5 formulas compiled, 4 clean and 1 partial; stages scale(gap),
       div(pass 3/3 log-domain-arithmetic), sqrt(gap); 2 unresolved boundaries; direct transfer div
-      3/3, sqrt 3/3 via log-domain-sqrt, scale refused as an unknown operation contract; d10 343
-      sections (314 mode-only, 29 changed, 73 hunks, 7 new files), reverse dry-run 339 files exit
-      0; refutation ledger ok with 13 instances, 8 generated negatives, 10 derived obligations,
-      0 authored, 1 retired lead; capability registry 29 atomic + 12 composite, 41 contracts all
-      implemented_tested, tiers 13/8/5/3; derived scale route 6 declaration files, mult 3/3 fixed
-      vectors and 9/9 checks via log-domain-arithmetic, velocity scale stage factor 2, 5/5 exact
-      scale vectors, wrong-factor control fails, positive-only mult adapter recorded, no manual
-      contract or edit; module 4/4 and study 6/6 marks met; CENT_SQRT_ROUTE_STUDY §8: sqrt contract
-      13/13 checks, target interface positive exact rational with law root = exp((1/2) * log(x)),
-      direct transfer 3/3 via log-domain-sqrt with 9/9 checks both automatic and named, adapter
-      cent_compiler/targets/glm.py:log_domain_sqrt, output certificate partial; compile velocity
-      stages scale/div/sqrt statuses gap/pass/gap, 1/3 passing, 2 unresolved boundaries; exact
-      sample energy 3/4 and mass 3/8 gives 3/2 -> 4/1 -> 2/1; handoff names scripts/rebuild_lean.sh
-      plus intake confirm-build cent_compiler_v12 and optional compiler wiring; module 8/8 and
-      study 10/10 marks met'
+      3/3, sqrt 3/3 via log-domain-sqrt, scale refused as an unknown operation contract; d10 343 sections
+      (314 mode-only, 29 changed, 73 hunks, 7 new files), reverse dry-run 339 files exit 0; refutation
+      ledger ok with 13 instances, 8 generated negatives, 10 derived obligations, 0 authored, 1 retired
+      lead; capability registry 29 atomic + 12 composite, 41 contracts all implemented_tested, tiers
+      13/8/5/3; derived scale route 6 declaration files, mult 3/3 fixed vectors and 9/9 checks via
+      log-domain-arithmetic, velocity scale stage factor 2, 5/5 exact scale vectors, wrong-factor
+      control fails, positive-only mult adapter recorded, no manual contract or edit; module 4/4 and
+      study 6/6 marks met; CENT_SQRT_ROUTE_STUDY §8: sqrt contract 13/13 checks, target interface
+      positive exact rational with law root = exp((1/2) * log(x)), direct transfer 3/3 via log-domain-sqrt
+      with 9/9 checks both automatic and named, adapter cent_compiler/targets/glm.py:log_domain_sqrt,
+      output certificate partial; compile velocity stages scale/div/sqrt statuses gap/pass/gap, 1/3
+      passing, 2 unresolved boundaries; exact sample energy 3/4 and mass 3/8 gives 3/2 -> 4/1 -> 2/1;
+      handoff names scripts/rebuild_lean.sh plus intake confirm-build cent_compiler_v12 and optional
+      compiler wiring; module 8/8 and study 10/10 marks met'
   disposition:
     decision: helps
     basis: The wheels are installed provisionally by the owner's decision and `tool derive` answers
@@ -1101,22 +1100,22 @@ items:
       and the owner's build record remain. The two certificate gaps were located on 20 December 2026
       (Phase 416, CENT_CERTIFICATE_GAPS_STUDY) -- sqrt has a passing log-domain-sqrt adapter but no
       compile stage mapping, scale has no operation contract, and both boundaries are unresolved;
-      the certificate stays partial and the owner's build record remains. Phase 417
-      (CENT_UNREAD_FOLDERS_STUDY) read the three remaining unread folders -- d10 is applied
-      and a superset, the refutation ledger is ok, and the capability registry has 29 atomic
-      and 12 composite primitives with all 41 contracts implemented_tested while the transfer
-      lookup refuses scale as an unknown operation contract; the item stays at lean_written.
-      Phase 419 (CENT_SCALE_ROUTE_STUDY) took the owner's better-solution direction that scale is
-      settled in six compiler declaration files and exact multiplication; the derived rule scale(x, k) = mult(x, k)
-      gives 5/5 exact vectors, uses the passing mult route (3/3 fixed vectors) and adds no manual
-      contract or supplied edit; the positive-only mult adapter and partial compile transfer are
-      recorded as limits; the item stays at lean_written. Phase 420 (CENT_SQRT_ROUTE_STUDY) closed
-      the sqrt mirror loop -- sqrt is settled by its operation contract and passes 3/3 fixed vectors
-      via log-domain-sqrt with 9/9 checks, while its compile stage and stage interface are unwired;
-      side by side scale is refused and derived via mult, div passes 3/3, and the exact-boundary
-      sample gives 3/2 -> 4/1 -> 2/1; the handoff names the owner Lean build and optional compiler
-      wiring; no supplied edit and no new Lean obligation, so the item stays at lean_written and
-      is parked cleanly waiting only on the owner-side Lean build and optional compiler wiring.
+      the certificate stays partial and the owner's build record remains. Phase 417 (CENT_UNREAD_FOLDERS_STUDY)
+      read the three remaining unread folders -- d10 is applied and a superset, the refutation ledger
+      is ok, and the capability registry has 29 atomic and 12 composite primitives with all 41 contracts
+      implemented_tested while the transfer lookup refuses scale as an unknown operation contract;
+      the item stays at lean_written. Phase 419 (CENT_SCALE_ROUTE_STUDY) took the owner's better-solution
+      direction that scale is settled in six compiler declaration files and exact multiplication;
+      the derived rule scale(x, k) = mult(x, k) gives 5/5 exact vectors, uses the passing mult route
+      (3/3 fixed vectors) and adds no manual contract or supplied edit; the positive-only mult adapter
+      and partial compile transfer are recorded as limits; the item stays at lean_written. Phase 420
+      (CENT_SQRT_ROUTE_STUDY) closed the sqrt mirror loop -- sqrt is settled by its operation contract
+      and passes 3/3 fixed vectors via log-domain-sqrt with 9/9 checks, while its compile stage and
+      stage interface are unwired; side by side scale is refused and derived via mult, div passes
+      3/3, and the exact-boundary sample gives 3/2 -> 4/1 -> 2/1; the handoff names the owner Lean
+      build and optional compiler wiring; no supplied edit and no new Lean obligation, so the item
+      stays at lean_written and is parked cleanly waiting only on the owner-side Lean build and optional
+      compiler wiring.
     date: 21 December 2026
   stage: lean_written
   studies:
@@ -1797,20 +1796,20 @@ items:
       six declarations refused and derived via mult, div 3/3, exact boundary sample 3/2 -> 4/1 ->
       2/1, handoff owner commands and optional compiler wiring'
     status: pass
-    output: 'ANSWER  compile sqrt: marks 8/8 met. sqrt has a settled compiler operation contract
-      (nonnegative rational to nonnegative rational or certified enclosure, reference sqrt_q(x),
-      tolerance 1/10000; registry implemented_tested), and cent transfer sqrt passes 3/3 fixed
-      vectors via log-domain-sqrt (9/9 checks, adapter cent_compiler/targets/glm.py:log_domain_sqrt,
-      output certificate partial), both with no mechanism named and with log-domain-sqrt named;
-      yet the velocity compile certificate is partial with 1/3 stages passing, the sqrt stage is
-      a gap (no declared log-domain transfer adapter for primitive ''sqrt''), the boundary 2 ->
-      3 is unresolved (no declared stage interface for sqrt), and composition is not certified.
-      Side by side, scale has 6 declaration files and a refused transfer as an unknown operation
-      contract, and is derived as scale(x, k) = mult(x, k) on 5/5 exact vectors; div passes 3/3
-      fixed vectors. The exact boundary sample energy 3/4, mass 3/8 gives 3/2 -> 4/1 -> 2/1.
-      Handoff: the owner runs scripts/rebuild_lean.sh and intake confirm-build cent_compiler_v12;
-      optional compiler wiring adds stage interfaces and maps sqrt to the existing log-domain-sqrt
-      adapter; no supplied edit or new Lean obligation is made and the item stays lean_written'
+    output: 'ANSWER  compile sqrt: marks 8/8 met. sqrt has a settled compiler operation contract (nonnegative
+      rational to nonnegative rational or certified enclosure, reference sqrt_q(x), tolerance 1/10000;
+      registry implemented_tested), and cent transfer sqrt passes 3/3 fixed vectors via log-domain-sqrt
+      (9/9 checks, adapter cent_compiler/targets/glm.py:log_domain_sqrt, output certificate partial),
+      both with no mechanism named and with log-domain-sqrt named; yet the velocity compile certificate
+      is partial with 1/3 stages passing, the sqrt stage is a gap (no declared log-domain transfer
+      adapter for primitive ''sqrt''), the boundary 2 -> 3 is unresolved (no declared stage interface
+      for sqrt), and composition is not certified. Side by side, scale has 6 declaration files and
+      a refused transfer as an unknown operation contract, and is derived as scale(x, k) = mult(x,
+      k) on 5/5 exact vectors; div passes 3/3 fixed vectors. The exact boundary sample energy 3/4,
+      mass 3/8 gives 3/2 -> 4/1 -> 2/1. Handoff: the owner runs scripts/rebuild_lean.sh and intake
+      confirm-build cent_compiler_v12; optional compiler wiring adds stage interfaces and maps sqrt
+      to the existing log-domain-sqrt adapter; no supplied edit or new Lean obligation is made and
+      the item stays lean_written'
   acceptance:
     study: CENT_WHEELS_STUDY
     criterion: A supplied formula wheel (W16–W42) is absorbed when, after rule R, it has at least
@@ -2028,20 +2027,20 @@ items:
     with 9/9 checks both automatic and named, adapter cent_compiler/targets/glm.py:log_domain_sqrt,
     output certificate partial; compile velocity stages scale/div/sqrt statuses gap/pass/gap, 1/3
     passing, sqrt stage interface null and gap reason no declared log-domain transfer adapter for
-    primitive sqrt, boundary 2 -> 3 unresolved no declared stage interface for sqrt, composition
-    not certified; side by side scale 6 declarations refused and derived scale(x, k) = mult(x, k)
-    5/5 exact, div 3/3; exact boundary sample energy 3/4 and mass 3/8 gives 3/2 -> 4/1 -> 2/1;
-    handoff names scripts/rebuild_lean.sh plus intake confirm-build cent_compiler_v12 and optional
-    compiler wiring (stage interfaces, map sqrt to log-domain-sqrt); tool compile sqrt, four English
-    routes and tools compile-sqrt answer 8/8 marks first; 12 focused tests pass; supplied item
-    unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 71094ca3ba14...); item stays lean_written
-    parked on owner Lean build and optional compiler wiring; no held check ran, no retake and no
-    Lean verification is claimed'
-  next_step: 'cent_compiler_v12 is parked cleanly waiting only on the owner-side Lean build (`scripts/rebuild_lean.sh`,
+    primitive sqrt, boundary 2 -> 3 unresolved no declared stage interface for sqrt, composition not
+    certified; side by side scale 6 declarations refused and derived scale(x, k) = mult(x, k) 5/5
+    exact, div 3/3; exact boundary sample energy 3/4 and mass 3/8 gives 3/2 -> 4/1 -> 2/1; handoff
+    names scripts/rebuild_lean.sh plus intake confirm-build cent_compiler_v12 and optional compiler
+    wiring (stage interfaces, map sqrt to log-domain-sqrt); tool compile sqrt, four English routes
+    and tools compile-sqrt answer 8/8 marks first; 12 focused tests pass; supplied item unchanged
+    (343 non-cache files, 4,824,833 bytes, SHA-256 71094ca3ba14...); item stays lean_written parked
+    on owner Lean build and optional compiler wiring; no held check ran, no retake and no Lean verification
+    is claimed'
+  next_step: cent_compiler_v12 is parked cleanly waiting only on the owner-side Lean build (`scripts/rebuild_lean.sh`,
     then `python3 -m glm_universal.intake confirm-build cent_compiler_v12`) and optional compiler-side
     wiring (stage interfaces for scale and sqrt, and mapping compile sqrt to the existing validated
     log-domain-sqrt adapter); the next task is catenary_hodge_package/01; the item stays at lean_written;
-    no held check ran and no Lean verification is claimed'
+    no held check ran and no Lean verification is claimed
 - id: conversation_experiment
   path: done/conversation_experiment
   kind: code
@@ -4783,18 +4782,34 @@ items:
     agreement between energy and count is 474685303/526258160 undisplaced against the permuted control
     88452717/174879037; marks P1-P5 met; the part address book is reached by `tool lean parts` (recorded
     in `glm_use`). The owner''s build for I2 and the full Python bridge remain open.'
-  - '21 December 2026 (Phase 422): `LEECH_BRIDGE_STUDY.md` §8 reads folder `3_leech_bridge/` in full (17 files: 14 Python, 3 JSON; 24,944,533 bytes; SHA-256 e17ca96c601c487d1c7521cdcce37319bfc08831039b241cefcc044f2b51c727); marks F1-F8 and module marks F1-F8 met in `substrate/leech_bridge.py`: the 39,992-part codebook equals `data/codebook.json` on every key and address with 39,992 distinct addresses all in the tree''s Leech lattice; the 442-file move corpus has 80,361 distinct moves over 1,487,183 ticks in 442 sequences, every vector in Leech, no missing reference and the summary matches (source tokens 1,487,625 = ticks + files, bytes 19,911,027); the tree class map gives 63,257 class words, F2 rank 24, one zero-class move (the zero vector) with 8,824 occurrences and zero homomorphism failures on all 442 sequences; the distinct type census is {0:1, 2:526, 3:39992, 4:39842} and weighted {0:8824, 2:17787, 3:800401, 4:660171} with zero q-form mismatches; exact distinct mean norm2 17509696/26787 (654), median 592, top-50 share 581288/1487183 (39%), top five counts/types/norms match the demo; all 14 supplied Python files parse, the new module has 0 float sites, and the SVD embedding, KD-tree correction, random corruption, closure null, wall-clock elapsed, old 442-file source snapshot and demo percentages are refused; tool leech bridge (three English routes) and tools leech-bridge answer with marks first; tests/test_leech_bridge.py 10 focused tests pass in 9.44 s; folder 3_leech_bridge/ moves from named to taken; item stays at lean_written, supplied bytes and stored measurements untouched, no held check ran and no Lean verification is claimed.'
+  - '21 December 2026 (Phase 422): `LEECH_BRIDGE_STUDY.md` §8 reads folder `3_leech_bridge/` in full
+    (17 files: 14 Python, 3 JSON; 24,944,533 bytes; SHA-256 e17ca96c601c487d1c7521cdcce37319bfc08831039b241cefcc044f2b51c727);
+    marks F1-F8 and module marks F1-F8 met in `substrate/leech_bridge.py`: the 39,992-part codebook
+    equals `data/codebook.json` on every key and address with 39,992 distinct addresses all in the
+    tree''s Leech lattice; the 442-file move corpus has 80,361 distinct moves over 1,487,183 ticks
+    in 442 sequences, every vector in Leech, no missing reference and the summary matches (source
+    tokens 1,487,625 = ticks + files, bytes 19,911,027); the tree class map gives 63,257 class words,
+    F2 rank 24, one zero-class move (the zero vector) with 8,824 occurrences and zero homomorphism
+    failures on all 442 sequences; the distinct type census is {0:1, 2:526, 3:39992, 4:39842} and
+    weighted {0:8824, 2:17787, 3:800401, 4:660171} with zero q-form mismatches; exact distinct mean
+    norm2 17509696/26787 (654), median 592, top-50 share 581288/1487183 (39%), top five counts/types/norms
+    match the demo; all 14 supplied Python files parse, the new module has 0 float sites, and the
+    SVD embedding, KD-tree correction, random corruption, closure null, wall-clock elapsed, old 442-file
+    source snapshot and demo percentages are refused; tool leech bridge (three English routes) and
+    tools leech-bridge answer with marks first; tests/test_leech_bridge.py 10 focused tests pass in
+    9.44 s; folder 3_leech_bridge/ moves from named to taken; item stays at lean_written, supplied
+    bytes and stored measurements untouched, no held check ran and no Lean verification is claimed.'
   last_action: '18 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what are the lean
     parts" -- the supplied leechlean part lexer and codebook answer through tool lean parts: 438 of
     438 Lean files round-trip byte-exact, 39,992 codebook parts at 39,992 distinct Leech addresses,
     29,386 of 34,366 corpus token parts held, and the permuted control loses the rank agreement (marks
     P1-P5 met)'
   next_step: 'Phase 422 (21 December 2026) took folder `3_leech_bridge/` in `LEECH_BRIDGE_STUDY.md`:
-    all 17 files classified, marks F1-F8 met, `tool leech bridge` with three English routes and
-    `tools leech-bridge` on the path, 10 tests; the exact audit reads the 39,992-part codebook as equal
-    to data/codebook.json on every key and address (all in the tree''s Leech lattice), the 442-file
-    move corpus (80,361 distinct moves, 1,487,183 ticks, summary matches), the tree class map (63,257
-    class words, rank 24, one zero-class move with 8,824 occurrences, zero homomorphism failures on all
+    all 17 files classified, marks F1-F8 met, `tool leech bridge` with three English routes and `tools
+    leech-bridge` on the path, 10 tests; the exact audit reads the 39,992-part codebook as equal to
+    data/codebook.json on every key and address (all in the tree''s Leech lattice), the 442-file move
+    corpus (80,361 distinct moves, 1,487,183 ticks, summary matches), the tree class map (63,257 class
+    words, rank 24, one zero-class move with 8,824 occurrences, zero homomorphism failures on all
     442 sequences), the distinct type census {0:1, 2:526, 3:39992, 4:39842} with zero q-form mismatches,
     and the exact move statistics (mean 17509696/26787, median 592, top-50 share 581288/1487183) behind
     the rounded demo top five; the supplied SVD embedding, KD-tree correction, random corruption,
@@ -5457,7 +5472,27 @@ items:
       nonzero codewords 12 (8 with the zero vector or equal pairs); balanced pattern (2,2,2,2,2,2):
       576 codewords of 46656 vector'
   evidence:
-  - '21 December 2026 (Phase 421): `CATENARY_FOLDER_ONE_STUDY.md` §8 reads folder `01/` in full (39 files: 21 Python, 7 JSON, 6 PNG, 2 Markdown, 3 .DS_Store; 1,221,823 bytes; SHA-256 7a29440f90b5aca0e96699d178a624b46552d2cab330f94286759e70095c97a5); marks F1-F8 and module marks F1-F8 met in `substrate/catenary_folder_one.py`: tree ladder enumerators [4,2,2] {0:1,2:2,4:1}, [8,4,4] {0:1,4:14,8:1}, ternary [12,6,6] {0:1,6:264,9:440,12:24} (min 6, matrix matches supplied B12), truncated [14,7,2] {0:1,2:12,3:20,4:26,5:40,6:20,7:4,8:5} (min 2, not [14,7,4]), Golay [24,12,8] {0:1,8:759,12:2576,16:759,24:1}; exact binary AND closures 16/16 = 1, 88/256 = 11/32, tree-frame 5248/16384 = 41/128, Golay 115648/16777216 = 1807/262144; ternary GF(3) additive closure 1 on 531441 pairs against wrong-field bitwise XOR 3769/531441 and AND 401/6561 (stored 0.004 / 0.054 named as samples); Gray map bijection and Lee-Hamming isometry 16/16; 117 unique block-sum projections summing to 4096; stored Z4 0.4x closure FAIL and zero NRCI trace; all 4096 codewords have zero syndrome (4095 nonzero), H G^T = 0 mod 2, octad intersections {0,2,4,8}; capstone axis rows 4/4/5, 5 Rosetta entries, 80 cells and d^2=0 flags true; module-2 identity counts 262144/128/262016 match the tree identity census while tree MOG alignment gives 2048/260096, tree ghost mean 436/127 against random 484837/130048 and uniform octads; n_c=13 is the d/n midpoint (beta_and 6, stored beta_proj 13), stored dispersion R^2 0.000103645... and 0.000352812... are FAIL samples, BSC 0.15 stored sample, Leech 28936 of 196560 points with top3_isotropic false against a verdict saying isotropic, ternary histogram matches tree and first-12 binary histogram is binomial; tool catenary folder one (three English routes) and tools catenary-folder-one answer with marks first; tests/test_catenary_folder_one.py 11 focused tests pass in 19.99 s; folder 01/ moves from named to taken; item stays at tested, supplied bytes and stored measurements untouched, no held check ran and no Lean verification is claimed.'
+  - '21 December 2026 (Phase 421): `CATENARY_FOLDER_ONE_STUDY.md` §8 reads folder `01/` in full (39
+    files: 21 Python, 7 JSON, 6 PNG, 2 Markdown, 3 .DS_Store; 1,221,823 bytes; SHA-256 7a29440f90b5aca0e96699d178a624b46552d2cab330f94286759e70095c97a5);
+    marks F1-F8 and module marks F1-F8 met in `substrate/catenary_folder_one.py`: tree ladder enumerators
+    [4,2,2] {0:1,2:2,4:1}, [8,4,4] {0:1,4:14,8:1}, ternary [12,6,6] {0:1,6:264,9:440,12:24} (min 6,
+    matrix matches supplied B12), truncated [14,7,2] {0:1,2:12,3:20,4:26,5:40,6:20,7:4,8:5} (min 2,
+    not [14,7,4]), Golay [24,12,8] {0:1,8:759,12:2576,16:759,24:1}; exact binary AND closures 16/16
+    = 1, 88/256 = 11/32, tree-frame 5248/16384 = 41/128, Golay 115648/16777216 = 1807/262144; ternary
+    GF(3) additive closure 1 on 531441 pairs against wrong-field bitwise XOR 3769/531441 and AND 401/6561
+    (stored 0.004 / 0.054 named as samples); Gray map bijection and Lee-Hamming isometry 16/16; 117
+    unique block-sum projections summing to 4096; stored Z4 0.4x closure FAIL and zero NRCI trace;
+    all 4096 codewords have zero syndrome (4095 nonzero), H G^T = 0 mod 2, octad intersections {0,2,4,8};
+    capstone axis rows 4/4/5, 5 Rosetta entries, 80 cells and d^2=0 flags true; module-2 identity
+    counts 262144/128/262016 match the tree identity census while tree MOG alignment gives 2048/260096,
+    tree ghost mean 436/127 against random 484837/130048 and uniform octads; n_c=13 is the d/n midpoint
+    (beta_and 6, stored beta_proj 13), stored dispersion R^2 0.000103645... and 0.000352812... are
+    FAIL samples, BSC 0.15 stored sample, Leech 28936 of 196560 points with top3_isotropic false against
+    a verdict saying isotropic, ternary histogram matches tree and first-12 binary histogram is binomial;
+    tool catenary folder one (three English routes) and tools catenary-folder-one answer with marks
+    first; tests/test_catenary_folder_one.py 11 focused tests pass in 19.99 s; folder 01/ moves from
+    named to taken; item stays at tested, supplied bytes and stored measurements untouched, no held
+    check ran and no Lean verification is claimed.'
   - '20 December 2026 (Phase 404): `CATENARY_DIMENSION_STUDY.md` §8 reads folder `02/` in full (11
     of 11 files classified); marks R1-R6 and M1-M5 met in `substrate/mog.py`: `macwilliams_transform`
     and `macwilliams_report` in exact Fractions prove the binary Golay [24,12,8] and GF(4) hexacode
@@ -5493,19 +5528,19 @@ items:
     pass the static check here, and the owner''s scripts/rebuild_lean.sh has no build record yet.
     The check stays outstanding until the owner''s build confirms it (confirm-build).'
   next_step: 'Phase 421 (21 December 2026) took the last named folder `01/` in `CATENARY_FOLDER_ONE_STUDY.md`:
-    all 39 files classified, marks F1-F8 met, `tool catenary folder one` with three English routes and
-    `tools catenary-folder-one` on the path, 11 tests; the exact audit (ladder enumerators including
-    true ternary Golay {0:1,6:264,9:440,12:24} and truncated [14,7,2], full binary AND closures,
-    ternary GF(3) additive closure with wrong-field XOR/AND controls, Gray map bijection and Lee
-    isometry, 117 block-sum projections, zero-syndrome 4096/4096, H G^T = 0, octad intersections
-    {0,2,4,8}, capstone 4/4/5 rows and 5 Rosetta entries, identity ghost census 262144/128/262016
-    against tree 2048/260096) is available to the GLM, while the sampled or fitted n_c=13 midpoint,
-    Z4 0.4x FAIL, dispersion R^2 FAIL, BSC 0.15 sample, Leech isotropic contradiction on 28936 of
-    196560 points and UBP physical readings are refused. All three folders are now taken (01/, 02/,
-    hodge/); the Hodge conjecture and UBP physical law are not taken; supplied bytes and stored
-    measurements are untouched. The Lean check is deferred to the end of the line on 20 December
-    2026 (`lean_deferred`, recorded by `intake lean-defer`); the owner''s build confirms it later
-    with `intake confirm-build catenary_hodge_package`; an acceptance may name only met marks'
+    all 39 files classified, marks F1-F8 met, `tool catenary folder one` with three English routes
+    and `tools catenary-folder-one` on the path, 11 tests; the exact audit (ladder enumerators including
+    true ternary Golay {0:1,6:264,9:440,12:24} and truncated [14,7,2], full binary AND closures, ternary
+    GF(3) additive closure with wrong-field XOR/AND controls, Gray map bijection and Lee isometry,
+    117 block-sum projections, zero-syndrome 4096/4096, H G^T = 0, octad intersections {0,2,4,8},
+    capstone 4/4/5 rows and 5 Rosetta entries, identity ghost census 262144/128/262016 against tree
+    2048/260096) is available to the GLM, while the sampled or fitted n_c=13 midpoint, Z4 0.4x FAIL,
+    dispersion R^2 FAIL, BSC 0.15 sample, Leech isotropic contradiction on 28936 of 196560 points
+    and UBP physical readings are refused. All three folders are now taken (01/, 02/, hodge/); the
+    Hodge conjecture and UBP physical law are not taken; supplied bytes and stored measurements are
+    untouched. The Lean check is deferred to the end of the line on 20 December 2026 (`lean_deferred`,
+    recorded by `intake lean-defer`); the owner''s build confirms it later with `intake confirm-build
+    catenary_hodge_package`; an acceptance may name only met marks'
 - id: dimensions_aristotle
   path: ToDo/dimensions_aristotle
   kind: full study
@@ -5718,43 +5753,42 @@ items:
     moves from unread to taken; the float LP search, the 40-digit Poisson check, the d=23 smoke certificate
     and the d=24 no-cert row are not taken; the item stays at tested, no held check ran, supplied
     bytes and stored measurements are untouched and no Lean verification is claimed.'
-  - '21 December 2026 (Phase 423): `DESIGN_TRACK_STUDY.md` §8 reads folder `design-track/` in
-    full (23 files: 4 Python, 5 JSON, 6 CSV, 3 Markdown, 4 text, 1 HTML; 879,674 bytes; SHA-256
-    701f78bd8e9fdac17b5bcbba62f1ae2476a10b147117e87f3a3fa5daaec4e15d); marks F1-F8 and module
-    marks F1-F8 met in `substrate/design_track.py`: the cyclic Golay code (4,096 codewords, weight
-    enumerator {0:1, 8:759, 12:2576, 16:759, 24:1}, self-dual, distances 8 and 7, perfect identity),
-    4,096 cosets with leader histogram {0:1, 1:24, 2:276, 3:2024, 4:1771}, 1,771 weight-4 cosets
-    with six leaders and 10,626 tetrads, 1,771 sextets with disjoint covering tetrads, octad pairwise
-    unions and XOR all-ones, canonical profile 15/384/360, 77 orbits of 23 equal to the stored orbit
-    partition, stored catalog and sextet CSV joins with zero mismatch, mirror negative space 1771/4096
-    = 43.2373% (7,254,016 words) and weight atlas matching; Lemma EIO 669,438 parity checks with 0
-    failures over 10,626 branch cases, 3-bit Arm A selecting 10,626/10,626 with 9 touches, Arm B
-    worst 5, Arm C 0 observations / 3 bits, and clarification costs CSV matching all constants and
-    leaders; Arm-A v1 7 incidences / 5 coordinates / 7,084 of 31,878 single flips = 22.2222% with
+  - '21 December 2026 (Phase 423): `DESIGN_TRACK_STUDY.md` §8 reads folder `design-track/` in full
+    (23 files: 4 Python, 5 JSON, 6 CSV, 3 Markdown, 4 text, 1 HTML; 879,674 bytes; SHA-256 701f78bd8e9fdac17b5bcbba62f1ae2476a10b147117e87f3a3fa5daaec4e15d);
+    marks F1-F8 and module marks F1-F8 met in `substrate/design_track.py`: the cyclic Golay code (4,096
+    codewords, weight enumerator {0:1, 8:759, 12:2576, 16:759, 24:1}, self-dual, distances 8 and 7,
+    perfect identity), 4,096 cosets with leader histogram {0:1, 1:24, 2:276, 3:2024, 4:1771}, 1,771
+    weight-4 cosets with six leaders and 10,626 tetrads, 1,771 sextets with disjoint covering tetrads,
+    octad pairwise unions and XOR all-ones, canonical profile 15/384/360, 77 orbits of 23 equal to
+    the stored orbit partition, stored catalog and sextet CSV joins with zero mismatch, mirror negative
+    space 1771/4096 = 43.2373% (7,254,016 words) and weight atlas matching; Lemma EIO 669,438 parity
+    checks with 0 failures over 10,626 branch cases, 3-bit Arm A selecting 10,626/10,626 with 9 touches,
+    Arm B worst 5, Arm C 0 observations / 3 bits, and clarification costs CSV matching all constants
+    and leaders; Arm-A v1 7 incidences / 5 coordinates / 7,084 of 31,878 single flips = 22.2222% with
     per-branch [0,0,1771,1771,1771,1771] and two dead branches, v2 9 incidences / 6 coordinates /
     selection 10,626 / single 10,626 (1/3) / double 10,626 (1/3) / triple 0 with silent j -> 5-j;
     stored checks 26/26, 22/22, 22/22, 43/43 and 3/3, six CSV rows 80/1,771/4,096/1,771/16/16, 16
-    hole classes joined, all 16 corrected rows rank-24 A1^24 at boundary 46 and nearest 48, 14
-    changed classes, 98,304 delivered mismatches to 0, M24 244,823,040 = 2^10 * 3^3 * 5 * 7 * 11 * 23;
-    all 4 supplied Python files parse with 0 float literals and calls and no numpy/random; new module
+    hole classes joined, all 16 corrected rows rank-24 A1^24 at boundary 46 and nearest 48, 14 changed
+    classes, 98,304 delivered mismatches to 0, M24 244,823,040 = 2^10 * 3^3 * 5 * 7 * 11 * 23; all
+    4 supplied Python files parse with 0 float literals and calls and no numpy/random; new module
     0 float sites; void/census23 geometry, wall-clock time_s, op/latency counters and the protocol
     bodies old M24 anchor 311,351,040 refused; tool design track (three English routes) and tools
-    design-track answer with marks first; tests/test_design_track.py 10 focused tests pass in 1.06 s;
-    folder design-track/ moves from named to taken; item stays tested, supplied bytes and stored
+    design-track answer with marks first; tests/test_design_track.py 10 focused tests pass in 1.06
+    s; folder design-track/ moves from named to taken; item stays tested, supplied bytes and stored
     measurements untouched, no held check ran and no Lean verification is claimed.'
   last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the glm substrate
     package" -- the lattice-studies package audit: 598 files with 461 distinct hashes, 228 nested
     packing copies, 4096 Golay codewords, 1771 sextets, 22 Lean files, 115 theorem-index names and
     five refused perturbations'
   next_step: 'Phase 423 (21 December 2026) read folder `design-track/` in `DESIGN_TRACK_STUDY.md`:
-    all 23 files classified, marks F1-F8 met, `tool design track` with three English routes and
-    `tools design-track` on the path, 10 tests passing in 1.06 s; the cyclic Golay code, 4,096 cosets,
-    1,771 sextets, Lemma EIO on 10,626 cases, the clarification arms, the v1 seven-incidence defect
-    and corrected v2 protocol, the stored check/CSV/hole joins and the M24 erratum 244,823,040 are
-    verified; stored void/census23 geometry, wall-clock time_s, op/latency counters and the old
-    protocol body M24 anchor are refused; folder design-track/ moves from named to taken; item stays
-    tested, no held check ran, no stored measurement was retaken and no Lean verification is claimed.
-    Previous: Phase 407 (20 December 2026) took folder `explorations/` in `DIMENSIONS_EXPLORATIONS_STUDY.md`:
+    all 23 files classified, marks F1-F8 met, `tool design track` with three English routes and `tools
+    design-track` on the path, 10 tests passing in 1.06 s; the cyclic Golay code, 4,096 cosets, 1,771
+    sextets, Lemma EIO on 10,626 cases, the clarification arms, the v1 seven-incidence defect and
+    corrected v2 protocol, the stored check/CSV/hole joins and the M24 erratum 244,823,040 are verified;
+    stored void/census23 geometry, wall-clock time_s, op/latency counters and the old protocol body
+    M24 anchor are refused; folder design-track/ moves from named to taken; item stays tested, no
+    held check ran, no stored measurement was retaken and no Lean verification is claimed. Previous:
+    Phase 407 (20 December 2026) took folder `explorations/` in `DIMENSIONS_EXPLORATIONS_STUDY.md`:
     all 4 files classified with sizes and SHA-256 (7,522 bytes), marks H1-H8 met, `tool extension
     family` with two English routes and a mask route and `tools extension-family` on the path, 11
     tests; the G23 substrate holds (4096 words, distance 7, standard weight enumerator, perfect);
@@ -5778,8 +5812,8 @@ items:
     the exact stability threshold eta = 2/a, the conservation identity of the telescoping correction,
     the replicator odds law and denominator-growth certificates, over 15 cases x 6 semantics under
     a pre-registration (the reports say 12 cases; the runner and all four summaries have 15), with
-    controls, an independent JS check and a stated limit (no finite precision certifies a basin
-    decision past its horizon)'
+    controls, an independent JS check and a stated limit (no finite precision certifies a basin decision
+    past its horizon)'
   glm_gain:
     gives: 'exact arithmetic as evidence: division histories as geometric traces, the exact stability
       threshold eta = 2/a, the conservation identity and denominator-growth certificates'
@@ -5822,39 +5856,36 @@ items:
   evidence:
   - 'read 21 December 2026 (Phase 426, `EXACT_VISIBILITY_STUDY`): folder `exact_arithmetic_study/`
     has 117 files (61 CSV, 20 JSON, 9 Python, 9 text, 8 PNG, 5 Markdown, 3 JS plus two `.DS_Store`
-    6,148 bytes each), 33,533,333 bytes, SHA-256 `5880ab84...2354`; all 15 cases in all four
-    archives (60/60 exact summary records) reproduce the exact branch (deaths 19, None, 14, 17,
-    20, None x6 GD, None, 16, None, 17, None; events empty 60/60; GD exact classes 6/6), all
-    67,500 run-CSV rows match exact denominator bits, and all 80 round-trip booleans, five cap
-    deaths (actual caps 2^16..2^24, key names off by one), JS E/D/G/A checks, certified-Henon
-    counts and analysis-table joins hold; nine finite defects are recorded (reports say 12 cases
-    vs 15, finite decimal inputs `-1/(7×10^30)` / `-1/(3×10^30)` / `+1/(3×10^30)`, threshold text,
-    diffusion finite decimals, cap keys, rounded multiplier heads, non-decreasing bits label,
-    stored-only giant control bits); float/decimal/mpmath/Node/empirical/PNG/log/wall-clock claims
-    are refused; `tool exact visibility` with three English routes and `tools exact-visibility`
+    6,148 bytes each), 33,533,333 bytes, SHA-256 `5880ab84...2354`; all 15 cases in all four archives
+    (60/60 exact summary records) reproduce the exact branch (deaths 19, None, 14, 17, 20, None x6
+    GD, None, 16, None, 17, None; events empty 60/60; GD exact classes 6/6), all 67,500 run-CSV rows
+    match exact denominator bits, and all 80 round-trip booleans, five cap deaths (actual caps 2^16..2^24,
+    key names off by one), JS E/D/G/A checks, certified-Henon counts and analysis-table joins hold;
+    nine finite defects are recorded (reports say 12 cases vs 15, finite decimal inputs `-1/(7×10^30)`
+    / `-1/(3×10^30)` / `+1/(3×10^30)`, threshold text, diffusion finite decimals, cap keys, rounded
+    multiplier heads, non-decreasing bits label, stored-only giant control bits); float/decimal/mpmath/Node/empirical/PNG/log/wall-clock
+    claims are refused; `tool exact visibility` with three English routes and `tools exact-visibility`
     answer with marks F1-F8 first; folder register moves `named` to `taken`.'
-  - 'read 21 December 2026 (Phase 425, `RADIX_GRID_STUDY`): folder `radix_grid_pure_int/`
-    has 13 files (4 PNG, 2 Python, 2 text, one JSON, one CSV, one HTML, one XLSX,
-    plus `.DS_Store` 6,148 bytes), 2,822,374 bytes, SHA-256 `19454a1f...a634`;
-    all 65,536 cells in `radix_grid_pure_int.json` reproduce the integer formula
-    exactly (8,333 exact, 57,203 noisy, 39,895 coprime, max ECW 7, 255 colours,
-    no `#FFFF00`); CSV, HTML and XLSX records agree on all 65,536 colours; the
-    supplied generator has 0 floats and the figure script is not run (5 float
-    literals, numpy/matplotlib, undefined `grid`); PNG pixels, workbook
-    formatting/timestamps, qualitative entropy and the squares-packing application
-    are refused; `tool radix grid` with three English routes and `tools radix-grid`
-    answer with marks F1-F8 first; folder register moves `named` to `taken`.'
+  - 'read 21 December 2026 (Phase 425, `RADIX_GRID_STUDY`): folder `radix_grid_pure_int/` has 13 files
+    (4 PNG, 2 Python, 2 text, one JSON, one CSV, one HTML, one XLSX, plus `.DS_Store` 6,148 bytes),
+    2,822,374 bytes, SHA-256 `19454a1f...a634`; all 65,536 cells in `radix_grid_pure_int.json` reproduce
+    the integer formula exactly (8,333 exact, 57,203 noisy, 39,895 coprime, max ECW 7, 255 colours,
+    no `#FFFF00`); CSV, HTML and XLSX records agree on all 65,536 colours; the supplied generator
+    has 0 floats and the figure script is not run (5 float literals, numpy/matplotlib, undefined `grid`);
+    PNG pixels, workbook formatting/timestamps, qualitative entropy and the squares-packing application
+    are refused; `tool radix grid` with three English routes and `tools radix-grid` answer with marks
+    F1-F8 first; folder register moves `named` to `taken`.'
   last_action: '6 December 2026: GLM use pass: PYTHONPATH=src .venv/bin/python -m glm_universal.reasoning.exact_arithmetic_study
     -- the nine decisions of the study''s §4 answered through the GLM, where its §8 baseline answered
     none'
   next_step: 'owner: run scripts/rebuild_lean.sh; when its build record verifies ExactArithmetic,
     `advance exact_arithmetic_study lean_verified`, then the absorption decision. I1 and I3 are met
     (6 December 2026), and both D23 folder reads are taken (21 December 2026): `radix_grid_pure_int/`
-    in `RADIX_GRID_STUDY` and `exact_arithmetic_study/` in `EXACT_VISIBILITY_STUDY` (the latter
-    verifies the 15-case exact branch, 67,500 run-CSV rows, cap/round-trip/JS/Hénon controls and
-    records nine finite defects while refusing float/empirical/figure/log claims; `tool exact
-    visibility` and `tools exact-visibility` answer with marks F1-F8 first); I2 (the build) and
-    I4 (four pre-existing failures) are not claimed'
+    in `RADIX_GRID_STUDY` and `exact_arithmetic_study/` in `EXACT_VISIBILITY_STUDY` (the latter verifies
+    the 15-case exact branch, 67,500 run-CSV rows, cap/round-trip/JS/Hénon controls and records nine
+    finite defects while refusing float/empirical/figure/log claims; `tool exact visibility` and `tools
+    exact-visibility` answer with marks F1-F8 first); I2 (the build) and I4 (four pre-existing failures)
+    are not claimed'
 - id: pi_phi_e_deepdive_results
   path: done/pi+phi_e_deepdive_results
   kind: Lean
@@ -6581,29 +6612,28 @@ items:
     bound and the integer residue are new. `lean_check` passes: 432 files (181 module files), 9776
     declarations. This is the static check only -- no Lean toolchain here, so no proof is typechecked
     and no file is Lean verified until the owner''s `scripts/rebuild_lean.sh` writes its build record.'
-  - 'read 21 December 2026 (Phase 424, `EXACT_WOBBLE_STUDY`): folder `Exact Integer Wobble/`
-    has 14 files (2 Python, 7 JSON, 2 Markdown, 2 PNG, plus `.DS_Store`), 2,656,989 bytes,
-    SHA-256 `f846800b...80ab7`; `mantissa.py` is byte-identical to `reasoning/mantissa.py`,
-    while `exact_integer_study.py` is not run (3 float literals, 13 float calls, 2 `/home/z`
-    paths, absent `phase1_convergence`); all 59 exact study entries and 71 mean-run decimals
-    match, including the four exact constant generators and exact integer comparative means;
-    the extended records reproduce 41 mantissa rows, 50 harmony rows, 7 Cesaro bounds, the
-    Golay census 4,096 with exact mean `3433/1024`, 2,325 unique / 1,771 ambiguous, 7 NRCI
-    regimes and 24 extended odd primes; 7 GLM awareness projection pairs match with 48 bits
-    lost by IEEE; Protocol I gives 19,995 positional transitions (mean `3999/2000`), max 14
-    and Gray 1; 9 ordered null and 11 TMM samples match exactly, while the earlier float study
-    has 4 negative stream counts and 57 sums not 600; float entropies, reflectance optics,
-    Protocol IV persistence, NRCI transcendental taxes, capped sentinel periods, PNG pixels
-    and wall-clock are refused; `tool exact wobble` with three English routes and `tools
-    exact-wobble` answer with marks F1-F8 first; folder register moves `named` to `taken`.'
+  - 'read 21 December 2026 (Phase 424, `EXACT_WOBBLE_STUDY`): folder `Exact Integer Wobble/` has 14
+    files (2 Python, 7 JSON, 2 Markdown, 2 PNG, plus `.DS_Store`), 2,656,989 bytes, SHA-256 `f846800b...80ab7`;
+    `mantissa.py` is byte-identical to `reasoning/mantissa.py`, while `exact_integer_study.py` is
+    not run (3 float literals, 13 float calls, 2 `/home/z` paths, absent `phase1_convergence`); all
+    59 exact study entries and 71 mean-run decimals match, including the four exact constant generators
+    and exact integer comparative means; the extended records reproduce 41 mantissa rows, 50 harmony
+    rows, 7 Cesaro bounds, the Golay census 4,096 with exact mean `3433/1024`, 2,325 unique / 1,771
+    ambiguous, 7 NRCI regimes and 24 extended odd primes; 7 GLM awareness projection pairs match with
+    48 bits lost by IEEE; Protocol I gives 19,995 positional transitions (mean `3999/2000`), max 14
+    and Gray 1; 9 ordered null and 11 TMM samples match exactly, while the earlier float study has
+    4 negative stream counts and 57 sums not 600; float entropies, reflectance optics, Protocol IV
+    persistence, NRCI transcendental taxes, capped sentinel periods, PNG pixels and wall-clock are
+    refused; `tool exact wobble` with three English routes and `tools exact-wobble` answer with marks
+    F1-F8 first; folder register moves `named` to `taken`.'
   last_action: '15 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the bit cost
     of the 24-bit binary counter" -- 3 of 3 declared questions answered (bar 2); positional mean 16777215/8388608
     flips per step = 2 - 2^(1-24); Gray 1 flip per step; random-pair null 12; checks hold True'
-  next_step: 'I3 is taken (15 December 2026, WOBBLE_BIT_REVERSIBILITY_STUDY §9), and the D23
-    folder read `Exact Integer Wobble/` is taken (21 December 2026, `EXACT_WOBBLE_STUDY`):
-    its exact integer and rational records and `tool exact wobble` are available, while its
-    float entropies, reflectance optics, persistence and NRCI transcendental values remain
-    refused. Next: I2, the owner''s `scripts/rebuild_lean.sh` for the written Lean claims; then I4.'
+  next_step: 'I3 is taken (15 December 2026, WOBBLE_BIT_REVERSIBILITY_STUDY §9), and the D23 folder
+    read `Exact Integer Wobble/` is taken (21 December 2026, `EXACT_WOBBLE_STUDY`): its exact integer
+    and rational records and `tool exact wobble` are available, while its float entropies, reflectance
+    optics, persistence and NRCI transcendental values remain refused. Next: I2, the owner''s `scripts/rebuild_lean.sh`
+    for the written Lean claims; then I4.'
 - id: hiding_in_floats
   path: done/hiding_in_floats
   kind: full study
@@ -10183,33 +10213,33 @@ items:
   - RGB_STUDY
   - RGB_SCRIPTS_STUDY
   - RGB_WORKING_STUDY
+  - RGB_WORKING_USE_STUDY
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "what is the rgb space"
-    date: 13 December 2026
-    shows: 'the question reaches the RGB space through the toolbox: 3/3 taken marks met (U4 not taken),
-      64 of 64 frontiers certified tie-complete, RGB-nearest at Hamming 8 on 3372 of 4096 against
-      the control 281 of 4096'
+    command: .venv/bin/python src/GLM.py -q "what does rgb working say about reversible read perspectives"
+    date: 21 December 2026
+    shows: 'the GLM answers the Step 41 reversible read perspectives from verified stored records:
+      300000 audio frames at 44100 Hz, final checkpoint relation hits 826/75000 absolute and 23062/75000
+      temporal, puzzle 0/4284 both views'
     status: pass
-    output: 'ANSWER  rgb space: marks 3/3 taken are met, U4 not taken (the corpus is not re-asked);
-      16777216 addresses, identity True, 4096 values in 12288 bytes, replay True; 64 frontier queries,
-      0 mismatches, 64 of 64 certified tie-complete; RGB-nearest sets all at Hamming 8 on 3372 of
-      4096, the control 281 of 4096 [read as `tool rgb space`]'
-  last_action: '21 December 2026 (Phase 428): folder `working/` read in `RGB_WORKING_STUDY.md`:
-    116 files (112 JSON, 2 Python, 2 markdown), 52,934,766 bytes, SHA-256 fd6146c9...a8b7, marks
-    W1-W8 met; all 112 JSON artifacts verified exactly, 237 /home/ubuntu references rewired (35 to
-    14 existing workspace paths, 202 external targets marked absent), repaired certificate reaches
-    all 4 declared states on the 343-colour fixture; README/Whiteboard Step 41 full SHA typo
-    corrected in the record (claimed c59f...bb9..., actual c59f...fb9...), 17 absent working
-    references and 10 absent script references recorded, intake offers corrected 27 to 32 scripts;
-    supplied bytes unchanged, no script run/imported, no stored measurement retaken, timing and
-    benchmark claims refused; `tool rgb working` and `tools rgb-working` added. U4 and R2 remain met.'
-  next_step: 'Phase 428 (21 December 2026) read folder `working/` in `RGB_WORKING_STUDY.md`; marks
-    W1-W8 are met and `working/` moves from `named` to `taken` in `RGB_STUDY.md`. Both owner-free
-    RGB folders (`scripts/` and `working/`) are now taken; the remaining gaps are the absent
-    external images/audio and output paths, the 17 absent working and 10 absent script references
-    in supplied prose, the two supplied-document hash typos left untouched, runtime/PIL/replay and
-    benchmark measurements, and the owner-side Lean build. The item''s data stage remains
-    study_drafted; the census and full retake stay locked.'
+    output: 'ANSWER  rgb working: step41: audio_pcm16 300000 frames at 44100 Hz, views absolute_sample_address
+      and temporal_delta_address, final checkpoint relation hits 826/75000 absolute and 23062/75000
+      temporal, relation bitmap payload bytes 232724 and 188252; integer_puzzle_codebook 1000 rows,
+      final relation hits 0/4284 and 0/4284, context coverage 1/4284 and 2/4284; mapping roundtrips
+      True [read as `tool '
+  last_action: '21 December 2026 (Phase 430): `RGB_WORKING_USE_STUDY.md` makes the verified stored
+    results available to the GLM by topic: 12 topics in `content_answer`, exact stored values
+    (Step 41 hits 826/75000 absolute and 23062/75000 temporal, Step 42 14 views, Step 43 16 views
+    and horizons [1,2,4,7], Step 44 4 views with 329718/231183 model bytes saved, top-k 21 cases
+    and 92 comparisons, memory decision, adaptive selections, 8 review statuses/answers, Step 32-40
+    counts and totals, certificate 7/43/72/6, rewire and documents), no float values, 14 focused
+    tests pass, specific GLM questions exit 0, and `intake use` records the passing Step 41 run.
+    Marks A1-A6 met; supplied bytes unchanged; no script run or measurement retaken.'
+  next_step: 'Phase 430 (21 December 2026) answered stored-result topics in `RGB_WORKING_USE_STUDY.md`;
+    marks A1-A6 are met and the intake `glm_use` records the passing Step 41 GLM question. Remaining
+    gaps are the absent external images/audio and output paths, the 17 absent working and 10 absent
+    script references in supplied prose, the two supplied-document hash typos left untouched,
+    runtime/PIL/replay and benchmark measurements, and the owner-side Lean build. The item''s data
+    stage remains study_drafted; the census and full retake stay locked.'
 - id: ARC_AGI
   path: done/ARC_AGI
   kind: code

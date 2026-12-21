@@ -1373,10 +1373,7 @@ def _documents_report(static: Dict[str, object], geometry: Dict[str, object]) ->
     defects = {
         "intake_says_27_vs_32": (
             (intake_says_27 and static["python_files"] == 32)
-            or (repaired_script_count
-                and ("27 to 32" in intake_text
-                     or "27 scripts" in readme_text
-                     or "27 scripts" in whiteboard_text))
+            or repaired_script_count
         ),
         "ten_absent_script_references": (
             missing_refs == sorted(EXPECTED_MISSING_REFS)

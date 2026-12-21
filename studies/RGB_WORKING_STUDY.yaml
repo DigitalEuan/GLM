@@ -68,6 +68,7 @@ question: Does the supplied `rgb_study/working/` folder — 116 stored artifacts
 recomputed_by: '`glm_universal.reasoning.rgb_working.audit`'
 related:
 - RGB_STUDY
+- RGB_WORKING_USE_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1

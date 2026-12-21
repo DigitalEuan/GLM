@@ -14,6 +14,7 @@ module exists.  The result is reached by ``tool rgb working`` and
 ``tools rgb-working``.
 
 *Created 21 December 2026 (Phase 428).*
+*Last altered 21 December 2026 (Phase 430: exact stored-result topic answers).*
 """
 from __future__ import annotations
 
@@ -2478,6 +2479,528 @@ def _verify_stored(objs: Dict[str, dict]) -> Dict[str, object]:
     }
 
 
+def _all_true(values) -> bool:
+    return bool(values) and all(value is True for value in values)
+
+
+def _comparison_flags_true(comparisons: Dict[str, dict]) -> bool:
+    for comparison in comparisons.values():
+        if not isinstance(comparison, dict):
+            return False
+        if not all(value is True for value in comparison.values()):
+            return False
+    return True
+
+
+def _largest_checkpoint_view(views: List[dict], perspective: str) -> dict:
+    rows = [view for view in views if view.get("perspective") == perspective]
+    if not rows:
+        return {}
+    best = rows[0]
+    for row in rows[1:]:
+        a = row.get("checkpoint", {})
+        b = best.get("checkpoint", {})
+        if (a.get("numerator", 0) * b.get("denominator", 1)
+                > b.get("numerator", 0) * a.get("denominator", 1)):
+            best = row
+    return best
+
+
+def _content_report(objs: Dict[str, dict], stored: Dict[str, object],
+                    certificate: Dict[str, object], rewire: Dict[str, object],
+                    documents: Dict[str, object]) -> Dict[str, object]:
+    counts = stored.get("counts", {})
+    content: Dict[str, object] = {}
+
+    # Step 41: final checkpoint stored values for the main artifact.
+    main = objs.get("phase5_step41_reversible_read_perspectives.json", {})
+    pilot = objs.get("phase5_step41_reversible_read_perspectives_pilot.json", {})
+    domains: Dict[str, object] = {}
+    for domain in main.get("domains", []):
+        views: Dict[str, object] = {}
+        for view in domain.get("views", []):
+            rolling = view.get("rolling_aggregate", [])
+            if not rolling:
+                continue
+            last = rolling[-1]
+            metrics = last.get("metrics", {})
+            views[view.get("name", "")] = {
+                "mapping_kind": view.get("mapping", {}).get("kind"),
+                "final_checkpoint": last.get("checkpoint"),
+                "relation_hits": metrics.get("relation_hits"),
+                "relation_context_coverage": metrics.get("relation_context_coverage"),
+                "global_frequency_hits": metrics.get("global_frequency_hits"),
+                "raw_address_payload_bytes": metrics.get("raw_address_payload_bytes"),
+                "bitmap_bytes": metrics.get("bitmap_bytes"),
+                "relation_bitmap_payload_bytes": metrics.get("relation_bitmap_payload_bytes"),
+                "relation_bitmap_delta_vs_raw_bytes": metrics.get("relation_bitmap_delta_vs_raw_bytes"),
+            }
+        metadata = domain.get("source_metadata", {}) or {}
+        streams = domain.get("views", [{}])[0].get("streams", [])
+        domains[domain.get("domain", "")] = {
+            "rows_count": domain.get("rows_count"),
+            "mapping_roundtrip": domain.get("mapping_roundtrip"),
+            "stream_count": len(streams),
+            "metadata": {key: metadata.get(key) for key in
+                         ("channels", "sample_rate", "frames_used") if key in metadata},
+            "views": views,
+        }
+    content["step41"] = {
+        "domains": domains,
+        "all_mapping_roundtrips_pass": main.get("all_mapping_roundtrips_pass"),
+        "all_checks_pass": main.get("all_checks_pass"),
+        "pilot_all_checks_pass": pilot.get("all_checks_pass"),
+    }
+
+    # Step 42: persisted replay main artifact.
+    main = objs.get("phase5_step42_persisted_audio_replay.json", {})
+    audio = main.get("audio", {})
+    perspectives = sorted({view.get("perspective") for view in main.get("views", [])})
+    final_checkpoints: Dict[str, object] = {}
+    for perspective in perspectives:
+        best = _largest_checkpoint_view(main.get("views", []), perspective)
+        aggregate = best.get("aggregate", {})
+        final_checkpoints[perspective] = {
+            "checkpoint": best.get("checkpoint"),
+            "aggregate": {key: aggregate.get(key) for key in
+                          ("transitions", "hits", "misses", "payload_bytes",
+                           "model_bytes", "total_persisted_bytes", "hit_rate")},
+        }
+    content["step42"] = {
+        "audio": {key: audio.get(key) for key in
+                  ("channels", "sample_rate", "frames_used")},
+        "view_count": len(main.get("views", [])),
+        "perspectives": perspectives,
+        "final_checkpoints": final_checkpoints,
+        "all_exact_roundtrips_pass": main.get("all_exact_roundtrips_pass"),
+        "all_rejection_tests_pass": main.get("all_rejection_tests_pass"),
+        "all_checks_pass": main.get("all_checks_pass"),
+    }
+
+    # Step 43: reuse horizons main artifact.
+    main = objs.get("phase5_step43_model_reuse_horizons.json", {})
+    audio = main.get("audio", {})
+    horizons = sorted({view.get("actual_horizon_blocks")
+                       for view in main.get("views", [])})
+    perspective_counts: Dict[str, int] = {}
+    for view in main.get("views", []):
+        name = str(view.get("perspective"))
+        perspective_counts[name] = perspective_counts.get(name, 0) + 1
+    content["step43"] = {
+        "audio": {key: audio.get(key) for key in
+                  ("channels", "sample_rate", "frames_used")},
+        "view_count": len(main.get("views", [])),
+        "perspective_counts": perspective_counts,
+        "horizons": horizons,
+        "all_exact_roundtrips_pass": main.get("all_exact_roundtrips_pass"),
+        "all_checks_pass": main.get("all_checks_pass"),
+    }
+
+    # Step 44: compact model and schema-overhead review.
+    main = objs.get("phase5_step44_compact_persisted_model.json", {})
+    pilot = objs.get("phase5_step44_compact_persisted_model_pilot.json", {})
+    review = objs.get("phase5_step44_compact_schema_overhead_review.json", {})
+    saved: Dict[str, object] = {}
+    charged: Dict[str, object] = {}
+    for view in main.get("views", []):
+        aggregate = view.get("aggregate", {})
+        saved[str(view.get("perspective"))] = aggregate.get("model_bytes_saved")
+        charged[str(view.get("perspective"))] = aggregate.get("compact_model_bytes_charged_once")
+    checks = review.get("checks", {})
+    content["step44"] = {
+        "view_count": len(main.get("views", [])) + len(pilot.get("views", [])),
+        "main_model_bytes_saved": saved,
+        "compact_model_bytes_charged": charged,
+        "main_flags": {key: main.get(key) for key in
+                       ("all_candidate_list_equality_pass", "all_exact_roundtrips_pass",
+                        "all_rejections_pass", "all_checks_pass")},
+        "pilot_flags": {key: pilot.get(key) for key in
+                        ("all_candidate_list_equality_pass", "all_exact_roundtrips_pass",
+                         "all_rejections_pass", "all_checks_pass")},
+        "schema_review_checks": {key: checks.get(key) for key in
+                                 ("artifact_all_checks_pass", "artifact_candidate_equality_pass",
+                                  "artifact_exact_roundtrips_pass", "artifact_rejections_pass",
+                                  "all_schema_size_checks_pass",
+                                  "all_fixed_payload_header_checks_pass", "arithmetic_domain")},
+    }
+
+    # Top-k files and the six pilot cases.
+    topk_files = [obj for obj in objs.values()
+                  if obj.get("format") == "C3R5-RGB-SHELL-TOPK-BENCHMARK-JSON"]
+    topk_cases = sum(len(obj.get("cases", [])) for obj in topk_files)
+    topk_comparisons = sum(len(case.get("comparisons_to_reference", {}))
+                           for obj in topk_files for case in obj.get("cases", []))
+    topk_pass = all(case.get("all_checks_pass") is True
+                    for obj in topk_files for case in obj.get("cases", []))
+    topk_equal = all(
+        _comparison_flags_true(case.get("comparisons_to_reference", {}))
+        for obj in topk_files for case in obj.get("cases", []))
+    pilot_review = objs.get("phase5_step18_width384_class_pilot.json", {})
+    pilot_cases = pilot_review.get("cases", [])
+    pilot_comparisons = sum(len(case.get("comparisons_to_reference", {}))
+                            for case in pilot_cases)
+    pilot_pass = all(case.get("all_checks_pass") is True for case in pilot_cases)
+    dpisha = objs.get("phase5_rgb_shell_topk_benchmark_dpisha.json", {})
+    dpisha_case = dpisha.get("cases", [{}])[0]
+    dpisha_run = next((run for run in dpisha_case.get("runs", [])
+                       if run.get("variant") == "reference"), {})
+    dpisha_metrics = dpisha_run.get("metrics", {})
+    dpisha_stats = dpisha_run.get("rgb_query_stats", {})
+    content["topk"] = {
+        "files": len(topk_files),
+        "file_cases": topk_cases,
+        "file_comparisons": topk_comparisons,
+        "pilot_cases": len(pilot_cases),
+        "pilot_comparisons": pilot_comparisons,
+        "cases": topk_cases + len(pilot_cases),
+        "comparisons": topk_comparisons + pilot_comparisons,
+        "all_cases_pass": topk_pass and pilot_pass,
+        "all_comparisons_equal": topk_equal,
+        "dpisha_reference": {
+            "record_sha256": dpisha_run.get("record_sha256"),
+            "test_pixels": dpisha_metrics.get("test_pixels"),
+            "rank_records": dpisha_metrics.get("rank_records"),
+            "literal_records": dpisha_metrics.get("literal_records"),
+            "maximum_rank": dpisha_metrics.get("maximum_rank"),
+            "queries": dpisha_stats.get("queries"),
+            "certified_queries": dpisha_stats.get("certified_queries"),
+            "max_shell_radius": dpisha_stats.get("max_shell_radius"),
+        },
+    }
+
+    # Memory decision and runs.
+    memory = objs.get("phase5_rgb_shell_memory_analysis.json", {})
+    production = memory.get("production_default", {})
+    content["memory"] = {
+        "memory_benchmarks": counts.get("memory_benchmarks"),
+        "production_default": {key: production.get(key) for key in
+                               ("variant", "capacity", "storage", "precomputed_rgb_tuples")},
+        "decision": memory.get("decision"),
+        "runs": [{"artifact": run.get("artifact"),
+                  "storage": run.get("storage"),
+                  "max_values": run.get("max_values"),
+                  "shell_cache_value_references": run.get("shell_cache_value_references")}
+                 for run in memory.get("memory_runs", [])],
+    }
+
+    # Adaptive comparison (exact fields only; no timing or percentage floats).
+    adaptive = objs.get("phase5_adaptive_family_comparison.json", {})
+    labels: Dict[str, object] = {}
+    for row in adaptive.get("images", []):
+        comparison = row.get("comparison", {})
+        labels[str(row.get("label"))] = {
+            "relation_record_equal": comparison.get("relation_record_equal"),
+            "record_hash_equal": comparison.get("record_hash_equal"),
+            "candidate_digest_equal": comparison.get("candidate_digest_equal"),
+            "adaptive_rank_records_delta": comparison.get("adaptive_rank_records_delta"),
+            "adaptive_literal_records_delta": comparison.get("adaptive_literal_records_delta"),
+            "adaptive_sparse_selected": comparison.get("adaptive_sparse_selected"),
+            "fixed_sparse_selected": comparison.get("fixed_sparse_selected"),
+        }
+    content["adaptive"] = {
+        "experiment_files": counts.get("adaptive_experiments"),
+        "labels": labels,
+        "all_exact": adaptive.get("all_exact"),
+        "all_relation_paths_equal": adaptive.get("all_relation_paths_equal"),
+    }
+
+    # Open-question review (answers are stored text; no timing or RSS values).
+    review = objs.get("phase5_step18_open_questions_review.json", {})
+    questions = [{"id": item.get("id"), "status": item.get("status"),
+                  "answer": item.get("answer")}
+                 for item in review.get("open_questions", [])]
+    capacity = review.get("capacity_result", {})
+    content["review"] = {
+        "questions": questions,
+        "evidence_file_count": len(review.get("evidence_files", [])),
+        "capacity_winners": {
+            str(label): {"palette_size": row.get("palette_size"),
+                         "winner_capacity": row.get("winner_capacity")}
+            for label, row in capacity.items()},
+    }
+
+    # Steps 32 to 40 from stored counts and totals.
+    step39 = objs.get("phase5_step39_model_use_gate.json", {})
+    step40 = objs.get("phase5_step40_token_framing_contract.json", {})
+    step38 = objs.get("phase5_step38_model_persistence_reuse.json", {})
+    content["steps32_40"] = {
+        "step32_methods": counts.get("step32_methods"),
+        "step32_domains": counts.get("step32_domains"),
+        "step33_domains": counts.get("step33_domains"),
+        "step34_domains": counts.get("step34_domains"),
+        "step35_blocks": counts.get("step35_blocks"),
+        "step35_domains": counts.get("step35_domains"),
+        "step36_methods": counts.get("step36_methods"),
+        "step36_domains": counts.get("step36_domains"),
+        "step37_rows": counts.get("step37_rows"),
+        "step37_domains": counts.get("step37_domains"),
+        "step38_rows": counts.get("step38_rows"),
+        "step38_domains": counts.get("step38_domains"),
+        "step39_domains": counts.get("step39_domains"),
+        "step40_domains": counts.get("step40_domains"),
+        "step39_totals": step39.get("totals"),
+        "step40_totals": step40.get("totals"),
+        "step38_all_checks_pass": step38.get("all_checks_pass"),
+        "step39_all_source_checks_pass": step39.get("all_source_checks_pass"),
+        "step40_all_source_checks_pass": step40.get("all_source_checks_pass"),
+    }
+
+    content["certificate"] = {
+        "fixture_palette_size": certificate.get("fixture_palette_size"),
+        "fixture_queries": certificate.get("fixture_queries"),
+        "fixture_states": certificate.get("fixture_states"),
+        "all_four_reachable": certificate.get("all_four_reachable"),
+        "repaired_states": certificate.get("repaired_states"),
+        "non_inconclusive_checked": certificate.get("non_inconclusive_checked"),
+        "non_inconclusive_oracle_matches": certificate.get("non_inconclusive_oracle_matches"),
+        "inconclusive_oracle_matches": certificate.get("inconclusive_oracle_matches"),
+        "big_palette_states": certificate.get("big_palette_states"),
+        "big_palette_oracle_matches": certificate.get("big_palette_oracle_matches"),
+        "small_palette_states": certificate.get("small_palette_states"),
+        "small_palette_oracle_matches": certificate.get("small_palette_oracle_matches"),
+        "supplied_declared_states": certificate.get("supplied_declared_states"),
+        "supplied_emitted_states": certificate.get("supplied_emitted_states"),
+        "supplied_unreachable_states": certificate.get("supplied_unreachable_states"),
+        "supplied_still_emits_two": certificate.get("supplied_still_emits_two"),
+    }
+    content["rewire"] = {
+        "references": rewire.get("references"),
+        "files": rewire.get("files"),
+        "unique_paths": rewire.get("unique_paths"),
+        "resolved_references": rewire.get("resolved_references"),
+        "resolved_unique_paths": rewire.get("resolved_unique_paths"),
+        "unresolved_references": rewire.get("unresolved_references"),
+        "unresolved_unique_paths": rewire.get("unresolved_unique_paths"),
+        "all_rewired": rewire.get("all_rewired"),
+        "unresolved_targets": rewire.get("unresolved_targets"),
+    }
+    content["documents"] = {
+        "readme_claims": documents.get("readme_claims"),
+        "readme_matching": documents.get("readme_matching"),
+        "whiteboard_claims": documents.get("whiteboard_claims"),
+        "whiteboard_matching": documents.get("whiteboard_matching"),
+        "hash_mismatches": documents.get("hash_mismatches"),
+        "hash_corrections": documents.get("hash_corrections"),
+        "missing_working_references": documents.get("missing_working_references"),
+        "missing_working_count": documents.get("missing_working_count"),
+        "missing_script_references": documents.get("missing_script_references"),
+        "missing_script_count": documents.get("missing_script_count"),
+        "script_count_defect_repaired": documents.get("script_count_defect_repaired"),
+        "actual_scripts": documents.get("actual_scripts"),
+    }
+    return content
+
+
+_TOPIC_ALIASES = {
+    "step41": "step41", "step_41": "step41", "41": "step41",
+    "reversible_read_perspectives": "step41", "read_perspectives": "step41",
+    "step42": "step42", "step_42": "step42", "42": "step42",
+    "persisted_audio_replay": "step42", "persisted_replay": "step42",
+    "step43": "step43", "step_43": "step43", "43": "step43",
+    "model_reuse_horizons": "step43", "reuse_horizons": "step43",
+    "step44": "step44", "step_44": "step44", "44": "step44",
+    "compact_persisted_model": "step44", "compact_model": "step44",
+    "topk": "topk", "top_k": "topk", "topk_results": "topk",
+    "memory": "memory", "memory_decision": "memory",
+    "adaptive": "adaptive", "adaptive_comparison": "adaptive",
+    "review": "review", "open_review": "review", "open_questions": "review",
+    "steps32_40": "steps32_40", "steps_32_40": "steps32_40",
+    "step32_40": "steps32_40", "steps_32_through_40": "steps32_40",
+    "steps_32_to_40": "steps32_40", "step32_to_40": "steps32_40",
+    "certificate": "certificate", "cert": "certificate",
+    "rewire": "rewire", "paths": "rewire",
+    "documents": "documents", "defects": "documents",
+}
+
+TOPICS = ("step41", "step42", "step43", "step44", "topk", "memory",
+          "adaptive", "review", "steps32_40", "certificate", "rewire",
+          "documents")
+
+
+def _topic_key(topic: str) -> str:
+    key = topic.strip().lower().replace("-", "_").replace(" ", "_")
+    while "__" in key:
+        key = key.replace("__", "_")
+    return _TOPIC_ALIASES.get(key, key)
+
+
+def content_answer(topic: str) -> Dict[str, object]:
+    """Return one exact stored-content answer, or a refusal."""
+    key = _topic_key(topic)
+    report = audit()
+    topics = report.get("content", {})
+    if key not in topics:
+        return {"topic": key, "known": False, "refused": True,
+                "message": "unknown rgb working topic; choose one of "
+                           + ", ".join(TOPICS)}
+    return {"topic": key, "known": True, "refused": False,
+            "answer": topics[key]}
+
+
+def _frac_text(value: Optional[dict]) -> str:
+    if not isinstance(value, dict):
+        return "absent"
+    return str(value.get("numerator")) + "/" + str(value.get("denominator"))
+
+
+def content_text(topic: str, answer: Dict[str, object]) -> str:
+    """A short exact English rendering of a content answer."""
+    if topic == "step41":
+        domains = answer.get("domains", {})
+        audio = domains.get("audio_pcm16", {})
+        puzzle = domains.get("integer_puzzle_codebook", {})
+        a_views = audio.get("views", {})
+        p_views = puzzle.get("views", {})
+        a_abs = a_views.get("absolute_sample_address", {})
+        a_del = a_views.get("temporal_delta_address", {})
+        p_ord = p_views.get("ordinal_value_address", {})
+        p_gap = p_views.get("row_local_gap_address", {})
+        meta = audio.get("metadata", {})
+        return (
+            f"step41: audio_pcm16 {meta.get('frames_used')} frames at "
+            f"{meta.get('sample_rate')} Hz, views absolute_sample_address and "
+            f"temporal_delta_address, final checkpoint relation hits "
+            f"{_frac_text(a_abs.get('relation_hits'))} absolute and "
+            f"{_frac_text(a_del.get('relation_hits'))} temporal, relation "
+            f"bitmap payload bytes {a_abs.get('relation_bitmap_payload_bytes')} "
+            f"and {a_del.get('relation_bitmap_payload_bytes')}; "
+            f"integer_puzzle_codebook {puzzle.get('rows_count')} rows, final "
+            f"relation hits {_frac_text(p_ord.get('relation_hits'))} and "
+            f"{_frac_text(p_gap.get('relation_hits'))}, context coverage "
+            f"{_frac_text(p_ord.get('relation_context_coverage'))} and "
+            f"{_frac_text(p_gap.get('relation_context_coverage'))}; "
+            f"mapping roundtrips {answer.get('all_mapping_roundtrips_pass')}"
+        )
+    if topic == "step42":
+        finals = answer.get("final_checkpoints", {})
+        absolute = finals.get("absolute_pcm16", {})
+        delta = finals.get("temporal_delta_pcm16", {})
+        a_agg = absolute.get("aggregate", {})
+        d_agg = delta.get("aggregate", {})
+        audio = answer.get("audio", {})
+        return (
+            f"step42: {answer.get('view_count')} views, exact round trips "
+            f"{answer.get('all_exact_roundtrips_pass')}, rejection tests "
+            f"{answer.get('all_rejection_tests_pass')}, all checks "
+            f"{answer.get('all_checks_pass')}; audio {audio.get('frames_used')} "
+            f"frames at {audio.get('sample_rate')} Hz; final checkpoint hits "
+            f"{_frac_text(a_agg.get('hit_rate'))} absolute and "
+            f"{_frac_text(d_agg.get('hit_rate'))} temporal; total persisted "
+            f"bytes {a_agg.get('total_persisted_bytes')} and "
+            f"{d_agg.get('total_persisted_bytes')}"
+        )
+    if topic == "step43":
+        audio = answer.get("audio", {})
+        return (
+            f"step43: {answer.get('view_count')} views, horizons "
+            f"{answer.get('horizons')}, exact round trips "
+            f"{answer.get('all_exact_roundtrips_pass')}, all checks "
+            f"{answer.get('all_checks_pass')}; audio {audio.get('frames_used')} "
+            f"frames at {audio.get('sample_rate')} Hz"
+        )
+    if topic == "step44":
+        saved = answer.get("main_model_bytes_saved", {})
+        charged = answer.get("compact_model_bytes_charged", {})
+        checks = answer.get("schema_review_checks", {})
+        return (
+            f"step44: {answer.get('view_count')} views; main model bytes saved "
+            f"{saved.get('absolute_pcm16')} absolute and "
+            f"{saved.get('temporal_delta_pcm16')} temporal; compact bytes "
+            f"charged {charged.get('absolute_pcm16')} and "
+            f"{charged.get('temporal_delta_pcm16')}; candidate equality, exact "
+            f"round trips, rejections and all checks "
+            f"{all(value is True for value in answer.get('main_flags', {}).values())}; "
+            f"schema review checks "
+            f"{all(value is True for key, value in checks.items() if key != 'arithmetic_domain')}"
+        )
+    if topic == "topk":
+        ref = answer.get("dpisha_reference", {})
+        return (
+            f"topk: {answer.get('cases')} cases ({answer.get('file_cases')} in "
+            f"{answer.get('files')} files plus {answer.get('pilot_cases')} pilot "
+            f"cases), {answer.get('comparisons')} comparisons, all cases pass "
+            f"{answer.get('all_cases_pass')}, all comparisons equal "
+            f"{answer.get('all_comparisons_equal')}; dpisha reference "
+            f"{ref.get('test_pixels')} pixels, {ref.get('rank_records')} rank "
+            f"records, {ref.get('literal_records')} literal records, "
+            f"{ref.get('certified_queries')} certified queries"
+        )
+    if topic == "memory":
+        runs = answer.get("runs", [])
+        run_text = ", ".join(
+            f"{run.get('storage')}/{run.get('max_values')}" for run in runs)
+        return (
+            f"memory: {answer.get('memory_benchmarks')} benchmark files; "
+            f"decision: {answer.get('decision')}; runs {run_text}"
+        )
+    if topic == "adaptive":
+        labels = answer.get("labels", {})
+        sparse = ", ".join(f"{name}={row.get('adaptive_sparse_selected')}"
+                           for name, row in labels.items())
+        equal = all(row.get("relation_record_equal") is True for row in labels.values())
+        zero = all(row.get("adaptive_rank_records_delta") == 0
+                   and row.get("adaptive_literal_records_delta") == 0
+                   for row in labels.values())
+        return (
+            f"adaptive: {len(labels)} labels, relation records equal {equal}, "
+            f"zero rank and literal deltas {zero}, sparse selected {sparse}; "
+            f"all exact {answer.get('all_exact')}"
+        )
+    if topic == "review":
+        questions = answer.get("questions", [])
+        parts = "; ".join(f"{item.get('id')}={item.get('status')}: {item.get('answer')}"
+                          for item in questions)
+        return f"review: {len(questions)} questions, {parts}"
+    if topic == "steps32_40":
+        return (
+            f"steps32_40: Step 32 {answer.get('step32_methods')} methods, "
+            f"Step 35 {answer.get('step35_blocks')} blocks, Step 36 "
+            f"{answer.get('step36_methods')} methods, Step 37 "
+            f"{answer.get('step37_rows')} rows, Step 38 "
+            f"{answer.get('step38_rows')} rows; Step 39 totals "
+            f"{answer.get('step39_totals')}; Step 40 totals "
+            f"{answer.get('step40_totals')}; stored checks "
+            f"{answer.get('step38_all_checks_pass')}, "
+            f"{answer.get('step39_all_source_checks_pass')}, "
+            f"{answer.get('step40_all_source_checks_pass')}"
+        )
+    if topic == "certificate":
+        states = answer.get("fixture_states", {})
+        return (
+            f"certificate: repaired states {states.get('certified_complete')} "
+            f"complete, {states.get('certified_tie_complete')} tie-complete, "
+            f"{states.get('exact_exhaustive')} exhaustive, "
+            f"{states.get('inconclusive')} inconclusive; non-inconclusive "
+            f"oracle {answer.get('non_inconclusive_oracle_matches')}/"
+            f"{answer.get('non_inconclusive_checked')}; supplied emits "
+            f"{len(answer.get('supplied_emitted_states', []))} states, unreachable "
+            f"{answer.get('supplied_unreachable_states')}"
+        )
+    if topic == "rewire":
+        return (
+            f"rewire: {answer.get('references')} references in "
+            f"{answer.get('files')} files, {answer.get('unique_paths')} unique "
+            f"paths; {answer.get('resolved_references')} resolved to "
+            f"{answer.get('resolved_unique_paths')} paths, "
+            f"{answer.get('unresolved_references')} absent external to "
+            f"{answer.get('unresolved_unique_paths')} paths; all rewired "
+            f"{answer.get('all_rewired')}"
+        )
+    if topic == "documents":
+        mismatches = answer.get("hash_mismatches", [])
+        return (
+            f"documents: README {answer.get('readme_matching')}/"
+            f"{answer.get('readme_claims')}, Whiteboard "
+            f"{answer.get('whiteboard_matching')}/{answer.get('whiteboard_claims')}; "
+            f"{len(mismatches)} hash mismatches; "
+            f"{answer.get('missing_working_count')} absent working references, "
+            f"{answer.get('missing_script_count')} absent script references; "
+            f"script count repaired {answer.get('script_count_defect_repaired')} "
+            f"with {answer.get('actual_scripts')} scripts"
+        )
+    return str(answer)
+
+
 def _self_static() -> Dict[str, object]:
     path = Path(__file__).resolve()
     tree = ast.parse(path.read_text(encoding="utf-8"))
@@ -2539,6 +3062,8 @@ def audit() -> Dict[str, object]:
     rewire = _rewire_report(objs)
     documents = _documents_report(objs, static)
     certificate = _certificate_report()
+    content = {} if parse_errors else _content_report(
+        objs, stored, certificate, rewire, documents)
     self_static = _self_static()
     refusals = {
         "supplied_scripts_not_run_or_imported": True,
@@ -2626,6 +3151,7 @@ def audit() -> Dict[str, object]:
         "folder": folder,
         "static": static,
         "stored": stored,
+        "content": content,
         "rewire": rewire,
         "documents": documents,
         "certificate": certificate,

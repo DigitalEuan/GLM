@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 430: `tool rgb working [topic]` answers
+ twelve stored-result topics -- step41, step42, step43, step44, topk, memory,
+ adaptive, review, steps32_40, certificate, rewire and documents -- with
+ exact values from the verified stored JSON, with new English routes).
 Last altered 21 December 2026 (Phase 428: `tool rgb working` answers from
  `reasoning/rgb_working.py` with the exact stored-record audit of the
  supplied `rgb_study/working` folder -- 112 JSON artifacts, portable
@@ -4383,15 +4387,29 @@ def _rgb_scripts(arg: str) -> ToolResult:
 
 
 def _rgb_working(arg: str) -> ToolResult:
-    """``tool rgb working`` -- the supplied rgb_study/working folder, marked first.
+    """``tool rgb working [topic]`` -- the supplied rgb_study/working folder.
 
-    Reads the supplied folder read-only and reports the 116-file snapshot,
-    all 112 stored JSON artifacts checked exactly, the portable rewire of all
-    237 /home/ubuntu references, document defects and repairs, the repaired
-    four-state certificate and refusals.  No supplied script is run or
-    imported and no stored measurement is retaken.
+    With no topic it reports the 116-file snapshot, all 112 stored JSON
+    artifacts checked exactly, the portable rewire, document defects, the
+    repaired certificate and refusals.  With one of the declared topics it
+    answers from the verified stored records directly.  No supplied script is
+    run or imported and no stored measurement is retaken.
     """
     from ..reasoning import rgb_working as rw
+    want = (arg or "").strip()
+    if want:
+        answer = rw.content_answer(want)
+        if not answer.get("known"):
+            return ToolResult(False, "rgb working: refused; " + str(answer.get("message")),
+                              {"topic": answer.get("topic"), "known": False,
+                               "refused": True, "held checks": False,
+                               "lean verified": False})
+        content = answer["answer"]
+        text = "rgb working: " + rw.content_text(str(answer["topic"]), content)
+        return ToolResult(True, text,
+                          {"topic": answer["topic"], "known": True,
+                           "content": content, "held checks": False,
+                           "lean verified": False})
     report = rw.audit()
     marks = report["marks"]
     snap = report["folder"]
@@ -6272,10 +6290,13 @@ TOOLS: Tuple[Tool, ...] = (
          "derive", (), "studies/RGB_SCRIPTS_STUDY.md", _rgb_scripts,
          takes="nothing: the audit reads folder rgb_study/scripts"),
     Tool("rgb working", "reasoning.rgb_working", "the supplied rgb_study "
-         "working folder audited exactly as stored records, marks first: "
-         "116-file snapshot, 112 JSON artifacts verified, 237 /home/ubuntu "
-         "references rewired, repaired four-state certificate, document "
-         "repairs, with timing/RSS/PIL/audio/benchmark claims refused",
+         "working folder audited exactly as stored records, marks first, and "
+         "its verified stored results answered by topic: step41, step42, "
+         "step43, step44, topk, memory, adaptive, review, steps32_40, "
+         "certificate, rewire and documents; 116-file snapshot, 112 JSON "
+         "artifacts verified, 237 /home/ubuntu references rewired, repaired "
+         "four-state certificate, with timing/RSS/PIL/audio/benchmark claims "
+         "refused",
          "derive", (), "studies/RGB_WORKING_STUDY.md", _rgb_working,
          takes="nothing: the audit reads folder rgb_study/working"),
     Tool("cohn elkies", "reasoning.cohn_elkies", "the phantom-hunt "
@@ -6721,6 +6742,61 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:show |read |give me |run )?(?:the )?rgb (?:study )?scripts"
      r"(?: (?:audit|report|study))?", "tool rgb scripts"),
     (r"rgb (?:study )?scripts (?:audit|report|study)", "tool rgb scripts"),
+    # 21 December 2026 (Phase 430): specific stored-result questions.
+    (r"(?:what is |what's |which )?(?:the )?rgb certificate states? (?:are |is )?"
+     r"unreachable", "tool rgb scripts"),
+    (r"(?:what|which) certificate states (?:does|do) rgb (?:study )?working "
+     r"(?:reach|emit|return)", "tool rgb working certificate"),
+    (r"(?:what|which) (?:paths|references) (?:does|do) rgb (?:study )?working "
+     r"rewire", "tool rgb working rewire"),
+    (r"(?:what|which) (?:document )?defects (?:does|do) rgb (?:study )?working "
+     r"record", "tool rgb working documents"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?(?:step ?41|reversible read perspectives|read perspectives)"
+     r"(?: results| report| audit)?", "tool rgb working step41"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?(?:step ?42|persisted audio replay|persisted replay)"
+     r"(?: results| report| audit)?", "tool rgb working step42"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?(?:step ?43|model reuse horizons|reuse horizons)"
+     r"(?: results| report| audit)?", "tool rgb working step43"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?(?:step ?44|compact persisted model|compact model)"
+     r"(?: results| report| audit)?", "tool rgb working step44"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?(?:top[- ]?k(?: comparison)?(?: results)?|top[- ]?k results)",
+     "tool rgb working topk"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?memory(?: decision| benchmarks?| results)?",
+     "tool rgb working memory"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?adaptive(?: comparison| results)?", "tool rgb working adaptive"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?(?:open (?:question )?review|review)(?: results)?",
+     "tool rgb working review"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?(?:steps? ?32 ?(?:to|-|through) ?40|steps32_40)(?: results)?",
+     "tool rgb working steps32_40"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?(?:certificate|repaired certificate)(?: states?| results)?",
+     "tool rgb working certificate"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?(?:rewire|paths|references)(?: results)?", "tool rgb working rewire"),
+    (r"(?:what (?:does|is|are) |show |read |give me )?(?:the )?rgb (?:study )?"
+     r"working (?:say about |say on |show about |results for |results on )?"
+     r"(?:the )?(?:document defects|documents|defects)(?: results)?",
+     "tool rgb working documents"),
     # 21 December 2026 (Phase 428): the supplied rgb_study working folder.
     (r"(?:what is |what's )?(?:in )?(?:the )?rgb (?:study )?working"
      r"(?: folder)?", "tool rgb working"),

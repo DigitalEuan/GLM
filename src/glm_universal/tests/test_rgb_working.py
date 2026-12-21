@@ -9,6 +9,7 @@ timing/benchmark claims, no float site, unchanged supplied bytes and
 ``tool rgb working`` with its English routes and CLI.
 
 *Created 21 December 2026 (Phase 428).*
+*Last altered 21 December 2026 (Phase 430: stored-result topic answers).*
 """
 from __future__ import annotations
 
@@ -314,6 +315,258 @@ def test_cli_marks_first_text_and_json_and_records():
     connected = (ROOT / "src" / "glm_universal" / "tests"
                  / "test_connected_machine.py").read_text(encoding="utf-8")
     assert '"rgb_working"' in connected
+
+
+
+def _has_float(value):
+    if isinstance(value, float):
+        return True
+    if isinstance(value, dict):
+        return any(_has_float(item) for item in value.values())
+    if isinstance(value, (list, tuple)):
+        return any(_has_float(item) for item in value)
+    return False
+
+
+def test_content_answers_exact_topics_no_float_and_refusal():
+    report = _report()
+    assert set(report["content"]) == set(W.TOPICS)
+    assert _has_float(report["content"]) is False
+    for topic in W.TOPICS:
+        answer = W.content_answer(topic)
+        assert answer["known"] is True
+        assert answer["refused"] is False
+        assert answer["topic"] == topic
+        assert _has_float(answer["answer"]) is False
+        assert W.content_text(topic, answer["answer"])
+    unknown = W.content_answer("bogus")
+    assert unknown["known"] is False
+    assert unknown["refused"] is True
+    assert "unknown rgb working topic" in unknown["message"]
+    assert report["folder"]["matches_recorded"] is True
+    assert report["folder"]["unchanged_after"] is True
+
+
+def test_step41_to_step44_content_values():
+    step41 = W.content_answer("step41")["answer"]
+    audio = step41["domains"]["audio_pcm16"]
+    assert audio["metadata"] == {"channels": 2, "sample_rate": 44100,
+                               "frames_used": 300000}
+    assert audio["mapping_roundtrip"] is True
+    absolute = audio["views"]["absolute_sample_address"]
+    delta = audio["views"]["temporal_delta_address"]
+    assert absolute["relation_hits"] == {"numerator": 826, "denominator": 75000}
+    assert delta["relation_hits"] == {"numerator": 23062, "denominator": 75000}
+    assert absolute["relation_bitmap_payload_bytes"] == 232724
+    assert delta["relation_bitmap_payload_bytes"] == 188252
+    puzzle = step41["domains"]["integer_puzzle_codebook"]
+    assert puzzle["rows_count"] == 1000
+    ordinal = puzzle["views"]["ordinal_value_address"]
+    gap = puzzle["views"]["row_local_gap_address"]
+    assert ordinal["relation_hits"] == {"numerator": 0, "denominator": 4284}
+    assert gap["relation_hits"] == {"numerator": 0, "denominator": 4284}
+    assert ordinal["relation_context_coverage"] == {"numerator": 1, "denominator": 4284}
+    assert gap["relation_context_coverage"] == {"numerator": 2, "denominator": 4284}
+    assert step41["all_mapping_roundtrips_pass"] is True
+    assert step41["all_checks_pass"] is True
+
+    step42 = W.content_answer("step42")["answer"]
+    assert step42["audio"] == {"channels": 2, "sample_rate": 44100,
+                             "frames_used": 300000}
+    assert step42["view_count"] == 14
+    assert step42["all_exact_roundtrips_pass"] is True
+    assert step42["all_rejection_tests_pass"] is True
+    assert step42["final_checkpoints"]["absolute_pcm16"]["aggregate"]["hit_rate"] == {
+        "numerator": 826, "denominator": 75000}
+    assert step42["final_checkpoints"]["temporal_delta_pcm16"]["aggregate"]["total_persisted_bytes"] == 2698232
+
+    step43 = W.content_answer("step43")["answer"]
+    assert step43["view_count"] == 16
+    assert step43["horizons"] == [1, 2, 4, 7]
+    assert step43["perspective_counts"] == {"absolute_pcm16": 8,
+                                            "temporal_delta_pcm16": 8}
+    assert step43["all_exact_roundtrips_pass"] is True
+
+    step44 = W.content_answer("step44")["answer"]
+    assert step44["view_count"] == 4
+    assert step44["main_model_bytes_saved"] == {"absolute_pcm16": 329718,
+                                               "temporal_delta_pcm16": 231183}
+    assert step44["compact_model_bytes_charged"] == {"absolute_pcm16": 326234,
+                                                     "temporal_delta_pcm16": 227687}
+    assert all(value is True for value in step44["main_flags"].values())
+    assert all(value is True for value in step44["pilot_flags"].values())
+    checks = step44["schema_review_checks"]
+    assert all(value is True for key, value in checks.items()
+               if key != "arithmetic_domain")
+    assert "integer" in checks["arithmetic_domain"].lower()
+
+
+def test_topk_memory_adaptive_review_content_values():
+    topk = W.content_answer("topk")["answer"]
+    assert topk["files"] == 15
+    assert topk["file_cases"] == 15
+    assert topk["file_comparisons"] == 62
+    assert topk["pilot_cases"] == 6
+    assert topk["pilot_comparisons"] == 30
+    assert topk["cases"] == 21
+    assert topk["comparisons"] == 92
+    assert topk["all_cases_pass"] is True
+    assert topk["all_comparisons_equal"] is True
+    ref = topk["dpisha_reference"]
+    assert ref["test_pixels"] == 22016
+    assert ref["rank_records"] == 4155
+    assert ref["literal_records"] == 17861
+    assert ref["queries"] == 15056
+    assert ref["certified_queries"] == 15056
+
+    memory = W.content_answer("memory")["answer"]
+    assert memory["memory_benchmarks"] == 22
+    assert memory["decision"].startswith("retain tuple-backed 32768 cache")
+    assert len(memory["runs"]) == 5
+    assert [run["storage"] for run in memory["runs"]] == [
+        "tuple", "array_u32", "bytes_u32", "tuple", "tuple"]
+    assert [run["max_values"] for run in memory["runs"]] == [
+        None, None, None, 256, 512]
+
+    adaptive = W.content_answer("adaptive")["answer"]
+    assert adaptive["experiment_files"] == 26
+    assert adaptive["all_exact"] is True
+    assert adaptive["all_relation_paths_equal"] is True
+    labels = adaptive["labels"]
+    assert set(labels) == {"additional", "bv2", "dpisha", "masai_mara", "otob"}
+    assert all(row["relation_record_equal"] is True for row in labels.values())
+    assert all(row["adaptive_rank_records_delta"] == 0
+               and row["adaptive_literal_records_delta"] == 0
+               for row in labels.values())
+    assert labels["additional"]["adaptive_sparse_selected"] == 191133
+    assert labels["otob"]["adaptive_sparse_selected"] == 3655
+
+    review = W.content_answer("review")["answer"]
+    assert review["evidence_file_count"] == 8
+    assert len(review["questions"]) == 8
+    assert [item["status"] for item in review["questions"]] == [
+        "partially_answered", "answered_for_tested_rule",
+        "answered_for_tested_representations", "partially_answered",
+        "open", "answered_for_tested_rules", "open", "open"]
+    assert all(item["answer"] for item in review["questions"])
+    assert set(review["capacity_winners"]) == {
+        "low_colour_structured", "medium_colour", "photographic"}
+
+
+def test_steps32_40_certificate_rewire_documents_content_values():
+    steps = W.content_answer("steps32_40")["answer"]
+    assert steps["step32_methods"] == 23
+    assert steps["step32_domains"] == 7
+    assert steps["step33_domains"] == 7
+    assert steps["step34_domains"] == 7
+    assert steps["step35_blocks"] == 6635
+    assert steps["step35_domains"] == 7
+    assert steps["step36_methods"] == 98
+    assert steps["step36_domains"] == 7
+    assert steps["step37_rows"] == 70
+    assert steps["step37_domains"] == 10
+    assert steps["step38_rows"] == 560
+    assert steps["step38_domains"] == 10
+    assert steps["step39_totals"] == {
+        "strict_rows_tested": 98, "strict_rows_eligible": 10,
+        "pooled_rows_tested": 98, "pooled_rows_positive_for_diagnostic": 10}
+    assert steps["step40_totals"] == {
+        "strict_frozen_rows_tested": 98, "strict_bitmap_eligible_rows": 11,
+        "pooled_bitmap_positive_diagnostic_rows": 11}
+    assert steps["step38_all_checks_pass"] is True
+    assert steps["step39_all_source_checks_pass"] is True
+    assert steps["step40_all_source_checks_pass"] is True
+
+    certificate = W.content_answer("certificate")["answer"]
+    assert certificate["fixture_states"] == {
+        "certified_complete": 7, "certified_tie_complete": 43,
+        "exact_exhaustive": 72, "inconclusive": 6}
+    assert certificate["all_four_reachable"] is True
+    assert certificate["non_inconclusive_oracle_matches"] == 122
+    assert certificate["supplied_unreachable_states"] == [
+        "certified_complete", "inconclusive"]
+
+    rewire = W.content_answer("rewire")["answer"]
+    assert rewire["references"] == 237
+    assert rewire["files"] == 105
+    assert rewire["resolved_references"] == 35
+    assert rewire["unresolved_references"] == 202
+    assert rewire["all_rewired"] is True
+
+    documents = W.content_answer("documents")["answer"]
+    assert documents["readme_matching"] == 13
+    assert documents["readme_claims"] == 14
+    assert documents["whiteboard_matching"] == 19
+    assert documents["whiteboard_claims"] == 20
+    assert len(documents["hash_mismatches"]) == 2
+    assert documents["missing_working_count"] == 17
+    assert documents["missing_script_count"] == 10
+    assert documents["script_count_defect_repaired"] is True
+    assert documents["actual_scripts"] == 32
+
+
+def test_topic_routes_cli_and_previous_questions():
+    routes = {
+        "what does rgb working say about reversible read perspectives": "tool rgb working step41",
+        "what are the rgb working step 41 results": "tool rgb working step41",
+        "what are the rgb working step 42 results": "tool rgb working step42",
+        "what are the rgb working step 43 results": "tool rgb working step43",
+        "what are the rgb working step 44 results": "tool rgb working step44",
+        "what are the rgb working top-k comparison results": "tool rgb working topk",
+        "what does rgb working say about memory": "tool rgb working memory",
+        "what does rgb working say about adaptive comparison": "tool rgb working adaptive",
+        "what is the rgb working open review": "tool rgb working review",
+        "what are the rgb working steps 32 to 40 results": "tool rgb working steps32_40",
+        "what certificate states does rgb working reach": "tool rgb working certificate",
+        "what paths does rgb working rewire": "tool rgb working rewire",
+        "what document defects does rgb working record": "tool rgb working documents",
+        "which rgb certificate states are unreachable": "tool rgb scripts",
+    }
+    for question, expected in routes.items():
+        assert tb.phrase_tool(question) == expected, question
+
+    got = tb.run_tool("tool rgb working step41")
+    assert got.ok, got.text
+    assert "826/75000 absolute and 23062/75000 temporal" in got.text
+    assert "300000 frames at 44100 Hz" in got.text
+    assert got.figures["topic"] == "step41"
+    assert got.figures["content"]["domains"]["audio_pcm16"]["rows_count"] is None
+    refused = tb.run_tool("tool rgb working bogus")
+    assert refused.ok is False
+    assert "unknown rgb working topic" in refused.text
+
+    class TopicArgs:
+        topic = "step41"
+        json = False
+
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert tools._rgb_working(TopicArgs()) == 0
+    assert "826/75000 absolute and 23062/75000 temporal" in out.getvalue()
+
+    class TopicJsonArgs:
+        topic = "topk"
+        json = True
+
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert tools._rgb_working(TopicJsonArgs()) == 0
+    payload = json.loads(out.getvalue())
+    assert payload["topic"] == "topk"
+    assert payload["answer"]["comparisons"] == 92
+    assert payload["answer"]["dpisha_reference"]["certified_queries"] == 15056
+
+    class BadArgs:
+        topic = "bogus"
+        json = False
+
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert tools._rgb_working(BadArgs()) == 1
+    assert "unknown rgb working topic" in out.getvalue()
+    study = (ROOT / "studies" / "RGB_WORKING_USE_STUDY.md").read_text(
+        encoding="utf-8")
+    assert "A1" in study and "A6" in study
 
 
 if __name__ == "__main__":

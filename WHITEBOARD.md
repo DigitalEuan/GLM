@@ -1,6 +1,16 @@
 # Whiteboard — the round in progress
 
 
+## Closed — rgb_study working stored results answered by topic (21 December 2026, Phase 430)
+
+**The line.** The user's check showed that the folder audit gave only a fixed summary; the logical next step is to answer specific GLM questions from the verified stored records, without running supplied code or retaking measurements.
+
+**Declared before code.** `studies/RGB_WORKING_USE_STUDY.md` §1–§4 fixes the question, marks A1–A6, the exact stored values to return, the no-float control and the limits; the pre-registration is committed as `367a8429`.
+
+**What was built.** `reasoning/rgb_working.py` adds `content_answer(topic)` and `content_text(topic, answer)` for 12 topics (`step41`, `step42`, `step43`, `step44`, `topk`, `memory`, `adaptive`, `review`, `steps32_40`, `certificate`, `rewire`, `documents`) from the 112 verified JSON files. `runtime/toolbox.py` accepts a topic and adds English routes; `tools.py` accepts `tools rgb-working <topic>` in text and JSON; `tests/test_rgb_working.py` grows to 14 focused tests; `intake use rgb_study` records the passing Step 41 question.
+
+**Seen.** Marks A1–A6 met; 0 float values in the stored content; module 0 float sites and 0 certain float divisions; folder unchanged (116 files, 52,934,766 bytes, SHA-256 `fd6146c9...a8b7`). Step 41 gives audio 300000 frames at 44100 Hz, final relation hits `826/75000` absolute and `23062/75000` temporal, relation bitmap payload bytes 232724 and 188252; puzzle 1000 rows with `0/4284` hits both views. Step 42 gives 14 views; Step 43 gives 16 views and horizons `[1,2,4,7]`; Step 44 gives 4 views with model bytes saved 329718 absolute and 231183 temporal. Top-k gives 21 cases and 92 comparisons all equal, `dpisha` reference 22016 pixels / 4155 rank / 17861 literal / 15056 certified queries. Memory gives the stored decision and 5 runs; adaptive gives 5 labels with zero deltas; review gives 8 statuses and answers; Step 32–40 give 23 methods / 6635 blocks / 98 methods / 70 rows / 560 rows and Step 39/40 totals 98/10 and 98/11; certificate gives 7/43/72/6; rewire and documents give their recorded counts. Specific GLM questions exit 0; `tool rgb working step41` and `tools rgb-working topk --json` answer; 14 focused tests pass; `intake use` pass; no supplied byte changed, no script ran, no measurement was retaken; no held check ran and no Lean verification is claimed.
+
 ## Closed — review: restored the rgb_study scripts tool after the working intake repair (21 December 2026, Phase 429)
 
 **The check.** The user asked whether the recent rounds were only folder management. The check found one concrete regression: Phase 428 replaced the intake script count from 27 to 32, but `reasoning/rgb_scripts.py` still required the intake to say 27, so mark F6 became false, `tool rgb scripts` returned marks 7/8, `GLM.py -q "what is in rgb scripts"` refused, and 3 of the 10 tests in `tests/test_rgb_scripts.py` failed.

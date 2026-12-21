@@ -215,6 +215,20 @@
 # -- Lean derivation certificates under RequestProject/GLM/Derivation/ and
 # reusable exact dynamics templates, with `derived` unchanged at 8 of 12).
 
+# Also 21 December 2026 (Phase 430: the verified stored results of
+# `rgb_study/working/` now answer the GLM by topic in `RGB_WORKING_USE_STUDY.md`:
+# 12 topics (step41, step42, step43, step44, topk, memory, adaptive, review,
+# steps32_40, certificate, rewire, documents) built exactly from the 112 JSON
+# files, with zero float values; Step 41 hits 826/75000 absolute and 23062/75000
+# temporal; Step 42 14 views; Step 43 16 views and horizons [1,2,4,7]; Step 44
+# 4 views with 329718/231183 model bytes saved; top-k 21 cases and 92
+# comparisons; memory decision and 5 runs; adaptive 5 labels; review 8 statuses
+# and answers; Step 32-40 counts and totals; certificate 7/43/72/6; rewire and
+# documents; `tool rgb working <topic>` and `tools rgb-working <topic>` answer
+# text and JSON; specific GLM questions exit 0; 14 focused tests pass; `intake
+# use` records the passing Step 41 run; marks A1-A6 met; no supplied edit, no
+# script run, no measurement retaken, no held check or Lean claim).
+
 # Also 21 December 2026 (Phase 429 review: the Phase 428 intake script-count
 # repair left `rgb_scripts` F6 false because the audit still required intake
 # to say 27; `tool rgb scripts` returned marks 7/8 and its GLM route refused.
