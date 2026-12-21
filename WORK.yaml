@@ -39,6 +39,7 @@
 # measured, 8 of 8 marks met; window measured, named open questions and
 # outside-head evidence in `DIALOGUE_REST_STUDY.md`).
 #
+# Last altered 21 December 2026 (Phase 441: `REACH_WIDEN_STUDY.md` pre-registers Task 3 under marks W1-W8 -- seven new question classes with paraphrases, derived-vs-recalled split per class, six named reach fixes, three scored sets re-taken, confident-wrong 0 outside the named iron catch test; no held check run).
 # Last altered 21 December 2026 (Phase 440: owner policy D-024 logged; Task 1 paused; `SCORED_SETS_TWO_STUDY.md` pre-registered and measured Task 2 under marks T1-T8, 8 of 8 met: contract 245/245 with 0 wrong and 51/51 refusal reasons calibrated, held-out 89/90 with only the iron 55.84 catch test wrong and 20/20 paraphrase groups stable, adversarial 59/67 with 0 wrong and 8/42 unexpected refusals; lcm(0,5)=0 and H (Hydrogen) fix the two form misses; the answer-dashboard D7 is amended; the typed-plans cache is re-taken; no held check ran).
 # Last altered 21 December 2026 (Phase 439: `DERIVED_COUNT_TWO_STUDY.md` pre-registers and measures Task 1 part 2 under marks H1-H8 8 of 8: derived 19 of 23 -> 29 of 33 (87.87%), rule 21 of 21, reach unchanged, four non-derived rows explained in `DERIVED_COUNT_STUDY.md` §9).
 # Last altered 21 December 2026 (Phase 438: owner decisions D-017 to D-023 recorded; the three VNA traces and the audio file are brought into `source_material/ToDo/`; `DERIVED_COUNT_STUDY.md` pre-registered and measured Task 1 part 1, growing the derived count honestly under marks G1-G8: derived 10 of 14 -> 19 of 23 (82.60%), rule 17 of 17, reach unchanged).
@@ -1751,26 +1752,24 @@ last_altered: 20 December 2026  # Phase 403: confidence at rate 3/5; named subst
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: machine-reading
-  phase: 440
-  focus: "Task 2 of the owner's development queue, in small focused batches (Task 1 paused at derived 29 of 33, rule 21 of 21): declare the rule and marks T1-T8 before code in `SCORED_SETS_TWO_STUDY.md`; re-take the three scored sets on the current tree; keep iron's `55.84` against the declared `55.845` as the intentional catch test; fix the remaining fragment mismatches on the scored sets; and align the 51 contract-set refusal reasons so every refusal names the real missing precondition, with confident-wrong 0 apart from the named iron catch test."
-  next_action: "Phase 440 measured Task 2 (8 of 8 marks met): stored report dated 21 December 2026 reads contract 245/245 (0 wrong, 51/51 refusal reasons calibrated), held-out 89/90 (only the iron catch test wrong, 20/20 stable) and adversarial 59/67 (0 wrong, 8/42 unexpected refusals, 24/25 calibrated); the typed-plans cache was re-taken after the lcm fix. Next: Task 3 (widen reasoning reach with new question classes and paraphrases, report derived vs recalled) stays queued; Task 1 later parts wait; a-sqrt-neg calibration and report relay/anonymous contention timing stay noted. Parked: formula_wheel Priority 2, rgb_study wiring, HISTORY_RECORDED_NOW_V4_STUDY wording layer, cent_compiler_v12/tests left aside, the iron 55.84 answer as a known catch test; holds stay: ubp_system_kb, ubp_lang_kb_combined_v4, the owner Lean build and the standing checks."
+  phase: 441
+  focus: "Task 3 of the owner's development queue, in small focused batches (Tasks 1 paused and 2 done): declare the rule and marks W1-W8 before code in `REACH_WIDEN_STUDY.md`; widen reasoning reach with seven new question classes and their paraphrases (temperature conversion, compound feet-and-inches, measured-quantity compare, median, rational square root, isotope atomic mass, nuclide half-life); report derived vs recalled for each class; lower the 8/42 adversarial unexpected refusals honestly; and keep confident-wrong at zero outside the named iron catch test."
+  next_action: "Phase 441 pre-registers Task 3 under marks W1-W8; baseline measured on the current tree, then the seven new classes and the six named reach fixes are implemented, the three scored sets are re-taken and stored, and the derived-vs-recalled split is reported. Next incoming tasks after Task 3: Task 1 later parts (derived 29 of 33), remaining reach gaps (s-boiling-water source fact, further classes), Task 2 housekeeping (report contention timeout note), BUILD_ORDER #5 typed multi-turn state and #6 external ground truth, and the parked formula_wheel, rgb_study, HISTORY_RECORDED_NOW_V4_STUDY and cent_compiler_v12/tests items; holds stay: ubp_system_kb, ubp_lang_kb_combined_v4, the owner Lean build and the standing checks."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
-    - studies/SCORED_SETS_TWO_STUDY.md
-    - studies/ANSWER_DASHBOARD_STUDY.md
-    - src/glm_universal/evaluation/scored_sets.py
+    - studies/REACH_WIDEN_STUDY.md
     - src/glm_universal/runtime/semantic_plan.py
-    - src/glm_universal/reasoning/column_extremum.py
-    - src/glm_universal/reasoning/answer_dashboard.py
-    - src/glm_universal/tests/test_scored_sets.py
-    - src/glm_universal/tests/test_answer_dashboard.py
-    - src/glm_universal/tests/test_column_extremum.py
+    - src/glm_universal/evaluation/reach_widen.py
+    - src/glm_universal/evaluation/scored_sets.py
+    - src/glm_universal/tests/test_reach_widen.py
     - src/glm_universal/evaluation/README.md
+    - src/glm_universal/_derived/reach_widen_report.json
     - src/glm_universal/_derived/scored_sets_report.json
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_derive_rule.py src/glm_universal/tests/test_derive_dashboard.py src/glm_universal/tests/test_blockers.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_reach_widen.py src/glm_universal/tests/test_semantic_plan.py src/glm_universal/tests/test_scored_sets.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation.reach_widen --store"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
