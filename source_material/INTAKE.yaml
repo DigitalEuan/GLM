@@ -1059,18 +1059,25 @@ items:
   glm_gain:
     gives: 'a relation compiled: its atomic steps in order, the physical implementations enumerated
       with the delta-sigma count, the cheapest one with its components and cost, the five fidelity
-      layers, a SPICE netlist and the certificate''s checks and gaps; and why the one partial certificate
-      is partial: the square-root formula''s three stages (scale, div, sqrt), two unresolved boundaries,
-      and the difference between a missing compile mapping, a working adapter not wired in, and an
-      unsupported primitive -- with the compiler''s own boundary (a declared proposal, not a fabricated
-      device) carried in every answer'
-    reaches: '`tool compile <formula>` and `tool compile gaps` on the answering path, through `cent_bridge.compile_formula`
-      and `cent_bridge.transfer_validate`; the fifteen formula wheels still answer through `tool derive`'
-    shows: '`CENT_COMPILER_STUDY` §4 and `CENT_CERTIFICATE_GAPS_STUDY` §8: 5 of 5 formulas compiled,
-      4 of 5 with a clean certificate (    the square-root formula''s is partial, with failed checks validated transfer handoff and stage boundary contracts); stages scale(gap), div(pass 3/3 log-domain-arithmetic),
-      sqrt(gap); 2 boundaries, 0 compatible, 2 unresolved, 0 incompatible; direct transfer validation
-      div 3/3, sqrt 3/3 via log-domain-sqrt, scale refused as an unknown operation contract; 4/4 module
-      marks and 6/6 study marks met'
+      layers, a SPICE netlist and the certificate''s checks and gaps; why the one partial certificate
+      is partial; and the compiler''s remaining folders read exactly: patch statistics and applied-tree
+      dry-run (d10 343 sections, 314 mode-only, 29 changed, 73 hunks, 7 new files), the Tier-D refutation
+      ledger (13 instances, 8 generated negatives, 10 derived obligations, 1 retired lead) and the
+      capability registry (29 atomic and 12 composite primitives, 41 implemented_tested contracts)
+      with the scale registry/transfer mismatch -- with the compiler''s own boundary (a declared proposal,
+      not a fabricated device) carried in every answer'
+    reaches: tool compile <formula>, tool compile gaps, tool compile patches, tool compile capabilities
+      and tool compile refutations on the answering path, through cent_bridge.compile_formula, transfer_validate,
+      refutation_ledger and capability_registry; the fifteen formula wheels still answer through tool
+      derive
+    shows: 'CENT_COMPILER_STUDY §4, CENT_CERTIFICATE_GAPS_STUDY §8 and CENT_UNREAD_FOLDERS_STUDY §8:
+      5 of 5 formulas compiled, 4 clean and 1 partial; stages scale(gap), div(pass 3/3 log-domain-arithmetic),
+      sqrt(gap); 2 unresolved boundaries; direct transfer div 3/3, sqrt 3/3 via log-domain-sqrt, scale
+      refused as an unknown operation contract; d10 343 sections (314 mode-only, 29 changed, 73 hunks,
+      7 new files), reverse dry-run 339 files exit 0; refutation ledger ok with 13 instances, 8 generated
+      negatives, 10 derived obligations, 0 authored, 1 retired lead; capability registry 29 atomic
+      + 12 composite, 41 contracts all implemented_tested, tiers 13/8/5/3; module 4/4 and study 6/6
+      marks met'
   disposition:
     decision: helps
     basis: The wheels are installed provisionally by the owner's decision and `tool derive` answers
@@ -1078,7 +1085,11 @@ items:
       and the owner's build record remain. The two certificate gaps were located on 20 December 2026
       (Phase 416, CENT_CERTIFICATE_GAPS_STUDY) -- sqrt has a passing log-domain-sqrt adapter but no
       compile stage mapping, scale has no operation contract, and both boundaries are unresolved;
-      the certificate stays partial and the owner's build record remains.
+      the certificate stays partial and the owner's build record remains. Phase 417
+      (CENT_UNREAD_FOLDERS_STUDY) read the three remaining unread folders -- d10 is applied
+      and a superset, the refutation ledger is ok, and the capability registry has 29 atomic
+      and 12 composite primitives with all 41 contracts implemented_tested while the transfer
+      lookup refuses scale as an unknown operation contract; the item stays at lean_written.
     date: 20 December 2026
   stage: lean_written
   studies:
@@ -1087,6 +1098,7 @@ items:
   - CENT_COMPILER_STUDY
   - CENT_OPEN_PARTS_STUDY
   - CENT_CERTIFICATE_GAPS_STUDY
+  - CENT_UNREAD_FOLDERS_STUDY
   tests:
   - tests/test_physical_compiler.py
   - item:cent test
@@ -1095,6 +1107,7 @@ items:
   - tests/test_wheels.py
   - tests/test_derive_query.py
   - tests/test_cent_certificate_gaps.py
+  - tests/test_cent_unread_folders.py
   test_results:
   - test: item:cent test
     result: pass
@@ -1696,6 +1709,10 @@ items:
     result: pass
     detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
     date: 20 December 2026
+  - test: tests/test_cent_unread_folders.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 20 December 2026
   lean:
   - Wheels/CentWheels
   - IntakeChecks/Derivability
@@ -1733,19 +1750,18 @@ items:
     W22-03 settled not derivable; 16 of 17 marks met or reported, E2 not met (the supplied W4 also
     omits the repository case W4-M1)'
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "why is the compile certificate partial"
+    command: .venv/bin/python src/GLM.py -q "what operations can the cent compiler implement"
     date: 20 December 2026
-    shows: 'the compile certificate gaps on the answering path: 5 formulas compiled, 4 clean and 1
-      partial (velocity = (2 * energy / mass)^(1/2)) with failed checks validated transfer handoff
-      and stage boundary contracts; stages scale(gap), div(pass 3/3 log-domain-arithmetic), sqrt(gap);
-      2 unresolved boundaries; direct sqrt probe passes 3/3 via log-domain-sqrt while scale is refused
-      as an unknown operation contract'
+    shows: 'the compiler capability registry on the answering path: 29 atomic and 12 composite primitives,
+      41 contracts all implemented_tested, tiers 13/8/5/3, and the scale mismatch where the registry
+      says implemented_tested but the transfer lookup refuses scale as an unknown operation contract;
+      sqrt and div pass 3/3'
     status: pass
-    output: 'ANSWER  compile gaps: marks 4/4 met. five declared formulas: 5 compiled, 4 clean, 1 partial
-      (velocity = (2 * energy / mass)^(1/2)) with failed checks validated transfer handoff, stage
-      boundary contracts square-root stages: 3 (scale, div, sqrt); 1 pass (div, 3/3 fixed vectors,
-      log-domain-arithmetic), 2 gaps (scale, sqrt) boundaries: 2, 0 compatible, 2 unresolved, 0 incompatible:
-      no declared stage i'
+    output: 'ANSWER  compile capabilities: marks 4/4 met. 29 atomic and 12 composite primitives, 41
+      contracts, all implemented_tested; tiers classical 13, conservative 8, continuum 5, stochastic_topological
+      3; atomic: sum, neg, mult, scale, accum, rate, wrap, spatial, exp, log, sat, hysteresis, delay,
+      grad, div_spatial, curl, laplacian, boundary, junction_0, junction_1, gyrator, transformer,
+      dissipate, store_p'
   acceptance:
     study: CENT_WHEELS_STUDY
     criterion: A supplied formula wheel (W16–W42) is absorbed when, after rule R, it has at least
@@ -1957,19 +1973,25 @@ items:
       so the span statement is over Q for exponents as well
     - 'W22-03 (diffusion_coefficient = diffusion_flux / concentration_gradient): settle whether it
       is derivable; the engine says no, the wheel says yes'
-  last_action: '20 December 2026: Phase 416 located and explained the two compile certificate gaps
-    (CENT_CERTIFICATE_GAPS_STUDY): 5 formulas compiled, 4 clean, 1 partial on velocity = (2 * energy
-    / mass)^(1/2); stages scale(gap), div(pass 3/3 log-domain-arithmetic), sqrt(gap); 2 boundaries,
-    0 compatible, 2 unresolved, 0 incompatible; direct transfer div 3/3, sqrt 3/3 via log-domain-sqrt,
-    scale refused as an unknown operation contract; tool compile gaps answers through three English
-    routes and tools compile-gaps with marks K1-K4 first; 9 focused tests pass; supplied item
-    unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 71094ca3ba14...); GLM gain refreshed;
-    no held check ran and no Lean verification is claimed'
-  next_step: 'the compiler-side change to give scale an operation contract and wire the passing
-    log-domain-sqrt adapter and stage interfaces into the compile certificate (so the partial becomes
-    clean) is the next compiler work; owner: run scripts/rebuild_lean.sh; when its build record
-    verifies the Lean files, `python3 -m glm_universal.intake confirm-build cent_compiler_v12`;
-    the item stays at lean_written, no held check ran and no Lean verification is claimed'
+  last_action: '20 December 2026: Phase 417 audited the three unread folders of cent_compiler_v12
+    as CENT_UNREAD_FOLDERS_STUDY: d10 has 343 sections (314 mode-only, 29 changed, 73 hunks, 7
+    new files), supersets d8 and d9, and its reverse dry-run checks 339 files with exit 0;
+    review/refuter_demo.py gives the Tier-D ledger with 13 instances, 8 generated negatives,
+    10 derived obligations, 0 authored and 1 retired lead; tools/export_capabilities.py gives
+    29 atomic and 12 composite primitives, 41 contracts all implemented_tested and tiers 13/8/5/3;
+    the transfer lookup knows 10 names and refuses scale as an unknown operation contract although
+    the registry says implemented_tested, while sqrt and div pass 3/3; tool compile patches,
+    tool compile capabilities and tool compile refutations answer with English routes and
+    tools compile-folders with marks P1-C2 first; 9 focused tests pass; the CENT_WHEELS_STUDY
+    register moves patches, review and tools from unread to taken; supplied item unchanged
+    (343 non-cache files, 4,824,833 bytes, SHA-256 71094ca3ba14...); GLM gain refreshed; no held
+    check ran and no Lean verification is claimed'
+  next_step: 'the compiler-side change to give scale a transfer contract or correct the registry
+    claim about transfer support, and to wire sqrt and P1-C2 stage interfaces into the compile
+    certificate so the partial becomes clean; owner: run scripts/rebuild_lean.sh; when its build
+    record verifies the Lean files, `python3 -m glm_universal.intake confirm-build cent_compiler_v12`;
+    the item stays at lean_written; the separate erdos_lefttosolve_study/raw register row remains
+    open; no held check ran and no Lean verification is claimed'
 - id: conversation_experiment
   path: done/conversation_experiment
   kind: code
@@ -3262,8 +3284,8 @@ items:
       1/100, WALK = 5 gain 691/122880 is under it, and the 14-bit second-order register at WALK =
       4 loses 383/49152, with control gain 0, oracle 1 and history 15947/73728 beaten by 42749/147456'
     reaches: tools hidden-memory, and the frame's eight declared questions (6 answered, 2 refused
-      by name, with the longer-walk refusal pointing at tool hidden memory longer); and tool
-      hidden memory longer with three English routes from reasoning/hidden_memory_longer.py
+      by name, with the longer-walk refusal pointing at tool hidden memory longer); and tool hidden
+      memory longer with three English routes from reasoning/hidden_memory_longer.py
     shows: the frame's 8 checks pass, and the declared set scores 6 correct, 2 correct refusals, 0
       wrong; the seven-bit gain 235/49152 is under the floor 1/100; the follow-up prints 5/6 module
       marks met with J5 missed, WALK = 6 gain 10637/589824 and bar met True, and the second-order

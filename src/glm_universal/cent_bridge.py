@@ -1,5 +1,10 @@
 """The cent transfer compiler, as the GLM's source of proposals.
 
+*Last altered 20 December 2026 (Phase 417: adds ``capability_registry`` and
+``refutation_ledger`` for the supplied ``tools/export_capabilities.py`` and
+``review/refuter_demo.py`` scripts, both read through subprocesses with
+bytecode writing disabled).*
+
 *Last altered 20 December 2026 (Phase 416: adds ``transfer_validate`` for the
 compiler's own single-operation transfer validation and disables bytecode in
 its subprocesses).*
@@ -177,6 +182,61 @@ def transfer_validate(operation: str, *, target: str = "glm-reference",
         command += ["--mechanism", mechanism]
     command.append("--validate")
     return _run(command, timeout=timeout)
+
+
+def _run_script(relative: Sequence[str], args: Sequence[str] = (),
+                *, timeout: int = 180) -> Dict[str, Any]:
+    """Run one supplied Python script through a subprocess and parse its JSON.
+
+    The script is never imported: this is the same read-only subprocess
+    boundary as :func:`_run`.  Bytecode writing is disabled so a probe leaves
+    no file in the supplied item.
+    """
+    folder = _require()
+    script = folder.joinpath(*relative)
+    if not script.is_file():
+        raise CentUnavailable(f"the supplied script is not in this checkout: {script}")
+    argv = [sys.executable, str(script), *args]
+    try:
+        env = dict(os.environ)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        completed = subprocess.run(
+            argv,
+            cwd=str(folder),
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+            env=env,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise CentError(f"{' '.join(relative)} could not be run: {exc}") from exc
+    if completed.returncode != 0:
+        detail = (completed.stderr or completed.stdout or "").strip().splitlines()
+        raise CentError(
+            f"{' '.join(relative)} failed with exit {completed.returncode}: "
+            f"{detail[0] if detail else 'no output'}"
+        )
+    try:
+        payload = json.loads(completed.stdout)
+    except json.JSONDecodeError as exc:
+        lines = (completed.stdout or completed.stderr or "").strip().splitlines()
+        reason = lines[0] if lines else "no output"
+        raise CentError(f"{' '.join(relative)} did not return JSON: {reason}") from exc
+    if not isinstance(payload, dict):
+        raise CentError(
+            f"{' '.join(relative)} returned {type(payload).__name__}, not an object")
+    return payload
+
+
+def capability_registry(*, timeout: int = 180) -> Dict[str, Any]:
+    """Render the supplied compiler's capability registry as ``cent-capabilities/1``."""
+    return _run_script(("tools", "export_capabilities.py"), timeout=timeout)
+
+
+def refutation_ledger(*, timeout: int = 180) -> Dict[str, Any]:
+    """Render the supplied compiler's Tier-D refutation ledger as JSON."""
+    return _run_script(("review", "refuter_demo.py"), ("--json",), timeout=timeout)
 
 
 def originate(*, search: str = "analogies", timeout: int = 180) -> Dict[str, Any]:

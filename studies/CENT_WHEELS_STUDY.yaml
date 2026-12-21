@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 14 December 2026 (study_manifest --sync).
+# Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '63 of 64 laws licensed and 0 of 51 not-a-laws licensed with the cent wheels (bars: at
@@ -52,6 +52,7 @@ file_refs:
   test:
   - test_axiom_graph.py
   - test_blueprint.py
+  - test_cent_unread_folders.py
   - test_cent_wheels.py
   - test_constants.py
   - test_design_front.py
@@ -74,7 +75,7 @@ follow_ups: []
 hand_fields: []
 id: CENT_WHEELS_STUDY
 junctions: []
-last_altered: 14 December 2026
+last_altered: 20 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -153,6 +154,7 @@ marks:
   - S3
   - S4
   - S5
+  - A1
   - L1
   - M1
   - M2
@@ -206,7 +208,8 @@ question: Of the formula wheels supplied with `cent_compiler_v12`, which are sou
   control refused — and do the sound ones, absorbed, let the GLM's exact engine answer derivability questions
   in the new domains that it refuses without them, with no answer wrong?
 recomputed_by: '`glm_universal.wheels.cent_wheels_study.cent_wheels_report`'
-related: []
+related:
+- CENT_UNREAD_FOLDERS_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1
@@ -249,6 +252,8 @@ sections:
   heading: '14. `physical.py` with `fabrication.py`: the reference netlist and the declared geometry'
 - anchor: 15-devicepys-dynamic-bindings-with-dynamicspy-the-continuous-models-run
   heading: '15. `device.py`''s dynamic bindings with `dynamics.py`: the continuous models run'
+- anchor: 16-the-folders-patches-review-and-tools-20-december-2026
+  heading: 16. The folders `patches/`, `review/` and `tools/` (20 December 2026)
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: closed

@@ -4,9 +4,9 @@
 
 **Question.** What do the three unread folders of the supplied `cent_compiler_v12` item — `patches/`, `review/` and `tools/` — hold, are their claims true and exact, and can their results be made available to the GLM without editing the supplied compiler or running the owner-side Lean build?
 
-**Verdict.** Not yet measured; pre-registered.
+**Verdict.** Measured exactly and read only: the three folders are read and their claims hold; `scale` is declared `implemented_tested` in the capability registry but refused as an unknown operation contract by the transfer lookup; the supplied item is unchanged and all six marks P1, R1, C1, C2, A1 and I1 are met.
 
-**Deciding figure.** Pre-registered before any module of the round exists; the exact figures follow in §8.
+**Deciding figure.** `d10_unblock.patch` has 343 sections (314 mode-only, 29 changed, 73 hunks, 7 new files), is a superset of `d8` and `d9`, and its reverse dry-run checks 339 files with exit 0 and 0 failed hunks; the refutation ledger is `ok` with 13 instances, 8 generated negatives, 10 derived obligations and 0 authored; the capability registry has 29 atomic and 12 composite primitives, 41 contracts all `implemented_tested`, and tiers 13/8/5/3, yet the transfer lookup knows 10 names and refuses `scale` as an unknown operation contract. The supplied item is unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`.
 
 **Recomputed by.** `glm_universal.reasoning.cent_unread_folders.report`
 
@@ -15,6 +15,8 @@
 ---
 
 *Created 20 December 2026 by the intake round of Phase 417 (directives D13, D22 and D23): the pre-registration of the three unread folders left by `cent_compiler_v12` in `CENT_WHEELS_STUDY.md` §The folders, one at a time, written before any module of this round exists.*
+
+*Last altered 20 December 2026 (Phase 417: the result, tables, checks, boundaries and marks P1–I1 are recorded in §8).*
 
 ## 0. What this document is
 
@@ -95,4 +97,72 @@ No Lean file is written this round. The supplied item's existing Lean obligation
 
 ## 8. The result
 
-The result is recorded after the measurement and checks run. All six marks P1, R1, C1, C2, A1 and I1 are declared in §3; §8 reports what works, what fails and what remains open.
+**Verdict.** Measured exactly and read only: the three folders are read and their claims hold; the registry/transfer mismatch on `scale` is recorded; the supplied item is unchanged. **All six marks P1, R1, C1, C2, A1 and I1 are met.**
+
+### 8.1 The patches (P1)
+
+| Patch | Bytes | Sections | Mode-only | Changed | Hunks | Adds | Deletes | New files |
+|---|---|---|---|---|---|---|---|---|
+| `d8_origination.patch` | 130,821 | 340 | 329 | 11 | 22 | 1,391 | 22 | 4 |
+| `d9_origination.patch` | 262,724 | 342 | 320 | 22 | 52 | 4,660 | 66 | 6 |
+| `d10_unblock.patch` | 328,804 | 343 | 314 | 29 | 73 | 6,081 | 355 | 7 |
+
+`patches/README.md` is 1,447 bytes and says `d10` is the newest superset, applied on 14 November 2026, with 314 of 343 entries mode-only. The audit confirms the counts and confirms that all changed paths (and new files) of `d8` and `d9` are subsets of `d10`.
+
+All seven files added by `d10` are present: `cent_compiler/origination.py`, `cent_compiler/origination_scale.py`, `examples/origination/README.md`, `examples/origination/ledger.json`, `examples/origination/ledger_scale.json`, `tests/test_origination.py` and `wheels/W42.json`. The reverse dry-run of `d10` on a scratch copy drops the four absent `.DS_Store` mode-only sections (`.DS_Store`, `cent_compiler/.DS_Store`, `docs/.DS_Store`, `examples/.DS_Store`), checks 339 files, exits 0 and reports 0 failed hunks. As an extra control the supplied `tests/test_origination.py` ran in the scratch copy: 56/56 checks passed, exit 0.
+
+### 8.2 The refutation ledger (R1)
+
+`review/refuter_demo.py --json` exits 0. The ledger has schema `cent-tier-d-ledger/1`, generator `tier-d-witness-search`, and `ok` true. The summary is: 13 instances, 8 generated negatives, 6 hand-declared negatives (`exceeds_hand_declared` true), 10 derived obligations, 0 authored obligations, 1 retired lead.
+
+| Generated negative (probe) | Witness values | Retired lead |
+|---|---|---|
+| area (`nematic-q-director-x` vs `nematic-q-director-3-4`) | `2/1` vs `66/25` | `nematic-q-tensor-bounding-box` |
+| carrier (`kcl-conservation` vs `opamp-summing`) | current vs voltage | — |
+| carrier (`kcl-conservation` vs `fluid-continuity`) | current vs flow | — |
+| carrier (`opamp-summing` vs `fluid-continuity`) | voltage vs flow | — |
+| operation (`log-domain-sqrt` vs `log-domain-arithmetic`) | sqrt vs arithmetic | — |
+| code@1/2 (`two-tick-quantized-carry` vs `one-tick-floor-carry`) | `1,1,1,0,0,0` vs `0,1,0,1,0,1` | — |
+| law (`mult` vs `div`) | `a*b` vs `a/b` | — |
+| law (`sum` vs `difference`) | `a+b` vs `a-b` | — |
+
+The 10 derived obligations are 8 `observable-separation`, 1 `bounded-state` and 1 `mean-reconstruction`; all have schema `cent-tier-d-obligation/1`, `authored` false and a non-empty `derived_from`. Every negative has schema `cent-tier-d-witness/1` and a witness whose two values differ. The ledger's own `ok` condition and the audit's field checks agree.
+
+### 8.3 The capability registry (C1) and its reconciliation (C2)
+
+`tools/export_capabilities.py` exits 0 with schema `cent-capabilities/1`. It declares 29 atomic and 12 composite primitives, 41 contracts whose names equal the primitive set, and every contract has status `implemented_tested`. The tiers are classical 13, conservative 8, continuum 5 and stochastic_topological 3.
+
+* Atomic (29): `sum`, `neg`, `mult`, `scale`, `accum`, `rate`, `wrap`, `spatial`, `exp`, `log`, `sat`, `hysteresis`, `delay`, `grad`, `div_spatial`, `curl`, `laplacian`, `boundary`, `junction_0`, `junction_1`, `gyrator`, `transformer`, `dissipate`, `store_pot`, `store_kin`, `transduce`, `noise`, `quantize`, `entropy`.
+* Composite (12): `recip`, `div`, `sqrt`, `eq`, `translinear`, `state_space`, `pid`, `phase_locked_loop`, `transmission_line`, `kalman_observer`, `thermo_electric`, `delta_sigma_modulator`.
+* Contracts for `scale`, `sqrt` and `div` each have status `implemented_tested`.
+
+The compiler's own transfer lookup is narrower: a `cent transfer scale` request is refused as an unknown operation contract, and its known list has 10 names: `difference`, `div`, `exp`, `log`, `mult`, `quantized_carry`, `reciprocal`, `sign`, `sqrt`, `sum`.
+
+* 35 registry names are absent from the 10-name transfer lookup, including `scale`; 4 transfer names (`difference`, `quantized_carry`, `reciprocal`, `sign`) are absent from the registry (notice `reciprocal` against the registry's `recip`).
+* `scale` is `implemented_tested` in the registry but refused by the transfer lookup as an unknown operation contract: the registry declares primitive support and does not promise a transfer adapter for every primitive.
+* `sqrt` and `div` are in both lists and pass the compiler's own transfer validation 3/3 fixed vectors (`sqrt` via `log-domain-sqrt`, `div` via `log-domain-arithmetic`).
+
+### 8.4 Delivery and checks (A1)
+
+* `reasoning/cent_unread_folders.py` reports marks P1, R1, C1 and C2 before the figures, has no float site, caches its exact report, and leaves the supplied item unchanged.
+* `tool compile patches`, `tool compile capabilities` and `tool compile refutations` answer through English routes; `tools compile-folders` prints the marks first and accepts `--json`.
+* `tests/test_cent_unread_folders.py`: 9 passed in 3.18 s.
+* Three direct GLM queries (`were the cent compiler patches applied`, `what operations can the cent compiler implement`, `show the compiler refutation ledger`) each exited 0 through the toolbox route and printed `marks 4/4 met`.
+
+### 8.5 Integrity and record (I1)
+
+* Supplied item snapshot before and after: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14a000c317bfef30bcb64f564692c22f13f7b706c294690e3414d2`; no supplied byte changed and no file was created there. Supplied scripts and compiler ran with `PYTHONDONTWRITEBYTECODE=1`.
+* No held check ran, no stored measurement was retaken, no Lean file was written and no Lean verification is claimed.
+* The register in `CENT_WHEELS_STUDY.md` §16 moves `patches/`, `review/` and `tools/` from `unread` to `taken`. `tools item-depth` reports 0 unread folders in the 12 recent items; its one remaining missing row is `erdos_lefttosolve_study/raw`, which is not this item.
+* The item stays at *lean_written*; its owner-side `scripts/rebuild_lean.sh` and `confirm-build cent_compiler_v12` remain open.
+
+| Mark | Result | Evidence |
+|---|---|---|
+| P1 | met | d10 343 sections / 314 mode-only / 29 changed / 73 hunks / 7 new files; d8 and d9 subsets; reverse dry-run 339 files exit 0; 56/56 origination checks |
+| R1 | met | ledger ok; 13 instances, 8 negatives, 10 derived obligations, 0 authored, 1 retired lead; witness and obligation fields check |
+| C1 | met | 29 atomic + 12 composite, 41 contracts, all implemented_tested, tiers 13/8/5/3 |
+| C2 | met | scale implemented_tested in registry, refused unknown operation contract by transfer lookup; sqrt and div pass 3/3 |
+| A1 | met | 9 focused tests pass; three tools, routes and CLI answer; no float site |
+| I1 | met | supplied snapshot unchanged; register rows taken; no held check; record updated; stage stays `lean_written` |
+
+**Still open.** The compiler-side change that would make the square-root certificate clean (including giving `scale` a transfer contract or correcting the registry's claim about transfer support, and wiring `sqrt`), and the owner's Lean build and `confirm-build cent_compiler_v12` step. The `erdos_lefttosolve_study/raw` register row is separate open work.

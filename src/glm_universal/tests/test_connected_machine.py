@@ -279,6 +279,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 20 December 2026 (Phase 416): the cent
                                    # compiler certificate-gap audit.
                                    "cent_certificate_gaps",
+                                   # 20 December 2026 (Phase 417): the cent
+                                   # compiler unread-folder audit.
+                                   "cent_unread_folders",
                                    # 18 December 2026 (Phase 336): the P7 split.
                                    "sparse_chemistry_p7"})
 

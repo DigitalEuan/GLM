@@ -1,25 +1,38 @@
 # GLM study manifest (glm-study-manifest/v1)
 # Derived from the paired .md and the tree by
 # `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
-# prose, this YAML is the face the GLM reads.
-# Last altered 20 December 2026 (study_manifest --sync).
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: Pre-registered before any module of the round exists; the exact figures follow in §8.
+deciding_figure: '`d10_unblock.patch` has 343 sections (314 mode-only, 29 changed, 73 hunks, 7 new files),
+  is a superset of `d8` and `d9`, and its reverse dry-run checks 339 files with exit 0 and 0 failed hunks;
+  the refutation ledger is `ok` with 13 instances, 8 generated negatives, 10 derived obligations and 0
+  authored; the capability registry has 29 atomic and 12 composite primitives, 41 contracts all `implemented_tested`,
+  and tiers 13/8/5/3, yet the transfer lookup knows 10 names and refuses `scale` as an unknown operation
+  contract. The supplied item is unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`.'
 directives:
 - D13
 - D22
-- D23
 evidence: []
 faculty: unknown
 file_refs:
-  code: []
+  code:
+  - cent_bridge.py
+  - reasoning/cent_unread_folders.py
+  - runtime/toolbox.py
+  - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing: []
+  missing:
+  - tests/test_origination.py
   prose: CENT_UNREAD_FOLDERS_STUDY.md
-  test: []
+  test:
+  - test_cent_unread_folders.py
+  - test_connected_machine.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -40,20 +53,22 @@ marks:
   - C2
   - A1
   - I1
-  met: []
+  met:
+  - P1
+  - R1
+  - C1
+  - C2
+  - A1
+  - I1
   missed: []
 perturbations: []
 phase: 0
 predecessors: []
-question: What do the three unread folders of the supplied `cent_compiler_v12` item
-  — `patches/`, `review/` and `tools/` — hold, are their claims true and exact, and can their
-  results be made available to the GLM without editing the supplied compiler or running the owner-side
-  Lean build?
+question: What do the three unread folders of the supplied `cent_compiler_v12` item — `patches/`, `review/`
+  and `tools/` — hold, are their claims true and exact, and can their results be made available to the
+  GLM without editing the supplied compiler or running the owner-side Lean build?
 recomputed_by: '`glm_universal.reasoning.cent_unread_folders.report`'
-related:
-- CENT_WHEELS_STUDY
-- CENT_OPEN_PARTS_STUDY
-- CENT_CERTIFICATE_GAPS_STUDY
+related: []
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1
@@ -78,10 +93,14 @@ sections:
   heading: 7. Files
 - anchor: 8-the-result
   heading: 8. The result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
-title: cent compiler unread folders — patches, refutation ledger and capability registry, read without the owner's Lean build
-verdict: Not yet measured; pre-registered.
+title: cent compiler unread folders — patches, refutation ledger and capability registry, read without
+  the owner's Lean build
+verdict: 'Measured exactly and read only: the three folders are read and their claims hold; `scale` is
+  declared `implemented_tested` in the capability registry but refused as an unknown operation contract
+  by the transfer lookup; the supplied item is unchanged and all six marks P1, R1, C1, C2, A1 and I1 are
+  met.'
 wobble_deps: []

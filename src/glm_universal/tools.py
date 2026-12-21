@@ -15,6 +15,9 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 20 December 2026 (Phase 417: ``tools compile-folders`` reads the
+ three unread folders of the cent compiler -- patches, refutation ledger and
+ capability registry -- with marks P1-C2 first).
 *Last altered 20 December 2026 (Phase 416: ``tools compile-gaps`` reads why
  the cent compile certificate is partial on the square-root formula -- the
  five-formula census, stage and boundary audit, and the compiler's own direct
@@ -5183,6 +5186,34 @@ def _compile_gaps(args) -> int:
 
 
 # ---------------------------------------------------------------------------
+#  the cent compiler unread folders
+# ---------------------------------------------------------------------------
+
+def _compile_folders(args) -> int:
+    """The three unread folders of the cent compiler, read exactly."""
+    from .reasoning import cent_unread_folders as unread
+    report = unread.report()
+    got = unread.marks()
+    counts = report["marks"]
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "figures": report}, indent=1, sort_keys=True,
+                         default=str))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    for line in unread.summary_lines():
+        print(f"  {line}")
+    print(f"  marks met            {len(counts['met'])}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
 #  the ghost census
 # ---------------------------------------------------------------------------
 
@@ -9582,6 +9613,13 @@ def _parser() -> argparse.ArgumentParser:
              "probes")
     gaps_line.add_argument("--json", action="store_true")
     gaps_line.set_defaults(handler=_compile_gaps)
+
+    folders_line = sub.add_parser(
+        "compile-folders",
+        help="the cent compiler's three unread folders: patches, refutation "
+             "ledger and capability registry")
+    folders_line.add_argument("--json", action="store_true")
+    folders_line.set_defaults(handler=_compile_folders)
 
     ghost_line = sub.add_parser(
         "ghost-census",

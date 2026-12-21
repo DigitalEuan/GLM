@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 20 December 2026 (Phase 417: three tools for the cent compiler's
+ unread folders -- `tool compile patches`, `tool compile capabilities` and
+ `tool compile refutations` -- answer from `reasoning/cent_unread_folders.py`
+ with English routes; marks P1, R1, C1 and C2 in
+ `studies/CENT_UNREAD_FOLDERS_STUDY.md`.
 Last altered 20 December 2026 (Phase 416: `tool compile gaps` answers why the
  cent compile certificate is partial on the square-root formula -- the stage
  and boundary counts, the compiler's own transfer probes for div, sqrt and
@@ -1792,6 +1797,38 @@ def _compile_gaps(arg: str) -> ToolResult:
     text = prefix + ". " + " ".join(gaps.summary_lines())
     figures = dict(report)
     return ToolResult(not counts["missed"], text, figures)
+
+
+def _compile_topic(arg: str, topic: str) -> ToolResult:
+    """Shared handler for the three cent unread-folder tools."""
+    del arg
+    from ..reasoning import cent_unread_folders as unread
+    try:
+        report = unread.report()
+        text = unread.topic_text(topic)
+    except unread.UnreadFolderRefusal as refusal:
+        return ToolResult(False, f"compile {topic}: refused: {refusal}")
+    counts = report["marks"]
+    prefix = (f"compile {topic}: marks {len(counts['met'])}/{counts['marks']} met"
+              + (f", missed {', '.join(counts['missed'])}"
+                 if counts["missed"] else ""))
+    return ToolResult(not counts["missed"], prefix + ". " + text,
+                      dict(report))
+
+
+def _compile_patches(arg: str) -> ToolResult:
+    """``tool compile patches`` -- the supplied patches folder, read exactly."""
+    return _compile_topic(arg, "patches")
+
+
+def _compile_capabilities(arg: str) -> ToolResult:
+    """``tool compile capabilities`` -- the supplied capability registry."""
+    return _compile_topic(arg, "capabilities")
+
+
+def _compile_refutations(arg: str) -> ToolResult:
+    """``tool compile refutations`` -- the supplied Tier-D refutation ledger."""
+    return _compile_topic(arg, "refutations")
 
 
 def _inspect(arg: str) -> ToolResult:
@@ -5169,6 +5206,23 @@ TOOLS: Tuple[Tool, ...] = (
          "compiler's own transfer validation for div, sqrt and scale",
          "derive", (), "studies/CENT_CERTIFICATE_GAPS_STUDY.md",
          _compile_gaps, takes="nothing"),
+    Tool("compile patches", "reasoning.cent_unread_folders", "the supplied "
+         "cent compiler patches read exactly: d10 sections, mode-only count, "
+         "changed files, hunks, new files, d8/d9 subsets and a reverse "
+         "dry-run against a scratch copy", "derive", (),
+         "studies/CENT_UNREAD_FOLDERS_STUDY.md", _compile_patches,
+         takes="nothing"),
+    Tool("compile capabilities", "reasoning.cent_unread_folders", "the "
+         "supplied cent compiler capability registry: primitives, tiers, "
+         "statuses, contracts and the scale transfer-lookup mismatch",
+         "derive", (), "studies/CENT_UNREAD_FOLDERS_STUDY.md",
+         _compile_capabilities, takes="nothing"),
+    Tool("compile refutations", "reasoning.cent_unread_folders", "the "
+         "supplied cent compiler Tier-D refutation ledger: instances, "
+         "generated negatives, witnesses, derived obligations and the "
+         "retired lead", "derive", (),
+         "studies/CENT_UNREAD_FOLDERS_STUDY.md", _compile_refutations,
+         takes="nothing"),
     Tool("inspect", "reasoning.substrate_inspection", "the GLM looking at its "
          "own substrate: a register row's carrier, kind index, decode verdict, "
          "exact squared length, nearest three rows and the operations that "
@@ -5664,6 +5718,25 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:run|solve|give|show) (?:the )?(?:coupled )?packing step "
      r"(?:for |on )?(?:the )?(?:n\s*=?\s*)?(\d+)(?: grid)?",
      "tool simplex packing {1}"),
+    # 20 December 2026 (Phase 417): the three unread compiler folders.
+    (r"(?:show |read |give me |run )?(?:the )?compile(?:r)? patches(?: "
+     r"audit)?", "tool compile patches"),
+    (r"were (?:the )?cent compile(?:r)? patches applied",
+     "tool compile patches"),
+    (r"what do (?:the )?cent compile(?:r)? patches change",
+     "tool compile patches"),
+    (r"(?:show |read |give me |run )?(?:the )?compile(?:r)? "
+     r"(?:capability|capabilities)(?: registry)?", "tool compile capabilities"),
+    (r"what (?:operations|primitives) can (?:the )?cent compile(?:r)? "
+     r"(?:implement|do)", "tool compile capabilities"),
+    (r"what does (?:the )?cent compile(?:r)? claim to support",
+     "tool compile capabilities"),
+    (r"(?:show |read |give me |run )?(?:the )?compile(?:r)? "
+     r"refutation(?:s)?(?: ledger)?", "tool compile refutations"),
+    (r"what does (?:the )?cent compile(?:r)? refute",
+     "tool compile refutations"),
+    (r"what (?:negative )?controls does (?:the )?cent compile(?:r)? hold",
+     "tool compile refutations"),
     # 20 December 2026 (Phase 416): why the compile certificate is partial.
     (r"(?:show |read |give me |run )?(?:the )?compile(?:r)? (?:certificate )?"
      r"gaps(?: audit)?", "tool compile gaps"),

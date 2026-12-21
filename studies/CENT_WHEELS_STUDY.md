@@ -1197,6 +1197,16 @@ marks, and `runtime/toolbox.py` does not reach the layer. No held check ran: the
 corpus checks, the cache census, the pinned takes and the sign-off gates are the
 owner's.
 
+## 16. The folders `patches/`, `review/` and `tools/` (20 December 2026)
+
+The three remaining unread folders are read exactly in [`CENT_UNREAD_FOLDERS_STUDY.md`](CENT_UNREAD_FOLDERS_STUDY.md) (Phase 417; marks P1, R1, C1, C2, A1 and I1 all met; supplied item unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`).
+
+* **`patches/`** holds `README.md` and three patches. `d10_unblock.patch` has 343 sections: 314 mode-only, 29 changed, 73 hunks and 7 new files. `d8` and `d9` changed paths are subsets of `d10`; all 7 `d10` new files are present; a reverse dry-run of `d10` checks 339 files with exit 0 and no failed hunk (the four absent `.DS_Store` mode sections are dropped and named). `d10` is applied and `d8`/`d9` are superseded.
+* **`review/`** holds `refuter_demo.py`. Its `--json` run exits 0 with schema `cent-tier-d-ledger/1`, `ok` true, 13 instances, 8 generated negatives against 6 hand-declared, 10 derived obligations (8 observable-separation, 1 bounded-state, 1 mean-reconstruction), 0 authored obligations and one retired lead `nematic-q-tensor-bounding-box`.
+* **`tools/`** holds `export_capabilities.py`. Its run exits 0 with schema `cent-capabilities/1`: 29 atomic and 12 composite primitives, 41 contracts, all `implemented_tested`, tiers 13/8/5/3. Reconciliation with the compiler's own transfer lookup (10 names) shows `scale` is `implemented_tested` in the registry but refused as an unknown operation contract; `sqrt` and `div` are in both and pass 3/3 fixed vectors.
+
+The three folders are now on the GLM's answering path through `tool compile patches`, `tool compile capabilities` and `tool compile refutations` (three English routes each) and `tools compile-folders`; `tests/test_cent_unread_folders.py` holds 9 tests. No held check ran and no Lean verification is claimed.
+
 ## The folders, one at a time
 
 
@@ -1213,11 +1223,13 @@ it at all. Neither is a reading, and the census counts both.
 | `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core, the log-domain device budget, the route layer with its typed graphs, the axiom graph with the discovery front end, the machine template with its time domain, the reference netlist with the declared fabrication geometry, and the continuous device models with their adaptive integration and Lipschitz certificates are taken (§8 to §15), the other layers are named as future work | taken in §8, §9, §10, §11, §12, §13, §14 and §15 |
 | `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken and its corpus figures are reproduced, 34 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
-| `patches/` | 3 patch files and a note | unread |
-| `review/` | one Python file | unread |
+| `patches/` | 3 patch files and a note | taken in §16 |
+| `review/` | one Python file | taken in §16 |
 | `tests/` | 35 files: 34 Python | named |
-| `tools/` | one Python file | unread |
+| `tools/` | one Python file | taken in §16 |
 | `wheels/` | 41 JSON wheel tables, the fifteen cent wheels | taken |
+
+*Last altered 20 December 2026 (Phase 417: §16 reads `patches/`, `review/` and `tools/`; the three register rows move from unread to taken).*
 
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 

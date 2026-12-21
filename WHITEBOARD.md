@@ -1,7 +1,19 @@
 # Whiteboard — the round in progress
 
 
-## No round in flight — the cent compiler certificate gaps (20 December 2026, Phase 416)
+## No round in flight — the cent compiler's three unread folders (20 December 2026, Phase 417)
+
+**The line.** Continue with the next `source_material/ToDo` work that does not need the owner-side Lean build: read the three folders of `cent_compiler_v12` that its D23 register still called `unread` — `patches/`, `review/` and `tools/` — and make their working records available to the GLM.
+
+**Declared before code.** `studies/CENT_UNREAD_FOLDERS_STUDY.md` §1–§4 fixes the question, the six marks P1, R1, C1, C2, A1 and I1, the controls and the boundaries before any module of the round exists; the pre-registration is committed as `dbc0fb99`.
+
+**What was built.** `cent_bridge.capability_registry` and `cent_bridge.refutation_ledger` run the two supplied scripts as subprocesses with bytecode writing disabled; `reasoning/cent_unread_folders.py` audits the patch statistics and reverse dry-run, the refutation ledger, the capability registry and the `scale` lookup mismatch exactly; `runtime/toolbox.py` adds `tool compile patches`, `tool compile capabilities` and `tool compile refutations` with three English routes each; `tools.py` adds `tools compile-folders`; `tests/test_cent_unread_folders.py` adds 9 tests; `CENT_WHEELS_STUDY.md` §16 moves the three register rows to `taken`; the intake record and other records are updated.
+
+**Seen.** `d10_unblock.patch` has 343 sections (314 mode-only, 29 changed, 73 hunks, 7 new files), is a superset of `d8` and `d9`, all 7 new files exist, and its reverse dry-run checks 339 files with exit 0 and 0 failed hunks (four absent `.DS_Store` mode sections dropped); the supplied `tests/test_origination.py` passes 56/56 checks in the scratch copy. `review/refuter_demo.py --json` exits 0 with `ok` true, 13 instances, 8 generated negatives against 6 hand-declared, 10 derived obligations (8 observable-separation, 1 bounded-state, 1 mean-reconstruction), 0 authored and one retired lead `nematic-q-tensor-bounding-box`. `tools/export_capabilities.py` exits 0 with 29 atomic and 12 composite primitives, 41 contracts all `implemented_tested` and tiers 13/8/5/3; the compiler's own transfer lookup knows 10 names and refuses `scale` as an unknown operation contract although the registry calls it `implemented_tested`, while `sqrt` and `div` are in both and pass 3/3. The three tools and `tools compile-folders` print marks P1–C2 first (4/4 met), the three GLM queries exit 0 through the toolbox, and 9 focused tests pass in 3.18 s. The supplied item is unchanged (343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`); `tools item-depth` reports 0 unread recent folders (one missing row remains for `erdos_lefttosolve_study/raw`); no held check ran, no stored measurement was retaken and no Lean verification is claimed; the item stays at `lean_written`.
+
+**Next.** The compiler-side change that would give `scale` a transfer contract or correct the registry claim and wire `sqrt` into the compile certificate; the owner's `scripts/rebuild_lean.sh` and `confirm-build cent_compiler_v12`; and the separate `erdos_lefttosolve_study/raw` register row.
+
+## Closed — the cent compiler certificate gaps (20 December 2026, Phase 416)
 
 **The line.** Take the next `source_material/ToDo` item with work that can be done without the owner-side Lean build: locate and explain the two open certificate gaps of `cent_compiler_v12` on `velocity = (2 * energy / mass)^(1/2)`.
 
