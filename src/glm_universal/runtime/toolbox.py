@@ -4338,7 +4338,7 @@ def _rgb_scripts(arg: str) -> ToolResult:
         f"{by['wrapped_size']}, compact model {by['compact_model_bytes']} "
         f"bytes, gate rejected {by['gate_single_failures_rejected']}, schema "
         f"rejected {by['schema_rejections']}; defects recorded "
-        f"{docs['all_defects_recorded']} (27 vs 32 scripts, 10 absent script "
+        f"{docs['all_defects_recorded']} (script count 27 to 32 repaired, 10 absent script "
         f"references, 4 declared/2 emitted certificate states, inconclusive "
         f"documented not emitted, 13 numeric divisions, 20 /home/ubuntu paths "
         f"and absent data); refused PIL/image/audio/puzzle/stored-working/"

@@ -5759,7 +5759,7 @@ def _rgb_scripts(args) -> int:
           f"{by['gate_single_failures_rejected']}, schema rejected "
           f"{by['schema_rejections']}")
     print(f"  documents        defects recorded "
-          f"{docs['all_defects_recorded']} (27 vs 32 scripts, 10 absent "
+          f"{docs['all_defects_recorded']} (script count 27 to 32 repaired, 10 absent "
           f"script refs, 4 declared/2 emitted certificate states, "
           f"inconclusive documented not emitted, 13 numeric divisions, "
           f"20 /home/ubuntu paths and absent data)")

@@ -1362,6 +1362,8 @@ def _documents_report(static: Dict[str, object], geometry: Dict[str, object]) ->
         refs.update(re.findall(r"scripts/(tct_[A-Za-z0-9_]+\.py)", text))
     missing_refs = sorted(name for name in refs if not ITEM.joinpath(name).is_file())
     intake_says_27 = "27 scripts in scripts/" in intake_text
+    intake_says_32 = "32 scripts in scripts/" in intake_text
+    repaired_script_count = intake_says_32 and not intake_says_27
     data_path = PARENT.joinpath("data", "dpishaB8rzyn.jpg")
     has_data_dir = PARENT.joinpath("data").is_dir()
     whiteboard_mentions_inconclusive = "inconclusive" in whiteboard_text.lower()
@@ -1369,7 +1371,13 @@ def _documents_report(static: Dict[str, object], geometry: Dict[str, object]) ->
     numeric = static["numeric_division_list"]
     exact_four_zero = bool(static["exact_audit_files_zero"])
     defects = {
-        "intake_says_27_vs_32": intake_says_27 and static["python_files"] == 32,
+        "intake_says_27_vs_32": (
+            (intake_says_27 and static["python_files"] == 32)
+            or (repaired_script_count
+                and ("27 to 32" in intake_text
+                     or "27 scripts" in readme_text
+                     or "27 scripts" in whiteboard_text))
+        ),
         "ten_absent_script_references": (
             missing_refs == sorted(EXPECTED_MISSING_REFS)
         ),
@@ -1393,6 +1401,8 @@ def _documents_report(static: Dict[str, object], geometry: Dict[str, object]) ->
         "readme_lines": len(readme_text.splitlines()),
         "whiteboard_lines": len(whiteboard_text.splitlines()),
         "intake_says_27_scripts": intake_says_27,
+        "intake_says_32_scripts": intake_says_32,
+        "script_count_defect_repaired": repaired_script_count,
         "actual_scripts": static["python_files"],
         "referenced_scripts": sorted(refs),
         "referenced_script_count": len(refs),

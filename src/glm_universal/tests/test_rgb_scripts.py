@@ -172,7 +172,9 @@ def test_byte_equations_gate_and_compact_schema():
 def test_documents_defects_and_refusals():
     report = _report()
     docs = report["documents"]
-    assert docs["intake_says_27_scripts"] is True
+    assert docs["intake_says_27_scripts"] is False
+    assert docs["intake_says_32_scripts"] is True
+    assert docs["script_count_defect_repaired"] is True
     assert docs["actual_scripts"] == 32
     assert docs["referenced_script_count"] == 27
     assert len(docs["missing_script_references"]) == 10
@@ -306,6 +308,7 @@ def test_cli_marks_first_text_and_json_and_records():
         assert tools._rgb_scripts(JsonArgs()) == 0
     payload = json.loads(out.getvalue())
     assert payload["marks"]["missed"] == []
+    assert payload["documents"]["script_count_defect_repaired"] is True
     assert payload["folder"]["sha256"] == SHA
     assert payload["static"]["totals"]["lines"] == 6232
     assert payload["geometry"]["unreachable_states"] == [

@@ -1,6 +1,12 @@
 # Whiteboard — the round in progress
 
 
+## Closed — review: restored the rgb_study scripts tool after the working intake repair (21 December 2026, Phase 429)
+
+**The check.** The user asked whether the recent rounds were only folder management. The check found one concrete regression: Phase 428 replaced the intake script count from 27 to 32, but `reasoning/rgb_scripts.py` still required the intake to say 27, so mark F6 became false, `tool rgb scripts` returned marks 7/8, `GLM.py -q "what is in rgb scripts"` refused, and 3 of the 10 tests in `tests/test_rgb_scripts.py` failed.
+
+**The fix.** The audit now accepts the repaired count, records it as repaired and keeps the other five defects. `tool rgb scripts` and the GLM query return marks 8/8; all 10 focused tests pass. The Phase 427 study and the phase records note the review. This is a repair of a bookkeeping side effect; the wider check is reported in the reply.
+
 ## Closed — the rgb_study working folder stored-record audit (21 December 2026, Phase 428)
 
 **The line.** Take the next owner-free `source_material/ToDo` work: read folder `working/` of `rgb_study` exactly under D23, rewire its `/home/ubuntu` paths, verify its stored results for the GLM, and repair the certificate and document/script-count defects without running supplied code or benchmarks.

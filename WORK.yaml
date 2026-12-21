@@ -215,6 +215,13 @@
 # -- Lean derivation certificates under RequestProject/GLM/Derivation/ and
 # reusable exact dynamics templates, with `derived` unchanged at 8 of 12).
 
+# Also 21 December 2026 (Phase 429 review: the Phase 428 intake script-count
+# repair left `rgb_scripts` F6 false because the audit still required intake
+# to say 27; `tool rgb scripts` returned marks 7/8 and its GLM route refused.
+# The audit now checks the repaired count, the tool and GLM query return marks
+# 8/8, and the 10 focused tests in `tests/test_rgb_scripts.py` pass; the
+# Phase 427 study records the review; no held check or Lean claim).
+
 # Also 21 December 2026 (Phase 428: the supplied `rgb_study` folder
 # `working/` is read in `RGB_WORKING_STUDY.md`: 116 files (112 JSON, 2 Python,
 # 2 markdown), 52,934,766 bytes, SHA-256 `fd6146c9...a8b7`; all 112 JSON
