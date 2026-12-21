@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 21 December 2026 (Phase 437: ``tools dimensions-request [what]``
+ answers the supplied ``dimensions_aristotle`` ``RequestProject/`` Lean folder
+ read against the tree -- folder, Lean audit, docstring claims, tree overlap,
+ numbers and placement -- with marks R1-R8 first, in text and JSON).
 *Last altered 21 December 2026 (Phase 436: ``tools leech-round [what]``
  answers the supplied leechlean round folder ``2_LEECHLEAN_STUDY/`` audited
  against the tree -- folder, port, Lean half, logs and record, stored report
@@ -5197,6 +5201,42 @@ def _nowmoment_escalation(args) -> int:
         print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
     print()
     for line in esc.summary_lines(report):
+        print(f"  {line}")
+    print(f"  marks met            {counts['met']}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+def _dimensions_request(args) -> int:
+    """The supplied dimensions_aristotle RequestProject Lean folder audit."""
+    from .reasoning import dimensions_request as dr
+    raw = getattr(args, "what", "")
+    what = " ".join(raw) if isinstance(raw, list) else (raw or "")
+    low = what.strip().lower()
+    if low in ("", "all", "study"):
+        topic = ""
+    elif low in dr.TOPICS:
+        topic = low
+    else:
+        print(f"dimensions request: refused -- {what.strip()!r} is not one "
+              "of files, lean, claims, numbers, place")
+        return 1
+    report = dr.report()
+    got = dr.marks(report)
+    counts = report["marks"]
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement,
+                                            "held": held}
+                                     for name, statement, held in got},
+                          "figures": report}, indent=1, sort_keys=True,
+                         default=str))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    for line in dr.topic_lines(report, topic):
         print(f"  {line}")
     print(f"  marks met            {counts['met']}/{counts['marks']}, "
           f"missed: {', '.join(counts['missed'])}")
@@ -10676,6 +10716,17 @@ def _parser() -> argparse.ArgumentParser:
                                  "questions) or nothing")
     round_line.add_argument("--json", action="store_true")
     round_line.set_defaults(handler=_leech_round)
+
+    request_line = sub.add_parser(
+        "dimensions-request",
+        help="the supplied dimensions_aristotle RequestProject Lean folder "
+             "read against the tree: static Lean audit, docstring claims, "
+             "tree overlap, exact numbers and placement, marks R1-R8 first")
+    request_line.add_argument("what", nargs="*", default=[],
+                              help="a topic (files, lean, claims, numbers, "
+                                   "place) or nothing")
+    request_line.add_argument("--json", action="store_true")
+    request_line.set_defaults(handler=_dimensions_request)
 
     longer_line = sub.add_parser(
         "hidden-memory-longer",

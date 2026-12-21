@@ -334,6 +334,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 21 December 2026 (Phase 436): the supplied
                                    # leechlean round folder audit.
                                    "leech_round",
+                                   # 21 December 2026 (Phase 437): the supplied
+                                   # dimensions_aristotle RequestProject audit.
+                                   "dimensions_request",
                                    # 21 December 2026 (Phase 421): the existing
                                    # tools from Phases 354 and 404-412 were
                                    # missing from this literal set, which made

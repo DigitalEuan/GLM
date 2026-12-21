@@ -7,7 +7,12 @@
 # Last altered 21 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: To be measured under marks R1–R8.
+deciding_figure: '8 of 8 marks R1–R8 met: 6 files, 66,396 bytes at digest `4e74555c...e79a`; 5 Lean files,
+  1,408 lines, 99 declarations, 0 code `sorry`/`admit`/`axiom`, 8 `native_decide` sites in `Golay`; docstring
+  claims 6 / 8 / 8 and 6 Golay objects all declared; 4 free target paths, 15 bare-name overlaps, 0 qualified-name
+  clashes; 4 headline results already proved in the tree and 4 new; enumerator 4096, `C(24,4) = 10,626
+  = 6 × 1,771`, share `1771/4096` = 43.24 %, weight-4 share `1/6`, 2 / 3 bits; toolchain `leanprover/lean4:v4.28.0`
+  equal.'
 directives:
 - D7
 - D13
@@ -15,25 +20,35 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - corpus/study_manifest.py
+  - lean_check.py
+  - reasoning/dimensions_request.py
+  - reasoning/exact_arithmetic_study.py
+  - reasoning/hidden_memory.py
   - runtime/toolbox.py
   - tools.py
   lean:
   - AxiomAuditAll
   - DesignedSubstrate
+  - Golay/Abstract
   - Golay/Census
   - Golay/Code
   - Golay/CubeMirror
   - Golay/Sextet
   - GolayWeightEnum
+  - HexRung
+  - LorentzianLift
   - ProtectedTag
+  - PythonSpeech
+  - Relaxation
+  - Rule30
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/dimensions_request.py
-  - tests/test_dimensions_request.py
+  missing: []
   prose: DIMENSIONS_REQUEST_STUDY.md
   test:
   - test_connected_machine.py
+  - test_dimensions_request.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -56,7 +71,15 @@ marks:
   - R6
   - R7
   - R8
-  met: []
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  - R7
+  - R8
   missed: []
 perturbations: []
 phase: 0
@@ -89,10 +112,19 @@ sections:
   heading: 6. Lean obligations
 - anchor: 7-files
   heading: 7. Files
-status: open
+- anchor: 8-the-result
+  heading: 8. The result
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: The supplied `RequestProject` Lean files of `dimensions_aristotle` read against the tree
-verdict: To be measured under marks R1–R8.
+verdict: 'Yes. The folder holds the five Lean files the item claims, read statically without a build:
+  1,408 lines, 99 declarations, the four `GLM` modules in the chain `Bounds` → `Golay` → `GolayOptimal`
+  → `Mirror`, 0 code `sorry`, `admit` or custom `axiom` and 8 `native_decide` sites in `Golay` alone,
+  and every docstring claim name is a declaration of its file. The four target paths are free, `AxiomAuditAll.lean`
+  names none, 15 bare names also occur in the tree but 0 fully qualified names clash. Four of the eight
+  headline results are already proved in the tree as `GLM.Golay24.*`; four are new (the parameter-free
+  bounds and the side-information floor). All eight marks R1–R8 hold, and no file is installed and no
+  Lean verification is claimed.'
 wobble_deps: []

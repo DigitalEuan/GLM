@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 21 December 2026 (Phase 437: `tool dimensions request [files|lean|claims|numbers|place]`
+answers from `reasoning/dimensions_request.py` -- the supplied `dimensions_aristotle`
+`RequestProject/` Lean folder read against the tree, marks R1-R8 first -- with
+English routes; marks R1-R8 in `studies/DIMENSIONS_REQUEST_STUDY.md`).
 Last altered 21 December 2026 (Phase 436: `tool leech round [files|port|lean|report|questions]`
 answers from `reasoning/leech_round.py` -- the supplied leechlean round folder
 `2_LEECHLEAN_STUDY/` audited against the tree, marks R1-R8 first -- with
@@ -3761,6 +3765,37 @@ def _nowmoment_query(arg: str) -> ToolResult:
                                    "loop": loop, "now": now})
 
 
+def _dimensions_request(arg: str) -> ToolResult:
+    """``tool dimensions request [files|lean|claims|numbers|place]`` -- the audit.
+
+    Reads the supplied folder ``dimensions_aristotle/RequestProject/`` as text
+    only and prints the marks R1-R8 before the figures.
+    """
+    from ..reasoning import dimensions_request as dr
+    choice = arg.strip().lower()
+    if choice in ("", "all", "study"):
+        topic = ""
+    elif choice in dr.TOPICS:
+        topic = choice
+    else:
+        return ToolResult(
+            False,
+            f"dimensions request: refused -- '{arg.strip()}' is not one of "
+            "files, lean, claims, numbers, place",
+            {"usage": "tool dimensions request "
+                      "[files|lean|claims|numbers|place]"})
+    report = dr.report()
+    counts = report["marks"]
+    prefix = (f"dimensions request: marks {counts['met']}/"
+              f"{counts['marks']} met"
+              + (f", missed {', '.join(counts['missed'])}"
+                 if counts["missed"] else ""))
+    body = " ".join(dr.topic_lines(report, topic))
+    figures = dict(report)
+    figures["choice"] = topic or "all"
+    return ToolResult(True, prefix + ". " + body, figures)
+
+
 def _leech_round(arg: str) -> ToolResult:
     """``tool leech round [files|port|lean|report|questions]`` -- the round audit.
 
@@ -6930,6 +6965,17 @@ TOOLS: Tuple[Tool, ...] = (
          _nowmoment_query,
          takes="a carrier (chemistry:Si, hex 0xBB67AE, 24 coordinates), "
                "rows, questions, nonsense, clean or nothing"),
+    # 21 December 2026 (Phase 437): `tool dimensions request`, the supplied
+    # dimensions_aristotle `RequestProject/` Lean folder read against the
+    # tree, marks first -- the module chain, the docstring claims, the tree
+    # overlap, the exact numbers and the placement reading.
+    Tool("dimensions request", "reasoning.dimensions_request",
+         "the supplied dimensions_aristotle RequestProject Lean folder read "
+         "against the tree, marks first: the folder digest, the static Lean "
+         "audit, the docstring claims, the tree overlap and the exact "
+         "numbers", "address", (), "studies/DIMENSIONS_REQUEST_STUDY.md",
+         _dimensions_request,
+         takes="files, lean, claims, numbers, place or nothing"),
     # 21 December 2026 (Phase 436): `tool leech round`, the supplied leechlean
     # round folder `2_LEECHLEAN_STUDY/` audited against the tree, marks first
     # -- the folder digest, the claimed port, the Lean half, the logs and the
@@ -7494,6 +7540,16 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"six (?:questions|rows))?", "tool nowmoment query"),
     (r"does (?:the )?nowmoment query (?:refuse|reject) (?:a )?nonsense "
      r"string", "tool nowmoment query nonsense"),
+    # 21 December 2026 (Phase 437): the supplied dimensions_aristotle
+    # RequestProject Lean folder audit.
+    (r"(?:run |show |read |give me )?(?:the )?dimensions request"
+     r"(?: folder)?(?: audit| study)?", "tool dimensions request"),
+    (r"does (?:the )?dimensions request(?: folder)? (?:hold|stand)",
+     "tool dimensions request"),
+    (r"is (?:the )?dimensions request(?: folder)? (?:lean )?"
+     r"(?:in|installed in) (?:the )?tree", "tool dimensions request place"),
+    (r"(?:what|list|show)(?: are| is)? (?:the )?dimensions request "
+     r"claims", "tool dimensions request claims"),
     # 21 December 2026 (Phase 436): the supplied leechlean round folder audit.
     (r"(?:run |show |read |give me )?(?:the )?leech(?:lean)? round"
      r"(?: folder)?(?: audit| study)?", "tool leech round"),

@@ -5803,8 +5803,10 @@ items:
   - DIMENSIONS_LATTICE_STUDIES_STUDY
   - DESIGN_TRACK_STUDY
   - DIMENSIONS_CONSOLIDATED_STUDY
+  - DIMENSIONS_REQUEST_STUDY
   tests:
   - tests/test_sextet_atlas.py
+  - tests/test_dimensions_request.py
   test_results:
   - test: tests/test_sextet_atlas.py
     result: pass
@@ -5826,18 +5828,23 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
     date: 10 December 2026
     fingerprint: sha256:f52b06c72165cc8bf428d63f60c90374d544bca23d01f0bc520a8e805010648b
-  glm_use:
-    command: .venv/bin/python src/GLM.py -q "which designed dimensions consolidated certificates verify"
+  - test: tests/test_dimensions_request.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
     date: 21 December 2026
-    shows: 'the consolidated dimensions package audit: 140 exact rational certificates (5 sortie-2,
-      24 sortie-3, 111 sortie-4), d=4 record 0.262035, 76-row and 183-row ledgers, 17-row frontier
-      table, 13 TeX files with 4 unused figures and recorded package defects'
+    fingerprint: sha256:15ee9e0c3bfcea653c5e5f2eebb57c3bea7f9cf9c7d0af5f07adcd71e3140ba6
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "show the dimensions request"
+    date: 21 December 2026
+    shows: 'the supplied dimensions_aristotle RequestProject Lean folder read against the tree: marks
+      R1-R8 met 8/8; 4 of 8 headline results already proved in the tree as GLM.Golay24.*, 4 new (parameter-free
+      Bounds and side-information Mirror); 0 qualified-name clash; exact arithmetic holds'
     status: pass
-    output: 'ANSWER  dimensions consolidated: marks 6/6 met; certificates: 140 exact (5 sortie-2,
-      24 sortie-3, 111 sortie-4), all pass True, tripwire clears achieved density True; d=4 record
-      P_d4_m11_b1.2_tp0.95_z1.15 is 0.262035 (floor 0.262034); best by dimension: d=1 0.539906 (R_d1_m11_b1.0),
-      d=2 0.363743 (R_d2_m11_b1.0), d=3 0.298533 (P_d3_m11_c0.4_b1.1_tp0.95), d=4 0.262035 (P_d4_m11_b1.2_tp0.95_z1.15),
-      d'
+    output: 'ANSWER  dimensions request: marks 8/8 met. folder: 6 files, 66396 bytes, digest 4e74555c039c...,
+      5 lean, 1 gitkeep; unchanged after report (True) Lean files: Main.lean 0, GLM/Bounds.lean 17,
+      GLM/Golay.lean 23, GLM/GolayOptimal.lean 34, GLM/Mirror.lean 25; total 99 declarations, 1408
+      lines; code sorry 0, admit 0, axiom 0, native_decide 8 (Golay only; raw text hits 9); four modules
+      under namespace G'
   parts:
   - part: the sextet atlas on the answering path
     status: absorbed
@@ -5905,42 +5912,48 @@ items:
     design-track answer with marks first; tests/test_design_track.py 10 focused tests pass in 1.06
     s; folder design-track/ moves from named to taken; item stays tested, supplied bytes and stored
     measurements untouched, no held check ran and no Lean verification is claimed.'
-  last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "which designed dimensions
-    consolidated certificates verify" -- the consolidated dimensions package audit: 140 exact rational
-    certificates (5 sortie-2, 24 sortie-3, 111 sortie-4), d=4 record 0.262035, 76-row and 183-row
-    ledgers, 17-row frontier table, 13 TeX files with 4 unused figures and recorded package defects'
-  next_step: 'Phase 431 (21 December 2026) took folder `Designed-Dimensions_consolidated/` in `DIMENSIONS_CONSOLIDATED_STUDY.md`:
-    all 199 files classified, marks H1-H8 met, 140 exact rational certificates (5 sortie-2, 24 sortie-3,
-    111 sortie-4), d=4 record 0.262035, the 76-row sortie-3 and 183-row sortie-4 ledgers, the 17-row
-    frontier table, six-row comparison table and six gate flags hold, 13 TeX files with 4 unused figures
-    and 5 recorded package defects, 6 perturbations refused; `tool dimensions consolidated` with seven
-    topic routes and `tools dimensions-consolidated` on the path, 8 focused tests pass; 111 sortie-4
-    certificates match only the nested lattice_studies archive; item stays tested, no held check ran,
-    no stored measurement was retaken and no Lean verification is claimed. Previous: Phase 423 (21
-    December 2026) read folder `design-track/` in `DESIGN_TRACK_STUDY.md`: all 23 files classified,
-    marks F1-F8 met, `tool design track` with three English routes and `tools design-track` on the
-    path, 10 tests passing in 1.06 s; the cyclic Golay code, 4,096 cosets, 1,771 sextets, Lemma EIO
-    on 10,626 cases, the clarification arms, the v1 seven-incidence defect and corrected v2 protocol,
-    the stored check/CSV/hole joins and the M24 erratum 244,823,040 are verified; stored void/census23
-    geometry, wall-clock time_s, op/latency counters and the old protocol body M24 anchor are refused;
-    folder design-track/ moves from named to taken; item stays tested, no held check ran, no stored
-    measurement was retaken and no Lean verification is claimed. Previous: Phase 407 (20 December
-    2026) took folder `explorations/` in `DIMENSIONS_EXPLORATIONS_STUDY.md`: all 4 files classified
-    with sizes and SHA-256 (7,522 bytes), marks H1-H8 met, `tool extension family` with two English
-    routes and a mask route and `tools extension-family` on the path, 11 tests; the G23 substrate
-    holds (4096 words, distance 7, standard weight enumerator, perfect); all 4096 one-bit extensions
-    have distance at least 7 (distances {7: 4095, 8: 1}; only mask 4095 is G24) and covering radius
-    at most 4 (all 4096 syndromes hit, max list 6); the stored 8-row extension_family_output.txt table
-    is reproduced byte for byte and row for row; silent weight-4 counts equal 35 times the weight-7
-    codeword count (stored silent 0..8855 = 35 x 0,77,112,125,128,141,176,253); the four stored annealing
-    codes re-cost exactly (maxlist 6, dmin 5, ss 180393, 181767, 179697, 177813); controls hold (complement
-    pairing, raw enumeration on f=0,1,4095, four perturbations refused); the simulated-annealing search
-    itself, the two empty d>=7 runs, the missing STUDY-REPORT.md and codes outside the extension family
-    are not taken; supplied bytes and stored measurements are untouched. Remaining unread folders:
-    `Designed-Dimensions_fifth-sortie/`, `Designed-Dimensions_fourth-sortie/`, `lattice_studies/`,
-    `sortie3-package/`, `sortie6-package/`; named folders: `Designed-Dimensions_consolidated/`, `RequestProject/`,
-    `design-track/`; the Lean obligations L1-L5 stay owed to the owner build; marks I1, I2, I4 and
-    I6 still wait'
+  - '21 December 2026 (Phase 437): `DIMENSIONS_REQUEST_STUDY.md` reads the last named folder `RequestProject/`
+    against the tree (6 files: 5 Lean and one empty .gitkeep; 66,396 bytes; digest 4e74555c039cda99ac751b2d1dc68348637cbeda1d1c37dc7fbf8f6569ede79a);
+    marks R1-R8 met 8/8. The five Lean files parse statically: Main.lean 24 lines and 0 declarations
+    (Mathlib only), GLM/Bounds.lean 17, GLM/Golay.lean 23, GLM/GolayOptimal.lean 34, GLM/Mirror.lean
+    25 -- 1,408 lines, 99 declarations, the chain Bounds -> Golay -> GolayOptimal -> Mirror under
+    namespace GLM, 0 code sorry, admit or custom axiom, and 8 native_decide sites in Golay alone;
+    every backticked docstring claim name is a declaration (6 / 8 / 8 and 6 Golay objects). The four
+    target paths RequestProject/GLM/{Bounds,Golay,GolayOptimal,Mirror}.lean are free, AxiomAuditAll.lean
+    (436 imports) names none, 15 bare names also occur in the tree in other namespaces (GLM.Golay24,
+    GLMKit, GLM.CubeMirror and others) and 0 fully qualified names clash. Of 8 headline results, 4
+    are already proved in the tree (golay_optimal, negative_space_floor, weight4_resolvable_le ->
+    DesignedSubstrate weight4_resolved_le_4096, golay_weight_enumerator in GolayWeightEnum) and 4
+    are new (successProb_le_qpBound, card_mul_ballVol_le_side_info, side_info_floor_universal, golay_side_info_needs_six).
+    Exact arithmetic: enumerator sum 4096; C(24,0..4) = 1,24,276,2024,10626; 2325 words of weight
+    <= 3; 10,626 = 6 x 1,771; 4096 x 1771 = 7,254,016 = 2^24 - 4096 x 2325; share 1771/4096 = 43.24
+    % (43.2 % per-mille); weight-4 share 1/6 of 43,524,096 pairs; 4 observations 2 bits, 6 observations
+    3 bits. Toolchain leanprover/lean4:v4.28.0 on both sides; lakefile and manifest present on the
+    item root; tree has 438 Lean files. No file installed and no Lean verification claimed; folder
+    RequestProject/ moves from named to taken; item stays tested; tool dimensions request (five topics),
+    tools dimensions-request and 10 focused tests pass.'
+  last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the dimensions
+    request" -- the supplied dimensions_aristotle RequestProject Lean folder read against the tree:
+    marks R1-R8 met 8/8; 4 of 8 headline results already proved in the tree as GLM.Golay24.*, 4 new
+    (parameter-free Bounds and side-information Mirror); 0 qualified-name clash; exact arithmetic
+    holds'
+  next_step: 'Phase 437 (21 December 2026) read folder `RequestProject/` in `DIMENSIONS_REQUEST_STUDY.md`:
+    6 files (5 Lean and one empty .gitkeep, 66,396 bytes, digest 4e74555c...e79a); marks R1-R8 met
+    8/8; 1,408 lines and 99 declarations in the chain Bounds -> Golay -> GolayOptimal -> Mirror under
+    namespace GLM, 0 code sorry/admit/custom axiom and 8 native_decide sites in Golay alone; all docstring
+    claim names declared; 4 target paths free, AxiomAuditAll names none, 15 bare-name overlaps, 0
+    qualified-name clashes; 4 of 8 headline results already proved in the tree (golay_optimal, negative_space_floor,
+    weight4_resolvable_le, golay_weight_enumerator) and 4 new (successProb_le_qpBound, card_mul_ballVol_le_side_info,
+    side_info_floor_universal, golay_side_info_needs_six); exact arithmetic (enumerator 4096, C(24,4)
+    = 10,626 = 6 x 1,771, 2325, 7,254,016 = 2^24 - 4096 x 2325, share 1771/4096 = 43.24 %, weight-4
+    share 1/6, 2/3 bits); toolchain leanprover/lean4:v4.28.0 on both sides; no file installed and
+    no Lean claim; folder RequestProject/ moves from named to taken; tool dimensions request, tools
+    dimensions-request and 10 focused tests. Remaining: the owner build (scripts/rebuild_lean.sh,
+    intake confirm-build) and any decision to add the four files or port only the new Bounds and Mirror
+    results; item stays tested. Plan review in DIMENSIONS_REQUEST_STUDY §8.10: P0, P1 and P3 done;
+    P2 blocked on the owner Lean build; P4 in progress with the last in-scope ToDo named folder cent_compiler_v12/tests;
+    P5 open; P6 ongoing. No held check ran, no stored measurement was retaken and no Lean verification
+    is claimed.'
 - id: exact_arithmetic_study
   path: ToDo/exact_arithmetic_study
   kind: full study
