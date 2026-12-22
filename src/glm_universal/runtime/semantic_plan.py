@@ -1,5 +1,10 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 22 December 2026 (Phase 471, COMPARISON_REFERENCE_STUDY: the
+ordering sentence names the quantity and unit of a declared scale, the
+measure comparison names the quantity of its declared unit table, and a
+comparison with a missing side or a bare number refuses by name).*
+
 *Last altered 22 December 2026 (Phase 467, REACH_VOCAB_STUDY: the gcd-lcm
 reader accepts a bare function word followed by space-separated integers
 (``gcd 12 18``), the field reader accepts ``what is the FIELD for ROW``, and
@@ -920,14 +925,15 @@ def _compute_measure_compare(a_amount: Fraction, a_unit: Unit, a_text: str,
                 }[a_unit.quantity]
         answer = (f"the same {word}: {a_text} and {b_text} are equal -- "
                   f"{a_shown} and {b_shown} (exact by the declared unit "
-                  f"table)")
+                  f"table); compared on the {a_unit.quantity} scale")
         return "same", answer
     want_high = adjective in ("heavier", "longer")
     a_wins = (av > bv) if want_high else (av < bv)
     winner, loser = ((a_text, b_text) if a_wins else (b_text, a_text))
     lead = f"{'yes' if a_wins else 'no'}, " if polar else ""
     answer = (f"{lead}{winner} is {adjective} than {loser} -- {a_shown} "
-              f"and {b_shown} (exact by the declared unit table)")
+              f"and {b_shown} (exact by the declared unit table); "
+              f"compared on the {a_unit.quantity} scale")
     return winner, answer
 
 
@@ -2105,6 +2111,68 @@ def frame_compare(t: str, g: Grounder) -> List[Plan]:
     return []
 
 
+def frame_missing_reference(t: str, g: Grounder) -> List[Plan]:
+    """A comparison whose side, or unit, is missing: refuse by name.
+
+    ``which is heavier, gold or this box`` names one readable side and one
+    that has no mass reading; ``is 1 kg heavier than 900`` names one measure
+    and one bare number.  Both refuse with the missing side or unit named,
+    instead of falling through to a generic planner refusal.
+    """
+    adj = r"(heavier|lighter|longer|shorter|more massive|less massive)"
+    wanted = {"heavier": "mass", "lighter": "mass",
+              "more massive": "mass", "less massive": "mass",
+              "longer": "length", "shorter": "length"}
+    patterns = (
+        (rf"(?:which|what) is (?:the )?{adj}[,:]? (.+?) or (.+)",
+         2, 1, 3),
+        (rf"what's (?:the )?{adj}[,:]? (.+?) or (.+)", 2, 1, 3),
+        (rf"which of (.+?) and (.+?) is (?:the )?{adj}", 1, 3, 2),
+        (rf"between (.+?) and (.+?),? which is (?:the )?{adj}", 1, 3, 2),
+        (rf"is (.+?) {adj} than (.+)", 1, 2, 3),
+    )
+    def row_quantity(words: str, quantity: str) -> bool:
+        refs = g.rows(words)
+        if len(refs) != 1:
+            return False
+        held = g.row_fields(refs[0].name)
+        names = {"mass": ("atomic_weight_u", "molar_mass_u"),
+                 "length": ("atomic_radius_pm", "covalent_radius_pm")}
+        return any(name in held for name in names.get(quantity, ()))
+    for pattern, ia, iadj, ib in patterns:
+        m = re.fullmatch(pattern, t)
+        if not m:
+            continue
+        a_words, word, b_words = m.group(ia), m.group(iadj), m.group(ib)
+        quantity = wanted[word]
+        a_measure, b_measure = _parse_measure(a_words), _parse_measure(b_words)
+        a_ok = (a_measure is not None and a_measure[1].quantity == quantity) \
+            or row_quantity(a_words, quantity)
+        b_ok = (b_measure is not None and b_measure[1].quantity == quantity) \
+            or row_quantity(b_words, quantity)
+        if a_ok == b_ok:
+            return []
+        good, bad, bad_measure = ((a_words, b_words, b_measure) if a_ok
+                                  else (b_words, a_words, a_measure))
+        if bad_measure is None and _bare_number(bad):
+            message = (f"'{bad}' carries no unit, so it cannot be read on "
+                       f"the {quantity} scale and compared with '{good}'")
+        else:
+            message = (f"'{bad}' has no {quantity} reading on a declared "
+                       f"scale, so it cannot be compared with '{good}'")
+        return [Plan("compare", "missing-reference",
+                     (Slot("comparative", word, word, "comparative-word"),
+                      Slot("row", good, good, "resolved-side"),
+                      Slot("row", bad, bad, "missing-side")),
+                     compute="missing-reference", args=(message,))]
+    return []
+
+
+def _bare_number(words: str) -> bool:
+    """Whether ``words`` is a number with nothing else beside it."""
+    return parse_number(clean(words)) is not None
+
+
 _TABLE_NOUNS = {"element": "element", "elements": "element",
                 "molecule": "molecule", "molecules": "molecule",
                 "compound": "molecule", "compounds": "molecule"}
@@ -2502,6 +2570,7 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("dimension", frame_dimension),
     ("returns", frame_returns),
     ("compare", frame_compare),
+    ("missing-reference", frame_missing_reference),
     ("extremum", frame_extremum),
     ("field", frame_field),
     ("describe", frame_describe),
@@ -2673,6 +2742,8 @@ def run_plan(session, plan: Plan) -> Outcome:
                 value, answer = _compute_sqrt(*plan.args)        # type: ignore[arg-type]
             elif plan.compute == "measure-compare":
                 value, answer = _compute_measure_compare(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "missing-reference":
+                raise Refusal(str(plan.args[0]))
             elif plan.compute == "isotope-mass":
                 value, answer = _compute_isotope_mass(*plan.args)  # type: ignore[arg-type]
             elif plan.compute == "nuclide-halflife":
@@ -3149,6 +3220,17 @@ def ask_planned(session, text: str) -> Solution:
                                     "|values| > 1"),))
     solution = session.ask(text)
     if planned.verdict == "refused":
+        if any(o.plan.compute == "missing-reference"
+               for o in planned.outcomes):
+            reason = planned.reason
+            return Solution(query=query, kind="plan",
+                            answer=f"refused: {reason}", ok=False,
+                            error=reason,
+                            payload={"plan": trace,
+                                     "verdict": "refused",
+                                     "named_refusal": True},
+                            steps=(Step("plan", reason,
+                                        "missing reference"),))
         from ..reasoning import typed_ladder as tl
         machine = tl.search_check(planned) if tl.ON else None
         if machine is not None and not machine["admitted"]:

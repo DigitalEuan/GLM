@@ -3565,7 +3565,9 @@ class GeometricSession(SubstrateReports, LatticeGeometryReports,
                       "magnitudes here"
                       if verdict["word_order"] == verdict["order"] else
                       "; the scale order of the two words disagrees with "
-                      "the magnitudes, so the comparison class decides it"),
+                      "the magnitudes, so the comparison class decides it")
+                   + f"; compared on the {verdict['quantity']} scale in "
+                     f"{verdict['unit']}",
             steps=tuple(steps), expected=expected,
             script_spec={"template": "comparative",
                          "args": {"form": form,

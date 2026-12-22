@@ -50,14 +50,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **C1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | pending |
-| **C2** | row-comparison reference clause | every answered row comparison states both sides, the quantity, the scale and the unit: the ordering sentence names the quantity alongside the scale or conversions ("both read on the mass scale in u on the element:atomic_weight_u scale" or "compared on the mass scale in u by the declared conversions ..."), and the four declared row questions answer with the clause and the same verdict as before (0 wrong) | pending |
-| **C3** | measure-comparison reference clause | every answered measure comparison states both sides, the quantity and the unit: the measure comparison names the quantity from the declared unit table ("compared on the mass scale"), and the measure comparative names the quantity from the comparison-class register ("compared on the temperature scale in K"); the four declared measure questions answer with the clause and the same verdict as before (0 wrong) | pending |
-| **C4** | named refusal for a missing reference | a side with no measurable reading, a number with no unit, or two sides on different quantities is refused by a sentence that names the missing side, the missing unit or both quantities; the four declared refusal questions return the declared words (0 wrong, 4 of 4 named) | pending |
-| **C5** | three classes with declared outcomes | the 12-question set in 3 classes (row-comparison-clause, measure-comparison-clause, missing-reference-refusal) reads 8 of 8 answered with the declared clause, 4 of 4 refused by name, 0 confident-wrong, and the stored report carries the day 2026-12-22 | pending |
-| **C6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing comparison verdicts are unchanged (`is gold heavier than carbon`, `is water heavier than carbon`, `is copper heavier than iron`, `which is heavier: 1 kg or 900 g`, `which is longer: 2 km or 1500 m`, `is 2 km longer than 1500 m`, `is cold in stellar_surface hotter than hot in tea`, `is hot in tea as hot as hot in tea`, and the ordering answers for `atomic_weight_u` and `covalent_radius_pm`); the named refusals `which is shorter, 2 hours or 90 minutes?` and `is gold heavy` stay refused with the same named reasons; the out-of-scope fraction wording `what is 0.5 as a fraction?` stays refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | pending |
-| **C7** | exactness and focused checks | every changed module (`reasoning/coordinate_order.py`, `reasoning/measure_view.py`, `runtime/semantic_plan.py`, `evaluation/comparison_reference.py`) has 0 float sites and 0 certain float divisions; the new `test_comparison_reference.py` and the touched comparison and semantic-plan tests pass; the typed-plans cache is refreshed with `tools plans --write` because `semantic_plan.py` changes; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | pending |
-| **C8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | pending |
+| **C1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | met (pre-registration commit `f96f3edb`; baseline measured 22 December 2026 before any code change) |
+| **C2** | row-comparison reference clause | every answered row comparison states both sides, the quantity, the scale and the unit: the ordering sentence names the quantity alongside the scale or conversions ("both read on the mass scale in u on the element:atomic_weight_u scale" or "compared on the mass scale in u by the declared conversions ..."), and the four declared row questions answer with the clause and the same verdict as before (0 wrong) | met (4/4 correct: c-1 "both read on the mass scale in u on the element:atomic_weight_u scale"; c-2 "compared on the mass scale in u by the declared conversions molecule:molar_mass_u x1 and element:atomic_weight_u x1"; c-3 "compared on the length scale in pm ..."; c-4 "compared on the molar energy scale in kJ/mol ..."; rows also name their declared name: "carbon (C)") |
+| **C3** | measure-comparison reference clause | every answered measure comparison states both sides, the quantity and the unit: the measure comparison names the quantity from the declared unit table ("compared on the mass scale"), and the measure comparative names the quantity from the comparison-class register ("compared on the temperature scale in K"); the four declared measure questions answer with the clause and the same verdict as before (0 wrong) | met (4/4 correct: c-5 and c-6 add "compared on the mass scale" and "compared on the length scale"; c-7 and c-8 add "compared on the temperature scale in K"; verdicts unchanged) |
+| **C4** | named refusal for a missing reference | a side with no measurable reading, a number with no unit, or two sides on different quantities is refused by a sentence that names the missing side, the missing unit or both quantities; the four declared refusal questions return the declared words (0 wrong, 4 of 4 named) | met (4/4 correct: c-9 and c-10 "'this box' has no mass reading on a declared scale"; c-11 "'900' carries no unit, so it cannot be read on the mass scale"; c-12 "'longer' compares length, while 2 hours measures time"; `nl_composition` is skipped for a sentence with " than " so the typed planner's named refusal is the verdict) |
+| **C5** | three classes with declared outcomes | the 12-question set in 3 classes (row-comparison-clause, measure-comparison-clause, missing-reference-refusal) reads 8 of 8 answered with the declared clause, 4 of 4 refused by name, 0 confident-wrong, and the stored report carries the day 2026-12-22 | met (stored report `_derived/comparison_reference_report.json` dated 2026-12-22 reads 8/8 answered with clause, 4/4 named refusals, 0 wrong, 12/12 correct, passed yes; baseline 0/8 with clause, 1/4 refusals named) |
+| **C6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing comparison verdicts are unchanged (`is gold heavier than carbon`, `is water heavier than carbon`, `is copper heavier than iron`, `which is heavier: 1 kg or 900 g`, `which is longer: 2 km or 1500 m`, `is 2 km longer than 1500 m`, `is cold in stellar_surface hotter than hot in tea`, `is hot in tea as hot as hot in tea`, and the ordering answers for `atomic_weight_u` and `covalent_radius_pm`); the named refusals `which is shorter, 2 hours or 90 minutes?` and `is gold heavy` stay refused with the same named reasons; the out-of-scope fraction wording `what is 0.5 as a fraction?` stays refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | met (reach probe 33/34, 0 wrong, 1 refused `nl-unknown`, 34/34 paraphrases stable; every listed verdict unchanged and `is 2 hours longer than 90 minutes` now refuses with the same named quantity reason; `which is shorter, 2 hours or 90 minutes?` and `is gold heavy` unchanged; `what is 0.5 as a fraction?` still refused; no label or iron check edited) |
+| **C7** | exactness and focused checks | every changed module (`reasoning/coordinate_order.py`, `reasoning/measure_view.py`, `runtime/semantic_plan.py`, `evaluation/comparison_reference.py`) has 0 float sites and 0 certain float divisions; the new `test_comparison_reference.py` and the touched comparison and semantic-plan tests pass; the typed-plans cache is refreshed with `tools plans --write` because `semantic_plan.py` changes; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | met (0 float sites and 0 certain float divisions on every changed module: coordinate_order.py, session.py, router.py, semantic_plan.py, evaluation/comparison_reference.py; `test_comparison_reference.py` 13 tests pass, `test_comparison_reference.py` + `test_semantic_plan.py` 45 tests and 17 subtests pass, and the combined comparison run passed coordinate-order, comparative, scale-conversion and reach-forms tests; typed-plans cache refreshed digest `6fcbcae1...a71c64`; all five document checks pass; no held check ran; no Lean claim. Note: `nl_composition.py` was left unedited so its stored module measurement is untouched; its pre-existing harvest-count failures (1863 records against 1704) were seen in a wider run and are not caused by this round) |
+| **C8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | met (study results, six records, report, commit and push done in this round) |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -124,27 +124,47 @@ The pass mark is declared before measurement: **8 of 8 answered comparisons carr
 
 ## 4. The result
 
-All figures below are measured after pre-registration, before this work is committed.
+All figures below are measured after pre-registration on 22 December 2026.
 
 ### 4.1 The reference clause (C2, C3)
 
-Pending measurement.
+* `coordinate_order.Comparison.sentence` now names the declared quantity, unit and scale: same scale "both read on the mass scale in u on the element:atomic_weight_u scale"; converted or cross-scale "compared on the mass scale in u by the declared conversions ...". A scale the conversion table does not declare keeps the old sentence and names no guessed quantity. The ordering sentence also names a row by its declared name, as in "carbon (C)".
+* `_compute_measure_compare` appends "; compared on the mass scale" (or length) from the declared unit table.
+* `Session._solve_comparative` appends "; compared on the temperature scale in K" from the comparison-class register.
+* Four row questions and four measure questions each answer with the clause and the same verdict as before; 8/8 correct.
 
 ### 4.2 The named refusals (C4)
 
-Pending measurement.
+* `frame_missing_reference` refuses a comparison with one readable side and one side that has no reading in the wanted quantity, naming the missing side and the quantity: "'this box' has no mass reading on a declared scale, so it cannot be compared with 'gold'".
+* A bare number with no unit is refused by name: "'900' carries no unit, so it cannot be read on the mass scale and compared with '1 kg'".
+* Two sides on different quantities already refuse with both quantities named ("'longer' compares length, while 2 hours measures time"); the router now skips `nl_composition` for a sentence with " than " so that named refusal is the verdict instead of a judge-word refusal about "minute". `nl_composition.py` is not edited.
+* All 4 refusal questions return the declared words; `which is shorter, 2 hours or 90 minutes?` and `is gold heavy` give their existing named refusals unchanged.
 
 ### 4.3 The three classes (C5)
 
-Pending measurement.
+`evaluation/comparison_reference.py` declares the 12 questions and the pass mark. The stored `_derived/comparison_reference_report.json` dated 2026-12-22 reads:
+
+| measure | baseline | stored |
+|---|---|---|
+| answered with the reference clause | 0/8 | 8/8 |
+| refusals named | 1/4 | 4/4 |
+| confident-wrong | 0/12 | 0/12 |
+| classes | 0/4, 0/4, 1/4 | 4/4, 4/4, 4/4 |
+
+Pass mark met: yes; mismatches: none.
 
 ### 4.4 Probe, exactness, tests and scope (C6, C7)
 
-Pending measurement.
+* Reach probe: 33 correct, 0 wrong, 1 refused (`nl-unknown`) of 34; 34/34 paraphrases stable.
+* Every old wordings control and every old comparison verdict stays; `what is 0.5 as a fraction?` stays refused; the out-of-scope domain mismatch stays refused; no label or iron catch test record is edited. The iron catch test stays declared as `55.84` against `55.845` (D-021).
+* Exactness: 0 float sites and 0 certain float divisions in `runtime/semantic_plan.py`, `runtime/session.py`, `runtime/router.py`, `reasoning/coordinate_order.py` and `evaluation/comparison_reference.py`.
+* Focused tests: `test_comparison_reference.py` 13 pass; together with `test_semantic_plan.py` 45 tests and 17 subtests pass; the combined comparison run passed `test_coordinate_order.py`, `test_comparative.py`, `test_scale_conversion.py` and `test_reach_forms.py`. A wider run showed pre-existing `test_nl_composition.py` failures (harvest counts 1863 against the hard-coded 1704 and a stale stored module measurement); `nl_composition.py` has no diff this round.
+* Typed-plans cache refreshed: digest `6fcbcae1...a71c64`.
+* Document checks: `study_manifest --check` (349 studies, current), `brief --check`, `dates`, `intake check` (66 records, 0 errors, 17 notes) and `git diff --check` all pass. No held check ran and no Lean claim is made.
 
 ### 4.5 Checks, benefit and next task (C8)
 
-Pending measurement.
+All six records are updated: this study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`. The work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f`.
 
 ## 5. Controls and refusals
 
@@ -158,10 +178,10 @@ Pending measurement.
 
 **How this round will help the GLM.** A comparison answer becomes checkable: a reader can see what is compared, of what quantity and on which scale and unit, and a refusal says which part of the reference is missing. It keeps the exact values and declared tables the tree already has and adds only the explicit reference. That closes the "compared to what?" gap named by the owner without adding a guess.
 
-**Why the next development task is next.** After this study, a comparison answer carries its reference. The next open work is then the parked owner items and the owner's input on scale calibration: the tick budget (`27` or `24 + 8Q`), what κ names, and a falsifiable calibration test against a real measurement — a study to pre-register after this one. Task 1 stays paused by the owner's review, and owner decisions Q-002 (standing-check release) and Q-003 (Lean build record) and the parked owner items stay parked.
+**Why the next development task is next.** After this study, a comparison answer carries its reference. The owner now asks whether the Stepwise Planner and the other multi-step processes are still sound after the recent changes. The GLM should work through questions that need more than one step, recall or an easy answer. It needs chain-of-thought loops and use of the tools the repository already gives it. A health check of those paths is therefore the next development task. Task 1 stays paused by the owner's review, and owner decisions Q-002 (standing-check release) and Q-003 (Lean build record) and the parked owner items stay parked.
 
-Next upcoming tasks:
+Next upcoming development tasks (the held document and figures checks are not on this list):
 
-1. **Implement this study** (Phase 471): the reference clause and the named refusals, measured against the marks C1-C8.
+1. **Stepwise Planner and multi-step health check** (next): pre-register a study that measures the Stepwise Planner and the other multi-step paths (planner loop, carried-read chain, typed ladder, tool routes) on declared multi-step questions: how many steps each takes, whether it uses the declared tools, whether a loop can recover from a wrong branch, and where it refuses. Report the current failure modes and the largest gap to chain-of-thought work.
 2. **Scale and calibration pre-registration**: list candidate real measurements and what each would test, starting from the tick-budget question; only claims that can fail are admitted.
 3. **Parked owner items** — `formula_wheel` Priority 2 VNA wiring, `rgb_study` audio/puzzle wiring, `HISTORY_RECORDED_NOW_V4_STUDY` wording layer, `cent_compiler_v12/tests`, the owner-side Lean build (Q-003) and standing-check release (Q-002); holds stay on `ubp_system_kb`, `ubp_lang_kb_combined_v4`, the owner Lean build and the standing checks.

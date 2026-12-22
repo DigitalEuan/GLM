@@ -256,6 +256,10 @@ class Comparison:
     right_field: str = ""            # the second coordinate, when it differs
     converted: bool = False          # whether a declared conversion was used
     conversion: str = ""             # what the conversion was, in words
+    quantity: str = ""              # the declared quantity, or '' when none
+    unit: str = ""                  # the declared canonical unit, or ''
+    left_name: str = ""             # the row's declared name, when it has one
+    right_name: str = ""
 
     @property
     def sentence(self) -> str:
@@ -263,17 +267,41 @@ class Comparison:
         relation = {"lt": "is below", "gt": "is above",
                     "eq": "is level with"}[self.verdict]
         other = self.right_field or self.field
-        head = (f"{self.field} of {self.left.row} = {self.left.rendered} "
-                f"{relation} {other} of {self.right.row} = "
+        left_side = (f"{self.left_name} ({self.left.row})"
+                     if self.left_name else self.left.row)
+        right_side = (f"{self.right_name} ({self.right.row})"
+                      if self.right_name else self.right.row)
+        head = (f"{self.field} of {left_side} = {self.left.rendered} "
+                f"{relation} {other} of {right_side} = "
                 f"{self.right.rendered}")
         gap = (f", by an exact {abs(self.difference)}"
                if self.verdict != "eq" else "")
         pole = (f"; the register declares 0 = {self.pole}, so {self.pole_row} "
                 f"is the more {self.pole} of the two" if self.pole_row else "")
-        where = (f", compared in {self.scale} by {self.conversion}"
-                 if self.converted
-                 else f", both read on the {self.scale} scale")
+        if self.converted:
+            where = (f", compared on the {self.quantity} scale in "
+                     f"{self.scale} by {self.conversion}"
+                     if self.quantity else
+                     f", compared in {self.scale} by {self.conversion}")
+        elif self.quantity:
+            where = (f", both read on the {self.quantity} scale in "
+                     f"{self.unit} on the {self.scale} scale")
+        else:
+            where = f", both read on the {self.scale} scale"
         return f"{head}{gap}{where}{pole}"
+
+
+def _row_name(surface, row: str) -> str:
+    """The row's declared name, lowercase, when that says more than its key."""
+    try:
+        found = surface.field("name", row)
+    except Exception:
+        return ""
+    value = found.value
+    if isinstance(value, str) and value.strip() \
+            and value.strip().lower() != row.lower():
+        return value.strip().lower()
+    return ""
 
 
 def _exact_text(value: Fraction) -> str:
@@ -307,6 +335,7 @@ def order(surface, field: str, left: str, right: str,
     two = reading(surface, second, right)
     left_value, right_value = one.value, two.value
     scale, converted, conversion = one.scale, False, ""
+    quantity, unit = "", ""
     if one.scale != two.scale:
         try:
             carry_left, carry_right = sc.bridge(one.scale, two.scale)
@@ -321,6 +350,7 @@ def order(surface, field: str, left: str, right: str,
         left_value = sc.apply(carry_left, one.value)
         right_value = sc.apply(carry_right, two.value)
         scale = carry_left.unit
+        quantity, unit = carry_left.quantity, carry_left.unit
         converted = True
         conversion = (
             f"the declared conversions {carry_left.scale} "
@@ -333,6 +363,10 @@ def order(surface, field: str, left: str, right: str,
                 f", which carry the two readings to "
                 f"{_exact_text(left_value)} and {_exact_text(right_value)} "
                 f"{scale}")
+    if not quantity:
+        row = sc.declared(one.scale)
+        if row is not None and not converted:
+            quantity, unit = row.quantity, row.unit
     if left_value < right_value:
         verdict = "lt"
     elif right_value < left_value:
@@ -350,7 +384,10 @@ def order(surface, field: str, left: str, right: str,
         difference=right_value - left_value,
         pole=pole if pole_row else "", pole_row=pole_row,
         right_field=second if second != field else "",
-        converted=converted, conversion=conversion)
+        converted=converted, conversion=conversion,
+        quantity=quantity, unit=unit,
+        left_name=_row_name(surface, one.row),
+        right_name=_row_name(surface, two.row))
 
 
 # ===========================================================================

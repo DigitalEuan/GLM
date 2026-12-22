@@ -15,6 +15,8 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 22 December 2026 (Phase 471, `COMPARISON_REFERENCE_STUDY`): `comparison_reference.py` adds the three comparison-reference classes and their 12 questions (row-comparison-clause, measure-comparison-clause, missing-reference-refusal), the answered-with-clause and named-refusals rates, and the stored report `_derived/comparison_reference_report.json` dated 22 December 2026: 8/8 answered with the clause, 4/4 named refusals, 0 wrong (baseline 0/8 and 1/4).*
+
 *Last altered 22 December 2026 (Phase 470, `REACH_TAIL_STUDY`): `reach_tail.py` adds three tail classes and their 12 questions (isotope-for-wordings, factorisation-plain-wordings, arith-for-wordings), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_tail_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 10 / table 2; the isotope, certificate and arithmetic readers accept isotope for-wordings, plain factorisation wordings and sum/product/difference/quotient for-wordings through the existing exact rules and sourced rows; this is the last agreed reach wording round.*
 
 *Last altered 22 December 2026 (Phase 469, `REACH_WAYS_STUDY`): `reach_ways.py` adds three way classes and their 12 questions (median-mean-for-wordings, gcd-lcm-for-wordings, arith-total-wordings), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_ways_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 12 / table 0; the median, mean, gcd-lcm and arithmetic readers accept for-wordings and total-of, take-away, increase-by and fewer-than wordings through the existing exact rules.*
@@ -377,6 +379,16 @@ PYTHONPATH=src python3 -m glm_universal.evaluation.reach_bezout --jobs 6 --timeo
 
 The certificate frame now reads the wrapped `bezout coefficients` and `bezout identity` wordings and the `extended euclid(?:ean)? coefficients/identity` wordings through the existing exact `bezout` engine; the old `the bezout coefficients of 12 and 18` answer stays `gcd(12, 18) = 6 = 12*(-1) + 18*1`, and `the extended gcd of 12 and 18` stays `gcd(12, 18) = 6`.
 
+## The comparison-reference set (Phase 471, taken 22 December 2026)
+
+`comparison_reference.py` asks 12 declared questions in three classes of four each: row-comparison-clause and measure-comparison-clause must answer with both sides, the quantity and the scale or unit; missing-reference-refusal must refuse with the missing side, unit or quantity named. It reports the baseline beside the stored reading:
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.evaluation.comparison_reference --jobs 6 --timeout 120 --store
+```
+
+`--store` writes `_derived/comparison_reference_report.json`. Before the code the set read 0/8 answered with the clause, 1/4 refusals named and 0 wrong. The stored report reads 8/8 answered with the clause, 4/4 named refusals, 0 wrong, 12/12 correct and passed yes.
+
 ## The reach-tail set (Phase 470, taken 22 December 2026)
 
 `reach_tail.py` asks 12 declared questions in three classes of four differently worded questions each: isotope-for-wordings, factorisation-plain-wordings and arith-for-wordings. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
@@ -682,6 +694,7 @@ The verify frame now reads `do X and Y have the same dimensions?`, `are the dime
 | `reach_terms.py` | the Phase 463 term reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_phrases.py` | the Phase 464 phrase reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_patterns.py` | the Phase 465 pattern reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
+| `comparison_reference.py` | the Phase 471 comparison-reference set: three question classes and their 12 questions, answered-with-clause and named-refusals rates, baseline and stored report, command line |
 | `reach_tail.py` | the Phase 470 tail reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_ways.py` | the Phase 469 way reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_words.py` | the Phase 468 word reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |

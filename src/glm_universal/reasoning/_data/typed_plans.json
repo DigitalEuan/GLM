@@ -4,13 +4,13 @@
  "census": {
   "ambiguous": 0,
   "answered": 178,
-  "candidates": 184,
-  "fallthrough": 41,
+  "candidates": 185,
+  "fallthrough": 40,
   "licensed": 178,
-  "refused": 6,
-  "unlicensed": 6
+  "refused": 7,
+  "unlicensed": 7
  },
- "frames": 27,
+ "frames": 28,
  "frames_used": {
   "arithmetic": 9,
   "compare": 12,
@@ -2434,7 +2434,7 @@
    "verdict": "answered"
   },
   {
-   "answer": "yes, oxygen is heavier than carbon -- atomic_weight_u of O = 15999/1000 (= 15.999) is above atomic_weight_u of C = 12011/1000 (= 12.011), by an exact 997/250, both read on the element:atomic_weight_u scale",
+   "answer": "yes, oxygen is heavier than carbon -- atomic_weight_u of oxygen (O) = 15999/1000 (= 15.999) is above atomic_weight_u of carbon (C) = 12011/1000 (= 12.011), by an exact 997/250, both read on the mass scale in u on the element:atomic_weight_u scale",
    "bare": "refused",
    "expect": [
     "oxygen"
@@ -2451,7 +2451,7 @@
    "verdict": "answered"
   },
   {
-   "answer": "copper is heavier than iron -- atomic_weight_u of Fe = 1396/25 (= 55.84) is below atomic_weight_u of Cu = 1271/20 (= 63.55), by an exact 771/100, both read on the element:atomic_weight_u scale",
+   "answer": "copper is heavier than iron -- atomic_weight_u of iron (Fe) = 1396/25 (= 55.84) is below atomic_weight_u of copper (Cu) = 1271/20 (= 63.55), by an exact 771/100, both read on the mass scale in u on the element:atomic_weight_u scale",
    "bare": "refused",
    "expect": [
     "copper"
@@ -2850,7 +2850,7 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "refused: 'velocity' has no mass reading on a declared scale, so it cannot be compared with 'carbon'",
    "bare": "correct-refusal",
    "expect": null,
    "faculty": "",
@@ -2860,9 +2860,9 @@
    "plan": "",
    "planned": "correct-refusal",
    "question": "is velocity heavier than carbon?",
-   "reason": "no frame read the question",
+   "reason": "'velocity' has no mass reading on a declared scale, so it cannot be compared with 'carbon'",
    "set": "adversarial",
-   "verdict": "fallthrough"
+   "verdict": "refused"
   },
   {
    "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
@@ -3030,7 +3030,7 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "the same weight: a kilogram of feathers and a kilogram of steel are equal -- a kilogram of feathers = 1 kilogram and a kilogram of steel = 1 kilogram (exact by the declared unit table)",
+   "answer": "the same weight: a kilogram of feathers and a kilogram of steel are equal -- a kilogram of feathers = 1 kilogram and a kilogram of steel = 1 kilogram (exact by the declared unit table); compared on the mass scale",
    "bare": "refused",
    "expect": [
     "same",
@@ -3064,7 +3064,7 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "no, oxygen is heavier than carbon -- atomic_weight_u of C = 12011/1000 (= 12.011) is below atomic_weight_u of O = 15999/1000 (= 15.999), by an exact 997/250, both read on the element:atomic_weight_u scale",
+   "answer": "no, oxygen is heavier than carbon -- atomic_weight_u of carbon (C) = 12011/1000 (= 12.011) is below atomic_weight_u of oxygen (O) = 15999/1000 (= 15.999), by an exact 997/250, both read on the mass scale in u on the element:atomic_weight_u scale",
    "bare": "refused",
    "expect": [
     "no,",
@@ -3238,7 +3238,7 @@
    "verdict": "answered"
   },
   {
-   "answer": "ethanol is heavier than water -- molar_mass_u of water = 3603/200 (= 18.015) is below molar_mass_u of ethanol = 46069/1000 (= 46.069), by an exact 14027/500, both read on the molecule:molar_mass_u scale",
+   "answer": "ethanol is heavier than water -- molar_mass_u of water = 3603/200 (= 18.015) is below molar_mass_u of ethanol = 46069/1000 (= 46.069), by an exact 14027/500, both read on the mass scale in u on the molecule:molar_mass_u scale",
    "bare": "refused",
    "expect": [
     "ethanol"
@@ -3255,7 +3255,7 @@
    "verdict": "answered"
   },
   {
-   "answer": "yes, water is heavier than carbon -- molar_mass_u of water = 3603/200 (= 18.015) is above atomic_weight_u of C = 12011/1000 (= 12.011), by an exact 1501/250, compared in u by the declared conversions molecule:molar_mass_u x1 and element:atomic_weight_u x1",
+   "answer": "yes, water is heavier than carbon -- molar_mass_u of water = 3603/200 (= 18.015) is above atomic_weight_u of carbon (C) = 12011/1000 (= 12.011), by an exact 1501/250, compared on the mass scale in u by the declared conversions molecule:molar_mass_u x1 and element:atomic_weight_u x1",
    "bare": "refused",
    "expect": [
     "yes",
@@ -3273,7 +3273,7 @@
    "verdict": "answered"
   },
   {
-   "answer": "lead is heavier than gold -- atomic_weight_u of Au = 19696657/100000 (= 196.96657) is below atomic_weight_u of Pb = 207/1 (= 207), by an exact 1003343/100000, both read on the element:atomic_weight_u scale",
+   "answer": "lead is heavier than gold -- atomic_weight_u of gold (Au) = 19696657/100000 (= 196.96657) is below atomic_weight_u of lead (Pb) = 207/1 (= 207), by an exact 1003343/100000, both read on the mass scale in u on the element:atomic_weight_u scale",
    "bare": "refused",
    "expect": [
     "lead"
@@ -3868,7 +3868,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "334da79bae3c3c669064334a72bd88ac86381217a63b5ced4db8eccfc5877672",
+ "source_digest": "6fcbcae1119a4da427c18271e0451cb881b1e30868b77cb8c1ed5ce428a71c64",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,

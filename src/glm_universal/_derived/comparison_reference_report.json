@@ -1,0 +1,196 @@
+{
+ "answered_expected": 8,
+ "answered_with_clause": 8,
+ "baseline": {
+  "answered": 8,
+  "answered_with_clause": 0,
+  "refusals": 4,
+  "refusals_named": 1,
+  "taken": "2026-12-22"
+ },
+ "classes": {
+  "measure-comparison-clause": {
+   "correct": 4,
+   "outcome": "answered",
+   "questions": 4,
+   "refused": 0,
+   "rows": [
+    {
+     "answered": true,
+     "key": "c-5",
+     "plan": "widen",
+     "question": "which is heavier: 1 kg or 900 g",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "1 kg is heavier than 900 g -- 1 kg = 1 kilogram and 900 g = 0.9 kilograms (exact by the declared unit table); compared on the mass scale",
+     "verdict": "correct"
+    },
+    {
+     "answered": true,
+     "key": "c-6",
+     "plan": "widen",
+     "question": "which is longer: 2 km or 1500 m",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "2 km is longer than 1500 m -- 2 km = 2000 metres and 1500 m = 1500 metres (exact by the declared unit table); compared on the length scale",
+     "verdict": "correct"
+    },
+    {
+     "answered": true,
+     "key": "c-7",
+     "plan": "",
+     "question": "is cold in stellar_surface hotter than hot in tea",
+     "reader": "grammar",
+     "surface": "planner",
+     "text": "Yes: cold in stellar_surface is hotter than hot in tea is true -- cold in stellar_surface is 8000/1 K and hot in tea is 363/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it; compared on the temperature sca",
+     "verdict": "correct"
+    },
+    {
+     "answered": true,
+     "key": "c-8",
+     "plan": "",
+     "question": "is hot in tea as hot as hot in tea",
+     "reader": "grammar",
+     "surface": "planner",
+     "text": "Yes: hot in tea is as hot as hot in tea is true -- hot in tea is 363/1 K and hot in tea is 363/1 K; the scale order of the two words agrees with the magnitudes here; compared on the temperature scale in K",
+     "verdict": "correct"
+    }
+   ],
+   "wrong": 0
+  },
+  "missing-reference-refusal": {
+   "correct": 4,
+   "outcome": "refused",
+   "questions": 4,
+   "refused": 0,
+   "rows": [
+    {
+     "answered": false,
+     "key": "c-9",
+     "plan": "compare",
+     "question": "which is heavier, gold or this box",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "refused: 'this box' has no mass reading on a declared scale, so it cannot be compared with 'gold'",
+     "verdict": "correct"
+    },
+    {
+     "answered": false,
+     "key": "c-10",
+     "plan": "compare",
+     "question": "is this box heavier than gold",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "refused: 'this box' has no mass reading on a declared scale, so it cannot be compared with 'gold'",
+     "verdict": "correct"
+    },
+    {
+     "answered": false,
+     "key": "c-11",
+     "plan": "compare",
+     "question": "is 1 kg heavier than 900",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "refused: '900' carries no unit, so it cannot be read on the mass scale and compared with '1 kg'",
+     "verdict": "correct"
+    },
+    {
+     "answered": false,
+     "key": "c-12",
+     "plan": "widen",
+     "question": "is 2 hours longer than 90 minutes",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "unsolved: 'longer' compares length, while 2 hours measures time; a longer comparison needs two length quantities (and the grammar: unrecognised query)",
+     "verdict": "correct"
+    }
+   ],
+   "wrong": 0
+  },
+  "row-comparison-clause": {
+   "correct": 4,
+   "outcome": "answered",
+   "questions": 4,
+   "refused": 0,
+   "rows": [
+    {
+     "answered": true,
+     "key": "c-1",
+     "plan": "compare",
+     "question": "is gold heavier than carbon",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "yes, gold is heavier than carbon -- atomic_weight_u of gold (Au) = 19696657/100000 (= 196.96657) is above atomic_weight_u of carbon (C) = 12011/1000 (= 12.011), by an exact 18495557/100000, both read on the mass scale in u on the element:atomic_weight_u scale",
+     "verdict": "correct"
+    },
+    {
+     "answered": true,
+     "key": "c-2",
+     "plan": "compare",
+     "question": "is water heavier than carbon",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "yes, water is heavier than carbon -- molar_mass_u of water = 3603/200 (= 18.015) is above atomic_weight_u of carbon (C) = 12011/1000 (= 12.011), by an exact 1501/250, compared on the mass scale in u by the declared conversions molecule:molar_mass_u x1 and elem",
+     "verdict": "correct"
+    },
+    {
+     "answered": true,
+     "key": "c-3",
+     "plan": "",
+     "question": "order atomic_radius_pm of carbon and covalent_radius_pm of carbon",
+     "reader": "grammar",
+     "surface": "planner",
+     "text": "atomic_radius_pm of carbon (C) = 170/1 (= 170) is above covalent_radius_pm of carbon (C) = 76/1 (= 76), by an exact 94, compared on the length scale in pm by the declared conversions element:atomic_radius_pm x1 and element:covalent_radius_pm x1",
+     "verdict": "correct"
+    },
+    {
+     "answered": true,
+     "key": "c-4",
+     "plan": "",
+     "question": "order ionization_energy_eV of H and homonuclear_bde_kJ_per_mol of H",
+     "reader": "grammar",
+     "surface": "planner",
+     "text": "ionization_energy_eV of hydrogen (H) = 6799/500 (= 13.598) is above homonuclear_bde_kJ_per_mol of hydrogen (H) = 436/1 (= 436), by an exact 547504716382981018877/625000000000000000, compared on the molar energy scale in kJ/mol by the declared conversions eleme",
+     "verdict": "correct"
+    }
+   ],
+   "wrong": 0
+  }
+ },
+ "fresh": false,
+ "jobs": 6,
+ "mismatches": [],
+ "named_refusals": 4,
+ "pass_mark": {
+  "answered_with_clause_at_least": 8,
+  "named_refusals_at_least": 4,
+  "of": 12,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 12,
+ "rates": {
+  "answered-with-clause": {
+   "fraction": "8/8",
+   "of": 8,
+   "percent": "100.00"
+  },
+  "confident-wrong": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  },
+  "named-refusals": {
+   "fraction": "4/4",
+   "of": 4,
+   "percent": "100.00"
+  }
+ },
+ "refused_expected": 4,
+ "taken": "2026-12-22",
+ "verdicts": {
+  "correct": 12,
+  "refused": 0,
+  "wrong": 0
+ }
+}

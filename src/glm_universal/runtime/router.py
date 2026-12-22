@@ -253,20 +253,25 @@ def route(session, text: str) -> Routed:
     # harvested meanings first, only for the shapes it owns (a definition,
     # relation, unit, dimension, contextual measure or named refusal).  Every
     # other text falls through to the planner and grammar unchanged.
-    from ..reasoning import nl_composition as nl
-    definition_solution = nl.ask(session, text)
-    if definition_solution is not None:
-        return Routed("planner", bool(definition_solution.ok),
-                      definition_solution.answer,
-                      solution=definition_solution,
-                      payload=definition_solution.payload,
-                      faculty="derive" if definition_solution.ok else "refusal")
+    if " than " not in f" {text.strip().lower()} ":
+        from ..reasoning import nl_composition as nl
+        definition_solution = nl.ask(session, text)
+        if definition_solution is not None:
+            return Routed("planner", bool(definition_solution.ok),
+                          definition_solution.answer,
+                          solution=definition_solution,
+                          payload=definition_solution.payload,
+                          faculty="derive" if definition_solution.ok else "refusal")
     from .parser import QueryError
     try:
         sol = session.ask_planned(text)
         refused = None if sol.ok else sol
     except QueryError as exc:
         sol, refused = None, exc
+    if sol is not None and not sol.ok and (sol.payload or {}).get(
+            "named_refusal"):
+        return Routed("planner", False, sol.answer, solution=sol,
+                      payload=sol.payload, faculty="refusal")
     if refused is not None or sol is None:
         stepped = _stepwise(session, text)
         if stepped is not None and stepped.answered:
