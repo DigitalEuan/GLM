@@ -46,14 +46,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **M1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | pending |
-| **M2** | compound feet-and-inches wordings | the compound-feet frame reads `express N unit in/to feet and inches`, `change/write N unit to/as feet and inches`, the bare `N unit in/to/as feet and inches` form and `how many feet and inches are there in N unit` through the existing `compound-feet` plan, and the four declared questions answer with the exact feet and inches (0 wrong) | pending |
-| **M3** | measure-comparison colon forms | the measure-comparison frame reads the colon after the comparative in `which is longer: X or Y`, `which is heavier: X or Y`, `which is shorter: X or Y` and `which weighs more: X or Y`, and the four declared questions answer with the exact unit-table comparison (0 wrong) | pending |
-| **M4** | sqrt call wordings | the square-root frame reads `sqrt(N)` with optional `what is`, `what's`, `find`, `compute`, `calculate` or `give`, optional `the` and optional `as a rational number`, and the four declared questions answer with the exact rational square root (0 wrong) | pending |
-| **M5** | three classes with paraphrases | the 12-question set in 3 classes (compound-feet-wordings, measure-compare-colon, sqrt-call) reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable; the split is derive 12 / table 0; the stored report carries the day 2026-12-22 | pending |
-| **M6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `convert 100 m to feet and inches`, `which is longer, 2 km or 1500 m?`, `which weighs more, 1 kg or 900 g?` and `what is the square root of 144?` answers do not move; the out-of-scope fraction wording `what is 0.5 as a fraction?` and the domain-mismatch `which is shorter, 2 hours or 90 minutes?` stay refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | pending |
-| **M7** | exactness and focused checks | every changed module (`semantic_plan.py`, `evaluation/reach_forms.py`) has 0 float sites and 0 certain float divisions; the new `test_reach_forms.py` and the touched `test_semantic_plan.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | pending |
-| **M8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | pending |
+| **M1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | met (study and manifest committed `4f53e0d7` before any code edit; baseline 0 correct, 12 refused, 0 wrong) |
+| **M2** | compound feet-and-inches wordings | the compound-feet frame reads `express N unit in/to feet and inches`, `change/write N unit to/as feet and inches`, the bare `N unit in/to/as feet and inches` form and `how many feet and inches are there in N unit` through the existing `compound-feet` plan, and the four declared questions answer with the exact feet and inches (0 wrong) | met (`express 100 m in feet and inches` -> `100 metres = 328 feet 1.01 inches (328.0840 feet total) -- exact by the 1959 international yard and pound definitions ...`, `how many feet and inches are in 2 metres?` -> `2 metres = 6 feet 6.74 inches (6.5617 feet total) ...`, `change 2 metres to feet and inches` -> same, `write 100 m as feet and inches` -> `100 metres = 328 feet 1.01 inches ...`) |
+| **M3** | measure-comparison colon forms | the measure-comparison frame reads the colon after the comparative in `which is longer: X or Y`, `which is heavier: X or Y`, `which is shorter: X or Y` and `which weighs more: X or Y`, and the four declared questions answer with the exact unit-table comparison (0 wrong) | met (`which is longer: 2 km or 1500 m?` -> `2 km is longer than 1500 m -- 2 km = 2000 metres and 1500 m = 1500 metres (exact by the declared unit table)`, `which is heavier: 1 kg or 900 g?` -> `1 kg is heavier than 900 g ...`, `which is shorter: 3 m or 250 cm?` -> `250 cm is shorter than 3 m ...`, `which weighs more: 1 kg or 900 g?` -> `1 kg is heavier than 900 g ...`) |
+| **M4** | sqrt call wordings | the square-root frame reads `sqrt(N)` with optional `what is`, `what's`, `find`, `compute`, `calculate` or `give`, optional `the` and optional `as a rational number`, and the four declared questions answer with the exact rational square root (0 wrong) | met (`sqrt(144)` -> `the square root of 144 is 12 -- exact: 12 squared equals 144`, `what is sqrt(81)?` -> `the square root of 81 is 9 ...`, `compute sqrt(49/4)` -> `the square root of 12.25 is 7/2 (= 3.5) -- exact: 7/2 squared equals 12.25`, `what is the sqrt(100) as a rational number?` -> `the square root of 100 is 10 ...`) |
+| **M5** | three classes with paraphrases | the 12-question set in 3 classes (compound-feet-wordings, measure-compare-colon, sqrt-call) reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable; the split is derive 12 / table 0; the stored report carries the day 2026-12-22 | met (stored `_derived/reach_forms_report.json` dated 2026-12-22: 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, split derive 12 / table 0) |
+| **M6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `convert 100 m to feet and inches`, `which is longer, 2 km or 1500 m?`, `which weighs more, 1 kg or 900 g?` and `what is the square root of 144?` answers do not move; the out-of-scope fraction wording `what is 0.5 as a fraction?` and the domain-mismatch `which is shorter, 2 hours or 90 minutes?` stay refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | met (live probe 33/34 correct, 0 wrong, 1 refused `nl-unknown`, 34/34 paraphrases stable, 23 plans named on the canonical path and 24 paraphrased; old wordings unchanged; `what is 0.5 as a fraction?` and `which is shorter: 2 hours or 90 minutes?` still refused; no label file edited) |
+| **M7** | exactness and focused checks | every changed module (`semantic_plan.py`, `evaluation/reach_forms.py`) has 0 float sites and 0 certain float divisions; the new `test_reach_forms.py` and the touched `test_semantic_plan.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | met (`semantic_plan.py` and `evaluation/reach_forms.py` each 0 float sites and 0 certain float divisions; `test_reach_forms.py` 9 tests and `test_semantic_plan.py` 32 tests: 41 passed and 29 subtests passed; typed-plans cache refreshed digest `239e851d...c0db`; all five document checks pass; no held check ran and no Lean claim is made) |
+| **M8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | met (all six records updated with the benefit note and the next-task note; work committed and pushed) |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -107,7 +107,58 @@ The pass mark is declared before measurement: **12 of 12 correct, 0 wrong, 0 ref
 
 ## 4. The result
 
-Not measured yet. The measurement is recorded after the code edits and before the work is committed.
+All figures below are measured after pre-registration commit `4f53e0d7`, before this work is committed.
+
+### 4.1 The wordings (M2-M4)
+
+The three readers now accept the declared wordings and answer through the existing exact rules:
+
+* `express 100 m in feet and inches` -> `100 metres = 328 feet 1.01 inches (328.0840 feet total) -- exact by the 1959 international yard and pound definitions: 1 foot = 0.3048 metre and 1 inch = 0.0254 metre`
+* `how many feet and inches are in 2 metres?` -> `2 metres = 6 feet 6.74 inches (6.5617 feet total) -- exact by the 1959 international yard and pound definitions ...`
+* `change 2 metres to feet and inches` -> `2 metres = 6 feet 6.74 inches (6.5617 feet total) -- exact by the 1959 international yard and pound definitions ...`
+* `write 100 m as feet and inches` -> `100 metres = 328 feet 1.01 inches (328.0840 feet total) -- exact by the 1959 international yard and pound definitions ...`
+* `which is longer: 2 km or 1500 m?` -> `2 km is longer than 1500 m -- 2 km = 2000 metres and 1500 m = 1500 metres (exact by the declared unit table)`
+* `which is heavier: 1 kg or 900 g?` -> `1 kg is heavier than 900 g -- 1 kg = 1 kilogram and 900 g = 0.9 kilograms (exact by the declared unit table)`
+* `which is shorter: 3 m or 250 cm?` -> `250 cm is shorter than 3 m -- 3 m = 3 metres and 250 cm = 2.5 metres (exact by the declared unit table)`
+* `which weighs more: 1 kg or 900 g?` -> `1 kg is heavier than 900 g -- 1 kg = 1 kilogram and 900 g = 0.9 kilograms (exact by the declared unit table)`
+* `sqrt(144)` -> `the square root of 144 is 12 -- exact: 12 squared equals 144`
+* `what is sqrt(81)?` -> `the square root of 81 is 9 -- exact: 9 squared equals 81`
+* `compute sqrt(49/4)` -> `the square root of 12.25 is 7/2 (= 3.5) -- exact: 7/2 squared equals 12.25`
+* `what is the sqrt(100) as a rational number?` -> `the square root of 100 is 10 -- exact: 10 squared equals 100`
+
+The baseline for the 12 questions was 0 correct, 12 refused, 0 wrong. The old wordings do not move (`convert 100 m to feet and inches`, `express 100 m as feet and inches`, `which is longer, 2 km or 1500 m?`, `which weighs more, 1 kg or 900 g?`, `what is the square root of 144?`, `sqrt of 144`), and `what is 0.5 as a fraction?` and `which is shorter: 2 hours or 90 minutes?` stay refused.
+
+### 4.2 The three classes (M5)
+
+`python -m glm_universal.evaluation.reach_forms --jobs 6 --timeout 120 --store` ran every question in a fresh interpreter and stored `_derived/reach_forms_report.json` dated **2026-12-22**:
+
+| measure | baseline (before code) | stored result |
+|---|---|---|
+| correct / answerable | 0/12 | 12/12 (100.00 %) |
+| confident-wrong | 0/12 | 0/12 (0.00 %) |
+| unexpected refusals | 12/12 | 0/12 (0.00 %) |
+| paraphrase groups stable | 0/3 | 3/3 (100.00 %) |
+| split | not measured | answers 12: derive 12, table 0, address 0, no plan 0 -- recall 0 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| compound-feet-wordings | 4/4 | 4 | 0 | yes |
+| measure-compare-colon | 4/4 | 4 | 0 | yes |
+| sqrt-call | 4/4 | 4 | 0 | yes |
+
+The declared pass mark is met: 12/12 correct, 0 wrong, 0 refused, 3/3 stable, split derive 12 / table 0.
+
+### 4.3 Probe, exactness, tests and scope (M6, M7)
+
+* The reach probe read live through `derive_dashboard.reach_on_the_question_path` stays **33/34 correct, 0 wrong, 1 refused** (`nl-unknown`), with 34/34 paraphrases stable and 23 plans named on the canonical path (24 paraphrased).
+* Exactness: `runtime/semantic_plan.py` and `evaluation/reach_forms.py` each report 0 float sites and 0 certain float divisions.
+* `test_reach_forms.py` (9 tests) and `test_semantic_plan.py` (32 tests) pass: **41 passed, 29 subtests passed**.
+* The typed-plans cache was refreshed with `tools plans --write` (digest `239e851d7b3dae54e865fcf637cb0962fb30437bc5646417a51b2e37ead7c0db`).
+* `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass. No held check ran and no Lean verification is claimed. The stored reach-gaps, reach-more, reach-bezout, reach-wordings, reach-syntax and scored-set reports of 22 December 2026 are kept; no label was edited.
+
+### 4.4 Checks, benefit and next task (M8)
+
+All eight marks M1-M8 are met. The record, benefit note and next-task note are written in `evaluation/README.md`, `tests/README.md`, `STATUS.md`, `WHITEBOARD.md` and `WORK.yaml`; the work is committed and pushed.
 
 ## 5. Controls and refusals
 

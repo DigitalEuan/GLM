@@ -1,5 +1,11 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 22 December 2026 (Phase 462, REACH_FORMS_STUDY: the
+compound-feet reader accepts express, change, write, bare and "are there in"
+wordings, the measure-compare reader accepts a colon after the comparative,
+and the square-root reader accepts call syntax such as ``sqrt(144)`` -- through
+the existing exact rules).*
+
 *Last altered 22 December 2026 (Phase 461, REACH_SYNTAX_STUDY: the prime
 reader accepts ``prime or composite`` wordings, the isotope reader accepts
 compact nuclide names (``14C``, ``carbon 14``) for atomic mass, half-life and
@@ -2094,10 +2100,12 @@ def frame_temperature(t: str, g: Grounder) -> List[Plan]:
 def frame_compound_feet(t: str, g: Grounder) -> List[Plan]:
     n = _NUMBER
     patterns = (
-        rf"convert ({n}) ([a-z]+) (?:to|into) feet and inches",
-        rf"what is ({n}) ([a-z]+) in feet and inches",
-        rf"express ({n}) ([a-z]+) as feet and inches",
+        rf"(?:convert|change) ({n}) ([a-z]+) (?:to|into|as) feet and inches",
+        rf"(?:what is|what's) ({n}) ([a-z]+) (?:in|as) feet and inches",
+        rf"(?:express|write) ({n}) ([a-z]+) (?:as|in|to) feet and inches",
+        rf"how many feet and inches (?:is|are)(?: there)? in ({n}) ([a-z]+)",
         rf"how many feet and inches (?:is|are) ({n}) ([a-z]+)",
+        rf"({n}) ([a-z]+) (?:in|to|as) feet and inches",
     )
     for pattern in patterns:
         m = re.fullmatch(pattern, t)
@@ -2119,12 +2127,12 @@ def frame_measure_compare(t: str, g: Grounder) -> List[Plan]:
     a_text = b_text = ""
     polar = False
     m = re.fullmatch(
-        r"(?:which|what) is (heavier|lighter|longer|shorter),? (.+?) or (.+)",
-        t)
+        r"(?:which|what) is (heavier|lighter|longer|shorter)(?:,|:)?\s+"
+        r"(.+?) or (.+)", t)
     if m:
         adjective, a_text, b_text = m.group(1), m.group(2), m.group(3)
     else:
-        m = re.fullmatch(r"which weighs (more|less),? (.+?) or (.+)", t)
+        m = re.fullmatch(r"which weighs (more|less)(?:,|:)?\s+(.+?) or (.+)", t)
         if m:
             adjective = "heavier" if m.group(1) == "more" else "lighter"
             a_text, b_text = m.group(2), m.group(3)
@@ -2191,7 +2199,11 @@ def frame_mean(t: str, g: Grounder) -> List[Plan]:
 def frame_square_root(t: str, g: Grounder) -> List[Plan]:
     m = re.fullmatch(
         rf"(?:what is |what's |find |compute |calculate |give )?(?:the )?"
-        rf"(?:square root|sqrt) of ({_NUMBER})(?: as a rational number)?", t)
+        rf"sqrt\s*\(\s*({_NUMBER})\s*\)(?: as a rational number)?", t)
+    if not m:
+        m = re.fullmatch(
+            rf"(?:what is |what's |find |compute |calculate |give )?(?:the )?"
+            rf"(?:square root|sqrt) of ({_NUMBER})(?: as a rational number)?", t)
     if not m:
         return []
     value = parse_number(m.group(1))
