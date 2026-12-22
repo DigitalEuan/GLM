@@ -4,6 +4,13 @@
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
 directive D24).
 
+*Last altered 22 December 2026 (Phase 447, DERIVED_COUNT_EIGHT_STUDY: four more
+records from the derivation census engines -- the stepwise cross-wheel power at
+pressure 5, area 2 and velocity 3 (30 W), the radix-2 FFT of size 16 (32
+butterflies), the W3 capacitor energy at capacitance 1/2 and voltage 4 (4 J), and
+the Rule 30 centre column's first 64 cells (35 black cells, share 35/64) -- each
+re-derived in a fresh interpreter from its declared premises alone).*
+
 *Last altered 22 December 2026 (Phase 446, DERIVED_COUNT_SEVEN_STUDY: two
 records for the two derivation census engines the ledger still omits -- wheel
 derivability's W1 Ohm wheel derived formula `power = current^2 * resistance` at
@@ -982,6 +989,79 @@ DECLARED: Tuple[Derivation, ...] = (
             "while is_prime(a * n * n + b * n + c):\n"
             "    n += 1\n"
             "value = Fraction(n)")),
+    Derivation(
+        id="stepwise-power-pressure-5-area-2-velocity-3",
+        claim=("the stepwise chain given pressure = 5, area = 2 and velocity "
+               "= 3 derives force = pressure * area = 10 by W6, then power = "
+               "force * velocity = 30 by W5"),
+        value=Fraction(30),
+        premises={"pressure": "5", "area": "2", "velocity": "3"},
+        produced_by=(
+            'stepwise.answer(session, "given pressure = 5, area = 2 and '
+            'velocity = 3, what is the power")'),
+        rederive=_script(
+            "pressure = Fraction(p['pressure'])\n"
+            "area = Fraction(p['area'])\n"
+            "velocity = Fraction(p['velocity'])\n"
+            "force = pressure * area\n"
+            "value = force * velocity")),
+    Derivation(
+        id="fft-16-butterflies",
+        claim=("the radix-2 transform of size 16 has (N/2)*log2(N) = 32 "
+               "butterflies in 4 stages of 8"),
+        value=Fraction(32),
+        premises={"N": "16"},
+        produced_by=(
+            'derivation_planner.ask_fft("derive decimation-in-frequency fft '
+            'for N = 16")'),
+        rederive=_script(
+            "n = int(p['N'])\n"
+            "assert n > 1 and (n & (n - 1)) == 0, 'the size is not a power of two'\n"
+            "stages = 0\n"
+            "m = n\n"
+            "while m > 1:\n"
+            "    m //= 2\n"
+            "    stages += 1\n"
+            "value = Fraction(n // 2) * stages")),
+    Derivation(
+        id="wheel-capacitor-energy-capacitance-half-voltage-4",
+        claim=("the W3 electrostatics wheel derives energy = 1/2 * "
+               "capacitance * voltage^2; at capacitance 1/2 and voltage 4 "
+               "the exact energy is 4 J"),
+        value=Fraction(4),
+        premises={"capacitance": "1/2", "voltage": "4"},
+        produced_by=(
+            'glm_universal.engineering.wheels.derive_from("energy", '
+            '("capacitance", "voltage"), W3.axioms, "W3")'),
+        rederive=_script(
+            "c = Fraction(p['capacitance'])\n"
+            "v = Fraction(p['voltage'])\n"
+            "assert c > 0 and v > 0, 'the inputs must be positive'\n"
+            "value = Fraction(1, 2) * c * v * v")),
+    Derivation(
+        id="rule30-centre-64-share-35-64",
+        claim=("the first 64 cells of Rule 30's centre column from one black "
+               "cell have 35 black cells and share 35/64"),
+        value=Fraction(35, 64),
+        premises={"cells": "64", "rule": "30", "seed": "1"},
+        produced_by=(
+            'glm_universal.reasoning.hypothesis_tools.rule30_text('
+            '"centre 64")'),
+        rederive=_script(
+            "n = int(p['cells'])\n"
+            "rule = int(p['rule'])\n"
+            "seed = int(p['seed'])\n"
+            "assert rule == 30 and seed == 1 and n > 0, 'not the declared Rule 30 centre'\n"
+            "width = 2 * n + 3\n"
+            "centre = width // 2\n"
+            "row = [0] * width\n"
+            "row[centre] = seed\n"
+            "ones = 0\n"
+            "for _ in range(n):\n"
+            "    ones += row[centre]\n"
+            "    row = [(row[i - 1] if i > 0 else 0) ^ (row[i] | "
+            "(row[i + 1] if i + 1 < width else 0)) for i in range(width)]\n"
+            "value = Fraction(ones, n)")),
 )
 
 

@@ -2,6 +2,16 @@
 
 *Created 14 December 2026 (Phase 270, directive D24).*
 
+*Last altered 22 December 2026 (Phase 447, DERIVED_COUNT_EIGHT_STUDY: Task 1 part 8
+raises the ledger to derived 63 of 67, an exact share of 63/67 = 94.02 %, and the
+derive rule to 55 of 55 by declaring four more records from the derivation census
+engines -- the stepwise cross-wheel power at pressure 5, area 2 and velocity 3
+(30 W), the radix-2 FFT of size 16 (32 butterflies), the W3 capacitor energy at
+capacitance 1/2 and voltage 4 (4 J), and the Rule 30 centre column's first 64
+cells (35 black cells, share 35/64); the table and addressed rows and reach stay
+unchanged at 33 of 34 with 0 wrong and 1 refusal, all 34 paraphrases kept, typed
+planner 23 and the plan split derive 14 / table 9).*
+
 *Last altered 22 December 2026 (Phase 446, DERIVED_COUNT_SEVEN_STUDY: Task 1 part 7
 raises the ledger to derived 59 of 63, an exact share of 59/63 = 93.65 %, and the
 derive rule to 51 of 51 by declaring one record for each derivation census engine
@@ -128,14 +138,14 @@ def reach():
 def test_the_round_ledger_is_the_tree_s_ledger():
     """The three classes, and the exact share of the ledger."""
     ledger = dash.declare_ledger()
-    assert ledger == {"table": 1, "addressed": 3, "derived": 59}
+    assert ledger == {"table": 1, "addressed": 3, "derived": 63}
     ratio = dash.share(ledger)
-    assert ratio["fraction"] == "59/63"
-    assert ratio["percent"] == "93.65"
-    assert Fraction(ratio["percent"]) <= Fraction(59, 63) * 100
+    assert ratio["fraction"] == "63/67"
+    assert ratio["percent"] == "94.02"
+    assert Fraction(ratio["percent"]) <= Fraction(63, 67) * 100
     from glm_universal.reasoning import blockers as BL
     rows = BL.faculty_ledger()
-    assert len(rows) == 63
+    assert len(rows) == 67
     for record_id in ("arithmetic-add-2-2", "gcd-12-18",
                       "prime-91-factor-7", "prefix-kraft-1-2-3-3",
                       "abstract-concrete-energy-water-3-4",
@@ -156,10 +166,15 @@ def test_the_round_ledger_is_the_tree_s_ledger():
                       "sqrt-144", "sqrt-25", "isotope-mass-oxygen-16",
                       "isotope-mass-uranium-235",
                       "wheel-ohm-power-current-2-resistance-5",
-                      "conjecture-euler-least-counterexample-40"):
+                      "conjecture-euler-least-counterexample-40",
+                      "stepwise-power-pressure-5-area-2-velocity-3",
+                      "fft-16-butterflies",
+                      "wheel-capacitor-energy-capacitance-half-voltage-4",
+                      "rule30-centre-64-share-35-64"):
         assert any(record_id in row["why"] for row in rows
                    if row["class"] == "derived")
-    for engine in ("wheel derivability", "hypothesis engine"):
+    for engine in ("stepwise chain", "typed planner",
+                   "wheel derivability", "hypothesis engine"):
         assert any(engine in row["why"] or engine in row["result"]
                    for row in rows if row["class"] == "derived")
     task_rows = [row for row in rows
@@ -297,9 +312,9 @@ def test_the_report_prints_the_figures_and_writes_nothing(reach):
     with redirect_stdout(buffer):
         assert dash.main([], reach=reach) == 0
     text = buffer.getvalue()
-    assert "59/63 (93.65%)" in text
+    assert "63/67 (94.02%)" in text
     assert "DERIVED (works it out)" in text
-    assert "51 of 51" in text
+    assert "55 of 55" in text
     assert "6 of 30 as values; 24 refusals held; 0 refused" in text
     assert "3. Language reach" in text
     assert "the grammar alone" in text and "the question path" in text
@@ -323,10 +338,10 @@ def test_the_report_prints_the_figures_and_writes_nothing(reach):
 
 def test_the_json_form_is_the_same_figures():
     got = dash.figures()
-    assert got["ledger"]["derived"] == 59
-    assert got["share"]["percent"] == "93.65"
+    assert got["ledger"]["derived"] == 63
+    assert got["share"]["percent"] == "94.02"
     assert got["targets"]["confident_wrong"] == "0, always"
-    assert got["rule"] == {"derived": 51, "of": 51}
+    assert got["rule"] == {"derived": 55, "of": 55}
     assert got["tasks"] == {"derived": 6, "held": 24, "refused": 0,
                            "of": 30}
 
@@ -355,8 +370,8 @@ def test_the_json_form_carries_both_reach_figures(reach):
     assert path["by_faculty"]["canonical"] == {"derive": 14, "table": 9}
     assert got["reach"]["targets"]["language_probe_wrong"] == "<= 1 / 34"
     #  The figures the other tests pin are untouched by the new form.
-    assert got["ledger"] == {"table": 1, "addressed": 3, "derived": 59}
-    assert got["share"]["fraction"] == "59/63"
+    assert got["ledger"] == {"table": 1, "addressed": 3, "derived": 63}
+    assert got["share"]["fraction"] == "63/67"
 
 
 def _one_set_report():
