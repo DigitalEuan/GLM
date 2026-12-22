@@ -1,0 +1,249 @@
+{
+ "answerable": 12,
+ "classes": {
+  "compact-nuclide": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 2,
+   "faculty": {
+    "address": 0,
+    "derive": 2,
+    "no plan": 0,
+    "table": 2
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 2,
+   "rows": [
+    {
+     "faculty": "table",
+     "key": "n-1",
+     "plan": "widen",
+     "question": "what is the half-life of 14C?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "n-2",
+     "plan": "widen",
+     "question": "what is the half-life of carbon 14?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "n-3",
+     "plan": "widen",
+     "question": "what is the atomic mass of 14C?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "n-4",
+     "plan": "widen",
+     "question": "what is the atomic mass of carbon 14?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "gcd-lcm-call": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "g-1",
+     "plan": "gcd-lcm",
+     "question": "gcd(12, 18)",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(12, 18) = 6",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "g-2",
+     "plan": "gcd-lcm",
+     "question": "lcm(4, 6)",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "lcm(4, 6) = 12",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "g-3",
+     "plan": "gcd-lcm",
+     "question": "what is the gcd(48, 18)?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(48, 18) = 6",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "g-4",
+     "plan": "gcd-lcm",
+     "question": "what is the lcm(10, 15)?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "lcm(10, 15) = 30",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "prime-or-composite": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "p-1",
+     "plan": "prime",
+     "question": "is 21 a prime or composite number?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "no, 21 is not prime: 21 = 3 x 7",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "p-2",
+     "plan": "prime",
+     "question": "is 21 prime or composite?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "no, 21 is not prime: 21 = 3 x 7",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "p-3",
+     "plan": "prime",
+     "question": "is 17 a prime or composite number?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "yes, 17 is prime: no integer from 2 to its square root divides it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "p-4",
+     "plan": "prime",
+     "question": "is 17 prime or composite?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "yes, 17 is prime: no integer from 2 to its square root divides it",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 0,
+ "fresh": false,
+ "groups": 3,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 12,
+  "groups_stable_of": 3,
+  "of": 12,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 12,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "3/3",
+   "of": 3,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "0/0",
+   "of": 0,
+   "percent": "0.00"
+  },
+  "safe-coverage": {
+   "fraction": "12/12",
+   "of": 12,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 12,
+  "derive": 10,
+  "no plan": 0,
+  "recall": 2,
+  "table": 2
+ },
+ "stable_groups": 3,
+ "taken": "2026-12-22",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 12,
+  "correct-refusal": 0,
+  "refused": 0,
+  "wrong": 0
+ }
+}

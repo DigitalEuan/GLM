@@ -1,5 +1,11 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 22 December 2026 (Phase 461, REACH_SYNTAX_STUDY: the prime
+reader accepts ``prime or composite`` wordings, the isotope reader accepts
+compact nuclide names (``14C``, ``carbon 14``) for atomic mass, half-life and
+stability, and the gcd-lcm reader accepts call syntax such as ``gcd(12, 18)``
+-- through the existing exact rules).*
+
 *Last altered 22 December 2026 (Phase 460, REACH_WORDINGS_STUDY: the
 verify, temperature and convert readers accept three more common wordings --
 ``do X and Y have the same dimensions?``, ``are the dimensions of X and Y the
@@ -1402,7 +1408,8 @@ def frame_place(t: str, g: Grounder) -> List[Plan]:
 def frame_prime(t: str, g: Grounder) -> List[Plan]:
     m = re.fullmatch(rf"(?:is|tell me whether|tell me if|check whether|"
                      rf"check if|whether)\s+(?:the number\s+)?({_NUMBER})\s+"
-                     rf"(?:is\s+)?(?:a\s+)?prime(?:\s+number)?", t)
+                     rf"(?:is\s+)?(?:a\s+)?(?:prime(?:\s+number)?|"
+                     rf"prime\s+or\s+composite(?:\s+number)?)", t)
     if not m:
         return []
     x = parse_number(m.group(1))
@@ -1419,6 +1426,21 @@ def frame_gcd_lcm(t: str, g: Grounder) -> List[Plan]:
              "greatest common factor": "gcd", "lcm": "lcm",
              "least common multiple": "lcm", "lowest common multiple": "lcm"}
     alternation = "|".join(sorted(names, key=len, reverse=True))
+    call = re.fullmatch(
+        rf"(?:(?:what is|what's|compute|calculate|find)\s+)?(?:the\s+)?"
+        rf"({alternation})\s*\(\s*((?:{_NUMBER})(?:\s*,\s*{_NUMBER})+)\s*\)",
+        t)
+    if call:
+        words = re.findall(_NUMBER, call.group(2))
+        values = [parse_number(w) for w in words]
+        if any(v is None for v in values):
+            return []
+        fn = names[call.group(1)]
+        return [Plan("gcd-lcm", "compute",
+                     (Slot("function", fn, call.group(1), "function-word"),) +
+                     tuple(Slot("number", str(v), w, "literal")
+                           for v, w in zip(values, words)),
+                     compute=fn, args=tuple(values))]
     m = re.search(rf"\b({alternation}) of ((?:{_NUMBER})(?:(?:,| and|, and) "
                   rf"(?:{_NUMBER}))+)$", t)
     if not m:
@@ -2194,40 +2216,58 @@ def _isotope_parts(g: Grounder, element_words: str, a_text: str
     return refs[0], z, int(a_text)
 
 
+def _nuclide_name(text: str) -> Optional[Tuple[str, str]]:
+    """Split a nuclide name into element words and mass number."""
+    m = re.fullmatch(r"([a-z]+)[- ](\d+)", text)
+    if m:
+        return m.group(1), m.group(2)
+    m = re.fullmatch(r"(\d+)\s*([a-z]+)", text)
+    if m:
+        return m.group(2), m.group(1)
+    return None
+
+
 def frame_isotope(t: str, g: Grounder) -> List[Plan]:
+    nuc = r"(\d+\s*[a-z]+|[a-z]+(?:[- ]\d+))"
     m = re.fullmatch(
         r"(?:what is|what's|give|find|state|tell me)\s+(?:the\s+)?"
-        r"(atomic weight|atomic mass)\s+of\s+([a-z]+)-(\d+)", t)
+        rf"(atomic weight|atomic mass)\s+of\s+{nuc}", t)
     if m:
-        parts = _isotope_parts(g, m.group(2), m.group(3))
+        parsed = _nuclide_name(m.group(2))
+        parts = _isotope_parts(g, parsed[0], parsed[1]) \
+            if parsed is not None else None
         if parts is None:
             return []
         ref, z, a = parts
         return [Plan("widen", "isotope-mass",
-                     (Slot("row", ref.name, m.group(2), ref.rule),
-                      Slot("number", str(a), m.group(3), "mass-number")),
+                     (Slot("row", ref.name, parsed[0], ref.rule),
+                      Slot("number", str(a), parsed[1], "mass-number")),
                      compute="isotope-mass", args=(z, a))]
     m = re.fullmatch(
         r"(?:what is|what's|give|find|state|tell me)\s+(?:the\s+)?"
-        r"half[- ]life\s+of\s+([a-z]+)-(\d+)", t)
+        rf"half[- ]life\s+of\s+{nuc}", t)
     if m:
-        parts = _isotope_parts(g, m.group(1), m.group(2))
+        parsed = _nuclide_name(m.group(1))
+        parts = _isotope_parts(g, parsed[0], parsed[1]) \
+            if parsed is not None else None
         if parts is None:
             return []
         ref, z, a = parts
         return [Plan("widen", "nuclide-halflife",
-                     (Slot("row", ref.name, m.group(1), ref.rule),
-                      Slot("number", str(a), m.group(2), "mass-number")),
+                     (Slot("row", ref.name, parsed[0], ref.rule),
+                      Slot("number", str(a), parsed[1], "mass-number")),
                      compute="nuclide-halflife", args=(z, a))]
-    m = re.fullmatch(r"is\s+([a-z]+)-(\d+)\s+stable", t)
+    m = re.fullmatch(rf"is\s+{nuc}\s+stable", t)
     if m:
-        parts = _isotope_parts(g, m.group(1), m.group(2))
+        parsed = _nuclide_name(m.group(1))
+        parts = _isotope_parts(g, parsed[0], parsed[1]) \
+            if parsed is not None else None
         if parts is None:
             return []
         ref, z, a = parts
         return [Plan("widen", "nuclide-stability",
-                     (Slot("row", ref.name, m.group(1), ref.rule),
-                      Slot("number", str(a), m.group(2), "mass-number")),
+                     (Slot("row", ref.name, parsed[0], ref.rule),
+                      Slot("number", str(a), parsed[1], "mass-number")),
                      compute="nuclide-stability", args=(z, a))]
     return []
 
