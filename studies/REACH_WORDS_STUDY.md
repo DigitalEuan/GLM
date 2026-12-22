@@ -4,7 +4,7 @@
 
 **Question.** Can the GLM read three more question forms through exact rules and register values it already holds — square-root questions with "for" or a bare number such as "what is the square root for 144", "square root 196" and "sqrt 169", relative atomic mass questions such as "what is the relative atomic mass of carbon", and prime factorisation questions with "for" such as "what is the prime factorisation for 24" — with no guessed answer, while the reach probe, the iron catch test and the holds stay unchanged?
 
-**Verdict.** The answer is yes. Three existing exact rules and register rows answer every case and no new arithmetic is added. The readers accept only some forms: the square-root rule accepts "what is the square root of 144", "square root of 144", "sqrt(144)" and "what is sqrt(81)?" but not "what is the square root for 144", "square root for 169", "square root 196" or "sqrt 169"; the field rule accepts "what is the atomic weight of carbon" and "what is the standard atomic weight of carbon" but not "what is the relative atomic mass of carbon", "relative atomic mass of gold", "what is the relative atomic mass for oxygen" or "relative atomic mass for gold"; the certificate rule accepts "prime factorisation of 24" and "factorise 24" but not "what is the prime factorisation for 24", "prime factorisation for 36", "what is the prime factorization for 36" or "prime factorization for 24". The round widens the three readers and the synonym table, then runs 12 questions in three classes with paraphrases. The stored report of 22 December 2026 should read 12 of 12 correct, 0 wrong, 0 refused, 3 of 3 paraphrase groups stable, with the split derive 8 / table 4 (baseline 0 correct, 12 refused, 0 wrong), and the 12 refused answers become 12 correct answers. The reach probe stays 33 of 34 with 0 wrong and 1 refused (34 of 34 paraphrases kept), the stored scored sets stay as taken on 22 December 2026, and the iron catch test, every label and the holds are untouched.
+**Verdict.** The answer is yes. Three existing exact rules and register rows answer every case and no new arithmetic is added. The readers accept only some forms: the square-root rule accepts "what is the square root of 144", "square root of 144", "sqrt(144)" and "what is sqrt(81)?" but not "what is the square root for 144", "square root for 169", "square root 196" or "sqrt 169"; the field rule accepts "what is the atomic weight of carbon" and "what is the standard atomic weight of carbon" but not "what is the relative atomic mass of carbon", "relative atomic mass of gold", "what is the relative atomic mass for oxygen" or "relative atomic mass for gold"; the certificate rule accepts "prime factorisation of 24" and "factorise 24" but not "what is the prime factorisation for 24", "prime factorisation for 36", "what is the prime factorization for 36" or "prime factorization for 24". The round widens the three readers and the synonym table, then runs 12 questions in three classes with paraphrases. The stored report of 22 December 2026 reads 12 of 12 correct, 0 wrong, 0 refused, 3 of 3 paraphrase groups stable, with the split derive 8 / table 4 (baseline 0 correct, 12 refused, 0 wrong), and the 12 refused answers became 12 correct answers. The reach probe stays 33 of 34 with 0 wrong and 1 refused (34 of 34 paraphrases kept), the stored scored sets stay as taken on 22 December 2026, and the iron catch test, every label and the holds are untouched.
 
 **Deciding figure.** the new reach-words set 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 8 / table 4; baseline 0 correct and 12 refused becomes 12 correct.
 
@@ -46,14 +46,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **M1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | pending |
-| **M2** | square-root for and bare wordings | the square-root frame reads `for` and the bare number after `square root` and `sqrt` (`what is the square root for 144`, `square root for 169`, `square root 196`, `sqrt 169`) through the existing exact `sqrt` rule, and the four declared questions answer with the exact result (0 wrong) | pending |
-| **M3** | relative atomic mass wordings | the field synonym table maps `relative atomic mass` to the existing held `atomic_weight_u` field of the element register, and the four declared questions answer with the held value and its source (0 wrong) | pending |
-| **M4** | prime factorisation for-wordings | the certificate frame reads `prime factorisation for N` (both spellings, wrapped or bare) through the existing exact trial-division certificate, and the four declared questions answer with the exact factorisation (0 wrong) | pending |
-| **M5** | three classes with paraphrases | the 12-question set in 3 classes (sqrt-for-wordings, relative-atomic-mass-wordings, factorisation-for-wordings) reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable; the split is derive 8 / table 4; the stored report carries the day 2026-12-22 | pending |
-| **M6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `what is the square root of 144`, `sqrt(144)`, `what is the atomic weight of carbon`, `what is the standard atomic weight of carbon`, `what is the atomic weight of water`, `what is the relative atomic mass of carbon-14`, `prime factorisation of 24`, `factorise 36` and `factor 24` answers do not move; the out-of-scope fraction wording `what is 0.5 as a fraction?` and the domain-mismatch `which is shorter, 2 hours or 90 minutes?` stay refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | pending |
-| **M7** | exactness and focused checks | every changed module (`semantic_plan.py`, `evaluation/reach_words.py`) has 0 float sites and 0 certain float divisions; the new `test_reach_words.py` and the touched `test_semantic_plan.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | pending |
-| **M8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | pending |
+| **M1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | met (study and manifest committed `a23b559b` before any code edit; baseline 0 correct, 12 refused, 0 wrong) |
+| **M2** | square-root for and bare wordings | the square-root frame reads `for` and the bare number after `square root` and `sqrt` (`what is the square root for 144`, `square root for 169`, `square root 196`, `sqrt 169`) through the existing exact `sqrt` rule, and the four declared questions answer with the exact result (0 wrong) | met (`what is the square root for 144` -> `the square root of 144 is 12`, `square root for 169` -> `the square root of 169 is 13`, `square root 196` -> `the square root of 196 is 14`, `sqrt 169` -> `the square root of 169 is 13`, each with `-- exact: N squared equals M`) |
+| **M3** | relative atomic mass wordings | the field synonym table maps `relative atomic mass` to the existing held `atomic_weight_u` field of the element register, and the four declared questions answer with the held value and its source (0 wrong) | met (`what is the relative atomic mass of carbon` -> `atomic_weight_u of C = 12011/1000 (= 12.011) -- from the element table (source) ...`, `relative atomic mass of gold` -> `atomic_weight_u of Au = 19696657/100000 (= 196.96657) ...`, `what is the relative atomic mass for oxygen` -> `atomic_weight_u of O = 15999/1000 (= 15.999) ...`, `relative atomic mass for gold` -> `atomic_weight_u of Au = 19696657/100000 ...`) |
+| **M4** | prime factorisation for-wordings | the certificate frame reads `prime factorisation for N` (both spellings, wrapped or bare) through the existing exact trial-division certificate, and the four declared questions answer with the exact factorisation (0 wrong) | met (`what is the prime factorisation for 24` -> `24 = 2^3 * 3 -- certificate ...`, `prime factorisation for 36` -> `36 = 2^2 * 3^2 ...`, `what is the prime factorization for 36` -> `36 = 2^2 * 3^2 ...`, `prime factorization for 24` -> `24 = 2^3 * 3 ...`) |
+| **M5** | three classes with paraphrases | the 12-question set in 3 classes (sqrt-for-wordings, relative-atomic-mass-wordings, factorisation-for-wordings) reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable; the split is derive 8 / table 4; the stored report carries the day 2026-12-22 | met (`_derived/reach_words_report.json` dated 2026-12-22: 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, split derive 8 / table 4) |
+| **M6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `what is the square root of 144`, `sqrt(144)`, `what is the atomic weight of carbon`, `what is the standard atomic weight of carbon`, `what is the atomic weight of water`, `what is the relative atomic mass of carbon-14`, `prime factorisation of 24`, `factorise 36` and `factor 24` answers do not move; the out-of-scope fraction wording `what is 0.5 as a fraction?` and the domain-mismatch `which is shorter, 2 hours or 90 minutes?` stay refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | met (live probe 33/34 correct, 0 wrong, 1 refused `nl-unknown`, 34/34 paraphrases stable, 23 plans named on the canonical path and 24 paraphrased; old wordings unchanged through the router, including the carbon-14 isotope answer `atomic mass of 14C = 14.003242 u`; `what is 0.5 as a fraction?` and `which is shorter, 2 hours or 90 minutes?` still refused; no label file edited) |
+| **M7** | exactness and focused checks | every changed module (`semantic_plan.py`, `evaluation/reach_words.py`) has 0 float sites and 0 certain float divisions; the new `test_reach_words.py` and the touched `test_semantic_plan.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | met (`semantic_plan.py` and `evaluation/reach_words.py` each 0 float sites and 0 certain float divisions; `test_reach_words.py` 9 tests and `test_semantic_plan.py` 32 tests: 41 passed and 29 subtests passed; typed-plans cache refreshed digest `32bcfab0...a41043`; all five document checks pass; no held check ran and no Lean claim is made) |
+| **M8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | met (all six records updated with the benefit note and the next-task note; work committed and pushed) |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -111,19 +111,54 @@ All figures below are measured after pre-registration, before this work is commi
 
 ### 4.1 The wordings (M2-M4)
 
-Pending measurement.
+The three readers now accept the declared wordings and answer through the existing exact rules and register values:
+
+* `what is the square root for 144` -> `the square root of 144 is 12 -- exact: 12 squared equals 144`
+* `square root for 169` -> `the square root of 169 is 13 -- exact: 13 squared equals 169`
+* `square root 196` -> `the square root of 196 is 14 -- exact: 14 squared equals 196`
+* `sqrt 169` -> `the square root of 169 is 13 -- exact: 13 squared equals 169`
+* `what is the relative atomic mass of carbon` -> `atomic_weight_u of C = 12011/1000 (= 12.011) -- from the element table (source), read as it is held; nothing on this path computes it`
+* `relative atomic mass of gold` -> `atomic_weight_u of Au = 19696657/100000 (= 196.96657) -- from the element table (source), read as it is held; nothing on this path computes it`
+* `what is the relative atomic mass for oxygen` -> `atomic_weight_u of O = 15999/1000 (= 15.999) -- from the element table (source), read as it is held; nothing on this path computes it`
+* `relative atomic mass for gold` -> `atomic_weight_u of Au = 19696657/100000 (= 196.96657) -- from the element table (source), read as it is held; nothing on this path computes it`
+* `what is the prime factorisation for 24` -> `24 = 2^3 * 3 -- certificate: the product multiplies back to 24 and each factor is prime by trial division`
+* `prime factorisation for 36` -> `36 = 2^2 * 3^2 -- certificate: the product multiplies back to 36 and each factor is prime by trial division`
+* `what is the prime factorization for 36` -> `36 = 2^2 * 3^2 -- certificate: the product multiplies back to 36 and each factor is prime by trial division`
+* `prime factorization for 24` -> `24 = 2^3 * 3 -- certificate: the product multiplies back to 24 and each factor is prime by trial division`
+
+The baseline for the 12 questions was 0 correct, 12 refused, 0 wrong. The old wordings do not move (`what is the square root of 144`, `sqrt(144)`, `what is the atomic weight of carbon`, `what is the standard atomic weight of carbon`, `what is the atomic weight of water`, `what is the relative atomic mass of carbon-14`, `prime factorisation of 24`, `factorise 36`, `factor 24`), and `what is 0.5 as a fraction?` and `which is shorter, 2 hours or 90 minutes?` stay refused.
 
 ### 4.2 The three classes (M5)
 
-Pending measurement.
+`python -m glm_universal.evaluation.reach_words --jobs 6 --timeout 120 --store` ran every question in a fresh interpreter and stored `_derived/reach_words_report.json` dated **2026-12-22**:
+
+| measure | baseline (before code) | stored result |
+|---|---|---|
+| correct / answerable | 0/12 | 12/12 (100.00 %) |
+| confident-wrong | 0/12 | 0/12 (0.00 %) |
+| unexpected refusals | 12/12 | 0/12 (0.00 %) |
+| paraphrase groups stable | 0/3 | 3/3 (100.00 %) |
+| split | not measured | answers 12: derive 8, table 4, address 0, no plan 0 -- recall 4 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| sqrt-for-wordings | 4/4 | 4 | 0 | yes |
+| relative-atomic-mass-wordings | 4/4 | 0 | 4 | yes |
+| factorisation-for-wordings | 4/4 | 4 | 0 | yes |
+
+The declared pass mark is met: 12/12 correct, 0 wrong, 0 refused, 3/3 stable, split derive 8 / table 4.
 
 ### 4.3 Probe, exactness, tests and scope (M6, M7)
 
-Pending measurement.
+* The reach probe read live through `derive_dashboard.reach_on_the_question_path` stays **33/34 correct, 0 wrong, 1 refused** (`nl-unknown`), with 34/34 paraphrases stable and 23 plans named on the canonical path (24 paraphrased).
+* Exactness: `runtime/semantic_plan.py` and `evaluation/reach_words.py` each report 0 float sites and 0 certain float divisions.
+* `test_reach_words.py` (9 tests) and `test_semantic_plan.py` (32 tests) pass: **41 passed, 29 subtests passed**.
+* The typed-plans cache was refreshed with `tools plans --write` (digest `32bcfab0b2287a3de3f1a49ad36ae1545d3d4695c601bca2d3cc00f773a41043`).
+* `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass. No held check ran and no Lean verification is claimed. The stored reach-gaps, reach-more, reach-bezout, reach-wordings, reach-syntax, reach-forms, reach-terms, reach-phrases, reach-patterns, reach-cues, reach-vocab and scored-set reports of 22 December 2026 are kept; no label was edited.
 
 ### 4.4 Checks, benefit and next task (M8)
 
-Pending measurement.
+All eight marks M1-M8 are met. The record, benefit note and next-task note are written in `evaluation/README.md`, `tests/README.md`, `STATUS.md`, `WHITEBOARD.md` and `WORK.yaml`; the work is committed and pushed.
 
 ## 5. Controls and refusals
 
@@ -135,9 +170,9 @@ Pending measurement.
 
 ## 6. The next upcoming development tasks, and the benefit note
 
-**How this round helps the GLM.** Pending measurement.
+**How this round helps the GLM.** It turns exact work the repository already holds into usable vocabulary: a square root asked with "for" or with only the words and the number (`square root 196`, `sqrt 169`), the chemistry name "relative atomic mass" for the element register's standard atomic weight (with the isotope frames for named nuclides untouched), and a prime factorisation asked with "for" in either spelling now reach the exact square-root rule, the held element row with its source, and the exact trial-division certificate. The gain is measured on three paraphrase groups of four questions, with no new arithmetic and no guess, and the old wordings stay unchanged.
 
-**Why the next development task is next.** Pending measurement.
+**Why the next development task is next.** With these wordings measured, the next open task is further reach classes only where a computed or sourced answer exists, with no guessed labels; a probe of further common wordings still shows refused forms on existing rules (median and mean with "for", gcd and lcm with "for", arithmetic "take away", "total of" and "increase by", isotope and plain factorisation "for" forms), so further reach classes remain worthwhile. Task 1 stays paused by the owner's review, and the owner decisions Q-002 (standing-check release) and Q-003 (Lean build record) and the parked owner items stay parked.
 
 Next upcoming tasks:
 

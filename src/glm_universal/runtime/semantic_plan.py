@@ -1017,6 +1017,7 @@ FIELD_SYNONYMS: Dict[str, Tuple[str, ...]] = {
     "atomic weight": ("atomic_weight_u",),
     "atomic mass": ("atomic_weight_u",),
     "standard atomic weight": ("atomic_weight_u",),
+    "relative atomic mass": ("atomic_weight_u",),
     "weight": ("atomic_weight_u", "molar_mass_u"),
     "mass": ("atomic_weight_u", "molar_mass_u"),
     "molar mass": ("molar_mass_u",),
@@ -1586,7 +1587,7 @@ def frame_certificate(t: str, g: Grounder) -> List[Plan]:
                      compute="bezout", args=(a, b))]
     m = re.fullmatch(
         rf"(?:what is |what's |find |give |state )?(?:the )?"
-        rf"prime factori[sz]ation of ({_NUMBER})", t)
+        rf"prime factori[sz]ation (?:of|for) ({_NUMBER})", t)
     if not m:
         m = re.fullmatch(
             rf"(?:what are |find |list |give |state )?(?:the )?"
@@ -2310,7 +2311,13 @@ def frame_square_root(t: str, g: Grounder) -> List[Plan]:
     if not m:
         m = re.fullmatch(
             rf"(?:what is |what's |find |compute |calculate |give )?(?:the )?"
-            rf"(?:square root|sqrt) of ({_NUMBER})(?: as a rational number)?", t)
+            rf"(?:square root|sqrt) (?:of|for) ({_NUMBER})"
+            rf"(?: as a rational number)?", t)
+    if not m:
+        m = re.fullmatch(
+            rf"(?:what is |what's |find |compute |calculate |give )?(?:the )?"
+            rf"(?:square root|sqrt)\s+({_NUMBER})(?: as a rational number)?",
+            t)
     if not m:
         return []
     value = parse_number(m.group(1))

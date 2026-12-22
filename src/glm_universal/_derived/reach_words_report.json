@@ -1,0 +1,249 @@
+{
+ "answerable": 12,
+ "classes": {
+  "factorisation-for-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "f-1",
+     "plan": "certificate",
+     "question": "what is the prime factorisation for 24",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "24 = 2^3 * 3 -- certificate: the product multiplies back to 24 and each factor is prime by trial division",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "f-2",
+     "plan": "certificate",
+     "question": "prime factorisation for 36",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "36 = 2^2 * 3^2 -- certificate: the product multiplies back to 36 and each factor is prime by trial division",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "f-3",
+     "plan": "certificate",
+     "question": "what is the prime factorization for 36",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "36 = 2^2 * 3^2 -- certificate: the product multiplies back to 36 and each factor is prime by trial division",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "f-4",
+     "plan": "certificate",
+     "question": "prime factorization for 24",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "24 = 2^3 * 3 -- certificate: the product multiplies back to 24 and each factor is prime by trial division",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "relative-atomic-mass-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 0,
+   "faculty": {
+    "address": 0,
+    "derive": 0,
+    "no plan": 0,
+    "table": 4
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 4,
+   "rows": [
+    {
+     "faculty": "table",
+     "key": "r-1",
+     "plan": "field",
+     "question": "what is the relative atomic mass of carbon",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic_weight_u of C = 12011/1000 (= 12.011) -- from the element table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "r-2",
+     "plan": "field",
+     "question": "relative atomic mass of gold",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic_weight_u of Au = 19696657/100000 (= 196.96657) -- from the element table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "r-3",
+     "plan": "field",
+     "question": "what is the relative atomic mass for oxygen",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic_weight_u of O = 15999/1000 (= 15.999) -- from the element table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "r-4",
+     "plan": "field",
+     "question": "relative atomic mass for gold",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic_weight_u of Au = 19696657/100000 (= 196.96657) -- from the element table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "sqrt-for-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "s-1",
+     "plan": "widen",
+     "question": "what is the square root for 144",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "the square root of 144 is 12 -- exact: 12 squared equals 144",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "s-2",
+     "plan": "widen",
+     "question": "square root for 169",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "the square root of 169 is 13 -- exact: 13 squared equals 169",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "s-3",
+     "plan": "widen",
+     "question": "square root 196",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "the square root of 196 is 14 -- exact: 14 squared equals 196",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "s-4",
+     "plan": "widen",
+     "question": "sqrt 169",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "the square root of 169 is 13 -- exact: 13 squared equals 169",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 0,
+ "fresh": false,
+ "groups": 3,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 12,
+  "groups_stable_of": 3,
+  "of": 12,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 12,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "3/3",
+   "of": 3,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "0/0",
+   "of": 0,
+   "percent": "0.00"
+  },
+  "safe-coverage": {
+   "fraction": "12/12",
+   "of": 12,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 12,
+  "derive": 8,
+  "no plan": 0,
+  "recall": 4,
+  "table": 4
+ },
+ "stable_groups": 3,
+ "taken": "2026-12-22",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 12,
+  "correct-refusal": 0,
+  "refused": 0,
+  "wrong": 0
+ }
+}
