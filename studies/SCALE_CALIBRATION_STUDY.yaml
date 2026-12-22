@@ -8,9 +8,10 @@
 
 controls: []
 deciding_figure: 'This pre-registration round has 0 measurements run; it declares 10 candidate tests in
-  3 measurement kinds (time, length, frequency): 6 κ-dependent candidates, 4 anchor-free candidates; 2
-  owner decisions gate every tick-rate test; 1 separate housekeeping item is queued (the `test_nl_composition.py`
-  harvest count drift, 1863 against 1704).'
+  3 measurement kinds (time, length, frequency): 6 κ-dependent candidates, 4 anchor-free candidates; 0
+  of 3 gates are signed off (all 3 are paused for owner sign-off, with 2 options recorded for each); 1
+  separate housekeeping item is queued (the `test_nl_composition.py` harvest count drift, 1863 against
+  1704).'
 directives:
 - D7
 - D13
@@ -20,6 +21,7 @@ file_refs:
   code:
   - reasoning/kappa_anchor.py
   - reasoning/nl_composition.py
+  - reasoning/salvage.py
   lean: []
   lean_held: []
   lean_missing: []
@@ -48,6 +50,9 @@ marks:
   - S5
   - S6
   - S7
+  - G1
+  - G2
+  - G3
   met:
   - S1
   - S2
@@ -97,7 +102,9 @@ supersedes: []
 title: 'Scale and calibration: candidate real measurements, gates and falsification thresholds'
 verdict: 'Pending measurement after pre-registration: this document lists the candidate real measurements,
   separates the anchor-free predictions such as `n(T) = (24 + T)/27` from the κ-dependent time and length
-  outputs, gates every tick-rate calibration on the tick-budget question and on what κ names, and gives
-  each candidate test a pre-declared falsification threshold and a non-circularity check. No calibration
-  measurement is run in this round, and no runtime or reasoning code is written.'
+  outputs, records the exact repository evidence for the three gate definitions, and gives each candidate
+  test a pre-declared falsification threshold and a non-circularity check. Gates G1, G2 and G3 remain
+  paused for owner sign-off: the repository calls each one a definition choice and records no owner decision
+  that settles it, so no value is invented here. No calibration measurement is run in this round, and
+  no runtime or reasoning code is written.'
 wobble_deps: []
