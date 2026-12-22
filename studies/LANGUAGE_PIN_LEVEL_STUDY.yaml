@@ -1,0 +1,126 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 22 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'Baseline 27 failed and 245 passed across the 11 language test files (25:51); live harvest
+  1,868 records (45 prose, 533 YAML including 354 study manifests, 87 derivations, 1,290 structured);
+  11 of the 12 stored language reports stale. Target: 12 test files pass, 12 stored reports fresh, 1,869
+  records with 0 failed source checks.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/indefinite_integrals.py
+  - reasoning/language_sources.py
+  - reasoning/language_tasks.py
+  - reasoning/nl_composition.py
+  - reasoning/nl_composition_tasks.py
+  - reasoning/prose_code_tasks.py
+  - reasoning/prose_codeblocks.py
+  - reasoning/prose_definition_tasks.py
+  - reasoning/prose_definitions.py
+  - reasoning/prose_paragraph_tasks.py
+  - reasoning/prose_paragraphs.py
+  - reasoning/prose_shape_tasks.py
+  - reasoning/prose_shapes.py
+  - reasoning/school_phrases.py
+  - reasoning/yaml_alias_tasks.py
+  - reasoning/yaml_aliases.py
+  - reasoning/yaml_grammar.py
+  - reasoning/yaml_grammar_tasks.py
+  - reasoning/yaml_node_tasks.py
+  - reasoning/yaml_nodes.py
+  - reasoning/yaml_tag_tasks.py
+  - reasoning/yaml_tags.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: LANGUAGE_PIN_LEVEL_STUDY.md
+  test:
+  - test_indefinite_integrals.py
+  - test_language_sources.py
+  - test_nl_composition.py
+  - test_prose_codeblocks.py
+  - test_prose_definitions.py
+  - test_prose_paragraphs.py
+  - test_prose_shapes.py
+  - test_school_phrases.py
+  - test_yaml_aliases.py
+  - test_yaml_grammar.py
+  - test_yaml_nodes.py
+  - test_yaml_tags.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: LANGUAGE_PIN_LEVEL_STUDY
+junctions: []
+last_altered: 22 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - U1
+  - U2
+  - U3
+  - U4
+  - U5
+  - U6
+  - U7
+  - U8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the other language test files that still pin 1,704 — `test_language_sources.py`, the prose
+  tests, the YAML grammar, alias, node and tag tests, and the two later language reports (`test_school_phrases.py`
+  and `test_indefinite_integrals.py`) — and the stored language reports they guard be leveled to the live
+  harvest as one housekeeping round, with no runtime change, no label edit, the iron catch test unchanged
+  and the holds kept?
+recomputed_by: '`glm_universal.reasoning.language_sources.language_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-any-edit
+  heading: 1. The marks, declared before any edit
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-reference-counts-and-controls
+  heading: 3. Reference counts and controls
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-files-and-scope
+  heading: 5. Files and scope
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Language test pins and stored reports: level the other language studies to the live harvest'
+verdict: To be measured. This study pre-registers the housekeeping round that levels the remaining language
+  test pins and the stored language reports to the live harvest. The live harvest reads 1,868 records
+  before this round's study manifest and 1,869 after it (45 prose, 534 YAML including 355 study manifests,
+  87 derivations and 1,290 non-prose, non-YAML records including the 87 derivations). The 12 test files
+  and the 12 stored reports are leveled to those live counts, and no runtime or evaluation code, label,
+  iron catch test or hold changes.
+wobble_deps: []
