@@ -50,7 +50,7 @@ assigns every measured result to exactly one of:
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
     recovered.  Two results reach this class by measurement (equation checking,
-    and the norm family's containment order), and thirty-two reach it by the
+    and the norm family's containment order), and thirty-eight reach it by the
     rule of :mod:`reasoning.derive_rule` and :mod:`reasoning.derive_tasks`: a
     registered record whose value a fresh interpreter works out again from the
     declared premises alone.
@@ -59,6 +59,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 22 December 2026 (Phase 444, DERIVED_COUNT_FIVE_STUDY: the ledger gains six rows for exact computed answers of the Task 3 classes -- 100 C in Fahrenheit 212, 3 metres in feet and inches as the exact 15000/127 inches, 3 pounds in kilograms as 136077711/100000000 kg supporting the 2 kg comparison, median of 2, 4, 6, 8 as 5, rational square root of 9/16 as 3/4, and carbon-14 atomic mass 652196866358/46574705121 u -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
 *Last altered 21 December 2026 (Phase 443, DERIVED_COUNT_FOUR_STUDY: the ledger gains two rows for the remaining computed probe answers of the question path -- the prefix code with lengths 1, 2, 3, 3 has Kraft sum 1, and energy at 1/4 is more abstract than water at 1/1 on the abstract_concrete scale by the exact difference 3/4 -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
@@ -1045,6 +1047,58 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
                  "interpreter re-derives the exact difference 3/4 from the "
                  "declared values alone "
                  "(record abstract-concrete-energy-water-3-4)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  Six exact computed answers of the Task 3 classes (Phase 444,
+        #  DERIVED_COUNT_FIVE_STUDY).  Each row is added only after
+        #  `derive_rule.verify` re-derived its value from the declared
+        #  premises alone in a fresh interpreter.
+        {"result": "100 degrees Celsius in Fahrenheit (212)",
+         "class": "derived",
+         "why": ("the temperature computation applies F = 9/5 C + 32 "
+                 "exactly, and a fresh interpreter re-derives 212 from the "
+                 "declared Celsius amount alone (record "
+                 "temperature-100c-to-fahrenheit-212)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "3 metres in feet and inches (9 feet 10.11 inches; "
+                   "15000/127 inches total)",
+         "class": "derived",
+         "why": ("the compound-feet computation divides by the exact inch "
+                 "factor 254/10000 metre and takes whole feet, and a fresh "
+                 "interpreter re-derives the exact 15000/127 inches from "
+                 "the declared length and factors alone (record "
+                 "compound-feet-3m-total-inches)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "2 kilograms is heavier than 3 pounds (3 pounds = "
+                   "136077711/100000000 kg)",
+         "class": "derived",
+         "why": ("the comparison converts 3 pounds to kilograms with the "
+                 "exact pound factor and compares it with 2 kg, and a "
+                 "fresh interpreter re-derives 136077711/100000000 kg and "
+                 "the ordering from the declared numbers alone (record "
+                 "measured-compare-3lb-in-kg)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the median of 2, 4, 6, 8 (5)",
+         "class": "derived",
+         "why": ("the median computation sorts the numbers and takes the "
+                 "mean of the two middle values, and a fresh interpreter "
+                 "re-derives 5 from the declared list alone (record "
+                 "median-2-4-6-8)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the rational square root of 9/16 (3/4)",
+         "class": "derived",
+         "why": ("the root is the exact integer-root quotient of numerator "
+                 "and denominator and squares back to 9/16, and a fresh "
+                 "interpreter re-derives 3/4 from the declared fraction "
+                 "alone (record sqrt-9-16)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the atomic mass of carbon-14 "
+                   "(652196866358/46574705121 u = 14.003242 u)",
+         "class": "derived",
+         "why": ("the isotope computation applies A + Delta/(1 u c^2) with "
+                 "the AME2020 mass excess 3019.89328 keV and the CODATA "
+                 "2018 constant 931494.10242 keV, and a fresh interpreter "
+                 "re-derives the exact rational mass from the declared "
+                 "terms alone (record isotope-mass-carbon-14)"),
          "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 

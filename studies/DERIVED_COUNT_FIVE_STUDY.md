@@ -4,9 +4,9 @@
 
 **Question.** Can the round ledger's derived count grow further without weakening the rule — by declaring six new records for exact computed answers of the Task 3 classes (temperature conversion, compound feet and inches, a measured comparison, a median, a rational square root and an isotope atomic mass) — with every value re-derived in a fresh interpreter, no existing row reclassified, and reach unchanged?
 
-**Verdict.** To be measured under marks L1–L8.
+**Verdict.** The ledger reads **table 1, addressed 3, derived 40 of 44 (90.90 %)**; the derive rule reads **32 of 32**, 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**. The six new records match live Task 3 answers (temperature 212, compound total inches 15000/127, 3 pounds 136077711/100000000 kg, median 5, square root 3/4 and carbon-14 mass 652196866358/46574705121 u). Reach is unchanged: question path 33 of 34 correct with 0 wrong, 1 refusal and 34 of 34 paraphrases stable; grammar alone 2 of 34 with 1 wrong; typed planner 23; split derive 14 / table 9. The iron catch test, the stored reach and scored reports, and the holds are untouched.
 
-**Deciding figure.** To be measured under marks L1–L8.
+**Deciding figure.** The round ledger reads **derived 40 of 44 (90.90 %)** and the derive rule reads **32 of 32**, with 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**, all 32 records re-derived in fresh interpreters.
 
 **Recomputed by.** `glm_universal.reasoning.blockers.faculty_ledger`
 
@@ -73,14 +73,14 @@ Each answer is a computed result of a Task 3 class, not a field read from a regi
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **L1** | pre-registration and baseline | this study and its manifest are committed before any code change; the baseline of §0 is measured on the current tree | — |
-| **L2** | six new declared records from live answers | the six records exist with exact values 212, 15000/127, 136077711/100000000, 5, 3/4 and 652196866358/46574705121; each matches the live stack answer and exact output | — |
-| **L3** | fresh-interpreter re-derivation | `derive_rule.verify` returns `derived` for all 32 records, 0 refused; tasks stay 6 / 24 / 0 of 30; existing record values unchanged | — |
-| **L4** | the raised ledger | `faculty_ledger` reads table 1, addressed 3, derived 40 of 44 (90.90 %), each derived row naming its fresh-interpreter check; existing 38 rows unchanged in class and order | — |
-| **L5** | controls and refusals | planted median value one away refused, no-script record refused, float value refused, rule's own 4 checks hold | — |
-| **L6** | reach unchanged | question path 33 / 34, 0 wrong, 1 refusal, 34 / 34 stable; grammar alone 2 / 34 with 1 wrong; typed planner 23; derive 14 / table 9; iron catch test and stored reports untouched | — |
-| **L7** | exactness, tests and scope | the two touched modules have 0 float sites and 0 certain float divisions; focused tests pass; `blockers.json` fresh at derived_count 40; no held check or Lean claim | — |
-| **L8** | record and queue | study, STATUS, WHITEBOARD, WORK, tests README and manifest record the result and next tasks; work committed and pushed | — |
+| **L1** | pre-registration and baseline | this study and its manifest are committed before any code change; the baseline of §0 is measured on the current tree | met — committed as `6f951dbe` before code; baseline measured on the clean tree (ledger derived 34 of 38, rule 26 of 26, cache fresh digest `f3413713...6ddb27`) |
+| **L2** | six new declared records from live answers | the six records exist with exact values 212, 15000/127, 136077711/100000000, 5, 3/4 and 652196866358/46574705121; each matches the live stack answer and exact output | met — the six records exist with those values and match the live answers (`212/1`; `9 feet 10.11 inches`; `2 kilograms` with `3 pounds = 1.36077711 kilograms`; `5/1`; `3/4`; `652196866358/46574705121` displayed as 14.003242) |
+| **L3** | fresh-interpreter re-derivation | `derive_rule.verify` returns `derived` for all 32 records, 0 refused; tasks stay 6 / 24 / 0 of 30; existing record values unchanged | met — `derive_rule.count()` reads 32 of 32 with 0 refused; all six new records returned `derived` with their exact values; `derive_tasks.tally()` stays 6 / 24 / 0 of 30; existing 26 values unchanged |
+| **L4** | the raised ledger | `faculty_ledger` reads table 1, addressed 3, derived 40 of 44 (90.90 %), each derived row naming its fresh-interpreter check; existing 38 rows unchanged in class and order | met — ledger table 1, addressed 3, derived 40 of 44 (90.90 %); the six new rows cite their records and the 38 earlier rows keep class and order |
+| **L5** | controls and refusals | planted median value one away refused, no-script record refused, float value refused, rule's own 4 checks hold | met — `planted-median-one-away` refused with rederived 5 and `disagrees`; no-script and float controls refused; `derive_rule.check()` holds 4 of 4 marks |
+| **L6** | reach unchanged | question path 33 / 34, 0 wrong, 1 refusal, 34 / 34 stable; grammar alone 2 / 34 with 1 wrong; typed planner 23; derive 14 / table 9; iron catch test and stored reports untouched | met — question path 33 correct, 0 wrong, 1 refused, 34 / 34 stable; grammar alone 2 / 34 with 1 wrong and 31 stable; typed planner 23; derive 14 / table 9; stored reach and scored reports and the iron catch test untouched |
+| **L7** | exactness, tests and scope | the two touched modules have 0 float sites and 0 certain float divisions; focused tests pass; `blockers.json` fresh at derived_count 40; no held check or Lean claim | met — 0 float sites and 0 certain float divisions in `derive_rule.py` and `blockers.py`; 48 tests pass; cache fresh at `faculty.derived_count` 40 (digest `d9f34e72...747ba`); no held check ran and no Lean claim |
+| **L8** | record and queue | study, STATUS, WHITEBOARD, WORK, tests README and manifest record the result and next tasks; work committed and pushed | met — study marks and §7, STATUS, WHITEBOARD, WORK, tests README and manifest updated; next tasks listed in §8; committed and pushed |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -130,7 +130,15 @@ A focused test asks all six questions through `ask_routed`, checks the answer fr
 
 ## 7. The result
 
-To be measured after the pre-registration commit.
+The six records were added after the pre-registration commit, and all 8 marks L1–L8 are met. The ledger reads **table 1, addressed 3, derived 40 of 44 (90.90 %)**; the derive rule reads **32 of 32**, 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**. The six new records match live Task 3 answers (temperature 212, compound total inches 15000/127, 3 pounds 136077711/100000000 kg, median 5, square root 3/4 and carbon-14 mass 652196866358/46574705121 u). Reach is unchanged: the question path reads 33 of 34 correct with 0 wrong, 1 refusal and 34 of 34 paraphrases stable; grammar alone 2 of 34 with 1 wrong; typed planner 23; split derive 14 / table 9. The iron catch test, the stored reach and scored reports, and the holds are untouched.
+
+* **Pre-registration.** `DERIVED_COUNT_FIVE_STUDY.md` and its manifest were committed as `6f951dbe` before any code change, with the baseline of §0 measured on the clean tree at ledger derived 34 of 38 (89.47 %), rule 26 of 26 and the fresh cache digest `f3413713...6ddb27`.
+* **The six records.** `temperature-100c-to-fahrenheit-212` (value 212; premises `C = 100`) re-derived `100 * 9/5 + 32 = 212` in a fresh interpreter. `compound-feet-3m-total-inches` (value 15000/127; premises `length = 3`, `metre = 1`, `inch = 254/10000`) re-derived the exact total inches from 3 metres and confirmed the whole feet are 9. `measured-compare-3lb-in-kg` (value 136077711/100000000; premises `pounds = 3`, `pound_in_kg = 45359237/100000000`) re-derived the exact mass of 3 pounds in kilograms and confirmed it is less than 2 kg. `median-2-4-6-8` (value 5; premises `values = 2,4,6,8`) sorted the list and took the mean of the two middle values. `sqrt-9-16` (value 3/4; premises `numerator = 9`, `denominator = 16`) took the exact integer square roots and checked the square back to 9/16. `isotope-mass-carbon-14` (value 652196866358/46574705121; premises `A = 14`, `mass_excess_keV = 301989328/100000`, `u_energy_keV = 93149410242/100000`) re-derived `A + Delta/(1 u c^2)` exactly. The live question path returned the declared answers and exact expected values (`212/1`; `9 feet 10.11 inches`; `2 kilograms`; `5/1`; `3/4`; `652196866358/46574705121`), each with plan faculty `derive`.
+* **Rule, ledger and tasks.** `derive_rule.count()` reads 32 of 32 with 0 refused; `faculty_ledger()` holds 44 rows: table 1, addressed 3, derived 40; `share` reads `40/44` and `90.90` (truncated to two places); `derive_tasks.tally()` stays 6 derived / 24 held / 0 refused of 30. The existing 26 records and 38 rows keep their values, class and order.
+* **Controls.** A planted median record with value 6 instead of 5 is refused with rederived 5; the no-script record and the float value are refused; `derive_rule.check()` holds 4 of 4 marks.
+* **Cache and tests.** The blockers cache was re-taken with `tools blockers --write`; its digest is `d9f34e72298c428811714fe7409fc4862670f62606c8e072bb254054377747ba`, fresh, at `faculty.derived_count` 40. Focused tests `test_derive_rule.py` (22), `test_derive_dashboard.py` (12) and `test_blockers.py` (14) pass **48 tests** in 102.91 s. Both touched modules have 0 float sites and 0 certain float divisions.
+* **Reach and holds.** Live reach is unchanged: question path 33 correct, 0 wrong, 1 refused, 34 of 34 paraphrases stable; grammar alone 2 correct, 1 wrong, 31 refused, 31 stable; typed planner 23; split derive 14 / table 9. The stored reach and scored reports and the named iron catch test (55.84 against 55.845, D-021) are untouched. No held check ran, and no Lean verification is claimed.
+* **Scope.** Changed modules: `derive_rule.py`, `blockers.py`, `_data/blockers.json`, two test files, tests README, this study and its manifest, `STATUS.md`, `WHITEBOARD.md` and `WORK.yaml`. No runtime module and no probe question or pass mark changed.
 
 ## 8. The next upcoming development tasks
 

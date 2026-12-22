@@ -46,7 +46,7 @@
  "claim": "what is demonstrated here is coverage and mechanism, not reasoning: the probe measures how much open natural language the system takes at all, the ledger says which of table lookup, geometric addressing and derivation each measured result actually is, and the blockers name what stands between the two.",
  "figures": {
   "escalation.refused": 101,
-  "faculty.derived_count": 34,
+  "faculty.derived_count": 40,
   "lexicon.coverage": "62/127",
   "lexicon.coverage_with_forms": "74/127",
   "lexicon.out_of_lexicon": 65,
@@ -290,6 +290,42 @@
    "measured_in": "glm_universal.reasoning.derive_rule",
    "result": "energy is more abstract than water on the abstract_concrete scale (difference 3/4)",
    "why": "the order plan compares the stored abstract_concrete values 1/4 for energy and 1/1 for water, and a fresh interpreter re-derives the exact difference 3/4 from the declared values alone (record abstract-concrete-energy-water-3-4)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "100 degrees Celsius in Fahrenheit (212)",
+   "why": "the temperature computation applies F = 9/5 C + 32 exactly, and a fresh interpreter re-derives 212 from the declared Celsius amount alone (record temperature-100c-to-fahrenheit-212)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "3 metres in feet and inches (9 feet 10.11 inches; 15000/127 inches total)",
+   "why": "the compound-feet computation divides by the exact inch factor 254/10000 metre and takes whole feet, and a fresh interpreter re-derives the exact 15000/127 inches from the declared length and factors alone (record compound-feet-3m-total-inches)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "2 kilograms is heavier than 3 pounds (3 pounds = 136077711/100000000 kg)",
+   "why": "the comparison converts 3 pounds to kilograms with the exact pound factor and compares it with 2 kg, and a fresh interpreter re-derives 136077711/100000000 kg and the ordering from the declared numbers alone (record measured-compare-3lb-in-kg)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the median of 2, 4, 6, 8 (5)",
+   "why": "the median computation sorts the numbers and takes the mean of the two middle values, and a fresh interpreter re-derives 5 from the declared list alone (record median-2-4-6-8)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the rational square root of 9/16 (3/4)",
+   "why": "the root is the exact integer-root quotient of numerator and denominator and squares back to 9/16, and a fresh interpreter re-derives 3/4 from the declared fraction alone (record sqrt-9-16)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the atomic mass of carbon-14 (652196866358/46574705121 u = 14.003242 u)",
+   "why": "the isotope computation applies A + Delta/(1 u c^2) with the AME2020 mass excess 3019.89328 keV and the CODATA 2018 constant 931494.10242 keV, and a fresh interpreter re-derives the exact rational mass from the declared terms alone (record isotope-mass-carbon-14)"
   }
  ],
  "lexicon": {
@@ -1233,7 +1269,7 @@
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "f3413713315c8955359817a2d96452360a98ce76417e6221dac467f7946ddb27",
+ "source_digest": "d9f34e72298c428811714fe7409fc4862670f62606c8e072bb254054377747ba",
  "unrecognised": 17,
  "vocabulary": {
   "baseline": {

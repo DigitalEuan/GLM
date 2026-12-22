@@ -2,7 +2,14 @@
 `derive`: a fresh interpreter re-derives it, and every claim matches.
 
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24). Last altered 21 December 2026 (Phase 443, DERIVED_COUNT_FOUR_STUDY:
+directive D24). Last altered 22 December 2026 (Phase 444, DERIVED_COUNT_FIVE_STUDY:
+six records for exact computed answers of the Task 3 classes -- 100 C in Fahrenheit
+212, 3 metres in total inches 15000/127, 3 pounds in kilograms
+136077711/100000000, median of 2, 4, 6, 8 is 5, rational square root of 9/16 is
+3/4, and the carbon-14 atomic mass 652196866358/46574705121 u -- each re-derived
+in a fresh interpreter from its declared premises alone).*
+
+*Last altered 21 December 2026 (Phase 443, DERIVED_COUNT_FOUR_STUDY:
 two records for the remaining computed probe answers -- the prefix code with lengths
 1, 2, 3, 3 has Kraft sum 1, and energy at 1/4 is more abstract than water at 1/1 on
 the declared 0 = abstract scale by the exact difference 3/4 -- each re-derived in a
@@ -589,6 +596,95 @@ DECLARED: Tuple[Derivation, ...] = (
             "right = Fraction(p['right'])\n"
             "assert left < right, 'the left is not more abstract'\n"
             "value = right - left")),
+    #  Six exact computed answers of the Task 3 classes (Phase 444,
+    #  DERIVED_COUNT_FIVE_STUDY).  Each value is the live stack's own exact
+    #  output, worked out again in a fresh interpreter from the premises alone.
+    Derivation(
+        id="temperature-100c-to-fahrenheit-212",
+        claim=("100 degrees Celsius in Fahrenheit is 212, from the exact "
+               "definition F = 9/5 C + 32"),
+        value=Fraction(212),
+        premises={"C": "100"},
+        produced_by='GLM.py -q "convert 100 degrees Celsius to Fahrenheit"',
+        rederive=_script(
+            "celsius = Fraction(p['C'])\n"
+            "value = celsius * Fraction(9, 5) + 32")),
+    Derivation(
+        id="compound-feet-3m-total-inches",
+        claim=("3 metres is 9 feet 10.11 inches and 9.8425 feet in total; "
+               "the exact total is 15000/127 inches, from 3 metres divided "
+               "by 0.0254 metre per inch"),
+        value=Fraction(15000, 127),
+        premises={"length": "3", "metre": "1", "inch": "254/10000"},
+        produced_by='GLM.py -q "convert 3 metres to feet and inches"',
+        rederive=_script(
+            "length = Fraction(p['length'])\n"
+            "metre = Fraction(p['metre'])\n"
+            "inch = Fraction(p['inch'])\n"
+            "total_inches = length * metre / inch\n"
+            "assert int(total_inches // 12) == 9, 'the whole feet differ'\n"
+            "value = total_inches")),
+    Derivation(
+        id="measured-compare-3lb-in-kg",
+        claim=("3 pounds is exactly 136077711/100000000 kg = "
+               "1.36077711 kg, which is less than 2 kg, so 2 kilograms "
+               "is heavier"),
+        value=Fraction(136077711, 100000000),
+        premises={"pounds": "3", "pound_in_kg": "45359237/100000000"},
+        produced_by='GLM.py -q "which is heavier, 2 kilograms or 3 pounds?"',
+        rederive=_script(
+            "pounds = Fraction(p['pounds'])\n"
+            "pound = Fraction(p['pound_in_kg'])\n"
+            "kilograms = pounds * pound\n"
+            "assert kilograms < 2, '3 pounds is not lighter than 2 kg'\n"
+            "value = kilograms")),
+    Derivation(
+        id="median-2-4-6-8",
+        claim="the median of 2, 4, 6, 8 is (4 + 6)/2 = 5",
+        value=Fraction(5),
+        premises={"values": "2,4,6,8"},
+        produced_by='GLM.py -q "find the median of 2, 4, 6, 8"',
+        rederive=_script(
+            "values = [Fraction(x) for x in p['values'].split(',') if x]\n"
+            "ordered = sorted(values)\n"
+            "n = len(ordered)\n"
+            "assert n, 'the list is empty'\n"
+            "if n % 2:\n"
+            "    value = ordered[n // 2]\n"
+            "else:\n"
+            "    value = (ordered[n // 2 - 1] + ordered[n // 2]) / 2")),
+    Derivation(
+        id="sqrt-9-16",
+        claim=("the rational square root of 9/16 is 3/4, since "
+               "(3/4)^2 = 9/16"),
+        value=Fraction(3, 4),
+        premises={"numerator": "9", "denominator": "16"},
+        produced_by=('GLM.py -q "what is the square root of 9/16 as a '
+                     'rational number?"'),
+        rederive=_script(
+            "from math import isqrt\n"
+            "n = int(p['numerator'])\n"
+            "d = int(p['denominator'])\n"
+            "assert n >= 0 and d > 0, 'the fraction is not in domain'\n"
+            "rn, rd = isqrt(n), isqrt(d)\n"
+            "assert rn * rn == n and rd * rd == d, 'not a perfect square'\n"
+            "value = Fraction(rn, rd)\n"
+            "assert value * value == Fraction(n, d), 'the square differs'")),
+    Derivation(
+        id="isotope-mass-carbon-14",
+        claim=("the atomic mass of carbon-14 is 14 + "
+               "3019.89328/931494.10242 = 652196866358/46574705121 u = "
+               "14.003242 u, from the AME2020 mass excess and "
+               "1 u c^2 = 931.49410242 MeV"),
+        value=Fraction(652196866358, 46574705121),
+        premises={"A": "14", "mass_excess_keV": "301989328/100000",
+                  "u_energy_keV": "93149410242/100000"},
+        produced_by='GLM.py -q "what is the atomic weight of carbon-14?"',
+        rederive=_script(
+            "a = Fraction(p['A'])\n"
+            "excess = Fraction(p['mass_excess_keV'])\n"
+            "u_energy = Fraction(p['u_energy_keV'])\n"
+            "value = a + excess / u_energy")),
 )
 
 
