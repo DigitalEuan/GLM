@@ -1,0 +1,103 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 22 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'This pre-registration round has 0 measurements run; it declares 10 candidate tests in
+  3 measurement kinds (time, length, frequency): 6 κ-dependent candidates, 4 anchor-free candidates; 2
+  owner decisions gate every tick-rate test; 1 separate housekeeping item is queued (the `test_nl_composition.py`
+  harvest count drift, 1863 against 1704).'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/kappa_anchor.py
+  - reasoning/nl_composition.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: SCALE_CALIBRATION_STUDY.md
+  test:
+  - test_nl_composition.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: SCALE_CALIBRATION_STUDY
+junctions: []
+last_altered: 22 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  - S7
+  met:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  - S7
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Which real measurements of time, length and frequency could test the scale and calibration chain,
+  which of those tests are independent of the anchor κ, what must be settled before any tick-rate calibration
+  may run, and what fail line and non-circularity check does each candidate test carry?
+recomputed_by: '`glm_universal.reasoning.kappa_anchor.kappa_report` for the current anchor figures; no
+  new evaluation module is written in this pre-registration round.'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-is-fixed-and-what-is-still-open
+  heading: 1. What is fixed, and what is still open
+- anchor: 2-candidate-real-measurements
+  heading: 2. Candidate real measurements
+- anchor: 3-anchor-free-against--dependent
+  heading: 3. Anchor-free against κ-dependent
+- anchor: 4-gates-before-any-calibration-run
+  heading: 4. Gates before any calibration run
+- anchor: 5-non-circularity-rule-stated-once
+  heading: 5. Non-circularity rule, stated once
+- anchor: 6-pre-registration-marks-and-the-result-of-this-round
+  heading: 6. Pre-registration marks and the result of this round
+- anchor: 7-separate-queued-housekeeping-item
+  heading: 7. Separate queued housekeeping item
+- anchor: 8-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 8. The next upcoming development tasks, and the benefit note
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Scale and calibration: candidate real measurements, gates and falsification thresholds'
+verdict: 'Pending measurement after pre-registration: this document lists the candidate real measurements,
+  separates the anchor-free predictions such as `n(T) = (24 + T)/27` from the κ-dependent time and length
+  outputs, gates every tick-rate calibration on the tick-budget question and on what κ names, and gives
+  each candidate test a pre-declared falsification threshold and a non-circularity check. No calibration
+  measurement is run in this round, and no runtime or reasoning code is written.'
+wobble_deps: []
