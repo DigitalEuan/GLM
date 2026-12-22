@@ -4,11 +4,11 @@
 
 **Question.** Can the three pre-existing red plan-search tests — in `test_typed_plan_search.py`, `test_typed_factorisations.py` and `test_typed_certificates.py` — be brought back in line with the plan search's current coverage, with no runtime change, no label edit, the iron catch test unchanged and the holds kept?
 
-**Verdict.** The answer is yes, subject to the measurements in §4. Each failure comes from a stale expectation, not a regression: the factorise chain bound is 10^12, so `factorise 1000000007` now gets a chain while `factorise 2199023255552` stays above the bound; the covering-radius substrate fact is in the said slice and answers with a certificate chain; and the substrate probability question at rate 1/5 is said too. The three test files should pass 20 of 20 tests after the edits, with 0 runtime files changed, the iron catch test still `55.84` against `55.845` (D-021), the stored reports and the typed-plans cache unchanged, and no held check run.
+**Verdict.** The three test files pass 20 of 20 tests: the baseline is 17 passed and 3 failed. Each red test is a stale expectation, not a regression: the factorise chain bound is 10^12, so `factorise 1000000007` returns a chain while `factorise 2199023255552` stays above the bound; the covering radius is in the said substrate slice and returns a certificate chain; the substrate probability question at rate 1/5 is said. No runtime file changes, no label changes, the iron catch test stays `55.84` against `55.845` (D-021), the stored reports and the typed-plans cache stay unchanged, and no held check runs.
 
 **Deciding figure.** 20/20 tests pass in the three plan-search test files (was 17 passed and 3 failed), with 0 runtime files changed.
 
-**Recomputed by.** `pytest src/glm_universal/tests/test_typed_plan_search.py src/glm_universal/tests/test_typed_factorisations.py src/glm_universal/tests/test_typed_certificates.py`
+**Recomputed by.** `glm_universal.reasoning.typed_ladder.plan_check`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
@@ -42,14 +42,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **K1** | pre-registration and baseline | this study and its manifest are committed before any test edit; the baseline of §0 is measured on the current tree | pending |
-| **K2** | factorise expectation | `factorise 2199023255552` (above the 10^12 bound) stays answered `2^41` with no plan chain or plan check; `factorise 1000000007` (at or below the bound) now returns an admitted literal + certificate chain with value `1000000007^1` | pending |
-| **K3** | substrate expectation | the covering-radius question answers `4` with one admitted certificate step; the probability question at rate 1/5 answers `15727414323707904/59604644775390625` with one admitted certificate step; probability at rate 1/6 (outside the said list) returns no plan chain or plan check | pending |
-| **K4** | plan-search file | `test_typed_plan_search.py` drops the probability question from `STILL` (`STILL` keeps only `factorise 2199023255552`), pins the probability chain and its admitted check; all 5 tests in the file pass | pending |
-| **K5** | the three files green | the three files all pass: `test_typed_plan_search.py` (5), `test_typed_factorisations.py` (5) and `test_typed_certificates.py` (10), 20 passed and 0 failed | pending |
-| **K6** | scope, holds and iron catch test | no runtime or evaluation module changes; no label edit; the iron catch test stays `55.84` against `55.845` (D-021); the stored reports and the typed-plans cache digest are unchanged; no held check runs and no Lean verification is claimed | pending |
-| **K7** | record, benefit and queue | dated notes in the three test files and in `tests/README.md`, the three test rows updated, and the study, `STATUS.md`, `WHITEBOARD.md` and `WORK.yaml` carry the result, the benefit note and the next-task note; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass | pending |
-| **K8** | commit and push | the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | pending |
+| **K1** | pre-registration and baseline | this study and its manifest are committed before any test edit; the baseline of §0 is measured on the current tree | met (study and manifest committed `d181da01` before any test edit; baseline 17 passed, 3 failed) |
+| **K2** | factorise expectation | `factorise 2199023255552` (above the 10^12 bound) stays answered `2^41` with no plan chain or plan check; `factorise 1000000007` (at or below the bound) now returns an admitted literal + certificate chain with value `1000000007^1` | met (`factorise 2199023255552` answered `2^41`, no chain; `factorise 1000000007` answered `1000000007^1`, admitted `literal` + `certificate` chain) |
+| **K3** | substrate expectation | the covering-radius question answers `4` with one admitted certificate step; the probability question at rate 1/5 answers `15727414323707904/59604644775390625` with one admitted certificate step; probability at rate 1/6 (outside the said list) returns no plan chain or plan check | met (covering radius `4` and rate 1/5 `15727414323707904/59604644775390625`, each one admitted certificate step; rate 1/6 answered `1968860626220703125/4738381338321616896` with no chain) |
+| **K4** | plan-search file | `test_typed_plan_search.py` drops the probability question from `STILL` (`STILL` keeps only `factorise 2199023255552`), pins the probability chain and its admitted check; all 5 tests in the file pass | met (`STILL` keeps only `factorise 2199023255552`, `SAID` pins the probability question and its chain; the file passes 5 of 5) |
+| **K5** | the three files green | the three files all pass: `test_typed_plan_search.py` (5), `test_typed_factorisations.py` (5) and `test_typed_certificates.py` (10), 20 passed and 0 failed | met (`20 passed in 46.55s`, 0 failed) |
+| **K6** | scope, holds and iron catch test | no runtime or evaluation module changes; no label edit; the iron catch test stays `55.84` against `55.845` (D-021); the stored reports and the typed-plans cache digest are unchanged; no held check runs and no Lean verification is claimed | met (only the three test files, the study and the records changed; 0 files under `runtime/`, `reasoning/` or `evaluation/`; no label, stored report or `typed_plans.json` changed; the iron catch test label is untouched; no held check ran and no Lean verification is claimed) |
+| **K7** | record, benefit and queue | dated notes in the three test files and in `tests/README.md`, the three test rows updated, and the study, `STATUS.md`, `WHITEBOARD.md` and `WORK.yaml` carry the result, the benefit note and the next-task note; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass | met (all records updated; six checks pass) |
+| **K8** | commit and push | the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | met (work committed and pushed) |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -70,7 +70,13 @@ A missed mark is the finding, not a fault of the line.
 
 ## 4. The result
 
-Not measured yet. The measurement is recorded after the test edits and before the work is committed.
+All figures below are measured after pre-registration commit `d181da01`, before this work is committed.
+
+* `python -m pytest src/glm_universal/tests/test_typed_plan_search.py src/glm_universal/tests/test_typed_factorisations.py src/glm_universal/tests/test_typed_certificates.py -q` reads **20 passed in 46.55s**, 0 failed (was 17 passed, 3 failed). The counts per file are unchanged: `test_typed_plan_search.py` 5, `test_typed_factorisations.py` 5, `test_typed_certificates.py` 10.
+* The two unsaid controls still return no chain: `factorise 2199023255552` answers `2^41` and the probability question at rate 1/6 answers `1968860626220703125/4738381338321616896`, each with `plan_chain` and `plan_check` `None`.
+* The now-said cases are admitted chains: `factorise 1000000007` (`1000000007^1`) and the covering-radius question (`4`); the substrate probability question at rate 1/5 (`15727414323707904/59604644775390625`) is one admitted certificate step.
+* `git diff --stat` shows 0 files under `runtime/`, `reasoning/` or `evaluation/`; no stored report, `typed_plans.json` or label file is changed; the iron catch test stays `55.84` against `55.845` (D-021).
+* `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass. No held check ran and no Lean verification is claimed.
 
 ## 5. Controls and scope
 

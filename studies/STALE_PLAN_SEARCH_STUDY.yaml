@@ -17,6 +17,7 @@ faculty: unknown
 file_refs:
   code:
   - reasoning/carried_read.py
+  - reasoning/typed_ladder.py
   lean: []
   lean_held: []
   lean_missing: []
@@ -48,7 +49,15 @@ marks:
   - K6
   - K7
   - K8
-  met: []
+  met:
+  - K1
+  - K2
+  - K3
+  - K4
+  - K5
+  - K6
+  - K7
+  - K8
   missed: []
 perturbations: []
 phase: 0
@@ -56,8 +65,7 @@ predecessors: []
 question: Can the three pre-existing red plan-search tests — in `test_typed_plan_search.py`, `test_typed_factorisations.py`
   and `test_typed_certificates.py` — be brought back in line with the plan search's current coverage,
   with no runtime change, no label edit, the iron catch test unchanged and the holds kept?
-recomputed_by: '`pytest src/glm_universal/tests/test_typed_plan_search.py src/glm_universal/tests/test_typed_factorisations.py
-  src/glm_universal/tests/test_typed_certificates.py`'
+recomputed_by: '`glm_universal.reasoning.typed_ladder.plan_check`'
 related: []
 reversibility:
   class: unknown
@@ -84,11 +92,10 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'Stale plan-search test expectations: three red tests set green'
-verdict: 'The answer is yes, subject to the measurements in §4. Each failure comes from a stale expectation,
-  not a regression: the factorise chain bound is 10^12, so `factorise 1000000007` now gets a chain while
-  `factorise 2199023255552` stays above the bound; the covering-radius substrate fact is in the said slice
-  and answers with a certificate chain; and the substrate probability question at rate 1/5 is said too.
-  The three test files should pass 20 of 20 tests after the edits, with 0 runtime files changed, the iron
-  catch test still `55.84` against `55.845` (D-021), the stored reports and the typed-plans cache unchanged,
-  and no held check run.'
+verdict: 'The three test files pass 20 of 20 tests: the baseline is 17 passed and 3 failed. Each red test
+  is a stale expectation, not a regression: the factorise chain bound is 10^12, so `factorise 1000000007`
+  returns a chain while `factorise 2199023255552` stays above the bound; the covering radius is in the
+  said substrate slice and returns a certificate chain; the substrate probability question at rate 1/5
+  is said. No runtime file changes, no label changes, the iron catch test stays `55.84` against `55.845`
+  (D-021), the stored reports and the typed-plans cache stay unchanged, and no held check runs.'
 wobble_deps: []

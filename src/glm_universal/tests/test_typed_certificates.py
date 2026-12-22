@@ -2,6 +2,12 @@
 
 *Created 18 December 2026.*
 
+*Last altered 22 December 2026 (Phase 458, STALE_PLAN_SEARCH_STUDY): the
+stale expectation that `factorise 1000000007` and the covering-radius
+substrate question return no chain is set right.  The factorise chain bound
+is 10^12 (Phase 392), so `factorise 2199023255552` is the case above the
+bound; the covering radius is in the said substrate slice and answers `4`.*
+
 These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.6:
 
 * the five declared linear questions and four declared Bezout questions are
@@ -17,8 +23,9 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.6:
 * a linear plan whose literal is not written in the question returns no
   chain;
 * no answer moves with the gate on and off;
-* factorise above the 10^9 bound and substrate facts outside the declared
-  slice return no chain.
+* factorise above the 10^12 chain bound and a substrate rate outside the
+  said slice return no chain, while `factorise 1000000007` and the covering
+  radius are said as admitted chains.
 """
 
 from __future__ import annotations
@@ -214,12 +221,25 @@ def test_a_scaled_direction_in_the_linear_witness_is_refused(session):
 
 
 def test_the_plan_kinds_not_yet_said_return_no_chain(session):
-    # C2: factorise above the bound and a substrate fact outside the slice.
-    for text, kind in (
-            ("factorise 1000000007", "factorise"),
-            ("what is the covering radius of the golay code", "substrate")):
+    # C2: above the 10^12 chain bound, and a substrate rate outside the said
+    # slice.  Phase 458 set right the stale expectation: `factorise
+    # 1000000007` and the covering-radius question are now said.
+    for text, kind, value in (
+            ("factorise 2199023255552", "factorise", "2^41"),
+            ("what is the probability that the golay decoder is right at a "
+             "bit-flip rate of 1/6", "substrate",
+             "1968860626220703125/4738381338321616896")):
         p = SP.plan_question(session, text)
         assert p.verdict == "answered", text
         assert p.chosen.plan.compute == kind, text
+        assert p.chosen.value == value, text
         assert tl.plan_chain(p, session=session) is None, text
         assert tl.plan_check(p, session=session) is None, text
+    for text, value in (
+            ("factorise 1000000007", "1000000007^1"),
+            ("what is the covering radius of the golay code", "4")):
+        p = SP.plan_question(session, text)
+        r = tl.plan_check(p, session=session)
+        assert r is not None, text
+        assert r["admitted"], (text, r["exit"], r["drift"])
+        assert r["chain"].steps[-1].value == value, text

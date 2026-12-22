@@ -2,6 +2,12 @@
 
 *Created 20 December 2026.*
 
+*Last altered 22 December 2026 (Phase 458, STALE_PLAN_SEARCH_STUDY): the
+`STILL` list named the substrate probability question at rate 1/5, which
+is now said as one admitted certificate step; `STILL` keeps only
+`factorise 2199023255552` (above the 10^12 factorise chain bound) and the
+probability question and its value are pinned in the same test.*
+
 These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.37:
 
 * the six declared questions (two answered, one ambiguous and three
@@ -9,8 +15,10 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.37:
   carried step, and the plan search's own verdict;
 * a lie at the last step of each said question is refused at step 1;
 * no answer moves with the gate on and off;
-* a fallthrough and a value GLM-BAT cannot say have no search chain, and
-  the two unsaid plans still return no plan chain;
+* a fallthrough and a value GLM-BAT cannot say have no search chain, the
+  one plan still outside the slice (`factorise 2199023255552`) returns no
+  plan chain, and the substrate probability question at rate 1/5 has an
+  admitted one-step certificate chain;
 * a wrong record (only one licensed value for an ambiguous verdict, two
   different licensed values for an answered verdict, one licensed value
   for a refused verdict) halts at exit 2;
@@ -44,9 +52,12 @@ UNSAID = (
     "what does velocity mean?",
 )
 STILL = (
-    "factorise 2199023255552",
-    "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 1/5",
+    "factorise 2199023255552",  # above the 10^12 factorise chain bound
+)
+SAID = (
+    ("what is the probability that the golay decoder is right at a "
+     "bit-flip rate of 1/5",
+     "15727414323707904/59604644775390625"),
 )
 
 
@@ -121,6 +132,16 @@ def test_the_questions_outside_the_slice_have_no_search_chain(session):
         p = SP.plan_question(session, text)
         assert tl.plan_chain(p, session=session) is None, text
         assert tl.plan_check(p, session=session) is None, text
+    # The probability question left STILL in Phase 458: the plan search now
+    # says it as one admitted certificate step.
+    for text, value in SAID:
+        p = SP.plan_question(session, text)
+        assert p.verdict == "answered", text
+        r = tl.plan_check(p, session=session)
+        assert r is not None, text
+        assert r["admitted"], (text, r["exit"], r["drift"])
+        assert [s.op for s in r["chain"].steps] == ["certificate"], text
+        assert r["chain"].steps[-1].value == value, text
 
 
 def test_a_wrong_record_is_refused(session):
