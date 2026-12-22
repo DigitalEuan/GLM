@@ -1,0 +1,947 @@
+{
+ "answerable": 7,
+ "answerable_correct": 7,
+ "chains_gated": true,
+ "controls": {
+  "single_question_unread": true
+ },
+ "fresh": false,
+ "jobs": 1,
+ "mismatches": [],
+ "pass_mark": {
+  "answerable_at_least": 7,
+  "of": 11,
+  "refusals_at_least": 4,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 11,
+ "rates": {
+  "answerable-correct": {
+   "fraction": "7/7",
+   "of": 7,
+   "percent": "100.00"
+  },
+  "confident-wrong": {
+   "fraction": "0/11",
+   "of": 11,
+   "percent": "0.00"
+  },
+  "refusals-correct": {
+   "fraction": "4/4",
+   "of": 4,
+   "percent": "100.00"
+  }
+ },
+ "refusals_correct": 4,
+ "refused_expected": 4,
+ "rows": [
+  {
+   "answered": true,
+   "band": "easy",
+   "branch": "",
+   "branches": [],
+   "chain_ok": true,
+   "detail": "answer, steps, tools and recovery as declared",
+   "error": "",
+   "expected_ops": [
+    "lookup",
+    "literal",
+    "mul",
+    "prime"
+   ],
+   "expected_steps": 4,
+   "expected_tools": {},
+   "expected_value": "not prime",
+   "key": "E1",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 71,
+    "read": true
+   },
+   "ops": [
+    "lookup",
+    "literal",
+    "mul",
+    "prime"
+   ],
+   "origins": [
+    "asked",
+    "asked",
+    "asked",
+    "asked"
+   ],
+   "outcome": "answer",
+   "path": "Stepwise composition",
+   "problems": [],
+   "question": "what is the atomic number of copper, then multiply it by 3, then is it prime",
+   "reason_words": [],
+   "refusal_name": "",
+   "step_count": 4,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "",
+     "index": 1,
+     "label": "the atomic number of copper",
+     "op": "lookup",
+     "origin": "asked",
+     "value": "29"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 2,
+     "label": "3",
+     "op": "literal",
+     "origin": "asked",
+     "value": "3"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 3,
+     "label": "step 1 * step 2",
+     "op": "mul",
+     "origin": "asked",
+     "value": "87"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 4,
+     "label": "prime?(step 3)",
+     "op": "prime",
+     "origin": "asked",
+     "value": "not prime"
+    }
+   ],
+   "tools": {},
+   "value": "not prime",
+   "verdict": "correct"
+  },
+  {
+   "answered": true,
+   "band": "easy (odd stress)",
+   "branch": "",
+   "branches": [
+    "otherwise"
+   ],
+   "chain_ok": true,
+   "detail": "answer, steps, tools and recovery as declared",
+   "error": "",
+   "expected_ops": [
+    "planned",
+    "planned",
+    "literal",
+    "add",
+    "choose"
+   ],
+   "expected_steps": 5,
+   "expected_tools": {
+    "gates": 2
+   },
+   "expected_value": "2",
+   "key": "E2",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 164,
+    "read": true
+   },
+   "ops": [
+    "planned",
+    "planned",
+    "literal",
+    "add",
+    "choose"
+   ],
+   "origins": [
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked"
+   ],
+   "outcome": "answer",
+   "path": "Stepwise conditional + tool verdict",
+   "problems": [],
+   "question": "if 0xff is reachable from 0x0, the number of gate moves from 0x0 to 0xff, otherwise the number of gate moves from 0x7 to 0x3 plus 1",
+   "reason_words": [],
+   "refusal_name": "",
+   "step_count": 5,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "tool gates verdict",
+     "index": 1,
+     "label": "that 0xff is reachable from 0x0",
+     "op": "planned",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "tool gates",
+     "index": 2,
+     "label": "number of gate moves from 0x7 to 0x3",
+     "op": "planned",
+     "origin": "asked",
+     "value": "1"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 3,
+     "label": "1",
+     "op": "literal",
+     "origin": "asked",
+     "value": "1"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 4,
+     "label": "step 2 + step 3",
+     "op": "add",
+     "origin": "asked",
+     "value": "2"
+    },
+    {
+     "branch": "otherwise",
+     "computation": "",
+     "index": 5,
+     "label": "otherwise branch of step 1",
+     "op": "choose",
+     "origin": "asked",
+     "value": "2"
+    }
+   ],
+   "tools": {
+    "gates": 2
+   },
+   "value": "2",
+   "verdict": "correct"
+  },
+  {
+   "answered": true,
+   "band": "medium",
+   "branch": "",
+   "branches": [],
+   "chain_ok": true,
+   "detail": "answer, steps, tools and recovery as declared",
+   "error": "",
+   "expected_ops": [
+    "given",
+    "given",
+    "axiom",
+    "axiom"
+   ],
+   "expected_steps": 4,
+   "expected_tools": {},
+   "expected_value": "36",
+   "key": "M1",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 92,
+    "read": true
+   },
+   "ops": [
+    "given",
+    "given",
+    "axiom",
+    "axiom"
+   ],
+   "origins": [
+    "given",
+    "given",
+    "moved earlier",
+    "deferred"
+   ],
+   "outcome": "answer",
+   "path": "Stepwise narrative",
+   "problems": [],
+   "question": "given voltage = 12 and resistance = 4, find the power, then the current",
+   "reason_words": [],
+   "refusal_name": "",
+   "step_count": 4,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "",
+     "index": 1,
+     "label": "voltage",
+     "op": "given",
+     "origin": "given",
+     "value": "12"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 2,
+     "label": "resistance",
+     "op": "given",
+     "origin": "given",
+     "value": "4"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 3,
+     "label": "current",
+     "op": "axiom",
+     "origin": "moved earlier",
+     "value": "3"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 4,
+     "label": "power",
+     "op": "axiom",
+     "origin": "deferred",
+     "value": "36"
+    }
+   ],
+   "tools": {},
+   "value": "36",
+   "verdict": "correct"
+  },
+  {
+   "answered": true,
+   "band": "medium (odd stress)",
+   "branch": "",
+   "branches": [
+    "then"
+   ],
+   "chain_ok": true,
+   "detail": "answer, steps, tools and recovery as declared",
+   "error": "",
+   "expected_ops": [
+    "planned",
+    "lookup",
+    "choose"
+   ],
+   "expected_steps": 3,
+   "expected_tools": {
+    "gates": 1
+   },
+   "expected_value": "29",
+   "key": "M2",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 127,
+    "read": true
+   },
+   "ops": [
+    "planned",
+    "lookup",
+    "choose"
+   ],
+   "origins": [
+    "asked",
+    "asked",
+    "asked"
+   ],
+   "outcome": "answer",
+   "path": "Stepwise conditional + tool value test",
+   "problems": [],
+   "question": "if the number of gate moves from 0x7 to 0x3 is equal to 1, the atomic number of copper, otherwise -1",
+   "reason_words": [],
+   "refusal_name": "",
+   "step_count": 3,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "tool gates verdict",
+     "index": 1,
+     "label": "that number of gate moves from 0x7 to 0x3 is 1",
+     "op": "planned",
+     "origin": "asked",
+     "value": "True"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 2,
+     "label": "the atomic number of copper",
+     "op": "lookup",
+     "origin": "asked",
+     "value": "29"
+    },
+    {
+     "branch": "then",
+     "computation": "",
+     "index": 3,
+     "label": "then branch of step 1",
+     "op": "choose",
+     "origin": "asked",
+     "value": "29"
+    }
+   ],
+   "tools": {
+    "gates": 1
+   },
+   "value": "29",
+   "verdict": "correct"
+  },
+  {
+   "answered": true,
+   "band": "complex",
+   "branch": "",
+   "branches": [],
+   "chain_ok": true,
+   "detail": "answer, steps, tools and recovery as declared",
+   "error": "",
+   "expected_ops": [
+    "literal",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "first"
+   ],
+   "expected_steps": 13,
+   "expected_tools": {
+    "convergent": 6
+   },
+   "expected_value": "103993/33102",
+   "key": "C1",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 307,
+    "read": true
+   },
+   "ops": [
+    "literal",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "first"
+   ],
+   "origins": [
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked"
+   ],
+   "outcome": "answer",
+   "path": "Stepwise search loop",
+   "problems": [],
+   "question": "the first convergent of pi whose denominator is above 1000",
+   "reason_words": [],
+   "refusal_name": "",
+   "step_count": 13,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "",
+     "index": 1,
+     "label": "1000",
+     "op": "literal",
+     "origin": "asked",
+     "value": "1000"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 2,
+     "label": "denominator of convergent 1 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "1"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 3,
+     "label": "step 2 > step 1",
+     "op": "compare",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 4,
+     "label": "denominator of convergent 2 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "7"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 5,
+     "label": "step 4 > step 1",
+     "op": "compare",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 6,
+     "label": "denominator of convergent 3 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "106"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 7,
+     "label": "step 6 > step 1",
+     "op": "compare",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 8,
+     "label": "denominator of convergent 4 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "113"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 9,
+     "label": "step 8 > step 1",
+     "op": "compare",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 10,
+     "label": "denominator of convergent 5 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "33102"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 11,
+     "label": "step 10 > step 1",
+     "op": "compare",
+     "origin": "asked",
+     "value": "True"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 12,
+     "label": "convergent 5 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "103993/33102"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 13,
+     "label": "first of steps 3..11",
+     "op": "first",
+     "origin": "asked",
+     "value": "103993/33102"
+    }
+   ],
+   "tools": {
+    "convergent": 6
+   },
+   "value": "103993/33102",
+   "verdict": "correct"
+  },
+  {
+   "answered": true,
+   "band": "complex (odd stress)",
+   "branch": "",
+   "branches": [
+    "otherwise"
+   ],
+   "chain_ok": true,
+   "detail": "answer, steps, tools and recovery as declared",
+   "error": "",
+   "expected_ops": [
+    "planned",
+    "literal",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "first",
+    "choose"
+   ],
+   "expected_steps": 15,
+   "expected_tools": {
+    "convergent": 6,
+    "gates": 1
+   },
+   "expected_value": "103993/33102",
+   "key": "C2",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 404,
+    "read": true
+   },
+   "ops": [
+    "planned",
+    "literal",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "first",
+    "choose"
+   ],
+   "origins": [
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked",
+    "asked"
+   ],
+   "outcome": "answer",
+   "path": "Stepwise conditional + search loop",
+   "problems": [],
+   "question": "if 0xff is reachable from 0x0, 1, otherwise the first convergent of pi whose denominator is above 1000",
+   "reason_words": [],
+   "refusal_name": "",
+   "step_count": 15,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "tool gates verdict",
+     "index": 1,
+     "label": "that 0xff is reachable from 0x0",
+     "op": "planned",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 2,
+     "label": "1000",
+     "op": "literal",
+     "origin": "asked",
+     "value": "1000"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 3,
+     "label": "denominator of convergent 1 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "1"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 4,
+     "label": "step 3 > step 2",
+     "op": "compare",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 5,
+     "label": "denominator of convergent 2 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "7"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 6,
+     "label": "step 5 > step 2",
+     "op": "compare",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 7,
+     "label": "denominator of convergent 3 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "106"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 8,
+     "label": "step 7 > step 2",
+     "op": "compare",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 9,
+     "label": "denominator of convergent 4 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "113"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 10,
+     "label": "step 9 > step 2",
+     "op": "compare",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 11,
+     "label": "denominator of convergent 5 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "33102"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 12,
+     "label": "step 11 > step 2",
+     "op": "compare",
+     "origin": "asked",
+     "value": "True"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 13,
+     "label": "convergent 5 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "103993/33102"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 14,
+     "label": "first of steps 4..12",
+     "op": "first",
+     "origin": "asked",
+     "value": "103993/33102"
+    },
+    {
+     "branch": "otherwise",
+     "computation": "",
+     "index": 15,
+     "label": "otherwise branch of step 1",
+     "op": "choose",
+     "origin": "asked",
+     "value": "103993/33102"
+    }
+   ],
+   "tools": {
+    "convergent": 6,
+    "gates": 1
+   },
+   "value": "103993/33102",
+   "verdict": "correct"
+  },
+  {
+   "answer": "Fraction(105, 1)",
+   "answered": true,
+   "band": "medium",
+   "branch": "",
+   "detail": "value and steps as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 4,
+   "expected_tools": {},
+   "expected_value": "Fraction(105, 1)",
+   "key": "P1",
+   "outcome": "answer",
+   "path": "Python dialect planner loop",
+   "question": "what is the value of `ask(\"the atomic number of iron\") + ask(\"the atomic number of gold\")`",
+   "reason_words": [],
+   "refusal_name": "",
+   "step_count": 4,
+   "steps": [
+    {
+     "label": "python",
+     "language": "1. [bridge] Ask the stepwise planner: \u201cthe atomic number of iron\u201d; it answers 26/1 with its own checked record (1 steps).",
+     "mathematics": "1. ask[the atomic number of iron] = 26/1   [composition chain of 1 steps]"
+    },
+    {
+     "label": "python",
+     "language": "2. [bridge] Ask the stepwise planner: \u201cthe atomic number of gold\u201d; it answers 79/1 with its own checked record (1 steps).",
+     "mathematics": "2. ask[the atomic number of gold] = 79/1   [composition chain of 1 steps]"
+    },
+    {
+     "label": "python",
+     "language": "3. [rational] Compute 26/1 + 79/1 exactly on the rational layer.",
+     "mathematics": "3. 26/1 + 79/1 = 105/1 over \u211a"
+    },
+    {
+     "label": "python",
+     "language": "Result: Fraction(105, 1).",
+     "mathematics": "value = Fraction(105, 1); carrier: q_0 = 105/1, q_1 \u2026 q_23 = 0"
+    }
+   ],
+   "surface": "python",
+   "verdict": "correct"
+  },
+  {
+   "answered": false,
+   "band": "easy",
+   "branch": "",
+   "detail": "named refusal as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "expected_value": "",
+   "key": "R1",
+   "outcome": "refuse",
+   "path": "Stepwise refusal",
+   "question": "what is the atomic number of iron plus the atomic number of unobtainium",
+   "reason": "the planner does not answer 'what is the atomic number of unobtainium' (no frame read the question)",
+   "reason_words": [
+    "unobtainium"
+   ],
+   "refusal": "UNKNOWN_STEP",
+   "refusal_name": "UNKNOWN_STEP",
+   "verdict": "correct"
+  },
+  {
+   "answered": false,
+   "band": "medium",
+   "branch": "",
+   "detail": "named refusal as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "expected_value": "",
+   "key": "R2",
+   "outcome": "refuse",
+   "path": "Stepwise refusal",
+   "question": "if 0xff is reachable from 0x0, 1, otherwise the number of gate moves from 0x0 to 0xff",
+   "reason": "`tool gates 0x0 to 0xff` gives no number for 'the number of gate moves from 0x0 to 0xff': gates: 0x0000ff is not reachable from 0x000000: block 0 must go from 000 to 111 (bits read low to high as a + 2b + 4c), and its control bit is clear, and both gates fix a block whose control bit is clear (GLM.SubstrateCognition.gates_fix_of_control_clear)",
+   "reason_words": [
+    "not reachable"
+   ],
+   "refusal": "UNKNOWN_STEP",
+   "refusal_name": "UNKNOWN_STEP",
+   "verdict": "correct"
+  },
+  {
+   "answered": false,
+   "band": "medium",
+   "branch": "",
+   "detail": "named refusal as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "expected_value": "",
+   "key": "R3",
+   "outcome": "refuse",
+   "path": "Stepwise refusal",
+   "question": "given voltage = 12, current = 2 and resistance = 4, what is the power",
+   "reason": "voltage is given as 12 but the other givens give 8 by W1: voltage = current * resistance",
+   "reason_words": [
+    "w1"
+   ],
+   "refusal": "INCONSISTENT_GIVENS",
+   "refusal_name": "INCONSISTENT_GIVENS",
+   "verdict": "correct"
+  },
+  {
+   "answered": false,
+   "band": "complex",
+   "branch": "",
+   "detail": "named refusal as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "expected_value": "",
+   "key": "R4",
+   "outcome": "refuse",
+   "path": "Stepwise refusal",
+   "question": "the first convergent of 22/7 whose denominator is above 100",
+   "reason": "`tool convergent 3 of 22/7` gives no number for 'the denominator of convergent 3 of 22/7': refused: 22/7 is rational and its expansion [3, 7] has only 2 terms, so it has no convergent 3",
+   "reason_words": [
+    "rational"
+   ],
+   "refusal": "UNKNOWN_STEP",
+   "refusal_name": "UNKNOWN_STEP",
+   "verdict": "correct"
+  }
+ ],
+ "taken": "2026-12-22",
+ "wrong": 0
+}

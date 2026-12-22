@@ -16,15 +16,15 @@ directives:
 evidence: []
 faculty: unknown
 file_refs:
-  code: []
+  code:
+  - evaluation/stepwise_health.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/stepwise_health.py
-  - tests/test_stepwise_health.py
+  missing: []
   prose: STEPWISE_HEALTH_STUDY.md
   test:
+  - test_stepwise_health.py
   - test_tool_verdicts.py
   wheel: []
 follow_ups: []
@@ -49,7 +49,15 @@ marks:
   - W7
   - W8
   - P1
-  met: []
+  met:
+  - W1
+  - W2
+  - W3
+  - W4
+  - W5
+  - W6
+  - W7
+  - W8
   missed: []
 perturbations: []
 phase: 0
