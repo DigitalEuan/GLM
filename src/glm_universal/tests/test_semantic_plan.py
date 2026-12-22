@@ -141,11 +141,21 @@ class TestPlansOverTheSession:
         assert not solution.ok
         assert reason in (solution.error or "")
 
-    def test_two_layers_that_disagree_are_refused(self, session):
+    def test_dimensions_answer_on_the_si_layer_with_the_extended_note(
+            self, session):
+        """Phase 456, REACH_GAPS_STUDY §2.2: the word dimensions names SI7;
+        the answer states the extended-layer plane-angle difference too."""
         solution = SP.ask_planned(
             session, "does energy have the same dimensions as torque?")
-        assert not solution.ok
-        assert solution.payload["verdict"] == "ambiguous"
+        assert solution.ok
+        assert solution.expected["holds"] == "True"
+        assert solution.answer.startswith("True in SI dimensions")
+        assert "plane angle" in solution.answer
+        assert "A^-1" in solution.answer
+        assert solution.expected["layer"] == "dimension_si7"
+        unlike = SP.ask_planned(session,
+                                "does force have the same dimensions as mass?")
+        assert unlike.ok and unlike.expected["holds"] == "False"
 
     def test_no_plan_is_the_grammar_exactly(self, session):
         text = "why is the sky blue?"

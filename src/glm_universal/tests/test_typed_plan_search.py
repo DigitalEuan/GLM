@@ -31,7 +31,7 @@ from glm_universal.runtime.session import GeometricSession
 
 QUESTIONS = (
     ("does energy have the same dimensions as torque?",
-     "ambiguous", "ambiguous"),
+     "answered", "True"),
     ("what is 7 divided by 0?", "refused", "refused"),
     ("is 3/2 prime?", "refused", "refused"),
     ("convert 3 metres to kilograms", "refused", "refused"),
@@ -141,7 +141,7 @@ def test_a_wrong_record_is_refused(session):
         assert not c["admitted"], text
 
     bad("does energy have the same dimensions as torque?",
-        lambda d: d.update(licensed=("False",)))
+        lambda d: d.update(licensed=("True", "False")))
     bad("what is the atomic weight of carbon?",
         lambda d: d.update(licensed=("12011/1000 (= 12.011)", "1")))
     bad("what is 7 divided by 0?",

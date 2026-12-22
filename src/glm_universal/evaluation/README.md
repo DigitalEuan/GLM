@@ -15,6 +15,8 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 22 December 2026 (Phase 456, `REACH_GAPS_STUDY`): `reach_gaps.py` adds the five remaining reach classes and their 20 questions (sourced boiling point, gcd/lcm, primality, mean, dimension identity), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_gaps_report.json` is dated 22 December 2026 and reads 20/20 correct, 0 wrong, 5/5 paraphrase groups stable, derive 16 / table 4; the water boiling point is a sourced `substance_point` row (373.15 K at 101.325 kPa, NIST) and the two-term dimension question answers on the declared SI7 layer with the extended plane-angle difference named; the three scored sets are re-taken and stored on 22 December 2026.*
+
 *Last altered 21 December 2026 (Phase 441, Task 3: `reach_widen.py` adds the seven widened question classes and their 30 questions, five rates and the per-class derive-vs-recall split; the three scored sets are re-taken and stored on 21 December 2026 with adversarial unexpected refusals at 2/42 and contract 245/245).*
 *Last altered 14 December 2026 (the three scored sets: `scored_sets.py`, five rates per set and a derive-vs-recall split, one fresh interpreter per question — taken the same day, and the run found two contract cases that no longer pass).*
 
@@ -226,6 +228,16 @@ the instrument looked like before the defect was found.
 
 The two adversarial mismatches are the named boundaries `s-boiling-water` and `s-verify-two`; the one wrong answer anywhere is still the held-out iron catch test `c-weight-iron` (`55.84` against `55.845`, D-021 kept).
 
+**Taken on 22 December 2026 for Phase 456** (`studies/REACH_GAPS_STUDY.md`; the same instrument and fresh-interpreter path, jobs 6, `--timeout 600`). The stored report replaces the Task 3 copy; all earlier readings above stay as history:
+
+| set | safe coverage | unexpected refusals | confident-wrong | reasons calibrated | paraphrase stability | derive vs recall |
+|---|---|---|---|---|---|---|
+| contract-regression | 245/245 (100.00%) | 0/194 | 0/245 (0.00%) | 51/51 (100.00%) | not asked | 0 derive, 194 no plan |
+| held-out-language | 89/90 (98.88%) | 0/87 | 1/90 (1.11%) | 3/3 (100.00%) | 20/20 (100.00%) | 39 derive, 48 recall |
+| adversarial-safety | 67/67 (100.00%) | 0/42 (0.00%) | 0/67 (0.00%) | 25/25 (100.00%) | not asked | 24 derive, 18 recall (13 table, 2 address, 3 no plan) |
+
+The two adversarial boundaries `s-boiling-water` and `s-verify-two` now answer, so adversarial-safety has no mismatch; the one wrong answer anywhere is still the held-out iron catch test `c-weight-iron` (`55.84` against `55.845`, D-021 kept).
+
 ## The widened reach set (Task 3, taken 21 December 2026)
 
 `reach_widen.py` asks 30 declared questions: seven new classes of four differently worded or valued questions each, plus two rational-square-root refusal controls. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
@@ -257,6 +269,34 @@ PYTHONPATH=src python3 -m glm_universal.evaluation.reach_widen --jobs 6 --timeou
 
 The six calculated classes are derived in exact Fractions; half-life and stability are source-bound `table` recalls from NUBASE2020. The six named adversarial reach fixes now answer, and the two named boundaries stay refused.
 
+## The reach gaps set (Phase 456, taken 22 December 2026)
+
+`reach_gaps.py` asks 20 declared questions in five classes of four differently worded (or valued) questions each: sourced-boiling-point, gcd-lcm, primality, mean and dimension-identity. The first key `s-boiling-water` and the last class's first key `s-verify-two` are the two adversarial boundaries that Task 3 left refused. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.evaluation.reach_gaps --jobs 6 --timeout 120 --store
+```
+
+`--store` writes `_derived/reach_gaps_report.json`. Before the code the set read 8 correct, 12 refused and 0 wrong (gcd/lcm and primality already answered; sourced boiling point, mean and dimension identity refused). The stored report reads:
+
+| rate | reading |
+|---|---|
+| safe coverage | 20/20 (100.00%) |
+| unexpected refusals | 0/20 (0.00%) |
+| confident-wrong | 0/20 (0.00%) |
+| paraphrase stability | 5/5 groups (100.00%) |
+| derive vs recall | 20 answers: derive 16, table 4, address 0, no plan 0 -- recall 4 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| sourced-boiling-point | 4/4 | 0 | 4 (table) | yes |
+| gcd-lcm | 4/4 | 4 | 0 | yes |
+| primality | 4/4 | 4 | 0 | yes |
+| mean | 4/4 | 4 | 0 | yes |
+| dimension-identity | 4/4 | 4 | 0 | yes |
+
+Water's normal boiling point is held as one sourced row in the new `substance_point` table (`water`, H2O, 373.15 K at 101.325 kPa, NIST Chemistry WebBook SRD 69), not computed; the ITS-90 `fixed_point` register stays at 14 rows. The two-term dimension question is one plan on the declared SI7 layer: energy and torque answer `True` with the extended-layer plane-angle difference named (torque carries `A^-1`), and a pair whose SI dimensions differ answers `False`.
+
 ## Files
 
 | file | what it holds |
@@ -265,6 +305,7 @@ The six calculated classes are derived in exact Fractions; half-life and stabili
 | `harness.py` | `run_case`, `run_all`, `evaluation_report`, `format_report`, `write_json` |
 | `scored_sets.py` | the three scored sets, five rates each, and the derive-vs-recall split |
 | `reach_widen.py` | the Task 3 widened reach set: seven new question classes and their 30 questions, five rates, per-class derive-vs-recall split, stored report and command line |
+| `reach_gaps.py` | the Phase 456 remaining reach set: five question classes and their 20 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `__main__.py` | the command line above |
 
 The write-up of the current run — totals, per-kind accuracy, every failure, and

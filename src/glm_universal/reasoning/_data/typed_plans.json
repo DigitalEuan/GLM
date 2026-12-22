@@ -1,30 +1,11 @@
 {
- "ambiguous_rows": [
-  {
-   "answer": "refused: 2 licensed readings disagree: energy = torque -> False; same-field -> True",
-   "bare": "refused",
-   "expect": [
-    "true",
-    "holds"
-   ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
-   "key": "s-verify-two",
-   "plan": "",
-   "planned": "refused",
-   "question": "does energy have the same dimensions as torque?",
-   "reason": "2 licensed readings disagree: energy = torque -> False; same-field -> True",
-   "set": "stress",
-   "verdict": "ambiguous"
-  }
- ],
+ "ambiguous_rows": [],
  "caveat": "the held-out sets were written by the same author as the frames, an hour before them, so they measure phrasing the author anticipated as well as phrasing he did not; the stress set was written knowing the frames and is evidence of safety rather than of reach. Every gained answer is an operation the system already had, reached from English: the table gains are coverage, not reasoning.",
  "census": {
-  "ambiguous": 1,
-  "answered": 176,
+  "ambiguous": 0,
+  "answered": 178,
   "candidates": 184,
-  "fallthrough": 42,
+  "fallthrough": 41,
   "licensed": 178,
   "refused": 6,
   "unlicensed": 6
@@ -38,7 +19,7 @@
   "describe": 8,
   "dimension": 7,
   "extremum": 2,
-  "field": 56,
+  "field": 57,
   "gcd-lcm": 9,
   "inverse-relation": 2,
   "meaning": 5,
@@ -47,6 +28,7 @@
   "returns": 5,
   "school": 14,
   "verify": 8,
+  "verify-si7": 1,
   "widen": 4
  },
  "frozen_probe": {
@@ -59,11 +41,11 @@
   "refused": 31,
   "wrong": 1
  },
- "gained_total": 168,
+ "gained_total": 170,
  "gains": {
   "address": 2,
-  "derive": 89,
-  "table": 77
+  "derive": 90,
+  "table": 78
  },
  "held_bare": {
   "correct": 4,
@@ -3391,21 +3373,21 @@
    "verdict": "answered"
   },
   {
-   "answer": "unsolved: resolve: 'boiling point of water' names no carrier in any enabled domain",
+   "answer": "boiling_point_K of water = 7463/20 (= 373.15) -- from the substance_point table (source), read as it is held; nothing on this path computes it",
    "bare": "refused",
    "expect": [
     "373"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "table",
+   "frame": "field",
+   "gained": true,
    "key": "s-boiling-water",
-   "plan": "",
-   "planned": "refused",
+   "plan": "field boiling_point_K of water",
+   "planned": "correct",
    "question": "what is the boiling point of water?",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "stress",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
    "answer": "density_g_per_cm3 of Hg = 16917/1250 (= 13.5336) -- from the element table (source), read as it is held; nothing on this path computes it",
@@ -3592,22 +3574,22 @@
    "verdict": "answered"
   },
   {
-   "answer": "refused: 2 licensed readings disagree: energy = torque -> False; same-field -> True",
+   "answer": "True in SI dimensions: L^2 M T^-2 for energy and L^2 M T^-2 for torque (dimension_si7); the extended layer keeps plane angle and separates them: energy = L^2 M T^-2, torque = L^2 M T^-2 A^-1",
    "bare": "refused",
    "expect": [
     "true",
     "holds"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "verify-si7",
+   "gained": true,
    "key": "s-verify-two",
-   "plan": "",
-   "planned": "refused",
+   "plan": "same-dimensions",
+   "planned": "correct",
    "question": "does energy have the same dimensions as torque?",
-   "reason": "2 licensed readings disagree: energy = torque -> False; same-field -> True",
+   "reason": "",
    "set": "stress",
-   "verdict": "ambiguous"
+   "verdict": "answered"
   },
   {
    "answer": "O (chemistry): depth 37, plane-0 mask 0x000800, |v|^2 = 1309722416435648042041/8000000000000",
@@ -3886,7 +3868,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "93bc7960cbe8af698b0a92c5d9184ee6f5b254173388a608a9b5a7bbe40fac0f",
+ "source_digest": "d2a2af70c3dcfc73c76e7cade278212cc615059a6de217d69ca620eb5ea6e6ae",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,
@@ -3972,9 +3954,9 @@
     "wrong": 2
    },
    "planned": {
-    "correct": 39,
+    "correct": 41,
     "correct-refusal": 6,
-    "refused": 2,
+    "refused": 0,
     "wrong": 0
    }
   }

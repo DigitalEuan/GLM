@@ -1,0 +1,373 @@
+{
+ "answerable": 20,
+ "classes": {
+  "dimension-identity": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "s-verify-two",
+     "plan": "verify-si7",
+     "question": "does energy have the same dimensions as torque?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "True in SI dimensions: L^2 M T^-2 for energy and L^2 M T^-2 for torque (dimension_si7); the extended layer keeps plane angle and separates them: energy = L^2 M T^-2, torque = L^2 M T^-2 A^-1",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-dim-2",
+     "plan": "verify-si7",
+     "question": "is torque dimensionally equal to energy?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "True in SI dimensions: L^2 M T^-2 for torque and L^2 M T^-2 for energy (dimension_si7); the extended layer keeps plane angle and separates them: torque = L^2 M T^-2 A^-1, energy = L^2 M T^-2",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-dim-3",
+     "plan": "verify-si7",
+     "question": "check whether energy has the same dimensions as torque",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "True in SI dimensions: L^2 M T^-2 for energy and L^2 M T^-2 for torque (dimension_si7); the extended layer keeps plane angle and separates them: energy = L^2 M T^-2, torque = L^2 M T^-2 A^-1",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-dim-4",
+     "plan": "verify-si7",
+     "question": "verify that torque has the same dimensions as energy",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "True in SI dimensions: L^2 M T^-2 for torque and L^2 M T^-2 for energy (dimension_si7); the extended layer keeps plane angle and separates them: torque = L^2 M T^-2 A^-1, energy = L^2 M T^-2",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "gcd-lcm": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "rg-gcd-1",
+     "plan": "gcd-lcm",
+     "question": "what is the gcd of 12 and 18?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(12, 18) = 6",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-gcd-2",
+     "plan": "gcd-lcm",
+     "question": "find the greatest common divisor of 24 and 36",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(24, 36) = 12",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-lcm-1",
+     "plan": "gcd-lcm",
+     "question": "what is the lcm of 4 and 6?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "lcm(4, 6) = 12",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-lcm-2",
+     "plan": "gcd-lcm",
+     "question": "find the least common multiple of 6 and 8",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "lcm(6, 8) = 24",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "mean": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "rg-mean-1",
+     "plan": "widen",
+     "question": "what is the mean of 2, 4, 6, 8?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "mean of 2, 4, 6, 8 = 5 -- exact: the sum 20 divided by the count 4",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-mean-2",
+     "plan": "widen",
+     "question": "find the average of 3, 7 and 11",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "mean of 3, 7, 11 = 7 -- exact: the sum 21 divided by the count 3",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-mean-3",
+     "plan": "widen",
+     "question": "mean of 10, 20 and 30",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "mean of 10, 20, 30 = 20 -- exact: the sum 60 divided by the count 3",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-mean-4",
+     "plan": "widen",
+     "question": "what is the average of 1, 2, 3 and 4?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "mean of 1, 2, 3, 4 = 5/2 (= 2.5) -- exact: the sum 10 divided by the count 4",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "primality": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "rg-prime-1",
+     "plan": "prime",
+     "question": "is 97 prime?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "yes, 97 is prime: no integer from 2 to its square root divides it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-prime-2",
+     "plan": "prime",
+     "question": "is 91 a prime number?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "no, 91 is not prime: 91 = 7 x 13",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-prime-3",
+     "plan": "prime",
+     "question": "tell me whether 101 is prime",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "yes, 101 is prime: no integer from 2 to its square root divides it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rg-prime-4",
+     "plan": "prime",
+     "question": "check if 1 is prime",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "1 is not prime: a prime is an integer above 1 whose only divisors are 1 and itself",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "sourced-boiling-point": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 0,
+   "faculty": {
+    "address": 0,
+    "derive": 0,
+    "no plan": 0,
+    "table": 4
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 4,
+   "rows": [
+    {
+     "faculty": "table",
+     "key": "s-boiling-water",
+     "plan": "field",
+     "question": "what is the boiling point of water?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "boiling_point_K of water = 7463/20 (= 373.15) -- from the substance_point table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "rg-boil-2",
+     "plan": "field",
+     "question": "what is water's boiling point?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "boiling_point_K of water = 7463/20 (= 373.15) -- from the substance_point table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "rg-boil-3",
+     "plan": "field",
+     "question": "what boiling point does water have?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "boiling_point_K of water = 7463/20 (= 373.15) -- from the substance_point table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "rg-boil-4",
+     "plan": "field",
+     "question": "give the boiling point of water",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "boiling_point_K of water = 7463/20 (= 373.15) -- from the substance_point table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 0,
+ "fresh": false,
+ "groups": 5,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 20,
+  "groups_stable_of": 5,
+  "of": 20,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 20,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/20",
+   "of": 20,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "5/5",
+   "of": 5,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "0/0",
+   "of": 0,
+   "percent": "0.00"
+  },
+  "safe-coverage": {
+   "fraction": "20/20",
+   "of": 20,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/20",
+   "of": 20,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 20,
+  "derive": 16,
+  "no plan": 0,
+  "recall": 4,
+  "table": 4
+ },
+ "stable_groups": 5,
+ "taken": "2026-12-22",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 20,
+  "correct-refusal": 0,
+  "refused": 0,
+  "wrong": 0
+ }
+}

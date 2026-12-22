@@ -317,6 +317,11 @@ def _fixed_point_rows() -> Mapping[str, Mapping[str, object]]:
     return fixed_points.fixed_point_rows()
 
 
+def _substance_point_rows() -> Mapping[str, Mapping[str, object]]:
+    from ..data_objects import substance_points
+    return substance_points.substance_point_rows()
+
+
 def _carrier_rows(objects: Sequence) -> Mapping[str, Mapping[str, object]]:
     """The attributes of every carrier of one register, by carrier name.
 
@@ -468,6 +473,13 @@ class FieldSurface:
                 _fixed_point_rows,
                 "glm_universal.data_objects.fixed_points"
                 ".load_fixed_point_register"))
+        out.append(FieldTable(
+            "substance_point", "source",
+            "the sourced normal boiling point of water, with its pressure "
+            "and source written on the row (Phase 456, REACH_GAPS_STUDY)",
+            _substance_point_rows,
+            "glm_universal.data_objects.substance_points"
+            ".load_substance_point_register"))
         if self._registers is None:
             pairs = [(domain, lambda loader=loader: _standalone_carrier(loader))
                      for domain, loader in _STANDALONE_CARRIERS]

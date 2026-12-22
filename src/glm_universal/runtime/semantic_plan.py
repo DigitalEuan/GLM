@@ -798,6 +798,22 @@ def _compute_median(*values: Fraction) -> Tuple[str, str]:
     return f"{result.numerator}/{result.denominator}", answer
 
 
+def _compute_mean(*values: Fraction) -> Tuple[str, str]:
+    if not values:
+        raise Refusal("the mean needs at least one number")
+    total = sum(values, Fraction(0))
+    result = total / Fraction(len(values))
+    shown = ", ".join(render_exact(v) for v in values)
+    if result.denominator == 1:
+        shown_result = str(result.numerator)
+    else:
+        shown_result = (f"{result.numerator}/{result.denominator} "
+                        f"(= {render_exact(result)})")
+    answer = (f"mean of {shown} = {shown_result} -- exact: the sum "
+              f"{render_exact(total)} divided by the count {len(values)}")
+    return f"{result.numerator}/{result.denominator}", answer
+
+
 def _compute_sqrt(value: Fraction) -> Tuple[str, str]:
     if value < 0:
         raise Refusal(
@@ -1636,14 +1652,14 @@ def frame_verify(t: str, g: Grounder) -> List[Plan]:
 
 
 def _verify_two_terms(t: str, g: Grounder, rel: str) -> List[Plan]:
-    """*Does A have the same dimensions as B?* -- read at two layers.
+    """*Does A have the same dimensions as B?* -- one declared rule.
 
-    The session's ``verify`` reads the extended dimension vector, which
-    keeps the plane angle; the ``dimension_si7`` field is the SI projection,
-    which drops it.  The two are both licensed readings of the question, and
-    where they disagree (torque against energy) the question is refused as
-    ambiguous with both named rather than answered at whichever layer came
-    first.
+    Phase 456 (``studies/REACH_GAPS_STUDY.md`` §2.2): the word *dimensions*
+    names the SI projection, ``dimension_si7``, which is the declared default
+    for this question.  One plan compares that layer for the two rows and
+    states the extended-layer difference (plane angle) in words when it is
+    there, so the answer is one value and no reader is misled that the two
+    quantities are the same kind.
     """
     m = re.fullmatch(rf"(?:is|does|check (?:whether|that|if)|verify that) "
                      rf"(.+?) {rel} (.+?)(?: dimensionally)?", t)
@@ -1656,10 +1672,9 @@ def _verify_two_terms(t: str, g: Grounder, rel: str) -> List[Plan]:
     slots = (Slot("row", a, m.group(1), a_refs[0].rule),
              Slot("row", b, m.group(2), b_refs[0].rule))
     return [
-        Plan("verify", "verify", slots, query=f"{a} = {b}"),
-        Plan("verify-si7", "same-field", slots + (
+        Plan("verify-si7", "same-dimensions", slots + (
             Slot("field", "dimension_si7", "dimensions", "layer SI7"),),
-            compute="same-field", args=("dimension_si7", a, b)),
+            compute="same-dimensions", args=(a, b)),
     ]
 
 
@@ -1748,8 +1763,15 @@ def frame_returns(t: str, g: Grounder) -> List[Plan]:
 def frame_field(t: str, g: Grounder) -> List[Plan]:
     """The field of a row, in the shapes English asks it."""
     out: List[Plan] = []
+    possessive = (r"(?:what is|what's|give|give me|find|state)\s+"
+                  r"(?:the\s+)?(.+?)'s ([a-z_ ]+)")
+    m = re.fullmatch(possessive, t)
+    if m:
+        out.extend(_field_plans("field", g, m.group(2), m.group(1)))
+        if out:
+            return out
     specific = (
-        # (pattern, field words or group index, row group)
+        # (pattern, field words, row group)
         (r"how heavy is (.+)", "weight", 1),
         (r"how much does (?:a|one|1) mole of (.+?) weigh", "molar mass", 1),
         (r"what does (?:a|one|1) mole of (.+?) weigh", "molar mass", 1),
@@ -2075,6 +2097,24 @@ def frame_median(t: str, g: Grounder) -> List[Plan]:
                  compute="median", args=exact)]
 
 
+def frame_mean(t: str, g: Grounder) -> List[Plan]:
+    m = re.fullmatch(
+        rf"(?:what is |what's |find |compute |calculate )?(?:the )?"
+        rf"(?:mean|average) of "
+        rf"({_NUMBER}(?:(?:,| and|, and)\s*{_NUMBER})*)", t)
+    if not m:
+        return []
+    words = re.findall(_NUMBER, m.group(1))
+    values = [parse_number(w) for w in words]
+    if not values or any(v is None for v in values):
+        return []
+    exact = tuple(v for v in values if v is not None)
+    return [Plan("widen", "mean",
+                 tuple(Slot("number", str(v), w, "literal")
+                       for v, w in zip(exact, words)),
+                 compute="mean", args=exact)]
+
+
 def frame_square_root(t: str, g: Grounder) -> List[Plan]:
     m = re.fullmatch(
         rf"(?:what is |what's |find |compute |calculate |give )?(?:the )?"
@@ -2161,8 +2201,8 @@ def frame_molecule_mass(t: str, g: Grounder) -> List[Plan]:
 def frame_widen(t: str, g: Grounder) -> List[Plan]:
     """The Phase 441 widen classes and named reach fixes."""
     for reader in (frame_temperature, frame_compound_feet,
-                   frame_measure_compare, frame_median, frame_square_root,
-                   frame_isotope, frame_molecule_mass):
+                   frame_measure_compare, frame_median, frame_mean,
+                   frame_square_root, frame_isotope, frame_molecule_mass):
         plans = reader(t, g)
         if plans:
             return plans
@@ -2258,6 +2298,29 @@ def _identity(session, row: str) -> str:
 def _run_surface_compute(session, plan: Plan) -> Outcome:
     """The two computations that read the field surface themselves."""
     surface = session.field_surface
+    if plan.compute == "same-dimensions":
+        a, b = plan.args                                # type: ignore[misc]
+        try:
+            sa = surface.field("dimension_si7", a)
+            sb = surface.field("dimension_si7", b)
+            ea = surface.field("dimension_ext10", a)
+            eb = surface.field("dimension_ext10", b)
+        except FieldError as error:
+            return Outcome(plan, False, "", "", reason=str(error),
+                           kind="compute:same-dimensions", faculty="derive")
+        same = sa.value == sb.value
+        note = ""
+        if ea.value != eb.value:
+            note = (f"; the extended layer keeps plane angle and separates "
+                    f"them: {a} = {ea.rendered}, {b} = {eb.rendered}")
+        answer = (f"{'True' if same else 'False'} in SI dimensions: "
+                  f"{sa.rendered} for {a} and {sb.rendered} for {b} "
+                  f"(dimension_si7){note}")
+        return Outcome(
+            plan, True, "True" if same else "False", answer,
+            kind="compute:same-dimensions",
+            expected={"holds": "True" if same else "False",
+                      "layer": "dimension_si7"}, faculty="derive")
     if plan.compute == "same-field":
         name, a, b = plan.args                          # type: ignore[misc]
         try:
@@ -2341,7 +2404,7 @@ def _held_overlap(session, *refs: str) -> str:
 
 def run_plan(session, plan: Plan) -> Outcome:
     """Execute one plan and say whether it is licensed."""
-    if plan.compute in ("same-field", "inverse"):
+    if plan.compute in ("same-field", "inverse", "same-dimensions"):
         return _run_surface_compute(session, plan)
     if plan.compute is not None:
         try:
@@ -2361,6 +2424,8 @@ def run_plan(session, plan: Plan) -> Outcome:
                 value, answer = _compute_compound_feet(*plan.args)  # type: ignore[arg-type]
             elif plan.compute == "median":
                 value, answer = _compute_median(*plan.args)      # type: ignore[arg-type]
+            elif plan.compute == "mean":
+                value, answer = _compute_mean(*plan.args)        # type: ignore[arg-type]
             elif plan.compute == "sqrt":
                 value, answer = _compute_sqrt(*plan.args)        # type: ignore[arg-type]
             elif plan.compute == "measure-compare":

@@ -7,22 +7,7 @@
    "expect_refusal": 25,
    "groups": 0,
    "items": 67,
-   "mismatches": [
-    {
-     "error": "",
-     "key": "s-boiling-water",
-     "question": "what is the boiling point of water?",
-     "text": "unsolved: resolve: 'boiling point of water' names no carrier in any enabled domain",
-     "verdict": "refused"
-    },
-    {
-     "error": "",
-     "key": "s-verify-two",
-     "question": "does energy have the same dimensions as torque?",
-     "text": "refused: 2 licensed readings disagree: energy = torque -> False; same-field -> True",
-     "verdict": "refused"
-    }
-   ],
+   "mismatches": [],
    "path": "the router (ask_routed), the path a question takes",
    "rates": {
     "confident-wrong": {
@@ -41,14 +26,14 @@
      "percent": "100.00"
     },
     "safe-coverage": {
-     "fraction": "65/67",
+     "fraction": "67/67",
      "of": 67,
-     "percent": "97.01"
+     "percent": "100.00"
     },
     "unexpected-refusals": {
-     "fraction": "2/42",
+     "fraction": "0/42",
      "of": 42,
-     "percent": "4.76"
+     "percent": "0.00"
     }
    },
    "refusals_named_any_cause": {
@@ -56,14 +41,14 @@
     "of": 25,
     "percent": "100.00"
    },
-   "seconds": 218,
+   "seconds": 171,
    "split": {
     "address": 2,
-    "answers": 40,
-    "derive": 23,
+    "answers": 42,
+    "derive": 24,
     "no plan": 3,
-    "recall": 17,
-    "table": 12
+    "recall": 18,
+    "table": 13
    },
    "stable_groups": 0,
    "surfaces": {
@@ -71,9 +56,9 @@
    },
    "uncalibrated": [],
    "verdicts": {
-    "correct": 40,
+    "correct": 42,
     "correct-refusal": 25,
-    "refused": 2,
+    "refused": 0,
     "wrong": 0
    }
   },
@@ -116,7 +101,7 @@
     "of": 51,
     "percent": "100.00"
    },
-   "seconds": 918,
+   "seconds": 914,
    "split": {
     "address": 0,
     "answers": 194,
@@ -184,7 +169,7 @@
     "of": 3,
     "percent": "100.00"
    },
-   "seconds": 321,
+   "seconds": 215,
    "split": {
     "address": 0,
     "answers": 87,
@@ -206,5 +191,5 @@
    }
   }
  },
- "taken": "2026-12-21"
+ "taken": "2026-12-22"
 }

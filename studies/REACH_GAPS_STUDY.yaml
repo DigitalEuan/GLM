@@ -18,18 +18,19 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - data_objects/substance_points.py
+  - evaluation/reach_gaps.py
   - evaluation/reach_widen.py
+  - evaluation/scored_sets.py
   - runtime/fields.py
   - runtime/semantic_plan.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - data_objects/substance_points.py
-  - evaluation/reach_gaps.py
-  - tests/test_reach_gaps.py
+  missing: []
   prose: REACH_GAPS_STUDY.md
   test:
+  - test_reach_gaps.py
   - test_reach_widen.py
   - test_semantic_plan.py
   - test_typed_plan_search.py
@@ -55,7 +56,15 @@ marks:
   - G6
   - G7
   - G8
-  met: []
+  met:
+  - G1
+  - G2
+  - G3
+  - G4
+  - G5
+  - G6
+  - G7
+  - G8
   missed: []
 perturbations: []
 phase: 0

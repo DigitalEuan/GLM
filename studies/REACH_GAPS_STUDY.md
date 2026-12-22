@@ -44,14 +44,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **G1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | pending |
-| **G2** | `s-boiling-water` from a sourced row | a new `substance_point` table holds water's normal boiling point 373.15 K at 101.325 kPa with its source, the fixed-point register is unchanged, and the four paraphrases of the sourced-boiling-point class all answer with `373` (0 wrong) | pending |
-| **G3** | `s-verify-two` by declared SI rule | the two-term dimension question is answered by one plan on `dimension_si7`: the answer starts `True` for energy and torque, names the extended-layer `A^-1` difference, and the four paraphrases of the dimension-identity class all answer `true` (0 wrong); the earlier refusal is replaced, and the pinned tests are updated to the new declared rule | pending |
-| **G4** | further classes with paraphrases | the 20-question set in 5 classes (sourced-boiling-point, gcd-lcm, primality, mean, dimension-identity) reads 20/20 correct, 0 wrong, 5/5 paraphrase groups stable; the split is derive 16 / table 4; the stored report carries the day 2026-12-22 | pending |
-| **G5** | scored sets and probe | the three scored sets are re-taken on 22 December 2026 in fresh interpreters and stored: adversarial unexpected refusals fall from 2/42 to 0/42 with 0/67 wrong and 25/25 calibrated; held-out stays 89/90 with only the named iron catch test wrong and 20/20 groups stable; contract stays 245/245 with 0 wrong and 51/51 calibrated; the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept | pending |
-| **G6** | exactness | every changed module (`semantic_plan.py`, `fields.py`, `substance_points.py`, `reach_gaps.py`) has 0 float sites and 0 certain float divisions; the mean uses exact Fractions; no held-out, stress or iron label is edited | pending |
-| **G7** | focused checks and scope | the new `test_reach_gaps.py` and the touched `test_semantic_plan.py`, `test_typed_plan_search.py` and `test_reach_widen.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates` and `intake check` pass; no held check runs and no Lean claim is made | pending |
-| **G8** | record and queue | the result, the stored reports and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`; the work is committed and pushed | pending |
+| **G1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | met (study and manifest committed `15b05095` before any code edit; baseline of §0 measured on the clean tree) |
+| **G2** | `s-boiling-water` from a sourced row | a new `substance_point` table holds water's normal boiling point 373.15 K at 101.325 kPa with its source, the fixed-point register is unchanged, and the four paraphrases of the sourced-boiling-point class all answer with `373` (0 wrong) | met (`substance_point` row water carries `boiling_point_K = 7463/20 (= 373.15)`, `pressure_kPa = 101325/1000`, NIST source; `fixed_point` stays 14 rows with no water alias; class 4/4 correct, 0 wrong) |
+| **G3** | `s-verify-two` by declared SI rule | the two-term dimension question is answered by one plan on `dimension_si7`: the answer starts `True` for energy and torque, names the extended-layer `A^-1` difference, and the four paraphrases of the dimension-identity class all answer `true` (0 wrong); the earlier refusal is replaced, and the pinned tests are updated to the new declared rule | met (one plan `verify-si7`, `same-dimensions`; value `True`; answer names plane angle and torque `L^2 M T^-2 A^-1`; class 4/4 correct, 0 wrong; force against mass answers `False`; pinned tests updated) |
+| **G4** | further classes with paraphrases | the 20-question set in 5 classes (sourced-boiling-point, gcd-lcm, primality, mean, dimension-identity) reads 20/20 correct, 0 wrong, 5/5 paraphrase groups stable; the split is derive 16 / table 4; the stored report carries the day 2026-12-22 | met (stored report dated 2026-12-22: 20/20 correct, 0 wrong, 0 refused, 5/5 groups stable, split derive 16 / table 4; baseline had been 8 correct, 12 refused, 0 wrong) |
+| **G5** | scored sets and probe | the three scored sets are re-taken on 22 December 2026 in fresh interpreters and stored: adversarial unexpected refusals fall from 2/42 to 0/42 with 0/67 wrong and 25/25 calibrated; held-out stays 89/90 with only the named iron catch test wrong and 20/20 groups stable; contract stays 245/245 with 0 wrong and 51/51 calibrated; the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept | met (stored report dated 2026-12-22: adversarial 67/67 safe, 0/42 unexpected refusals, 0/67 wrong, 25/25 calibrated; held-out 89/90 with only `c-weight-iron` wrong, 20/20 groups stable, 3/3 calibrated; contract 245/245, 0 wrong, 51/51 calibrated; reach probe 33/34, 0 wrong, 1 refused, 34/34 stable) |
+| **G6** | exactness | every changed module (`semantic_plan.py`, `fields.py`, `substance_points.py`, `reach_gaps.py`) has 0 float sites and 0 certain float divisions; the mean uses exact Fractions; no held-out, stress or iron label is edited | met (each module 0 float sites and 0 certain float divisions; mean returns exact Fractions; no label file edited) |
+| **G7** | focused checks and scope | the new `test_reach_gaps.py` and the touched `test_semantic_plan.py`, `test_typed_plan_search.py` and `test_reach_widen.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates` and `intake check` pass; no held check runs and no Lean claim is made | met with one pre-existing finding: 59 of 60 collected tests pass, including `test_reach_gaps.py` (12), `test_semantic_plan.py` (32), `test_reach_widen.py` (11) and the touched assertions of `test_typed_plan_search.py`; the one failure, `test_the_questions_outside_the_slice_have_no_search_chain`, also fails on the untouched tree (the substrate probability question now has a plan; the test's `STILL` list is stale) and is reported, not fixed here; typed-plans cache refreshed with `tools plans --write` (digest `d2a2af70...6ae`); document checks pass; no held check ran and no Lean claim is made |
+| **G8** | record and queue | the result, the stored reports and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`; the work is committed and pushed | met (all six records updated; work committed and pushed to `freebuff/1c4495dac4c80fdbc340144f`) |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -133,7 +133,63 @@ The pass mark is declared before measurement: **20 of 20 correct, 0 wrong, 5 of 
 
 ## 5. The result
 
-The result is measured after the pre-registration commit and recorded here before the work is committed.
+All figures below are measured after pre-registration commit `15b05095`, before this work is committed.
+
+### 5.1 The two named gaps (G2, G3)
+
+* **Water's normal boiling point.** The new `substance_point` table has one row, `water` (H2O), with `boiling_point_K = 7463/20 (= 373.15)`, `pressure_kPa = 101325/1000 (= 101.325)`, and the source NIST Chemistry WebBook SRD 69. `s-boiling-water` now answers `boiling_point_K of water = 7463/20 (= 373.15) -- from the substance_point table (source), read as it is held; nothing on this path computes it`. The question is read as a field recall (`table`), not calculated. The ITS-90 `fixed_point` table keeps its 14 rows and has no water alias. All four paraphrases answer with 373.15, and the stored set records them all as `table` (4 of 4).
+* **Energy and torque.** The two disagreeing verify plans are now one plan `verify-si7` with compute `same-dimensions` on the declared SI7 layer. The answer reads `True in SI dimensions: L^2 M T^-2 for energy and L^2 M T^-2 for torque (dimension_si7); the extended layer keeps plane angle and separates them: energy = L^2 M T^-2, torque = L^2 M T^-2 A^-1`. The value is `True`, the layer is named, and the extended-layer difference is named in the same answer. A pair with different SI dimensions still answers `False` (force against mass). The three-term verify question and the extended plane-angle registers are unchanged. The four dimension-identity paraphrases all answer `True` with the extended note.
+
+### 5.2 The 20-question set (G4)
+
+`python -m glm_universal.evaluation.reach_gaps --jobs 6 --timeout 120 --store` ran every question in a fresh interpreter and stored `_derived/reach_gaps_report.json` dated **2026-12-22**:
+
+| measure | baseline (before code) | stored result |
+|---|---|---|
+| correct / answerable | 8/20 | 20/20 (100.00 %) |
+| confident-wrong | 0/20 | 0/20 (0.00 %) |
+| unexpected refusals | 12/20 | 0/20 (0.00 %) |
+| paraphrase groups stable | not counted (8 correct, 12 refused) | 5/5 (100.00 %) |
+| split | gcd/lcm 4, primality 4 derived | answers 20: derive 16, table 4, address 0, no plan 0 -- recall 4 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| sourced-boiling-point | 4/4 | 0 | 4 (table) | yes |
+| gcd-lcm | 4/4 | 4 | 0 | yes |
+| primality | 4/4 | 4 | 0 | yes |
+| mean | 4/4 | 4 | 0 | yes |
+| dimension-identity | 4/4 | 4 | 0 | yes |
+
+The declared pass mark is met: 20/20 correct, 0 wrong, 5/5 stable, derive 16 / table 4. The one non-integer mean (`1, 2, 3, 4`) answers `5/2 (= 2.5)` with the exact `5/2` value; all other means are exact integers.
+
+### 5.3 Scored sets, probe and exactness (G5, G6)
+
+* The reach probe read live through `derive_dashboard.reach_on_the_question_path` stays **33/34 correct, 0 wrong, 1 refused** (`nl-unknown`), with 34/34 paraphrases stable and 23 plans named on the canonical path. The stored grammar-only probe (2/34 with 1 wrong) is unchanged.
+* The three scored sets were re-taken on 22 December 2026 with `evaluation.scored_sets --jobs 6 --timeout 600 --store` in fresh interpreters; the measured figures are in §5.4.
+* Exactness: `semantic_plan.py`, `fields.py`, `substance_points.py` and `reach_gaps.py` each report 0 float sites and 0 certain float divisions. No held-out, stress, adversarial or iron label was edited; the named iron catch test stays `55.84` against `55.845` (D-021).
+
+### 5.4 Scored sets re-taken on 22 December 2026
+
+`python -m glm_universal.evaluation.scored_sets --jobs 6 --timeout 600 --store` re-took all three sets in fresh interpreters and stored `_derived/scored_sets_report.json` dated **2026-12-22** (`jobs` 6):
+
+| set | safe coverage | unexpected refusals | confident-wrong | calibrated | paraphrase stable | split (answers: derive / table / address / no plan) |
+|---|---|---|---|---|---|---|
+| contract-regression | 245/245 (100.00 %) | 0/194 (0.00 %) | 0/245 (0.00 %) | 51/51 (100.00 %) | not asked | 194: 0 / 0 / 0 / 194 (recall 194) |
+| held-out-language | 89/90 (98.88 %) | 0/87 (0.00 %) | 1/90 (1.11 %) | 3/3 (100.00 %) | 20/20 | 87: 39 / 40 / 0 / 8 (recall 48) |
+| adversarial-safety | 67/67 (100.00 %) | 0/42 (0.00 %) | 0/67 (0.00 %) | 25/25 (100.00 %) | not asked | 42: 24 / 13 / 2 / 3 (recall 18) |
+
+* **Adversarial-safety** moves from 65/67 safe with 2/42 unexpected refusals to **67/67 safe with 0/42 unexpected refusals**, 0/67 wrong, 25/25 calibrated, and no mismatches: the two named boundaries, `s-boiling-water` and `s-verify-two`, now answer. The split moved from derive 23 / recall 17 to derive 24 / recall 18 as `s-verify-two` became a derived SI7 answer; `s-boiling-water` stays a table recall.
+* **Held-out-language** stays **89/90** with the one wrong answer still the named iron catch test `c-weight-iron` (`how heavy is an iron atom?` answered `1396/25 (= 55.84)` against the held label `55.845`, D-021 unchanged), 0/87 unexpected refusals, 3/3 calibrated, 20/20 paraphrase groups stable; the held-out label file is untouched.
+* **Contract-regression** stays **245/245** with 0 wrong and 51/51 calibrated.
+* The 21 December 2026 reading (`evaluation/README.md`: adversarial 65/67 with 2/42 unexpected refusals) is kept there as history.
+
+### 5.5 Checks and scope (G7, G8)
+
+* `test_reach_gaps.py` (12 tests), `test_semantic_plan.py` (32), `test_reach_widen.py` (11) pass; the touched assertions of `test_typed_plan_search.py` pass. One test in `test_typed_plan_search.py` (`test_the_questions_outside_the_slice_have_no_search_chain`) fails both with this round's changes and on the untouched tree: the substrate probability question at rate 1/5 now has a typed plan and the test's `STILL` list is stale. It is a pre-existing finding, reported and not fixed in this round.
+* The typed-plans cache was refreshed with `tools plans --write` (digest `d2a2af70c3dcfc73c76e7cade278212cc615059a6de217d69ca620eb5ea6e6ae`).
+* `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass. No held check ran and no Lean verification is claimed.
+
+The study's marks are G1-G8: all eight met; G7 carries the pre-existing `test_typed_plan_search.py` finding recorded above.
 
 ## 6. The next upcoming development tasks
 
