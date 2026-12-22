@@ -1,0 +1,100 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 22 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: To be measured under marks N1–N8.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/blockers.py
+  - reasoning/derive_rule.py
+  - runtime/semantic_plan.py
+  lean:
+  - HypothesisEngine
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DERIVED_COUNT_SEVEN_STUDY.md
+  test:
+  - test_derive_dashboard.py
+  - test_derive_rule.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DERIVED_COUNT_SEVEN_STUDY
+junctions: []
+last_altered: 22 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - N1
+  - N2
+  - N3
+  - N4
+  - N5
+  - N6
+  - N7
+  - N8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the round ledger's derived count grow further without weakening the rule — by declaring
+  two new records for the two derivation census engines the ledger still omits (wheel derivability and
+  the hypothesis engine) — with every value re-derived in a fresh interpreter, no existing row reclassified,
+  and reach unchanged?
+recomputed_by: '`glm_universal.reasoning.blockers.faculty_ledger`'
+related:
+- DERIVED_COUNT_FIVE_STUDY
+- DERIVED_COUNT_FOUR_STUDY
+- DERIVED_COUNT_SIX_STUDY
+- DERIVED_COUNT_STUDY
+- DERIVED_COUNT_THREE_STUDY
+- DERIVED_COUNT_TWO_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-why-these-two-rows-and-why-honesty-allows-them
+  heading: 1. Why these two rows, and why honesty allows them
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-exact-protocol
+  heading: 4. Exact protocol
+- anchor: 5-controls-and-refusals
+  heading: 5. Controls and refusals
+- anchor: 6-files
+  heading: 6. Files
+- anchor: 7-the-result
+  heading: 7. The result
+- anchor: 8-the-next-upcoming-development-tasks
+  heading: 8. The next upcoming development tasks
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Growing the derived count honestly, part 7: the two derivation census engines the ledger still
+  omits'
+verdict: To be measured under marks N1–N8.
+wobble_deps: []
