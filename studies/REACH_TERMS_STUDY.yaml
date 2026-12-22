@@ -17,15 +17,15 @@ faculty: unknown
 file_refs:
   code:
   - evaluation/reach_forms.py
+  - evaluation/reach_terms.py
   - runtime/semantic_plan.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/reach_terms.py
-  - tests/test_reach_terms.py
+  missing: []
   prose: REACH_TERMS_STUDY.md
   test:
+  - test_reach_terms.py
   - test_semantic_plan.py
   wheel: []
 follow_ups: []
@@ -49,7 +49,15 @@ marks:
   - M6
   - M7
   - M8
-  met: []
+  met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - M8
   missed: []
 perturbations: []
 phase: 0

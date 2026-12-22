@@ -1,0 +1,249 @@
+{
+ "answerable": 12,
+ "classes": {
+  "halflife-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 0,
+   "faculty": {
+    "address": 0,
+    "derive": 0,
+    "no plan": 0,
+    "table": 4
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 4,
+   "rows": [
+    {
+     "faculty": "table",
+     "key": "h-1",
+     "plan": "widen",
+     "question": "half-life of C-14",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "h-2",
+     "plan": "widen",
+     "question": "half life of carbon-14",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "h-3",
+     "plan": "widen",
+     "question": "half-life of 14C",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "h-4",
+     "plan": "widen",
+     "question": "half-life of carbon 14",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "median-mean-call": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "m-1",
+     "plan": "widen",
+     "question": "median(2, 4, 6)",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "median of 2, 4, 6 = 4 -- exact from the sorted values 2, 4, 6: the middle value",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "m-2",
+     "plan": "widen",
+     "question": "what is median(2, 4, 6)?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "median of 2, 4, 6 = 4 -- exact from the sorted values 2, 4, 6: the middle value",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "m-3",
+     "plan": "widen",
+     "question": "mean(2, 4, 8)",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "mean of 2, 4, 8 = 14/3 (= 14/3 (= 4.6667 rounded to 4 places)) -- exact: the sum 14 divided by the count 3",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "m-4",
+     "plan": "widen",
+     "question": "average(3, 5, 7)",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "mean of 3, 5, 7 = 5 -- exact: the sum 15 divided by the count 3",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "temperature-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "t-1",
+     "plan": "widen",
+     "question": "change 100 C to F",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "100 degrees Celsius = 212 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "t-2",
+     "plan": "widen",
+     "question": "turn 0 C into F",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "0 degrees Celsius = 32 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "t-3",
+     "plan": "widen",
+     "question": "write 20 C as F",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "20 degrees Celsius = 68 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "t-4",
+     "plan": "widen",
+     "question": "100 C to F",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "100 degrees Celsius = 212 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 0,
+ "fresh": false,
+ "groups": 3,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 12,
+  "groups_stable_of": 3,
+  "of": 12,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 12,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "3/3",
+   "of": 3,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "0/0",
+   "of": 0,
+   "percent": "0.00"
+  },
+  "safe-coverage": {
+   "fraction": "12/12",
+   "of": 12,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 12,
+  "derive": 8,
+  "no plan": 0,
+  "recall": 4,
+  "table": 4
+ },
+ "stable_groups": 3,
+ "taken": "2026-12-22",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 12,
+  "correct-refusal": 0,
+  "refused": 0,
+  "wrong": 0
+ }
+}

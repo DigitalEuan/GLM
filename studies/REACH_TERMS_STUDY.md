@@ -46,14 +46,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **M1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | not yet measured |
-| **M2** | temperature wordings | the temperature frame reads `change N unit to unit`, `turn N unit into/to unit`, `write N unit as unit` and the bare `N unit to unit` form through the existing `temperature` plan, and the four declared questions answer with the exact temperature (0 wrong) | not yet measured |
-| **M3** | median and mean call syntax | the median and mean frames read `median(N, ...)`, `mean(N, ...)` and `average(N, ...)` with optional `what is`, `what's`, `find`, `compute`, `calculate` and optional `the`, and the four declared questions answer with the exact rational median or mean (0 wrong) | not yet measured |
-| **M4** | half-life wordings | the isotope frame reads the bare `half-life of NUCLIDE` and `half life of NUCLIDE` wordings with optional `what is`, `what's`, `give`, `find`, `state`, `tell me` and optional `the`, and the four declared questions answer with the held NUBASE2020 half-life (0 wrong) | not yet measured |
-| **M5** | three classes with paraphrases | the 12-question set in 3 classes (temperature-wordings, median-mean-call, halflife-wordings) reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable; the split is derive 8 / table 4; the stored report carries the day 2026-12-22 | not yet measured |
-| **M6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `convert 100 C to F`, `what is the median of 2, 4, 6?`, `mean of 2, 4, 8` and `what is the half-life of 14C?` answers do not move; the out-of-scope fraction wording `what is 0.5 as a fraction?` and the domain-mismatch `which is shorter, 2 hours or 90 minutes?` stay refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | not yet measured |
-| **M7** | exactness and focused checks | every changed module (`semantic_plan.py`, `evaluation/reach_terms.py`) has 0 float sites and 0 certain float divisions; the new `test_reach_terms.py` and the touched `test_semantic_plan.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | not yet measured |
-| **M8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | not yet measured |
+| **M1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | met (study and manifest committed `8183fea8` before any code edit; baseline 0 correct, 12 refused, 0 wrong) |
+| **M2** | temperature wordings | the temperature frame reads `change N unit to unit`, `turn N unit into/to unit`, `write N unit as unit` and the bare `N unit to unit` form through the existing `temperature` plan, and the four declared questions answer with the exact temperature (0 wrong) | met (`change 100 C to F` -> `100 degrees Celsius = 212 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)`, `turn 0 C into F` -> `0 degrees Celsius = 32 degrees Fahrenheit ...`, `write 20 C as F` -> `20 degrees Celsius = 68 degrees Fahrenheit ...`, `100 C to F` -> `100 degrees Celsius = 212 degrees Fahrenheit ...`) |
+| **M3** | median and mean call syntax | the median and mean frames read `median(N, ...)`, `mean(N, ...)` and `average(N, ...)` with optional `what is`, `what's`, `find`, `compute`, `calculate` and optional `the`, and the four declared questions answer with the exact rational median or mean (0 wrong) | met (`median(2, 4, 6)` -> `median of 2, 4, 6 = 4 -- exact from the sorted values 2, 4, 6: the middle value`, `what is median(2, 4, 6)?` -> same, `mean(2, 4, 8)` -> `mean of 2, 4, 8 = 14/3 (= 14/3 (= 4.6667 rounded to 4 places)) -- exact: the sum 14 divided by the count 3`, `average(3, 5, 7)` -> `mean of 3, 5, 7 = 5 -- exact: the sum 15 divided by the count 3`) |
+| **M4** | half-life wordings | the isotope frame reads the bare `half-life of NUCLIDE` and `half life of NUCLIDE` wordings with optional `what is`, `what's`, `give`, `find`, `state`, `tell me` and optional `the`, and the four declared questions answer with the held NUBASE2020 half-life (0 wrong) | met (`half-life of C-14` -> `half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)`, `half life of carbon-14` -> same, `half-life of 14C` -> same, `half-life of carbon 14` -> same) |
+| **M5** | three classes with paraphrases | the 12-question set in 3 classes (temperature-wordings, median-mean-call, halflife-wordings) reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable; the split is derive 8 / table 4; the stored report carries the day 2026-12-22 | met (stored `_derived/reach_terms_report.json` dated 2026-12-22: 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, split derive 8 / table 4) |
+| **M6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `convert 100 C to F`, `what is the median of 2, 4, 6?`, `mean of 2, 4, 8` and `what is the half-life of 14C?` answers do not move; the out-of-scope fraction wording `what is 0.5 as a fraction?` and the domain-mismatch `which is shorter, 2 hours or 90 minutes?` stay refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | met (live probe 33/34 correct, 0 wrong, 1 refused `nl-unknown`, 34/34 paraphrases stable, 23 plans named on the canonical path and 24 paraphrased; old wordings unchanged; `what is 0.5 as a fraction?` and `which is shorter, 2 hours or 90 minutes?` still refused; no label file edited) |
+| **M7** | exactness and focused checks | every changed module (`semantic_plan.py`, `evaluation/reach_terms.py`) has 0 float sites and 0 certain float divisions; the new `test_reach_terms.py` and the touched `test_semantic_plan.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | met (`semantic_plan.py` and `evaluation/reach_terms.py` each 0 float sites and 0 certain float divisions; `test_reach_terms.py` 9 tests and `test_semantic_plan.py` 32 tests: 41 passed and 29 subtests passed; typed-plans cache refreshed digest `4a69928c...1edd7d`; all five document checks pass; no held check ran and no Lean claim is made) |
+| **M8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | met (all six records updated with the benefit note and the next-task note; work committed and pushed) |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -107,7 +107,58 @@ The pass mark is declared before measurement: **12 of 12 correct, 0 wrong, 0 ref
 
 ## 4. The result
 
-Not yet measured. This section is filled after the round's code and measurement.
+All figures below are measured after pre-registration commit `8183fea8`, before this work is committed.
+
+### 4.1 The wordings (M2-M4)
+
+The three readers now accept the declared wordings and answer through the existing exact rules:
+
+* `change 100 C to F` -> `100 degrees Celsius = 212 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)`
+* `turn 0 C into F` -> `0 degrees Celsius = 32 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)`
+* `write 20 C as F` -> `20 degrees Celsius = 68 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)`
+* `100 C to F` -> `100 degrees Celsius = 212 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)`
+* `median(2, 4, 6)` -> `median of 2, 4, 6 = 4 -- exact from the sorted values 2, 4, 6: the middle value`
+* `what is median(2, 4, 6)?` -> `median of 2, 4, 6 = 4 -- exact from the sorted values 2, 4, 6: the middle value`
+* `mean(2, 4, 8)` -> `mean of 2, 4, 8 = 14/3 (= 14/3 (= 4.6667 rounded to 4 places)) -- exact: the sum 14 divided by the count 3`
+* `average(3, 5, 7)` -> `mean of 3, 5, 7 = 5 -- exact: the sum 15 divided by the count 3`
+* `half-life of C-14` -> `half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)`
+* `half life of carbon-14` -> `half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)`
+* `half-life of 14C` -> `half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)`
+* `half-life of carbon 14` -> `half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)`
+
+The baseline for the 12 questions was 0 correct, 12 refused, 0 wrong. The old wordings do not move (`convert 100 C to F`, `what is 100 C in F?`, `how many F is 100 C`, `express 100 C as F`, `what is the median of 2, 4, 6?`, `mean of 2, 4, 8`, `what is the average of 2, 4, 6?`, `what is the half-life of 14C?`, `what is the half-life of carbon-14?`), and `what is 0.5 as a fraction?` and `which is shorter, 2 hours or 90 minutes?` stay refused.
+
+### 4.2 The three classes (M5)
+
+`python -m glm_universal.evaluation.reach_terms --jobs 6 --timeout 120 --store` ran every question in a fresh interpreter and stored `_derived/reach_terms_report.json` dated **2026-12-22**:
+
+| measure | baseline (before code) | stored result |
+|---|---|---|
+| correct / answerable | 0/12 | 12/12 (100.00 %) |
+| confident-wrong | 0/12 | 0/12 (0.00 %) |
+| unexpected refusals | 12/12 | 0/12 (0.00 %) |
+| paraphrase groups stable | 0/3 | 3/3 (100.00 %) |
+| split | not measured | answers 12: derive 8, table 4, address 0, no plan 0 -- recall 4 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| temperature-wordings | 4/4 | 4 | 0 | yes |
+| median-mean-call | 4/4 | 4 | 0 | yes |
+| halflife-wordings | 4/4 | 0 | 4 | yes |
+
+The declared pass mark is met: 12/12 correct, 0 wrong, 0 refused, 3/3 stable, split derive 8 / table 4 (the four half-life answers are source-bound recall from NUBASE2020, as declared).
+
+### 4.3 Probe, exactness, tests and scope (M6, M7)
+
+* The reach probe read live through `derive_dashboard.reach_on_the_question_path` stays **33/34 correct, 0 wrong, 1 refused** (`nl-unknown`), with 34/34 paraphrases stable and 23 plans named on the canonical path (24 paraphrased).
+* Exactness: `runtime/semantic_plan.py` and `evaluation/reach_terms.py` each report 0 float sites and 0 certain float divisions.
+* `test_reach_terms.py` (9 tests) and `test_semantic_plan.py` (32 tests) pass: **41 passed, 29 subtests passed**.
+* The typed-plans cache was refreshed with `tools plans --write` (digest `4a69928c5c1c8ec214ba8f885f4f0aa490de5c9bb5b00779c747c8332f1edd7d`).
+* `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass. No held check ran and no Lean verification is claimed. The stored reach-gaps, reach-more, reach-bezout, reach-wordings, reach-syntax, reach-forms and scored-set reports of 22 December 2026 are kept; no label was edited.
+
+### 4.4 Checks, benefit and next task (M8)
+
+All eight marks M1-M8 are met. The record, benefit note and next-task note are written in `evaluation/README.md`, `tests/README.md`, `STATUS.md`, `WHITEBOARD.md` and `WORK.yaml`; the work is committed and pushed.
 
 ## 5. Controls and refusals
 

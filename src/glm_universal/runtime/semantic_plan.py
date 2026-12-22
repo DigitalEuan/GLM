@@ -2087,6 +2087,22 @@ def frame_temperature(t: str, g: Grounder) -> List[Plan]:
                 if m:
                     amount = parse_number(m.group(1))
                     src, dst = m.group(2), m.group(3)
+                else:
+                    m = re.fullmatch(
+                        rf"(?:change|turn) ({n}) {sc} (?:to|into) {sc}", t)
+                    if m:
+                        amount = parse_number(m.group(1))
+                        src, dst = m.group(2), m.group(3)
+                    else:
+                        m = re.fullmatch(rf"write ({n}) {sc} as {sc}", t)
+                        if m:
+                            amount = parse_number(m.group(1))
+                            src, dst = m.group(2), m.group(3)
+                        else:
+                            m = re.fullmatch(rf"({n}) {sc} to {sc}", t)
+                            if m:
+                                amount = parse_number(m.group(1))
+                                src, dst = m.group(2), m.group(3)
     if amount is None:
         return []
     src_key, dst_key = names[src.lower()], names[dst.lower()]
@@ -2162,9 +2178,14 @@ def frame_measure_compare(t: str, g: Grounder) -> List[Plan]:
 
 
 def frame_median(t: str, g: Grounder) -> List[Plan]:
+    numbers = rf"({_NUMBER}(?:(?:,| and|, and)\s*{_NUMBER})*)"
     m = re.fullmatch(
         rf"(?:what is |what's |find |compute |calculate )?(?:the )?median of "
-        rf"({_NUMBER}(?:(?:,| and|, and)\s*{_NUMBER})*)", t)
+        rf"{numbers}", t)
+    if not m:
+        m = re.fullmatch(
+            rf"(?:what is |what's |find |compute |calculate )?(?:the )?"
+            rf"median\s*\(\s*{numbers}\s*\)", t)
     if not m:
         return []
     words = re.findall(_NUMBER, m.group(1))
@@ -2179,10 +2200,15 @@ def frame_median(t: str, g: Grounder) -> List[Plan]:
 
 
 def frame_mean(t: str, g: Grounder) -> List[Plan]:
+    numbers = rf"({_NUMBER}(?:(?:,| and|, and)\s*{_NUMBER})*)"
     m = re.fullmatch(
         rf"(?:what is |what's |find |compute |calculate )?(?:the )?"
         rf"(?:mean|average) of "
-        rf"({_NUMBER}(?:(?:,| and|, and)\s*{_NUMBER})*)", t)
+        rf"{numbers}", t)
+    if not m:
+        m = re.fullmatch(
+            rf"(?:what is |what's |find |compute |calculate )?(?:the )?"
+            rf"(?:mean|average)\s*\(\s*{numbers}\s*\)", t)
     if not m:
         return []
     words = re.findall(_NUMBER, m.group(1))
@@ -2256,7 +2282,7 @@ def frame_isotope(t: str, g: Grounder) -> List[Plan]:
                       Slot("number", str(a), parsed[1], "mass-number")),
                      compute="isotope-mass", args=(z, a))]
     m = re.fullmatch(
-        r"(?:what is|what's|give|find|state|tell me)\s+(?:the\s+)?"
+        r"(?:(?:what is|what's|give|find|state|tell me)\s+)?(?:the\s+)?"
         rf"half[- ]life\s+of\s+{nuc}", t)
     if m:
         parsed = _nuclide_name(m.group(1))
