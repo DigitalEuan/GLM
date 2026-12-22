@@ -3,6 +3,14 @@ interpreter re-derives it.
 
 *Created 14 December 2026 (Phase 271, directive D24, step 2 of the review).*
 
+*Last altered 22 December 2026 (Phase 451, DERIVED_COUNT_TWELVE_STUDY: four more
+records from the derivation census engines -- the stepwise cross-wheel power at
+pressure 9, area 4 and velocity 3 (108 W), the radix-2 FFT of size 256 (1024
+butterflies), the W3 capacitor energy at capacitance 8 and voltage 3/4 (9/4 J),
+and the Rule 30 centre column's first 40 cells (share 23/40) -- held to the live
+engines' own outputs, with a planted Rule 30 share record one away refused; the
+rule reads 71 of 71.*
+
 *Last altered 22 December 2026 (Phase 450, DERIVED_COUNT_ELEVEN_STUDY: four more
 records from the derivation census engines -- the stepwise cross-wheel power at
 pressure 4, area 3 and velocity 7 (84 W), the radix-2 FFT of size 128 (448
@@ -147,12 +155,16 @@ def test_the_declared_derivations_are_re_derived():
         "stepwise-power-pressure-4-area-3-velocity-7",
         "fft-128-butterflies",
         "wheel-capacitor-energy-capacitance-6-voltage-two-thirds",
-        "rule30-centre-30-share-17-30"]
+        "rule30-centre-30-share-17-30",
+        "stepwise-power-pressure-9-area-4-velocity-3",
+        "fft-256-butterflies",
+        "wheel-capacitor-energy-capacitance-8-voltage-three-quarters",
+        "rule30-centre-40-share-23-40"]
     for item in checked:
         assert item.status == "derived", item.detail
         assert item.rederived == item.value
         assert item.counts
-    assert rule.count() == {"derived": 67, "of": 67}
+    assert rule.count() == {"derived": 71, "of": 71}
 
 
 def test_the_values_are_the_tree_s_own():
@@ -832,6 +844,32 @@ def test_the_further_census_records_are_the_engines_own_outputs():
     assert fig["prefix"].count("1") == 17
     assert values["rule30-centre-30-share-17-30"] == Fraction(17, 30)
 
+    answer = stepwise.answer(
+        GeometricSession(),
+        "given pressure = 9, area = 4 and velocity = 3, what is the power")
+    assert answer.answered and answer.verdict == "answered"
+    assert answer.value == "108"
+    assert [step.detail.get("wheel") for step in answer.chain.steps
+            if step.op == "axiom"] == ["W6", "W5"]
+    assert values["stepwise-power-pressure-9-area-4-velocity-3"] == Fraction(108)
+
+    fft = planner.ask_fft("derive decimation-in-frequency fft for N = 256")
+    assert fft["ok"]
+    assert fft["value"] == "8 stages, 1024 butterflies"
+    assert values["fft-256-butterflies"] == Fraction(1024)
+
+    assert spoke.evaluate({"capacitance": Fraction(8),
+                           "voltage": Fraction(3, 4)}) == (Fraction(9, 4), 1)
+    assert values[
+        "wheel-capacitor-energy-capacitance-8-voltage-three-quarters"] == Fraction(9, 4)
+
+    ok, text, fig = ht.rule30_text("centre 40")
+    assert ok, text
+    assert fig["cells"] == 40 and fig["black"] == 23
+    assert fig["share"] == "23/40"
+    assert fig["prefix"].count("1") == 23
+    assert values["rule30-centre-40-share-23-40"] == Fraction(23, 40)
+
 
 def test_a_rule30_share_record_one_away_is_refused():
     """The Rule 30 share record is refused when its value is 34/64."""
@@ -893,16 +931,31 @@ def test_a_rule30_24_share_record_one_away_is_refused():
     assert "disagrees" in got.detail
 
 
+def test_a_rule30_40_share_record_one_away_is_refused():
+    """The Rule 30 share record is refused when its value is 22/40."""
+    source = [row for row in rule.DECLARED
+              if row.id == "rule30-centre-40-share-23-40"][0]
+    near = rule.Derivation(
+        id="planted-rule30-40-share-one-away",
+        claim="one away from the Rule 30 share",
+        value=Fraction(22, 40), premises=source.premises,
+        produced_by="planted", rederive=source.rederive)
+    got = rule.verify(near)
+    assert got.status == "refused" and not got.counts
+    assert got.rederived == Fraction(23, 40)
+    assert "disagrees" in got.detail
+
+
 def test_the_report_names_every_record_and_its_verdict():
     text = rule.report()
-    assert text.startswith("DERIVE RULE (D24)  67 of 67")
+    assert text.startswith("DERIVE RULE (D24)  71 of 71")
     for row in rule.DECLARED:
         assert row.id in text
-    assert text.count("[derived]") == 67
+    assert text.count("[derived]") == 71
 
 
 def test_the_rule_s_own_checks_all_hold():
     got = rule.check()
     assert got["met"] == len(got["marks"]) == 4
     assert all(got["marks"].values())
-    assert got["count"] == {"derived": 67, "of": 67}
+    assert got["count"] == {"derived": 71, "of": 71}

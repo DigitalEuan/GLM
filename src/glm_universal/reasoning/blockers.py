@@ -50,7 +50,7 @@ assigns every measured result to exactly one of:
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
     recovered.  Two results reach this class by measurement (equation checking,
-    and the norm family's containment order), and seventy-three reach it by the
+    and the norm family's containment order), and seventy-seven reach it by the
     rule of :mod:`reasoning.derive_rule` and :mod:`reasoning.derive_tasks`: a
     registered record whose value a fresh interpreter works out again from the
     declared premises alone.
@@ -59,6 +59,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 22 December 2026 (Phase 451, DERIVED_COUNT_TWELVE_STUDY: the ledger gains four more rows from the derivation census engines -- another stepwise chain at pressure 9, area 4 and velocity 3 (108 W by W6 then W5), the typed planner's radix-2 FFT of size 256 (1024 butterflies), the W3 capacitor energy at capacitance 8 and voltage 3/4 (9/4 J), and the Rule 30 centre column's first 40 cells (23 black cells, share 23/40) -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
 *Last altered 22 December 2026 (Phase 450, DERIVED_COUNT_ELEVEN_STUDY: the ledger gains four more rows from the derivation census engines -- another stepwise chain at pressure 4, area 3 and velocity 7 (84 W by W6 then W5), the typed planner's radix-2 FFT of size 128 (448 butterflies), the W3 capacitor energy at capacitance 6 and voltage 2/3 (4/3 J), and the Rule 30 centre column's first 30 cells (17 black cells, share 17/30) -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
@@ -1411,6 +1413,42 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
                  "black cells in 30, and a fresh interpreter re-derives the "
                  "exact share 17/30 by simulating the declared rule alone "
                  "(record rule30-centre-30-share-17-30)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  Four more outputs from the derivation census engines
+        #  (Phase 451, DERIVED_COUNT_TWELVE_STUDY).  Each row is added only
+        #  after `derive_rule.verify` re-derived its value from the declared
+        #  premises alone in a fresh interpreter.
+        {"result": "the stepwise chain at pressure 9, area 4 and velocity 3 "
+                   "gives power 108 W (W6 then W5; stepwise chain planner)",
+         "class": "derived",
+         "why": ("W6 gives force = pressure * area = 36 and W5 gives power = "
+                 "force * velocity = 108; a fresh interpreter re-derives 108 "
+                 "from the three declared numbers alone (record "
+                 "stepwise-power-pressure-9-area-4-velocity-3)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the radix-2 FFT of size 256 has 1024 butterflies in 8 "
+                   "stages of 128 (typed planner)",
+         "class": "derived",
+         "why": ("the butterfly count is (N/2)*log2(N) = 128*8 = 1024 for "
+                 "size 256, and a fresh interpreter re-derives 1024 from the "
+                 "declared size alone (record fft-256-butterflies)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the W3 capacitor at capacitance 8 and voltage 3/4 has "
+                   "energy 9/4 J (wheel derivability)",
+         "class": "derived",
+         "why": ("the W3 electrostatics wheel derives energy = 1/2 * "
+                 "capacitance * voltage^2, and at capacitance 8 and voltage "
+                 "3/4 the exact evaluation is 9/4 J; a fresh interpreter "
+                 "re-derives 9/4 from the declared numbers alone (record "
+                 "wheel-capacitor-energy-capacitance-8-voltage-three-quarters)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the first 40 cells of Rule 30's centre column have 23 "
+                   "black cells, share 23/40 (hypothesis engine)",
+         "class": "derived",
+         "why": ("the Rule 30 centre computation from one black cell gives 23 "
+                 "black cells in 40, and a fresh interpreter re-derives the "
+                 "exact share 23/40 by simulating the declared rule alone "
+                 "(record rule30-centre-40-share-23-40)"),
          "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 
