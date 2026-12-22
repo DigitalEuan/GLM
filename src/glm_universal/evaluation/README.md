@@ -15,6 +15,8 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 22 December 2026 (Phase 459, `BEZOUT_REACH_STUDY`): `reach_bezout.py` adds three Bezout question classes and their 12 questions (bezout-coefficients, bezout-identity, extended-euclidean), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_bezout_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 12 / table 0; the certificate frame now reads the wrapped Bezout wordings and the extended-Euclidean wording through the existing exact `bezout` engine.*
+
 *Last altered 22 December 2026 (Phase 457, `REACH_MORE_STUDY`): `reach_more.py` adds five more question classes and their 20 questions (dimension of a quantity, molecule molar mass, fraction arithmetic, linear equation, prime factorisation), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_more_report.json` is dated 22 December 2026 and reads 20/20 correct, 0 wrong, 0 refused, 5/5 paraphrase groups stable, derive 16 / table 4; the prime-factorisation frame now reads four more wordings through the existing exact certificate engine.*
 
 *Last altered 22 December 2026 (Phase 456, `REACH_GAPS_STUDY`): `reach_gaps.py` adds the five remaining reach classes and their 20 questions (sourced boiling point, gcd/lcm, primality, mean, dimension identity), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_gaps_report.json` is dated 22 December 2026 and reads 20/20 correct, 0 wrong, 5/5 paraphrase groups stable, derive 16 / table 4; the water boiling point is a sourced `substance_point` row (373.15 K at 101.325 kPa, NIST) and the two-term dimension question answers on the declared SI7 layer with the extended plane-angle difference named; the three scored sets are re-taken and stored on 22 December 2026.*
@@ -327,6 +329,32 @@ PYTHONPATH=src python3 -m glm_universal.evaluation.reach_more --jobs 6 --timeout
 
 The certificate frame now reads `what is the prime factorisation of N?`, `find the prime factors of N`, `write N as a product of its prime factors` and `give the prime factorisation of N` through the existing exact factorisation engine; the old `factorise 360` answer stays `360 = 2^3 * 3^2 * 5`.
 
+## The reach-bezout set (Phase 459, taken 22 December 2026)
+
+`reach_bezout.py` asks 12 declared questions in three classes of four differently worded questions each: bezout-coefficients, bezout-identity and extended-euclidean. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.evaluation.reach_bezout --jobs 6 --timeout 120 --store
+```
+
+`--store` writes `_derived/reach_bezout_report.json`. Before the code the set read 2 correct, 10 refused and 0 wrong. The stored report reads:
+
+| rate | reading |
+|---|---|
+| safe coverage | 12/12 (100.00%) |
+| unexpected refusals | 0/12 (0.00%) |
+| confident-wrong | 0/12 (0.00%) |
+| paraphrase stability | 3/3 groups (100.00%) |
+| derive vs recall | 12 answers: derive 12, table 0, address 0, no plan 0 -- recall 0 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| bezout-coefficients | 4/4 | 4 | 0 | yes |
+| bezout-identity | 4/4 | 4 | 0 | yes |
+| extended-euclidean | 4/4 | 4 | 0 | yes |
+
+The certificate frame now reads the wrapped `bezout coefficients` and `bezout identity` wordings and the `extended euclid(?:ean)? coefficients/identity` wordings through the existing exact `bezout` engine; the old `the bezout coefficients of 12 and 18` answer stays `gcd(12, 18) = 6 = 12*(-1) + 18*1`, and `the extended gcd of 12 and 18` stays `gcd(12, 18) = 6`.
+
 ## Files
 
 | file | what it holds |
@@ -337,6 +365,7 @@ The certificate frame now reads `what is the prime factorisation of N?`, `find t
 | `reach_widen.py` | the Task 3 widened reach set: seven new question classes and their 30 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_gaps.py` | the Phase 456 remaining reach set: five question classes and their 20 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_more.py` | the Phase 457 further reach set: five question classes and their 20 questions, five rates, per-class derive-vs-recall split, stored report and command line |
+| `reach_bezout.py` | the Phase 459 Bezout reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `__main__.py` | the command line above |
 
 The write-up of the current run — totals, per-kind accuracy, every failure, and

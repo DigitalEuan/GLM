@@ -1,5 +1,11 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 22 December 2026 (Phase 459, BEZOUT_REACH_STUDY: the
+``frame_certificate`` Bezout branch reads the question wrappers (what is,
+what are, find, give, state, write, express, show) and the
+``extended euclid(?:ean)? coefficients/identity`` wording through the same
+exact ``bezout`` certificate engine).*
+
 *Last altered 21 December 2026 (Phase 441, REACH_WIDEN_STUDY: the ``widen``
 frame adds seven new question classes -- temperature conversion, compound
 feet-and-inches, measured-quantity comparison, median, rational square root,
@@ -1462,8 +1468,16 @@ def frame_certificate(t: str, g: Grounder) -> List[Plan]:
         return [Plan("certificate", "compute",
                      (Slot("equation", eq, eq, "not-linear"),),
                      compute="not-linear", args=(eq,))]
-    m = re.fullmatch(rf"(?:the )?bezout (?:coefficients|identity) (?:of|for) "
-                     rf"({_NUMBER}) and ({_NUMBER})", t)
+    m = re.fullmatch(
+        rf"(?:what is |what's |what are |find |give |state |write |express |"
+        rf"show )?(?:the )?bezout (?:coefficients|identity) (?:of|for) "
+        rf"({_NUMBER}) and ({_NUMBER})", t)
+    if not m:
+        m = re.fullmatch(
+            rf"(?:what is |what's |what are |find |give |state |write |"
+            rf"express |show )?(?:the )?extended euclid(?:ean)? "
+            rf"(?:coefficients|identity) (?:of|for) "
+            rf"({_NUMBER}) and ({_NUMBER})", t)
     if m:
         a, b = parse_number(m.group(1)), parse_number(m.group(2))
         if a is None or b is None:

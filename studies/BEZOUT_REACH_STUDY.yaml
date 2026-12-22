@@ -17,16 +17,16 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - evaluation/reach_bezout.py
   - evaluation/reach_more.py
   - runtime/semantic_plan.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/reach_bezout.py
-  - tests/test_reach_bezout.py
+  missing: []
   prose: BEZOUT_REACH_STUDY.md
   test:
+  - test_reach_bezout.py
   - test_semantic_plan.py
   wheel: []
 follow_ups: []
@@ -50,7 +50,15 @@ marks:
   - L6
   - L7
   - L8
-  met: []
+  met:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  - L6
+  - L7
+  - L8
   missed: []
 perturbations: []
 phase: 0
@@ -85,13 +93,13 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'Bezout reach: coefficient, identity and extended-Euclidean wordings'
-verdict: The answer is yes, subject to the measurements in §4. The existing exact engine already computes
-  the Bezout coefficients of two integers and writes the answer with its certificate. It reads only the
-  bare `bezout coefficients/identity of|for a and b` forms. The round extends the frame to read the question
-  wrappers (what is, what are, find, give, state, write) and the extended-Euclidean coefficient and identity
-  wording, then measures 12 questions in three classes with paraphrases. The stored report of 22 December
-  2026 should read 12 of 12 correct, 0 wrong, 0 refused, 3 of 3 paraphrase groups stable, with the split
-  derive 12 / table 0 (baseline 2 correct, 10 refused, 0 wrong). The reach probe stays 33 of 34 with 0
-  wrong and 1 refused (34 of 34 paraphrases kept), the stored scored sets stay as taken on 22 December
-  2026, and the iron catch test, every label and the holds are untouched.
+verdict: 'The answer is yes: the existing exact engine answers Bezout coefficient and Bezout identity
+  questions for two numbers and states the answer with its certificate. It reads only the bare `bezout
+  coefficients/identity of|for a and b` forms. The round accepts the question wrapper (what is, what are,
+  find, give, state, write) and the extended-Euclidean coefficient and identity wording in the frame,
+  then runs 12 questions in three classes with paraphrases. The stored report of 22 December 2026 reads
+  12 of 12 correct, 0 wrong, 0 refused, 3 of 3 paraphrase groups stable, with the split derive 12 / table
+  0 (baseline 2 correct, 10 refused, 0 wrong). The reach probe stays 33 of 34 with 0 wrong and 1 refused
+  (34 of 34 paraphrases kept), the stored scored sets stay as taken on 22 December 2026, and the iron
+  catch test, every label and the holds are untouched.'
 wobble_deps: []

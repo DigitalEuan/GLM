@@ -1,0 +1,249 @@
+{
+ "answerable": 12,
+ "classes": {
+  "bezout-coefficients": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "bz-coef-1",
+     "plan": "certificate",
+     "question": "what are the bezout coefficients of 12 and 18?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(12, 18) = 6 = 12*(-1) + 18*1 -- certificate: the combination evaluates to 6, and 6 divides both 12 and 18, so it is the greatest common divisor",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "bz-coef-2",
+     "plan": "certificate",
+     "question": "find the bezout coefficients of 35 and 15",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(35, 15) = 5 = 35*1 + 15*(-2) -- certificate: the combination evaluates to 5, and 5 divides both 35 and 15, so it is the greatest common divisor",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "bz-coef-3",
+     "plan": "certificate",
+     "question": "give the bezout coefficients for 24 and 36",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(24, 36) = 12 = 24*(-1) + 36*1 -- certificate: the combination evaluates to 12, and 12 divides both 24 and 36, so it is the greatest common divisor",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "bz-coef-4",
+     "plan": "certificate",
+     "question": "bezout coefficients of 270 and 192",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(270, 192) = 6 = 270*5 + 192*(-7) -- certificate: the combination evaluates to 6, and 6 divides both 270 and 192, so it is the greatest common divisor",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "bezout-identity": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "bz-id-1",
+     "plan": "certificate",
+     "question": "what is the bezout identity of 7 and 0?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(7, 0) = 7 = 7*1 + 0*0 -- certificate: the combination evaluates to 7, and 7 divides both 7 and 0, so it is the greatest common divisor",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "bz-id-2",
+     "plan": "certificate",
+     "question": "state the bezout identity of 24 and 36",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(24, 36) = 12 = 24*(-1) + 36*1 -- certificate: the combination evaluates to 12, and 12 divides both 24 and 36, so it is the greatest common divisor",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "bz-id-3",
+     "plan": "certificate",
+     "question": "write the bezout identity of 12 and 18",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(12, 18) = 6 = 12*(-1) + 18*1 -- certificate: the combination evaluates to 6, and 6 divides both 12 and 18, so it is the greatest common divisor",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "bz-id-4",
+     "plan": "certificate",
+     "question": "the bezout identity of 35 and 15",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(35, 15) = 5 = 35*1 + 15*(-2) -- certificate: the combination evaluates to 5, and 5 divides both 35 and 15, so it is the greatest common divisor",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "extended-euclidean": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "bz-ext-1",
+     "plan": "certificate",
+     "question": "the extended euclidean coefficients of 12 and 18",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(12, 18) = 6 = 12*(-1) + 18*1 -- certificate: the combination evaluates to 6, and 6 divides both 12 and 18, so it is the greatest common divisor",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "bz-ext-2",
+     "plan": "certificate",
+     "question": "find the extended euclid coefficients of 35 and 15",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(35, 15) = 5 = 35*1 + 15*(-2) -- certificate: the combination evaluates to 5, and 5 divides both 35 and 15, so it is the greatest common divisor",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "bz-ext-3",
+     "plan": "certificate",
+     "question": "what are the extended euclidean coefficients of 24 and 36?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(24, 36) = 12 = 24*(-1) + 36*1 -- certificate: the combination evaluates to 12, and 12 divides both 24 and 36, so it is the greatest common divisor",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "bz-ext-4",
+     "plan": "certificate",
+     "question": "give the extended euclid identity of 270 and 192",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(270, 192) = 6 = 270*5 + 192*(-7) -- certificate: the combination evaluates to 6, and 6 divides both 270 and 192, so it is the greatest common divisor",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 0,
+ "fresh": false,
+ "groups": 3,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 12,
+  "groups_stable_of": 3,
+  "of": 12,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 12,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "3/3",
+   "of": 3,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "0/0",
+   "of": 0,
+   "percent": "0.00"
+  },
+  "safe-coverage": {
+   "fraction": "12/12",
+   "of": 12,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 12,
+  "derive": 12,
+  "no plan": 0,
+  "recall": 0,
+  "table": 0
+ },
+ "stable_groups": 3,
+ "taken": "2026-12-22",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 12,
+  "correct-refusal": 0,
+  "refused": 0,
+  "wrong": 0
+ }
+}
