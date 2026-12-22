@@ -2,7 +2,12 @@
 `derive`: a fresh interpreter re-derives it, and every claim matches.
 
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24). Last altered 21 December 2026 (Phase 439, DERIVED_COUNT_TWO_STUDY:
+directive D24). Last altered 21 December 2026 (Phase 442, DERIVED_COUNT_THREE_STUDY:
+three records for the live math answers the question path already returns -- 2 + 2 = 4,
+gcd(12, 18) = 6, and 91 is not prime because its least divisor is 7 (91 = 7 x 13) --
+each re-derived in a fresh interpreter from its declared premises alone).*
+
+*Last altered 21 December 2026 (Phase 439, DERIVED_COUNT_TWO_STUDY:
 four records for the symbolic school answers the question path already returns -- like
 terms at x = 1 (3), the sum of a quadratic's roots (5), a derivative at x = 1
 (15) and an indefinite integral at x = 1 with C = 0 (2) -- each re-derived in a
@@ -501,6 +506,52 @@ DECLARED: Tuple[Derivation, ...] = (
             "a1 = Fraction(p['a1'])\n"
             "x = Fraction(p['point'])\n"
             "value = a2 * x ** 3 / 3 + a1 * x ** 2 / 2")),
+    #  Three computed mathematics answers the question path already returns
+    #  with a `derive` plan (Phase 442, DERIVED_COUNT_THREE_STUDY).  Each
+    #  value is the live stack's own exact output or its exact proof witness,
+    #  worked out again in a fresh interpreter from the premises alone.
+    Derivation(
+        id="arithmetic-add-2-2",
+        claim="2 + 2 = 4 by exact integer addition",
+        value=Fraction(4),
+        premises={"a": "2", "b": "2"},
+        produced_by='GLM.py -q "what is 2 + 2?"',
+        rederive=_script(
+            "a = Fraction(p['a'])\n"
+            "b = Fraction(p['b'])\n"
+            "value = a + b")),
+    Derivation(
+        id="gcd-12-18",
+        claim="the greatest common divisor of 12 and 18 is 6 by Euclid's "
+              "algorithm",
+        value=Fraction(6),
+        premises={"a": "12", "b": "18"},
+        produced_by=('GLM.py -q "what is the greatest common divisor of 12 '
+                     'and 18?"'),
+        rederive=_script(
+            "a = int(p['a'])\n"
+            "b = int(p['b'])\n"
+            "while b:\n"
+            "    a, b = b, a % b\n"
+            "value = Fraction(a)")),
+    Derivation(
+        id="prime-91-factor-7",
+        claim=("91 is not prime: its least divisor greater than 1 is 7, and "
+               "91 = 7 * 13"),
+        value=Fraction(7),
+        premises={"n": "91"},
+        produced_by='GLM.py -q "is 91 prime?"',
+        rederive=_script(
+            "n = int(p['n'])\n"
+            "factor = None\n"
+            "for d in range(2, n):\n"
+            "    if n % d == 0:\n"
+            "        factor = d\n"
+            "        break\n"
+            "assert factor is not None, 'the number is prime'\n"
+            "assert n % factor == 0, 'the factor does not divide the number'\n"
+            "assert all(n % d != 0 for d in range(2, factor)), 'not least'\n"
+            "value = Fraction(factor)")),
 )
 
 

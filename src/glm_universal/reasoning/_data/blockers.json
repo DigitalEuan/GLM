@@ -46,7 +46,7 @@
  "claim": "what is demonstrated here is coverage and mechanism, not reasoning: the probe measures how much open natural language the system takes at all, the ledger says which of table lookup, geometric addressing and derivation each measured result actually is, and the blockers name what stands between the two.",
  "figures": {
   "escalation.refused": 101,
-  "faculty.derived_count": 29,
+  "faculty.derived_count": 32,
   "lexicon.coverage": "62/127",
   "lexicon.coverage_with_forms": "74/127",
   "lexicon.out_of_lexicon": 65,
@@ -260,6 +260,24 @@
    "measured_in": "glm_universal.reasoning.derive_rule",
    "result": "the indefinite integral of 3x^2 + 2x (x^3 + x^2 + C; 2 at x = 1 with C = 0)",
    "why": "the school form integrates the polynomial to x^3 + x^2 + C, and a fresh interpreter re-derives 2 at x = 1 with C = 0 from the declared coefficients alone (record indefinite-integral-3x2-2x)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "2 + 2 = 4 by exact integer addition",
+   "why": "the typed planner adds the two parsed operands, and a fresh interpreter re-derives 4 from the declared numbers alone (record arithmetic-add-2-2)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the greatest common divisor of 12 and 18 (6)",
+   "why": "the typed planner runs Euclid's algorithm on the pair, and a fresh interpreter re-derives 6 from the declared pair alone (record gcd-12-18)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "91 is not prime: its least divisor greater than 1 is 7 (91 = 7 x 13)",
+   "why": "the typed planner tests primality by trial division and reports 91 = 7 x 13, and a fresh interpreter re-derives the least divisor 7 from the declared number alone (record prime-91-factor-7)"
   }
  ],
  "lexicon": {
@@ -1203,7 +1221,7 @@
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "3c5b38e1160c6e8ac431fd6799c629d859770a0968ad5b8ad44151ff5eeee4b9",
+ "source_digest": "3dee1264f76d27cb69ff0e03b8fbe39be52d5a13a27ec29b8ab4dc3ef5bfc12c",
  "unrecognised": 17,
  "vocabulary": {
   "baseline": {

@@ -3,6 +3,12 @@ interpreter re-derives it.
 
 *Created 14 December 2026 (Phase 271, directive D24, step 2 of the review).*
 
+*Last altered 21 December 2026 (Phase 442, DERIVED_COUNT_THREE_STUDY: three records
+for the live math answers the question path already returns with a `derive` plan --
+2 + 2 = 4, gcd(12, 18) = 6 and 91 is not prime with least divisor 7 (91 = 7 x 13) --
+each re-derived in a fresh interpreter, held to the live stack answer and exact output,
+with a planted arithmetic record one away refused; the rule reads 24 of 24.*
+
 *Last altered 21 December 2026 (Phase 439, DERIVED_COUNT_TWO_STUDY: four records
 for the symbolic school answers the question path already returns with a `derive`
 plan -- like terms (3 at x = 1), quadratic roots (sum 5), derivative (15 at
@@ -46,12 +52,13 @@ def test_the_declared_derivations_are_re_derived():
         "integral-3x2-2x-0-2", "sine-limit-5x-x",
         "projectile-height-30-20-10", "photon-energy-400nm",
         "metres-3-in-feet", "like-terms-2-3x-4-5x", "quadratic-roots-2-3",
-        "derivative-4x3-2x2-7x-9", "indefinite-integral-3x2-2x"]
+        "derivative-4x3-2x2-7x-9", "indefinite-integral-3x2-2x",
+        "arithmetic-add-2-2", "gcd-12-18", "prime-91-factor-7"]
     for item in checked:
         assert item.status == "derived", item.detail
         assert item.rederived == item.value
         assert item.counts
-    assert rule.count() == {"derived": 21, "of": 21}
+    assert rule.count() == {"derived": 24, "of": 24}
 
 
 def test_the_values_are_the_tree_s_own():
@@ -83,6 +90,9 @@ def test_the_values_are_the_tree_s_own():
     assert values["quadratic-roots-2-3"] == 5
     assert values["derivative-4x3-2x2-7x-9"] == 15
     assert values["indefinite-integral-3x2-2x"] == 2
+    assert values["arithmetic-add-2-2"] == 4
+    assert values["gcd-12-18"] == 6
+    assert values["prime-91-factor-7"] == 7
 
 
 def test_each_new_record_is_its_law_s_own_output():
@@ -230,6 +240,44 @@ def test_the_symbolic_school_records_are_the_stack_s_own_answers():
         assert plan["value"] == symbolic, record_id
 
 
+def test_the_math_records_are_the_stack_s_own_answers():
+    """Each new math record matches the live question path's own answer."""
+    from glm_universal.runtime.router import ask_routed
+    from glm_universal.runtime.session import GeometricSession
+
+    session = GeometricSession()
+    declared = (
+        ("arithmetic-add-2-2", "what is 2 + 2?", "= 4", "4/1"),
+        ("gcd-12-18",
+         "what is the greatest common divisor of 12 and 18?", "= 6", "6"),
+        ("prime-91-factor-7", "is 91 prime?",
+         "not prime: 91 = 7 x 13", "not prime"),
+    )
+    for record_id, question, fragment, value in declared:
+        got = ask_routed(session, question)
+        assert got.ok, record_id
+        assert fragment in got.answer, (record_id, got.answer)
+        assert got.expected.get("faculty") == "derive", record_id
+        assert got.expected.get("value") == value, record_id
+    values = {item.id: item.value for item in rule.ledger()}
+    assert values["prime-91-factor-7"] == 7
+    assert values["prime-91-factor-7"] * 13 == 91
+
+
+def test_a_new_arithmetic_record_one_away_is_refused():
+    """The sum record is refused when its value is 5 instead of 4."""
+    source = [row for row in rule.DECLARED
+              if row.id == "arithmetic-add-2-2"][0]
+    near = rule.Derivation(
+        id="planted-add-one-away", claim="one away from the sum",
+        value=source.value + 1, premises=source.premises,
+        produced_by="planted", rederive=source.rederive)
+    got = rule.verify(near)
+    assert got.status == "refused" and not got.counts
+    assert got.rederived == Fraction(4)
+    assert "disagrees" in got.detail
+
+
 def test_a_symbolic_record_one_away_from_its_proof_is_refused():
     """The derivative record is refused when its value is 14 instead of 15."""
     source = [row for row in rule.DECLARED
@@ -300,14 +348,14 @@ def test_the_record_refuses_a_float_value_and_an_unnamed_source():
 
 def test_the_report_names_every_record_and_its_verdict():
     text = rule.report()
-    assert text.startswith("DERIVE RULE (D24)  21 of 21")
+    assert text.startswith("DERIVE RULE (D24)  24 of 24")
     for row in rule.DECLARED:
         assert row.id in text
-    assert text.count("[derived]") == 21
+    assert text.count("[derived]") == 24
 
 
 def test_the_rule_s_own_checks_all_hold():
     got = rule.check()
     assert got["met"] == len(got["marks"]) == 4
     assert all(got["marks"].values())
-    assert got["count"] == {"derived": 21, "of": 21}
+    assert got["count"] == {"derived": 24, "of": 24}

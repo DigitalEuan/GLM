@@ -50,7 +50,7 @@ assigns every measured result to exactly one of:
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
     recovered.  Two results reach this class by measurement (equation checking,
-    and the norm family's containment order), and twenty-seven reach it by the
+    and the norm family's containment order), and thirty reach it by the
     rule of :mod:`reasoning.derive_rule` and :mod:`reasoning.derive_tasks`: a
     registered record whose value a fresh interpreter works out again from the
     declared premises alone.
@@ -59,6 +59,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 21 December 2026 (Phase 442, DERIVED_COUNT_THREE_STUDY: the ledger gains three rows for live `derive` answers of the question path -- 2 + 2 = 4, gcd(12, 18) = 6 and 91 is not prime with least divisor 7 (91 = 7 x 13) -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
 *Last altered 21 December 2026 (Phase 439, DERIVED_COUNT_TWO_STUDY: the ledger gains six rows for the typed derivation planner's solvable benchmark tasks (records task-S1 to task-S6: speed 6 m/s, density 8 g/cm^3, 2.5 km in metres 2500 m, greatest height 8/5 m, molar mass 18 g/mol, oxygen mass fraction 8/9) and four rows for the symbolic school answers the question path returns with a `derive` plan (like terms 3 at x = 1, quadratic roots 5 as a sum, a derivative 15 at x = 1, an indefinite integral 2 at x = 1 with C = 0), each added only after `reasoning.derive_rule.verify` returned `derived`; the probe and its pass mark are unchanged).*
 
@@ -997,6 +999,30 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
                  "x^3 + x^2 + C, and a fresh interpreter re-derives 2 at "
                  "x = 1 with C = 0 from the declared coefficients alone "
                  "(record indefinite-integral-3x2-2x)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  Three computed mathematics answers the question path returns with a
+        #  `derive` plan (Phase 442, DERIVED_COUNT_THREE_STUDY).  Each row is
+        #  added only after `derive_rule.verify` re-derived its value from the
+        #  declared premises alone in a fresh interpreter.
+        {"result": "2 + 2 = 4 by exact integer addition",
+         "class": "derived",
+         "why": ("the typed planner adds the two parsed operands, and a "
+                 "fresh interpreter re-derives 4 from the declared numbers "
+                 "alone (record arithmetic-add-2-2)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the greatest common divisor of 12 and 18 (6)",
+         "class": "derived",
+         "why": ("the typed planner runs Euclid's algorithm on the pair, and "
+                 "a fresh interpreter re-derives 6 from the declared pair "
+                 "alone (record gcd-12-18)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "91 is not prime: its least divisor greater than 1 is 7 "
+                   "(91 = 7 x 13)",
+         "class": "derived",
+         "why": ("the typed planner tests primality by trial division and "
+                 "reports 91 = 7 x 13, and a fresh interpreter re-derives "
+                 "the least divisor 7 from the declared number alone "
+                 "(record prime-91-factor-7)"),
          "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 

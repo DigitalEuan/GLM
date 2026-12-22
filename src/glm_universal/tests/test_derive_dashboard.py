@@ -2,6 +2,13 @@
 
 *Created 14 December 2026 (Phase 270, directive D24).*
 
+*Last altered 21 December 2026 (Phase 442, DERIVED_COUNT_THREE_STUDY: Task 1 part 3
+raises the ledger to derived 32 of 36, an exact share of 32/36 = 88.88 %, and
+the derive rule to 24 of 24 by declaring three live math answers (arithmetic 4,
+gcd 6, prime least divisor 7); the table and addressed rows and reach stay
+unchanged at 33 of 34 with 0 wrong and 1 refusal, all 34 paraphrases kept,
+typed planner 23 and the plan split derive 14 / table 9).*
+
 *Last altered 21 December 2026 (Phase 439, DERIVED_COUNT_TWO_STUDY: Task 1 part 2
 raises the ledger to derived 29 of 33, an exact share of 29/33 = 87.87 %, and
 the derive rule to 21 of 21 by listing the typed derivation planner's six
@@ -88,14 +95,18 @@ def reach():
 def test_the_round_ledger_is_the_tree_s_ledger():
     """The three classes, and the exact share of the ledger."""
     ledger = dash.declare_ledger()
-    assert ledger == {"table": 1, "addressed": 3, "derived": 29}
+    assert ledger == {"table": 1, "addressed": 3, "derived": 32}
     ratio = dash.share(ledger)
-    assert ratio["fraction"] == "29/33"
-    assert ratio["percent"] == "87.87"
-    assert Fraction(ratio["percent"]) <= Fraction(29, 33) * 100
+    assert ratio["fraction"] == "32/36"
+    assert ratio["percent"] == "88.88"
+    assert Fraction(ratio["percent"]) <= Fraction(32, 36) * 100
     from glm_universal.reasoning import blockers as BL
     rows = BL.faculty_ledger()
-    assert len(rows) == 33
+    assert len(rows) == 36
+    for record_id in ("arithmetic-add-2-2", "gcd-12-18",
+                      "prime-91-factor-7"):
+        assert any(record_id in row["why"] for row in rows
+                   if row["class"] == "derived")
     task_rows = [row for row in rows
                  if row["measured_in"] ==
                  "glm_universal.reasoning.derive_tasks"]
@@ -231,9 +242,9 @@ def test_the_report_prints_the_figures_and_writes_nothing(reach):
     with redirect_stdout(buffer):
         assert dash.main([], reach=reach) == 0
     text = buffer.getvalue()
-    assert "29/33 (87.87%)" in text
+    assert "32/36 (88.88%)" in text
     assert "DERIVED (works it out)" in text
-    assert "21 of 21" in text
+    assert "24 of 24" in text
     assert "6 of 30 as values; 24 refusals held; 0 refused" in text
     assert "3. Language reach" in text
     assert "the grammar alone" in text and "the question path" in text
@@ -257,10 +268,10 @@ def test_the_report_prints_the_figures_and_writes_nothing(reach):
 
 def test_the_json_form_is_the_same_figures():
     got = dash.figures()
-    assert got["ledger"]["derived"] == 29
-    assert got["share"]["percent"] == "87.87"
+    assert got["ledger"]["derived"] == 32
+    assert got["share"]["percent"] == "88.88"
     assert got["targets"]["confident_wrong"] == "0, always"
-    assert got["rule"] == {"derived": 21, "of": 21}
+    assert got["rule"] == {"derived": 24, "of": 24}
     assert got["tasks"] == {"derived": 6, "held": 24, "refused": 0,
                            "of": 30}
 
@@ -289,8 +300,8 @@ def test_the_json_form_carries_both_reach_figures(reach):
     assert path["by_faculty"]["canonical"] == {"derive": 14, "table": 9}
     assert got["reach"]["targets"]["language_probe_wrong"] == "<= 1 / 34"
     #  The figures the other tests pin are untouched by the new form.
-    assert got["ledger"] == {"table": 1, "addressed": 3, "derived": 29}
-    assert got["share"]["fraction"] == "29/33"
+    assert got["ledger"] == {"table": 1, "addressed": 3, "derived": 32}
+    assert got["share"]["fraction"] == "32/36"
 
 
 def _one_set_report():

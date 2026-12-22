@@ -4,9 +4,9 @@
 
 **Question.** Can the round ledger's derived count grow further without weakening the rule — by declaring three new records for answers the live question path already returns with a `derive` plan (2 + 2 = 4, gcd(12, 18) = 6, and 91 is not prime because 7 divides it) — with every value re-derived in a fresh interpreter, no existing row reclassified, and reach unchanged?
 
-**Verdict.** To be measured under marks J1–J8.
+**Verdict.** The ledger reads **table 1, addressed 3, derived 32 of 36 (88.88 %)**; the derive rule reads **24 of 24**, 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**. Three new records match live `derive` answers (`2 + 2 = 4`, `gcd(12, 18) = 6`, and 91 is not prime with least divisor 7). Reach is unchanged: the question path reads 33 of 34 correct with 0 wrong, 1 refusal and 34 of 34 paraphrases stable; grammar alone 2 of 34 with 1 wrong; typed planner 23; split derive 14 / table 9. The iron catch test, the stored reach and scored reports, and the holds are untouched.
 
-**Deciding figure.** To be measured under marks J1–J8.
+**Deciding figure.** derived 32 of 36 rows (88.88 %) and 24 of 24 declared records re-derived; question path 33 of 34 correct, 0 wrong, 1 refused, 34 of 34 paraphrases stable; grammar alone 2 of 34 with 1 wrong; plan split derive 14 / table 9.
 
 **Recomputed by.** `glm_universal.reasoning.blockers.faculty_ledger`
 
@@ -65,14 +65,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **J1** | pre-registration and baseline | this study and its manifest are committed before any code change; the baseline of §0 is measured on the current tree | — |
-| **J2** | three new declared records from live `derive` answers | the arithmetic, gcd and prime records exist with values 4, 6, 7; each matches the live stack answer and exact output | — |
-| **J3** | fresh-interpreter re-derivation | `derive_rule.verify` returns `derived` for all 24 records, 0 refused; tasks stay 6 / 24 / 0 of 30; existing record values unchanged | — |
-| **J4** | the raised ledger | `faculty_ledger` reads table 1, addressed 3, derived 32 of 36 (88.88 %), each derived row naming its fresh-interpreter check; existing 33 rows unchanged in class and order | — |
-| **J5** | controls and refusals | planted arithmetic value one away refused, no-script record refused, float value refused, rule's own 4 checks hold | — |
-| **J6** | reach unchanged | question path 33 / 34, 0 wrong, 1 refusal, 34 / 34 stable; grammar alone 2 / 34 with 1 wrong; typed planner 23; derive 14 / table 9; iron catch test and stored reports untouched | — |
-| **J7** | exactness, tests and scope | the two touched modules have 0 float sites and 0 certain float divisions; focused tests pass; `blockers.json` fresh at derived_count 32; no held check or Lean claim | — |
-| **J8** | record and queue | study, STATUS, WHITEBOARD, WORK, tests README and manifest record the result and next tasks; work committed and pushed | — |
+| **J1** | pre-registration and baseline | this study and its manifest are committed before any code change; the baseline of §0 is measured on the current tree | met |
+| **J2** | three new declared records from live `derive` answers | the arithmetic, gcd and prime records exist with values 4, 6, 7; each matches the live stack answer and exact output | met |
+| **J3** | fresh-interpreter re-derivation | `derive_rule.verify` returns `derived` for all 24 records, 0 refused; tasks stay 6 / 24 / 0 of 30; existing record values unchanged | met |
+| **J4** | the raised ledger | `faculty_ledger` reads table 1, addressed 3, derived 32 of 36 (88.88 %), each derived row naming its fresh-interpreter check; existing 33 rows unchanged in class and order | met |
+| **J5** | controls and refusals | planted arithmetic value one away refused, no-script record refused, float value refused, rule's own 4 checks hold | met |
+| **J6** | reach unchanged | question path 33 / 34, 0 wrong, 1 refusal, 34 / 34 stable; grammar alone 2 / 34 with 1 wrong; typed planner 23; derive 14 / table 9; iron catch test and stored reports untouched | met |
+| **J7** | exactness, tests and scope | the two touched modules have 0 float sites and 0 certain float divisions; focused tests pass; `blockers.json` fresh at derived_count 32; no held check or Lean claim | met |
+| **J8** | record and queue | study, STATUS, WHITEBOARD, WORK, tests README and manifest record the result and next tasks; work committed and pushed | met |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -119,7 +119,41 @@ The live answer's plan carries `faculty` `derive` for each of the three, and a f
 
 ## 7. The result
 
-To be written after the implementation is measured.
+Measured 21 December 2026 by `glm_universal.reasoning.blockers.faculty_ledger`, `glm_universal.reasoning.derive_rule.ledger` and `glm_universal.reasoning.derive_tasks.tally`: **8 of 8 marks met** (J1–J8). The ledger reads **table 1, addressed 3, derived 32 of 36 (88.88 %)**; the derive rule reads **24 of 24**, 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**.
+
+### 7.1 The three new declared records (J2, J3)
+
+Each new record in `derive_rule.DECLARED` matches the live question path's own `derive` answer and was re-derived in a fresh interpreter from its declared premises alone:
+
+| record id | live answer | exact value | verify |
+|---|---|---|---|
+| `arithmetic-add-2-2` | `2 + 2 = 4` | `4` | derived |
+| `gcd-12-18` | `gcd(12, 18) = 6` | `6` | derived |
+| `prime-91-factor-7` | `no, 91 is not prime: 91 = 7 x 13` | `7` (least divisor greater than 1) | derived |
+
+The live answers carry `faculty` `derive` and exact outputs `4/1`, `6` and `not prime`; a focused test asks all three through `ask_routed` and checks the answer fragment, plan faculty and expected value. The three new records join the 21 existing records and six planner task records; none of the existing values changed. J2 and J3 are met.
+
+### 7.2 The raised ledger (J1, J4)
+
+`faculty_ledger()` holds **36 rows: table 1, addressed 3, derived 32**. The existing 33 rows keep their text, order and class. `derive_dashboard.share` reads the exact fraction `32/36` and the decimal `88.88` (truncated to two places). Every derived row is either one of the two measured results, one of the 24 `derive_rule` records or one of the six planner task records, each naming its fresh-interpreter check. The pre-registration and baseline were committed before code in `7a3e0209`. J1 and J4 are met.
+
+### 7.3 Controls and refusals (J5)
+
+A planted arithmetic record with value 5 instead of 4 is refused by `verify` with `rederived` 4 and `disagrees` in its detail; a record with no script is refused; a `Derivation` built with a float value raises `RuleError`; `derive_rule.check()` reports 4 of 4 marks and its count equals `{"derived": 24, "of": 24}`; `derive_tasks.tally()` stays `{"derived": 6, "held": 24, "refused": 0, "of": 30}`. The earlier one-away controls still pass. J5 is met.
+
+### 7.4 Reach unchanged (J6)
+
+On the 34-question probe the question path reads **33 correct, 0 wrong, 1 refused**, with **34 of 34 paraphrases stable**; the grammar alone reads **2 correct, 1 wrong and 31 refused**; the typed planner answers 23 canonical questions and the plan split is `derive` 14 / `table` 9 (frames 7, meaning composition 3, grammar 1 refusal). No confident-wrong. The stored reach report (`28/28` new set, 2/2 calibrated, 7/7 stable) and scored report (contract 245/245, held-out 89/90 with only iron wrong, adversarial 65/67 with 2/42 unexpected) are unchanged, and the named iron catch test (`55.84` against `55.845`, D-021) is untouched. J6 is met.
+
+### 7.5 Exactness, tests and scope (J7)
+
+`derive_rule.py` and `blockers.py` each have `module_float_sites == {}` and `module_certain_float_divisions == ()`. The cached blockers measurement is re-taken with its own command (`tools blockers --write`), digest `3dee1264f76d27cb69ff0e03b8fbe39be52d5a13a27ec29b8ab4dc3ef5bfc12c`, and reads `faculty.derived_count` 32 with the probe figures unchanged (2 correct / 1 wrong / 31 refused, 31 stable of 34). The focused tests (`test_derive_rule.py`, `test_derive_dashboard.py`, `test_blockers.py`) pass: **44 passed** in 74.99 s; `test_derive_rule.py` holds 18 tests and `test_derive_dashboard.py` holds 12. No held check ran (the corpus checks, cache census, pinned takes and sign-off gates stay held by the owner) and no Lean verification is claimed. J7 is met.
+
+### 7.6 Record and queue (J8)
+
+The result is recorded in this study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `src/glm_universal/tests/README.md` and the study manifest, and the work is committed and pushed. J8 is met.
+
+The honest count moved without a new capability or a changed class: every new row is a derivation the stack already performs, checked by the existing rule. The four recall rows stay as declared. Further Task 1 parts can declare further stack derivations with exact values and compare the derivation census engine by engine; the next upcoming tasks are listed in §8.
 
 ## 8. The next upcoming development tasks
 
