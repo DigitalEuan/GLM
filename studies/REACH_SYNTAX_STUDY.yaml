@@ -1,0 +1,98 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 22 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: the new reach-syntax set 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable,
+  derive 10 / table 2; baseline 0 correct and 12 refused becomes 12 correct.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - evaluation/reach_wordings.py
+  - runtime/semantic_plan.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - evaluation/reach_syntax.py
+  - tests/test_reach_syntax.py
+  prose: REACH_SYNTAX_STUDY.md
+  test:
+  - test_semantic_plan.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: REACH_SYNTAX_STUDY
+junctions: []
+last_altered: 22 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - M8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the GLM read three more question wordings through exact rules it already has — a "is N prime
+  or composite?" question on the prime rule, a compact nuclide name such as "14C" or "carbon 14" for an
+  atomic mass or a half-life, and gcd/lcm call syntax such as "gcd(12, 18)" — with no guessed answer,
+  while the reach probe, the iron catch test and the holds stay unchanged?
+recomputed_by: '`glm_universal.evaluation.reach_syntax.reach_syntax_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-the-code
+  heading: 1. The marks, declared before the code
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-files
+  heading: 3. Files
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-controls-and-refusals
+  heading: 5. Controls and refusals
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Reach syntax: prime-or-composite questions, compact nuclide names and gcd/lcm call syntax'
+verdict: 'The answer is yes. Three exact rules answer every case and no new arithmetic is added. The readers
+  accept only some wordings: the prime rule accepts "is 17 a prime number" but not "is 17 prime or composite"
+  or "is 21 a prime or composite number"; the isotope rule accepts "carbon-14" and "C-14" but not "14C"
+  or "carbon 14"; the gcd/lcm rule accepts "what is the gcd of 12 and 18" but not "gcd(12, 18)" or "what
+  is the gcd(48, 18)". The round widens the three readers, then runs 12 questions in three classes with
+  paraphrases. The stored report of 22 December 2026 should read 12 of 12 correct, 0 wrong, 0 refused,
+  3 of 3 paraphrase groups stable, with the split derive 10 / table 2 (baseline 0 correct, 12 refused,
+  0 wrong), and the 12 refused answers become 12 correct answers. The reach probe stays 33 of 34 with
+  0 wrong and 1 refused (34 of 34 paraphrases kept), the stored scored sets stay as taken on 22 December
+  2026, and the iron catch test, every label and the holds are untouched.'
+wobble_deps: []
