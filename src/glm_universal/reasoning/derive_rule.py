@@ -2,7 +2,13 @@
 `derive`: a fresh interpreter re-derives it, and every claim matches.
 
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24). Last altered 21 December 2026 (Phase 442, DERIVED_COUNT_THREE_STUDY:
+directive D24). Last altered 21 December 2026 (Phase 443, DERIVED_COUNT_FOUR_STUDY:
+two records for the remaining computed probe answers -- the prefix code with lengths
+1, 2, 3, 3 has Kraft sum 1, and energy at 1/4 is more abstract than water at 1/1 on
+the declared 0 = abstract scale by the exact difference 3/4 -- each re-derived in a
+fresh interpreter from its declared premises alone).*
+
+*Last altered 21 December 2026 (Phase 442, DERIVED_COUNT_THREE_STUDY:
 three records for the live math answers the question path already returns -- 2 + 2 = 4,
 gcd(12, 18) = 6, and 91 is not prime because its least divisor is 7 (91 = 7 x 13) --
 each re-derived in a fresh interpreter from its declared premises alone).*
@@ -552,6 +558,37 @@ DECLARED: Tuple[Derivation, ...] = (
             "assert n % factor == 0, 'the factor does not divide the number'\n"
             "assert all(n % d != 0 for d in range(2, factor)), 'not least'\n"
             "value = Fraction(factor)")),
+    #  The two remaining computed probe answers not yet backed by a declared
+    #  record (Phase 443, DERIVED_COUNT_FOUR_STUDY).  Each value is the live
+    #  stack's own exact output, worked out again in a fresh interpreter from
+    #  the premises alone.
+    Derivation(
+        id="prefix-kraft-1-2-3-3",
+        claim=("the prefix code with lengths 1, 2, 3, 3 over a binary alphabet "
+               "has Kraft sum 1/2 + 1/4 + 1/8 + 1/8 = 1"),
+        value=Fraction(1),
+        premises={"lengths": "1,2,3,3", "d": "2"},
+        produced_by=('GLM.py -q "construct prefix code with lengths 1, 2, 3, '
+                     '3"'),
+        rederive=_script(
+            "d = int(p['d'])\n"
+            "assert d >= 2, 'the alphabet size is not at least 2'\n"
+            "lengths = [int(x) for x in p['lengths'].split(',') if x]\n"
+            "assert lengths and all(k >= 1 for k in lengths), 'bad lengths'\n"
+            "value = sum((Fraction(1, d ** k) for k in lengths), Fraction(0))\n"
+            "assert value <= 1, 'the lengths violate the Kraft inequality'")),
+    Derivation(
+        id="abstract-concrete-energy-water-3-4",
+        claim=("on the declared 0 = abstract scale energy at 1/4 is more "
+               "abstract than water at 1/1 by 1 - 1/4 = 3/4"),
+        value=Fraction(3, 4),
+        premises={"left": "1/4", "right": "1/1"},
+        produced_by='GLM.py -q "is energy more abstract than water?"',
+        rederive=_script(
+            "left = Fraction(p['left'])\n"
+            "right = Fraction(p['right'])\n"
+            "assert left < right, 'the left is not more abstract'\n"
+            "value = right - left")),
 )
 
 

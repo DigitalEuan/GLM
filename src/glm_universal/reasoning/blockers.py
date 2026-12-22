@@ -50,7 +50,7 @@ assigns every measured result to exactly one of:
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
     recovered.  Two results reach this class by measurement (equation checking,
-    and the norm family's containment order), and thirty reach it by the
+    and the norm family's containment order), and thirty-two reach it by the
     rule of :mod:`reasoning.derive_rule` and :mod:`reasoning.derive_tasks`: a
     registered record whose value a fresh interpreter works out again from the
     declared premises alone.
@@ -59,6 +59,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 21 December 2026 (Phase 443, DERIVED_COUNT_FOUR_STUDY: the ledger gains two rows for the remaining computed probe answers of the question path -- the prefix code with lengths 1, 2, 3, 3 has Kraft sum 1, and energy at 1/4 is more abstract than water at 1/1 on the abstract_concrete scale by the exact difference 3/4 -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
 *Last altered 21 December 2026 (Phase 442, DERIVED_COUNT_THREE_STUDY: the ledger gains three rows for live `derive` answers of the question path -- 2 + 2 = 4, gcd(12, 18) = 6 and 91 is not prime with least divisor 7 (91 = 7 x 13) -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
@@ -1023,6 +1025,26 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
                  "reports 91 = 7 x 13, and a fresh interpreter re-derives "
                  "the least divisor 7 from the declared number alone "
                  "(record prime-91-factor-7)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  The two remaining computed probe answers not yet backed by a
+        #  declared record (Phase 443, DERIVED_COUNT_FOUR_STUDY).  Each row is
+        #  added only after `derive_rule.verify` re-derived its value from the
+        #  declared premises alone in a fresh interpreter.
+        {"result": "the prefix code with lengths 1, 2, 3, 3 (Kraft sum 1)",
+         "class": "derived",
+         "why": ("the prefix-code frame returns code 0, 10, 110, 111 with "
+                 "Kraft sum 1, and a fresh interpreter re-derives "
+                 "1/2 + 1/4 + 1/8 + 1/8 = 1 from the declared lengths and "
+                 "alphabet size alone (record prefix-kraft-1-2-3-3)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "energy is more abstract than water on the "
+                   "abstract_concrete scale (difference 3/4)",
+         "class": "derived",
+         "why": ("the order plan compares the stored abstract_concrete "
+                 "values 1/4 for energy and 1/1 for water, and a fresh "
+                 "interpreter re-derives the exact difference 3/4 from the "
+                 "declared values alone "
+                 "(record abstract-concrete-energy-water-3-4)"),
          "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 

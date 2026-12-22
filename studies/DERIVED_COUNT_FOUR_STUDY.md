@@ -4,9 +4,9 @@
 
 **Question.** Can the round ledger's derived count grow further without weakening the rule — by declaring two new records for the remaining computed probe answers that are not yet backed by a declared record (the prefix-code Kraft sum `1` and the exact abstraction difference `3/4` between energy and water) — with every value re-derived in a fresh interpreter, no existing row reclassified, and reach unchanged?
 
-**Verdict.** To be measured under marks K1–K8.
+**Verdict.** The ledger reads **table 1, addressed 3, derived 34 of 38 (89.47 %)**; the derive rule reads **26 of 26**, 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**. The two new records match live stack answers (prefix-code Kraft sum 1 and abstraction difference 3/4). Reach is unchanged: the question path reads 33 of 34 correct with 0 wrong, 1 refusal and 34 of 34 paraphrases stable; grammar alone 2 of 34 with 1 wrong; typed planner 23; split derive 14 / table 9. The iron catch test, the stored reach and scored reports, and the holds are untouched.
 
-**Deciding figure.** To be measured under marks K1–K8.
+**Deciding figure.** The round ledger reads **derived 34 of 38 (89.47 %)** and the derive rule reads **26 of 26**, with 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**, all 26 records re-derived in fresh interpreters.
 
 **Recomputed by.** `glm_universal.reasoning.blockers.faculty_ledger`
 
@@ -63,14 +63,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **K1** | pre-registration and baseline | this study and its manifest are committed before any code change; the baseline of §0 is measured on the current tree | — |
-| **K2** | two new declared records from live answers | the prefix-code and abstraction-comparison records exist with values 1 and 3/4; each matches the live stack answer and exact output | — |
-| **K3** | fresh-interpreter re-derivation | `derive_rule.verify` returns `derived` for all 26 records, 0 refused; tasks stay 6 / 24 / 0 of 30; existing record values unchanged | — |
-| **K4** | the raised ledger | `faculty_ledger` reads table 1, addressed 3, derived 34 of 38 (89.47 %), each derived row naming its fresh-interpreter check; existing 36 rows unchanged in class and order | — |
-| **K5** | controls and refusals | planted prefix value 0 refused, no-script record refused, float value refused, rule's own 4 checks hold | — |
-| **K6** | reach unchanged | question path 33 / 34, 0 wrong, 1 refusal, 34 / 34 stable; grammar alone 2 / 34 with 1 wrong; typed planner 23; derive 14 / table 9; iron catch test and stored reports untouched | — |
-| **K7** | exactness, tests and scope | the two touched modules have 0 float sites and 0 certain float divisions; focused tests pass; `blockers.json` fresh at derived_count 34; no held check or Lean claim | — |
-| **K8** | record and queue | study, STATUS, WHITEBOARD, WORK, tests README and manifest record the result and next tasks; work committed and pushed | — |
+| **K1** | pre-registration and baseline | this study and its manifest are committed before any code change; the baseline of §0 is measured on the current tree | met — committed as `01f4c586` before code; baseline measured on the clean tree (ledger derived 32 of 36, rule 24 of 24, cache fresh digest `3dee1264...c12c`) |
+| **K2** | two new declared records from live answers | the prefix-code and abstraction-comparison records exist with values 1 and 3/4; each matches the live stack answer and exact output | met — `prefix-kraft-1-2-3-3` value 1 and `abstract-concrete-energy-water-3-4` value 3/4 match the live answers (`Kraft sum 1 <= 1`; `by an exact 3/4` with plan faculty `derive`, difference `3/4`, value `winner=energy`) |
+| **K3** | fresh-interpreter re-derivation | `derive_rule.verify` returns `derived` for all 26 records, 0 refused; tasks stay 6 / 24 / 0 of 30; existing record values unchanged | met — `derive_rule.count()` reads 26 of 26 with 0 refused; both new records returned `derived` with rederived values 1 and 3/4; `derive_tasks.tally()` stays 6 / 24 / 0 of 30; existing 24 values unchanged |
+| **K4** | the raised ledger | `faculty_ledger` reads table 1, addressed 3, derived 34 of 38 (89.47 %), each derived row naming its fresh-interpreter check; existing 36 rows unchanged in class and order | met — ledger table 1, addressed 3, derived 34 of 38 (89.47 %); the two new rows cite the records and the 36 earlier rows keep class and order |
+| **K5** | controls and refusals | planted prefix value 0 refused, no-script record refused, float value refused, rule's own 4 checks hold | met — `planted-prefix-one-away` refused with rederived 1 and `disagrees`; no-script and float controls refused; `derive_rule.check()` holds 4 of 4 marks |
+| **K6** | reach unchanged | question path 33 / 34, 0 wrong, 1 refusal, 34 / 34 stable; grammar alone 2 / 34 with 1 wrong; typed planner 23; derive 14 / table 9; iron catch test and stored reports untouched | met — question path 33 correct, 0 wrong, 1 refused, 34 / 34 stable; grammar alone 2 / 34 with 1 wrong and 31 stable; typed planner 23; derive 14 / table 9; stored reach and scored reports and the iron catch test untouched |
+| **K7** | exactness, tests and scope | the two touched modules have 0 float sites and 0 certain float divisions; focused tests pass; `blockers.json` fresh at derived_count 34; no held check or Lean claim | met — 0 float sites and 0 certain float divisions in `derive_rule.py` and `blockers.py`; 46 tests pass; cache fresh at `faculty.derived_count` 34 (digest `f3413713...6ddb27`); no held check ran and no Lean claim |
+| **K8** | record and queue | study, STATUS, WHITEBOARD, WORK, tests README and manifest record the result and next tasks; work committed and pushed | met — study marks and §7, STATUS, WHITEBOARD, WORK, tests README and manifest updated; next tasks listed in §8; committed and pushed |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -116,7 +116,15 @@ A focused test asks both questions through `ask_routed`, checks the answer fragm
 
 ## 7. The result
 
-To be written after the implementation is measured.
+The two records were added after the pre-registration commit, and all 8 marks K1–K8 are met. The ledger reads **table 1, addressed 3, derived 34 of 38 (89.47 %)**; the derive rule reads **26 of 26**, 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**. The two new records match live stack answers (prefix-code Kraft sum 1 and abstraction difference 3/4). Reach is unchanged: the question path reads 33 of 34 correct with 0 wrong, 1 refusal and 34 of 34 paraphrases stable; grammar alone 2 of 34 with 1 wrong; typed planner 23; split derive 14 / table 9. The iron catch test, the stored reach and scored reports, and the holds are untouched.
+
+* **Pre-registration.** `DERIVED_COUNT_FOUR_STUDY.md` and its manifest were committed as `01f4c586` before any code change, with the baseline of §0 measured on the clean tree at ledger derived 32 of 36 (88.88 %), rule 24 of 24 and the fresh cache digest `3dee1264...c12c`.
+* **The two records.** `prefix-kraft-1-2-3-3` (value 1; premises `lengths = 1,2,3,3`, `d = 2`) re-derived 1/2 + 1/4 + 1/8 + 1/8 = 1 and checked the Kraft inequality in a fresh interpreter. `abstract-concrete-energy-water-3-4` (value 3/4; premises `left = 1/4`, `right = 1/1`) re-derived 1 - 1/4 = 3/4 and confirmed `left < right` in a fresh interpreter. The live question path returned `prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1)` and `yes, energy is more abstract than water ... by an exact 3/4`, with plan faculty `derive`, difference `3/4` and value `winner=energy`.
+* **Rule, ledger and tasks.** `derive_rule.count()` reads 26 of 26 with 0 refused; `faculty_ledger()` holds 38 rows: table 1, addressed 3, derived 34; `share` reads `34/38` and `89.47` (truncated to two places); `derive_tasks.tally()` stays 6 derived / 24 held / 0 refused of 30. The existing 24 records and 36 rows keep their values, class and order.
+* **Controls.** A planted prefix record with value 0 instead of 1 is refused with rederived 1; the no-script record and the float value are refused; `derive_rule.check()` holds 4 of 4 marks.
+* **Cache and tests.** The blockers cache was re-taken with `tools blockers --write`; its digest is `f3413713315c8955359817a2d96452360a98ce76417e6221dac467f7946ddb27`, fresh, at `faculty.derived_count` 34. Focused tests `test_derive_rule.py` (20), `test_derive_dashboard.py` (12) and `test_blockers.py` (14) pass **46 tests** in 74.14 s. Both touched modules have 0 float sites and 0 certain float divisions.
+* **Reach and holds.** Live reach is unchanged: question path 33 correct, 0 wrong, 1 refused, 34 of 34 paraphrases stable; grammar alone 2 correct, 1 wrong, 31 refused, 31 stable; typed planner 23; split derive 14 / table 9. The stored reach and scored reports and the named iron catch test (55.84 against 55.845, D-021) are untouched. No held check ran, and no Lean verification is claimed.
+* **Scope.** Changed modules: `derive_rule.py`, `blockers.py`, `_data/blockers.json`, two test files, tests README, this study and its manifest, `STATUS.md`, `WHITEBOARD.md` and `WORK.yaml`. No runtime module and no probe question or pass mark changed.
 
 ## 8. The next upcoming development tasks
 

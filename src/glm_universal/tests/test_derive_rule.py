@@ -3,6 +3,12 @@ interpreter re-derives it.
 
 *Created 14 December 2026 (Phase 271, directive D24, step 2 of the review).*
 
+*Last altered 21 December 2026 (Phase 443, DERIVED_COUNT_FOUR_STUDY: two records for
+the remaining computed probe answers -- the prefix code with lengths 1, 2, 3, 3 has
+Kraft sum 1, and energy at 1/4 is more abstract than water at 1/1 by the exact
+difference 3/4 -- held to the live stack answer and exact output, with a planted
+prefix record one away refused; the rule reads 26 of 26.*
+
 *Last altered 21 December 2026 (Phase 442, DERIVED_COUNT_THREE_STUDY: three records
 for the live math answers the question path already returns with a `derive` plan --
 2 + 2 = 4, gcd(12, 18) = 6 and 91 is not prime with least divisor 7 (91 = 7 x 13) --
@@ -53,12 +59,13 @@ def test_the_declared_derivations_are_re_derived():
         "projectile-height-30-20-10", "photon-energy-400nm",
         "metres-3-in-feet", "like-terms-2-3x-4-5x", "quadratic-roots-2-3",
         "derivative-4x3-2x2-7x-9", "indefinite-integral-3x2-2x",
-        "arithmetic-add-2-2", "gcd-12-18", "prime-91-factor-7"]
+        "arithmetic-add-2-2", "gcd-12-18", "prime-91-factor-7",
+        "prefix-kraft-1-2-3-3", "abstract-concrete-energy-water-3-4"]
     for item in checked:
         assert item.status == "derived", item.detail
         assert item.rederived == item.value
         assert item.counts
-    assert rule.count() == {"derived": 24, "of": 24}
+    assert rule.count() == {"derived": 26, "of": 26}
 
 
 def test_the_values_are_the_tree_s_own():
@@ -93,6 +100,8 @@ def test_the_values_are_the_tree_s_own():
     assert values["arithmetic-add-2-2"] == 4
     assert values["gcd-12-18"] == 6
     assert values["prime-91-factor-7"] == 7
+    assert values["prefix-kraft-1-2-3-3"] == 1
+    assert values["abstract-concrete-energy-water-3-4"] == Fraction(3, 4)
 
 
 def test_each_new_record_is_its_law_s_own_output():
@@ -264,6 +273,44 @@ def test_the_math_records_are_the_stack_s_own_answers():
     assert values["prime-91-factor-7"] * 13 == 91
 
 
+def test_the_remaining_probe_records_are_the_stack_s_own_answers():
+    """The prefix-code and abstraction records match live stack answers."""
+    from glm_universal.runtime.router import ask_routed
+    from glm_universal.runtime.session import GeometricSession
+
+    session = GeometricSession()
+    prefix = ask_routed(session,
+                        "construct prefix code with lengths 1, 2, 3, 3")
+    assert prefix.ok
+    assert "prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1)" in prefix.answer
+    compare = ask_routed(session, "is energy more abstract than water?")
+    assert compare.ok
+    assert "energy is more abstract than water" in compare.answer
+    assert "by an exact 3/4" in compare.answer
+    assert compare.expected.get("faculty") == "derive"
+    assert compare.expected.get("difference") == "3/4"
+    assert compare.expected.get("value") == "winner=energy"
+    values = {item.id: item.value for item in rule.ledger()}
+    assert values["prefix-kraft-1-2-3-3"] == 1
+    assert values["abstract-concrete-energy-water-3-4"] == Fraction(3, 4)
+    assert values["abstract-concrete-energy-water-3-4"] == (
+        Fraction(1, 1) - Fraction(1, 4))
+
+
+def test_a_new_prefix_record_one_away_is_refused():
+    """The prefix record is refused when its value is 0 instead of 1."""
+    source = [row for row in rule.DECLARED
+              if row.id == "prefix-kraft-1-2-3-3"][0]
+    near = rule.Derivation(
+        id="planted-prefix-one-away", claim="one away from the Kraft sum",
+        value=Fraction(0), premises=source.premises,
+        produced_by="planted", rederive=source.rederive)
+    got = rule.verify(near)
+    assert got.status == "refused" and not got.counts
+    assert got.rederived == Fraction(1)
+    assert "disagrees" in got.detail
+
+
 def test_a_new_arithmetic_record_one_away_is_refused():
     """The sum record is refused when its value is 5 instead of 4."""
     source = [row for row in rule.DECLARED
@@ -348,14 +395,14 @@ def test_the_record_refuses_a_float_value_and_an_unnamed_source():
 
 def test_the_report_names_every_record_and_its_verdict():
     text = rule.report()
-    assert text.startswith("DERIVE RULE (D24)  24 of 24")
+    assert text.startswith("DERIVE RULE (D24)  26 of 26")
     for row in rule.DECLARED:
         assert row.id in text
-    assert text.count("[derived]") == 24
+    assert text.count("[derived]") == 26
 
 
 def test_the_rule_s_own_checks_all_hold():
     got = rule.check()
     assert got["met"] == len(got["marks"]) == 4
     assert all(got["marks"].values())
-    assert got["count"] == {"derived": 24, "of": 24}
+    assert got["count"] == {"derived": 26, "of": 26}

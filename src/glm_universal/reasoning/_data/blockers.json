@@ -46,7 +46,7 @@
  "claim": "what is demonstrated here is coverage and mechanism, not reasoning: the probe measures how much open natural language the system takes at all, the ledger says which of table lookup, geometric addressing and derivation each measured result actually is, and the blockers name what stands between the two.",
  "figures": {
   "escalation.refused": 101,
-  "faculty.derived_count": 32,
+  "faculty.derived_count": 34,
   "lexicon.coverage": "62/127",
   "lexicon.coverage_with_forms": "74/127",
   "lexicon.out_of_lexicon": 65,
@@ -278,6 +278,18 @@
    "measured_in": "glm_universal.reasoning.derive_rule",
    "result": "91 is not prime: its least divisor greater than 1 is 7 (91 = 7 x 13)",
    "why": "the typed planner tests primality by trial division and reports 91 = 7 x 13, and a fresh interpreter re-derives the least divisor 7 from the declared number alone (record prime-91-factor-7)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the prefix code with lengths 1, 2, 3, 3 (Kraft sum 1)",
+   "why": "the prefix-code frame returns code 0, 10, 110, 111 with Kraft sum 1, and a fresh interpreter re-derives 1/2 + 1/4 + 1/8 + 1/8 = 1 from the declared lengths and alphabet size alone (record prefix-kraft-1-2-3-3)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "energy is more abstract than water on the abstract_concrete scale (difference 3/4)",
+   "why": "the order plan compares the stored abstract_concrete values 1/4 for energy and 1/1 for water, and a fresh interpreter re-derives the exact difference 3/4 from the declared values alone (record abstract-concrete-energy-water-3-4)"
   }
  ],
  "lexicon": {
@@ -1221,7 +1233,7 @@
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "3dee1264f76d27cb69ff0e03b8fbe39be52d5a13a27ec29b8ab4dc3ef5bfc12c",
+ "source_digest": "f3413713315c8955359817a2d96452360a98ce76417e6221dac467f7946ddb27",
  "unrecognised": 17,
  "vocabulary": {
   "baseline": {
