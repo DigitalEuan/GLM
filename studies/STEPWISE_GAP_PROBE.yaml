@@ -7,9 +7,9 @@
 # Last altered 22 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'This pre-registration declares 12 adversarial questions: 7 have exact reference answers,
-  5 require a named refusal; 2 of the 7 reference-answer cases are marked gap hypotheses; the pass mark
-  is 0 confident-wrong and 100 % gap accounting.'
+deciding_figure: '11 of 12 cases as declared: 6 reference answers correct and 5 required refusals named;
+  1 named gap (A4); 0 confident-wrong; 6 of 6 answered chains pass the chain check and their ladder gate;
+  1 gap recorded.'
 directives:
 - D7
 - D13
@@ -18,14 +18,15 @@ faculty: unknown
 file_refs:
   code:
   - evaluation/stepwise_cases.py
+  - evaluation/stepwise_gap_probe.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/stepwise_gap_probe.py
+  missing: []
   prose: STEPWISE_GAP_PROBE.md
   test:
   - test_nl_composition.py
+  - test_stepwise_gap_probe.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -48,7 +49,15 @@ marks:
   - P6
   - P7
   - P8
-  met: []
+  met:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  - P7
+  - P8
   missed: []
 perturbations: []
 phase: 0
@@ -79,15 +88,14 @@ sections:
   heading: 5. Files and scope
 - anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
   heading: 6. The next upcoming development tasks, and the benefit note
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Stepwise gap probe: an adversarial multi-step suite'
-verdict: 'Pending measurement after pre-registration: this document declares 12 adversarial questions
-  across branch, loop-boundary and refusal/safety groups. Each question declares its exact reference answer
-  or its required named refusal, its expected step and tool shape where it is a normal case, and whether
-  it is a declared gap hypothesis. A later round runs the suite in fresh interpreters and records every
-  outcome, including every named gap; it changes no runtime code to make a case pass. No measurement is
-  run and no evaluation module is written in this pre-registration round.'
+verdict: 'The adversarial suite answered or refused 11 of 12 cases as declared, with 0 confident-wrong,
+  and found one named gap: the cross-tool comparison in a condition (A4) refuses cleanly `UNKNOWN_STEP`
+  instead of computing the comparison. The nested conditional (A3) works and answers its reference `29`
+  in 5 steps with `gates` x2. The branch, loop-boundary and required-refusal cases hold as declared, and
+  every answered chain passes the chain check and its ladder gate.'
 wobble_deps: []

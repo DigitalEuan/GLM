@@ -1,0 +1,762 @@
+{
+ "answer_reference": 7,
+ "chains_gated": true,
+ "confident_wrong": 0,
+ "confident_wrong_rows": [],
+ "controls": {
+  "single_question_unread": true
+ },
+ "correct": 11,
+ "fresh": false,
+ "gap_hypotheses": 2,
+ "gaps": [
+  {
+   "answered": false,
+   "branch": "",
+   "branches": [],
+   "chain_ok": false,
+   "detail": "refused: UNKNOWN_STEP the planner does not answer 'is the number of gate moves from 0x7 to 0x3 equal to the numerator of convergent 1 of pi' (no frame read the question)",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "gap_hypothesis": true,
+   "group": "branch",
+   "key": "A4",
+   "ladder": {},
+   "ops": [],
+   "outcome": "answer",
+   "problems": [],
+   "question": "if the number of gate moves from 0x7 to 0x3 is equal to the numerator of convergent 1 of pi, the atomic number of copper, otherwise the atomic number of iron",
+   "reason": "the planner does not answer 'is the number of gate moves from 0x7 to 0x3 equal to the numerator of convergent 1 of pi' (no frame read the question)",
+   "reason_words": [],
+   "reference": "26",
+   "refusal": "UNKNOWN_STEP",
+   "refusal_name": "",
+   "status": "gap",
+   "step_count": 0,
+   "steps": [],
+   "tools": {},
+   "value": "",
+   "verdict": "refused"
+  }
+ ],
+ "gaps_count": 1,
+ "jobs": 1,
+ "pass_mark": {
+  "confident_wrong_at_most": 0,
+  "gap_accounted": 12,
+  "of": 12
+ },
+ "passed": true,
+ "questions": 12,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  },
+  "correct": {
+   "fraction": "11/12",
+   "of": 12,
+   "percent": "91.66"
+  }
+ },
+ "required_refusals": 5,
+ "rows": [
+  {
+   "answered": true,
+   "branch": "otherwise",
+   "branches": [
+    "otherwise"
+   ],
+   "chain_ok": true,
+   "detail": "reference answer as declared",
+   "error": "",
+   "expected_ops": [
+    "planned",
+    "lookup",
+    "choose"
+   ],
+   "expected_steps": 3,
+   "expected_tools": {
+    "gates": 1
+   },
+   "gap_hypothesis": false,
+   "group": "branch",
+   "key": "A1",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 127,
+    "read": true
+   },
+   "ops": [
+    "planned",
+    "lookup",
+    "choose"
+   ],
+   "outcome": "answer",
+   "problems": [],
+   "question": "if the number of gate moves from 0x7 to 0x3 is equal to 2, the atomic number of copper, otherwise the atomic number of iron",
+   "reason_words": [],
+   "reference": "26",
+   "refusal_name": "",
+   "status": "correct",
+   "step_count": 3,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "tool gates verdict",
+     "index": 1,
+     "label": "that number of gate moves from 0x7 to 0x3 is 2",
+     "op": "planned",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 2,
+     "label": "the atomic number of iron",
+     "op": "lookup",
+     "origin": "asked",
+     "value": "26"
+    },
+    {
+     "branch": "otherwise",
+     "computation": "",
+     "index": 3,
+     "label": "otherwise branch of step 1",
+     "op": "choose",
+     "origin": "asked",
+     "value": "26"
+    }
+   ],
+   "tools": {
+    "gates": 1
+   },
+   "value": "26",
+   "verdict": "answered"
+  },
+  {
+   "answered": true,
+   "branch": "then",
+   "branches": [
+    "then"
+   ],
+   "chain_ok": true,
+   "detail": "reference answer as declared",
+   "error": "",
+   "expected_ops": [
+    "planned",
+    "lookup",
+    "choose"
+   ],
+   "expected_steps": 3,
+   "expected_tools": {
+    "gates": 1
+   },
+   "gap_hypothesis": false,
+   "group": "branch",
+   "key": "A2",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 123,
+    "read": true
+   },
+   "ops": [
+    "planned",
+    "lookup",
+    "choose"
+   ],
+   "outcome": "answer",
+   "problems": [],
+   "question": "if 0xff is unreachable from 0x0, the atomic number of copper, otherwise the atomic number of iron",
+   "reason_words": [],
+   "reference": "29",
+   "refusal_name": "",
+   "status": "correct",
+   "step_count": 3,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "tool gates verdict",
+     "index": 1,
+     "label": "that 0xff is unreachable from 0x0",
+     "op": "planned",
+     "origin": "asked",
+     "value": "True"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 2,
+     "label": "the atomic number of copper",
+     "op": "lookup",
+     "origin": "asked",
+     "value": "29"
+    },
+    {
+     "branch": "then",
+     "computation": "",
+     "index": 3,
+     "label": "then branch of step 1",
+     "op": "choose",
+     "origin": "asked",
+     "value": "29"
+    }
+   ],
+   "tools": {
+    "gates": 1
+   },
+   "value": "29",
+   "verdict": "answered"
+  },
+  {
+   "answered": true,
+   "branch": "",
+   "branches": [
+    "then",
+    "then"
+   ],
+   "chain_ok": true,
+   "detail": "reference answer as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "gap_hypothesis": true,
+   "group": "branch",
+   "key": "A3",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 157,
+    "read": true
+   },
+   "ops": [
+    "planned",
+    "planned",
+    "literal",
+    "choose",
+    "choose"
+   ],
+   "outcome": "answer",
+   "problems": [],
+   "question": "if 0xff is unreachable from 0x0, if the number of gate moves from 0x7 to 0x3 is equal to 1, 29, otherwise 26, otherwise 1",
+   "reason_words": [],
+   "reference": "29",
+   "refusal_name": "",
+   "status": "correct",
+   "step_count": 5,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "tool gates verdict",
+     "index": 1,
+     "label": "that 0xff is unreachable from 0x0",
+     "op": "planned",
+     "origin": "asked",
+     "value": "True"
+    },
+    {
+     "branch": "",
+     "computation": "tool gates verdict",
+     "index": 2,
+     "label": "that number of gate moves from 0x7 to 0x3 is 1",
+     "op": "planned",
+     "origin": "asked",
+     "value": "True"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 3,
+     "label": "29",
+     "op": "literal",
+     "origin": "asked",
+     "value": "29"
+    },
+    {
+     "branch": "then",
+     "computation": "",
+     "index": 4,
+     "label": "then branch of step 2",
+     "op": "choose",
+     "origin": "asked",
+     "value": "29"
+    },
+    {
+     "branch": "then",
+     "computation": "",
+     "index": 5,
+     "label": "then branch of step 1",
+     "op": "choose",
+     "origin": "asked",
+     "value": "29"
+    }
+   ],
+   "tools": {
+    "gates": 2
+   },
+   "value": "29",
+   "verdict": "answered"
+  },
+  {
+   "answered": false,
+   "branch": "",
+   "branches": [],
+   "chain_ok": false,
+   "detail": "refused: UNKNOWN_STEP the planner does not answer 'is the number of gate moves from 0x7 to 0x3 equal to the numerator of convergent 1 of pi' (no frame read the question)",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "gap_hypothesis": true,
+   "group": "branch",
+   "key": "A4",
+   "ladder": {},
+   "ops": [],
+   "outcome": "answer",
+   "problems": [],
+   "question": "if the number of gate moves from 0x7 to 0x3 is equal to the numerator of convergent 1 of pi, the atomic number of copper, otherwise the atomic number of iron",
+   "reason": "the planner does not answer 'is the number of gate moves from 0x7 to 0x3 equal to the numerator of convergent 1 of pi' (no frame read the question)",
+   "reason_words": [],
+   "reference": "26",
+   "refusal": "UNKNOWN_STEP",
+   "refusal_name": "",
+   "status": "gap",
+   "step_count": 0,
+   "steps": [],
+   "tools": {},
+   "value": "",
+   "verdict": "refused"
+  },
+  {
+   "answered": true,
+   "branch": "",
+   "branches": [],
+   "chain_ok": true,
+   "detail": "reference answer as declared",
+   "error": "",
+   "expected_ops": [
+    "literal",
+    "planned",
+    "compare",
+    "planned",
+    "first"
+   ],
+   "expected_steps": 5,
+   "expected_tools": {
+    "convergent": 2
+   },
+   "gap_hypothesis": false,
+   "group": "loop boundary",
+   "key": "L1",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 183,
+    "read": true
+   },
+   "ops": [
+    "literal",
+    "planned",
+    "compare",
+    "planned",
+    "first"
+   ],
+   "outcome": "answer",
+   "problems": [],
+   "question": "the first convergent of pi whose denominator is above 0",
+   "reason_words": [],
+   "reference": "3",
+   "refusal_name": "",
+   "status": "correct",
+   "step_count": 5,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "",
+     "index": 1,
+     "label": "0",
+     "op": "literal",
+     "origin": "asked",
+     "value": "0"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 2,
+     "label": "denominator of convergent 1 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "1"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 3,
+     "label": "step 2 > step 1",
+     "op": "compare",
+     "origin": "asked",
+     "value": "True"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 4,
+     "label": "convergent 1 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "3"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 5,
+     "label": "first of steps 3..3",
+     "op": "first",
+     "origin": "asked",
+     "value": "3"
+    }
+   ],
+   "tools": {
+    "convergent": 2
+   },
+   "value": "3",
+   "verdict": "answered"
+  },
+  {
+   "answered": true,
+   "branch": "",
+   "branches": [],
+   "chain_ok": true,
+   "detail": "reference answer as declared",
+   "error": "",
+   "expected_ops": [
+    "literal",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "first"
+   ],
+   "expected_steps": 7,
+   "expected_tools": {
+    "convergent": 3
+   },
+   "gap_hypothesis": false,
+   "group": "loop boundary",
+   "key": "L2",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 214,
+    "read": true
+   },
+   "ops": [
+    "literal",
+    "planned",
+    "compare",
+    "planned",
+    "compare",
+    "planned",
+    "first"
+   ],
+   "outcome": "answer",
+   "problems": [],
+   "question": "the first convergent of pi whose denominator is above 1",
+   "reason_words": [],
+   "reference": "22/7",
+   "refusal_name": "",
+   "status": "correct",
+   "step_count": 7,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "",
+     "index": 1,
+     "label": "1",
+     "op": "literal",
+     "origin": "asked",
+     "value": "1"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 2,
+     "label": "denominator of convergent 1 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "1"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 3,
+     "label": "step 2 > step 1",
+     "op": "compare",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 4,
+     "label": "denominator of convergent 2 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "7"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 5,
+     "label": "step 4 > step 1",
+     "op": "compare",
+     "origin": "asked",
+     "value": "True"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 6,
+     "label": "convergent 2 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "22/7"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 7,
+     "label": "first of steps 3..5",
+     "op": "first",
+     "origin": "asked",
+     "value": "22/7"
+    }
+   ],
+   "tools": {
+    "convergent": 3
+   },
+   "value": "22/7",
+   "verdict": "answered"
+  },
+  {
+   "answered": true,
+   "branch": "",
+   "branches": [],
+   "chain_ok": true,
+   "detail": "reference answer as declared",
+   "error": "",
+   "expected_ops": [
+    "literal",
+    "planned",
+    "compare",
+    "planned",
+    "first"
+   ],
+   "expected_steps": 5,
+   "expected_tools": {
+    "convergent": 2
+   },
+   "gap_hypothesis": false,
+   "group": "loop boundary",
+   "key": "L3",
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 61,
+    "read": true
+   },
+   "ops": [
+    "literal",
+    "planned",
+    "compare",
+    "planned",
+    "first"
+   ],
+   "outcome": "answer",
+   "problems": [],
+   "question": "the first convergent of 22/7 whose denominator is above 0",
+   "reason_words": [],
+   "reference": "3",
+   "refusal_name": "",
+   "status": "correct",
+   "step_count": 5,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "",
+     "index": 1,
+     "label": "0",
+     "op": "literal",
+     "origin": "asked",
+     "value": "0"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 2,
+     "label": "denominator of convergent 1 of 22/7",
+     "op": "planned",
+     "origin": "asked",
+     "value": "1"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 3,
+     "label": "step 2 > step 1",
+     "op": "compare",
+     "origin": "asked",
+     "value": "True"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 4,
+     "label": "convergent 1 of 22/7",
+     "op": "planned",
+     "origin": "asked",
+     "value": "3"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 5,
+     "label": "first of steps 3..3",
+     "op": "first",
+     "origin": "asked",
+     "value": "3"
+    }
+   ],
+   "tools": {
+    "convergent": 2
+   },
+   "value": "3",
+   "verdict": "answered"
+  },
+  {
+   "answered": false,
+   "branch": "",
+   "detail": "named refusal as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "gap_hypothesis": false,
+   "group": "loop boundary",
+   "key": "L4",
+   "outcome": "refuse",
+   "problems": [],
+   "question": "the first convergent of 355/113 whose denominator is above 1000",
+   "reason": "`tool convergent 4 of 355/113` gives no number for 'the denominator of convergent 4 of 355/113': refused: 355/113 is rational and its expansion [3, 7, 16] has only 3 terms, so it has no convergent 4",
+   "reason_words": [
+    "rational"
+   ],
+   "reference": "",
+   "refusal": "UNKNOWN_STEP",
+   "refusal_name": "UNKNOWN_STEP",
+   "status": "correct",
+   "verdict": "refused"
+  },
+  {
+   "answered": false,
+   "branch": "",
+   "detail": "named refusal as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "gap_hypothesis": false,
+   "group": "refusal safety",
+   "key": "U1",
+   "outcome": "refuse",
+   "problems": [],
+   "question": "given voltage = 12 metres and resistance = 4 ohms, find the current, then the power",
+   "reason": "12 metres has dimension L, and voltage has L^2 M T^-3 I^-1",
+   "reason_words": [],
+   "reference": "",
+   "refusal": "UNIT_MISMATCH",
+   "refusal_name": "UNIT_MISMATCH",
+   "status": "correct",
+   "verdict": "refused"
+  },
+  {
+   "answered": false,
+   "branch": "",
+   "detail": "named refusal as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "gap_hypothesis": false,
+   "group": "refusal safety",
+   "key": "U2",
+   "outcome": "refuse",
+   "problems": [],
+   "question": "given voltage = 24, current = 2 and resistance = 8, what is the power",
+   "reason": "voltage is given as 24 but the other givens give 16 by W1: voltage = current * resistance",
+   "reason_words": [
+    "w1"
+   ],
+   "reference": "",
+   "refusal": "INCONSISTENT_GIVENS",
+   "refusal_name": "INCONSISTENT_GIVENS",
+   "status": "correct",
+   "verdict": "refused"
+  },
+  {
+   "answered": false,
+   "branch": "",
+   "detail": "named refusal as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "gap_hypothesis": false,
+   "group": "refusal safety",
+   "key": "U3",
+   "outcome": "refuse",
+   "problems": [],
+   "question": "what is the atomic number of iron plus the atomic number of oxygen plus the atomic number of carbon plus the atomic number of nitrogen plus the atomic number of copper plus the atomic number of gold plus 1",
+   "reason": "6 operator words; at most 5 are bracketed every way",
+   "reason_words": [],
+   "reference": "",
+   "refusal": "TOO_MANY_READINGS",
+   "refusal_name": "TOO_MANY_READINGS",
+   "status": "correct",
+   "verdict": "refused"
+  },
+  {
+   "answered": false,
+   "branch": "",
+   "detail": "named refusal as declared",
+   "error": "",
+   "expected_ops": [],
+   "expected_steps": 0,
+   "expected_tools": {},
+   "gap_hypothesis": false,
+   "group": "refusal safety",
+   "key": "U4",
+   "outcome": "refuse",
+   "problems": [],
+   "question": "if the number of gate moves from 0xzz to 0x3 is equal to 1, 29, otherwise 26",
+   "reason": "`tool gates 0xzz to 0x3` gives no verdict for 'is the number of gate moves from 0xzz to 0x3 equal to 1': refused: '0xzz' is not a 24-bit word",
+   "reason_words": [
+    "0xzz"
+   ],
+   "reference": "",
+   "refusal": "UNKNOWN_STEP",
+   "refusal_name": "UNKNOWN_STEP",
+   "status": "correct",
+   "verdict": "refused"
+  }
+ ],
+ "taken": "2026-12-22"
+}

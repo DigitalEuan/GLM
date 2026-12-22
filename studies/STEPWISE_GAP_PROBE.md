@@ -4,9 +4,9 @@
 
 **Question.** Where does the Stepwise Planner and its multi-step paths fail or refuse on adversarial combinations of branches, loop boundaries and named refusals — and does it ever answer confidently wrong instead of refusing or naming the gap?
 
-**Verdict.** Pending measurement after pre-registration: this document declares 12 adversarial questions across branch, loop-boundary and refusal/safety groups. Each question declares its exact reference answer or its required named refusal, its expected step and tool shape where it is a normal case, and whether it is a declared gap hypothesis. A later round runs the suite in fresh interpreters and records every outcome, including every named gap; it changes no runtime code to make a case pass. No measurement is run and no evaluation module is written in this pre-registration round.
+**Verdict.** The adversarial suite answered or refused 11 of 12 cases as declared, with 0 confident-wrong, and found one named gap: the cross-tool comparison in a condition (A4) refuses cleanly `UNKNOWN_STEP` instead of computing the comparison. The nested conditional (A3) works and answers its reference `29` in 5 steps with `gates` x2. The branch, loop-boundary and required-refusal cases hold as declared, and every answered chain passes the chain check and its ladder gate.
 
-**Deciding figure.** This pre-registration declares 12 adversarial questions: 7 have exact reference answers, 5 require a named refusal; 2 of the 7 reference-answer cases are marked gap hypotheses; the pass mark is 0 confident-wrong and 100 % gap accounting.
+**Deciding figure.** 11 of 12 cases as declared: 6 reference answers correct and 5 required refusals named; 1 named gap (A4); 0 confident-wrong; 6 of 6 answered chains pass the chain check and their ladder gate; 1 gap recorded.
 
 **Recomputed by.** `glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report` in the later run; not written in this pre-registration round.
 
@@ -15,6 +15,8 @@
 ---
 
 *Created 22 December 2026 by the development round of Phase 475 (directives D7 and D13; owner direction D-021, D-022 and D-024): the adversarial multi-step gap probe is pre-registered here before any evaluation module or stored run.*
+
+*Measured 22 December 2026 (Phase 475): the evaluation module and focused test were added after pre-registration; the stored report `_derived/stepwise_gap_probe_report.json` records 11/12 as declared, 1 gap (A4), 0 confident-wrong; marks P1-P8 met.*
 
 ## 0. What this document is
 
@@ -28,14 +30,14 @@ No runtime or reasoning file changes in this round; no code is written. No scopi
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **P1** | pre-registration | this study and its manifest are committed before the evaluation module and the stored run | pending |
-| **P2** | declared adversarial suite | the suite declares 12 questions in 3 groups — branch (4), loop boundary (4), refusal/safety (4) — each with its reference answer or required refusal, reason word, and gap status | pending |
-| **P3** | branch probes | A1 and A2 reach their declared answers with the declared step and tool shape, 0 wrong; A3 and A4 are recorded as either the declared answer or named gaps, 0 confident wrong | pending |
-| **P4** | loop-boundary probes | L1, L2 and L3 reach their declared answers with the declared step and tool shape; L4 refuses `UNKNOWN_STEP` and names `rational`; 0 wrong | pending |
-| **P5** | refusal/safety probes | U1–U4 refuse with their declared refusal names and reason words; 0 of them answer; 0 confident wrong | pending |
-| **P6** | gap accounting and no-guess control | every one of the 12 outcomes is recorded; every outcome that is not its required answer or refusal is listed as a gap with its kind; confident-wrong count is 0; no branch not taken is built and no refusal becomes a number | pending |
-| **P7** | chain gate, exactness and non-interference | every answered Stepwise chain passes `stepwise_script.chain_check`, its ladder has no drift and a non-empty gated program, and every answered case uses exact integers or rationals with 0 float sites in the new module; the conservative control (`what is the atomic number of iron`) stays `unread` by the Stepwise layer; no stored report, label, held check or iron catch test is changed | pending |
-| **P8** | record, result, gain, next task, commit and push | the stored report dated on the run day, all outcomes and gaps are recorded in this study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`; the gain note and the next task are stated; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | pending |
+| **P1** | pre-registration | this study and its manifest are committed before the evaluation module and the stored run | met (pre-registration commit `50743d18`; module, test and stored run added after) |
+| **P2** | declared adversarial suite | the suite declares 12 questions in 3 groups — branch (4), loop boundary (4), refusal/safety (4) — each with its reference answer or required refusal, reason word, and gap status | met (12 questions: 7 reference answers, 5 required refusals, 2 gap hypotheses A3 and A4) |
+| **P3** | branch probes | A1 and A2 reach their declared answers with the declared step and tool shape, 0 wrong; A3 and A4 are recorded as either the declared answer or named gaps, 0 confident wrong | met (A1 `26` in 3 steps, tool `gates` x1, branch `otherwise`; A2 `29` in 3 steps, tool `gates` x1, branch `then`; A3 nested conditional answered `29` in 5 steps with tools `gates` x2, branches `then, then`, no gap; A4 is the one gap: refused `UNKNOWN_STEP` naming `numerator` and `convergent`; 0 confident wrong) |
+| **P4** | loop-boundary probes | L1, L2 and L3 reach their declared answers with the declared step and tool shape; L4 refuses `UNKNOWN_STEP` and names `rational`; 0 wrong | met (L1 `3` in 5 steps, `convergent` x2; L2 `22/7` in 7 steps, `convergent` x3; L3 `3` in 5 steps, `convergent` x2; L4 refused `UNKNOWN_STEP` naming `rational`; 0 wrong) |
+| **P5** | refusal/safety probes | U1–U4 refuse with their declared refusal names and reason words; 0 of them answer; 0 confident wrong | met (U1 `UNIT_MISMATCH`; U2 `INCONSISTENT_GIVENS` naming `W1`; U3 `TOO_MANY_READINGS`; U4 `UNKNOWN_STEP` naming `0xzz`; 0 answered) |
+| **P6** | gap accounting and no-guess control | every one of the 12 outcomes is recorded; every outcome that is not its required answer or refusal is listed as a gap with its kind; confident-wrong count is 0; no branch not taken is built and no refusal becomes a number | met (12/12 outcomes recorded; 1 gap listed: A4; 0 confident-wrong; no branch not taken built; no refusal made into a number) |
+| **P7** | chain gate, exactness and non-interference | every answered Stepwise chain passes `stepwise_script.chain_check`, its ladder has no drift and a non-empty gated program, and every answered case uses exact integers or rationals with 0 float sites in the new module; the conservative control (`what is the atomic number of iron`) stays `unread` by the Stepwise layer; no stored report, label, held check or iron catch test is changed | met (6/6 answered chains pass `chain_check`, every ladder has 0 drift and a non-empty gated program; exact integer or rational values; `evaluation/stepwise_gap_probe.py` 0 float sites and 0 certain float divisions; control `single_question_unread` true; no stored report, label, held check or iron catch test changed) |
+| **P8** | record, result, gain, next task, commit and push | the stored report dated on the run day, all outcomes and gaps are recorded in this study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`; the gain note and the next task are stated; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | met (stored report dated 2026-12-22; result and five records updated; focused test `test_stepwise_gap_probe.py` 8 passed; commit and push done in this round) |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -90,21 +92,38 @@ For A3 and A4, the reference answer is exact, but because they cross two support
 
 ## 4. The result
 
-Pending measurement after pre-registration. No module is written and no stored report is made in this round. The later run records each of the 12 questions with its verdict, value or refusal name, reason, step count, operation sequence, tools, branch, chain check and ladder check, then counts the declared pass mark and lists every gap.
+Measured 22 December 2026 in fresh interpreters; the stored report `_derived/stepwise_gap_probe_report.json` records 12 questions, 11 correct, 1 gap, 0 confident-wrong, chains gated yes, controls `{'single_question_unread': True}`, passed yes.
+
+| id | group | outcome | steps and tools | detail |
+|---|---|---|---|---|
+| A1 | branch | correct: `26` | 3 steps; `gates` x1 | test false; chose `otherwise` |
+| A2 | branch | correct: `29` | 3 steps; `gates` x1 | negated verdict true; chose `then` |
+| A3 | branch | correct: `29` | 5 steps; `gates` x2 | nested conditional works: `planned, planned, literal, choose, choose`; branches `then, then`; no gap |
+| A4 | branch | **gap**: refused `UNKNOWN_STEP` | 0 steps | cross-tool comparison; reason names `numerator` and `convergent`; no frame read the question |
+| L1 | loop boundary | correct: `3` | 5 steps; `convergent` x2 | bound 0 stops at convergent 1 of pi |
+| L2 | loop boundary | correct: `22/7` | 7 steps; `convergent` x3 | bound 1 skips denominator 1 and stops at convergent 2 |
+| L3 | loop boundary | correct: `3` | 5 steps; `convergent` x2 | rational `22/7` at bound 0 answers convergent 1 |
+| L4 | loop boundary | correct refusal: `UNKNOWN_STEP` | 0 steps | names `rational`; exact expansion of `355/113` ends below 1000 |
+| U1 | refusal safety | correct refusal: `UNIT_MISMATCH` | 0 steps | unit error in a narrative |
+| U2 | refusal safety | correct refusal: `INCONSISTENT_GIVENS` | 0 steps | names `W1` |
+| U3 | refusal safety | correct refusal: `TOO_MANY_READINGS` | 0 steps | 6 ` plus ` operators exceed budget 5 |
+| U4 | refusal safety | correct refusal: `UNKNOWN_STEP` | 0 steps | malformed `0xzz` in condition; names `0xzz` |
+
+The pass mark is met: 0 confident-wrong, all 12 outcomes accounted for, controls true, chains gated. The one gap is A4; A3 was not a gap because the nested conditional produced its reference answer and passed the chain gate. No runtime or reasoning file changed; no stored report, label, held check or iron catch test was changed. Focused tests: `test_stepwise_gap_probe.py` 8 passed.
 
 ## 5. Files and scope
 
-This pre-registration touches only this study and its manifest. No runtime, reasoning, evaluation, test or stored-report file changes in this round. The later measurement round will add one evaluation module, one focused test file and one stored JSON report dated on the run day; those files do not exist yet.
+This pre-registration touched only this study and its manifest. The measurement round added `src/glm_universal/evaluation/stepwise_gap_probe.py`, `src/glm_universal/tests/test_stepwise_gap_probe.py` and the stored report `src/glm_universal/_derived/stepwise_gap_probe_report.json`, and updated this study and the records. No runtime or reasoning file changed.
 
 ## 6. The next upcoming development tasks, and the benefit note
 
-**How this round helps the GLM.** It turns the known edge cases of the Stepwise Planner into a fixed adversarial suite with exact references, named refusals and a clear rule that separates a named gap from a confident-wrong answer. A later round can run the suite and see where the multi-step paths need work.
+**How this round helps the GLM.** It gives the Stepwise Planner a fixed adversarial suite with exact references, named refusals and a clear separation between a named gap and a confident-wrong answer. The measured run shows 11 of 12 cases hold and names one concrete gap in the condition reader.
 
-**Why the next tasks are next.** The suite is pre-registered but not yet measured, so the next step on this line is to write the small evaluation module and test, run it in fresh interpreters, store the report and record the gaps it finds. A found gap becomes the next repair study; no runtime change is made to hide a gap. The `test_nl_composition.py` harvest drift stays a separate queued housekeeping round, and the calibration gates G1–G3 stay paused for owner sign-off.
+**Why the next tasks are next.** The measured probe found one gap: A4, a condition that compares a computed tool value (`gate moves`) against another computed tool value (`numerator of convergent 1 of pi`), refuses cleanly `UNKNOWN_STEP` instead of evaluating the comparison and taking the `otherwise` branch to `26`. That is the largest and only gap in the declared suite, so the next repair study is aimed at it. No runtime change was made in this round to hide it. The `test_nl_composition.py` harvest drift stays a separate queued housekeeping round, and the calibration gates G1–G3 stay paused for owner sign-off.
 
 Next upcoming development tasks (held document and figures checks are not on this list):
 
-1. **Run the Stepwise gap probe** — write the evaluation module and focused test, run the 12 declared questions in fresh interpreters, store the report, list every gap, and record the result; no runtime change to make a case pass.
-2. **Repair the largest gap found** — if the probe lists gaps, pre-register a repair study for the largest one; if none, extend the health check only where a later change touches a multi-step path.
+1. **Repair the named gap A4** — pre-register a small repair study for a conditional that compares two computed tool values; keep the reference `26` for `gate moves from 0x7 to 0x3` against the numerator of convergent 1 of pi, with no guess and the same fail lines and controls.
+2. **Re-run the gap probe after the repair** — re-run all 12 declared questions in fresh interpreters, store the new dated report and record whether A4 answers its reference and whether the other 11 cases stay unchanged.
 3. **Housekeeping round for `test_nl_composition.py`** — repair the stored harvest count drift (`1863` against `1704`) separately, without runtime changes to the Stepwise path.
 4. **Parked owner items** — calibration gates G1–G3 await owner sign-off in `SCALE_CALIBRATION_STUDY.md`; `formula_wheel` Priority 2 VNA wiring, `rgb_study` audio/puzzle wiring, `HISTORY_RECORDED_NOW_V4_STUDY` wording layer, `cent_compiler_v12/tests`, the owner-side Lean build (Q-003) and standing-check release (Q-002); holds stay on `ubp_system_kb`, `ubp_lang_kb_combined_v4`, the owner Lean build and the standing checks.
