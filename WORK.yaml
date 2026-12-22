@@ -39,6 +39,7 @@
 # measured, 8 of 8 marks met; window measured, named open questions and
 # outside-head evidence in `DIALOGUE_REST_STUDY.md`).
 #
+# Last altered 21 December 2026 (Phase 442: `DERIVED_COUNT_THREE_STUDY.md` pre-registers Task 1 part 3 under marks J1-J8 -- three new declared records for the live derive answers `2 + 2 = 4`, `gcd(12, 18) = 6` and `91 is not prime: 91 = 7 x 13` (least divisor 7), ledger 29 of 33 -> 32 of 36, rule 21 of 21 -> 24 of 24, reach and iron catch test unchanged; no held check run).
 # Last altered 21 December 2026 (Phase 441: `REACH_WIDEN_STUDY.md` Task 3 measured under marks W1-W8, 8 of 8 met -- 30 new questions read 28/28 answerable correct, 0 wrong, 2/2 refusal controls calibrated, 7/7 paraphrase groups stable, split derive 24 / table 4; the six named reach fixes answer and `s-boiling-water` and `s-verify-two` stay named boundaries; the three scored sets are re-taken and stored: contract 245/245 with 0 wrong and 51/51 calibrated, held-out 89/90 with only the iron catch test wrong and 20/20 stable, adversarial 65/67 with 2/42 unexpected refusals, 0/67 wrong and 25/25 calibrated; reach probe 33/34, 0 wrong, 34 paraphrases kept; focused tests pass and the typed-plans cache is refreshed; Task 1 paused; no held check run).
 # Last altered 21 December 2026 (Phase 441: `REACH_WIDEN_STUDY.md` pre-registers Task 3 under marks W1-W8 -- seven new question classes with paraphrases, derived-vs-recalled split per class, six named reach fixes, three scored sets re-taken, confident-wrong 0 outside the named iron catch test; no held check run).
 # Last altered 21 December 2026 (Phase 440: owner policy D-024 logged; Task 1 paused; `SCORED_SETS_TWO_STUDY.md` pre-registered and measured Task 2 under marks T1-T8, 8 of 8 met: contract 245/245 with 0 wrong and 51/51 refusal reasons calibrated, held-out 89/90 with only the iron 55.84 catch test wrong and 20/20 paraphrase groups stable, adversarial 59/67 with 0 wrong and 8/42 unexpected refusals; lcm(0,5)=0 and H (Hydrogen) fix the two form misses; the answer-dashboard D7 is amended; the typed-plans cache is re-taken; no held check ran).
@@ -1747,31 +1748,29 @@
 # reading was retaken).
 
 schema: glm-work/v1
-last_altered: 21 December 2026  # Phase 441: Task 3 widened reach measured, marks W1-W8 met
+last_altered: 21 December 2026  # Phase 442: Task 1 part 3 pre-registered, marks J1-J8
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: machine-reading
-  phase: 441
-  focus: "Task 3 of the owner's development queue is measured and pushed, and Task 3 marks W1-W8 are met 8/8 in `REACH_WIDEN_STUDY.md`: seven new question classes and 30 declared questions answer through the typed planner and exact Fractions, the derive-vs-recall split is reported per class, adversarial unexpected refusals fall from 8/42 to 2/42, and confident-wrong stays zero outside the named iron catch test."
-  next_action: "Phase 441 Task 3 is closed: new set 28/28 answerable correct with 0 wrong, 2/2 refusal controls calibrated and 7/7 paraphrase groups stable (derive 24 / table 4); the three scored sets are re-taken and stored on 21 December 2026 (contract 245/245 with 0 wrong and 51/51 calibrated; held-out 89/90 with only the iron catch test wrong, 20/20 stable; adversarial 65/67 with 2/42 unexpected refusals, 0/67 wrong, 25/25 calibrated); probe 33/34 with 0 wrong and 34 paraphrases kept; focused tests pass and the typed-plans cache is refreshed. Next upcoming tasks (REACH_WIDEN_STUDY §5): (1) Task 1 later parts -- grow derived from 29 of 33 honestly; (2) remaining reach gaps -- `s-boiling-water` needs a declared sourced water property row or clean refusal cause, further classes and the two remaining adversarial refusals (`s-boiling-water`, `s-verify-two`); (3) Task 2 housekeeping -- report timing note and old evaluation readings kept as history; (4) BUILD_ORDER #5 typed multi-turn state; (5) BUILD_ORDER #6 external ground truth with the iron catch test kept named; (6) parked owner items -- formula_wheel Priority 2 VNA wiring, rgb_study audio/puzzle wiring, HISTORY_RECORDED_NOW_V4_STUDY wording layer, cent_compiler_v12/tests, and the owner-side Lean build (Q-003) and standing-check release (Q-002); holds stay: ubp_system_kb, ubp_lang_kb_combined_v4, the owner Lean build and the standing checks."
+  phase: 442
+  focus: "Task 1 part 3 of the owner's development queue, in one small batch: pre-register in `DERIVED_COUNT_THREE_STUDY.md` before code, then grow the derived count honestly from 29 of 33 by declaring three new records for the live derive answers `what is 2 + 2?` (4), `what is the greatest common divisor of 12 and 18?` (6) and `is 91 prime?` (least divisor 7, `91 = 7 x 13`); keep the table and addressed rows unchanged, keep reach unchanged, and leave the iron catch test and holds as they are."
+  next_action: "Phase 442 pre-registers Task 1 part 3 under marks J1-J8; then the three records and ledger rows are added only after fresh-interpreter re-derivation, the blockers cache is re-taken, the focused derive-rule/dashboard/blockers tests pass, reach is checked unchanged (33/34, 0 wrong, 1 refused, 34 paraphrases kept, typed planner 23, split derive 14 / table 9), and the result is recorded and pushed. Next upcoming tasks (DERIVED_COUNT_THREE_STUDY §8): (1) further Task 1 parts -- declare further stack derivations with exact values and compare the census engine by engine; (2) remaining reach gaps -- `s-boiling-water` needs a declared sourced water property row or clean refusal cause, further classes and the two remaining adversarial refusals (`s-boiling-water`, `s-verify-two`); (3) Task 2 housekeeping -- report timing note and old evaluation readings kept as history; (4) BUILD_ORDER #5 typed multi-turn state; (5) BUILD_ORDER #6 external ground truth with the iron catch test kept named; (6) parked owner items -- formula_wheel Priority 2 VNA wiring, rgb_study audio/puzzle wiring, HISTORY_RECORDED_NOW_V4_STUDY wording layer, cent_compiler_v12/tests, and the owner-side Lean build (Q-003) and standing-check release (Q-002); holds stay: ubp_system_kb, ubp_lang_kb_combined_v4, the owner Lean build and the standing checks."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
-    - studies/REACH_WIDEN_STUDY.md
-    - src/glm_universal/runtime/semantic_plan.py
-    - src/glm_universal/evaluation/reach_widen.py
-    - src/glm_universal/evaluation/scored_sets.py
-    - src/glm_universal/tests/test_reach_widen.py
+    - studies/DERIVED_COUNT_THREE_STUDY.md
+    - src/glm_universal/reasoning/derive_rule.py
+    - src/glm_universal/reasoning/blockers.py
+    - src/glm_universal/reasoning/_data/blockers.json
+    - src/glm_universal/tests/test_derive_rule.py
+    - src/glm_universal/tests/test_derive_dashboard.py
     - src/glm_universal/tests/README.md
-    - src/glm_universal/evaluation/README.md
-    - src/glm_universal/_derived/reach_widen_report.json
-    - src/glm_universal/_derived/scored_sets_report.json
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_reach_widen.py src/glm_universal/tests/test_semantic_plan.py src/glm_universal/tests/test_scored_sets.py -q"
-    - "PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation.reach_widen --store"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_derive_rule.py src/glm_universal/tests/test_derive_dashboard.py src/glm_universal/tests/test_blockers.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools blockers --write"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
