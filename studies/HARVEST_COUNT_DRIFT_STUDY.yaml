@@ -7,10 +7,9 @@
 # Last altered 22 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'This pre-registration declares 26 tests in `test_nl_composition.py` (baseline on the
-  current tree: 23 passed, 3 failed), a live harvest of 1,867 records before this round''s manifest (45
-  prose, 532 YAML, 87 derivations) and a stale stored measurement digest; after the repair all 26 tests
-  must pass and the stored report must be fresh with 8 of 8 marks.'
+deciding_figure: 26 of 26 tests pass in `test_nl_composition.py` (was 23 passed, 3 failed); 1,868 harvested
+  records with 0 failed source checks and 87 derivations re-derived; stored report fresh with 8 of 8 marks
+  and 0 minimum gaps; 0 files changed under `runtime/` or `evaluation/`.
 directives:
 - D7
 - D13
@@ -66,8 +65,7 @@ predecessors: []
 question: Can the queued `test_nl_composition.py` harvest count drift — the live harvest count against
   stale 1,704-record pins and a stale stored measurement — be repaired as a separate housekeeping round,
   with no runtime change, no label edit, the iron catch test unchanged and the holds kept?
-recomputed_by: '`glm_universal.reasoning.nl_composition.nl_composition_report` and `test_nl_composition.py`;
-  not re-taken in this pre-registration round.'
+recomputed_by: '`glm_universal.reasoning.nl_composition.nl_composition_report`.'
 related: []
 reversibility:
   class: unknown
@@ -89,13 +87,15 @@ sections:
   heading: 5. Files and scope
 - anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
   heading: 6. The next upcoming development tasks, and the benefit note
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Harvest count drift: bring the test_nl_composition.py pins and stored report level'
-verdict: 'Pending measurement after pre-registration: this document declares a housekeeping repair before
-  any file edit. The repair raises the stale harvest counts in `reasoning/nl_composition_tasks.py` and
-  `test_nl_composition.py` to the live measured counts and re-takes the stored `nl_composition_study.json`
-  with its own writer. No runtime or evaluation code changes, and the Stepwise path is not touched.'
+verdict: The queued `test_nl_composition.py` harvest count drift is repaired as a separate housekeeping
+  round. The live harvest now holds 1,868 records (45 prose, 533 YAML, 87 derivations and the same 1,213
+  structured records across the other sources); the declared minima, the test pins and the stored `nl_composition_study.json`
+  are level with the live harvest. `test_nl_composition.py` passes 26 of 26 tests (baseline 23 passed,
+  3 failed), the stored report is fresh with 8 of 8 marks and 0 failed source checks, and no runtime or
+  evaluation code, label, iron catch test or hold changes.
 wobble_deps: []

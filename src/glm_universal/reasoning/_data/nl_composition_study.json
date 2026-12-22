@@ -125,7 +125,7 @@
     "missing": [],
     "passed": true,
     "question": "is cold in stellar_surface hotter than hot in tea?",
-    "text": "Yes: cold in stellar_surface is hotter than hot in tea is true -- cold in stellar_surface is 8000/1 K and hot in tea is 363/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it"
+    "text": "Yes: cold in stellar_surface is hotter than hot in tea is true -- cold in stellar_surface is 8000/1 K and hot in tea is 363/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it; compared on the temperature scale in K"
    }
   ],
   "dialogue": [
@@ -501,7 +501,7 @@
   "all_rich": true,
   "counts": {
    "chemistry": 118,
-   "derivations": 11,
+   "derivations": 87,
    "facts": 4,
    "forms": 22,
    "harmonics": 28,
@@ -513,11 +513,11 @@
    "physics": 726,
    "prose": 45,
    "units": 17,
-   "yaml": 445
+   "yaml": 533
   },
   "minima": {
    "chemistry": 118,
-   "derivations": 11,
+   "derivations": 87,
    "facts": 4,
    "forms": 22,
    "harmonics": 28,
@@ -529,7 +529,7 @@
    "physics": 726,
    "prose": 45,
    "units": 17,
-   "yaml": 445
+   "yaml": 533
   },
   "minimum_gaps": {
    "chemistry": 0,
@@ -547,12 +547,12 @@
    "units": 0,
    "yaml": 0
   },
-  "records_total": 1704,
+  "records_total": 1868,
   "verification": {
-   "checked": 1704,
+   "checked": 1868,
    "counts": {
     "chemistry": 118,
-    "derivation": 11,
+    "derivation": 87,
     "fact": 4,
     "form": 22,
     "harmonics": 28,
@@ -564,13 +564,13 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 445
+    "yaml": 533
    },
-   "derivations_rechecked": 11,
+   "derivations_rechecked": 87,
    "failed": [],
-   "fresh_total": 1704,
+   "fresh_total": 1868,
    "ok": true,
-   "records_total": 1704
+   "records_total": 1868
   }
  },
  "held": 8,
@@ -607,5 +607,5 @@
  "marks_missed": [],
  "of": 8,
  "phase": 302,
- "source_digest": "585cc43439ff9e7e17fdb65bc8681fc61eded4c64b5a8e17aa4bf5811029ecff"
+ "source_digest": "537b2bd883118b50e17cb1654f2eeac3305b8c1c559bde20e2b1551ba87faf08"
 }

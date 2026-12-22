@@ -23,6 +23,12 @@ round and must stay as they were.
 
 *Created 15 December 2026 (Phase 302; pre-registered before code).*
 
+*Last altered 22 December 2026 (Phase 477: harvest count drift repair -- the
+YAML count rises to 533 with the 354 study manifests, the 1 witness, 75 slice
+scalars, 2 slice aliases, 61 scalar paths and 40 non-scalar nodes, and the
+derivation count rises to 87 with `derive_rule.DECLARED`; the 45 prose records
+and the other 12 source counts are unchanged).*
+
 *Last altered 17 December 2026 (Phase 319: the YAML count rises to 445 with
 this round's study manifest; the Phase 302 structured counts and the 45 prose
 records are unchanged).*
@@ -258,7 +264,7 @@ MARKS: Tuple[str, ...] = ("H1", "H2", "M1", "M2", "M3", "R1", "R2", "O1")
 #: Minimum harvested full-meaning records by source, declared before the run.
 HARVEST_MINIMUMS = {
     "prose": 45,
-    "yaml": 445,
+    "yaml": 533,
     "physics": 726,
     "chemistry": 118,
     "molecules": 51,
@@ -270,5 +276,5 @@ HARVEST_MINIMUMS = {
     "forms": 22,
     "facts": 4,
     "measure_words": 64,
-    "derivations": 11,
+    "derivations": 87,
 }
