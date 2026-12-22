@@ -1,0 +1,105 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 22 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: the new reach-words set 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable,
+  derive 8 / table 4; baseline 0 correct and 12 refused becomes 12 correct.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - evaluation/reach_vocab.py
+  - runtime/semantic_plan.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - evaluation/reach_words.py
+  - tests/test_reach_words.py
+  prose: REACH_WORDS_STUDY.md
+  test:
+  - test_semantic_plan.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: REACH_WORDS_STUDY
+junctions: []
+last_altered: 22 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - M8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the GLM read three more question forms through exact rules and register values it already
+  holds — square-root questions with "for" or a bare number such as "what is the square root for 144",
+  "square root 196" and "sqrt 169", relative atomic mass questions such as "what is the relative atomic
+  mass of carbon", and prime factorisation questions with "for" such as "what is the prime factorisation
+  for 24" — with no guessed answer, while the reach probe, the iron catch test and the holds stay unchanged?
+recomputed_by: '`glm_universal.evaluation.reach_words.reach_words_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-the-code
+  heading: 1. The marks, declared before the code
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-files
+  heading: 3. Files
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-controls-and-refusals
+  heading: 5. Controls and refusals
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Reach words: square-root for and bare wordings, relative atomic mass wordings, and prime factorisation
+  for-wordings'
+verdict: 'The answer is yes. Three existing exact rules and register rows answer every case and no new
+  arithmetic is added. The readers accept only some forms: the square-root rule accepts "what is the square
+  root of 144", "square root of 144", "sqrt(144)" and "what is sqrt(81)?" but not "what is the square
+  root for 144", "square root for 169", "square root 196" or "sqrt 169"; the field rule accepts "what
+  is the atomic weight of carbon" and "what is the standard atomic weight of carbon" but not "what is
+  the relative atomic mass of carbon", "relative atomic mass of gold", "what is the relative atomic mass
+  for oxygen" or "relative atomic mass for gold"; the certificate rule accepts "prime factorisation of
+  24" and "factorise 24" but not "what is the prime factorisation for 24", "prime factorisation for 36",
+  "what is the prime factorization for 36" or "prime factorization for 24". The round widens the three
+  readers and the synonym table, then runs 12 questions in three classes with paraphrases. The stored
+  report of 22 December 2026 should read 12 of 12 correct, 0 wrong, 0 refused, 3 of 3 paraphrase groups
+  stable, with the split derive 8 / table 4 (baseline 0 correct, 12 refused, 0 wrong), and the 12 refused
+  answers become 12 correct answers. The reach probe stays 33 of 34 with 0 wrong and 1 refused (34 of
+  34 paraphrases kept), the stored scored sets stay as taken on 22 December 2026, and the iron catch test,
+  every label and the holds are untouched.'
+wobble_deps: []
