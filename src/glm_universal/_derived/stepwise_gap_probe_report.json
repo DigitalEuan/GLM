@@ -6,42 +6,11 @@
  "controls": {
   "single_question_unread": true
  },
- "correct": 11,
+ "correct": 12,
  "fresh": false,
  "gap_hypotheses": 2,
- "gaps": [
-  {
-   "answered": false,
-   "branch": "",
-   "branches": [],
-   "chain_ok": false,
-   "detail": "refused: UNKNOWN_STEP the planner does not answer 'is the number of gate moves from 0x7 to 0x3 equal to the numerator of convergent 1 of pi' (no frame read the question)",
-   "error": "",
-   "expected_ops": [],
-   "expected_steps": 0,
-   "expected_tools": {},
-   "gap_hypothesis": true,
-   "group": "branch",
-   "key": "A4",
-   "ladder": {},
-   "ops": [],
-   "outcome": "answer",
-   "problems": [],
-   "question": "if the number of gate moves from 0x7 to 0x3 is equal to the numerator of convergent 1 of pi, the atomic number of copper, otherwise the atomic number of iron",
-   "reason": "the planner does not answer 'is the number of gate moves from 0x7 to 0x3 equal to the numerator of convergent 1 of pi' (no frame read the question)",
-   "reason_words": [],
-   "reference": "26",
-   "refusal": "UNKNOWN_STEP",
-   "refusal_name": "",
-   "status": "gap",
-   "step_count": 0,
-   "steps": [],
-   "tools": {},
-   "value": "",
-   "verdict": "refused"
-  }
- ],
- "gaps_count": 1,
+ "gaps": [],
+ "gaps_count": 0,
  "jobs": 1,
  "pass_mark": {
   "confident_wrong_at_most": 0,
@@ -57,9 +26,9 @@
    "percent": "0.00"
   },
   "correct": {
-   "fraction": "11/12",
+   "fraction": "12/12",
    "of": 12,
-   "percent": "91.66"
+   "percent": "100.00"
   }
  },
  "required_refusals": 5,
@@ -305,11 +274,13 @@
    "verdict": "answered"
   },
   {
-   "answered": false,
+   "answered": true,
    "branch": "",
-   "branches": [],
-   "chain_ok": false,
-   "detail": "refused: UNKNOWN_STEP the planner does not answer 'is the number of gate moves from 0x7 to 0x3 equal to the numerator of convergent 1 of pi' (no frame read the question)",
+   "branches": [
+    "otherwise"
+   ],
+   "chain_ok": true,
+   "detail": "reference answer as declared",
    "error": "",
    "expected_ops": [],
    "expected_steps": 0,
@@ -317,22 +288,80 @@
    "gap_hypothesis": true,
    "group": "branch",
    "key": "A4",
-   "ladder": {},
-   "ops": [],
+   "ladder": {
+    "drift": [],
+    "error": "",
+    "gated_lines": 250,
+    "read": true
+   },
+   "ops": [
+    "planned",
+    "planned",
+    "compare",
+    "lookup",
+    "choose"
+   ],
    "outcome": "answer",
    "problems": [],
    "question": "if the number of gate moves from 0x7 to 0x3 is equal to the numerator of convergent 1 of pi, the atomic number of copper, otherwise the atomic number of iron",
-   "reason": "the planner does not answer 'is the number of gate moves from 0x7 to 0x3 equal to the numerator of convergent 1 of pi' (no frame read the question)",
    "reason_words": [],
    "reference": "26",
-   "refusal": "UNKNOWN_STEP",
    "refusal_name": "",
-   "status": "gap",
-   "step_count": 0,
-   "steps": [],
-   "tools": {},
-   "value": "",
-   "verdict": "refused"
+   "status": "correct",
+   "step_count": 5,
+   "steps": [
+    {
+     "branch": "",
+     "computation": "tool gates",
+     "index": 1,
+     "label": "number of gate moves from 0x7 to 0x3",
+     "op": "planned",
+     "origin": "asked",
+     "value": "1"
+    },
+    {
+     "branch": "",
+     "computation": "tool convergent",
+     "index": 2,
+     "label": "the numerator of convergent 1 of pi",
+     "op": "planned",
+     "origin": "asked",
+     "value": "3"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 3,
+     "label": "step 1 = step 2",
+     "op": "compare",
+     "origin": "asked",
+     "value": "False"
+    },
+    {
+     "branch": "",
+     "computation": "",
+     "index": 4,
+     "label": "the atomic number of iron",
+     "op": "lookup",
+     "origin": "asked",
+     "value": "26"
+    },
+    {
+     "branch": "otherwise",
+     "computation": "",
+     "index": 5,
+     "label": "otherwise branch of step 3",
+     "op": "choose",
+     "origin": "asked",
+     "value": "26"
+    }
+   ],
+   "tools": {
+    "convergent": 1,
+    "gates": 1
+   },
+   "value": "26",
+   "verdict": "answered"
   },
   {
    "answered": true,

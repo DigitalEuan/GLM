@@ -722,6 +722,19 @@ def segment_readings(seg: str) -> List[tuple]:
         return [("prime", a) for a in expression_readings(m.group(1))]
     if seg.startswith("is "):
         body = seg[3:]
+        # Phase 476 (STEPWISE_CONDITION_REPAIR_STUDY): a condition may compare
+        # two computed tool values exactly.  Each side becomes its own tool
+        # step and an exact `compare` step with symbol `=`; a side that is
+        # not a tool value stays on the existing verdict paths below.
+        m = re.fullmatch(r"(.+?) (?:is )?(?:equal to|exactly|the same as) "
+                         r"(.+)", body)
+        if m:
+            from . import tool_values as tv
+            left, right = m.group(1).strip(), m.group(2).strip()
+            if tv.read_value(left) is not None and \
+                    tv.read_value(right) is not None:
+                return [("cmp", "=", "equal", ("leaf", left),
+                         ("leaf", right))]
         for word, sym in _LARGER.items():
             needle = f" {word} than "
             for i in _positions(body, needle):
@@ -1078,7 +1091,10 @@ def _build(tree: tuple, b: Builder, leaves: Leaves, it: Optional[int],
         if overlap and x != y:
             raise Refused("PRECISION_OVERLAP", overlap)
         if kind == "cmp":
-            value = str(x > y if sym == ">" else x < y)
+            if sym == "=":
+                value = str(x == y)
+            else:
+                value = str(x > y if sym == ">" else x < y)
             return b.add("compare", (i, j), value, f"step {i} {sym} step {j}",
                          {"symbol": sym, "relation": rel})
         if x == y:

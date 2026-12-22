@@ -11,6 +11,7 @@ from pathlib import Path
 
 from glm_universal.evaluation import stepwise_gap_probe as GP
 from glm_universal.reasoning import exactness
+from glm_universal.reasoning import stepwise_script as ss
 from glm_universal.runtime import stepwise as sw
 from glm_universal.runtime.session import GeometricSession
 
@@ -53,15 +54,19 @@ class TestTheLiveEdgeCases:
         assert [s.detail.get("branch") for s in a.chain.steps
                 if s.detail.get("branch")] == ["then", "then"]
 
-    def test_the_cross_tool_condition_refuses_and_names_the_question(self):
+    def test_the_cross_tool_condition_now_answers_its_reference(self):
         a = sw.answer(
             GeometricSession(),
             "if the number of gate moves from 0x7 to 0x3 is equal to the "
             "numerator of convergent 1 of pi, the atomic number of copper, "
             "otherwise the atomic number of iron")
-        assert a.verdict == "refused"
-        assert a.refusal == "UNKNOWN_STEP"
-        assert "numerator" in a.reason and "convergent" in a.reason
+        assert a.answered and a.value == "26"
+        assert [s.op for s in a.chain.steps] == [
+            "planned", "planned", "compare", "lookup", "choose"]
+        assert [s.detail.get("branch") for s in a.chain.steps
+                if s.detail.get("branch")] == ["otherwise"]
+        ok, notes = ss.chain_check(a.chain)
+        assert ok, notes
 
     def test_the_loop_boundary_and_malformed_hex_refusal(self):
         a = sw.answer(
@@ -89,19 +94,25 @@ class TestTheStoredReport:
         assert data["answer_reference"] == 7
         assert data["required_refusals"] == 5
         assert data["gap_hypotheses"] == 2
-        assert data["correct"] == 11
-        assert data["gaps_count"] == 1
+        assert data["correct"] == 12
+        assert data["gaps_count"] == 0
         assert data["confident_wrong"] == 0
         assert data["chains_gated"] is True
         assert data["controls"] == {"single_question_unread": True}
         assert data["passed"] is True
-        assert [g["key"] for g in data["gaps"]] == ["A4"]
+        assert data["gaps"] == []
         rows = {r["key"]: r for r in data["rows"]}
         assert rows["A1"]["value"] == "26" and rows["A1"]["status"] == "correct"
         assert rows["A2"]["value"] == "29" and rows["A2"]["status"] == "correct"
         assert rows["A3"]["value"] == "29" and rows["A3"]["status"] == "correct"
-        assert rows["A4"]["status"] == "gap"
-        assert rows["A4"]["refusal"] == "UNKNOWN_STEP"
+        assert rows["A4"]["status"] == "correct"
+        assert rows["A4"]["value"] == "26"
+        assert rows["A4"]["step_count"] == 5
+        assert rows["A4"]["ops"] == [
+            "planned", "planned", "compare", "lookup", "choose"]
+        assert rows["A4"]["tools"] == {"gates": 1, "convergent": 1}
+        assert rows["A4"]["branches"] == ["otherwise"]
+        assert rows["A4"]["chain_ok"] is True
         assert rows["L2"]["value"] == "22/7"
         assert rows["L4"]["refusal"] == "UNKNOWN_STEP"
         assert rows["U1"]["refusal"] == "UNIT_MISMATCH"

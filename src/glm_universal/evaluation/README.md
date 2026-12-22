@@ -15,6 +15,8 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 22 December 2026 (Phase 476, `STEPWISE_CONDITION_REPAIR_STUDY`): the A4 condition now compares two computed tool values exactly; the re-run stored gap-probe report `_derived/stepwise_gap_probe_report.json` dated 22 December 2026 reads 12/12 correct, 0 gaps, 0 confident-wrong, chains gated yes, controls true, passed yes.*
+
 *Last altered 22 December 2026 (Phase 475, `STEPWISE_GAP_PROBE`): `stepwise_gap_probe.py` adds the 12-question adversarial multi-step suite across branch, loop-boundary and refusal/safety groups, recording each outcome, the named gap and confident-wrong status; the stored report `_derived/stepwise_gap_probe_report.json` dated 22 December 2026 reads 11/12 as declared, 1 gap (A4), 0 confident-wrong, chains gated yes.*
 
 *Last altered 22 December 2026 (Phase 472, `STEPWISE_HEALTH_STUDY`): `stepwise_health.py` adds the 11-question health check across easy, medium and complex bands, two odd stress questions, four refusals and the Python-dialect path, recording steps, tools, branch recovery and refusals; the stored report `_derived/stepwise_health_report.json` dated 22 December 2026 reads 7/7 answerable correct, 4/4 named refusals, 0 wrong, chains gated yes.*
@@ -391,7 +393,7 @@ The certificate frame now reads the wrapped `bezout coefficients` and `bezout id
 PYTHONPATH=src python3 -m glm_universal.evaluation.stepwise_gap_probe --timeout 120 --store
 ```
 
-`--store` writes `_derived/stepwise_gap_probe_report.json`. The stored report reads 11/12 as declared (6 reference answers correct, 5 required refusals named), 1 gap (A4 cross-tool comparison condition refused `UNKNOWN_STEP`), 0 confident-wrong, chains gated yes, controls true and passed yes.
+`--store` writes `_derived/stepwise_gap_probe_report.json`. The Phase 475 run read 11/12 as declared (6 reference answers correct, 5 required refusals named), 1 gap (A4 cross-tool comparison condition refused `UNKNOWN_STEP`), 0 confident-wrong, chains gated yes, controls true and passed yes. After the Phase 476 condition repair (`STEPWISE_CONDITION_REPAIR_STUDY.md`), the re-run stored report reads 12/12 correct, 0 gaps, 0 confident-wrong, chains gated yes, controls true and passed yes; A4 answers `26` in 5 steps with `gates` x1 and `convergent` x1 on branch `otherwise`.
 
 ## The Stepwise Planner health check (Phase 472, taken 22 December 2026)
 
@@ -718,7 +720,7 @@ The verify frame now reads `do X and Y have the same dimensions?`, `are the dime
 | `reach_terms.py` | the Phase 463 term reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_phrases.py` | the Phase 464 phrase reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_patterns.py` | the Phase 465 pattern reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
-| `stepwise_gap_probe.py` | the Phase 475 Stepwise adversarial gap probe: 12 declared multi-step questions across branch, loop-boundary and refusal/safety groups, outcomes, named gap, confident-wrong count, stored report and command line |
+| `stepwise_gap_probe.py` | the Phase 475 Stepwise adversarial gap probe (re-run in Phase 476 after the A4 repair): 12 declared multi-step questions across branch, loop-boundary and refusal/safety groups, outcomes, named gap, confident-wrong count, stored report and command line |
 | `stepwise_health.py` | the Phase 472 Stepwise Planner health check: 11 declared multi-step questions, step and tool counts, branch recovery, refusals, chain/ladder gate and stored report |
 | `comparison_reference.py` | the Phase 471 comparison-reference set: three question classes and their 12 questions, answered-with-clause and named-refusals rates, baseline and stored report, command line |
 | `reach_tail.py` | the Phase 470 tail reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |

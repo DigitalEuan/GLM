@@ -7,9 +7,9 @@
 # Last altered 22 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'This pre-registration declares 6 cases: 5 reference answers with exact steps and tools,
-  and 1 required named refusal; after the repair the full gap probe must read 12 of 12 correct, 0 gaps,
-  0 confident-wrong, chains gated yes, controls true and passed yes.'
+deciding_figure: 6 of 6 cases as declared in reference and refusal (5 answered, 1 named refusal), 0 confident-wrong;
+  5 of 5 answered chains pass the chain check and their ladder gate; full gap probe 12/12 correct, 0 gaps,
+  0 confident-wrong, passed yes; 7 of 8 marks met and 1 missed (R3, pre-registered C2/C3 branch-step name).
 directives:
 - D7
 - D13
@@ -22,11 +22,11 @@ file_refs:
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - tests/test_stepwise_condition_repair.py
+  missing: []
   prose: STEPWISE_CONDITION_REPAIR_STUDY.md
   test:
   - test_nl_composition.py
+  - test_stepwise_condition_repair.py
   - test_stepwise_gap_probe.py
   - test_stepwise_health.py
   - test_tool_verdicts.py
@@ -52,16 +52,23 @@ marks:
   - R6
   - R7
   - R8
-  met: []
-  missed: []
+  met:
+  - R1
+  - R2
+  - R4
+  - R5
+  - R6
+  - R7
+  - R8
+  missed:
+  - R3
 perturbations: []
 phase: 0
 predecessors: []
 question: Can the Stepwise Planner repair the one named gap from the adversarial gap probe — a conditional
   condition that compares two computed tool values — so that it computes the comparison exactly, refuses
   safely when either tool refuses, and keeps every other condition path unchanged?
-recomputed_by: '`glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report` and the focused
-  repair test in the later run; not written in this pre-registration round.'
+recomputed_by: '`glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report` and `test_stepwise_condition_repair.py`.'
 related: []
 reversibility:
   class: unknown
@@ -83,14 +90,18 @@ sections:
   heading: 5. Files and scope
 - anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
   heading: 6. The next upcoming development tasks, and the benefit note
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Stepwise condition repair: compare two computed tool values'
-verdict: 'Pending measurement after pre-registration: this document declares a small repair and six repair/regression
-  cases before any code changes. The repair lets a condition of the form `is <tool value> equal to <tool
-  value>` build one step for each tool value and one exact `compare` step with symbol `=`, then choose
-  the branch from that exact verdict. The measured round also re-runs all 12 questions of the adversarial
-  gap probe and stores the updated report. No code changes in this pre-registration round.'
+verdict: 'The repair closes the A4 gap: a condition comparing two computed tool values now builds one
+  exact tool step for each side and an exact `compare` step with symbol `=`, then chooses the branch from
+  that exact verdict. A4 now answers `26` in 5 steps (`planned, planned, compare, lookup, choose`; tools
+  `gates` x1 and `convergent` x1; branch `otherwise`). All six declared repair/regression cases reached
+  their exact reference or named refusal with 0 confident-wrong, and the full 12-question gap probe re-run
+  reads 12/12 correct, 0 gaps, 0 confident-wrong, chains gated yes, controls true, passed yes. One pre-registration
+  clause is missed: C2 and C3 branches are literal `29`/`26`, so their branch step is `literal`, not the
+  pre-registered `lookup`; the references, step count, tools and branches are exact. R3 is therefore recorded
+  as missed, as a declaration error rather than a repair failure.'
 wobble_deps: []

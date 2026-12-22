@@ -18,6 +18,8 @@
 
 *Measured 22 December 2026 (Phase 475): the evaluation module and focused test were added after pre-registration; the stored report `_derived/stepwise_gap_probe_report.json` records 11/12 as declared, 1 gap (A4), 0 confident-wrong; marks P1-P8 met.*
 
+*Re-run after repair 22 December 2026 (Phase 476, `STEPWISE_CONDITION_REPAIR_STUDY.md`): the stored report now reads 12/12 correct, 0 gaps, 0 confident-wrong; A4 answers `26` in 5 steps (`planned, planned, compare, lookup, choose`; `gates` x1 and `convergent` x1; branch `otherwise`); the Phase 475 result below remains the record of the gap found.*
+
 ## 0. What this document is
 
 This is a pre-registration for a **gap probe**, not an improvement round or a health check. The health check in `STEPWISE_HEALTH_STUDY.md` showed the ordinary easy, medium and complex paths work on its declared set. This probe attacks the edges of those paths: a branch whose test is false, a negated tool verdict, a nested conditional, a cross-tool comparison, loop bounds of 0 and 1, rational continued fractions at low and high bounds, a unit mismatch inside a narrative, inconsistent givens, too many operators, and a malformed hex word in a condition.

@@ -245,6 +245,13 @@ chain's column-3 script is written by `reasoning/stepwise_script.py`.
 `GLM.StepwisePlanner` is the proved half and
 `../../../studies/STEPWISE_PLANNER_STUDY.md` the measurement.
 
+Condition repair (Phase 476): a conditional condition of the form `is <tool
+value> equal to <tool value>` builds one exact tool step for each side and an
+exact `compare` step with symbol `=`; a tool side that refuses makes the
+condition refuse by name, never default to `false`. This closes the one named
+gap (A4) from the adversarial gap probe; `../../studies/STEPWISE_CONDITION_REPAIR_STUDY.md`
+is the measurement.
+
 Held precision (Phase 76): a goal or narrative chain that reads a register
 value gets a `precision: …` note stating the exact interval of its answer
 from the precision the register wrote the value at, or *exact* when the held
