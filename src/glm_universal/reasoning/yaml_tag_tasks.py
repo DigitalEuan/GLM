@@ -19,6 +19,11 @@ stay intact; this round's study manifest raises the harvest to 1,704 records.
 
 *Created 17 December 2026 (Phase 319; pre-registered before code).*
 
+*Last altered 22 December 2026 (Phase 478, LANGUAGE_PIN_LEVEL_STUDY:
+YAML_MINIMUM rises from 445 to 534, STUDY_MINIMUM from 266 to 355 and
+STRUCTURED_TOTAL from 1,214 to 1,290, so TOTAL_RECORDS reads the live 1,869;
+the declared prose minimum and prior totals are unchanged).*
+
 *Last altered 17 December 2026 (Phase 324: the supplied `squares_in_squares`
 item is absorbed and filed in `done/`, moving its 31 YAML files from `ToDo/`
 to `done/`; the bucket floors follow the filing move to 2 `ToDo` and 47
@@ -101,16 +106,17 @@ OLD_CONTROLS: Tuple[Tuple[str, str, str], ...] = (
 #: The six marks declared before the first run.
 MARKS: Tuple[str, ...] = ("T1", "T2", "T3", "T4", "T5", "T6")
 
-#: Minimum counts after this round: 45 prose records, 445 YAML records
-#: (266 study manifests including this round's own, 1 witness, 61 scalar-path
-#: records, 75 slice scalars, 2 slice aliases and 40 non-scalar nodes), and
-#: 266 study manifests.
+#: Minimum counts leveled in Phase 478: 45 prose records, 534 live YAML
+#: records (355 study manifests including this round's own, 1 witness, 61
+#: scalar-path records, 75 slice scalars, 2 slice aliases and 40 non-scalar
+#: nodes), and 355 study manifests.
 PROSE_MINIMUM: int = 45
-YAML_MINIMUM: int = 445
-STUDY_MINIMUM: int = 266
+YAML_MINIMUM: int = 534
+STUDY_MINIMUM: int = 355
 
-#: The structured harvest total, declared from Phase 302 and unchanged.
-STRUCTURED_TOTAL: int = 1214
+#: The structured harvest total, declared from Phase 302; leveled to the live
+#: 1,290 in Phase 478.
+STRUCTURED_TOTAL: int = 1290
 
 #: The expected total after this round's manifest.
 TOTAL_RECORDS: int = STRUCTURED_TOTAL + PROSE_MINIMUM + YAML_MINIMUM

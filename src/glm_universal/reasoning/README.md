@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 22 December 2026 (Phase 478, LANGUAGE_PIN_LEVEL_STUDY): nine task modules raise `STRUCTURED_TOTAL` from 1,214 to 1,290, `yaml_tag_tasks.py` raises `YAML_MINIMUM` from 445 to 534 and `STUDY_MINIMUM` from 266 to 355 (so `TOTAL_RECORDS` is 1,869), and `nl_composition_tasks.py` raises the yaml minimum to 534 with the new study manifest; the 11 language stored reports are re-taken and fresh at 6 of 6 marks and 1,869 records, no module is added and the module count stays 352.*
+
 *Last altered 22 December 2026 (Phase 477): harvest count drift repair -- `nl_composition_tasks.py` raises the declared minima to yaml 533 and derivations 87, and the stored `_data/nl_composition_study.json` is re-taken and fresh at 1,868 records with 8 of 8 marks; no module is added and the module count stays 352.*
 
 *Last altered 17 December 2026 (Phase 330): `erdos_lane_a.py` added and counted here -- the supplied `erdos_lefttosolve_study` Lane A reading of the four surveyed candidates, on the answering path as `tool erdos lane` with two English routes, marks A1-A6 in `ERDOS_LANE_A_STUDY.md` §3 and 8 tests; the module count is 352.*

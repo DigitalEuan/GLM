@@ -177,19 +177,19 @@
  "language": {
   "counts": {
    "prose": 45,
-   "yaml": 445
+   "yaml": 534
   },
   "fresh_records": 0,
   "minima": {
    "prose": 45,
-   "yaml": 445
+   "yaml": 534
   },
-  "study_minimum": 266,
+  "study_minimum": 355,
   "verification": {
-   "checked": 1704,
+   "checked": 1869,
    "counts": {
     "chemistry": 118,
-    "derivation": 11,
+    "derivation": 87,
     "fact": 4,
     "form": 22,
     "harmonics": 28,
@@ -201,23 +201,23 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 445
+    "yaml": 534
    },
-   "derivations_rechecked": 11,
+   "derivations_rechecked": 87,
    "failed": [],
-   "fresh_total": 1704,
+   "fresh_total": 1869,
    "ok": true,
-   "records_total": 1704
+   "records_total": 1869
   },
   "yaml": {
    "non_scalar": 40,
    "scalar_paths": 61,
    "slice_aliases": 2,
    "slice_scalars": 75,
-   "studies": 266,
+   "studies": 355,
    "tags": 0,
    "witness": 1,
-   "yaml": 445
+   "yaml": 534
   }
  },
  "marks": {
@@ -245,7 +245,7 @@
   "T6"
  ],
  "marks_missed": [],
- "module_digest": "21a2a4f41d8f02c4aa98e03b037c4e5e85203d0e132c72ae51d88f8d3dea4e2a",
+ "module_digest": "2a48d2468587541e65f7fc0e6554b56dfa401f94fbe99ade465c87c5a7fced02",
  "of": 6,
  "phase": 319,
  "prior_studies": {
@@ -334,12 +334,12 @@
    "ledger": 1,
    "other": 0
   },
-  "bytes_total": 7862406,
+  "bytes_total": 7944270,
   "files": [
    {
     "bucket": "ledger",
-    "bytes": 632748,
-    "lines": 9609,
+    "bytes": 714612,
+    "lines": 10578,
     "path": "source_material/INTAKE.yaml",
     "tags": 0
    },
@@ -689,7 +689,7 @@
   ],
   "files_total": 50,
   "files_with_tags": [],
-  "lines_total": 79287,
+  "lines_total": 80256,
   "parse_errors": [],
   "tag_count": 0,
   "tag_events": []
@@ -698,13 +698,13 @@
   "by_pattern": {},
   "records": 0,
   "sources": {
-   "yaml_tags": "f860c77011d22cc5ecc45821180eb7dd533e480ebce7899ed361a93e28132386"
+   "yaml_tags": "890c4664c137c95b5c01a067a88a2e2a5507c84859ebf544e1176fb739b79781"
   }
  },
  "structured": {
   "counts": {
    "chemistry": 118,
-   "derivations": 11,
+   "derivations": 87,
    "facts": 4,
    "forms": 22,
    "harmonics": 28,
@@ -718,7 +718,7 @@
   },
   "expected": {
    "chemistry": 118,
-   "derivations": 11,
+   "derivations": 87,
    "facts": 4,
    "forms": 22,
    "harmonics": 28,
@@ -731,6 +731,6 @@
    "units": 17
   },
   "intact": true,
-  "records_total": 1214
+  "records_total": 1290
  }
 }

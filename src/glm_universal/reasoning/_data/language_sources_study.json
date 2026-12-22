@@ -129,7 +129,7 @@
  "language": {
   "counts": {
    "prose": 45,
-   "yaml": 445
+   "yaml": 534
   },
   "minima": {
    "prose": 12,
@@ -151,10 +151,10 @@
   },
   "study_minimum": 256,
   "verification": {
-   "checked": 1704,
+   "checked": 1869,
    "counts": {
     "chemistry": 118,
-    "derivation": 11,
+    "derivation": 87,
     "fact": 4,
     "form": 22,
     "harmonics": 28,
@@ -166,21 +166,21 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 445
+    "yaml": 534
    },
-   "derivations_rechecked": 11,
+   "derivations_rechecked": 87,
    "failed": [],
-   "fresh_total": 1704,
+   "fresh_total": 1869,
    "ok": true,
-   "records_total": 1704
+   "records_total": 1869
   },
   "yaml": {
    "counts": {
-    "studies": 266,
+    "studies": 355,
     "witness": 1,
-    "yaml": 445
+    "yaml": 534
    },
-   "fresh_records": 273,
+   "fresh_records": 362,
    "study_glob": "studies/*.yaml",
    "witness": [
     {
@@ -221,7 +221,7 @@
   "L6"
  ],
  "marks_missed": [],
- "module_digest": "d5fe80556249fb786b4865701457446d1a975bb965e856eca12958c44ca40627",
+ "module_digest": "721d2181b02ad8f6392d7b1cf16e519235b50566958a2eab39cc40d3f72f4a98",
  "of": 6,
  "phase": 304,
  "prior_studies": {
@@ -241,12 +241,12 @@
  "sources": {
   "prose_bullet": "0e1db34819ed485e517cc9294ebb8ca6e6687fd175bbd8992ef05915d621110c",
   "prose_canonical": "de6553d41a2445b54b6ee0cf71973a64a5f9580c44cc278e7cc402514357b051",
-  "yaml": "9d61242b6798620d9c82d5e1ef2a73b3baa34da10e34a6b4641ba5d3b7136c2a"
+  "yaml": "6e6fdc2ad41d18b5e4e067e6e69407f351ceb67e5ae591ee54ca8844eebbd029"
  },
  "structured": {
   "counts": {
    "chemistry": 118,
-   "derivations": 11,
+   "derivations": 87,
    "facts": 4,
    "forms": 22,
    "harmonics": 28,
@@ -260,7 +260,7 @@
   },
   "expected": {
    "chemistry": 118,
-   "derivations": 11,
+   "derivations": 87,
    "facts": 4,
    "forms": 22,
    "harmonics": 28,
@@ -273,6 +273,6 @@
    "units": 17
   },
   "intact": true,
-  "records_total": 1214
+  "records_total": 1290
  }
 }

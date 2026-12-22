@@ -124,7 +124,7 @@
   "P6"
  ],
  "marks_missed": [],
- "module_digest": "9eee9db65b178bb82c66a90ae72b2a6fd84cad62a5842bb1c2286fe234aa075d",
+ "module_digest": "86c11deb4e7ec13ec82ac1b82c3c800e1fcaae2e49a8d16a974387b317679ae8",
  "of": 6,
  "phase": 303,
  "prior_benchmark": {
@@ -196,10 +196,10 @@
    "state"
   ],
   "verification": {
-   "checked": 1704,
+   "checked": 1869,
    "counts": {
     "chemistry": 118,
-    "derivation": 11,
+    "derivation": 87,
     "fact": 4,
     "form": 22,
     "harmonics": 28,
@@ -211,19 +211,19 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 445
+    "yaml": 534
    },
-   "derivations_rechecked": 11,
+   "derivations_rechecked": 87,
    "failed": [],
-   "fresh_total": 1704,
+   "fresh_total": 1869,
    "ok": true,
-   "records_total": 1704
+   "records_total": 1869
   }
  },
  "structured": {
   "counts": {
    "chemistry": 118,
-   "derivations": 11,
+   "derivations": 87,
    "facts": 4,
    "forms": 22,
    "harmonics": 28,
@@ -237,7 +237,7 @@
   },
   "expected": {
    "chemistry": 118,
-   "derivations": 11,
+   "derivations": 87,
    "facts": 4,
    "forms": 22,
    "harmonics": 28,
@@ -250,6 +250,6 @@
    "units": 17
   },
   "intact": true,
-  "records_total": 1214
+  "records_total": 1290
  }
 }

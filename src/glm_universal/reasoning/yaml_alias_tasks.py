@@ -13,6 +13,10 @@ two-record slice of a second supplied YAML document.
 The earlier 1,584 records and the marks of Phases 302 to 310 stay intact.
 
 *Created 17 December 2026 (Phase 316; pre-registered before code).*
+
+*Last altered 22 December 2026 (Phase 478, LANGUAGE_PIN_LEVEL_STUDY:
+STRUCTURED_TOTAL rises from 1,214 to 1,290 to match the live structured
+harvest; the declared v1 minima and prior totals are unchanged).*
 """
 
 from __future__ import annotations
@@ -196,8 +200,9 @@ PROSE_MINIMUM: int = 45
 YAML_MINIMUM: int = 403
 STUDY_MINIMUM: int = 264
 
-#: The structured harvest total, declared from Phase 302.
-STRUCTURED_TOTAL: int = 1214
+#: The structured harvest total, declared from Phase 302; leveled to the live
+#: 1,290 in Phase 478.
+STRUCTURED_TOTAL: int = 1290
 
 #: The expected total after the new records join.
 TOTAL_RECORDS: int = STRUCTURED_TOTAL + PROSE_MINIMUM + YAML_MINIMUM

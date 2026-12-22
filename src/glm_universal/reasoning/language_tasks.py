@@ -17,6 +17,10 @@ document:
 
 *Created 16 December 2026 (Phase 304; pre-registered before code).*
 
+*Last altered 22 December 2026 (Phase 478, LANGUAGE_PIN_LEVEL_STUDY:
+STRUCTURED_TOTAL rises from 1,214 to 1,290 to match the live structured
+harvest; the declared language minima are unchanged).*
+
 *Last altered 17 December 2026 (Phase 324: the witness source moves with the
 absorbed `squares_in_squares` item to `source_material/done/squares_in_squares`;
 the declared source path is this file's only change).*
@@ -140,8 +144,9 @@ LANGUAGE_MINIMUMS = {"prose": 12, "yaml": 257}
 #: The study-manifest minimum: every manifest on disk, this study included.
 STUDY_MINIMUM: int = 256
 
-#: The structured harvest total before prose joins, declared from Phase 302.
-STRUCTURED_TOTAL: int = 1214
+#: The structured harvest total before prose joins, declared from Phase 302;
+#: leveled to the live 1,290 in Phase 478.
+STRUCTURED_TOTAL: int = 1290
 
 #: The expected total after the language records join.
 TOTAL_RECORDS: int = STRUCTURED_TOTAL + LANGUAGE_MINIMUMS["prose"] + \

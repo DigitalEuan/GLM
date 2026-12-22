@@ -153,9 +153,9 @@
  "held": 6,
  "language": {
   "prose": 45,
-  "structured": 1214,
-  "total": 1704,
-  "yaml": 445
+  "structured": 1290,
+  "total": 1869,
+  "yaml": 534
  },
  "marks": {
   "E1": true,
@@ -182,7 +182,7 @@
   "E6"
  ],
  "marks_missed": [],
- "module_digest": "10b40ab54349dcbcfef7553806e77cd05793397f125e6b1f33afa3ec92022b8f",
+ "module_digest": "18590003d0e5aa967a6e4dec98e17dff057e522fb4262881a4bc69f86a1c166d",
  "of": 6,
  "phase": 309,
  "prior_studies": {
@@ -239,6 +239,6 @@
   "wrong": 0
  },
  "sources": {
-  "yaml": "9d61242b6798620d9c82d5e1ef2a73b3baa34da10e34a6b4641ba5d3b7136c2a"
+  "yaml": "6e6fdc2ad41d18b5e4e067e6e69407f351ceb67e5ae591ee54ca8844eebbd029"
  }
 }

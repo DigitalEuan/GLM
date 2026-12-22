@@ -7,6 +7,10 @@ prose path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 303).*
 
+*Last altered 22 December 2026 (Phase 478, LANGUAGE_PIN_LEVEL_STUDY: the
+harvest pins are leveled to the live 1,869 records, 87 derivations and 1,290
+structured records; the Phase 303 records and marks are unchanged).*
+
 *Last altered 17 December 2026 (Phase 319: this round's manifest joins the
 harvest, so the live check covers 1,704 records; the Phase 303 records and
 marks are unchanged).*
@@ -106,8 +110,8 @@ class TestTheProseHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1704
-        assert checked["derivations_rechecked"] == 11
+        assert checked["checked"] == checked["fresh_total"] == 1869
+        assert checked["derivations_rechecked"] == 87
         record = [r for r in harvested.all_records()
                   if r.kind == "prose"
                   and r.source.startswith("prose:" + T.SOURCE)][0]
@@ -182,7 +186,7 @@ class TestTheMeasurement:
         assert stored is not None, \
             "the stored measurement is stale; run the report writer"
         assert stored["held"] == stored["of"] == 6
-        assert stored["structured"]["records_total"] == 1214
+        assert stored["structured"]["records_total"] == 1290
         assert stored["prose"]["counts"] == {"prose": 6}
         assert stored["prior_benchmark"]["held"] == 8
         assert stored["prior_benchmark"]["stored_current"] is True

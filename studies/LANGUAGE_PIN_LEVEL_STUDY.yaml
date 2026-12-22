@@ -7,10 +7,10 @@
 # Last altered 22 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'Baseline 27 failed and 245 passed across the 11 language test files (25:51); live harvest
-  1,868 records (45 prose, 533 YAML including 354 study manifests, 87 derivations, 1,290 structured);
-  11 of the 12 stored language reports stale. Target: 12 test files pass, 12 stored reports fresh, 1,869
-  records with 0 failed source checks.'
+deciding_figure: 298 of 298 tests pass across the 12 focused language test files (baseline 27 failed,
+  245 passed over the 11 language files); 12 of 12 stored reports fresh, 8 of 8 and 6 of 6 marks with
+  0 missed; 1,869 harvested records with 0 failed source checks and 87 derivations re-derived; 0 files
+  changed under `runtime/` or `evaluation/`.
 directives:
 - D7
 - D13
@@ -80,7 +80,15 @@ marks:
   - U6
   - U7
   - U8
-  met: []
+  met:
+  - U1
+  - U2
+  - U3
+  - U4
+  - U5
+  - U6
+  - U7
+  - U8
   missed: []
 perturbations: []
 phase: 0
@@ -112,15 +120,16 @@ sections:
   heading: 5. Files and scope
 - anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
   heading: 6. The next upcoming development tasks, and the benefit note
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Language test pins and stored reports: level the other language studies to the live harvest'
-verdict: To be measured. This study pre-registers the housekeeping round that levels the remaining language
-  test pins and the stored language reports to the live harvest. The live harvest reads 1,868 records
-  before this round's study manifest and 1,869 after it (45 prose, 534 YAML including 355 study manifests,
-  87 derivations and 1,290 non-prose, non-YAML records including the 87 derivations). The 12 test files
-  and the 12 stored reports are leveled to those live counts, and no runtime or evaluation code, label,
-  iron catch test or hold changes.
+verdict: 'The other language pins and stored reports are leveled to the live harvest in one housekeeping
+  round. The live harvest now holds 1,869 records (45 prose, 534 YAML including 355 study manifests, 87
+  derivations and 1,290 non-prose, non-YAML records including the 87 derivations). The 12 language test
+  files pass 298 of 298 tests (baseline 27 failed, 245 passed over the 11 language files), and the 12
+  stored language reports are re-taken by their own writers and fresh: `nl_composition` holds 8 of 8 marks
+  with 0 minimum gaps, the other 11 hold 6 of 6 marks with 0 missed, and every stored count matches the
+  live harvest. No runtime or evaluation code, label, iron catch test or hold changes.'
 wobble_deps: []

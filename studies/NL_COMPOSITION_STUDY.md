@@ -4,15 +4,17 @@
 
 **Question.** Can the GLM answer wider natural-language questions by composing the deterministic meanings already in the repository, and refuse clearly with the missing meaning named when it cannot derive an answer?
 
-**Verdict.** Yes on the declared benchmark. The harvest reads 1,868 deterministic meaning records with full facets and provenance from 18 sources (structured registers, prose definitions, later-paragraph definitions, code-block definitions, YAML data and general YAML scalar paths), and every record passes its live source check. Composition over those meanings answers all 10 full-meaning dialogues, all 14 composition dialogues and all 14 paraphrases; all 8 refusal controls refuse with the missing comparison class, condition, term, relation or unit named and no guess; all 8 old controls keep their previous answers. The word `hot` is the test case: its meaning carries `property_of temperature`, `opposite_of cold`, the temperature scale and six context readings (`hot` in `tea` is 363 K, on a `stellar_surface` 44,000 K). A question without its comparison class refuses `meaning incomplete` and names the missing class.
+**Verdict.** Yes on the declared benchmark. The harvest reads 1,869 deterministic meaning records with full facets and provenance from 18 sources (structured registers, prose definitions, later-paragraph definitions, code-block definitions, YAML data and general YAML scalar paths), and every record passes its live source check. Composition over those meanings answers all 10 full-meaning dialogues, all 14 composition dialogues and all 14 paraphrases; all 8 refusal controls refuse with the missing comparison class, condition, term, relation or unit named and no guess; all 8 old controls keep their previous answers. The word `hot` is the test case: its meaning carries `property_of temperature`, `opposite_of cold`, the temperature scale and six context readings (`hot` in `tea` is 363 K, on a `stellar_surface` 44,000 K). A question without its comparison class refuses `meaning incomplete` and names the missing class.
 
-**Deciding figure.** 8 of 8 marks met; 10 of 10 dialogues, 14 of 14 compositions, 14 of 14 paraphrases, 8 of 8 refusal controls and 8 of 8 old controls; 1,868 harvested records, 0 failed source checks, 87 derivations re-derived.
+**Deciding figure.** 8 of 8 marks met; 10 of 10 dialogues, 14 of 14 compositions, 14 of 14 paraphrases, 8 of 8 refusal controls and 8 of 8 old controls; 1,869 harvested records, 0 failed source checks, 87 derivations re-derived.
 
 **Recomputed by.** `glm_universal.reasoning.nl_composition.nl_composition_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 15 December 2026 (Phase 302; pre-registered before code; the dialogues, paraphrases, refusal controls and marks were written with `reasoning/nl_composition_tasks.py` before the first run).*
+
+*Last altered 22 December 2026 (Phase 478, LANGUAGE_PIN_LEVEL_STUDY: the new study manifest joins the harvest, so the harvest reads 1,869 records -- 45 prose, 534 YAML including 355 study manifests, 87 derivations and 1,290 structured records -- and the 8 of 8 marks still hold).*
 
 *Last altered 22 December 2026 (Phase 477: the harvest count drift is repaired in `HARVEST_COUNT_DRIFT_STUDY.md` -- the live harvest reads 1,868 records (1,213 structured, 45 prose and 533 YAML including 354 study manifests, with 22 forms and 87 derivations); the declared minima, the test pins and the stored measurement are level with the live harvest and all 8 of 8 marks still hold).*
 
