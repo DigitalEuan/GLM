@@ -1,0 +1,93 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 22 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'This pre-registration declares 12 adversarial questions: 7 have exact reference answers,
+  5 require a named refusal; 2 of the 7 reference-answer cases are marked gap hypotheses; the pass mark
+  is 0 confident-wrong and 100 % gap accounting.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - evaluation/stepwise_cases.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - evaluation/stepwise_gap_probe.py
+  prose: STEPWISE_GAP_PROBE.md
+  test:
+  - test_nl_composition.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: STEPWISE_GAP_PROBE
+junctions: []
+last_altered: 22 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  - P7
+  - P8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Where does the Stepwise Planner and its multi-step paths fail or refuse on adversarial combinations
+  of branches, loop boundaries and named refusals — and does it ever answer confidently wrong instead
+  of refusing or naming the gap?
+recomputed_by: '`glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report` in the later run;
+  not written in this pre-registration round.'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-the-evaluation-code
+  heading: 1. The marks, declared before the evaluation code
+- anchor: 2-the-declared-adversarial-suite
+  heading: 2. The declared adversarial suite
+- anchor: 3-reference-derivations-and-controls
+  heading: 3. Reference derivations and controls
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-files-and-scope
+  heading: 5. Files and scope
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Stepwise gap probe: an adversarial multi-step suite'
+verdict: 'Pending measurement after pre-registration: this document declares 12 adversarial questions
+  across branch, loop-boundary and refusal/safety groups. Each question declares its exact reference answer
+  or its required named refusal, its expected step and tool shape where it is a normal case, and whether
+  it is a declared gap hypothesis. A later round runs the suite in fresh interpreters and records every
+  outcome, including every named gap; it changes no runtime code to make a case pass. No measurement is
+  run and no evaluation module is written in this pre-registration round.'
+wobble_deps: []
