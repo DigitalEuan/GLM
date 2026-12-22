@@ -26,6 +26,7 @@ file_refs:
   missing: []
   prose: DERIVED_COUNT_TEN_STUDY.md
   test:
+  - test_blockers.py
   - test_derive_dashboard.py
   - test_derive_rule.py
   wheel: []
@@ -50,7 +51,15 @@ marks:
   - Q6
   - Q7
   - Q8
-  met: []
+  met:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - Q5
+  - Q6
+  - Q7
+  - Q8
   missed: []
 perturbations: []
 phase: 0
