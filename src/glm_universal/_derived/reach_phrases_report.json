@@ -1,0 +1,249 @@
+{
+ "answerable": 12,
+ "classes": {
+  "arith-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "a-1",
+     "plan": "arithmetic",
+     "question": "what is the difference of 10 and 4",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "10 - 4 = 6",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "a-2",
+     "plan": "arithmetic",
+     "question": "the difference of 35 and 12",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "35 - 12 = 23",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "a-3",
+     "plan": "arithmetic",
+     "question": "what is the quotient of 12 and 4",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "12 / 4 = 3",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "a-4",
+     "plan": "arithmetic",
+     "question": "compute the quotient of 24 by 6",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "24 / 6 = 4",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "convert-change-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "c-1",
+     "plan": "convert",
+     "question": "change 3 metres to feet",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "3 metres = 1250/127 (= 9.8425 rounded to 4 places) feet -- 1 metre = 1 metre (the SI base unit) and 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "c-2",
+     "plan": "convert",
+     "question": "turn 3 feet into metres",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "3 feet = 0.9144 metres -- 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement) and 1 metre = 1 metre (the SI base unit)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "c-3",
+     "plan": "convert",
+     "question": "write 5 kilograms as grams",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "5 kilograms = 5000 grams -- 1 kilogram = 1 kilogram (the SI base unit) and 1 gram = 0.001 kilogram (exact by the SI prefix definitions)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "c-4",
+     "plan": "convert",
+     "question": "put 2 kilometres into metres",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "2 kilometres = 2000 metres -- 1 kilometre = 1000 metre (exact by the SI prefix definitions) and 1 metre = 1 metre (the SI base unit)",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "isotope-mass-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "i-1",
+     "plan": "widen",
+     "question": "relative atomic mass of carbon-14",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "i-2",
+     "plan": "widen",
+     "question": "what is the relative atomic mass of C-14",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "i-3",
+     "plan": "widen",
+     "question": "relative atomic mass of carbon 14",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "i-4",
+     "plan": "widen",
+     "question": "what is the relative atomic mass of 14C",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 0,
+ "fresh": false,
+ "groups": 3,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 12,
+  "groups_stable_of": 3,
+  "of": 12,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 12,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "3/3",
+   "of": 3,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "0/0",
+   "of": 0,
+   "percent": "0.00"
+  },
+  "safe-coverage": {
+   "fraction": "12/12",
+   "of": 12,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 12,
+  "derive": 12,
+  "no plan": 0,
+  "recall": 0,
+  "table": 0
+ },
+ "stable_groups": 3,
+ "taken": "2026-12-22",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 12,
+  "correct-refusal": 0,
+  "refused": 0,
+  "wrong": 0
+ }
+}

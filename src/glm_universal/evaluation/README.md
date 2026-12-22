@@ -15,6 +15,8 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 22 December 2026 (Phase 464, `REACH_PHRASES_STUDY`): `reach_phrases.py` adds three phrase classes and their 12 questions (arith-wordings, convert-change-wordings, isotope-mass-wordings), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_phrases_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 12 / table 0; the arithmetic, convert and isotope readers accept difference/quotient wordings, change/turn/write/put unit wordings and relative atomic mass wordings through the existing exact rules.*
+
 *Last altered 22 December 2026 (Phase 463, `REACH_TERMS_STUDY`): `reach_terms.py` adds three term classes and their 12 questions (temperature-wordings, median-mean-call, halflife-wordings), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_terms_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 8 / table 4; the temperature, median/mean and isotope half-life readers accept change/turn/write and bare temperature wordings, median/mean/average call syntax and bare half-life wordings through the existing exact rules.*
 
 *Last altered 22 December 2026 (Phase 462, `REACH_FORMS_STUDY`): `reach_forms.py` adds three form classes and their 12 questions (compound-feet-wordings, measure-compare-colon, sqrt-call), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_forms_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 12 / table 0; the compound-feet, measure-compare and square-root readers accept express/change/write wordings, colon comparisons and call syntax through the existing exact rules.*
@@ -363,6 +365,32 @@ PYTHONPATH=src python3 -m glm_universal.evaluation.reach_bezout --jobs 6 --timeo
 
 The certificate frame now reads the wrapped `bezout coefficients` and `bezout identity` wordings and the `extended euclid(?:ean)? coefficients/identity` wordings through the existing exact `bezout` engine; the old `the bezout coefficients of 12 and 18` answer stays `gcd(12, 18) = 6 = 12*(-1) + 18*1`, and `the extended gcd of 12 and 18` stays `gcd(12, 18) = 6`.
 
+## The reach-phrases set (Phase 464, taken 22 December 2026)
+
+`reach_phrases.py` asks 12 declared questions in three classes of four differently worded questions each: arith-wordings, convert-change-wordings and isotope-mass-wordings. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.evaluation.reach_phrases --jobs 6 --timeout 120 --store
+```
+
+`--store` writes `_derived/reach_phrases_report.json`. Before the code the set read 0 correct, 12 refused and 0 wrong. The stored report reads:
+
+| rate | reading |
+|---|---|
+| safe coverage | 12/12 (100.00%) |
+| unexpected refusals | 0/12 (0.00%) |
+| confident-wrong | 0/12 (0.00%) |
+| paraphrase stability | 3/3 groups (100.00%) |
+| derive vs recall | 12 answers: derive 12, table 0, address 0, no plan 0 -- recall 0 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| arith-wordings | 4/4 | 4 | 0 | yes |
+| convert-change-wordings | 4/4 | 4 | 0 | yes |
+| isotope-mass-wordings | 4/4 | 4 | 0 | yes |
+
+The arithmetic frame now reads difference and quotient wordings through the existing exact rule; the convert frame reads change, turn, write and put wordings through the exact unit table; and the isotope frame reads the bare and prefixed relative atomic mass wordings through the AME2020 and CODATA 2018 derivation. The old wordings stay unchanged.
+
 ## The reach-terms set (Phase 463, taken 22 December 2026)
 
 `reach_terms.py` asks 12 declared questions in three classes of four differently worded questions each: temperature-wordings, median-mean-call and halflife-wordings. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
@@ -482,6 +510,7 @@ The verify frame now reads `do X and Y have the same dimensions?`, `are the dime
 | `reach_syntax.py` | the Phase 461 syntax reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_forms.py` | the Phase 462 form reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_terms.py` | the Phase 463 term reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
+| `reach_phrases.py` | the Phase 464 phrase reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `__main__.py` | the command line above |
 
 The write-up of the current run — totals, per-kind accuracy, every failure, and

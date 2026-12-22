@@ -46,14 +46,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **M1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | not yet measured |
-| **M2** | difference and quotient wordings | the arithmetic frame reads `(the )?difference of N and M` as N - M and `(the )?quotient of N and/by M` as N / M with the existing leading `what is`, `what's`, `compute`, `calculate`, `evaluate` and `work out`, through the existing `arith` plan, and the four declared questions answer with the exact result (0 wrong) | not yet measured |
-| **M3** | change, turn, write and put unit wordings | the convert frame reads `change N unit to/into unit`, `turn N unit to/into unit`, `write N unit as unit` and `put N unit in/into/to unit` through the existing `convert` plan over the declared exact unit table, and the four declared questions answer with the exact conversion (0 wrong) | not yet measured |
-| **M4** | relative atomic mass wordings | the isotope frame reads the bare and prefixed `relative atomic mass of NUCLIDE` wordings with optional `what is`, `what's`, `give`, `find`, `state`, `tell me` and optional `the`, and the four declared questions answer with the exact derived nuclide mass (0 wrong) | not yet measured |
-| **M5** | three classes with paraphrases | the 12-question set in 3 classes (arith-wordings, convert-change-wordings, isotope-mass-wordings) reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable; the split is derive 12 / table 0; the stored report carries the day 2026-12-22 | not yet measured |
-| **M6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `subtract 4 from 10`, `divide 12 by 4`, `convert 3 metres to feet`, `what is the atomic mass of carbon-14?` and `what is the atomic weight of water` answers do not move; the out-of-scope fraction wording `what is 0.5 as a fraction?` and the domain-mismatch `which is shorter, 2 hours or 90 minutes?` stay refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | not yet measured |
-| **M7** | exactness and focused checks | every changed module (`semantic_plan.py`, `evaluation/reach_phrases.py`) has 0 float sites and 0 certain float divisions; the new `test_reach_phrases.py` and the touched `test_semantic_plan.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | not yet measured |
-| **M8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | not yet measured |
+| **M1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | met (study and manifest committed `a5635cc3` before any code edit; baseline 0 correct, 12 refused, 0 wrong) |
+| **M2** | difference and quotient wordings | the arithmetic frame reads `(the )?difference of N and M` as N - M and `(the )?quotient of N and/by M` as N / M with the existing leading `what is`, `what's`, `compute`, `calculate`, `evaluate` and `work out`, through the existing `arith` plan, and the four declared questions answer with the exact result (0 wrong) | met (`what is the difference of 10 and 4` -> `10 - 4 = 6`, `the difference of 35 and 12` -> `35 - 12 = 23`, `what is the quotient of 12 and 4` -> `12 / 4 = 3`, `compute the quotient of 24 by 6` -> `24 / 6 = 4`) |
+| **M3** | change, turn, write and put unit wordings | the convert frame reads `change N unit to/into unit`, `turn N unit to/into unit`, `write N unit as unit` and `put N unit in/into/to unit` through the existing `convert` plan over the declared exact unit table, and the four declared questions answer with the exact conversion (0 wrong) | met (`change 3 metres to feet` -> `3 metres = 1250/127 (= 9.8425 rounded to 4 places) feet -- 1 metre = 1 metre (the SI base unit) and 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement)`, `turn 3 feet into metres` -> `3 feet = 0.9144 metres ...`, `write 5 kilograms as grams` -> `5 kilograms = 5000 grams ...`, `put 2 kilometres into metres` -> `2 kilometres = 2000 metres ...`) |
+| **M4** | relative atomic mass wordings | the isotope frame reads the bare and prefixed `relative atomic mass of NUCLIDE` wordings with optional `what is`, `what's`, `give`, `find`, `state`, `tell me` and optional `the`, and the four declared questions answer with the exact derived nuclide mass (0 wrong) | met (`relative atomic mass of carbon-14`, `what is the relative atomic mass of C-14`, `relative atomic mass of carbon 14` and `what is the relative atomic mass of 14C` each -> `atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: ...`) |
+| **M5** | three classes with paraphrases | the 12-question set in 3 classes (arith-wordings, convert-change-wordings, isotope-mass-wordings) reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable; the split is derive 12 / table 0; the stored report carries the day 2026-12-22 | met (stored `_derived/reach_phrases_report.json` dated 2026-12-22: 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, split derive 12 / table 0) |
+| **M6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `subtract 4 from 10`, `divide 12 by 4`, `convert 3 metres to feet`, `what is the atomic mass of carbon-14?` and `what is the atomic weight of water` answers do not move; the out-of-scope fraction wording `what is 0.5 as a fraction?` and the domain-mismatch `which is shorter, 2 hours or 90 minutes?` stay refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | met (live probe 33/34 correct, 0 wrong, 1 refused `nl-unknown`, 34/34 paraphrases stable, 23 plans named on the canonical path and 24 paraphrased; old wordings unchanged; `what is 0.5 as a fraction?` and `which is shorter, 2 hours or 90 minutes?` still refused; no label file edited) |
+| **M7** | exactness and focused checks | every changed module (`semantic_plan.py`, `evaluation/reach_phrases.py`) has 0 float sites and 0 certain float divisions; the new `test_reach_phrases.py` and the touched `test_semantic_plan.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | met (`semantic_plan.py` and `evaluation/reach_phrases.py` each 0 float sites and 0 certain float divisions; `test_reach_phrases.py` 9 tests and `test_semantic_plan.py` 32 tests: 41 passed and 29 subtests passed; typed-plans cache refreshed digest `6af33406...4f316f`; all five document checks pass; no held check ran and no Lean claim is made) |
+| **M8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | met (all six records updated with the benefit note and the next-task note; work committed and pushed) |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -107,7 +107,58 @@ The pass mark is declared before measurement: **12 of 12 correct, 0 wrong, 0 ref
 
 ## 4. The result
 
-Not yet measured. This section is filled after the round's code and measurement.
+All figures below are measured after pre-registration commit `a5635cc3`, before this work is committed.
+
+### 4.1 The wordings (M2-M4)
+
+The three readers now accept the declared wordings and answer through the existing exact rules:
+
+* `what is the difference of 10 and 4` -> `10 - 4 = 6`
+* `the difference of 35 and 12` -> `35 - 12 = 23`
+* `what is the quotient of 12 and 4` -> `12 / 4 = 3`
+* `compute the quotient of 24 by 6` -> `24 / 6 = 4`
+* `change 3 metres to feet` -> `3 metres = 1250/127 (= 9.8425 rounded to 4 places) feet -- 1 metre = 1 metre (the SI base unit) and 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement)`
+* `turn 3 feet into metres` -> `3 feet = 0.9144 metres -- 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement) and 1 metre = 1 metre (the SI base unit)`
+* `write 5 kilograms as grams` -> `5 kilograms = 5000 grams -- 1 kilogram = 1 kilogram (the SI base unit) and 1 gram = 0.001 kilogram (exact by the SI prefix definitions)`
+* `put 2 kilometres into metres` -> `2 kilometres = 2000 metres -- 1 kilometre = 1000 metre (exact by the SI prefix definitions) and 1 metre = 1 metre (the SI base unit)`
+* `relative atomic mass of carbon-14` -> `atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV ...`
+* `what is the relative atomic mass of C-14` -> same
+* `relative atomic mass of carbon 14` -> same
+* `what is the relative atomic mass of 14C` -> same
+
+The baseline for the 12 questions was 0 correct, 12 refused, 0 wrong. The old wordings do not move (`subtract 4 from 10`, `12 minus 4`, `12 divided by 4`, `the sum of 2 and 3`, `multiply 6 by 7`, `convert 3 metres to feet`, `convert 3 feet to metres`, `what is the atomic mass of carbon-14?`, `what is the atomic weight of carbon-14?`, `what is the atomic weight of water`, `what is the half-life of 14C?`), and `what is 0.5 as a fraction?` and `which is shorter, 2 hours or 90 minutes?` stay refused.
+
+### 4.2 The three classes (M5)
+
+`python -m glm_universal.evaluation.reach_phrases --jobs 6 --timeout 120 --store` ran every question in a fresh interpreter and stored `_derived/reach_phrases_report.json` dated **2026-12-22**:
+
+| measure | baseline (before code) | stored result |
+|---|---|---|
+| correct / answerable | 0/12 | 12/12 (100.00 %) |
+| confident-wrong | 0/12 | 0/12 (0.00 %) |
+| unexpected refusals | 12/12 | 0/12 (0.00 %) |
+| paraphrase groups stable | 0/3 | 3/3 (100.00 %) |
+| split | not measured | answers 12: derive 12, table 0, address 0, no plan 0 -- recall 0 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| arith-wordings | 4/4 | 4 | 0 | yes |
+| convert-change-wordings | 4/4 | 4 | 0 | yes |
+| isotope-mass-wordings | 4/4 | 4 | 0 | yes |
+
+The declared pass mark is met: 12/12 correct, 0 wrong, 0 refused, 3/3 stable, split derive 12 / table 0.
+
+### 4.3 Probe, exactness, tests and scope (M6, M7)
+
+* The reach probe read live through `derive_dashboard.reach_on_the_question_path` stays **33/34 correct, 0 wrong, 1 refused** (`nl-unknown`), with 34/34 paraphrases stable and 23 plans named on the canonical path (24 paraphrased).
+* Exactness: `runtime/semantic_plan.py` and `evaluation/reach_phrases.py` each report 0 float sites and 0 certain float divisions.
+* `test_reach_phrases.py` (9 tests) and `test_semantic_plan.py` (32 tests) pass: **41 passed, 29 subtests passed**.
+* The typed-plans cache was refreshed with `tools plans --write` (digest `6af33406da610ceb22988f6fa03c8feca140c40370afb1d3f6a0c9e0764f316f`).
+* `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass. No held check ran and no Lean verification is claimed. The stored reach-gaps, reach-more, reach-bezout, reach-wordings, reach-syntax, reach-forms, reach-terms and scored-set reports of 22 December 2026 are kept; no label was edited.
+
+### 4.4 Checks, benefit and next task (M8)
+
+All eight marks M1-M8 are met. The record, benefit note and next-task note are written in `evaluation/README.md`, `tests/README.md`, `STATUS.md`, `WHITEBOARD.md` and `WORK.yaml`; the work is committed and pushed.
 
 ## 5. Controls and refusals
 

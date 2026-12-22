@@ -1255,9 +1255,20 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
                 a, op, b = m.group(1), "*", m.group(2)
             else:
                 m = re.fullmatch(rf"subtract ({n}) from ({n})", body)
-                if not m:
-                    return []
-                a, op, b = m.group(2), "-", m.group(1)
+                if m:
+                    a, op, b = m.group(2), "-", m.group(1)
+                else:
+                    m = re.fullmatch(
+                        rf"(?:the )?difference of ({n}) and ({n})", body)
+                    if m:
+                        a, op, b = m.group(1), "-", m.group(2)
+                    else:
+                        m = re.fullmatch(
+                            rf"(?:the )?quotient of ({n}) (?:and|by) ({n})",
+                            body)
+                        if not m:
+                            return []
+                        a, op, b = m.group(1), "/", m.group(2)
     x, y = parse_number(a), parse_number(b)
     if x is None or y is None:
         return []
@@ -1651,6 +1662,9 @@ def frame_convert(t: str, g: Grounder) -> List[Plan]:
         (rf"how many {u} (?:are |is )?(?:there )?in ({n}) {u}", (2, 3, 1)),
         (rf"how many {u} (?:is|are|make) ({n}) {u}", (2, 3, 1)),
         (rf"(?:what is|what's|express) ({n}) {u} (?:in|as) {u}", (1, 2, 3)),
+        (rf"(?:change|turn) ({n}) {u} (?:to|into) {u}", (1, 2, 3)),
+        (rf"write ({n}) {u} as {u}", (1, 2, 3)),
+        (rf"put ({n}) {u} (?:in|into|to) {u}", (1, 2, 3)),
         (rf"({n}) {u} (?:in|to|as) {u}", (1, 2, 3)),
     )
     for pattern, (ia, isrc, idst) in patterns:
@@ -2268,8 +2282,9 @@ def _nuclide_name(text: str) -> Optional[Tuple[str, str]]:
 def frame_isotope(t: str, g: Grounder) -> List[Plan]:
     nuc = r"(\d+\s*[a-z]+|[a-z]+(?:[- ]\d+))"
     m = re.fullmatch(
-        r"(?:what is|what's|give|find|state|tell me)\s+(?:the\s+)?"
-        rf"(atomic weight|atomic mass)\s+of\s+{nuc}", t)
+        r"(?:(?:what is|what's|give|find|state|tell me)\s+)?(?:the\s+)?"
+        rf"(atomic weight|atomic mass|relative atomic mass)\s+of\s+{nuc}",
+        t)
     if m:
         parsed = _nuclide_name(m.group(2))
         parts = _isotope_parts(g, parsed[0], parsed[1]) \
