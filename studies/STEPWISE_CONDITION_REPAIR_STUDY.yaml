@@ -1,0 +1,96 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 22 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'This pre-registration declares 6 cases: 5 reference answers with exact steps and tools,
+  and 1 required named refusal; after the repair the full gap probe must read 12 of 12 correct, 0 gaps,
+  0 confident-wrong, chains gated yes, controls true and passed yes.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - evaluation/stepwise_gap_probe.py
+  - runtime/stepwise.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - tests/test_stepwise_condition_repair.py
+  prose: STEPWISE_CONDITION_REPAIR_STUDY.md
+  test:
+  - test_nl_composition.py
+  - test_stepwise_gap_probe.py
+  - test_stepwise_health.py
+  - test_tool_verdicts.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: STEPWISE_CONDITION_REPAIR_STUDY
+junctions: []
+last_altered: 22 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  - R7
+  - R8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the Stepwise Planner repair the one named gap from the adversarial gap probe — a conditional
+  condition that compares two computed tool values — so that it computes the comparison exactly, refuses
+  safely when either tool refuses, and keeps every other condition path unchanged?
+recomputed_by: '`glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report` and the focused
+  repair test in the later run; not written in this pre-registration round.'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-the-repair-code
+  heading: 1. The marks, declared before the repair code
+- anchor: 2-the-declared-repair-cases
+  heading: 2. The declared repair cases
+- anchor: 3-reference-derivations-and-controls
+  heading: 3. Reference derivations and controls
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-files-and-scope
+  heading: 5. Files and scope
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Stepwise condition repair: compare two computed tool values'
+verdict: 'Pending measurement after pre-registration: this document declares a small repair and six repair/regression
+  cases before any code changes. The repair lets a condition of the form `is <tool value> equal to <tool
+  value>` build one step for each tool value and one exact `compare` step with symbol `=`, then choose
+  the branch from that exact verdict. The measured round also re-runs all 12 questions of the adversarial
+  gap probe and stores the updated report. No code changes in this pre-registration round.'
+wobble_deps: []
