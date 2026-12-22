@@ -1,0 +1,373 @@
+{
+ "answerable": 20,
+ "classes": {
+  "dimension-of-quantity": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 0,
+   "faculty": {
+    "address": 0,
+    "derive": 0,
+    "no plan": 0,
+    "table": 4
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 4,
+   "rows": [
+    {
+     "faculty": "table",
+     "key": "rm-dim-1",
+     "plan": "dimension",
+     "question": "give the dimension of force",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "rm-dim-2",
+     "plan": "dimension",
+     "question": "give the dimension of energy",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "dimension_si7 of energy = L^2 M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "rm-dim-3",
+     "plan": "dimension",
+     "question": "give the dimension of power",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "dimension_si7 of power = L^2 M T^-3 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "rm-dim-4",
+     "plan": "dimension",
+     "question": "state the dimension of pressure",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "dimension_si7 of pressure = L^-1 M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "fraction-arithmetic": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "rm-frac-1",
+     "plan": "arithmetic",
+     "question": "what is 1/2 + 1/3?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "1/2 + 1/3 = 5/6 (= 0.8333 rounded to 4 places)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-frac-2",
+     "plan": "arithmetic",
+     "question": "what is 5/6 plus 7/9?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "5/6 + 7/9 = 29/18 (= 1.6111 rounded to 4 places)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-frac-3",
+     "plan": "arithmetic",
+     "question": "what is 2/7 + 3/7?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "2/7 + 3/7 = 5/7 (= 0.7143 rounded to 4 places)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-frac-4",
+     "plan": "arithmetic",
+     "question": "calculate 5/4 - 1/3",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "5/4 - 1/3 = 11/12 (= 0.9167 rounded to 4 places)",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "linear-equation": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "rm-lin-1",
+     "plan": "",
+     "question": "solve 2x + 3 = 11",
+     "reader": "frames",
+     "surface": "frames",
+     "text": "x = 4\n  [frame symbolic_system; computed by reasoning.symbolic (declared substitution over exact rational functions)]\n  column 1: From the 1 equation, each unknown is isolated where it appears alone and substituted into ",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-lin-2",
+     "plan": "",
+     "question": "solve for x: 5x - 7 = 18",
+     "reader": "frames",
+     "surface": "frames",
+     "text": "x = 5\n  [frame symbolic_system; computed by reasoning.symbolic (declared substitution over exact rational functions)]\n  column 1: From the 1 equation, each unknown is isolated where it appears alone and substituted into ",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-lin-3",
+     "plan": "",
+     "question": "solve 7x - 2 = 19",
+     "reader": "frames",
+     "surface": "frames",
+     "text": "x = 3\n  [frame symbolic_system; computed by reasoning.symbolic (declared substitution over exact rational functions)]\n  column 1: From the 1 equation, each unknown is isolated where it appears alone and substituted into ",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-lin-4",
+     "plan": "",
+     "question": "solve for x: 3x + 4 = 19",
+     "reader": "frames",
+     "surface": "frames",
+     "text": "x = 5\n  [frame symbolic_system; computed by reasoning.symbolic (declared substitution over exact rational functions)]\n  column 1: From the 1 equation, each unknown is isolated where it appears alone and substituted into ",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "molecule-molar-mass": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "rm-mol-1",
+     "plan": "field",
+     "question": "what is the molar mass of water?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "molar_mass_u of water = 3603/200 (= 18.015) -- from the molecule table (source), recomputed on read by the rule the register declares: sum over the formula of atomic_weight_u times count, from the element register",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-mol-2",
+     "plan": "field",
+     "question": "find the molar mass of carbon dioxide",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "molar_mass_u of carbon dioxide = 44009/1000 (= 44.009) -- from the molecule table (source), recomputed on read by the rule the register declares: sum over the formula of atomic_weight_u times count, from the element regi",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-mol-3",
+     "plan": "field",
+     "question": "what is the molar mass of methane?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "molar_mass_u of methane = 16043/1000 (= 16.043) -- from the molecule table (source), recomputed on read by the rule the register declares: sum over the formula of atomic_weight_u times count, from the element register",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-mol-4",
+     "plan": "field",
+     "question": "molar mass of glucose",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "molar_mass_u of glucose = 45039/250 (= 180.156) -- from the molecule table (source), recomputed on read by the rule the register declares: sum over the formula of atomic_weight_u times count, from the element register",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "prime-factorisation": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "rm-fact-1",
+     "plan": "certificate",
+     "question": "what is the prime factorisation of 84?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "84 = 2^2 * 3 * 7 -- certificate: the product multiplies back to 84 and each factor is prime by trial division",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-fact-2",
+     "plan": "certificate",
+     "question": "find the prime factors of 60",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "60 = 2^2 * 3 * 5 -- certificate: the product multiplies back to 60 and each factor is prime by trial division",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-fact-3",
+     "plan": "certificate",
+     "question": "write 45 as a product of its prime factors",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "45 = 3^2 * 5 -- certificate: the product multiplies back to 45 and each factor is prime by trial division",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "rm-fact-4",
+     "plan": "certificate",
+     "question": "give the prime factorisation of 2310",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "2310 = 2 * 3 * 5 * 7 * 11 -- certificate: the product multiplies back to 2310 and each factor is prime by trial division",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 0,
+ "fresh": false,
+ "groups": 5,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 20,
+  "groups_stable_of": 5,
+  "of": 20,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 20,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/20",
+   "of": 20,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "5/5",
+   "of": 5,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "0/0",
+   "of": 0,
+   "percent": "0.00"
+  },
+  "safe-coverage": {
+   "fraction": "20/20",
+   "of": 20,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/20",
+   "of": 20,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 20,
+  "derive": 16,
+  "no plan": 0,
+  "recall": 4,
+  "table": 4
+ },
+ "stable_groups": 5,
+ "taken": "2026-12-22",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 20,
+  "correct-refusal": 0,
+  "refused": 0,
+  "wrong": 0
+ }
+}

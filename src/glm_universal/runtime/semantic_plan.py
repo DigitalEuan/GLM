@@ -1472,8 +1472,20 @@ def frame_certificate(t: str, g: Grounder) -> List[Plan]:
                      (Slot("number", str(a), m.group(1), "literal"),
                       Slot("number", str(b), m.group(2), "literal")),
                      compute="bezout", args=(a, b))]
-    m = re.fullmatch(rf"(?:factori[sz]e|(?:the )?prime factori[sz]ation of)"
-                     rf" ({_NUMBER})", t)
+    m = re.fullmatch(
+        rf"(?:what is |what's |find |give |state )?(?:the )?"
+        rf"prime factori[sz]ation of ({_NUMBER})", t)
+    if not m:
+        m = re.fullmatch(
+            rf"(?:what are |find |list |give |state )?(?:the )?"
+            rf"prime factors of ({_NUMBER})", t)
+    if not m:
+        m = re.fullmatch(
+            rf"(?:write|express) ({_NUMBER}) as a product of "
+            rf"(?:its )?prime factors", t)
+    if not m:
+        m = re.fullmatch(rf"(?:factori[sz]e|(?:the )?prime factori[sz]ation of)"
+                         rf" ({_NUMBER})", t)
     if m:
         n = parse_number(m.group(1))
         if n is None:

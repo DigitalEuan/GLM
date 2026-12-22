@@ -19,15 +19,18 @@ faculty: unknown
 file_refs:
   code:
   - evaluation/reach_gaps.py
+  - evaluation/reach_more.py
   - runtime/semantic_plan.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/reach_more.py
-  - tests/test_reach_more.py
+  missing: []
   prose: REACH_MORE_STUDY.md
   test:
+  - test_reach_more.py
+  - test_semantic_plan.py
+  - test_typed_certificates.py
+  - test_typed_factorisations.py
   - test_typed_plan_search.py
   wheel: []
 follow_ups: []
@@ -51,7 +54,15 @@ marks:
   - H6
   - H7
   - H8
-  met: []
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
+  - H7
+  - H8
   missed: []
 perturbations: []
 phase: 0

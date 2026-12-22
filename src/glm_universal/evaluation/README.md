@@ -15,6 +15,8 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 22 December 2026 (Phase 457, `REACH_MORE_STUDY`): `reach_more.py` adds five more question classes and their 20 questions (dimension of a quantity, molecule molar mass, fraction arithmetic, linear equation, prime factorisation), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_more_report.json` is dated 22 December 2026 and reads 20/20 correct, 0 wrong, 0 refused, 5/5 paraphrase groups stable, derive 16 / table 4; the prime-factorisation frame now reads four more wordings through the existing exact certificate engine.*
+
 *Last altered 22 December 2026 (Phase 456, `REACH_GAPS_STUDY`): `reach_gaps.py` adds the five remaining reach classes and their 20 questions (sourced boiling point, gcd/lcm, primality, mean, dimension identity), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_gaps_report.json` is dated 22 December 2026 and reads 20/20 correct, 0 wrong, 5/5 paraphrase groups stable, derive 16 / table 4; the water boiling point is a sourced `substance_point` row (373.15 K at 101.325 kPa, NIST) and the two-term dimension question answers on the declared SI7 layer with the extended plane-angle difference named; the three scored sets are re-taken and stored on 22 December 2026.*
 
 *Last altered 21 December 2026 (Phase 441, Task 3: `reach_widen.py` adds the seven widened question classes and their 30 questions, five rates and the per-class derive-vs-recall split; the three scored sets are re-taken and stored on 21 December 2026 with adversarial unexpected refusals at 2/42 and contract 245/245).*
@@ -297,6 +299,34 @@ PYTHONPATH=src python3 -m glm_universal.evaluation.reach_gaps --jobs 6 --timeout
 
 Water's normal boiling point is held as one sourced row in the new `substance_point` table (`water`, H2O, 373.15 K at 101.325 kPa, NIST Chemistry WebBook SRD 69), not computed; the ITS-90 `fixed_point` register stays at 14 rows. The two-term dimension question is one plan on the declared SI7 layer: energy and torque answer `True` with the extended-layer plane-angle difference named (torque carries `A^-1`), and a pair whose SI dimensions differ answers `False`.
 
+## The reach-more set (Phase 457, taken 22 December 2026)
+
+`reach_more.py` asks 20 declared questions in five classes of four differently worded (or valued) questions each: dimension-of-quantity, molecule-molar-mass, fraction-arithmetic, linear-equation and prime-factorisation. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.evaluation.reach_more --jobs 6 --timeout 120 --store
+```
+
+`--store` writes `_derived/reach_more_report.json`. Before the code the set read 16 correct, 4 refused (all four prime-factorisation wordings) and 0 wrong. The stored report reads:
+
+| rate | reading |
+|---|---|
+| safe coverage | 20/20 (100.00%) |
+| unexpected refusals | 0/20 (0.00%) |
+| confident-wrong | 0/20 (0.00%) |
+| paraphrase stability | 5/5 groups (100.00%) |
+| derive vs recall | 20 answers: derive 16, table 4, address 0, no plan 0 -- recall 4 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| dimension-of-quantity | 4/4 | 0 | 4 (table) | yes |
+| molecule-molar-mass | 4/4 | 4 | 0 | yes |
+| fraction-arithmetic | 4/4 | 4 | 0 | yes |
+| linear-equation | 4/4 | 4 | 0 | yes |
+| prime-factorisation | 4/4 | 4 | 0 | yes |
+
+The certificate frame now reads `what is the prime factorisation of N?`, `find the prime factors of N`, `write N as a product of its prime factors` and `give the prime factorisation of N` through the existing exact factorisation engine; the old `factorise 360` answer stays `360 = 2^3 * 3^2 * 5`.
+
 ## Files
 
 | file | what it holds |
@@ -306,6 +336,7 @@ Water's normal boiling point is held as one sourced row in the new `substance_po
 | `scored_sets.py` | the three scored sets, five rates each, and the derive-vs-recall split |
 | `reach_widen.py` | the Task 3 widened reach set: seven new question classes and their 30 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_gaps.py` | the Phase 456 remaining reach set: five question classes and their 20 questions, five rates, per-class derive-vs-recall split, stored report and command line |
+| `reach_more.py` | the Phase 457 further reach set: five question classes and their 20 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `__main__.py` | the command line above |
 
 The write-up of the current run — totals, per-kind accuracy, every failure, and

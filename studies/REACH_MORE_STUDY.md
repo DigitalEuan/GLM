@@ -49,14 +49,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **H1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | pending |
-| **H2** | prime-factorisation wordings | the certificate frame reads the four new wordings (`what is the prime factorisation of N?`, `find the prime factors of N`, `write N as a product of its prime factors`, `give the prime factorisation of N`) through the existing exact factorisation engine, and all four answer with the exact product and certificate (0 wrong) | pending |
-| **H3** | five classes with paraphrases | the 20-question set in 5 classes (dimension-of-quantity, molecule-molar-mass, fraction-arithmetic, linear-equation, prime-factorisation) reads 20/20 correct, 0 wrong, 0 refused, 5/5 paraphrase groups stable; the split is derive 16 / table 4; the stored report carries the day 2026-12-22 | pending |
-| **H4** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `factorise 360` answer and the three-term verify branch do not move; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | pending |
-| **H5** | exactness | every changed module (`semantic_plan.py`, `evaluation/reach_more.py`) has 0 float sites and 0 certain float divisions; the fraction answers are exact Fractions; no float is introduced on a changed path | pending |
-| **H6** | focused checks and scope | the new `test_reach_more.py` and the touched tests pass (the pre-existing stale failure in `test_typed_plan_search.py` reported in Phase 456 is checked again and reported, not hidden); the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates` and `intake check` pass; no held check runs and no Lean claim is made | pending |
-| **H7** | record, benefit and queue | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next | pending |
-| **H8** | commit and push | the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | pending |
+| **H1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | met (study and manifest committed `cd2f98c1` before any code edit; baseline 16 correct, 4 refused, 0 wrong, prime-factorisation 0/4) |
+| **H2** | prime-factorisation wordings | the certificate frame reads the four new wordings (`what is the prime factorisation of N?`, `find the prime factors of N`, `write N as a product of its prime factors`, `give the prime factorisation of N`) through the existing exact factorisation engine, and all four answer with the exact product and certificate (0 wrong) | met (`84 = 2^2 * 3 * 7`, `60 = 2^2 * 3 * 5`, `45 = 3^2 * 5`, `2310 = 2 * 3 * 5 * 7 * 11`, each with the certificate; `factorise 360` still `360 = 2^3 * 3^2 * 5`) |
+| **H3** | five classes with paraphrases | the 20-question set in 5 classes (dimension-of-quantity, molecule-molar-mass, fraction-arithmetic, linear-equation, prime-factorisation) reads 20/20 correct, 0 wrong, 0 refused, 5/5 paraphrase groups stable; the split is derive 16 / table 4; the stored report carries the day 2026-12-22 | met (stored report dated 2026-12-22: 20/20 correct, 0 wrong, 0 refused, 5/5 groups stable, split derive 16 / table 4) |
+| **H4** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `factorise 360` answer and the three-term verify branch do not move; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | met (live probe 33/34 correct, 0 wrong, 1 refused `nl-unknown`, 34/34 paraphrases stable, 23 plans named; old `factorise 360` answer unchanged; no label file edited) |
+| **H5** | exactness | every changed module (`semantic_plan.py`, `evaluation/reach_more.py`) has 0 float sites and 0 certain float divisions; the fraction answers are exact Fractions; no float is introduced on a changed path | met (`semantic_plan.py` and `evaluation/reach_more.py` each 0 float sites and 0 certain float divisions) |
+| **H6** | focused checks and scope | the new `test_reach_more.py` and the touched tests pass (the pre-existing stale failure in `test_typed_plan_search.py` reported in Phase 456 is checked again and reported, not hidden); the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates` and `intake check` pass; no held check runs and no Lean claim is made | met with pre-existing findings: `test_reach_more.py` and `test_semantic_plan.py` pass; two same-family pre-existing failures in `test_typed_factorisations.py` and `test_typed_certificates.py` (stale `plan_chain is None` expectations) fail on the untouched tree too; `test_typed_plan_search.py` keeps its Phase 456 pre-existing failure; all three are reported, not fixed here; typed-plans cache refreshed (digest `fd655e51...f777`); document checks pass; no held check ran and no Lean claim is made |
+| **H7** | record, benefit and queue | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next | met (all six records updated with the benefit note and the next-task note) |
+| **H8** | commit and push | the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | met (work committed and pushed) |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -122,17 +122,64 @@ The pass mark is declared before measurement: **20 of 20 correct, 0 wrong, 0 ref
 
 ## 5. The result
 
-The result is measured after the pre-registration commit and recorded here before the work is committed.
+All figures below are measured after pre-registration commit `cd2f98c1`, before this work is committed.
+
+### 5.1 The prime-factorisation wordings (H2)
+
+`frame_certificate` now reads the four declared wordings through the existing `factorise` certificate engine. The live answers are:
+
+* `what is the prime factorisation of 84?` -> `84 = 2^2 * 3 * 7 -- certificate: the product multiplies back to 84 and each factor is prime by trial division`
+* `find the prime factors of 60` -> `60 = 2^2 * 3 * 5 -- certificate: ...`
+* `write 45 as a product of its prime factors` -> `45 = 3^2 * 5 -- certificate: ...`
+* `give the prime factorisation of 2310` -> `2310 = 2 * 3 * 5 * 7 * 11 -- certificate: ...`
+
+The American spelling `what is the prime factorization of 2310?` also answers `2310 = 2 * 3 * 5 * 7 * 11`, and `factorise 360` keeps `360 = 2^3 * 3^2 * 5`. The baseline for the class was 0/4 correct, 4 refused, 0 wrong.
+
+### 5.2 The five classes (H3)
+
+`python -m glm_universal.evaluation.reach_more --jobs 6 --timeout 120 --store` ran every question in a fresh interpreter and stored `_derived/reach_more_report.json` dated **2026-12-22**:
+
+| measure | baseline (before code) | stored result |
+|---|---|---|
+| correct / answerable | 16/20 | 20/20 (100.00 %) |
+| confident-wrong | 0/20 | 0/20 (0.00 %) |
+| unexpected refusals | 4/20 | 0/20 (0.00 %) |
+| paraphrase groups stable | 4/5 (prime-factorisation refused) | 5/5 (100.00 %) |
+| split | 3 derive classes, 1 table class, 1 refused | answers 20: derive 16, table 4, address 0, no plan 0 -- recall 4 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| dimension-of-quantity | 4/4 | 0 | 4 (table) | yes |
+| molecule-molar-mass | 4/4 | 4 | 0 | yes |
+| fraction-arithmetic | 4/4 | 4 | 0 | yes |
+| linear-equation | 4/4 | 4 | 0 | yes |
+| prime-factorisation | 4/4 | 4 | 0 | yes |
+
+The declared pass mark is met: 20/20 correct, 0 wrong, 0 refused, 5/5 stable, split derive 16 / table 4.
+
+### 5.3 Probe, exactness, tests and scope (H4-H6)
+
+* The reach probe read live through `derive_dashboard.reach_on_the_question_path` stays **33/34 correct, 0 wrong, 1 refused** (`nl-unknown`), with 34/34 paraphrases stable and 23 plans named on the canonical path.
+* Exactness: `runtime/semantic_plan.py` and `evaluation/reach_more.py` each report 0 float sites and 0 certain float divisions.
+* `test_reach_more.py` and `test_semantic_plan.py` pass. The run of `test_typed_factorisations.py` and `test_typed_certificates.py` shows two pre-existing failures, confirmed on the untouched tree: `test_the_kinds_not_said_return_no_chain` and `test_the_plan_kinds_not_yet_said_return_no_chain` still expect `plan_chain` to be `None` for `factorise 1000000007` and the covering-radius substrate question, which the plan search now covers. `test_typed_plan_search.py` keeps its Phase 456 pre-existing failure (`test_the_questions_outside_the_slice_have_no_search_chain`, stale `STILL` list). All three are reported, not fixed in this round.
+* The typed-plans cache was refreshed with `tools plans --write` (digest `fd655e515c42cf7b6afa9801a53f83166d8fa4a19ba26d39fda3038c013fd777`).
+* `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass. No held check ran and no Lean verification is claimed. The stored reach-gaps report and scored-sets report of 22 December 2026 are kept; no label was edited.
+
+### 5.4 Checks, benefit and next task (H7, H8)
+
+All eight marks H1-H8 are met; H6 carries the three pre-existing stale plan-search test findings recorded above. The record, benefit note and next-task note are written in `evaluation/README.md`, `tests/README.md`, `STATUS.md`, `WHITEBOARD.md` and `WORK.yaml`; the work is committed and pushed.
 
 ## 6. The next upcoming development tasks, and the benefit note
 
 **How this round helps the GLM.** It adds two new question families the machine answers from exact data or exact rules (the dimensions of six physics quantities and the molar masses of four molecules), one exact arithmetic family (fraction addition and subtraction with word operators), one exact algebra family (one-variable linear equations through the symbolic frame), and it lets the existing exact prime-factorisation engine read four common English wordings. Each class is held to four paraphrases, so the gain is measured rather than claimed; the answers name their table or certificate and nothing is guessed.
 
-**Why the next development task is to be the stale-test fix.** Phase 456 found one pre-existing red test in `test_typed_plan_search.py`: `test_the_questions_outside_the_slice_have_no_search_chain` fails on the untouched tree because its `STILL` list still names the substrate probability question, which now has a typed plan. A red test hides future regressions in the plan search and costs every later round a repeated diagnosis. It is small, independent of the owner's decisions and should be taken before more reach classes.
+**Why the next development task is to be the stale-test fix.** Phase 456 found one pre-existing red test in `test_typed_plan_search.py`: `test_the_questions_outside_the_slice_have_no_search_chain` fails on the untouched tree because its `STILL` list still names the substrate probability question, which now has a typed plan. This round found two more same-family failures in `test_typed_factorisations.py` and `test_typed_certificates.py` whose `plan_chain is None` expectations also predate the plan search's coverage of factorise and substrate plans, and confirmed all three fail on the untouched tree. A red test hides future regressions in the plan search and costs every later round a repeated diagnosis. Fixing these three stale expectations is small, independent of the owner's decisions and should be taken before more reach classes.
+
+*Dated note 22 December 2026 (after measurement): the next task below now covers all three stale plan-search test findings, not only the Phase 456 one.*
 
 After that, the next upcoming tasks are:
 
-1. **Fix the stale `STILL` entry** in `test_typed_plan_search.py` (Phase 456 finding) so the file is green, with a dated note in `tests/README.md`.
+1. **Fix the three stale plan-search test expectations** in `test_typed_plan_search.py`, `test_typed_factorisations.py` and `test_typed_certificates.py` (all confirmed on the untouched tree in Phase 456-457) so those files are green, with a dated note in `tests/README.md`.
 2. **Further reach classes** only where a computed or sourced answer exists, for example Bezout coefficients (`bezout coefficients of a and b` and `bezout identity of a and b` already answer), with no guessed labels.
 3. **Further Task 1 parts** only if the owner asks (the §9 review of `DERIVED_COUNT_SIXTEEN_STUDY.md` ranks that track low).
 4. **Parked owner items** — `formula_wheel` Priority 2 VNA wiring, `rgb_study` audio/puzzle wiring, `HISTORY_RECORDED_NOW_V4_STUDY` wording layer, `cent_compiler_v12/tests`, the owner-side Lean build (Q-003) and standing-check release (Q-002); holds stay on `ubp_system_kb`, `ubp_lang_kb_combined_v4`, the owner Lean build and the standing checks.
