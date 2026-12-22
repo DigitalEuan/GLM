@@ -17,15 +17,15 @@ faculty: unknown
 file_refs:
   code:
   - evaluation/reach_bezout.py
+  - evaluation/reach_wordings.py
   - runtime/semantic_plan.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/reach_wordings.py
-  - tests/test_reach_wordings.py
+  missing: []
   prose: REACH_WORDINGS_STUDY.md
   test:
+  - test_reach_wordings.py
   - test_semantic_plan.py
   wheel: []
 follow_ups: []
@@ -49,7 +49,15 @@ marks:
   - M6
   - M7
   - M8
-  met: []
+  met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - M8
   missed: []
 perturbations: []
 phase: 0
@@ -85,16 +93,15 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'Reach wordings: same-dimensions questions, bare temperature and bare unit conversion'
-verdict: 'The answer is yes, subject to the measurements in §4. Three exact rules already answer in every
-  case and no new arithmetic is needed. Only the wording readers are narrow: the same-dimensions rule
-  accepts "does X have the same dimensions as Y" but not "do X and Y have the same dimensions?", "are
-  the dimensions of X and Y the same?" or "is the dimension of X the same as the dimension of Y?"; the
-  temperature rule accepts "what is 100 degrees celsius in fahrenheit" but not the bare form or "express
-  25 celsius in kelvin"; the unit rule accepts "what is 3 metres in feet" and "convert 3 metres to feet"
-  but not the bare "3 metres in feet". The round widens those three readers, then measures 12 questions
-  in three classes with paraphrases. The stored report of 22 December 2026 should read 12 of 12 correct,
-  0 wrong, 0 refused, 3 of 3 paraphrase groups stable, with the split derive 12 / table 0 (baseline 0
-  correct, 12 refused, 0 wrong). The reach probe stays 33 of 34 with 0 wrong and 1 refused (34 of 34 paraphrases
-  kept), the stored scored sets stay as taken on 22 December 2026, and the iron catch test, every label
-  and the holds are untouched.'
+verdict: 'The answer is yes. Three exact rules answer every case and no new arithmetic is added. The wording
+  readers accept only some forms: the same-dimensions rule accepts "does X have the same dimensions as
+  Y" but not "do X and Y have the same dimensions?", "are the dimensions of X and Y the same?" or "is
+  the dimension of X the same as the dimension of Y?"; the temperature rule accepts "what is 100 degrees
+  celsius in fahrenheit" but not the bare form or "express 25 celsius in kelvin"; the unit rule accepts
+  "what is 3 metres in feet" and "convert 3 metres to feet" but not the bare "3 metres in feet". The round
+  widens the three readers, then runs 12 questions in three classes with paraphrases. The stored report
+  of 22 December 2026 should read 12 of 12 correct, 0 wrong, 0 refused, 3 of 3 paraphrase groups stable,
+  with the split derive 12 / table 0 (baseline 0 correct, 12 refused, 0 wrong). The reach probe stays
+  33 of 34 with 0 wrong and 1 refused (34 of 34 paraphrases kept), the stored scored sets stay as taken
+  on 22 December 2026, and the iron catch test, every label and the holds are untouched.'
 wobble_deps: []

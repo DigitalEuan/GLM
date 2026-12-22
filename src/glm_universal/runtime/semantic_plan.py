@@ -1,5 +1,12 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 22 December 2026 (Phase 460, REACH_WORDINGS_STUDY: the
+verify, temperature and convert readers accept three more common wordings --
+``do X and Y have the same dimensions?``, ``are the dimensions of X and Y the
+same?``, ``is the dimension of X the same as the dimension of Y?``, a bare
+``N degrees C in F`` temperature form with ``express ... in/to``, and a bare
+``N unit in unit`` conversion form -- through the existing exact rules).*
+
 *Last altered 22 December 2026 (Phase 459, BEZOUT_REACH_STUDY: the
 ``frame_certificate`` Bezout branch reads the question wrappers (what is,
 what are, find, give, state, write, express, show) and the
@@ -1616,6 +1623,7 @@ def frame_convert(t: str, g: Grounder) -> List[Plan]:
         (rf"how many {u} (?:are |is )?(?:there )?in ({n}) {u}", (2, 3, 1)),
         (rf"how many {u} (?:is|are|make) ({n}) {u}", (2, 3, 1)),
         (rf"(?:what is|what's|express) ({n}) {u} (?:in|as) {u}", (1, 2, 3)),
+        (rf"({n}) {u} (?:in|to|as) {u}", (1, 2, 3)),
     )
     for pattern, (ia, isrc, idst) in patterns:
         m = re.fullmatch(pattern, t)
@@ -1687,16 +1695,33 @@ def _verify_two_terms(t: str, g: Grounder, rel: str) -> List[Plan]:
     there, so the answer is one value and no reader is misled that the two
     quantities are the same kind.
     """
-    m = re.fullmatch(rf"(?:is|does|check (?:whether|that|if)|verify that) "
-                     rf"(.+?) {rel} (.+?)(?: dimensionally)?", t)
-    if not m:
-        return []
-    a_refs, b_refs = g.rows(m.group(1)), g.rows(m.group(2))
+    a_words = b_words = ""
+    m = re.fullmatch(r"do (.+?) and (.+?) have the same dimensions?", t)
+    if m:
+        a_words, b_words = m.group(1), m.group(2)
+    else:
+        m = re.fullmatch(r"are the dimensions of (.+?) and (.+?) the same",
+                         t)
+        if m:
+            a_words, b_words = m.group(1), m.group(2)
+        else:
+            m = re.fullmatch(r"is the dimension of (.+?) the same as the "
+                             r"dimension of (.+?)", t)
+            if m:
+                a_words, b_words = m.group(1), m.group(2)
+            else:
+                m = re.fullmatch(
+                    rf"(?:is|does|check (?:whether|that|if)|verify that) "
+                    rf"(.+?) {rel} (.+?)(?: dimensionally)?", t)
+                if not m:
+                    return []
+                a_words, b_words = m.group(1), m.group(2)
+    a_refs, b_refs = g.rows(a_words), g.rows(b_words)
     if len(a_refs) != 1 or len(b_refs) != 1:
         return []
     a, b = a_refs[0].name, b_refs[0].name
-    slots = (Slot("row", a, m.group(1), a_refs[0].rule),
-             Slot("row", b, m.group(2), b_refs[0].rule))
+    slots = (Slot("row", a, a_words, a_refs[0].rule),
+             Slot("row", b, b_words, b_refs[0].rule))
     return [
         Plan("verify-si7", "same-dimensions", slots + (
             Slot("field", "dimension_si7", "dimensions", "layer SI7"),),
@@ -2021,7 +2046,7 @@ def frame_temperature(t: str, g: Grounder) -> List[Plan]:
     if m:
         amount, src, dst = parse_number(m.group(1)), m.group(2), m.group(3)
     else:
-        m = re.fullmatch(rf"what is ({n}) {sc} (?:in|as) {sc}", t)
+        m = re.fullmatch(rf"(?:what is )?({n}) {sc} (?:in|as) {sc}", t)
         if m:
             amount, src, dst = parse_number(m.group(1)), m.group(2), m.group(3)
         else:
@@ -2030,7 +2055,7 @@ def frame_temperature(t: str, g: Grounder) -> List[Plan]:
                 amount = parse_number(m.group(2))
                 src, dst = m.group(3), m.group(1)
             else:
-                m = re.fullmatch(rf"express ({n}) {sc} as {sc}", t)
+                m = re.fullmatch(rf"express ({n}) {sc} (?:as|in|to) {sc}", t)
                 if m:
                     amount = parse_number(m.group(1))
                     src, dst = m.group(2), m.group(3)

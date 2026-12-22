@@ -1,0 +1,249 @@
+{
+ "answerable": 12,
+ "classes": {
+  "convert-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "cw-1",
+     "plan": "convert",
+     "question": "3 metres in feet",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "3 metres = 1250/127 (= 9.8425 rounded to 4 places) feet -- 1 metre = 1 metre (the SI base unit) and 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "cw-2",
+     "plan": "convert",
+     "question": "3 feet in metres",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "3 feet = 0.9144 metres -- 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement) and 1 metre = 1 metre (the SI base unit)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "cw-3",
+     "plan": "convert",
+     "question": "5 kilograms in grams",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "5 kilograms = 5000 grams -- 1 kilogram = 1 kilogram (the SI base unit) and 1 gram = 0.001 kilogram (exact by the SI prefix definitions)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "cw-4",
+     "plan": "convert",
+     "question": "2 kilometres in metres",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "2 kilometres = 2000 metres -- 1 kilometre = 1000 metre (exact by the SI prefix definitions) and 1 metre = 1 metre (the SI base unit)",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "same-dimensions-question": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "sd-1",
+     "plan": "verify-si7",
+     "question": "do energy and torque have the same dimensions?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "True in SI dimensions: L^2 M T^-2 for energy and L^2 M T^-2 for torque (dimension_si7); the extended layer keeps plane angle and separates them: energy = L^2 M T^-2, torque = L^2 M T^-2 A^-1",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "sd-2",
+     "plan": "verify-si7",
+     "question": "do force and mass have the same dimensions?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "False in SI dimensions: L M T^-2 for force and M for mass (dimension_si7); the extended layer keeps plane angle and separates them: force = L M T^-2, mass = M",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "sd-3",
+     "plan": "verify-si7",
+     "question": "is the dimension of energy the same as the dimension of torque?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "True in SI dimensions: L^2 M T^-2 for energy and L^2 M T^-2 for torque (dimension_si7); the extended layer keeps plane angle and separates them: energy = L^2 M T^-2, torque = L^2 M T^-2 A^-1",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "sd-4",
+     "plan": "verify-si7",
+     "question": "are the dimensions of energy and torque the same?",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "True in SI dimensions: L^2 M T^-2 for energy and L^2 M T^-2 for torque (dimension_si7); the extended layer keeps plane angle and separates them: energy = L^2 M T^-2, torque = L^2 M T^-2 A^-1",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "temperature-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "tw-1",
+     "plan": "widen",
+     "question": "100 degrees celsius in fahrenheit",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "100 degrees Celsius = 212 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "tw-2",
+     "plan": "widen",
+     "question": "0 degrees fahrenheit in celsius",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "0 degrees Fahrenheit = -160/9 (= -17.7778 rounded to 4 places) degrees Celsius -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "tw-3",
+     "plan": "widen",
+     "question": "express 25 celsius in kelvin",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "25 degrees Celsius = 298.15 degrees Kelvin -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "tw-4",
+     "plan": "widen",
+     "question": "300 kelvin in celsius",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "300 degrees Kelvin = 26.85 degrees Celsius -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 0,
+ "fresh": false,
+ "groups": 3,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 12,
+  "groups_stable_of": 3,
+  "of": 12,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 12,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "3/3",
+   "of": 3,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "0/0",
+   "of": 0,
+   "percent": "0.00"
+  },
+  "safe-coverage": {
+   "fraction": "12/12",
+   "of": 12,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 12,
+  "derive": 12,
+  "no plan": 0,
+  "recall": 0,
+  "table": 0
+ },
+ "stable_groups": 3,
+ "taken": "2026-12-22",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 12,
+  "correct-refusal": 0,
+  "refused": 0,
+  "wrong": 0
+ }
+}
