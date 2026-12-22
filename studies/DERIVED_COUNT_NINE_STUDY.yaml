@@ -7,7 +7,9 @@
 # Last altered 22 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: To be measured under marks Q1–Q8.
+deciding_figure: The round ledger reads **derived 67 of 71 (94.36 %)** and the derive rule reads **59
+  of 59**, with 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**, all 59
+  records re-derived in fresh interpreters.
 directives:
 - D7
 - D13
@@ -24,6 +26,7 @@ file_refs:
   missing: []
   prose: DERIVED_COUNT_NINE_STUDY.md
   test:
+  - test_blockers.py
   - test_derive_dashboard.py
   - test_derive_rule.py
   wheel: []
@@ -48,7 +51,15 @@ marks:
   - Q6
   - Q7
   - Q8
-  met: []
+  met:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - Q5
+  - Q6
+  - Q7
+  - Q8
   missed: []
 perturbations: []
 phase: 0
@@ -92,10 +103,17 @@ sections:
   heading: 7. The result
 - anchor: 8-the-next-upcoming-development-tasks
   heading: 8. The next upcoming development tasks
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Growing the derived count honestly, part 9: a second round of census engine records'
-verdict: To be measured under marks Q1–Q8.
+verdict: 'The ledger reads **table 1, addressed 3, derived 67 of 71 (94.36 %)**; the derive rule reads
+  **59 of 59**, 0 refused; the planner''s tasks stay **6 derived / 24 held / 0 refused of 30**. The four
+  new records match live outputs of four derivation census engines: the stepwise chain at pressure 4,
+  area 3 and velocity 2 (24 W), the radix-2 FFT of size 32 (80 butterflies), the W3 capacitor energy at
+  capacitance 2 and voltage 3 (9 J), and the Rule 30 centre column first 32 cells (18 black cells, share
+  9/16). Reach is unchanged: question path 33 of 34 correct with 0 wrong, 1 refusal and 34 of 34 paraphrases
+  stable; grammar alone 2 of 34 with 1 wrong; typed planner 23; split derive 14 / table 9. The iron catch
+  test, the stored reach and scored reports, and the holds are untouched.'
 wobble_deps: []

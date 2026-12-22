@@ -4,6 +4,13 @@
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
 directive D24).
 
+*Last altered 22 December 2026 (Phase 448, DERIVED_COUNT_NINE_STUDY: four more
+records from the derivation census engines -- the stepwise cross-wheel power at
+pressure 4, area 3 and velocity 2 (24 W), the radix-2 FFT of size 32 (80
+butterflies), the W3 capacitor energy at capacitance 2 and voltage 3 (9 J), and
+the Rule 30 centre column's first 32 cells (share 9/16) -- each re-derived in a
+fresh interpreter; the rule reads 59 of 59.*
+
 *Last altered 22 December 2026 (Phase 447, DERIVED_COUNT_EIGHT_STUDY: four more
 records from the derivation census engines -- the stepwise cross-wheel power at
 pressure 5, area 2 and velocity 3 (30 W), the radix-2 FFT of size 16 (32
@@ -1047,6 +1054,79 @@ DECLARED: Tuple[Derivation, ...] = (
         produced_by=(
             'glm_universal.reasoning.hypothesis_tools.rule30_text('
             '"centre 64")'),
+        rederive=_script(
+            "n = int(p['cells'])\n"
+            "rule = int(p['rule'])\n"
+            "seed = int(p['seed'])\n"
+            "assert rule == 30 and seed == 1 and n > 0, 'not the declared Rule 30 centre'\n"
+            "width = 2 * n + 3\n"
+            "centre = width // 2\n"
+            "row = [0] * width\n"
+            "row[centre] = seed\n"
+            "ones = 0\n"
+            "for _ in range(n):\n"
+            "    ones += row[centre]\n"
+            "    row = [(row[i - 1] if i > 0 else 0) ^ (row[i] | "
+            "(row[i + 1] if i + 1 < width else 0)) for i in range(width)]\n"
+            "value = Fraction(ones, n)")),
+    Derivation(
+        id="stepwise-power-pressure-4-area-3-velocity-2",
+        claim=("the stepwise chain given pressure = 4, area = 3 and velocity "
+               "= 2 derives force = pressure * area = 12 by W6, then power = "
+               "force * velocity = 24 by W5"),
+        value=Fraction(24),
+        premises={"pressure": "4", "area": "3", "velocity": "2"},
+        produced_by=(
+            'stepwise.answer(session, "given pressure = 4, area = 3 and '
+            'velocity = 2, what is the power")'),
+        rederive=_script(
+            "pressure = Fraction(p['pressure'])\n"
+            "area = Fraction(p['area'])\n"
+            "velocity = Fraction(p['velocity'])\n"
+            "force = pressure * area\n"
+            "value = force * velocity")),
+    Derivation(
+        id="fft-32-butterflies",
+        claim=("the radix-2 transform of size 32 has (N/2)*log2(N) = 80 "
+               "butterflies in 5 stages of 16"),
+        value=Fraction(80),
+        premises={"N": "32"},
+        produced_by=(
+            'derivation_planner.ask_fft("derive decimation-in-frequency fft '
+            'for N = 32")'),
+        rederive=_script(
+            "n = int(p['N'])\n"
+            "assert n > 1 and (n & (n - 1)) == 0, 'the size is not a power of two'\n"
+            "stages = 0\n"
+            "m = n\n"
+            "while m > 1:\n"
+            "    m //= 2\n"
+            "    stages += 1\n"
+            "value = Fraction(n // 2) * stages")),
+    Derivation(
+        id="wheel-capacitor-energy-capacitance-2-voltage-3",
+        claim=("the W3 electrostatics wheel derives energy = 1/2 * "
+               "capacitance * voltage^2; at capacitance 2 and voltage 3 "
+               "the exact energy is 9 J"),
+        value=Fraction(9),
+        premises={"capacitance": "2", "voltage": "3"},
+        produced_by=(
+            'glm_universal.engineering.wheels.derive_from("energy", '
+            '("capacitance", "voltage"), W3.axioms, "W3")'),
+        rederive=_script(
+            "c = Fraction(p['capacitance'])\n"
+            "v = Fraction(p['voltage'])\n"
+            "assert c > 0 and v > 0, 'the inputs must be positive'\n"
+            "value = Fraction(1, 2) * c * v * v")),
+    Derivation(
+        id="rule30-centre-32-share-9-16",
+        claim=("the first 32 cells of Rule 30's centre column from one black "
+               "cell have 18 black cells and share 9/16"),
+        value=Fraction(9, 16),
+        premises={"cells": "32", "rule": "30", "seed": "1"},
+        produced_by=(
+            'glm_universal.reasoning.hypothesis_tools.rule30_text('
+            '"centre 32")'),
         rederive=_script(
             "n = int(p['cells'])\n"
             "rule = int(p['rule'])\n"
