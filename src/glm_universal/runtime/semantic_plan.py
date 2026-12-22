@@ -1,5 +1,12 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 22 December 2026 (Phase 466, REACH_CUES_STUDY: the
+compound-feet reader accepts ``turn``, ``put`` and the verb-less ``how many
+feet and inches in N unit`` wording, the certificate reader accepts
+``factor``, ``break ... into prime factors`` and ``what is N as a product of
+prime factors`` for factorisation, and the median and mean readers accept
+``value`` after the word -- through the existing exact rules).*
+
 *Last altered 22 December 2026 (Phase 465, REACH_PATTERNS_STUDY: the
 temperature reader accepts the ``what is``/``what's`` prefix before a bare
 ``N scale to scale`` form, the gcd-lcm reader accepts a bare function word
@@ -1578,6 +1585,14 @@ def frame_certificate(t: str, g: Grounder) -> List[Plan]:
     if not m:
         m = re.fullmatch(rf"(?:factori[sz]e|(?:the )?prime factori[sz]ation of)"
                          rf" ({_NUMBER})", t)
+    if not m:
+        m = re.fullmatch(rf"(?:what is |what's )?({_NUMBER}) as a product of "
+                         rf"(?:its )?prime factors", t)
+    if not m:
+        m = re.fullmatch(rf"(?:factori[sz]e|break) ({_NUMBER}) into "
+                         rf"(?:its )?primes?(?: factors)?", t)
+    if not m:
+        m = re.fullmatch(rf"factor ({_NUMBER})", t)
     if m:
         n = parse_number(m.group(1))
         if n is None:
@@ -2169,6 +2184,8 @@ def frame_compound_feet(t: str, g: Grounder) -> List[Plan]:
         rf"(?:express|write) ({n}) ([a-z]+) (?:as|in|to) feet and inches",
         rf"how many feet and inches (?:is|are)(?: there)? in ({n}) ([a-z]+)",
         rf"how many feet and inches (?:is|are) ({n}) ([a-z]+)",
+        rf"how many feet and inches in ({n}) ([a-z]+)",
+        rf"(?:turn|put) ({n}) ([a-z]+) (?:to|into) feet and inches",
         rf"({n}) ([a-z]+) (?:in|to|as) feet and inches",
     )
     for pattern in patterns:
@@ -2228,7 +2245,8 @@ def frame_measure_compare(t: str, g: Grounder) -> List[Plan]:
 def frame_median(t: str, g: Grounder) -> List[Plan]:
     numbers = rf"({_NUMBER}(?:(?:,| and|, and)\s*{_NUMBER})*)"
     m = re.fullmatch(
-        rf"(?:what is |what's |find |compute |calculate )?(?:the )?median of "
+        rf"(?:what is |what's |find |compute |calculate )?(?:the )?"
+        rf"median(?:\s+value)? of "
         rf"{numbers}", t)
     if not m:
         m = re.fullmatch(
@@ -2251,7 +2269,7 @@ def frame_mean(t: str, g: Grounder) -> List[Plan]:
     numbers = rf"({_NUMBER}(?:(?:,| and|, and)\s*{_NUMBER})*)"
     m = re.fullmatch(
         rf"(?:what is |what's |find |compute |calculate )?(?:the )?"
-        rf"(?:mean|average) of "
+        rf"(?:mean|average)(?:\s+value)? of "
         rf"{numbers}", t)
     if not m:
         m = re.fullmatch(

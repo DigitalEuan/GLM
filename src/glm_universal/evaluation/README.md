@@ -15,6 +15,8 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 22 December 2026 (Phase 466, `REACH_CUES_STUDY`): `reach_cues.py` adds three cue classes and their 12 questions (compound-feet-action-wordings, factorise-wordings, mean-median-value-wordings), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_cues_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 12 / table 0; the compound-feet, certificate and median/mean readers accept turn/put and verb-less feet-and-inches wordings, factor/break/product factorisation wordings and value wordings through the existing exact rules.*
+
 *Last altered 22 December 2026 (Phase 465, `REACH_PATTERNS_STUDY`): `reach_patterns.py` adds three pattern classes and their 12 questions (temperature-to-wordings, gcd-bare-wordings, arith-comparison-wordings), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_patterns_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 12 / table 0; the temperature, gcd-lcm and arithmetic readers accept bare `what is N scale to scale`, bare `gcd 12 and 18` and comparison (`less than`, `more than`, `added to`, `decreased by`) wordings through the existing exact rules.*
 
 *Last altered 22 December 2026 (Phase 464, `REACH_PHRASES_STUDY`): `reach_phrases.py` adds three phrase classes and their 12 questions (arith-wordings, convert-change-wordings, isotope-mass-wordings), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_phrases_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 12 / table 0; the arithmetic, convert and isotope readers accept difference/quotient wordings, change/turn/write/put unit wordings and relative atomic mass wordings through the existing exact rules.*
@@ -367,6 +369,32 @@ PYTHONPATH=src python3 -m glm_universal.evaluation.reach_bezout --jobs 6 --timeo
 
 The certificate frame now reads the wrapped `bezout coefficients` and `bezout identity` wordings and the `extended euclid(?:ean)? coefficients/identity` wordings through the existing exact `bezout` engine; the old `the bezout coefficients of 12 and 18` answer stays `gcd(12, 18) = 6 = 12*(-1) + 18*1`, and `the extended gcd of 12 and 18` stays `gcd(12, 18) = 6`.
 
+## The reach-cues set (Phase 466, taken 22 December 2026)
+
+`reach_cues.py` asks 12 declared questions in three classes of four differently worded questions each: compound-feet-action-wordings, factorise-wordings and mean-median-value-wordings. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.evaluation.reach_cues --jobs 6 --timeout 120 --store
+```
+
+`--store` writes `_derived/reach_cues_report.json`. Before the code the set read 0 correct, 12 refused and 0 wrong. The stored report reads:
+
+| rate | reading |
+|---|---|
+| safe coverage | 12/12 (100.00%) |
+| unexpected refusals | 0/12 (0.00%) |
+| confident-wrong | 0/12 (0.00%) |
+| paraphrase stability | 3/3 groups (100.00%) |
+| derive vs recall | 12 answers: derive 12, table 0, address 0, no plan 0 -- recall 0 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| compound-feet-action-wordings | 4/4 | 4 | 0 | yes |
+| factorise-wordings | 4/4 | 4 | 0 | yes |
+| mean-median-value-wordings | 4/4 | 4 | 0 | yes |
+
+The compound-feet frame now reads turn, put and verb-less `how many feet and inches in N unit` wordings through the existing exact 1959 rule; the certificate frame reads `factor`, `break ... into prime factors` and `what is N as a product of prime factors` through the exact factorisation engine; and the median and mean frames read the `value` wording through the existing exact rational rules. The old wordings stay unchanged.
+
 ## The reach-patterns set (Phase 465, taken 22 December 2026)
 
 `reach_patterns.py` asks 12 declared questions in three classes of four differently worded questions each: temperature-to-wordings, gcd-bare-wordings and arith-comparison-wordings. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
@@ -540,6 +568,7 @@ The verify frame now reads `do X and Y have the same dimensions?`, `are the dime
 | `reach_terms.py` | the Phase 463 term reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_phrases.py` | the Phase 464 phrase reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_patterns.py` | the Phase 465 pattern reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
+| `reach_cues.py` | the Phase 466 cue reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `__main__.py` | the command line above |
 
 The write-up of the current run — totals, per-kind accuracy, every failure, and
