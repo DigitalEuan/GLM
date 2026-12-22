@@ -1,5 +1,12 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 22 December 2026 (Phase 467, REACH_VOCAB_STUDY: the gcd-lcm
+reader accepts a bare function word followed by space-separated integers
+(``gcd 12 18``), the field reader accepts ``what is the FIELD for ROW``, and
+the field synonym table reads ``relative molecular mass``, ``relative formula
+mass`` and ``formula mass`` as the derived ``molar_mass_u`` -- through the
+existing exact rules and register rows).*
+
 *Last altered 22 December 2026 (Phase 466, REACH_CUES_STUDY: the
 compound-feet reader accepts ``turn``, ``put`` and the verb-less ``how many
 feet and inches in N unit`` wording, the certificate reader accepts
@@ -1015,6 +1022,9 @@ FIELD_SYNONYMS: Dict[str, Tuple[str, ...]] = {
     "molar mass": ("molar_mass_u",),
     "molecular weight": ("molar_mass_u",),
     "molecular mass": ("molar_mass_u",),
+    "relative molecular mass": ("molar_mass_u",),
+    "relative formula mass": ("molar_mass_u",),
+    "formula mass": ("molar_mass_u",),
     "block": ("group_block",),
     "group": ("group_block",),
     "family": ("group_block",),
@@ -1494,6 +1504,9 @@ def frame_gcd_lcm(t: str, g: Grounder) -> List[Plan]:
         rf"(?:(?:what is|what's|compute|calculate|find)\s+)?(?:the\s+)?"
         rf"({alternation})\s+((?:{_NUMBER})(?:(?:,| and|, and)\s*"
         rf"(?:{_NUMBER}))+)$", t)
+    if not bare:
+        bare = re.fullmatch(
+            rf"({alternation})\s+((?:{_NUMBER})(?:\s+(?:{_NUMBER}))+)$", t)
     if bare:
         m = bare
     else:
@@ -1966,6 +1979,8 @@ def frame_field(t: str, g: Grounder) -> List[Plan]:
          r"(?:the )?([a-z_ ]+?) of (.+)", 1, 2),
         (r"(.+?)'s ([a-z_ ]+)", 2, 1),
         (r"what ([a-z_ ]+?) does (.+?) have", 1, 2),
+        (r"(?:what is|what's|what are|give|give me|tell me|find|state)?\s*"
+         r"(?:the )?([a-z_ ]+?) for (.+)", 1, 2),
     )
     for pattern, ifield, irow in general:
         m = re.fullmatch(pattern, t)

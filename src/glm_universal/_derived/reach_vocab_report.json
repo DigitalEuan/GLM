@@ -1,0 +1,249 @@
+{
+ "answerable": 12,
+ "classes": {
+  "field-for-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 1,
+   "faculty": {
+    "address": 0,
+    "derive": 1,
+    "no plan": 0,
+    "table": 3
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 3,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "h-1",
+     "plan": "science-fact",
+     "question": "what is the symbol for gold",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "symbol of Au = Au -- from the element table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "h-2",
+     "plan": "field",
+     "question": "what is the melting point for iron",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "melting_point_K of Fe = 1811/1 (= 1811) -- from the element table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "h-3",
+     "plan": "field",
+     "question": "what is the boiling point for water",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "boiling_point_K of water = 7463/20 (= 373.15) -- from the substance_point table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "h-4",
+     "plan": "field",
+     "question": "what is the atomic number for gold",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "z of Au = 79 -- from the element table (source), read as it is held; nothing on this path computes it",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "gcd-lcm-space-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "g-1",
+     "plan": "gcd-lcm",
+     "question": "gcd 12 18",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(12, 18) = 6",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "g-2",
+     "plan": "gcd-lcm",
+     "question": "lcm 4 6",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "lcm(4, 6) = 12",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "g-3",
+     "plan": "gcd-lcm",
+     "question": "hcf 12 18",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(12, 18) = 6",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "g-4",
+     "plan": "gcd-lcm",
+     "question": "highest common factor 12 18",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "gcd(12, 18) = 6",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "relative-mass-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "r-1",
+     "plan": "field",
+     "question": "what is the relative molecular mass of water",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "molar_mass_u of water = 3603/200 (= 18.015) -- from the molecule table (source), recomputed on read by the rule the register declares: sum over the formula of atomic_weight_u times count, from the element register",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "r-2",
+     "plan": "field",
+     "question": "relative formula mass of water",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "molar_mass_u of water = 3603/200 (= 18.015) -- from the molecule table (source), recomputed on read by the rule the register declares: sum over the formula of atomic_weight_u times count, from the element register",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "r-3",
+     "plan": "field",
+     "question": "what is the formula mass of carbon dioxide",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "molar_mass_u of carbon dioxide = 44009/1000 (= 44.009) -- from the molecule table (source), recomputed on read by the rule the register declares: sum over the formula of atomic_weight_u times count, from the element regi",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "r-4",
+     "plan": "field",
+     "question": "what is the relative formula mass of carbon dioxide",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "molar_mass_u of carbon dioxide = 44009/1000 (= 44.009) -- from the molecule table (source), recomputed on read by the rule the register declares: sum over the formula of atomic_weight_u times count, from the element regi",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 0,
+ "fresh": false,
+ "groups": 3,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 12,
+  "groups_stable_of": 3,
+  "of": 12,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 12,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "3/3",
+   "of": 3,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "0/0",
+   "of": 0,
+   "percent": "0.00"
+  },
+  "safe-coverage": {
+   "fraction": "12/12",
+   "of": 12,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 12,
+  "derive": 9,
+  "no plan": 0,
+  "recall": 3,
+  "table": 3
+ },
+ "stable_groups": 3,
+ "taken": "2026-12-22",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 12,
+  "correct-refusal": 0,
+  "refused": 0,
+  "wrong": 0
+ }
+}

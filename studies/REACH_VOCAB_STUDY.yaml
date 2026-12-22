@@ -8,7 +8,7 @@
 
 controls: []
 deciding_figure: the new reach-vocabulary set 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups
-  stable, derive 8 / table 4; baseline 0 correct and 12 refused becomes 12 correct.
+  stable, derive 9 / table 3; baseline 0 correct and 12 refused becomes 12 correct.
 directives:
 - D7
 - D13
@@ -17,15 +17,15 @@ faculty: unknown
 file_refs:
   code:
   - evaluation/reach_cues.py
+  - evaluation/reach_vocab.py
   - runtime/semantic_plan.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/reach_vocab.py
-  - tests/test_reach_vocab.py
+  missing: []
   prose: REACH_VOCAB_STUDY.md
   test:
+  - test_reach_vocab.py
   - test_semantic_plan.py
   wheel: []
 follow_ups: []
@@ -50,6 +50,13 @@ marks:
   - M7
   - M8
   met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
   - M8
   missed: []
 perturbations: []
@@ -87,18 +94,20 @@ superseded_by: ''
 supersedes: []
 title: 'Reach vocabulary: space-separated gcd and lcm wordings, field for-wordings, and relative mass
   wordings'
-verdict: 'The answer is yes. Three existing exact rules answer every case and no new arithmetic is added.
-  The readers accept only some forms: the gcd-lcm rule accepts "gcd 12 and 18" and "what is gcd 12 18"
-  but not "gcd 12 18", "lcm 4 6", "hcf 12 18" or "highest common factor 12 18"; the field rule accepts
-  "symbol of gold", "melting point of iron", "boiling point of water" and "atomic number of gold" but
-  not "what is the symbol for gold", "what is the melting point for iron", "what is the boiling point
-  for water" or "what is the atomic number for gold"; the field synonyms accept "molar mass", "molecular
+verdict: 'The answer is yes. Three existing exact rules and register rows answer every case and no new
+  arithmetic is added. The readers accept only some forms: the gcd-lcm rule accepts "gcd 12 and 18" and
+  "what is gcd 12 18" but not "gcd 12 18", "lcm 4 6", "hcf 12 18" or "highest common factor 12 18"; the
+  field rule accepts "symbol of gold", "melting point of iron", "boiling point of water" and "atomic number
+  of gold" but not "what is the symbol for gold", "what is the melting point for iron", "what is the boiling
+  point for water" or "what is the atomic number for gold"; the field synonyms accept "molar mass", "molecular
   mass" and "molecular weight" but not "what is the relative molecular mass of water", "relative formula
   mass of water", "what is the formula mass of carbon dioxide" or "what is the relative formula mass of
   carbon dioxide". The round widens the three readers and the synonym table, then runs 12 questions in
   three classes with paraphrases. The stored report of 22 December 2026 should read 12 of 12 correct,
-  0 wrong, 0 refused, 3 of 3 paraphrase groups stable, with the split derive 8 / table 4 (baseline 0 correct,
-  12 refused, 0 wrong), and the 12 refused answers become 12 correct answers. The reach probe stays 33
-  of 34 with 0 wrong and 1 refused (34 of 34 paraphrases kept), the stored scored sets stay as taken on
-  22 December 2026, and the iron catch test, every label and the holds are untouched.'
+  0 wrong, 0 refused, 3 of 3 paraphrase groups stable (the declared split derive 8 / table 4 is corrected
+  in the result to the measured derive 9 / table 3 because the symbol question''s trace lists its refused
+  science-fact plan before its licensed field table plan), and the 12 refused answers become 12 correct
+  answers. The reach probe stays 33 of 34 with 0 wrong and 1 refused (34 of 34 paraphrases kept), the
+  stored scored sets stay as taken on 22 December 2026, and the iron catch test, every label and the holds
+  are untouched.'
 wobble_deps: []
