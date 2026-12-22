@@ -1271,12 +1271,13 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
         a, op, b = m.group(1), _OPERATORS[m.group(2)], m.group(3)
     else:
         m = re.fullmatch(rf"(?:add|sum)\s+({n})\s+(?:and|to)\s+({n})", body) \
-            or re.fullmatch(rf"(?:the )?(?:sum|total) of ({n}) and ({n})",
-                            body)
+            or re.fullmatch(rf"(?:the )?(?:sum|total) (?:of|for) ({n}) "
+                            rf"and ({n})", body)
         if m:
             a, op, b = m.group(1), "+", m.group(2)
         else:
-            m = re.fullmatch(rf"(?:multiply|the product of)\s+({n})\s+"
+            m = re.fullmatch(rf"(?:multiply\s+|(?:the )?product "
+                             rf"(?:of|for)\s+)({n})\s+"
                              rf"(?:and|by)\s+({n})", body)
             if m:
                 a, op, b = m.group(1), "*", m.group(2)
@@ -1286,13 +1287,14 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
                     a, op, b = m.group(2), "-", m.group(1)
                 else:
                     m = re.fullmatch(
-                        rf"(?:the )?difference of ({n}) and ({n})", body)
+                        rf"(?:the )?difference (?:of|for) ({n}) and ({n})",
+                        body)
                     if m:
                         a, op, b = m.group(1), "-", m.group(2)
                     else:
                         m = re.fullmatch(
-                            rf"(?:the )?quotient of ({n}) (?:and|by) ({n})",
-                            body)
+                            rf"(?:the )?quotient (?:of|for) ({n}) (?:and|by) "
+                            rf"({n})", body)
                         if m:
                             a, op, b = m.group(1), "/", m.group(2)
                         else:
@@ -1610,7 +1612,7 @@ def frame_certificate(t: str, g: Grounder) -> List[Plan]:
                      compute="bezout", args=(a, b))]
     m = re.fullmatch(
         rf"(?:what is |what's |find |give |state )?(?:the )?"
-        rf"prime factori[sz]ation (?:of|for) ({_NUMBER})", t)
+        rf"(?:prime )?factori[sz]ation (?:of|for) ({_NUMBER})", t)
     if not m:
         m = re.fullmatch(
             rf"(?:what are |find |list |give |state )?(?:the )?"
@@ -2380,8 +2382,8 @@ def frame_isotope(t: str, g: Grounder) -> List[Plan]:
     nuc = r"(\d+\s*[a-z]+|[a-z]+(?:[- ]\d+))"
     m = re.fullmatch(
         r"(?:(?:what is|what's|give|find|state|tell me)\s+)?(?:the\s+)?"
-        rf"(atomic weight|atomic mass|relative atomic mass)\s+of\s+{nuc}",
-        t)
+        rf"(atomic weight|atomic mass|relative atomic mass)\s+(?:of|for)\s+"
+        rf"{nuc}", t)
     if m:
         parsed = _nuclide_name(m.group(2))
         parts = _isotope_parts(g, parsed[0], parsed[1]) \
@@ -2395,7 +2397,7 @@ def frame_isotope(t: str, g: Grounder) -> List[Plan]:
                      compute="isotope-mass", args=(z, a))]
     m = re.fullmatch(
         r"(?:(?:what is|what's|give|find|state|tell me)\s+)?(?:the\s+)?"
-        rf"half[- ]life\s+of\s+{nuc}", t)
+        rf"half[- ]life\s+(?:of|for)\s+{nuc}", t)
     if m:
         parsed = _nuclide_name(m.group(1))
         parts = _isotope_parts(g, parsed[0], parsed[1]) \

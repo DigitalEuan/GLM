@@ -15,6 +15,8 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 22 December 2026 (Phase 470, `REACH_TAIL_STUDY`): `reach_tail.py` adds three tail classes and their 12 questions (isotope-for-wordings, factorisation-plain-wordings, arith-for-wordings), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_tail_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 10 / table 2; the isotope, certificate and arithmetic readers accept isotope for-wordings, plain factorisation wordings and sum/product/difference/quotient for-wordings through the existing exact rules and sourced rows; this is the last agreed reach wording round.*
+
 *Last altered 22 December 2026 (Phase 469, `REACH_WAYS_STUDY`): `reach_ways.py` adds three way classes and their 12 questions (median-mean-for-wordings, gcd-lcm-for-wordings, arith-total-wordings), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_ways_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 12 / table 0; the median, mean, gcd-lcm and arithmetic readers accept for-wordings and total-of, take-away, increase-by and fewer-than wordings through the existing exact rules.*
 
 *Last altered 22 December 2026 (Phase 468, `REACH_WORDS_STUDY`): `reach_words.py` adds three word classes and their 12 questions (sqrt-for-wordings, relative-atomic-mass-wordings, factorisation-for-wordings), five rates and the per-class derive-vs-recall split; the stored report `_derived/reach_words_report.json` is dated 22 December 2026 and reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, derive 8 / table 4; the square-root, field synonym and certificate readers accept square-root for and bare wordings, relative atomic mass wordings and prime factorisation for-wordings through the existing exact rules and register rows.*
@@ -375,6 +377,32 @@ PYTHONPATH=src python3 -m glm_universal.evaluation.reach_bezout --jobs 6 --timeo
 
 The certificate frame now reads the wrapped `bezout coefficients` and `bezout identity` wordings and the `extended euclid(?:ean)? coefficients/identity` wordings through the existing exact `bezout` engine; the old `the bezout coefficients of 12 and 18` answer stays `gcd(12, 18) = 6 = 12*(-1) + 18*1`, and `the extended gcd of 12 and 18` stays `gcd(12, 18) = 6`.
 
+## The reach-tail set (Phase 470, taken 22 December 2026)
+
+`reach_tail.py` asks 12 declared questions in three classes of four differently worded questions each: isotope-for-wordings, factorisation-plain-wordings and arith-for-wordings. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.evaluation.reach_tail --jobs 6 --timeout 120 --store
+```
+
+`--store` writes `_derived/reach_tail_report.json`. Before the code the set read 0 correct, 12 refused and 0 wrong. The stored report reads:
+
+| rate | reading |
+|---|---|
+| safe coverage | 12/12 (100.00%) |
+| unexpected refusals | 0/12 (0.00%) |
+| confident-wrong | 0/12 (0.00%) |
+| paraphrase stability | 3/3 groups (100.00%) |
+| derive vs recall | 12 answers: derive 10, table 2, address 0, no plan 0 -- recall 2 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| isotope-for-wordings | 4/4 | 2 | 2 | yes |
+| factorisation-plain-wordings | 4/4 | 4 | 0 | yes |
+| arith-for-wordings | 4/4 | 4 | 0 | yes |
+
+The isotope frame now reads `for` as well as `of` for atomic mass and half-life; the certificate frame reads plain `factorisation of/for`; and the arithmetic frame reads sum, product, difference and quotient with `for`. The old wordings stay unchanged. This is the last agreed reach wording round (Phases 469 and 470, 24 questions).
+
 ## The reach-ways set (Phase 469, taken 22 December 2026)
 
 `reach_ways.py` asks 12 declared questions in three classes of four differently worded questions each: median-mean-for-wordings, gcd-lcm-for-wordings and arith-total-wordings. It reports the same five rates and, for each class, the answers, verdicts, surfaces, plans, readers and its `derive` vs recall split:
@@ -654,6 +682,7 @@ The verify frame now reads `do X and Y have the same dimensions?`, `are the dime
 | `reach_terms.py` | the Phase 463 term reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_phrases.py` | the Phase 464 phrase reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_patterns.py` | the Phase 465 pattern reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
+| `reach_tail.py` | the Phase 470 tail reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_ways.py` | the Phase 469 way reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_words.py` | the Phase 468 word reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `reach_vocab.py` | the Phase 467 vocabulary reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |

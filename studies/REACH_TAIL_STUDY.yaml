@@ -16,16 +16,16 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - evaluation/reach_tail.py
   - evaluation/reach_ways.py
   - runtime/semantic_plan.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/reach_tail.py
-  - tests/test_reach_tail.py
+  missing: []
   prose: REACH_TAIL_STUDY.md
   test:
+  - test_reach_tail.py
   - test_semantic_plan.py
   wheel: []
 follow_ups: []
@@ -49,7 +49,15 @@ marks:
   - M6
   - M7
   - M8
-  met: []
+  met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - M8
   missed: []
 perturbations: []
 phase: 0
@@ -96,9 +104,9 @@ verdict: 'The answer is yes. Three existing exact rules and sourced rows answer 
   for 24"; the arithmetic frame accepts "the sum of 4 and 5", "the product of 3 and 4", "the difference
   of 10 and 4" and "the quotient of 12 and 4" but not the same four with "for". The round widens the three
   readers, then runs 12 questions in three classes with paraphrases. The stored report of 22 December
-  2026 should read 12 of 12 correct, 0 wrong, 0 refused, 3 of 3 paraphrase groups stable, with the split
-  derive 10 / table 2 (baseline 0 correct, 12 refused, 0 wrong), and the 12 refused answers become 12
-  correct answers. The reach probe stays 33 of 34 with 0 wrong and 1 refused (34 of 34 paraphrases kept),
-  the stored scored sets stay as taken on 22 December 2026, and the iron catch test, every label and the
-  holds are untouched.'
+  2026 reads 12 of 12 correct, 0 wrong, 0 refused, 3 of 3 paraphrase groups stable, with the split derive
+  10 / table 2 (baseline 0 correct, 12 refused, 0 wrong), and the 12 refused answers became 12 correct
+  answers. The reach probe stays 33 of 34 with 0 wrong and 1 refused (34 of 34 paraphrases kept), the
+  stored scored sets stay as taken on 22 December 2026, and the iron catch test, every label and the holds
+  are untouched.'
 wobble_deps: []

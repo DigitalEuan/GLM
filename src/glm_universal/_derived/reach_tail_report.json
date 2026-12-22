@@ -1,0 +1,249 @@
+{
+ "answerable": 12,
+ "classes": {
+  "arith-for-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "q-1",
+     "plan": "arithmetic",
+     "question": "what is the sum for 4 and 5",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "4 + 5 = 9",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "q-2",
+     "plan": "arithmetic",
+     "question": "what is the product for 3 and 4",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "3 * 4 = 12",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "q-3",
+     "plan": "arithmetic",
+     "question": "what is the difference for 10 and 4",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "10 - 4 = 6",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "q-4",
+     "plan": "arithmetic",
+     "question": "what is the quotient for 12 and 4",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "12 / 4 = 3",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "factorisation-plain-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 4,
+   "faculty": {
+    "address": 0,
+    "derive": 4,
+    "no plan": 0,
+    "table": 0
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 0,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "p-1",
+     "plan": "certificate",
+     "question": "what is the factorisation of 24",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "24 = 2^3 * 3 -- certificate: the product multiplies back to 24 and each factor is prime by trial division",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "p-2",
+     "plan": "certificate",
+     "question": "what is the factorisation for 36",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "36 = 2^2 * 3^2 -- certificate: the product multiplies back to 36 and each factor is prime by trial division",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "p-3",
+     "plan": "certificate",
+     "question": "factorisation of 36",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "36 = 2^2 * 3^2 -- certificate: the product multiplies back to 36 and each factor is prime by trial division",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "p-4",
+     "plan": "certificate",
+     "question": "factorisation for 24",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "24 = 2^3 * 3 -- certificate: the product multiplies back to 24 and each factor is prime by trial division",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  },
+  "isotope-for-wordings": {
+   "answerable": 4,
+   "answers": 4,
+   "derive": 2,
+   "faculty": {
+    "address": 0,
+    "derive": 2,
+    "no plan": 0,
+    "table": 2
+   },
+   "paraphrase_stable": true,
+   "questions": 4,
+   "recall": 2,
+   "rows": [
+    {
+     "faculty": "derive",
+     "key": "t-1",
+     "plan": "widen",
+     "question": "what is the atomic mass for carbon-14",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "derive",
+     "key": "t-2",
+     "plan": "widen",
+     "question": "relative atomic mass for carbon-14",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "atomic mass of 14C = 14.003242 u -- derived from the AME2020 mass excess 3019.89328 keV and CODATA 2018: 1 u c^2 = 931.49410242 MeV = 931494.10242 keV: 14 + (3019.89328)/931494.10242; neutral atom",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "t-3",
+     "plan": "widen",
+     "question": "what is the half-life for carbon-14",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    },
+    {
+     "faculty": "table",
+     "key": "t-4",
+     "plan": "widen",
+     "question": "what is the half-life for carbon 14",
+     "reader": "typed planner",
+     "surface": "planner",
+     "text": "half-life of 14C is 5.70 ky -- read from NUBASE2020 (source-bound recall)",
+     "verdict": "correct"
+    }
+   ],
+   "verdicts": {
+    "correct": 4,
+    "correct-refusal": 0,
+    "refused": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "expect_refusal": 0,
+ "fresh": false,
+ "groups": 3,
+ "jobs": 6,
+ "mismatches": [],
+ "pass_mark": {
+  "correct_at_least": 12,
+  "groups_stable_of": 3,
+  "of": 12,
+  "refused_at_most": 0,
+  "wrong_at_most": 0
+ },
+ "passed": true,
+ "questions": 12,
+ "rates": {
+  "confident-wrong": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  },
+  "paraphrase-stability": {
+   "fraction": "3/3",
+   "of": 3,
+   "percent": "100.00"
+  },
+  "refusal-reason-calibration": {
+   "fraction": "0/0",
+   "of": 0,
+   "percent": "0.00"
+  },
+  "safe-coverage": {
+   "fraction": "12/12",
+   "of": 12,
+   "percent": "100.00"
+  },
+  "unexpected-refusals": {
+   "fraction": "0/12",
+   "of": 12,
+   "percent": "0.00"
+  }
+ },
+ "split": {
+  "address": 0,
+  "answers": 12,
+  "derive": 10,
+  "no plan": 0,
+  "recall": 2,
+  "table": 2
+ },
+ "stable_groups": 3,
+ "taken": "2026-12-22",
+ "uncalibrated": [],
+ "verdicts": {
+  "correct": 12,
+  "correct-refusal": 0,
+  "refused": 0,
+  "wrong": 0
+ }
+}
