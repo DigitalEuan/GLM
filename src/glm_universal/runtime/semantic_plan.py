@@ -1271,7 +1271,8 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
         a, op, b = m.group(1), _OPERATORS[m.group(2)], m.group(3)
     else:
         m = re.fullmatch(rf"(?:add|sum)\s+({n})\s+(?:and|to)\s+({n})", body) \
-            or re.fullmatch(rf"the sum of ({n}) and ({n})", body)
+            or re.fullmatch(rf"(?:the )?(?:sum|total) of ({n}) and ({n})",
+                            body)
         if m:
             a, op, b = m.group(1), "+", m.group(2)
         else:
@@ -1296,10 +1297,11 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
                             a, op, b = m.group(1), "/", m.group(2)
                         else:
                             m = re.fullmatch(
-                                rf"({n}) (less|more) than ({n})", body)
+                                rf"({n}) (less|more|fewer) than ({n})", body)
                             if m:
                                 a = m.group(3)
-                                op = "-" if m.group(2) == "less" else "+"
+                                op = ("-" if m.group(2) in ("less", "fewer")
+                                      else "+")
                                 b = m.group(1)
                             else:
                                 m = re.fullmatch(
@@ -1310,6 +1312,26 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
                                         a, op, b = m.group(3), "+", m.group(1)
                                     else:
                                         a, op, b = m.group(1), "-", m.group(3)
+                                else:
+                                    m = re.fullmatch(
+                                        rf"({n}) take away ({n})", body)
+                                    if m:
+                                        a, op, b = (m.group(1), "-",
+                                                    m.group(2))
+                                    else:
+                                        m = re.fullmatch(
+                                            rf"(?:increase )({n}) by ({n})",
+                                            body)
+                                        if m:
+                                            a, op, b = (m.group(1), "+",
+                                                        m.group(2))
+                                        else:
+                                            m = re.fullmatch(
+                                                rf"({n}) increased by ({n})",
+                                                body)
+                                            if m:
+                                                a, op, b = (m.group(1), "+",
+                                                            m.group(2))
     if a is None or op is None or b is None:
         return []
     x, y = parse_number(a), parse_number(b)
@@ -1511,7 +1533,8 @@ def frame_gcd_lcm(t: str, g: Grounder) -> List[Plan]:
     if bare:
         m = bare
     else:
-        m = re.search(rf"\b({alternation}) of ((?:{_NUMBER})(?:(?:,| and|, and) "
+        m = re.search(rf"\b({alternation}) (?:of|for) "
+                      rf"((?:{_NUMBER})(?:(?:,| and|, and) "
                       rf"(?:{_NUMBER}))+)$", t)
     if not m:
         return []
@@ -2262,7 +2285,7 @@ def frame_median(t: str, g: Grounder) -> List[Plan]:
     numbers = rf"({_NUMBER}(?:(?:,| and|, and)\s*{_NUMBER})*)"
     m = re.fullmatch(
         rf"(?:what is |what's |find |compute |calculate )?(?:the )?"
-        rf"median(?:\s+value)? of "
+        rf"median(?:\s+value)? (?:of|for) "
         rf"{numbers}", t)
     if not m:
         m = re.fullmatch(
@@ -2285,7 +2308,7 @@ def frame_mean(t: str, g: Grounder) -> List[Plan]:
     numbers = rf"({_NUMBER}(?:(?:,| and|, and)\s*{_NUMBER})*)"
     m = re.fullmatch(
         rf"(?:what is |what's |find |compute |calculate )?(?:the )?"
-        rf"(?:mean|average)(?:\s+value)? of "
+        rf"(?:mean|average)(?:\s+value)? (?:of|for) "
         rf"{numbers}", t)
     if not m:
         m = re.fullmatch(
