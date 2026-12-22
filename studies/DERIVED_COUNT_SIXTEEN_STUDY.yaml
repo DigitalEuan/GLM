@@ -1,0 +1,121 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 22 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: The round ledger reads **derived 95 of 99 (95.95 %)** and the derive rule reads **87
+  of 87**, with 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**, all 87
+  records re-derived in fresh interpreters.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/blockers.py
+  - reasoning/derive_rule.py
+  - runtime/semantic_plan.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DERIVED_COUNT_SIXTEEN_STUDY.md
+  test:
+  - test_blockers.py
+  - test_derive_dashboard.py
+  - test_derive_rule.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DERIVED_COUNT_SIXTEEN_STUDY
+junctions: []
+last_altered: 22 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - Q5
+  - Q6
+  - Q7
+  - Q8
+  met:
+  - Q8
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the round ledger's derived count grow further without weakening the rule — by declaring
+  four more records from the same four derivation census engines (another stepwise cross-wheel chain,
+  another radix-2 FFT size, another capacitor energy from the wheel engine and the Rule 30 centre share
+  for a longer prefix) — with every value re-derived in a fresh interpreter, no existing row reclassified,
+  and reach unchanged?
+recomputed_by: '`glm_universal.reasoning.blockers.faculty_ledger`'
+related:
+- DERIVED_COUNT_EIGHT_STUDY
+- DERIVED_COUNT_ELEVEN_STUDY
+- DERIVED_COUNT_FIFTEEN_STUDY
+- DERIVED_COUNT_FIVE_STUDY
+- DERIVED_COUNT_FOURTEEN_STUDY
+- DERIVED_COUNT_FOUR_STUDY
+- DERIVED_COUNT_NINE_STUDY
+- DERIVED_COUNT_SEVEN_STUDY
+- DERIVED_COUNT_SIX_STUDY
+- DERIVED_COUNT_STUDY
+- DERIVED_COUNT_TEN_STUDY
+- DERIVED_COUNT_THIRTEEN_STUDY
+- DERIVED_COUNT_THREE_STUDY
+- DERIVED_COUNT_TWELVE_STUDY
+- DERIVED_COUNT_TWO_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-why-these-four-rows-and-why-honesty-allows-them
+  heading: 1. Why these four rows, and why honesty allows them
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-exact-protocol
+  heading: 4. Exact protocol
+- anchor: 5-controls-and-refusals
+  heading: 5. Controls and refusals
+- anchor: 6-files
+  heading: 6. Files
+- anchor: 7-the-result
+  heading: 7. The result
+- anchor: 8-the-next-upcoming-development-tasks
+  heading: 8. The next upcoming development tasks
+- anchor: 9-review-how-useful-is-this-development-track
+  heading: '9. Review: how useful is this development track?'
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Growing the derived count honestly, part 16: a ninth round of census engine records'
+verdict: 'The ledger reads **table 1, addressed 3, derived 95 of 99 (95.95 %)**; the derive rule reads
+  **87 of 87**, 0 refused; the planner''s tasks stay **6 derived / 24 held / 0 refused of 30**. The four
+  new records match live outputs of four derivation census engines: the stepwise chain at pressure 5,
+  area 6 and velocity 4 (120 W), the radix-2 FFT of size 4096 (24576 butterflies), the W3 capacitor energy
+  at capacitance 14 and voltage 1/2 (7/4 J), and the Rule 30 centre column first 52 cells (28 black cells,
+  share 7/13). Reach is unchanged: question path 33 of 34 correct with 0 wrong, 1 refusal and 34 of 34
+  paraphrases stable; grammar alone 2 of 34 with 1 wrong; typed planner 23; split derive 14 / table 9.
+  The iron catch test, the stored reach and scored reports, and the holds are untouched.'
+wobble_deps: []
