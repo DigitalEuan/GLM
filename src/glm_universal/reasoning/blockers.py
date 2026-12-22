@@ -50,7 +50,7 @@ assigns every measured result to exactly one of:
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
     recovered.  Two results reach this class by measurement (equation checking,
-    and the norm family's containment order), and thirty-eight reach it by the
+    and the norm family's containment order), and fifty-five reach it by the
     rule of :mod:`reasoning.derive_rule` and :mod:`reasoning.derive_tasks`: a
     registered record whose value a fresh interpreter works out again from the
     declared premises alone.
@@ -59,6 +59,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 22 December 2026 (Phase 445, DERIVED_COUNT_SIX_STUDY: the ledger gains seventeen rows for the remaining exact computed answers of the Task 3 classes -- temperature 0 C to 32 F, 25 C to 77 F and 212 F to 100 C; compound feet 2 m in 10000/127 inches, 1.8 m in 9000/127 inches and 30 inches; measured comparison difference 0 for 1 kg of feathers and steel, 7 feet in 2667/1250 m and 3 miles in 603504/125 m; medians 7, 5 and 3; rational square roots 3, 12 and 5; and oxygen-16 and uranium-235 atomic masses -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
 *Last altered 22 December 2026 (Phase 444, DERIVED_COUNT_FIVE_STUDY: the ledger gains six rows for exact computed answers of the Task 3 classes -- 100 C in Fahrenheit 212, 3 metres in feet and inches as the exact 15000/127 inches, 3 pounds in kilograms as 136077711/100000000 kg supporting the 2 kg comparison, median of 2, 4, 6, 8 as 5, rational square root of 9/16 as 3/4, and carbon-14 atomic mass 652196866358/46574705121 u -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
@@ -1099,6 +1101,138 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
                  "2018 constant 931494.10242 keV, and a fresh interpreter "
                  "re-derives the exact rational mass from the declared "
                  "terms alone (record isotope-mass-carbon-14)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  The remaining exact computed answers of the Task 3 classes
+        #  (Phase 445, DERIVED_COUNT_SIX_STUDY).  Each row is added only after
+        #  `derive_rule.verify` re-derived its value from the declared
+        #  premises alone in a fresh interpreter.
+        {"result": "0 degrees Celsius in Fahrenheit (32)",
+         "class": "derived",
+         "why": ("the temperature computation applies F = 9/5 C + 32 "
+                 "exactly, and a fresh interpreter re-derives 32 from the "
+                 "declared Celsius amount alone (record "
+                 "temperature-0c-to-fahrenheit-32)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "25 degrees Celsius in Fahrenheit (77)",
+         "class": "derived",
+         "why": ("the temperature computation applies F = 9/5 C + 32 "
+                 "exactly, and a fresh interpreter re-derives 77 from the "
+                 "declared Celsius amount alone (record "
+                 "temperature-25c-to-fahrenheit-77)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "212 degrees Fahrenheit in Celsius (100)",
+         "class": "derived",
+         "why": ("the temperature computation applies C = 5/9 (F - 32) "
+                 "exactly, and a fresh interpreter re-derives 100 from the "
+                 "declared Fahrenheit amount alone (record "
+                 "temperature-212f-to-celsius-100)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "2 metres in feet and inches (6 feet 6.74 inches; "
+                   "10000/127 inches total)",
+         "class": "derived",
+         "why": ("the compound-feet computation divides by the exact inch "
+                 "factor 254/10000 metre and takes whole feet, and a fresh "
+                 "interpreter re-derives the exact 10000/127 inches from "
+                 "the declared length and factors alone (record "
+                 "compound-feet-2m-total-inches)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "1.8 metres in feet and inches (5 feet 10.87 inches; "
+                   "9000/127 inches total)",
+         "class": "derived",
+         "why": ("the compound-feet computation divides by the exact inch "
+                 "factor 254/10000 metre and takes whole feet, and a fresh "
+                 "interpreter re-derives the exact 9000/127 inches from "
+                 "the declared length and factors alone (record "
+                 "compound-feet-1-8m-total-inches)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "30 inches in feet and inches (2 feet 6 inches; "
+                   "30 inches total)",
+         "class": "derived",
+         "why": ("the compound-feet computation splits 30 inches into two "
+                 "whole feet and 6 inches, and a fresh interpreter "
+                 "re-derives the exact total 30 inches from the declared "
+                 "length alone (record compound-feet-30in-total-inches)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "a kilogram of feathers and a kilogram of steel have "
+                   "the same weight (difference 0 kg)",
+         "class": "derived",
+         "why": ("the comparison converts both masses to the same unit and "
+                 "subtracts them, and a fresh interpreter re-derives the "
+                 "difference 0 from the declared amounts and factor alone "
+                 "(record measured-compare-feathers-steel-difference-0)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "7 feet is longer than 2 metres "
+                   "(2667/1250 m = 2.1336 m)",
+         "class": "derived",
+         "why": ("the comparison converts 7 feet to metres with the exact "
+                 "foot factor and compares it with 2 metres, and a fresh "
+                 "interpreter re-derives 2667/1250 m and the ordering from "
+                 "the declared numbers alone (record "
+                 "measured-compare-7ft-in-m)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "5 kilometres is longer than 3 miles "
+                   "(603504/125 m = 4828.032 m)",
+         "class": "derived",
+         "why": ("the comparison converts 3 miles to metres with the exact "
+                 "mile factor and compares it with 5 kilometres, and a "
+                 "fresh interpreter re-derives 603504/125 m and the "
+                 "ordering from the declared numbers alone (record "
+                 "measured-compare-3mi-in-m)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the median of 3, 9, 7 (7)",
+         "class": "derived",
+         "why": ("the median computation sorts the numbers and takes the "
+                 "middle value, and a fresh interpreter re-derives 7 from "
+                 "the declared list alone (record median-3-9-7)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the median of 10, 2, 5 (5)",
+         "class": "derived",
+         "why": ("the median computation sorts the numbers and takes the "
+                 "middle value, and a fresh interpreter re-derives 5 from "
+                 "the declared list alone (record median-10-2-5)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the median of 1, 3, 3, 9 (3)",
+         "class": "derived",
+         "why": ("the median computation sorts the numbers and takes the "
+                 "mean of the two middle values, and a fresh interpreter "
+                 "re-derives 3 from the declared list alone (record "
+                 "median-1-3-3-9)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the rational square root of 9 (3)",
+         "class": "derived",
+         "why": ("the root is the exact integer square root and squares "
+                 "back to 9, and a fresh interpreter re-derives 3 from the "
+                 "declared fraction alone (record sqrt-9)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the rational square root of 144 (12)",
+         "class": "derived",
+         "why": ("the root is the exact integer square root and squares "
+                 "back to 144, and a fresh interpreter re-derives 12 from "
+                 "the declared fraction alone (record sqrt-144)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the rational square root of 25 (5)",
+         "class": "derived",
+         "why": ("the root is the exact integer square root and squares "
+                 "back to 25, and a fresh interpreter re-derives 5 from "
+                 "the declared fraction alone (record sqrt-25)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the atomic mass of oxygen-16 "
+                   "(1489916863655/93149410242 u = 15.994915 u)",
+         "class": "derived",
+         "why": ("the isotope computation applies A + Delta/(1 u c^2) with "
+                 "the AME2020 mass excess -4737.00217 keV and the CODATA "
+                 "2018 constant 931494.10242 keV, and a fresh interpreter "
+                 "re-derives the exact rational mass from the declared "
+                 "terms alone (record isotope-mass-oxygen-16)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the atomic mass of uranium-235 "
+                   "(3649033880845/15524901707 u = 235.043928 u)",
+         "class": "derived",
+         "why": ("the isotope computation applies A + Delta/(1 u c^2) with "
+                 "the AME2020 mass excess 40918.782 keV and the CODATA 2018 "
+                 "constant 931494.10242 keV, and a fresh interpreter "
+                 "re-derives the exact rational mass from the declared "
+                 "terms alone (record isotope-mass-uranium-235)"),
          "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 

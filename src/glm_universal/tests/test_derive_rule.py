@@ -3,6 +3,14 @@ interpreter re-derives it.
 
 *Created 14 December 2026 (Phase 271, directive D24, step 2 of the review).*
 
+*Last altered 22 December 2026 (Phase 445, DERIVED_COUNT_SIX_STUDY: seventeen
+records for the remaining exact computed answers of the Task 3 classes -- three
+temperature conversions, three compound-feet totals, three measured comparisons,
+three medians, three rational square roots and two isotope atomic masses -- held
+to the live stack answers and exact outputs, with the second carbon-14 wording
+sharing its existing record and a planted square-root record one away refused;
+the rule reads 49 of 49.*
+
 *Last altered 22 December 2026 (Phase 444, DERIVED_COUNT_FIVE_STUDY: six records
 for exact computed answers of the Task 3 classes -- 100 C in Fahrenheit 212,
 3 metres in total inches 15000/127, 3 pounds in kilograms 136077711/100000000,
@@ -71,12 +79,23 @@ def test_the_declared_derivations_are_re_derived():
         "prefix-kraft-1-2-3-3", "abstract-concrete-energy-water-3-4",
         "temperature-100c-to-fahrenheit-212",
         "compound-feet-3m-total-inches", "measured-compare-3lb-in-kg",
-        "median-2-4-6-8", "sqrt-9-16", "isotope-mass-carbon-14"]
+        "median-2-4-6-8", "sqrt-9-16", "isotope-mass-carbon-14",
+        "temperature-0c-to-fahrenheit-32",
+        "temperature-25c-to-fahrenheit-77",
+        "temperature-212f-to-celsius-100",
+        "compound-feet-2m-total-inches",
+        "compound-feet-1-8m-total-inches",
+        "compound-feet-30in-total-inches",
+        "measured-compare-feathers-steel-difference-0",
+        "measured-compare-7ft-in-m", "measured-compare-3mi-in-m",
+        "median-3-9-7", "median-10-2-5", "median-1-3-3-9",
+        "sqrt-9", "sqrt-144", "sqrt-25",
+        "isotope-mass-oxygen-16", "isotope-mass-uranium-235"]
     for item in checked:
         assert item.status == "derived", item.detail
         assert item.rederived == item.value
         assert item.counts
-    assert rule.count() == {"derived": 32, "of": 32}
+    assert rule.count() == {"derived": 49, "of": 49}
 
 
 def test_the_values_are_the_tree_s_own():
@@ -121,6 +140,25 @@ def test_the_values_are_the_tree_s_own():
     assert values["sqrt-9-16"] == Fraction(3, 4)
     assert values["isotope-mass-carbon-14"] == Fraction(
         652196866358, 46574705121)
+    assert values["temperature-0c-to-fahrenheit-32"] == 32
+    assert values["temperature-25c-to-fahrenheit-77"] == 77
+    assert values["temperature-212f-to-celsius-100"] == 100
+    assert values["compound-feet-2m-total-inches"] == Fraction(10000, 127)
+    assert values["compound-feet-1-8m-total-inches"] == Fraction(9000, 127)
+    assert values["compound-feet-30in-total-inches"] == 30
+    assert values["measured-compare-feathers-steel-difference-0"] == 0
+    assert values["measured-compare-7ft-in-m"] == Fraction(2667, 1250)
+    assert values["measured-compare-3mi-in-m"] == Fraction(603504, 125)
+    assert values["median-3-9-7"] == 7
+    assert values["median-10-2-5"] == 5
+    assert values["median-1-3-3-9"] == 3
+    assert values["sqrt-9"] == 3
+    assert values["sqrt-144"] == 12
+    assert values["sqrt-25"] == 5
+    assert values["isotope-mass-oxygen-16"] == Fraction(
+        1489916863655, 93149410242)
+    assert values["isotope-mass-uranium-235"] == Fraction(
+        3649033880845, 15524901707)
 
 
 def test_each_new_record_is_its_law_s_own_output():
@@ -371,6 +409,101 @@ def test_a_task3_record_one_away_is_refused():
     assert "disagrees" in got.detail
 
 
+def test_the_remaining_task3_records_are_the_stack_s_own_answers():
+    """Each remaining Task 3 record matches the live class's exact answer."""
+    from glm_universal.runtime.router import ask_routed
+    from glm_universal.runtime.session import GeometricSession
+
+    session = GeometricSession()
+    declared = (
+        ("temperature-0c-to-fahrenheit-32",
+         "what is 0 degrees Celsius in Fahrenheit?",
+         "0 degrees Celsius = 32 degrees Fahrenheit", "temperature",
+         "32/1", Fraction(32)),
+        ("temperature-25c-to-fahrenheit-77",
+         "how many degrees Fahrenheit is 25 degrees Celsius?",
+         "25 degrees Celsius = 77 degrees Fahrenheit", "temperature",
+         "77/1", Fraction(77)),
+        ("temperature-212f-to-celsius-100",
+         "express 212 degrees Fahrenheit as Celsius",
+         "212 degrees Fahrenheit = 100 degrees Celsius", "temperature",
+         "100/1", Fraction(100)),
+        ("compound-feet-2m-total-inches",
+         "what is 2 metres in feet and inches?",
+         "6 feet 6.74 inches", "compound-feet",
+         "6 feet 6.74 inches", Fraction(10000, 127)),
+        ("compound-feet-1-8m-total-inches",
+         "express 1.8 metres as feet and inches",
+         "5 feet 10.87 inches", "compound-feet",
+         "5 feet 10.87 inches", Fraction(9000, 127)),
+        ("compound-feet-30in-total-inches",
+         "convert 30 inches to feet and inches",
+         "2 feet 6 inches", "compound-feet",
+         "2 feet 6 inches", Fraction(30)),
+        ("measured-compare-feathers-steel-difference-0",
+         "which is heavier, a kilogram of feathers or a kilogram of steel?",
+         "the same weight", "measure-compare", "same", Fraction(0)),
+        ("measured-compare-7ft-in-m",
+         "which is longer, 2 metres or 7 feet?",
+         "7 feet is longer than 2 metres", "measure-compare",
+         "7 feet", Fraction(2667, 1250)),
+        ("measured-compare-3mi-in-m",
+         "is 5 kilometres longer than 3 miles?",
+         "5 kilometres is longer than 3 miles", "measure-compare",
+         "5 kilometres", Fraction(603504, 125)),
+        ("median-3-9-7", "what is the median of 3, 9 and 7?",
+         "median of 3, 9, 7 = 7", "median", "7/1", Fraction(7)),
+        ("median-10-2-5", "what is the median of 10, 2 and 5?",
+         "median of 10, 2, 5 = 5", "median", "5/1", Fraction(5)),
+        ("median-1-3-3-9", "median of 1, 3, 3 and 9",
+         "median of 1, 3, 3, 9 = 3", "median", "3/1", Fraction(3)),
+        ("sqrt-9", "what is the square root of 9?",
+         "the square root of 9 is 3", "sqrt", "3", Fraction(3)),
+        ("sqrt-144", "find the square root of 144",
+         "the square root of 144 is 12", "sqrt", "12", Fraction(12)),
+        ("sqrt-25", "what is the square root of 25?",
+         "the square root of 25 is 5", "sqrt", "5", Fraction(5)),
+        ("isotope-mass-oxygen-16", "what is the atomic mass of oxygen-16?",
+         "atomic mass of 16O = 15.994915 u", "isotope-mass",
+         "1489916863655/93149410242",
+         Fraction(1489916863655, 93149410242)),
+        ("isotope-mass-uranium-235",
+         "what is the atomic weight of uranium-235?",
+         "atomic mass of 235U = 235.043928 u", "isotope-mass",
+         "3649033880845/15524901707",
+         Fraction(3649033880845, 15524901707)),
+    )
+    values = {item.id: item.value for item in rule.ledger()}
+    for record_id, question, fragment, plan, expected, value in declared:
+        got = ask_routed(session, question)
+        assert got.ok, record_id
+        assert fragment in got.answer, (record_id, got.answer)
+        assert got.expected.get("faculty") == "derive", record_id
+        assert got.expected.get("plan") == plan, record_id
+        assert got.expected.get("value") == expected, record_id
+        assert values[record_id] == value, record_id
+    # The second carbon-14 wording shares the first one's existing record.
+    second = ask_routed(session, "what is the atomic mass of carbon-14?")
+    assert second.ok
+    assert "atomic mass of 14C = 14.003242 u" in second.answer
+    assert second.expected.get("value") == "652196866358/46574705121"
+    assert sum(1 for row in rule.DECLARED
+               if row.id == "isotope-mass-carbon-14") == 1
+
+
+def test_a_sqrt_record_one_away_is_refused():
+    """The square-root record is refused when its value is 13, not 12."""
+    source = [row for row in rule.DECLARED if row.id == "sqrt-144"][0]
+    near = rule.Derivation(
+        id="planted-sqrt-one-away", claim="one away from the square root",
+        value=Fraction(13), premises=source.premises,
+        produced_by="planted", rederive=source.rederive)
+    got = rule.verify(near)
+    assert got.status == "refused" and not got.counts
+    assert got.rederived == Fraction(12)
+    assert "disagrees" in got.detail
+
+
 def test_a_new_prefix_record_one_away_is_refused():
     """The prefix record is refused when its value is 0 instead of 1."""
     source = [row for row in rule.DECLARED
@@ -469,14 +602,14 @@ def test_the_record_refuses_a_float_value_and_an_unnamed_source():
 
 def test_the_report_names_every_record_and_its_verdict():
     text = rule.report()
-    assert text.startswith("DERIVE RULE (D24)  32 of 32")
+    assert text.startswith("DERIVE RULE (D24)  49 of 49")
     for row in rule.DECLARED:
         assert row.id in text
-    assert text.count("[derived]") == 32
+    assert text.count("[derived]") == 49
 
 
 def test_the_rule_s_own_checks_all_hold():
     got = rule.check()
     assert got["met"] == len(got["marks"]) == 4
     assert all(got["marks"].values())
-    assert got["count"] == {"derived": 32, "of": 32}
+    assert got["count"] == {"derived": 49, "of": 49}

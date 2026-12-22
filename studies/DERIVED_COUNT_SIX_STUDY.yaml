@@ -7,7 +7,9 @@
 # Last altered 22 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: To be measured under marks M1–M8.
+deciding_figure: The round ledger reads **derived 57 of 61 (93.44 %)** and the derive rule reads **49
+  of 49**, with 0 refused; the planner's tasks stay **6 derived / 24 held / 0 refused of 30**, all 49
+  records re-derived in fresh interpreters.
 directives:
 - D7
 - D13
@@ -23,6 +25,7 @@ file_refs:
   missing: []
   prose: DERIVED_COUNT_SIX_STUDY.md
   test:
+  - test_blockers.py
   - test_derive_dashboard.py
   - test_derive_rule.py
   wheel: []
@@ -47,7 +50,15 @@ marks:
   - M6
   - M7
   - M8
-  met: []
+  met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - M8
   missed: []
 perturbations: []
 phase: 0
@@ -88,10 +99,17 @@ sections:
   heading: 7. The result
 - anchor: 8-the-next-upcoming-development-tasks
   heading: 8. The next upcoming development tasks
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Growing the derived count honestly, part 6: the remaining Task 3 exact computed answers'
-verdict: To be measured under marks M1–M8.
+verdict: 'The ledger reads **table 1, addressed 3, derived 57 of 61 (93.44 %)**; the derive rule reads
+  **49 of 49**, 0 refused; the planner''s tasks stay **6 derived / 24 held / 0 refused of 30**. The seventeen
+  new records match the remaining live Task 3 answers (temperature 32, 77 and 100; compound totals 10000/127,
+  9000/127 and 30 inches; measured comparison difference 0, 2667/1250 m and 603504/125 m; medians 7, 5
+  and 3; square roots 3, 12 and 5; oxygen-16 and uranium-235 masses). Reach is unchanged: question path
+  33 of 34 correct with 0 wrong, 1 refusal and 34 of 34 paraphrases stable; grammar alone 2 of 34 with
+  1 wrong; typed planner 23; split derive 14 / table 9. The iron catch test, the stored reach and scored
+  reports, and the holds are untouched.'
 wobble_deps: []
