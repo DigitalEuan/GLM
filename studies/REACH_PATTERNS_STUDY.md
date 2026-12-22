@@ -46,14 +46,14 @@ No standing hold is released or run: no corpus check, cache census, pinned take 
 
 | Mark | What is measured | Met when | Result |
 |---|---|---|---|
-| **M1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | pending |
-| **M2** | bare temperature to-wordings | the temperature frame reads `(what is|what's) N scale to scale` through the existing exact temperature rule, and the four declared questions answer with the exact conversion (0 wrong) | pending |
-| **M3** | bare gcd and lcm wordings | the gcd-lcm frame reads `[(what is|find) ]FUNCTION N and M` with the existing function words through the existing exact integer rules, and the four declared questions answer with the exact result (0 wrong) | pending |
-| **M4** | comparison arithmetic wordings | the arithmetic frame reads `N less than M` as M - N, `N more than M` as M + N, `N added to M` as M + N and `N decreased by M` as N - M with the existing leading `what is`, `what's`, `compute`, `calculate`, `evaluate` and `work out`, through the existing `arith` plan, and the four declared questions answer with the exact result (0 wrong) | pending |
-| **M5** | three classes with paraphrases | the 12-question set in 3 classes (temperature-to-wordings, gcd-bare-wordings, arith-comparison-wordings) reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable; the split is derive 12 / table 0; the stored report carries the day 2026-12-22 | pending |
-| **M6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `100 C to F`, `gcd of 12 and 18`, `gcd(12, 18)`, `what is 17 - 10`, `what is 100 C in F` and `what is the atomic weight of water` answers do not move; the out-of-scope fraction wording `what is 0.5 as a fraction?` and the domain-mismatch `which is shorter, 2 hours or 90 minutes?` stay refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | pending |
-| **M7** | exactness and focused checks | every changed module (`semantic_plan.py`, `evaluation/reach_patterns.py`) has 0 float sites and 0 certain float divisions; the new `test_reach_patterns.py` and the touched `test_semantic_plan.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | pending |
-| **M8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | pending |
+| **M1** | pre-registration and baseline | this study and its manifest are committed before any runtime or evaluation change; the baseline of §0 is measured on the current tree | met (study and manifest committed `a6d86ca1` before any code edit; baseline 0 correct, 12 refused, 0 wrong) |
+| **M2** | bare temperature to-wordings | the temperature frame reads `(what is|what's) N scale to scale` through the existing exact temperature rule, and the four declared questions answer with the exact conversion (0 wrong) | met (`what is 100 C to F` -> `100 degrees Celsius = 212 degrees Fahrenheit ...`, `what's 0 C to K` -> `0 degrees Celsius = 273.15 degrees Kelvin ...`, `what is 212 F to C` -> `212 degrees Fahrenheit = 100 degrees Celsius ...`, `what is 300 K to C` -> `300 degrees Kelvin = 26.85 degrees Celsius ...`) |
+| **M3** | bare gcd and lcm wordings | the gcd-lcm frame reads `[(what is|find) ]FUNCTION N and M` with the existing function words through the existing exact integer rules, and the four declared questions answer with the exact result (0 wrong) | met (`gcd 12 and 18` -> `gcd(12, 18) = 6`, `lcm 4 and 6` -> `lcm(4, 6) = 12`, `find gcd 12 and 18` -> `gcd(12, 18) = 6`, `greatest common divisor 12 and 18` -> `gcd(12, 18) = 6`) |
+| **M4** | comparison arithmetic wordings | the arithmetic frame reads `N less than M` as M - N, `N more than M` as M + N, `N added to M` as M + N and `N decreased by M` as N - M with the existing leading `what is`, `what's`, `compute`, `calculate`, `evaluate` and `work out`, through the existing `arith` plan, and the four declared questions answer with the exact result (0 wrong) | met (`what is 10 less than 17` -> `17 - 10 = 7`, `what is 5 more than 12` -> `12 + 5 = 17`, `what is 3 added to 4` -> `4 + 3 = 7`, `what is 10 decreased by 3` -> `10 - 3 = 7`) |
+| **M5** | three classes with paraphrases | the 12-question set in 3 classes (temperature-to-wordings, gcd-bare-wordings, arith-comparison-wordings) reads 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable; the split is derive 12 / table 0; the stored report carries the day 2026-12-22 | met (stored `_derived/reach_patterns_report.json` dated 2026-12-22: 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups stable, split derive 12 / table 0) |
+| **M6** | unchanged behaviour and scope | the reach probe stays 33/34 with 0 wrong and 34 paraphrases kept; the existing `100 C to F`, `gcd of 12 and 18`, `gcd(12, 18)`, `what is 17 - 10`, `what is 100 C in F` and `what is the atomic weight of water` answers do not move; the out-of-scope fraction wording `what is 0.5 as a fraction?` and the domain-mismatch `which is shorter, 2 hours or 90 minutes?` stay refused; no held-out, stress, adversarial or iron label is edited; the iron catch test stays `55.84` against `55.845` (D-021) | met (live probe 33/34 correct, 0 wrong, 1 refused `nl-unknown`, 34/34 paraphrases stable, 23 plans named on the canonical path and 24 paraphrased; old wordings unchanged; `what is 0.5 as a fraction?` and `which is shorter, 2 hours or 90 minutes?` still refused; no label file edited) |
+| **M7** | exactness and focused checks | every changed module (`semantic_plan.py`, `evaluation/reach_patterns.py`) has 0 float sites and 0 certain float divisions; the new `test_reach_patterns.py` and the touched `test_semantic_plan.py` pass; the typed-plans cache is refreshed with `tools plans --write`; `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check runs and no Lean claim is made | met (`semantic_plan.py` and `evaluation/reach_patterns.py` each 0 float sites and 0 certain float divisions; `test_reach_patterns.py` 9 tests and `test_semantic_plan.py` 32 tests: 41 passed and 29 subtests passed; typed-plans cache refreshed digest `0c1230c9...bf4449`; all five document checks pass; no held check ran and no Lean claim is made) |
+| **M8** | record, benefit, queue, commit and push | the result, the stored report and the next upcoming development tasks are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with a short note on how this round helps the GLM and why the next development task is next; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | met (all six records updated with the benefit note and the next-task note; work committed and pushed) |
 
 A missed mark is the finding, not a fault of the line.
 
@@ -111,19 +111,54 @@ All figures below are measured after pre-registration, before this work is commi
 
 ### 4.1 The wordings (M2-M4)
 
-Pending measurement.
+The three readers now accept the declared wordings and answer through the existing exact rules:
+
+* `what is 100 C to F` -> `100 degrees Celsius = 212 degrees Fahrenheit -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)`
+* `what's 0 C to K` -> `0 degrees Celsius = 273.15 degrees Kelvin -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)`
+* `what is 212 F to C` -> `212 degrees Fahrenheit = 100 degrees Celsius -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)`
+* `what is 300 K to C` -> `300 degrees Kelvin = 26.85 degrees Celsius -- exact from F = 9/5 C + 32 and K = C + 273.15 (by definition)`
+* `gcd 12 and 18` -> `gcd(12, 18) = 6`
+* `lcm 4 and 6` -> `lcm(4, 6) = 12`
+* `find gcd 12 and 18` -> `gcd(12, 18) = 6`
+* `greatest common divisor 12 and 18` -> `gcd(12, 18) = 6`
+* `what is 10 less than 17` -> `17 - 10 = 7`
+* `what is 5 more than 12` -> `12 + 5 = 17`
+* `what is 3 added to 4` -> `4 + 3 = 7`
+* `what is 10 decreased by 3` -> `10 - 3 = 7`
+
+The baseline for the 12 questions was 0 correct, 12 refused, 0 wrong. The old wordings do not move (`100 C to F`, `what is 100 C in F`, `gcd of 12 and 18`, `gcd(12, 18)`, `what is 17 - 10`, `subtract 4 from 10`, `12 minus 4`, `12 divided by 4`, `the sum of 2 and 3`, `multiply 6 by 7`, `what is the difference of 10 and 4`, `what is the atomic mass of carbon-14?`, `what is the atomic weight of water`), and `what is 0.5 as a fraction?` and `which is shorter, 2 hours or 90 minutes?` stay refused.
 
 ### 4.2 The three classes (M5)
 
-Pending measurement.
+`python -m glm_universal.evaluation.reach_patterns --jobs 6 --timeout 120 --store` ran every question in a fresh interpreter and stored `_derived/reach_patterns_report.json` dated **2026-12-22**:
+
+| measure | baseline (before code) | stored result |
+|---|---|---|
+| correct / answerable | 0/12 | 12/12 (100.00 %) |
+| confident-wrong | 0/12 | 0/12 (0.00 %) |
+| unexpected refusals | 12/12 | 0/12 (0.00 %) |
+| paraphrase groups stable | 0/3 | 3/3 (100.00 %) |
+| split | not measured | answers 12: derive 12, table 0, address 0, no plan 0 -- recall 0 |
+
+| class | correct | derive | recall | paraphrase stable |
+|---|---|---|---|---|
+| temperature-to-wordings | 4/4 | 4 | 0 | yes |
+| gcd-bare-wordings | 4/4 | 4 | 0 | yes |
+| arith-comparison-wordings | 4/4 | 4 | 0 | yes |
+
+The declared pass mark is met: 12/12 correct, 0 wrong, 0 refused, 3/3 stable, split derive 12 / table 0.
 
 ### 4.3 Probe, exactness, tests and scope (M6, M7)
 
-Pending measurement.
+* The reach probe read live through `derive_dashboard.reach_on_the_question_path` stays **33/34 correct, 0 wrong, 1 refused** (`nl-unknown`), with 34/34 paraphrases stable and 23 plans named on the canonical path (24 paraphrased).
+* Exactness: `runtime/semantic_plan.py` and `evaluation/reach_patterns.py` each report 0 float sites and 0 certain float divisions.
+* `test_reach_patterns.py` (9 tests) and `test_semantic_plan.py` (32 tests) pass: **41 passed, 29 subtests passed**.
+* The typed-plans cache was refreshed with `tools plans --write` (digest `0c1230c9a636465861838c568e38cc3c556d4d66307306328f4272d829bf4449`).
+* `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass. No held check ran and no Lean verification is claimed. The stored reach-gaps, reach-more, reach-bezout, reach-wordings, reach-syntax, reach-forms, reach-terms, reach-phrases and scored-set reports of 22 December 2026 are kept; no label was edited.
 
 ### 4.4 Checks, benefit and next task (M8)
 
-Pending measurement.
+All eight marks M1-M8 are met. The record, benefit note and next-task note are written in `evaluation/README.md`, `tests/README.md`, `STATUS.md`, `WHITEBOARD.md` and `WORK.yaml`; the work is committed and pushed.
 
 ## 5. Controls and refusals
 

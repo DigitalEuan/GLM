@@ -1,5 +1,12 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 22 December 2026 (Phase 465, REACH_PATTERNS_STUDY: the
+temperature reader accepts the ``what is``/``what's`` prefix before a bare
+``N scale to scale`` form, the gcd-lcm reader accepts a bare function word
+before the numbers (``gcd 12 and 18``), and the arithmetic reader accepts
+comparison wordings (``N less than M``, ``N more than M``, ``N added to M``,
+``N decreased by M``) -- through the existing exact rules).*
+
 *Last altered 22 December 2026 (Phase 462, REACH_FORMS_STUDY: the
 compound-feet reader accepts express, change, write, bare and "are there in"
 wordings, the measure-compare reader accepts a colon after the comparative,
@@ -1240,6 +1247,7 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
                   "", t)
     n = _NUMBER
     ops = r"(\+|-|\*|x|/|plus|minus|times|multiplied by|divided by|over)"
+    a = op = b = None
     m = re.fullmatch(rf"({n})\s*{ops}\s*({n})", body)
     if m:
         a, op, b = m.group(1), _OPERATORS[m.group(2)], m.group(3)
@@ -1266,9 +1274,26 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
                         m = re.fullmatch(
                             rf"(?:the )?quotient of ({n}) (?:and|by) ({n})",
                             body)
-                        if not m:
-                            return []
-                        a, op, b = m.group(1), "/", m.group(2)
+                        if m:
+                            a, op, b = m.group(1), "/", m.group(2)
+                        else:
+                            m = re.fullmatch(
+                                rf"({n}) (less|more) than ({n})", body)
+                            if m:
+                                a = m.group(3)
+                                op = "-" if m.group(2) == "less" else "+"
+                                b = m.group(1)
+                            else:
+                                m = re.fullmatch(
+                                    rf"({n}) (added to|decreased by) ({n})",
+                                    body)
+                                if m:
+                                    if m.group(2) == "added to":
+                                        a, op, b = m.group(3), "+", m.group(1)
+                                    else:
+                                        a, op, b = m.group(1), "-", m.group(3)
+    if a is None or op is None or b is None:
+        return []
     x, y = parse_number(a), parse_number(b)
     if x is None or y is None:
         return []
@@ -1458,8 +1483,15 @@ def frame_gcd_lcm(t: str, g: Grounder) -> List[Plan]:
                      tuple(Slot("number", str(v), w, "literal")
                            for v, w in zip(values, words)),
                      compute=fn, args=tuple(values))]
-    m = re.search(rf"\b({alternation}) of ((?:{_NUMBER})(?:(?:,| and|, and) "
-                  rf"(?:{_NUMBER}))+)$", t)
+    bare = re.fullmatch(
+        rf"(?:(?:what is|what's|compute|calculate|find)\s+)?(?:the\s+)?"
+        rf"({alternation})\s+((?:{_NUMBER})(?:(?:,| and|, and)\s*"
+        rf"(?:{_NUMBER}))+)$", t)
+    if bare:
+        m = bare
+    else:
+        m = re.search(rf"\b({alternation}) of ((?:{_NUMBER})(?:(?:,| and|, and) "
+                      rf"(?:{_NUMBER}))+)$", t)
     if not m:
         return []
     words = re.findall(_NUMBER, m.group(2))
@@ -2113,7 +2145,9 @@ def frame_temperature(t: str, g: Grounder) -> List[Plan]:
                             amount = parse_number(m.group(1))
                             src, dst = m.group(2), m.group(3)
                         else:
-                            m = re.fullmatch(rf"({n}) {sc} to {sc}", t)
+                            m = re.fullmatch(
+                                rf"(?:what is |what's )?({n}) {sc} to {sc}",
+                                t)
                             if m:
                                 amount = parse_number(m.group(1))
                                 src, dst = m.group(2), m.group(3)
