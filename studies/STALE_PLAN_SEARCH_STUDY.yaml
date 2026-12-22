@@ -1,0 +1,94 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 22 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 20/20 tests pass in the three plan-search test files (was 17 passed and 3 failed), with
+  0 runtime files changed.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/carried_read.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: STALE_PLAN_SEARCH_STUDY.md
+  test:
+  - test_typed_certificates.py
+  - test_typed_factorisations.py
+  - test_typed_plan_search.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: STALE_PLAN_SEARCH_STUDY
+junctions: []
+last_altered: 22 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - K1
+  - K2
+  - K3
+  - K4
+  - K5
+  - K6
+  - K7
+  - K8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the three pre-existing red plan-search tests — in `test_typed_plan_search.py`, `test_typed_factorisations.py`
+  and `test_typed_certificates.py` — be brought back in line with the plan search's current coverage,
+  with no runtime change, no label edit, the iron catch test unchanged and the holds kept?
+recomputed_by: '`pytest src/glm_universal/tests/test_typed_plan_search.py src/glm_universal/tests/test_typed_factorisations.py
+  src/glm_universal/tests/test_typed_certificates.py`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-the-code
+  heading: 1. The marks, declared before the code
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-files
+  heading: 3. Files
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-controls-and-scope
+  heading: 5. Controls and scope
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Stale plan-search test expectations: three red tests set green'
+verdict: 'The answer is yes, subject to the measurements in §4. Each failure comes from a stale expectation,
+  not a regression: the factorise chain bound is 10^12, so `factorise 1000000007` now gets a chain while
+  `factorise 2199023255552` stays above the bound; the covering-radius substrate fact is in the said slice
+  and answers with a certificate chain; and the substrate probability question at rate 1/5 is said too.
+  The three test files should pass 20 of 20 tests after the edits, with 0 runtime files changed, the iron
+  catch test still `55.84` against `55.845` (D-021), the stored reports and the typed-plans cache unchanged,
+  and no held check run.'
+wobble_deps: []
