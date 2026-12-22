@@ -1,0 +1,105 @@
+# Stepwise Planner health check: easy, medium and complex multi-step questions
+
+## Tier 0 — the coarse read
+
+**Question.** After the recent rounds, does the Stepwise Planner and its multi-step paths still work on declared questions — easy, medium and complex, with an odd stress question — and can the check state the steps taken, the declared tools used, how a branch recovers, and where it refuses?
+
+**Verdict.** The declared checks should all pass: six Stepwise questions and one Python-dialect loop question answer their declared verdicts and values, each chain takes the declared number of steps, each tool-use case uses exactly its declared tools, the deferral narrative recovers its deferred step, the branch cases build only the branch they take, and four refusal cases refuse by name without a guess. The check is a health check, not a new rule: it should show the multi-step machinery in order, or name the first place it is not.
+
+**Deciding figure.** 7 of 7 answerable multi-step questions as declared and 4 of 4 named refusals, 0 wrong; 6 of 6 Stepwise chains pass the chain check and their ladder gate, with 5, 3, 4, 3, 13 and 15 steps in the declared order; 0 unexpected tool steps and 0 skipped-branch steps built.
+
+**Recomputed by.** `glm_universal.evaluation.stepwise_health.stepwise_health_report`
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+---
+
+*Created 22 December 2026 by the development round of Phase 472 (directives D7 and D13; owner direction D-021, D-022 and D024): the Stepwise Planner health check is pre-registered here before any evaluation module or stored run.*
+
+## 0. What this document is
+
+The owner asked whether the Stepwise Planner and the other multi-step paths are still sound after the recent changes. The aim is a machine that works through questions that need more than one step, more than one plan, or a declared tool, and that can loop or branch without guessing.
+
+This check declares a small set of questions in three difficulty bands — easy, medium and complex — plus refusals and one other multi-step path (the Python-dialect loop that calls the planner as a value). One easy question is deliberately odd: it branches on a reachability verdict and then computes inside the taken branch, while the not-taken branch names a value the tool proves it cannot give.
+
+This is a **health check**, not an improvement round. No runtime or reasoning file changes to make the questions pass. If a declared check fails, the failure is recorded and named; it is not fitted around. No held check runs; the holds stay; the iron catch test and every label stay unchanged.
+
+Scoping probes were run on the current tree while choosing the questions. The step counts and tool names in §2 were seen in those probes; the stored run re-asks every question in a fresh interpreter, and the stored report is the measurement of record.
+
+## 1. The marks, declared before the evaluation code
+
+| Mark | What is measured | Met when | Result |
+|---|---|---|---|
+| **W1** | pre-registration | this study and its manifest are committed before the evaluation module and the stored run | pending |
+| **W2** | answerable questions | the 7 answerable questions (E1, E2, M1, M2, C1, C2, P1) reach their declared verdict and value, 0 wrong | pending |
+| **W3** | steps taken | each answered Stepwise chain has exactly its declared step count and the declared sequence of step operations; P1 has its declared 4 route steps | pending |
+| **W4** | declared tool use | each answerable Stepwise question's set of tool-step computations equals its declared tool set (E1 and M1 have none; E2 uses `gates` twice; M2 once; C1 uses `convergent` six times; C2 uses `gates` once and `convergent` six times), and no other tool appears | pending |
+| **W5** | branch recovery | M1 records `deferred` and `moved earlier` origins and takes the asked order current then power; E2 and C2 choose `otherwise`, M2 chooses `then`; the not-taken branch builds no step; C1 and C2 unroll the search loop to the first convergent over the bound and end with a `first` step; P1 composes two planner asks in the Python dialect | pending |
+| **W6** | refusals | the 4 refusal questions (R1–R4) refuse with their declared refusal name, 0 of them answer, and each refusal reason contains its declared word | pending |
+| **W7** | gate and chain health | every answered Stepwise chain passes `stepwise_script.chain_check` and its ladder has no drift and a non-empty gated program; the conservative control holds (`what is the atomic number of iron` is `unread` by the Stepwise layer); the new `test_stepwise_health.py` and `test_tool_verdicts.py` pass; changed modules have 0 float sites and 0 certain float divisions; no stored report or label is edited | pending |
+| **W8** | record, gain, queue, commit and push | the result and the stored report dated 2026-12-22 are recorded in the study, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml`, `evaluation/README.md` and `tests/README.md`, with the gain note and the next task; the work is committed and pushed to `freebuff/1c4495dac4c80fdbc340144f` | pending |
+
+A missed mark is the finding, not a fault of the line.
+
+## 2. The declared questions
+
+Each question runs in a fresh interpreter through `evaluation.scored_sets.ask_once`. The Stepwise rows are read directly with `runtime.stepwise.answer`; P1 is read through `runtime.router.ask_routed`, because the Python-dialect frame is another multi-step path. All expected values were worked by hand from the element register and the declared tool rules, and checked in a scoping probe.
+
+### 2.1 Answerable multi-step questions
+
+| id | band | path | question | expected | steps | tools | recovery |
+|---|---|---|---|---|---|---|---|
+| **E1** | easy | Stepwise composition | what is the atomic number of copper, then multiply it by 3, then is it prime | ANSWER `not prime` | 4 | none | none |
+| **E2** | easy (odd stress) | Stepwise conditional + tool verdict | if 0xff is reachable from 0x0, the number of gate moves from 0x0 to 0xff, otherwise the number of gate moves from 0x7 to 0x3 plus 1 | ANSWER `2` | 5 | `gates` x2 | chooses `otherwise`; the not-taken branch is not built |
+| **M1** | medium | Stepwise narrative | given voltage = 12 and resistance = 4, find the power, then the current | ANSWER `36` | 4 | none | `current` moved earlier, `power` deferred then retried |
+| **M2** | medium (odd stress) | Stepwise conditional + tool value test | if the number of gate moves from 0x7 to 0x3 is equal to 1, the atomic number of copper, otherwise -1 | ANSWER `29` | 3 | `gates` x1 | chooses `then`; the not-taken branch is not built |
+| **C1** | complex | Stepwise search loop | the first convergent of pi whose denominator is above 1000 | ANSWER `103993/33102` | 13 | `convergent` x6 | loops over 5 unrolled rounds, stops at the first test that holds, ends with `first` |
+| **C2** | complex (odd stress) | Stepwise conditional + search loop | if 0xff is reachable from 0x0, 1, otherwise the first convergent of pi whose denominator is above 1000 | ANSWER `103993/33102` | 15 | `gates` x1, `convergent` x6 | chooses `otherwise`; the not-taken branch is not built; loop recovers as C1 |
+
+**P1 — other multi-step path (Python dialect loop).**
+
+Question: ``what is the value of `ask("the atomic number of iron") + ask("the atomic number of gold")` ``
+
+Expected: ANSWER `Fraction(105, 1)`, 4 route steps: bridge ask iron (26), bridge ask gold (79), rational addition (105/1), result `Fraction(105, 1)`.
+
+### 2.2 Refusals
+
+| id | band | question | expected refusal | reason must contain |
+|---|---|---|---|---|
+| **R1** | easy | what is the atomic number of iron plus the atomic number of unobtainium | `UNKNOWN_STEP` | `unobtainium` |
+| **R2** | medium | if 0xff is reachable from 0x0, 1, otherwise the number of gate moves from 0x0 to 0xff | `UNKNOWN_STEP` | `not reachable` |
+| **R3** | medium | given voltage = 12, current = 2 and resistance = 4, what is the power | `INCONSISTENT_GIVENS` | `W1` |
+| **R4** | complex | the first convergent of 22/7 whose denominator is above 100 | `UNKNOWN_STEP` | `rational` |
+
+The pass mark is declared before the stored run: **7 of 7 answerable questions as declared, 4 of 4 refusals by name, 0 wrong**.
+
+## 3. Files
+
+* `studies/STEPWISE_HEALTH_STUDY.md` — this study; `studies/STEPWISE_HEALTH_STUDY.yaml` — its manifest.
+* `src/glm_universal/evaluation/stepwise_health.py` — the declared set, scoring, stored report and command line.
+* `src/glm_universal/tests/test_stepwise_health.py` — focused tests for the declared set, live answers, refusals and the stored report.
+* `src/glm_universal/_derived/stepwise_health_report.json` — the stored report.
+* `src/glm_universal/evaluation/README.md`, `src/glm_universal/tests/README.md`, `STATUS.md`, `WHITEBOARD.md`, `WORK.yaml` — the record.
+
+## 4. The result
+
+Pending measurement after pre-registration.
+
+## 5. Controls and refusals
+
+* **No-guess control.** Every answer is computed by the existing chain and its own tool or register rule. A branch that the test does not take is never built. A failed tool gives a named refusal, not a number.
+* **Exactness control.** All values are exact integers or rationals; no float is built.
+* **Non-interference control.** The Stepwise layer still answers `unread` to a single question the planner already answers (`what is the atomic number of iron`).
+* **No-change control.** No stored report, label, held check or the iron catch test (`55.84` against `55.845`, D-021) is changed.
+
+## 6. The next upcoming development tasks, and the benefit note
+
+**How this round helps the GLM.** It gives a repeatable health check of the multi-step paths on a small declared set: easy, medium, complex and two odd stress questions, plus four refusals and one other path. The check shows steps taken, declared tools used, branch recovery and refusals together, so a future round can see whether those paths still hold after a change.
+
+**Why the next task is next.** The health check says where the multi-step paths stand. The largest gap it finds is then the next repair study; if the check finds no gap, the next task is the scale and calibration pre-registration. Parked owner items stay parked, and the holds stay.
+
+Next upcoming development tasks (held document and figures checks are not on this list):
+
+1. **Repair the largest health-check gap** (or, if none, **scale and calibration pre-registration**): pre-register a repair or the calibration questions, depending on the health-check result.
+2. **Scale and calibration pre-registration** if it did not run at step 1: candidate real measurements and what each would test.
+3. **Parked owner items** — `formula_wheel` Priority 2 VNA wiring, `rgb_study` audio/puzzle wiring, `HISTORY_RECORDED_NOW_V4_STUDY` wording layer, `cent_compiler_v12/tests`, the owner-side Lean build (Q-003) and standing-check release (Q-002); holds stay on `ubp_system_kb`, `ubp_lang_kb_combined_v4`, the owner Lean build and the standing checks.
