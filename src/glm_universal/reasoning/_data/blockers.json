@@ -46,7 +46,7 @@
  "claim": "what is demonstrated here is coverage and mechanism, not reasoning: the probe measures how much open natural language the system takes at all, the ledger says which of table lookup, geometric addressing and derivation each measured result actually is, and the blockers name what stands between the two.",
  "figures": {
   "escalation.refused": 101,
-  "faculty.derived_count": 57,
+  "faculty.derived_count": 59,
   "lexicon.coverage": "62/127",
   "lexicon.coverage_with_forms": "74/127",
   "lexicon.out_of_lexicon": 65,
@@ -428,6 +428,18 @@
    "measured_in": "glm_universal.reasoning.derive_rule",
    "result": "the atomic mass of uranium-235 (3649033880845/15524901707 u = 235.043928 u)",
    "why": "the isotope computation applies A + Delta/(1 u c^2) with the AME2020 mass excess 40918.782 keV and the CODATA 2018 constant 931494.10242 keV, and a fresh interpreter re-derives the exact rational mass from the declared terms alone (record isotope-mass-uranium-235)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the W1 Ohm wheel derives power = current^2 * resistance and at 2 A and 5 ohm gives 20 W (wheel derivability)",
+   "why": "the wheel's exact certificate is 1 x [voltage = current * resistance] + 1 x [power = voltage * current], giving power = current^2 * resistance; at current 2 A and resistance 5 ohm the exact evaluation is 20 W, and a fresh interpreter re-derives 20 from the declared numbers alone (record wheel-ohm-power-current-2-resistance-5)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the hypothesis engine refutes 'n^2 + n + 41 is prime for every n' at its least counterexample n = 40 (1681 = 41^2, not prime)",
+   "why": "the engine's exact predicate reads n = 40 as 1681 = 41^2, not prime, with the Lean theorem euler_not_prime_40; a fresh interpreter re-derives 40 by exact trial division from the declared polynomial and start alone (record conjecture-euler-least-counterexample-40)"
   }
  ],
  "lexicon": {
@@ -1371,7 +1383,7 @@
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "cdccf782b2c0b138b920f382a14ec333187aa37b4a0bdebad7c7da8dae432ffd",
+ "source_digest": "2f3979b9fc5ea47cff8653b9f90713f9a0af26dd5d33817aab873c2d0292cd6f",
  "unrecognised": 17,
  "vocabulary": {
   "baseline": {

@@ -3,6 +3,13 @@ interpreter re-derives it.
 
 *Created 14 December 2026 (Phase 271, directive D24, step 2 of the review).*
 
+*Last altered 22 December 2026 (Phase 446, DERIVED_COUNT_SEVEN_STUDY: two
+records for the two derivation census engines the ledger still omitted -- wheel
+derivability's W1 Ohm wheel formula at 2 A and 5 ohm (20 W) and the hypothesis
+engine's least counterexample to Euler's polynomial (n = 40) -- held to the live
+engines' own outputs, with a planted counterexample record one away refused; the
+rule reads 51 of 51.*
+
 *Last altered 22 December 2026 (Phase 445, DERIVED_COUNT_SIX_STUDY: seventeen
 records for the remaining exact computed answers of the Task 3 classes -- three
 temperature conversions, three compound-feet totals, three measured comparisons,
@@ -90,12 +97,14 @@ def test_the_declared_derivations_are_re_derived():
         "measured-compare-7ft-in-m", "measured-compare-3mi-in-m",
         "median-3-9-7", "median-10-2-5", "median-1-3-3-9",
         "sqrt-9", "sqrt-144", "sqrt-25",
-        "isotope-mass-oxygen-16", "isotope-mass-uranium-235"]
+        "isotope-mass-oxygen-16", "isotope-mass-uranium-235",
+        "wheel-ohm-power-current-2-resistance-5",
+        "conjecture-euler-least-counterexample-40"]
     for item in checked:
         assert item.status == "derived", item.detail
         assert item.rederived == item.value
         assert item.counts
-    assert rule.count() == {"derived": 49, "of": 49}
+    assert rule.count() == {"derived": 51, "of": 51}
 
 
 def test_the_values_are_the_tree_s_own():
@@ -159,6 +168,8 @@ def test_the_values_are_the_tree_s_own():
         1489916863655, 93149410242)
     assert values["isotope-mass-uranium-235"] == Fraction(
         3649033880845, 15524901707)
+    assert values["wheel-ohm-power-current-2-resistance-5"] == Fraction(20)
+    assert values["conjecture-euler-least-counterexample-40"] == Fraction(40)
 
 
 def test_each_new_record_is_its_law_s_own_output():
@@ -600,16 +611,59 @@ def test_the_record_refuses_a_float_value_and_an_unnamed_source():
                         premises={}, produced_by="")
 
 
+def test_the_census_engine_records_are_the_engines_own_outputs():
+    """The two new records match the wheel and hypothesis engines live."""
+    from glm_universal.engineering import wheels
+    from glm_universal.reasoning import hypothesis_tools as ht
+
+    values = {item.id: item.value for item in rule.ledger()}
+    wheel = wheels.wheel_named("W1")
+    spoke = wheels.derive_from("power", ("current", "resistance"),
+                               wheel.axioms, "W1")
+    assert spoke is not None
+    assert spoke.formula == "current^2 * resistance"
+    assert wheels.is_derivable("power = current^2 * resistance", wheel.axioms)
+    assert spoke.certificate.weights == (
+        ("voltage = current * resistance", Fraction(1)),
+        ("power = voltage * current", Fraction(1)))
+    assert spoke.evaluate({"current": Fraction(2),
+                           "resistance": Fraction(5)}) == (Fraction(20), 1)
+    assert values["wheel-ohm-power-current-2-resistance-5"] == Fraction(20)
+
+    ok, text, fig = ht.conjecture_text("euler")
+    assert ok, text
+    assert fig["answer"] is False
+    assert "n = 40: 1681 is not prime" in fig["reason"]
+    assert any("euler_not_prime_40" in name for name in fig["lean"])
+    assert values["conjecture-euler-least-counterexample-40"] == Fraction(40)
+    assert 40 ** 2 + 40 + 41 == 1681 == 41 ** 2
+
+
+def test_a_census_engine_record_one_away_is_refused():
+    """The counterexample record is refused when its value is 41, not 40."""
+    source = [row for row in rule.DECLARED
+              if row.id == "conjecture-euler-least-counterexample-40"][0]
+    near = rule.Derivation(
+        id="planted-euler-counterexample-one-away",
+        claim="one away from the least counterexample",
+        value=Fraction(41), premises=source.premises,
+        produced_by="planted", rederive=source.rederive)
+    got = rule.verify(near)
+    assert got.status == "refused" and not got.counts
+    assert got.rederived == Fraction(40)
+    assert "disagrees" in got.detail
+
+
 def test_the_report_names_every_record_and_its_verdict():
     text = rule.report()
-    assert text.startswith("DERIVE RULE (D24)  49 of 49")
+    assert text.startswith("DERIVE RULE (D24)  51 of 51")
     for row in rule.DECLARED:
         assert row.id in text
-    assert text.count("[derived]") == 49
+    assert text.count("[derived]") == 51
 
 
 def test_the_rule_s_own_checks_all_hold():
     got = rule.check()
     assert got["met"] == len(got["marks"]) == 4
     assert all(got["marks"].values())
-    assert got["count"] == {"derived": 49, "of": 49}
+    assert got["count"] == {"derived": 51, "of": 51}

@@ -50,7 +50,7 @@ assigns every measured result to exactly one of:
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
     recovered.  Two results reach this class by measurement (equation checking,
-    and the norm family's containment order), and fifty-five reach it by the
+    and the norm family's containment order), and fifty-seven reach it by the
     rule of :mod:`reasoning.derive_rule` and :mod:`reasoning.derive_tasks`: a
     registered record whose value a fresh interpreter works out again from the
     declared premises alone.
@@ -59,6 +59,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 22 December 2026 (Phase 446, DERIVED_COUNT_SEVEN_STUDY: the ledger gains two rows for the two derivation census engines it still omitted -- wheel derivability's W1 Ohm wheel derived formula `power = current^2 * resistance` at 2 A and 5 ohm (20 W), and the hypothesis engine's refutation of `n^2 + n + 41` being prime for every n at its least counterexample n = 40 (1681 = 41^2, not prime) -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
 *Last altered 22 December 2026 (Phase 445, DERIVED_COUNT_SIX_STUDY: the ledger gains seventeen rows for the remaining exact computed answers of the Task 3 classes -- temperature 0 C to 32 F, 25 C to 77 F and 212 F to 100 C; compound feet 2 m in 10000/127 inches, 1.8 m in 9000/127 inches and 30 inches; measured comparison difference 0 for 1 kg of feathers and steel, 7 feet in 2667/1250 m and 3 miles in 603504/125 m; medians 7, 5 and 3; rational square roots 3, 12 and 5; and oxygen-16 and uranium-235 atomic masses -- each added only after `reasoning.derive_rule.verify` returned `derived`; the table row, the three addressed rows, the probe and its pass mark are unchanged).*
 
@@ -1233,6 +1235,30 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
                  "constant 931494.10242 keV, and a fresh interpreter "
                  "re-derives the exact rational mass from the declared "
                  "terms alone (record isotope-mass-uranium-235)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  The two derivation census engines the ledger still omitted
+        #  (Phase 446, DERIVED_COUNT_SEVEN_STUDY).  Each row is added only
+        #  after `derive_rule.verify` re-derived its value from the declared
+        #  premises alone in a fresh interpreter.
+        {"result": "the W1 Ohm wheel derives power = current^2 * resistance "
+                   "and at 2 A and 5 ohm gives 20 W (wheel derivability)",
+         "class": "derived",
+         "why": ("the wheel's exact certificate is 1 x [voltage = current * "
+                 "resistance] + 1 x [power = voltage * current], giving "
+                 "power = current^2 * resistance; at current 2 A and "
+                 "resistance 5 ohm the exact evaluation is 20 W, and a fresh "
+                 "interpreter re-derives 20 from the declared numbers alone "
+                 "(record wheel-ohm-power-current-2-resistance-5)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the hypothesis engine refutes 'n^2 + n + 41 is prime for "
+                   "every n' at its least counterexample n = 40 (1681 = 41^2, "
+                   "not prime)",
+         "class": "derived",
+         "why": ("the engine's exact predicate reads n = 40 as 1681 = 41^2, "
+                 "not prime, with the Lean theorem euler_not_prime_40; a "
+                 "fresh interpreter re-derives 40 by exact trial division from "
+                 "the declared polynomial and start alone (record "
+                 "conjecture-euler-least-counterexample-40)"),
          "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 

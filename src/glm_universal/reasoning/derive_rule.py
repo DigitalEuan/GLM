@@ -2,7 +2,17 @@
 `derive`: a fresh interpreter re-derives it, and every claim matches.
 
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24). Last altered 22 December 2026 (Phase 445, DERIVED_COUNT_SIX_STUDY:
+directive D24).
+
+*Last altered 22 December 2026 (Phase 446, DERIVED_COUNT_SEVEN_STUDY: two
+records for the two derivation census engines the ledger still omits -- wheel
+derivability's W1 Ohm wheel derived formula `power = current^2 * resistance` at
+current 2 A and resistance 5 ohm (20 W), and the hypothesis engine's refutation of
+`n^2 + n + 41` being prime for every n at its least counterexample n = 40
+(1681 = 41^2 not prime) -- each re-derived in a fresh interpreter from its
+declared premises alone).*
+
+*Last altered 22 December 2026 (Phase 445, DERIVED_COUNT_SIX_STUDY:
 seventeen records for the remaining exact computed answers of the Task 3 classes --
 three temperature conversions (32, 77, 100), three compound-feet totals
 (10000/127 and 9000/127 inches, 30 inches), three measured comparisons (difference
@@ -930,6 +940,48 @@ DECLARED: Tuple[Derivation, ...] = (
             "excess = Fraction(p['mass_excess_keV'])\n"
             "u_energy = Fraction(p['u_energy_keV'])\n"
             "value = a + excess / u_energy")),
+    Derivation(
+        id="wheel-ohm-power-current-2-resistance-5",
+        claim=("the W1 Ohm wheel derives power = current^2 * resistance "
+               "from voltage = current * resistance and power = voltage * "
+               "current, and at current 2 A and resistance 5 ohm the exact "
+               "power is 20 W"),
+        value=Fraction(20),
+        premises={"current": "2", "resistance": "5"},
+        produced_by=(
+            'glm_universal.engineering.wheels.derive_from("power", '
+            '("current", "resistance"), W1.axioms, "W1")'),
+        rederive=_script(
+            "current = Fraction(p['current'])\n"
+            "resistance = Fraction(p['resistance'])\n"
+            "assert current > 0 and resistance > 0, 'the inputs must be positive'\n"
+            "value = current * current * resistance")),
+    Derivation(
+        id="conjecture-euler-least-counterexample-40",
+        claim=("the hypothesis engine refutes 'n^2 + n + 41 is prime for every "
+               "n' at the least counterexample n = 40, where 40^2 + 40 + 41 "
+               "= 1681 = 41^2 is not prime"),
+        value=Fraction(40),
+        premises={"a": "1", "b": "1", "c": "41", "start": "0"},
+        produced_by=(
+            'glm_universal.reasoning.hypothesis_tools.conjecture_text("euler")'),
+        rederive=_script(
+            "def is_prime(m):\n"
+            "    if m < 2:\n"
+            "        return False\n"
+            "    d = 2\n"
+            "    while d * d <= m:\n"
+            "        if m % d == 0:\n"
+            "            return False\n"
+            "        d += 1\n"
+            "    return True\n"
+            "a = int(p['a'])\n"
+            "b = int(p['b'])\n"
+            "c = int(p['c'])\n"
+            "n = int(p['start'])\n"
+            "while is_prime(a * n * n + b * n + c):\n"
+            "    n += 1\n"
+            "value = Fraction(n)")),
 )
 
 
