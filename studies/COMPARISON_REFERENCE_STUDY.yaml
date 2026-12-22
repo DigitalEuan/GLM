@@ -1,0 +1,102 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 22 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: the new comparison-reference set 8/8 answered with the explicit reference clause and
+  4/4 refusals naming the missing reference, 0 confident-wrong; baseline 8 answered without the quantity
+  name and 3 of 4 refusals unnamed.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - evaluation/reach_tail.py
+  - reasoning/coordinate_order.py
+  - reasoning/measure_view.py
+  - runtime/semantic_plan.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - evaluation/comparison_reference.py
+  - tests/test_comparison_reference.py
+  prose: COMPARISON_REFERENCE_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: COMPARISON_REFERENCE_STUDY
+junctions: []
+last_altered: 22 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - C1
+  - C2
+  - C3
+  - C4
+  - C5
+  - C6
+  - C7
+  - C8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the GLM state, for every comparison it answers, what is compared and on which quantity and
+  scale — both sides, the quantity name, the scale and the unit — and refuse by name when a side has no
+  reading, a number has no unit, or the two sides are on different quantities — with no guessed answer,
+  while the reach probe, the iron catch test and the holds stay unchanged?
+recomputed_by: '`glm_universal.evaluation.comparison_reference.comparison_reference_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-the-code
+  heading: 1. The marks, declared before the code
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-files
+  heading: 3. Files
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-controls-and-refusals
+  heading: 5. Controls and refusals
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Comparison with an explicit reference: both sides, the quantity and the scale, or a named refusal'
+verdict: 'The answer should be yes. The comparison rules already answer eight declared comparisons and
+  refuse four, and every answer uses exact values and declared scales or declared unit conversions. What
+  they do not state is the reference: the ordering sentence names the scale and unit but not the quantity
+  ("mass", "length", "molar energy"), the measure comparison names the units but not the quantity, the
+  measure comparative names the two uses and kelvins but not "temperature", and three of the four declared
+  refusals fall through to a generic planner refusal that does not name the missing side or unit. The
+  round adds an explicit reference clause to the comparison answers and named refusals to the missing-reference
+  cases. The stored report of 22 December 2026 should read 8 of 8 answered comparisons carrying the declared
+  reference clause, 4 of 4 refusals naming the missing side, unit or quantity, 0 confident-wrong, and
+  the stored report carries the day 2026-12-22. The reach probe stays 33 of 34 with 0 wrong and 1 refused
+  (34 of 34 paraphrases kept), the stored scored sets stay as taken on 22 December 2026, and the iron
+  catch test, every label and the holds are untouched.'
+wobble_deps: []
