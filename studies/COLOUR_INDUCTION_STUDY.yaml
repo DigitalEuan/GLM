@@ -187,6 +187,8 @@ sections:
 - anchor: 18-rule-induction-a-local-rule-family-measured-not-shipped-on-the-stored-arc-tasks-phase-495
   heading: '18. Rule induction: a local-rule family measured, not shipped, on the stored ARC tasks (Phase
     495)'
+- anchor: 19-rule-induction-asking-for-a-grid-that-shows-the-unread-local-neighbourhoods-phase-496
+  heading: '19. Rule induction: asking for a grid that shows the unread local neighbourhoods (Phase 496)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed

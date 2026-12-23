@@ -14,7 +14,11 @@
 
 ---
 
+*Pre-registration 23 December 2026 (Phase 496: §19 takes the next step named in §18, adding an ask for a grid that shows the unread 3x3 local neighbourhoods of the Phase 495 candidate family `local_rule_3x3`, measuring the ask with the true rule as oracle on the synthetic sets and structurally on the stored task `396d80d7`, keeping the candidate not shipped and the shipped ask loop unchanged, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 495 measured: §18 records the measured figures, marks H1–H5 and E1 all met, and the evidence that the 50 stored tasks are seen, not held out; the fitted 3x3 local background rule fits 1 stored task (`396d80d7`, 52 keys, 16 unread on its query, leave-one-out failing), answers 0 stored tasks right and would cost 31 answered in-vocabulary queries, so it is measured and not shipped; the shipped tallies stay as Phase 494: stored ARC 10 right, 0 wrong, 40 refused, in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350, outside 0 right, 0 wrong, 450 refused of 450, invariant skipped 641,709 with 0 verdicts changed, report 11 of 12 marks with only L missed).*
+
+*Pre-registration 23 December 2026 (Phase 496: §19 takes the next step named at the end of §18.1, adding an ask for a grid that shows the unread 3x3 local neighbourhoods of the Phase 495 candidate family `local_rule_3x3`, measuring the ask with the true rule as oracle on the synthetic sets and structurally on the stored task `396d80d7`, keeping the candidate not shipped and the shipped ask machinery unchanged, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
 
 *Pre-registration 23 December 2026 (Phase 495: §18 takes the local-rule part of §9, measures one fitted 3x3 local background rule as a candidate family on the seen stored ARC tasks and the synthetic sets, keeps it out of the shipped vocabulary under a declared decision rule, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
 
@@ -1589,6 +1593,100 @@ report is fresh with digest
 0 wrong, 40 refused; the `EXPECTED_PHASE_481` and test pins are unchanged;
 the stored Phase 486 `colour_route` and Phase 487 `colour_conversation_full`
 reports are not retaken and stay as the records of their rounds.
+
+## 19. Rule induction: asking for a grid that shows the unread local neighbourhoods (Phase 496)
+
+*Added 23 December 2026 (Phase 496). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the next step named at the end of §18.1: a
+question that asks for a grid showing the unread 3x3 local neighbourhoods of
+the Phase 495 candidate family `local_rule_3x3`. No fresh held-out ARC set is
+in the tree. The 50 stored tasks,
+`source_material/done/arc_agi_17/data/training` (byte-identical to the
+supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases 312
+and 480–495. So every figure here is a **development measurement on seen
+tasks**, not a held-out result, and no held-out claim is made.
+
+**What the round tests.** A local lookup refuses a query as `unread` when
+some background cell's 3x3 neighbourhood key is not in the fitted table. The
+natural question is a grid that shows that neighbourhood. The round builds
+that ask for the candidate family, measures what it does with the true rule
+as oracle, and keeps the candidate **out of the shipped vocabulary**:
+`FITTED` stays 9 families, `operators()` 35, `chain_steps()` 11, and the
+shipped solver, its report tallies and the shipped ask machinery stay
+exactly as Phase 495.
+
+**What is changed.** In `reasoning/colour_induction.py`,
+`reasoning/colour_induction_study.py` and the records, and nothing else:
+
+1. `reasoning/colour_induction.py` gains the local-neighbourhood ask for the
+   candidate family (all exact integers, tuples and strings):
+   * `local_rule_pool(pairs, query, bg=None)` builds the declared probe grid
+     for each unread neighbourhood key of the candidate on the query, in
+     sorted key order: the 3x3 grid whose three rows are the key's three
+     rows. Its centre cell is background (every key of a background cell has
+     the background at its centre), so the centre cell's 3x3 neighbourhood,
+     with cells outside the 3x3 grid read as the background, is exactly that
+     key. The query, a demonstration input and a repeat grid are skipped. The
+     pool is empty when the candidate does not fit the demonstrations.
+   * `local_rule_ask_choice(pairs, query, bg=None, asked=())` is the first
+     grid of that pool that is not in `asked` (the probes already asked), or
+     `None`.
+   * `local_rule_ask_loop(pairs, query, oracle, max_asks=3)` reads with the
+     combined fitted list `FITTED + (CANDIDATE_FITTED,)`; while the verdict
+     is `unread` and a `local_rule_3x3` survivor has unread labels on the
+     query, it asks the oracle for the chosen probe's output, adds a grid
+     reply as a new demonstration and reads afresh, up to `max_asks` times.
+     A no-output reply keeps only the survivors that also give no output on
+     the probe, as `ask_loop` does. When no probe is left or no candidate
+     survivor is unread, the loop stops with `no_input` set on a missing
+     probe.
+   * `_outcome_info(reading, pairs, bg, fitted=None)` and
+     `_outcome_fn(reading, pairs, bg, fitted=None)` accept an optional
+     fitted family list, default the shipped `FITTED`, so a survivor of the
+     candidate family can be asked about a grid.
+2. `colour_induction_study.local_rule_ask()` measures the ask and `compute()`
+   records it in the stored report under `local_rule_ask`:
+   * on the 1,800 synthetic queries (`IN_VOCAB` 1,350 and `OUT_VOCAB` 450,
+     30 queries each at 2,3 and 4 demonstrations): every query where the
+     combined reading has a `local_rule_3x3` survivor with unread labels on
+     the query goes to `local_rule_ask_loop` with the task's own true rule as
+     oracle at `max_asks=3`; the block records `queries`, `unread` (how many
+     queries those are), `right`, `wrong`, `refused`, `asks`, `no_input` and
+     the same tallies by demonstration count;
+   * on the stored task `396d80d7` the block records the number of unread
+     neighbourhoods on its test query, the size of the declared probe pool,
+     the first probe grid and its key, and a check that the first probe's
+     centre cell has that key as its neighbourhood. Stored tasks carry no
+     true rule, so the ask is not run there and no stored answer changes.
+3. no task family, no set count, no label, no shipped operator and no other
+   fitted family is changed; `IN_VOCAB` stays 15 families (1,350 queries) and
+   `OUT_VOCAB` stays 5 families (450 queries).
+
+**Probes (disclosed).** Before this study was written I probed the planned
+functions: on the 1,800 synthetic queries 32 queries had a candidate survivor
+with unread local labels on the query; the ask loop with the true rule as
+oracle at 3 asks gave 25 right, 0 wrong, 7 still refused, in 54 asks. On
+`396d80d7` the candidate leaves 16 neighbourhoods unread on its test query,
+the pool holds 16 distinct probe grids, and the first probe is rows
+`(1,7,7)`, `(7,7,7)`, `(7,7,7)` (key `(1,7,7,7,7,7,7,7,7)`, background 7).
+On the 5x5 shadow control with three one-1 demonstrations and a two-1 query
+the candidate is unread with 4 missing keys; the ask loop answers it right in
+2 asks at `max_asks=3`, stays unread at `max_asks=0`, and a single-1 query is
+answered right with 0 asks.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **H1** | the probe pool, the choice and the optional fitted argument in `reasoning/colour_induction.py` | `local_rule_pool(pairs, query, bg=None)` gives, in sorted key order, one 3x3 probe grid per unread 3x3 neighbourhood key of the candidate on the query, skipping the query, demonstration inputs and repeats; the centre cell of each probe has that key as its 3x3 neighbourhood; the pool is empty when the candidate does not fit; `local_rule_ask_choice(..., asked=())` gives the first pool grid not in `asked`, else `None`; `_outcome_info` and `_outcome_fn` take an optional fitted list and default to the shipped `FITTED`; `local_rule_pool`, `local_rule_ask_choice` and `local_rule_ask_loop` are in `__all__` |
+| **H2** | the ask loop on the shadow-rule controls in `reasoning/colour_induction.py` | on a 5x5 shadow rule (a background cell becomes 2 when colour 1 is directly above it) with three one-1 demonstrations, a two-1 query is refused `unread` with 4 unread keys before the ask and answered **right with 0 wrong in 2 asks** at `max_asks=3`; at `max_asks=0` it stays `unread` with 0 asks; a single-1 query is answered right with 0 asks; a no-output oracle reply on the probe drops the `local_rule_3x3` survivor and adds no demonstration; the loop asks only while the verdict is `unread` and a `local_rule_3x3` survivor has unread labels, up to `max_asks` times; `ask_choice`, `ask_loop` and `ask_text` on their fixed tasks and the shipped `read_task` are unchanged |
+| **H3** | the stored task `396d80d7` (seen, development only) | the candidate leaves **16** neighbourhoods unread on its test query; the declared probe pool holds **16** distinct 3x3 grids; the first probe is rows `(1,7,7)`, `(7,7,7)`, `(7,7,7)` and its centre cell has the first missing key `(1,7,7,7,7,7,7,7,7)` as its 3x3 neighbourhood with background 7; no true oracle exists for stored tasks, so the ask is not run there and the stored ARC tally stays **10 right, 0 wrong, 40 refused**; `CANDIDATE_FITTED` stays out of `FITTED` (`FITTED` 9 families, `operators()` 35, `chain_steps()` 11) |
+| **H4** | the ask on the 1,800 synthetic queries and the shipped no-regression | on the 1,800 queries, **32** queries have a `local_rule_3x3` survivor with unread neighbourhood labels on the query; the ask loop with the task's true rule as oracle at `max_asks=3` gives **25 right, 0 wrong, 7 still refused, 54 asks**, with no wrong answer; the tallies by demonstration count are recorded; the shipped figures stay exactly as Phase 495: stored ARC 10 right, 0 wrong, 40 refused; in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350 (three demonstrations 414 of 450, 92.00 %); statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; outside 450 queries 0 right, 0 wrong, 450 refused; binary 200 of 200 both; span 90 prevented and 15 cost; first take 2 wrong; eager 19 wrong inside and 91 outside; invariant skipped 641,709 with 0 verdicts changed; chain 544 queries, 324,038 tried, 0 bounded, 64 states at most, 180 survivors; live ask loop 137 right, 0 wrong, 151 asks; live Phase 487 conversation 1,320 right, 0 wrong, 30 refused; report 11 of 12 marks with only L missed |
+| **H5** | the stored report, test, records and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh, with a `local_rule_ask` block carrying the synthetic and stored-task figures above; §3 and §10–§18 stay as written; the ARC G6 tally stays 10 right, 0 wrong, 40 refused and `colour_conversation.py`'s `EXPECTED_PHASE_481` and the test pins need no restatement; `test_colour_induction.py` gains one test (25 tests); vocabulary counts, tests and docs carry dated notes |
+| **E1** | the hold-still checks | 0 float sites and 0 certain float divisions in the changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
 
 ## In one paragraph
 
