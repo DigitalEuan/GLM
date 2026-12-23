@@ -4,6 +4,12 @@ demonstration (Phase 485, ``studies/COLOUR_CONVERSATION_STUDY.md``).
 
 Created 23 December 2026 (Phase 485).
 
+*Last altered 23 December 2026 (Phase 490: ``EXPECTED_PHASE_481`` is restated
+to the retaken report after ``count_bar`` moved into the in-vocabulary set and
+``diagonal_line`` replaced it outside: in vocabulary 1,170 queries, 1,003
+right, 0 wrong, 167 refused; outside 360 queries, 0 right, 0 wrong, 360
+refused; 10 of 12 marks with C4 and L missed).*
+
 *Last altered 23 December 2026 (Phase 489: ``EXPECTED_PHASE_481`` is restated
 to the retaken Phase 481 report after ``bar_of_objects`` of
 ``COLOUR_INDUCTION_STUDY.md`` §12: outside the vocabulary 65 right, 0 wrong,
@@ -65,8 +71,8 @@ TAKEN = "2026-12-23"
 
 #: The Phase 481 stored-report figures that must stay unchanged (H8).
 EXPECTED_PHASE_481: Dict[str, object] = {
-    "in": {"queries": 1080, "right": 938, "wrong": 0, "refused": 142},
-    "out": {"queries": 360, "right": 65, "wrong": 0, "refused": 295},
+    "in": {"queries": 1170, "right": 1003, "wrong": 0, "refused": 167},
+    "out": {"queries": 360, "right": 0, "wrong": 0, "refused": 360},
     "arc_right": ["00dbd492", "1e0a9b12", "45737921", "7953d61e",
                   "a85d4709", "ae58858e", "b91ae062", "d631b094"],
     "met": 10,

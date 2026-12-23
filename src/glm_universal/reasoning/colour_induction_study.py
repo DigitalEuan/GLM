@@ -5,6 +5,12 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 490: ``count_bar`` moves from
+``OUT_VOCAB`` to ``IN_VOCAB`` and the fresh out-of-vocabulary family
+``diagonal_line`` replaces it, following ``COLOUR_INDUCTION_STUDY.md`` §13;
+the in-vocabulary set is 13 families (1,170 queries) and the out-of-vocabulary
+set is 4 families (360 queries)).*
+
 *Last altered 23 December 2026 (Phase 482: ``task_with_rule`` returns a
 task's true rule beside its demonstrations and truth, for the ask loop of
 ``COLOUR_ASK_STUDY.md``).*
@@ -22,14 +28,17 @@ the original's.*
 
 What is measured
 ----------------
-Twelve in-vocabulary task families on colour grids, thirty queries each at
-two, three and four demonstrations (1,080 queries), and four families
+Thirteen in-vocabulary task families on colour grids, thirty queries each at
+two, three and four demonstrations (1,170 queries), and four families
 outside the vocabulary (360 queries), drawn by a fixed integer recurrence
 (:class:`pipeline_kit.Stream`): ``flip_h``, ``gravity_down``, ``crop``,
 ``scale2``, ``tile2x2``, ``mirror_h``, ``complete_h`` (symmetry
 completion), ``flip_v_then_scale2`` (two steps), ``colour_map``,
-``recolour_by_size``, ``enclosed_fill``, ``half_logic``; outside:
-``translate_right``, ``extend_right``, ``hollow``, ``count_bar``.  Solvers:
+``recolour_by_size``, ``enclosed_fill``, ``half_logic``, ``count_bar``;
+outside: ``translate_right``, ``extend_right``, ``hollow``,
+``diagonal_line``.  (Phase 490 moved ``count_bar`` in and added
+``diagonal_line`` outside; the reconstruction had twelve inside and
+``count_bar`` outside.)  Solvers:
 **shipped** (the gate with the invariant reading, the span rule and the
 unread rule); **no span rule** (a fitted family counts as tested by its fit);
 **first take** (a survivor with an unread parameter is set aside, not a
@@ -106,9 +115,9 @@ Grid = ci.Grid
 IN_VOCAB: Tuple[str, ...] = (
     "flip_h", "gravity_down", "crop", "scale2", "tile2x2", "mirror_h",
     "complete_h", "flip_v_then_scale2", "colour_map", "recolour_by_size",
-    "enclosed_fill", "half_logic")
+    "enclosed_fill", "half_logic", "count_bar")
 OUT_VOCAB: Tuple[str, ...] = ("translate_right", "extend_right", "hollow",
-                              "count_bar")
+                              "diagonal_line")
 
 TOOL_COLOUR = ("tool induce 120/300 -> 340/500 ; 210/003 -> 430/005 ? "
                "210/030")
@@ -376,6 +385,22 @@ def _make(name: str, s: pk.Stream) -> Tuple[Callable[[pk.Stream], Grid], Rule]:
                 g[t.below(h)][t.below(w)] = colour
             return _freeze(g)
         return sample, bar
+    if name == "diagonal_line":
+        colour = _colour(s)
+
+        def diagonal(g: Grid) -> Grid:
+            h, w = len(g), len(g[0])
+            out = _blank(h, w)
+            for i in range(min(h, w)):
+                out[i][i] = colour
+            return _freeze(out)
+
+        def sample(t: pk.Stream) -> Grid:
+            h, w = t.between(3, 5), t.between(3, 5)
+            g = _blank(h, w)
+            g[t.below(h)][t.below(w)] = colour
+            return _freeze(g)
+        return sample, diagonal
     raise KeyError(name)
 
 

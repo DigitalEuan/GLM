@@ -3,6 +3,13 @@
 
 *Created 23 December 2026 (Phase 486).*
 
+*Last altered 23 December 2026 (Phase 490: the Phase 481 stored-report pin
+moves to the retaken report after `count_bar` moved in vocabulary and
+`diagonal_line` replaced it outside: in vocabulary 1,170 queries, 1,003
+right, 0 wrong, 167 refused; outside 360 queries, 0 right, 0 wrong, 360
+refused; 10 of 12 marks with C4 and L missed; the live ask loop now covers the
+1,170 in-vocabulary queries and reads 137 right, 0 wrong and 151 asks).*
+
 *Last altered 23 December 2026 (Phase 489: the Phase 481 stored-report pin
 moves to 65 right, 0 wrong, 295 refused outside, 10 of 12 marks with C4 and L
 missed, after `bar_of_objects` of `COLOUR_INDUCTION_STUDY.md` §12).*
@@ -161,8 +168,8 @@ def test_phase_481_report_fresh_and_unchanged():
     assert r is not None
     ins = r["synthetic"]["totals"]["shipped"]["in"]
     outs = r["synthetic"]["totals"]["shipped"]["out"]
-    assert ins == {"queries": 1080, "right": 938, "wrong": 0, "refused": 142}
-    assert outs == {"queries": 360, "right": 65, "wrong": 0, "refused": 295}
+    assert ins == {"queries": 1170, "right": 1003, "wrong": 0, "refused": 167}
+    assert outs == {"queries": 360, "right": 0, "wrong": 0, "refused": 360}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
                                  "7953d61e", "a85d4709", "ae58858e",
                                  "b91ae062", "d631b094"]
@@ -199,8 +206,9 @@ def test_fixed_tool_tasks_unchanged():
     assert fig.get("solver") == "colour"
 
 
-def test_ask_loop_unchanged():
-    assert cr._ask_loop() == {"right": 122, "wrong": 0, "asks": 123}
+def test_ask_loop_with_count_bar_in_vocabulary():
+    # Phase 490 moved count_bar into the in-vocabulary set (1,170 queries).
+    assert cr._ask_loop() == {"right": 137, "wrong": 0, "asks": 151}
 
 
 def test_named_task_through_conversation_answers_without_question():

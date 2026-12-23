@@ -15,6 +15,8 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 23 December 2026 (Phase 490, `COLOUR_INDUCTION_STUDY.md` §13): `colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in `test_colour_route.py` and `test_colour_conversation_full.py` are restated to the retaken report after `count_bar` moved in vocabulary and `diagonal_line` replaced it outside: in vocabulary 1,170 queries, 1,003 right, 0 wrong, 167 refused; outside 360 queries, 0 right, 0 wrong, 360 refused; 10 of 12 marks with C4 and L missed; the stored Phase 482 to 489 reports stay as the records of their rounds.*
+
 *Last altered 23 December 2026 (Phase 489, `COLOUR_INDUCTION_STUDY.md` §12): `colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in `test_colour_route.py` and `test_colour_conversation_full.py` are restated to the retaken report after `bar_of_objects`: outside the vocabulary 65 right, 0 wrong, 295 refused; 10 of 12 marks with C4 and L missed; the stored Phase 482 to 487 reports stay as the records of their rounds.*
 
 *Last altered 23 December 2026 (Phase 488, `COLOUR_INDUCTION_STUDY.md` §11): `colour_conversation.py`'s `EXPECTED_PHASE_481` `arc_right` list is restated to the eight tasks of the retaken Phase 481 report after the three new colour-induction families (`00dbd492`, `1e0a9b12`, `45737921`, `7953d61e`, `a85d4709`, `ae58858e`, `b91ae062`, `d631b094`); the synthetic figures, marks and the stored Phase 485, 486 and 487 reports stay as the records of their rounds.*

@@ -3,6 +3,12 @@
 
 *Created 23 December 2026 (Phase 487).*
 
+*Last altered 23 December 2026 (Phase 490: the Phase 481 stored-report pin
+moves to the retaken report after `count_bar` moved in vocabulary and
+`diagonal_line` replaced it outside: in vocabulary 1,170 queries, 1,003
+right, 0 wrong, 167 refused; outside 360 queries, 0 right, 0 wrong, 360
+refused; 10 of 12 marks with C4 and L missed).*
+
 *Last altered 23 December 2026 (Phase 489: the Phase 481 stored-report pin
 moves to 65 right, 0 wrong, 295 refused outside and 10 of 12 marks with C4 and
 L missed, after `bar_of_objects` of `COLOUR_INDUCTION_STUDY.md` §12; the
@@ -184,9 +190,9 @@ def test_phases_481_to_486_unchanged():
     r = cis.current()
     assert r is not None
     assert r["synthetic"]["totals"]["shipped"]["in"] == {
-        "queries": 1080, "right": 938, "wrong": 0, "refused": 142}
+        "queries": 1170, "right": 1003, "wrong": 0, "refused": 167}
     assert r["synthetic"]["totals"]["shipped"]["out"] == {
-        "queries": 360, "right": 65, "wrong": 0, "refused": 295}
+        "queries": 360, "right": 0, "wrong": 0, "refused": 360}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
                                  "7953d61e", "a85d4709", "ae58858e",
                                  "b91ae062", "d631b094"]
@@ -195,30 +201,46 @@ def test_phases_481_to_486_unchanged():
         ["C4", "L"]
 
 
-def test_live_measurement_matches_the_stored_report():
+def test_live_measurement_with_count_bar_in_vocabulary():
     live = CF.colour_conversation_full_report()
     stored = CF.load()
     assert stored is not None
-    for key in ("baseline", "conversation", "named", "fixed_dialogues",
-                "stack_scripts", "controls", "ask_loop",
+    # The stored Phase 487 report stays the record of 1,080 queries; the live
+    # measurement now covers the 1,170 in-vocabulary queries after count_bar
+    # moved in, so its set-dependent tallies move and its Phase 487 marks stay
+    # the stored record.  The fixed parts match the stored report.
+    for key in ("named", "fixed_dialogues", "stack_scripts", "controls",
                 "phase_482", "phase_483", "phase_484",
-                "phase_485", "phase_486", "marks", "met", "marks_taken"):
+                "phase_485", "phase_486", "marks_taken"):
         assert live[key] == stored[key], key
-    # Phase 488 widened the vocabulary: the reason texts count more
-    # hypotheses, and the retaken Phase 481 report has eight ARC right tasks;
-    # the tool checks, row statuses and Phase 487 report marks do not move.
+    # Phase 488 widened the vocabulary and Phase 490 moved count_bar in: the
+    # tool checks, row statuses and the stored Phase 487 marks do not move.
     assert live["tool_fixed"]["checks"] == stored["tool_fixed"]["checks"]
     for name, row in live["tool_fixed"]["rows"].items():
         old = stored["tool_fixed"]["rows"][name]
         for field in ("ok", "status", "ask", "ask_separates"):
             assert row[field] == old[field], (name, field)
+    assert stored["marks"]["M1"] and stored["met"] == 9
+    assert live["baseline"]["statuses"] == {
+        "answered": 1003, "ambiguous": 123, "unread": 24,
+        "untested": 15, "unsolved": 5}
+    assert live["ask_loop"] == {"right": 137, "wrong": 0, "asks": 151}
     assert live["phase_481"]["fresh"] is True
+    assert live["phase_481"]["in"] == {
+        "queries": 1170, "right": 1003, "wrong": 0, "refused": 167}
+    assert live["phase_481"]["out"] == {
+        "queries": 360, "right": 0, "wrong": 0, "refused": 360}
     assert live["phase_481"]["arc_right"] == [
         "00dbd492", "1e0a9b12", "45737921", "7953d61e",
         "a85d4709", "ae58858e", "b91ae062", "d631b094"]
-    assert live["met"] == live["marks_taken"] == 9
-    assert live["conversation"]["total_right"] == 1060
-    assert live["conversation"]["total_refused"] == 20
+    assert live["phase_481"]["met"] == 10
+    assert live["marks"]["M7"] and live["marks"]["M8"]
+    assert live["conversation"]["right"] == 137
+    assert live["conversation"]["wrong"] == 0
+    assert live["conversation"]["still_refused"] == 10
+    assert live["conversation"]["total_right"] == 1140
+    assert live["conversation"]["total_wrong"] == 0
+    assert live["conversation"]["total_refused"] == 30
     assert live["named"]["ok"] is True
     assert live["named"]["question"] is None
 

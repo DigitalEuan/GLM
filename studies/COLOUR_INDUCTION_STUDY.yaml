@@ -14,8 +14,11 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 28 right, 10 wrong, 322 refused
   of 360 outside; binary 200 of 200; 9 of 12 marks. Phase 489 development measurement (seen tasks): 8
   of 50 right, 0 wrong, 42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 65 right,
-  0 wrong, 295 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Part B 8 of 8 marks at the second
-  take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
+  0 wrong, 295 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Phase 490 development measurement
+  (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,003 right, 0 wrong, 167 refused of 1,170 in vocabulary;
+  0 right, 0 wrong, 360 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Part B 8 of 8 marks
+  at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner
+  60 of 60.'
 directives:
 - D13
 evidence: []
@@ -174,5 +177,10 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   50 stored ARC tasks (no held-out claim) adds one exact operator, `bar_of_objects`: the 50 stored tasks
   stay 8 of 50 right, 0 wrong, 42 refused; outside the vocabulary 65 right, 0 wrong, 295 refused of 360;
   and the retaken report holds 10 of 12 marks (C3 now met; C4 and L missed; the 200 binary tasks and in-vocabulary
-  figures are unchanged).'
+  figures are unchanged). A Phase 490 development measurement on the same seen 50 stored ARC tasks (no
+  held-out claim) moves `count_bar` into the in-vocabulary set and adds the fresh out-of-vocabulary family
+  `diagonal_line`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,003 right,
+  0 wrong, 167 refused of 1,170; outside the vocabulary 0 right, 0 wrong, 360 refused of 360; and the
+  retaken report holds 10 of 12 marks (C3 now tests a rule outside the vocabulary; C4 and L missed; the
+  200 binary tasks are unchanged).'
 wobble_deps: []

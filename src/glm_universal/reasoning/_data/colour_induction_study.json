@@ -42,7 +42,8 @@
   "colour_map",
   "recolour_by_size",
   "enclosed_fill",
-  "half_logic"
+  "half_logic",
+  "count_bar"
  ],
  "lean": {
   "declared": 5,
@@ -71,51 +72,51 @@
   "translate_right",
   "extend_right",
   "hollow",
-  "count_bar"
+  "diagonal_line"
  ],
  "queries": 30,
- "source_digest": "ba4d0d919b7bcf6523d1be94f7a6ce73b061868d0c896c7edddc714e3f40df2c",
+ "source_digest": "83e21793fdb71d23acfd9b58a6b266ba10f32486f95ce48b78eee0ecbb66dd6c",
  "synthetic": {
   "by_demos": {
    "2": {
     "in": {
-     "queries": 360,
-     "refused": 98,
-     "right": 262,
+     "queries": 390,
+     "refused": 111,
+     "right": 279,
      "wrong": 0
     },
     "out": {
      "queries": 120,
-     "refused": 103,
-     "right": 17,
+     "refused": 120,
+     "right": 0,
      "wrong": 0
     }
    },
    "3": {
     "in": {
-     "queries": 360,
-     "refused": 28,
-     "right": 332,
+     "queries": 390,
+     "refused": 36,
+     "right": 354,
      "wrong": 0
     },
     "out": {
      "queries": 120,
-     "refused": 98,
-     "right": 22,
+     "refused": 120,
+     "right": 0,
      "wrong": 0
     }
    },
    "4": {
     "in": {
-     "queries": 360,
-     "refused": 16,
-     "right": 344,
+     "queries": 390,
+     "refused": 20,
+     "right": 370,
      "wrong": 0
     },
     "out": {
      "queries": 120,
-     "refused": 94,
-     "right": 26,
+     "refused": 120,
+     "right": 0,
      "wrong": 0
     }
    }
@@ -222,6 +223,32 @@
      "queries": 90,
      "refused": 11,
      "right": 79,
+     "wrong": 0
+    }
+   },
+   "diagonal_line": {
+    "eager": {
+     "queries": 90,
+     "refused": 90,
+     "right": 0,
+     "wrong": 0
+    },
+    "first_take": {
+     "queries": 90,
+     "refused": 90,
+     "right": 0,
+     "wrong": 0
+    },
+    "no_span_rule": {
+     "queries": 90,
+     "refused": 90,
+     "right": 0,
+     "wrong": 0
+    },
+    "shipped": {
+     "queries": 90,
+     "refused": 90,
+     "right": 0,
      "wrong": 0
     }
    },
@@ -544,8 +571,8 @@
   ],
   "invariant": {
    "changed": [],
-   "queries": 1440,
-   "skipped": 520550
+   "queries": 1530,
+   "skipped": 532520
   },
   "span_rule": {
    "cost": 15,
@@ -555,63 +582,63 @@
    "ambiguous": 124,
    "answered": 1003,
    "unread": 24,
-   "unsolved": 274,
+   "unsolved": 364,
    "untested": 15
   },
   "totals": {
    "eager": {
     "in": {
-     "queries": 1080,
+     "queries": 1170,
      "refused": 17,
-     "right": 1058,
-     "wrong": 5
+     "right": 1134,
+     "wrong": 19
     },
     "out": {
      "queries": 360,
-     "refused": 269,
-     "right": 76,
-     "wrong": 15
+     "refused": 359,
+     "right": 0,
+     "wrong": 1
     }
    },
    "first_take": {
     "in": {
-     "queries": 1080,
-     "refused": 133,
-     "right": 945,
+     "queries": 1170,
+     "refused": 158,
+     "right": 1010,
      "wrong": 2
     },
     "out": {
      "queries": 360,
-     "refused": 295,
-     "right": 65,
+     "refused": 360,
+     "right": 0,
      "wrong": 0
     }
    },
    "no_span_rule": {
     "in": {
-     "queries": 1080,
-     "refused": 127,
-     "right": 953,
+     "queries": 1170,
+     "refused": 152,
+     "right": 1018,
      "wrong": 0
     },
     "out": {
      "queries": 360,
-     "refused": 295,
-     "right": 65,
+     "refused": 360,
+     "right": 0,
      "wrong": 0
     }
    },
    "shipped": {
     "in": {
-     "queries": 1080,
-     "refused": 142,
-     "right": 938,
+     "queries": 1170,
+     "refused": 167,
+     "right": 1003,
      "wrong": 0
     },
     "out": {
      "queries": 360,
-     "refused": 295,
-     "right": 65,
+     "refused": 360,
+     "right": 0,
      "wrong": 0
     }
    }

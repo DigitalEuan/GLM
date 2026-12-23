@@ -3,6 +3,10 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 490: one test added for the moved
+ `count_bar` in-vocabulary family and the fresh out-of-vocabulary
+ `diagonal_line` family of `COLOUR_INDUCTION_STUDY.md` §13).*
+
 *Last altered 23 December 2026 (Phase 489: one test added for
  `bar_of_objects` in `COLOUR_INDUCTION_STUDY.md` §12 -- it counts 4-connected
  objects, refuses empty and two-colour grids, keeps `bar_of_cells` on adjacent
@@ -238,6 +242,24 @@ def test_bar_of_objects_counts_objects_and_keeps_cells():
              (((0, 2, 0), (0, 0, 2)), ((2, 2),))]
     r = ci.solve(pairs, ((0, 2, 0), (0, 2, 0)))
     assert r["status"] == "answered" and r["answer"] == ((2,),)
+
+
+def test_count_bar_inside_and_diagonal_line_outside():
+    assert "count_bar" in cis.IN_VOCAB and "count_bar" not in cis.OUT_VOCAB
+    assert "diagonal_line" in cis.OUT_VOCAB
+    assert "diagonal_line" not in cis.IN_VOCAB
+    assert len(cis.IN_VOCAB) == 13 and len(cis.OUT_VOCAB) == 4
+    pairs, (query, truth) = cis.task("diagonal_line", 7, 2)
+    for x, y in pairs + [(query, truth)]:
+        assert (len(y), len(y[0])) == (len(x), len(x[0]))
+        cols = {v for row in x for v in row if v != 0}
+        assert len(cols) == 1
+        colour = next(iter(cols))
+        for r in range(len(x)):
+            for c in range(len(x[0])):
+                assert y[r][c] == (colour if r == c else 0)
+    r = ci.solve(pairs, query)
+    assert r["status"] != "answered" and r["answer"] is None
 
 
 def test_scale_by_distinct_and_new_arc_answers():
