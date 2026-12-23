@@ -16,6 +16,8 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Correction 23 December 2026 (Phase 492 pre-registration: §15's invariant skip of the chain tier checks colour counts and new colours only, not shape, because a turn or transpose changes shape; the boundary probe found the `chain4` rule's `transpose` changes a non-square shape; marks J1–J5 and E1 unchanged).*
+
 *Last altered 23 December 2026 (Phase 492 pre-registration: §15 declares the bounded chain ladder in `reasoning/colour_induction.py` -- three- and four-step chains over the 11 cell-permutation operators, deepened only on failure, states merged by their output on every demonstration and the query, a declared bound of 64 states per step, every extension counted -- and the two fresh in-vocabulary families `chain3` and `chain4`, with marks J1–J5 and E1 fixed before any code edit or wider solver run).*
 
 *Pre-registration 23 December 2026 (Phase 492: §15 declares chains of three and four steps under a declared cost bound per step, replacing enumeration by a stepwise ladder that deepens only on failure with merged states and a 64-state bound per step, and adds the in-vocabulary families `chain3` and `chain4`, with marks J1–J5 and E1 fixed before any code edit or wider solver run).*
@@ -976,9 +978,13 @@ family needs three or more steps.
      the reading's `chain` figures, with the number of distinct states kept
      per step;
    * the invariant reading skips the whole chain tier when a demonstration
-     changes the colour counts or the shape or shows a new colour (no
-     cell-permutation chain can fit), counting the skipped tier as one
-     hypothesis in `skipped_by_invariant`, as a fitted family counts one;
+     changes the colour counts or shows a new colour (a cell-permutation
+     chain keeps the colour counts and adds no colour); shape does not skip
+     the tier because a turn or transpose changes a shape, and the count is
+     one skipped hypothesis in `skipped_by_invariant`, as a fitted family
+     counts one (corrected 23 December 2026 before the measurement: a first
+     probe found the `chain4` rule's `transpose` step changes a non-square
+     shape);
 2. two fresh in-vocabulary families join `IN_VOCAB` in
    `reasoning/colour_induction_study.py`: `chain3` and `chain4`, thirty
    queries each at two, three and four demonstrations, drawn by the same
@@ -1005,7 +1011,11 @@ every other family.
 | **J5** | the stored report `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh; §15 records its figures and marks; the Phase 178 record in §3 and the Phase 481 and 488-491 records in §10-§14 stay as written; vocabulary counts, tests and docs carry dated notes; the ARC G6 tally stays 8 right, 0 wrong, 42 refused and needs no restatement; `colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in `test_colour_route.py` and `test_colour_conversation_full.py` are restated to the retaken report | report fresh, figures match, records dated |
 | **E1** | exactness and the holds | exact integers, tuples and strings only; 0 float sites and 0 certain float divisions in changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1-G3 unchanged; no held check run; no Lean claim |
 
-**Expected, if the changes fit as the first probes showed.** The probes ran
+**Expected, if the changes fit as the first probes showed.** (Corrected 23
+December 2026 before the measurement: the probes below ran the ladder on
+every `unsolved` query; the shipped tier also skips the queries the invariant
+reading rules out, so the measured extension count is lower and is recorded
+in §15.1; marks J1–J5 and E1 are unchanged.) The probes ran
 in memory before this declaration and are disclosed here: over the stored
 1,620 synthetic queries the ladder ran on the 364 `unsolved` queries, tried
 236,940 operator extensions, merged states to a frontier of at most 64
