@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 23 December 2026 (Phase 480 pre-registration: §7.48 declares two bounded additions on the machine-reading row -- the `probability` (right, wrong and refused) and `confidence` (distances 0..3) substrate facts at bit-flip rate 1/6 said as GLM-BAT chains, with seven declared questions and the marks T1-T4, C1, C2 and P1; and a typed planner frame `source-refusal` that refuses the reach's why-shaped sky questions with a source-grounded message naming the four declared source tables and their 184 rows, with five declared wordings and the marks R1-R3; E1 and the holds stay declared before any code edit, and no new GLM-BAT program or frame was written before this declaration).*
+
 *Last altered 20 December 2026 (Phase 403: the `confidence` substrate fact at rate 3/5 for distances 0..3 is said as GLM-BAT in §7.47 -- 6 declared questions admitted with one certificate step computed at step 1 and no carried step, values 16777216/14580343795681, 4194304/2426890031449, 1048576/404276596321 and 262144/67369460509, programs 151,693, 168,094, 176,306, 180,363, 151,693 and 168,094 machine steps, largest 180,363 and all six sum to 996,243, a lie at the last step refused at step 1, the gate on and off leaves all six answers unchanged, the six controls (confidence at distances 0..2 rate 1/6 and probability right/wrong/refused rate 1/6) return no chain, and distances 0 and 1 at rate 3/5 in one program walk the census once at 188,784 steps; 5 focused tests pass in 114.37 s; the named rate list is complete, with other rates such as 1/6 and the prime above 10^9 unsaid; no held check, stored retake or Lean verification is claimed).*
 
 *Last altered 20 December 2026 (Phase 403 pre-registration: §7.47 declares the `confidence` substrate fact at rate 3/5 for distances 0..3 as GLM-BAT, with the rule, the declared six questions and the marks T1-T4, C1, C2 and P1; the other rates (such as 1/6) and the other substrate facts and the prime bound above 10^9 stay unsaid; no new GLM-BAT program was written or run before this declaration).*
@@ -507,9 +509,10 @@ questions they withhold nothing, because nothing disagrees.
   399 (§7.43); `probability`
   at rate 2/5 by Phase 400 (§7.44); `confidence` at rate 2/5 by Phase
   401 (§7.45); `probability` at rate 3/5 by Phase 402 (§7.46);
-  `confidence` at rate 3/5 by Phase 403 (§7.47); the named rate list is
-  complete, while other rates (such as 1/6) and the prime above 10^9 stay
-  unsaid.
+  `confidence` at rate 3/5 by Phase 403 (§7.47); `probability` and
+  `confidence` at rate 1/6, and the source-grounded reach refusal, by
+  Phase 480 (§7.48); the named rate list is complete, while other rates
+  and the prime above 10^9 stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -5255,4 +5258,108 @@ stay unsaid. The generated machine program is not proved in Lean here. No
 held check ran; no stored measurement was written or retaken; no Lean
 verification is claimed.
 
-*Last altered 20 December 2026 (Phase 403).*
+### 7.48 The rate-1/6 substrate slice, and the source-grounded reach refusal (Phase 480)
+
+*Added 23 December 2026 (Phase 480 pre-registration, written and committed
+before any code edit; directives D7 and D13).*
+
+**Question.** Can two bounded additions be made on the machine-reading row
+without moving any answered value: (A) the typed planner's `probability`
+(right, wrong and refused) and `confidence` (distances 0..3) substrate facts
+at bit-flip rate `1/6` said as GLM-BAT chain steps, and (B) a typed planner
+frame `source-refusal` that refuses a why-shaped question which no declared
+source table row names, with a message naming the source tables searched?
+
+**Baseline, measured before any edit.** `test_typed_substrate.py` passes 4 of
+5 tests and fails 1 (`test_the_substrate_facts_outside_the_slice_return_no_chain`:
+its controls -- covering radius, xor closure and probability at 1/10 -- now
+return chains). `semantic_plan.ask_planned(s, "why is the sky blue?")` returns
+`ok False`, kind `unknown`, answer `The query was not recognised as any of
+[...]`; the same holds for its paraphrase and the three held-out wordings.
+The router's surface is `planner` and its reader is `grammar`. The reach probe
+reads 33 of 34 correct, 0 wrong, 1 refused (`nl-unknown`); by reader
+(canonical): typed planner 23 correct, 0 wrong, 0 refused, nl composition 3,
+frames 7, grammar 0 correct, 0 wrong, 1 refused; paraphrased: typed planner
+24 correct, 0 wrong, 0 refused, nl composition 2, frames 7; plans named are 23
+canonical and 24 paraphrased. The grammar-alone probe reads 2 of 34 correct,
+0 wrong, 31 refused.
+
+**Part A rule.** At `p = 1/6` the complement is `q = 5/6` and the common
+denominator is `6^24`: a word of weight `w` weighs `5^(24-w)`.
+
+* `probability`: right is `sum(C(24,k) * 5^(24-k) for k = 0..3)` over
+  `6^24`; refused is the weight-4 words counted from the census (6 per
+  weight-4 coset) over `6^24`; wrong is `6^24 - right - refused`; the fraction
+  is divided by the gcd.
+* `confidence` at distance `d`: the posterior is `5^(24-d)` over the coset
+  weight sum `sum(count_d(w) * 5^(24-w))`, divided by the gcd.
+
+| fact | declared question | declared value |
+|---|---|---|
+| `probability` right | `what is the probability that the golay decoder is right at a bit-flip rate of 1/6` | `1968860626220703125/4738381338321616896` |
+| `probability` wrong | `what is the probability that the golay decoder is wrong at a bit-flip rate of 1/6` | `135058510117950419/526486815369068544` |
+| `probability` refused | `what is the probability that the golay decoder refuses at a bit-flip rate of 1/6` | `379393095956875/1156831381426176` |
+| `confidence` d = 0 | `how likely is a golay decoding at distance 0 to be right at a bit-flip rate of 1/6` | `59604644775390625/59721088187109376` |
+| `confidence` d = 1 | `how sure is a golay decoding at distance 1 at a bit-flip rate of 1/6` | `2384185791015625/2426206139109376` |
+| `confidence` d = 2 | `how likely is a golay decoding at distance 2 with a bit-flip rate of 1/6` | `95367431640625/109509593829376` |
+| `confidence` d = 3 | `how confident is a golay decoding at distance 3 at a bit-flip rate of 1/6` | `3814697265625/8213064011776` |
+
+The controls outside the slice are six questions at bit-flip rate `1/7`:
+probability right, wrong and refused, and confidence at distances 0, 1 and 2.
+They still have an answered substrate plan and must return no chain. The two
+facts in one program are probability right and probability wrong at rate `1/6`,
+each one certificate step.
+
+**Part B rule.** The frame `source-refusal` reads one cleaned question
+matching `^(?:explain\s+)?(?:why|what causes|what makes)\b`. Its content words
+are the lowercase alphabetic tokens not in the declared stop list: `why`,
+`what`, `how`, `causes`, `makes`, `explain`, `look`, `appear`, `during`,
+`is`, `the`, `of`, `to`, `a`, `an`, `and`, `do`, `does`, `it`, `this`, `that`,
+`so`, `as`, `by`, `with`, `from`, `in`, `on`, `at`, `for`, `or`, `but`, `if`,
+`then`, `than`, `these`, `those`, `its`, `while`, `be`, `are`, `was`, `were`,
+`been`, `being`, `am`, `make`, `looks`, `appears`, `seems`, `which`, `when`,
+`where`, `who`. It reads every row key and alias of every table of the field
+surface whose kind is `source` (four tables: `element` 118 rows, `molecule`
+51 rows, `fixed_point` 14 rows, `substance_point` 1 row; 184 rows). When no
+row key or alias names any content word, the frame returns one plan with
+compute `source-refusal` and the message:
+
+`no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words <content words>`
+
+`run_plan` raises `Refusal` with that message. `ask_planned` returns it as a
+named refusal: `answer = "refused: <message>"`, `ok False`, `error` the
+message, payload `plan` trace, `verdict = refused`, `named_refusal = True`,
+and the refusing outcome has faculty `""`. A question where any source row
+names a content word gets no plan from this frame.
+
+The declared refusal wordings are five: `why is the sky blue?` (the reach
+probe's `nl-unknown` canonical question), `what makes the sky look blue?` (its
+paraphrase), `what causes the blue colour of the sky?` (held-out
+`p-nl-unknown-1`), `explain why the sky is blue` (held-out `p-nl-unknown-2`)
+and `why does the sky appear blue during the day?` (held-out
+`p-nl-unknown-3`). The grounded controls are `explain why Zr and Hf are so
+hard to separate chemically.` (elements Zr and Hf) and `why is water a liquid
+at room temperature?` (molecule and fixed point water); the answered control
+is `what is the atomic number of gold?` (value `79`).
+
+**The marks, declared before any edit.**
+
+| Mark | What is measured | Met when |
+|---|---|---|
+| **T1** | the rate-1/6 slice is said as GLM-BAT | all seven declared questions are admitted, each one `certificate` step computed at step 1 and no carried step |
+| **T2** | the machine value equals the plan value | all seven chain values equal the plan's value and the declared value of the table above |
+| **T3** | a lie is refused at its step | a lie at the last step of each of the seven chains is refused at step 1 and not promoted |
+| **T4** | the gate moves no answer | with `typed_ladder.ON` on and off the seven answers and expected values are identical |
+| **C1** | the controls outside the slice return no chain | the six rate-1/7 controls keep an answered substrate plan and `plan_chain` and `plan_check` return `None` |
+| **C2** | two said facts walk the census once | probability right and wrong at rate 1/6 in one two-step program compute both steps, carry nothing, call the census once and are admitted |
+| **P1** | the program budget holds | every declared program is at most 200,000 machine steps and each count is recorded |
+| **R1** | the reach refusal is source-grounded | the five declared why wordings each return `ok False`, `answer` and `error` beginning `no register source explains the question`, `named_refusal True`, `verdict refused`, plan frame `source-refusal`, and a message naming the 4 declared source tables, 184 rows, the four table names and each content word |
+| **R2** | the frame moves no grounded answer | the two grounded why controls get no `source-refusal` plan; the answered control reads `79`; the reach probe reads 33 of 34 correct, 0 wrong, 1 refused canonical and paraphrased with 34 of 34 paraphrase stable; `nl-unknown` is read by the typed planner with plan `source-refusal` and faculty `""` on both sides; by reader canonical typed planner 23 correct, 0 wrong, 1 refused and the grammar key is gone; by frame `source-refusal` 1; plans named 24 canonical and 25 paraphrased; the grammar-alone probe reads 2 of 34, 0 wrong, 31 refused |
+| **R3** | the refusal names a declared cause | the refusal text contains `no register`, a word of `CAUSE_WORDS["no-register"]`, so the held-out `p-nl-unknown-*` cause stays matched |
+| **E1** | exactness, records and holds | changed modules have 0 float sites and 0 float divisions; the focused tests pass; the manifest is synced and checks; `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check ran; no label, calibration gate G1-G3 or iron catch test (`55.84` against `55.845`, D-021) changed; `source_material/` bytes unchanged; no Lean verification is claimed |
+
+No new GLM-BAT program was written or run before this declaration. No held
+check is released or run: no corpus check, cache census, pinned take or
+sign-off gate.
+
+*Last altered 23 December 2026 (Phase 480).*
