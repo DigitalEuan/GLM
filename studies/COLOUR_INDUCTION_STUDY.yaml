@@ -200,6 +200,9 @@ sections:
 - anchor: 20-rule-induction-what-the-7-still-refused-candidate-unread-synthetic-queries-need-phase-497
   heading: '20. Rule induction: what the 7 still-refused candidate-unread synthetic queries need (Phase
     497)'
+- anchor: 21-rule-induction-a-structured-local-rule-class-with-few-parameters-measured-and-not-shipped-phase-498
+  heading: '21. Rule induction: a structured local-rule class with few parameters, measured and not shipped
+    (Phase 498)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed

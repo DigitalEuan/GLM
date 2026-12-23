@@ -14,6 +14,8 @@
 
 ---
 
+*Pre-registration 23 December 2026 (Phase 498: §21 takes the first open option named at the end of §18.1 and repeated in §20 — a structured local-rule class with only a few parameters — and defines the candidate family `local_rule_small` (held as `CANDIDATE_SMALL`) with four small rule shapes over the eight neighbours, measures it on the seen 50 stored ARC tasks and the 1,800 synthetic queries, keeps it out of the shipped vocabulary under a declared decision rule, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 497 measured: §20 records the measured figures, marks H1–H5 and E1 all 6 met; the 7 still-refused candidate-unread synthetic queries of §19 are `complete_h` 2/3 and 4/2, `recolour_by_size` 2/14 and `enclosed_fill` 2/4, 2/17, 2/21 and 3/27; 3 are answered right by more local probes alone (6, 4 and 4 asks), 1 by 1 local ask that refutes the candidate and 1 shipped ask, and 3 by 4, 4 and 2 local asks and then 5 separating asks from the declared pools each; all 7 of 7 are answered right, 0 wrong, in 41 asks (25 local, 1 shipped, 15 separating); the candidate stays not shipped and the shipped tallies stay as Phase 496: stored ARC 10 right, 0 wrong, 40 refused, in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350, outside 0 right, 0 wrong, 450 refused of 450, invariant skipped 641,709 with 0 verdicts changed, report 11 of 12 marks with only L missed).*
 
 *Pre-registration 23 December 2026 (Phase 497: §20 takes the 7 still-refused candidate-unread synthetic queries of §19, works out what each one needs — more local probes, the shipped ask after a refuted candidate, or separating asks from the declared pools — by measurement only, ships nothing new, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
@@ -1966,6 +1968,126 @@ report is fresh with digest
 0 wrong, 40 refused; the stored Phase 486 `colour_route` and Phase 487
 `colour_conversation_full` reports are not retaken and stay as the records
 of their rounds.
+
+## 21. Rule induction: a structured local-rule class with few parameters, measured and not shipped (Phase 498)
+
+*Added 23 December 2026 (Phase 498). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the first open option named at the end of
+§18.1 and repeated in §20: "a local rule class with only a few parameters (as
+symmetry, gravity and count already are)". The Phase 495 lookup table
+(`local_rule_3x3`) was too specific to read (unread labels) and too general
+to be tested; the structured class here has few parameters, so it should read
+a query without unread labels more often, at the risk of generalising to a
+wrong rule that still fits. No fresh held-out ARC set is in the tree. The 50
+stored tasks, `source_material/done/arc_agi_17/data/training` (byte-identical
+to the supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases
+312 and 480–497. So every figure here is a **development measurement on seen
+tasks**, not a held-out result, and no held-out claim is made.
+
+**What the round tests.** The round builds one exact candidate fitted family
+`local_rule_small` (held as `CANDIDATE_SMALL`), a structured local-rule class
+with at most three parameters per rule, measures it as a window on how far
+such a rule can go under the gate, and follows a decision rule fixed now: it
+joins the shipped vocabulary only if it answers at least one stored ARC task
+right, gives 0 wrong answers and loses no answered query on the 1,800
+synthetic queries; otherwise it stays out of the shipped vocabulary and the
+round records the measurement.
+
+**What is changed.** In `reasoning/colour_induction.py`,
+`reasoning/colour_induction_study.py` and the records, and nothing else:
+
+1. one exact fitted **structured local-rule candidate** is defined in
+   `reasoning/colour_induction.py` as `CANDIDATE_SMALL`, a fitted family
+   named `local_rule_small` with `shape_keep=True`:
+   * It requires every demonstration input and output to have the same
+     shape. Every non-background input cell must keep its colour (otherwise
+     the family does not fit).
+   * A **structured rule** is one of four shapes over the eight neighbour
+     offsets `(-1,-1), (-1,0), (-1,1), (0,-1), (0,1), (1,-1), (1,0), (1,1)`
+     and colours 1..9, with a cell outside the grid read as the background:
+     * `copy`: a background cell takes the colour of its neighbour at the
+       offset (1 parameter: the offset) — 8 rules;
+     * `shadow`: a background cell becomes colour `c` when its neighbour at
+       the offset is non-background, else stays background (2 parameters:
+       offset, `c`) — 72 rules;
+     * `trigger`: a background cell becomes colour `c` when its neighbour at
+       the offset has colour `a`, else stays background (3 parameters:
+       offset, `a`, `c`, with `a != c`) — 576 rules;
+     * `count`: a background cell becomes colour `c` when at least `k` of
+       its eight neighbours are non-background, else stays background
+       (2 parameters: `k` in 1..8, `c`) — 72 rules.
+     The class holds 728 rules in the fixed order `copy`, `shadow`,
+     `trigger`, `count`. Non-background cells stay as they are.
+   * The family fits when at least one rule is consistent with every
+     demonstration: its fitted parameter is the tuple of all consistent rules
+     in that fixed order, and `None` when none is consistent or a shape or
+     non-background cell breaks. On a query each background cell is predicted
+     by every consistent rule; when all rules agree the cell takes that
+     colour, and when they disagree the cell is **unread** with the label
+     `local rule at r,c` (row order) and the whole output is `None`. It is
+     tested by leave-one-out like the other fitted families of `FITTED`.
+2. `colour_induction_study.local_rule_small()` measures the candidate on the
+   seen 50 stored ARC tasks and the 1,800 synthetic queries, and `compute()`
+   records it in the stored report under `local_rule_small`:
+   * `arc` holds the 50 stored tasks with the candidate added to the fitted
+     list: the tasks it fits, the right, wrong and refused counts and the
+     right and wrong task names;
+   * `own` holds the class's own fits on the 1,800 synthetic queries: `fits`,
+     its own query grade `right`, `wrong` or `unread` (consistent rules
+     disagree), and a per-query list `{family, demos, query, seed, rules,
+     grade}` in loop order;
+   * `synthetic` holds `synthetic(fitted=FITTED + (CANDIDATE_SMALL,))`:
+     totals inside and outside the vocabulary, by demonstrations, statuses,
+     invariant reading, span rule, first take, eager, first-take wrong names
+     and the chain tier;
+   * the block holds `family`, `shipped: false`, the four rule shapes and
+     the rule counts (8, 72, 576, 72; total 728);
+   * `local_rule_small` is exported in `__all__` and `CANDIDATE_SMALL` in
+     `reasoning/colour_induction.py`'s `__all__`.
+3. `CANDIDATE_SMALL` is **not** added to `FITTED`: `FITTED` stays 9 families,
+   `operators()` 35 operators and `chain_steps()` 11; no task family, no set
+   count, no label and no other fitted family is changed; `IN_VOCAB` stays
+   15 families (1,350 queries) and `OUT_VOCAB` stays 5 families (450 queries).
+
+**Probes (disclosed).** Before this study was written I probed the planned
+family with the declared machinery: the class fits **0** of the 50 stored
+tasks, and with it added to the fitted list the stored tally stays **10
+right, 0 wrong, 40 refused**. On the 1,800 synthetic queries the class fits
+**20** queries; on those queries its own answer is **5 right, 11 wrong, 4
+unread** (the wrong-but-fitting risk is real). With the class added to the
+fitted list: in vocabulary **1,172 right, 0 wrong, 178 refused**; by
+demonstrations 2: 334 of 450, 3: 409 of 450, 4: 429 of 450; outside 450
+queries 0 right, 0 wrong, 450 refused; statuses answered 1,172, unread 26,
+ambiguous 133, untested 105, unsolved 364, undefined 0; span rule prevents 90
+and costs 15; first take gives 2 wrong; eager gives 19 wrong inside and 91
+outside; invariant skipped 642,422 with 0 verdicts changed; chain 544
+queries, 324,038 tried, 0 bounded, 64 states at most, 180 survivors. The 11
+answered in-vocabulary queries the class costs are `complete_h` 2/14, 2/15
+and 3/17 (to ambiguous), `enclosed_fill` 2/0, 3/9, 3/11, 3/20, 3/27 and 4/2
+(to ambiguous), and `enclosed_fill` 2/4 and 2/21 (to unread). On a 5x5 shadow
+control (a background cell becomes 2 when colour 1 is directly above it;
+three identical demonstrations and a shifted query) the class fits two
+consistent rules (`shadow` up at colour 2 and `trigger` up, colour 1 to 2),
+answers the query right, is tested by leave-one-out, refuses one
+demonstration `untested`, and refuses a query with colour 3 above `unread`
+at cell `(1,1)`; a non-background colour change, a shape change and a
+demonstration with no consistent rule give no fit. So the expected outcome is
+that the class is measured and **not shipped**, and the shipped tallies stay
+as Phase 497.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **H1** | the candidate family, the rule shapes and the controls in `reasoning/colour_induction.py` | `CANDIDATE_SMALL.name == "local_rule_small"` with `shape_keep=True` and `CANDIDATE_SMALL` is not in `FITTED`; `FITTED` holds 9 families, `operators()` 35 and `chain_steps()` 11; the class holds 728 rules (8 `copy`, 72 `shadow`, 576 `trigger`, 72 `count`) in the fixed order; `fit` returns the tuple of consistent rules or `None`; `apply` outputs a cell where all consistent rules agree and marks the cell unread (`local rule at r,c`, row order) where they disagree, with output `None`; a 5x5 shadow control (background cell becomes 2 when colour 1 is directly above; three identical demonstrations and a shifted query) is answered right by the class alone and tested by leave-one-out (`tested == ["local_rule_small"]`); one demonstration is refused `untested`; a query with colour 3 above is refused `unread` with one label `local rule at 1,1`; a non-background colour change, a shape change and a demonstration with no consistent rule give no fit; `CANDIDATE_SMALL` is in `__all__`; the focused tests hold (`test_colour_induction.py` 27 tests) |
+| **H2** | the candidate on the 50 stored ARC tasks (seen, development only) | the class fits **0** stored tasks; with the candidate added to the fitted list the stored tally stays **10 right, 0 wrong, 40 refused** with the same right names; `CANDIDATE_SMALL` is not in `FITTED` |
+| **H3** | the candidate on the 1,800 synthetic queries | the class fits **20** of the 1,800 queries and its own query grade is **5 right, 11 wrong, 4 unread**; with the candidate added to the fitted list: in vocabulary 1,350 queries **1,172 right, 0 wrong, 178 refused**; by demonstrations 2: 334 of 450, 3: 409 of 450, 4: 429 of 450; outside 450 queries 0 right, 0 wrong, 450 refused; statuses answered 1,172, unread 26, ambiguous 133, untested 105, unsolved 364, undefined 0; span rule prevents 90 and costs 15; first take gives 2 wrong; eager gives 19 wrong inside and 91 outside; invariant reading skips 642,422 with 0 verdicts changed; chain tier 544 queries, 324,038 tried, 0 bounded, 64 states at most, 180 survivors; 0 wrong answers appear inside or outside the vocabulary |
+| **H4** | the declared decision and the shipped no-regression | under the decision rule the candidate is **not added** to `FITTED` (it answers 0 stored tasks right and would cost 11 answered in-vocabulary queries: 1,183 to 1,172); the shipped figures stay exactly as Phase 497: stored ARC 10 right, 0 wrong, 40 refused; in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350; at three demonstrations 414 of 450 (92.00 %); statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; outside 450 queries 0 right, 0 wrong, 450 refused; binary 200 of 200 through the router and 200 through `tool induce`; span rule 90 prevented and 15 cost; first take 2 wrong; eager 19 wrong inside and 91 outside; invariant skipped 641,709 with 0 verdicts changed; chain 544 queries, 324,038 tried, 0 bounded, 64 states at most, 180 survivors; live ask loop 137 right, 0 wrong, 151 asks; live Phase 487 conversation 1,320 right, 0 wrong, 30 refused; report 11 of 12 marks with only L missed; the `local_rule_ask` and `local_rule_ask_needs` blocks of §19 and §20 are unchanged |
+| **H5** | the stored report, test, records and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh, with a `local_rule_small` block carrying the figures above; §3 and §10–§20 stay as written; the ARC G6 tally stays 10 right, 0 wrong, 40 refused and `colour_conversation.py`'s `EXPECTED_PHASE_481` and the test pins need no restatement; `test_colour_induction.py` gains one test (27 tests); vocabulary counts, tests and docs carry dated notes |
+| **E1** | the hold-still checks | 0 float sites and 0 certain float divisions in the changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
 
 ## In one paragraph
 
