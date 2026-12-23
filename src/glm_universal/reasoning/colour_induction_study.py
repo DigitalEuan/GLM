@@ -5,6 +5,11 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 491: the fresh out-of-vocabulary
+family ``recolour_by_exact_size`` joins ``OUT_VOCAB``, following
+``COLOUR_INDUCTION_STUDY.md`` §14; the in-vocabulary set is 13 families
+(1,170 queries) and the out-of-vocabulary set is 5 families (450 queries)).*
+
 *Last altered 23 December 2026 (Phase 490: ``count_bar`` moves from
 ``OUT_VOCAB`` to ``IN_VOCAB`` and the fresh out-of-vocabulary family
 ``diagonal_line`` replaces it, following ``COLOUR_INDUCTION_STUDY.md`` §13;
@@ -29,15 +34,16 @@ the original's.*
 What is measured
 ----------------
 Thirteen in-vocabulary task families on colour grids, thirty queries each at
-two, three and four demonstrations (1,170 queries), and four families
-outside the vocabulary (360 queries), drawn by a fixed integer recurrence
+two, three and four demonstrations (1,170 queries), and five families
+outside the vocabulary (450 queries), drawn by a fixed integer recurrence
 (:class:`pipeline_kit.Stream`): ``flip_h``, ``gravity_down``, ``crop``,
 ``scale2``, ``tile2x2``, ``mirror_h``, ``complete_h`` (symmetry
 completion), ``flip_v_then_scale2`` (two steps), ``colour_map``,
 ``recolour_by_size``, ``enclosed_fill``, ``half_logic``, ``count_bar``;
 outside: ``translate_right``, ``extend_right``, ``hollow``,
-``diagonal_line``.  (Phase 490 moved ``count_bar`` in and added
-``diagonal_line`` outside; the reconstruction had twelve inside and
+``diagonal_line``, ``recolour_by_exact_size``.  (Phase 490 moved ``count_bar``
+in and added ``diagonal_line`` outside; Phase 491 added
+``recolour_by_exact_size`` outside; the reconstruction had twelve inside and
 ``count_bar`` outside.)  Solvers:
 **shipped** (the gate with the invariant reading, the span rule and the
 unread rule); **no span rule** (a fitted family counts as tested by its fit);
@@ -117,7 +123,7 @@ IN_VOCAB: Tuple[str, ...] = (
     "complete_h", "flip_v_then_scale2", "colour_map", "recolour_by_size",
     "enclosed_fill", "half_logic", "count_bar")
 OUT_VOCAB: Tuple[str, ...] = ("translate_right", "extend_right", "hollow",
-                              "diagonal_line")
+                              "diagonal_line", "recolour_by_exact_size")
 
 TOOL_COLOUR = ("tool induce 120/300 -> 340/500 ; 210/003 -> 430/005 ? "
                "210/030")
@@ -265,7 +271,8 @@ def _filled_rects(s: pk.Stream, colour: int) -> Grid:
 Rule = Callable[[Grid], Grid]
 
 
-def _make(name: str, s: pk.Stream) -> Tuple[Callable[[pk.Stream], Grid], Rule]:
+def _make(name: str, s: pk.Stream, demos: int = 2
+          ) -> Tuple[Callable[[pk.Stream], Grid], Rule]:
     """The input sampler and the true rule of one task of a family (the rule's
     parameters drawn once per task)."""
     bg = 0
@@ -401,6 +408,33 @@ def _make(name: str, s: pk.Stream) -> Tuple[Callable[[pk.Stream], Grid], Rule]:
             g[t.below(h)][t.below(w)] = colour
             return _freeze(g)
         return sample, diagonal
+    if name == "recolour_by_exact_size":
+        sizes = {4: 1, 5: 2, 6: 3, 7: 4}
+        state = {"grid": 0}
+
+        def exact(g: Grid) -> Grid:
+            h, w = len(g), len(g[0])
+            out = _blank(h, w)
+            for col, cells in ci.components(g, bg):
+                value = sizes.get(len(cells), col)
+                for r, c in cells:
+                    out[r][c] = value
+            return _freeze(out)
+
+        def exact_sample(t: pk.Stream) -> Grid:
+            k = state["grid"]
+            state["grid"] = k + 1
+            g = _blank(7, 7)
+            if k < demos:
+                a, b, na, nb = 2 * k + 1, 2 * k + 2, 4, 6
+            else:
+                a, b, na, nb = 1, 2, 5, 7
+            for c in range(na):
+                g[0][c] = a
+            for c in range(nb):
+                g[6][c] = b
+            return _freeze(g)
+        return exact_sample, exact
     raise KeyError(name)
 
 
@@ -408,7 +442,7 @@ def task_with_rule(name: str, seed: int, demos: int):
     """``(pairs, (query, truth), rule)`` for one task (Phase 482: the true
     rule is returned too, so an ask loop can use it as the oracle)."""
     s = pk.Stream(seed * 7919 + sum(ord(c) for c in name) + 178)
-    sample, rule = _make(name, s)
+    sample, rule = _make(name, s, demos)
     xs: List[Grid] = []
     tries = 0
     while len(xs) < demos + 1 and tries < 200:

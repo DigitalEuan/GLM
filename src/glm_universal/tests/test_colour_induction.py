@@ -3,6 +3,13 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 491: one test added for the fresh
+ out-of-vocabulary family `recolour_by_exact_size` of
+ `COLOUR_INDUCTION_STUDY.md` §14 -- the rule recolours objects by exact cell
+ count, the shipped gate refuses every query as untested, and the solver
+ without the span rule answers wrong; the out-of-vocabulary set is now 5
+ families).*
+
 *Last altered 23 December 2026 (Phase 490: one test added for the moved
  `count_bar` in-vocabulary family and the fresh out-of-vocabulary
  `diagonal_line` family of `COLOUR_INDUCTION_STUDY.md` §13).*
@@ -248,7 +255,7 @@ def test_count_bar_inside_and_diagonal_line_outside():
     assert "count_bar" in cis.IN_VOCAB and "count_bar" not in cis.OUT_VOCAB
     assert "diagonal_line" in cis.OUT_VOCAB
     assert "diagonal_line" not in cis.IN_VOCAB
-    assert len(cis.IN_VOCAB) == 13 and len(cis.OUT_VOCAB) == 4
+    assert len(cis.IN_VOCAB) == 13 and len(cis.OUT_VOCAB) == 5
     pairs, (query, truth) = cis.task("diagonal_line", 7, 2)
     for x, y in pairs + [(query, truth)]:
         assert (len(y), len(y[0])) == (len(x), len(x[0]))
@@ -260,6 +267,35 @@ def test_count_bar_inside_and_diagonal_line_outside():
                 assert y[r][c] == (colour if r == c else 0)
     r = ci.solve(pairs, query)
     assert r["status"] != "answered" and r["answer"] is None
+
+
+def test_recolour_by_exact_size_exercises_the_span_rule():
+    # the family is outside the vocabulary and the set is 13 and 5 families
+    assert "recolour_by_exact_size" in cis.OUT_VOCAB
+    assert "recolour_by_exact_size" not in cis.IN_VOCAB
+    assert len(cis.OUT_VOCAB) == 5
+    # the declared rule: objects recoloured by exact cell count
+    pairs, (query, truth) = cis.task("recolour_by_exact_size", 2000, 2)
+    sizes = {4: 1, 5: 2, 6: 3, 7: 4}
+    for x, y in pairs + [(query, truth)]:
+        assert (len(y), len(y[0])) == (len(x), len(x[0]))
+        for colour, cells in ci.components(x, 0):
+            want = sizes.get(len(cells), colour)
+            assert all(y[r][c] == want for r, c in cells)
+    # shipped refuses as untested; without the span rule the same query is
+    # answered wrong; the reading without the invariant matches the shipped one
+    for d in cis.DEMOS:
+        for q in range(2):
+            pairs, (qx, qy) = cis.task("recolour_by_exact_size",
+                                       q + 1000 * d, d)
+            r = ci.read_task(pairs, qx)
+            sh = ci.verdict(r)
+            assert sh["status"] == "untested" and sh["answer"] is None
+            ns = ci.verdict(r, span_rule=False)
+            assert ns["status"] == "answered" and ns["answer"] != qy
+            plain = ci.verdict(ci.read_task(pairs, qx, invariant=False))
+            assert (plain["status"], plain.get("answer")) == \
+                (sh["status"], sh.get("answer"))
 
 
 def test_scale_by_distinct_and_new_arc_answers():

@@ -3,6 +3,12 @@
 
 *Created 23 December 2026 (Phase 487).*
 
+*Last altered 23 December 2026 (Phase 491: the Phase 481 stored-report pin
+moves to the retaken report after the out-of-vocabulary family
+`recolour_by_exact_size` joins the set: in vocabulary 1,170 queries, 1,003
+right, 0 wrong, 167 refused; outside 450 queries, 0 right, 0 wrong, 450
+refused; 11 of 12 marks with only L missed).*
+
 *Last altered 23 December 2026 (Phase 490: the Phase 481 stored-report pin
 moves to the retaken report after `count_bar` moved in vocabulary and
 `diagonal_line` replaced it outside: in vocabulary 1,170 queries, 1,003
@@ -192,13 +198,12 @@ def test_phases_481_to_486_unchanged():
     assert r["synthetic"]["totals"]["shipped"]["in"] == {
         "queries": 1170, "right": 1003, "wrong": 0, "refused": 167}
     assert r["synthetic"]["totals"]["shipped"]["out"] == {
-        "queries": 360, "right": 0, "wrong": 0, "refused": 360}
+        "queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
                                  "7953d61e", "a85d4709", "ae58858e",
                                  "b91ae062", "d631b094"]
-    assert r["met"] == 10 and r["taken"] == 12
-    assert sorted(k for k, v in r["marks"].items() if not v) == \
-        ["C4", "L"]
+    assert r["met"] == 11 and r["taken"] == 12
+    assert sorted(k for k, v in r["marks"].items() if not v) == ["L"]
 
 
 def test_live_measurement_with_count_bar_in_vocabulary():
@@ -229,11 +234,11 @@ def test_live_measurement_with_count_bar_in_vocabulary():
     assert live["phase_481"]["in"] == {
         "queries": 1170, "right": 1003, "wrong": 0, "refused": 167}
     assert live["phase_481"]["out"] == {
-        "queries": 360, "right": 0, "wrong": 0, "refused": 360}
+        "queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert live["phase_481"]["arc_right"] == [
         "00dbd492", "1e0a9b12", "45737921", "7953d61e",
         "a85d4709", "ae58858e", "b91ae062", "d631b094"]
-    assert live["phase_481"]["met"] == 10
+    assert live["phase_481"]["met"] == 11
     assert live["marks"]["M7"] and live["marks"]["M8"]
     assert live["conversation"]["right"] == 137
     assert live["conversation"]["wrong"] == 0

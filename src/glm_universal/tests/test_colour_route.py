@@ -3,6 +3,12 @@
 
 *Created 23 December 2026 (Phase 486).*
 
+*Last altered 23 December 2026 (Phase 491: the Phase 481 stored-report pin
+moves to the retaken report after the out-of-vocabulary family
+`recolour_by_exact_size` joins the set: in vocabulary 1,170 queries, 1,003
+right, 0 wrong, 167 refused; outside 450 queries, 0 right, 0 wrong, 450
+refused; 11 of 12 marks with only L missed).*
+
 *Last altered 23 December 2026 (Phase 490: the Phase 481 stored-report pin
 moves to the retaken report after `count_bar` moved in vocabulary and
 `diagonal_line` replaced it outside: in vocabulary 1,170 queries, 1,003
@@ -169,7 +175,7 @@ def test_phase_481_report_fresh_and_unchanged():
     ins = r["synthetic"]["totals"]["shipped"]["in"]
     outs = r["synthetic"]["totals"]["shipped"]["out"]
     assert ins == {"queries": 1170, "right": 1003, "wrong": 0, "refused": 167}
-    assert outs == {"queries": 360, "right": 0, "wrong": 0, "refused": 360}
+    assert outs == {"queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
                                  "7953d61e", "a85d4709", "ae58858e",
                                  "b91ae062", "d631b094"]
@@ -177,9 +183,8 @@ def test_phase_481_report_fresh_and_unchanged():
     b = r["binary"]
     assert (b["same_router"], b["same_tool"], b["routed_to_colour"]) == \
         (200, 200, 0)
-    assert r["met"] == 10 and r["taken"] == 12
-    assert sorted(k for k, v in r["marks"].items() if not v) == \
-        ["C4", "L"]
+    assert r["met"] == 11 and r["taken"] == 12
+    assert sorted(k for k, v in r["marks"].items() if not v) == ["L"]
 
 
 def test_phases_482_to_485_reports_unchanged():

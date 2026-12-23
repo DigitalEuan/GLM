@@ -4,9 +4,9 @@
 
 **Question.** Can the agreement gate of `tool induce` be carried from 0/1 grids to colour grids whose shape may change — and onto the 50 stored ARC tasks — without a wrong answer (part A), and can `tool frame` be widened to states `(E, px, py)` in 1+2 dimensions, reading the Thomas–Wigner rotation exactly (part B)?
 
-**Verdict.** Partly. On colour grids the gate gives 0 wrong answers in its vocabulary but falls short of the declared coverage, and on the stored ARC tasks it answers only the 2 the vision stack solves, with 0 wrong — the vocabulary binds, not the gate; `tool frame` in 1+2 dimensions gives 0 wrong answers inside and outside its families and reads all 60 Thomas–Wigner queries with their exact Wigner rotation. A Phase 481 development measurement on the seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three exact families: 5 of 50 right, 0 wrong, 45 refused, and the retaken report holds 9 of 12 marks (R2 and R3 now met; C3, C4 and L missed). A Phase 488 development measurement on the same seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three further exact families: 8 of 50 right, 0 wrong, 42 refused, and the retaken report still holds 9 of 12 marks (C3, C4 and L missed; the 200 binary tasks and synthetic figures are unchanged). A Phase 489 development measurement on the same seen 50 stored ARC tasks (no held-out claim) adds one exact operator, `bar_of_objects`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; outside the vocabulary 65 right, 0 wrong, 295 refused of 360; and the retaken report holds 10 of 12 marks (C3 now met; C4 and L missed; the 200 binary tasks and in-vocabulary figures are unchanged). A Phase 490 development measurement on the same seen 50 stored ARC tasks (no held-out claim) moves `count_bar` into the in-vocabulary set and adds the fresh out-of-vocabulary family `diagonal_line`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,003 right, 0 wrong, 167 refused of 1,170; outside the vocabulary 0 right, 0 wrong, 360 refused of 360; and the retaken report holds 10 of 12 marks (C3 now tests a rule outside the vocabulary; C4 and L missed; the 200 binary tasks are unchanged).
+**Verdict.** Partly. On colour grids the gate gives 0 wrong answers in its vocabulary but falls short of the declared coverage, and on the stored ARC tasks it answers only the 2 the vision stack solves, with 0 wrong — the vocabulary binds, not the gate; `tool frame` in 1+2 dimensions gives 0 wrong answers inside and outside its families and reads all 60 Thomas–Wigner queries with their exact Wigner rotation. A Phase 481 development measurement on the seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three exact families: 5 of 50 right, 0 wrong, 45 refused, and the retaken report holds 9 of 12 marks (R2 and R3 now met; C3, C4 and L missed). A Phase 488 development measurement on the same seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three further exact families: 8 of 50 right, 0 wrong, 42 refused, and the retaken report still holds 9 of 12 marks (C3, C4 and L missed; the 200 binary tasks and synthetic figures are unchanged). A Phase 489 development measurement on the same seen 50 stored ARC tasks (no held-out claim) adds one exact operator, `bar_of_objects`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; outside the vocabulary 65 right, 0 wrong, 295 refused of 360; and the retaken report holds 10 of 12 marks (C3 now met; C4 and L missed; the 200 binary tasks and in-vocabulary figures are unchanged). A Phase 490 development measurement on the same seen 50 stored ARC tasks (no held-out claim) moves `count_bar` into the in-vocabulary set and adds the fresh out-of-vocabulary family `diagonal_line`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,003 right, 0 wrong, 167 refused of 1,170; outside the vocabulary 0 right, 0 wrong, 360 refused of 360; and the retaken report holds 10 of 12 marks (C3 now tests a rule outside the vocabulary; C4 and L missed; the 200 binary tasks are unchanged). A Phase 491 development measurement on the same seen 50 stored ARC tasks (no held-out claim) adds the fresh out-of-vocabulary span-rule family `recolour_by_exact_size`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,003 right, 0 wrong, 167 refused of 1,170; outside the vocabulary 0 right, 0 wrong, 450 refused of 450; the span rule prevents 90 wrong answers at a cost of 15, so C4 is now met; and the retaken report holds 11 of 12 marks (only L missed; the 200 binary tasks are unchanged).
 
-**Deciding figure.** Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wrong, 397 refused of 1,080 in-vocabulary queries; 302 of 360 at three demonstrations; ARC 2 of 50 right, 0 wrong. Phase 481 development measurement (seen tasks): 5 of 50 right, 0 wrong, 45 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 9 of 12 marks. Phase 488 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 28 right, 10 wrong, 322 refused of 360 outside; binary 200 of 200; 9 of 12 marks. Phase 489 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 65 right, 0 wrong, 295 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Phase 490 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,003 right, 0 wrong, 167 refused of 1,170 in vocabulary; 0 right, 0 wrong, 360 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.
+**Deciding figure.** Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wrong, 397 refused of 1,080 in-vocabulary queries; 302 of 360 at three demonstrations; ARC 2 of 50 right, 0 wrong. Phase 481 development measurement (seen tasks): 5 of 50 right, 0 wrong, 45 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 9 of 12 marks. Phase 488 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 28 right, 10 wrong, 322 refused of 360 outside; binary 200 of 200; 9 of 12 marks. Phase 489 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 65 right, 0 wrong, 295 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Phase 490 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,003 right, 0 wrong, 167 refused of 1,170 in vocabulary; 0 right, 0 wrong, 360 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Phase 491 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,003 right, 0 wrong, 167 refused of 1,170 in vocabulary; 0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200; 11 of 12 marks (only L missed); the span rule prevents 90 wrong answers at a cost of 15. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.
 
 **Recomputed by.** (hand-written argument; nothing to recompute)
 
@@ -15,6 +15,8 @@
 ---
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
+
+*Last altered 23 December 2026 (Phase 491 measured: §14 records the measured figures, marks Z1–Z5 and E1 all met, and the evidence that the 50 stored tasks are seen, not held out; the fresh out-of-vocabulary span-rule family `recolour_by_exact_size` makes C4 met with the span rule preventing 90 wrong answers, and the report holds 11 of 12 marks with only L missed).*
 
 *Last altered 23 December 2026 (Phase 491 pre-registration: §14 adds the fresh out-of-vocabulary family `recolour_by_exact_size`, a span-rule family whose demonstrations four fitted families fit but whose leave-one-out test fails, so the shipped gate refuses and the solver without the span rule answers wrong; marks Z1–Z5 and E1 fixed before any code edit or wider solver run).*
 
@@ -871,6 +873,60 @@ both; and the report holds 11 of 12 marks (C4 now met; only L missed).
 existing family, generator or rule; it does not retake the stored Phase 486
 `colour_route` report; it does not change `is_colour_task`, the ask choice,
 the conversation, the binary pipeline kit or `source_material/`.
+
+### 14.1 Measured (23 December 2026, after the code edit and the retake)
+
+| mark | measured | outcome |
+|---|---|---|
+| **Z1** | `recolour_by_exact_size` is in `OUT_VOCAB` and not in `IN_VOCAB`; `IN_VOCAB` holds 13 families (1,170 queries) and `OUT_VOCAB` holds 5 families (450 queries); the generator is exact and deterministic at two, three and four demonstrations; the rule recolours objects by exact cell count (4→1, 5→2, 6→3, 7→4), keeps the shape and leaves background 0 unchanged | met |
+| **Z2** | on the 90 `recolour_by_exact_size` queries the shipped gate gives 0 right, 0 wrong, 90 refused (every refusal `untested`); the no-span solver gives 90 wrong answers; first take gives 0 right, 0 wrong, 90 refused; eager gives 90 wrong; the reading without the invariant gives the same verdict and answer on every query; C4 is true with 90 wrong answers prevented and cost 15 | met |
+| **Z3** | outside the vocabulary 0 right, 0 wrong, 450 refused of 450 (`translate_right`, `extend_right`, `hollow`, `diagonal_line` and `recolour_by_exact_size` each 0 right, 0 wrong, 90 refused), so C3 stays true; no span rule outside 90 wrong; the report holds 11 of 12 marks with only L missed (C1, C2, C3, C4, C5, C6, R1, R2, R3, B and T true) | met |
+| **Z4** | in vocabulary 1,170 queries: 1,003 right, 0 wrong, 167 refused; at three demonstrations 354 of 390 (90.77 %); the 50 stored ARC tasks 8 right, 0 wrong, 42 refused with the same 8 right tasks; binary 200 of 200 through the router and 200 through `tool induce`; `tool induce` gives `430/050` by the colour solver and `tool arc 1e0a9b12` is right; invariant reading skipped 627,650 hypotheses over 1,620 queries with 0 verdicts changed; first take gives 2 wrong (both in-vocabulary `recolour_by_size`); eager gives 19 wrong inside and 91 outside; statuses answered 1,003, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; the live ask loop and the live Phase 487 conversation over the 1,170 in-vocabulary queries stay 137 right, 0 wrong, 151 asks and 1,140 right, 0 wrong, 30 refused | met |
+| **Z5** | report retaken by its own writer and fresh (`source_digest 2196f4de1e5be7bf0954b3d5b6a7b16fee64d2e3c4aee926965a4235890ce679`); §3 and §10–§13 stay as written; tests and docs dated; G6 stays 8 right, 0 wrong, 42 refused; `colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in `test_colour_route.py` and `test_colour_conversation_full.py` are restated to the retaken report | met |
+| **E1** | 0 float sites and 0 certain float divisions in the changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim | met |
+
+**6 of 6 marks met: Z1–Z5 and E1.** The Phase 491 round adds the fresh
+out-of-vocabulary family `recolour_by_exact_size` so the span rule earns its
+keep. On all 90 of its queries the four fitted families `colour_map`,
+`recolour_by_size`, `recolour_by_rank` and `recolour_by_border` fit the
+demonstrations, are fully read on the query and agree on the same wrong
+output, while each fails its leave-one-out test; the shipped gate refuses
+every query as `untested` (0 right, 0 wrong, 90 refused) and the solver
+without the span rule answers all 90 wrong. The unread rule does not refuse
+these queries. The span rule now prevents 90 wrong answers while its cost
+stays 15, so **C4 is met**. The retaken report holds **11 of 12 marks**: B,
+C1, C2, C3, C4, C5, C6, R1, R2, R3 and T are met, and only L is missed.
+
+**The rest of the report.** The out-of-vocabulary set is 5 families and 450
+queries: `translate_right`, `extend_right`, `hollow`, `diagonal_line` and
+`recolour_by_exact_size` each read 0 right, 0 wrong and 90 refused under the
+shipped gate, so C3 stays true. In vocabulary the figures are unchanged:
+1,003 right, 0 wrong and 167 refused of 1,170, with 354 of 390 (90.77 %) at
+three demonstrations, so C1 and C2 stay true. The 50 stored ARC tasks stay 8
+right (`00dbd492`, `1e0a9b12`, `45737921`, `7953d61e`, `a85d4709`,
+`ae58858e`, `b91ae062`, `d631b094`), 0 wrong and 42 refused; the invariant
+reading skipped 627,650 hypotheses over 1,620 queries with 0 verdicts changed;
+the first take gives 2 wrong (both in-vocabulary `recolour_by_size`); the
+eager control gives 19 wrong in vocabulary and 91 wrong outside; statuses are
+answered 1,003, unread 24, ambiguous 124, untested 105, unsolved 364 and
+undefined 0; the binary tasks are unchanged at 200 of 200 through the router
+and 200 through `tool induce`; `tool induce` gives `430/050` by the colour
+solver and `tool arc 1e0a9b12` is right; the Lean file is missing (L missed).
+Focused tests pass **94**: 62 across `test_colour_induction.py` (19),
+`test_arc_agi.py` (6), `test_colour_conversation.py` (11),
+`test_colour_conversation_full.py` (8), `test_colour_route.py` (10) and
+`test_wiring_round.py` (8), and 32 across the three ask files.
+
+**Records.** The Phase 178 record in §3 and the Phase 481 and 488–490 records
+in §10–§13 stay as written; §14 supersedes their counts on the synthetic sets.
+`ARC_AGI_STUDY.md` G6 stays 8 right, 0 wrong, 42 refused. The live ask loop
+and the live Phase 487 conversation over the 1,170 in-vocabulary queries stay
+137 right, 0 wrong, 151 asks and 1,140 right, 0 wrong, 30 refused; the stored
+Phase 487 report stays the record of 1,080 queries. The stored Phase 486
+`colour_route` report is not retaken and stays the record of its round.
+`colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in
+`test_colour_route.py` and `test_colour_conversation_full.py` are restated,
+dated. No held check ran.
 
 ## In one paragraph
 
