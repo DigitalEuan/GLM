@@ -4,6 +4,11 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 489: one exact operator added to the
+vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §12 -- ``bar_of_objects`` counts
+4-connected non-background objects instead of cells, so the 10 wrong
+``count_bar`` out-of-vocabulary answers become refusals).*
+
 *Last altered 23 December 2026 (Phase 488: three exact families added to
 the vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §11 -- the parameter-free
 operators ``tile_turn`` and ``swap_in_objects`` and the fitted family
@@ -67,7 +72,9 @@ towards each side; the crop to the box of the non-background cells; scaling
 by 2 and 3 and by the number of distinct non-background colours
 (``scale_by_distinct``); the single-colour bar of the non-background count
 (``bar_of_cells``: one row of the one non-background colour, as long as the
-count of non-background cells); swapping the two colours inside each
+count of non-background cells; ``bar_of_objects``: one row of the one
+non-background colour, as long as the count of 4-connected non-background
+objects); swapping the two colours inside an
 connected two-colour object (``swap_in_objects``); tiling ``1x2``, ``2x1``,
 ``2x2`` and the four quarter turns (``tile_turn``: rows
 ``g | rotate270(g)`` and ``rotate180(g) | rotate90(g)`` on a square grid);
@@ -340,6 +347,16 @@ def bar_of_cells(g: Grid, bg: int) -> Optional[Grid]:
     return ((cells[0],) * len(cells),)
 
 
+def bar_of_objects(g: Grid, bg: int) -> Optional[Grid]:
+    """One row of the one non-background colour, as long as the count of
+    4-connected non-background objects; ``None`` when there are none or more
+    than one non-background colour."""
+    cells = [v for row in g for v in row if v != bg]
+    if not cells or len(set(cells)) != 1:
+        return None
+    return ((cells[0],) * len(components(g, bg)),)
+
+
 def tile_turn(g: Grid, bg: int) -> Optional[Grid]:
     """On a square grid, the 2x2 tiling of its four quarter turns: rows
     ``g | rotate270(g)`` above ``rotate180(g) | rotate90(g)``; ``None`` on a
@@ -478,6 +495,7 @@ _OPERATORS: Tuple[Operator, ...] = (
     _o("scale_by_distinct", scale_by_distinct),
     # counting bars
     _o("bar_of_cells", bar_of_cells),
+    _o("bar_of_objects", bar_of_objects),
     # swapping colours inside objects
     _o("swap_in_objects", swap_in_objects, False, True),
     # tiling

@@ -3,6 +3,11 @@
 
 *Created 23 December 2026 (Phase 487).*
 
+*Last altered 23 December 2026 (Phase 489: the Phase 481 stored-report pin
+moves to 65 right, 0 wrong, 295 refused outside and 10 of 12 marks with C4 and
+L missed, after `bar_of_objects` of `COLOUR_INDUCTION_STUDY.md` §12; the
+stored Phase 487 report stays unchanged as that round's record).*
+
 *Last altered 23 December 2026 (Phase 488: the Phase 481 stored-report pin
 moves to the eight ARC right tasks of the retaken report after the three new
 colour-induction families of `COLOUR_INDUCTION_STUDY.md` §11; the live check
@@ -181,13 +186,13 @@ def test_phases_481_to_486_unchanged():
     assert r["synthetic"]["totals"]["shipped"]["in"] == {
         "queries": 1080, "right": 938, "wrong": 0, "refused": 142}
     assert r["synthetic"]["totals"]["shipped"]["out"] == {
-        "queries": 360, "right": 28, "wrong": 10, "refused": 322}
+        "queries": 360, "right": 65, "wrong": 0, "refused": 295}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
                                  "7953d61e", "a85d4709", "ae58858e",
                                  "b91ae062", "d631b094"]
-    assert r["met"] == 9 and r["taken"] == 12
+    assert r["met"] == 10 and r["taken"] == 12
     assert sorted(k for k, v in r["marks"].items() if not v) == \
-        ["C3", "C4", "L"]
+        ["C4", "L"]
 
 
 def test_live_measurement_matches_the_stored_report():

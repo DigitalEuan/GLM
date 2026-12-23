@@ -3,6 +3,11 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 489: one test added for
+ `bar_of_objects` in `COLOUR_INDUCTION_STUDY.md` §12 -- it counts 4-connected
+ objects, refuses empty and two-colour grids, keeps `bar_of_cells` on adjacent
+ cells, and turns the ambiguous count query into a refusal).*
+
 *Last altered 23 December 2026 (Phase 488: three tests added for the widened
  vocabulary of `COLOUR_INDUCTION_STUDY.md` §11 -- `tile_turn` with its
  non-square refusal and its stored task, `swap_in_objects` with its one-colour
@@ -212,6 +217,27 @@ def test_bar_of_cells_answers_one_colour_and_refuses_two():
              for p in task["train"]]
     r = ci.solve(pairs, ci._g(task["test"][0]["input"]))
     assert r["status"] == "answered" and "bar_of_cells" in r["survivors"]
+
+
+def test_bar_of_objects_counts_objects_and_keeps_cells():
+    # the operator: one non-background colour gives a bar of its 4-connected
+    # object count; bar_of_cells keeps the cell count
+    assert ci.bar_of_objects(((2, 0, 0), (2, 0, 0)), 0) == ((2,),)
+    assert ci.bar_of_objects(((0, 2, 0), (0, 0, 2)), 0) == ((2, 2),)
+    assert ci.bar_of_cells(((2, 0, 0), (2, 0, 0)), 0) == ((2, 2),)
+    assert ci.bar_of_objects(((0, 0), (0, 0)), 0) is None
+    assert ci.bar_of_objects(((2, 3, 0), (2, 0, 0)), 0) is None
+    # isolated-cell demonstrations do not settle cells against objects on a
+    # query with adjacent cells: it refuses instead of giving a wrong bar
+    pairs = [(((2, 0, 0), (0, 2, 0)), ((2, 2),)),
+             (((0, 2, 0), (2, 0, 0)), ((2, 2),))]
+    r = ci.solve(pairs, ((2, 0, 0), (2, 0, 0)))
+    assert r["status"] == "ambiguous" and r["answer"] is None
+    # adjacent-cell demonstrations settle it on the object count
+    pairs = [(((2, 0, 0), (2, 0, 0)), ((2,),)),
+             (((0, 2, 0), (0, 0, 2)), ((2, 2),))]
+    r = ci.solve(pairs, ((0, 2, 0), (0, 2, 0)))
+    assert r["status"] == "answered" and r["answer"] == ((2,),)
 
 
 def test_scale_by_distinct_and_new_arc_answers():

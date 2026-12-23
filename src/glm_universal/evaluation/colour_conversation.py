@@ -4,6 +4,12 @@ demonstration (Phase 485, ``studies/COLOUR_CONVERSATION_STUDY.md``).
 
 Created 23 December 2026 (Phase 485).
 
+*Last altered 23 December 2026 (Phase 489: ``EXPECTED_PHASE_481`` is restated
+to the retaken Phase 481 report after ``bar_of_objects`` of
+``COLOUR_INDUCTION_STUDY.md`` §12: outside the vocabulary 65 right, 0 wrong,
+295 refused; 10 of 12 marks with C4 and L missed; the in-vocabulary figures,
+ARC list and other constants stay unchanged).*
+
 *Last altered 23 December 2026 (Phase 488: ``EXPECTED_PHASE_481``'s
 ``arc_right`` list is restated to the eight tasks of the retaken Phase 481
 report after the three new colour-induction families of
@@ -60,12 +66,12 @@ TAKEN = "2026-12-23"
 #: The Phase 481 stored-report figures that must stay unchanged (H8).
 EXPECTED_PHASE_481: Dict[str, object] = {
     "in": {"queries": 1080, "right": 938, "wrong": 0, "refused": 142},
-    "out": {"queries": 360, "right": 28, "wrong": 10, "refused": 322},
+    "out": {"queries": 360, "right": 65, "wrong": 0, "refused": 295},
     "arc_right": ["00dbd492", "1e0a9b12", "45737921", "7953d61e",
                   "a85d4709", "ae58858e", "b91ae062", "d631b094"],
-    "met": 9,
+    "met": 10,
     "taken": 12,
-    "missed": ["C3", "C4", "L"],
+    "missed": ["C4", "L"],
 }
 
 #: The Phase 482 stored-report figures that stay as the record of that round.

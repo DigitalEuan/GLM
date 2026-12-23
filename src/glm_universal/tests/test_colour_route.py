@@ -3,6 +3,10 @@
 
 *Created 23 December 2026 (Phase 486).*
 
+*Last altered 23 December 2026 (Phase 489: the Phase 481 stored-report pin
+moves to 65 right, 0 wrong, 295 refused outside, 10 of 12 marks with C4 and L
+missed, after `bar_of_objects` of `COLOUR_INDUCTION_STUDY.md` §12).*
+
 *Last altered 23 December 2026 (Phase 488: the Phase 481 stored-report pin
 moves to the eight ARC right tasks of the retaken report after the three new
 colour-induction families of `COLOUR_INDUCTION_STUDY.md` §11).*
@@ -158,7 +162,7 @@ def test_phase_481_report_fresh_and_unchanged():
     ins = r["synthetic"]["totals"]["shipped"]["in"]
     outs = r["synthetic"]["totals"]["shipped"]["out"]
     assert ins == {"queries": 1080, "right": 938, "wrong": 0, "refused": 142}
-    assert outs == {"queries": 360, "right": 28, "wrong": 10, "refused": 322}
+    assert outs == {"queries": 360, "right": 65, "wrong": 0, "refused": 295}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
                                  "7953d61e", "a85d4709", "ae58858e",
                                  "b91ae062", "d631b094"]
@@ -166,9 +170,9 @@ def test_phase_481_report_fresh_and_unchanged():
     b = r["binary"]
     assert (b["same_router"], b["same_tool"], b["routed_to_colour"]) == \
         (200, 200, 0)
-    assert r["met"] == 9 and r["taken"] == 12
+    assert r["met"] == 10 and r["taken"] == 12
     assert sorted(k for k, v in r["marks"].items() if not v) == \
-        ["C3", "C4", "L"]
+        ["C4", "L"]
 
 
 def test_phases_482_to_485_reports_unchanged():
