@@ -150,6 +150,8 @@ sections:
   heading: '11. Rule induction widened again: three exact families on the stored ARC tasks (Phase 488)'
 - anchor: 12-rule-induction-stop-the-wrong-countbar-answers-outside-the-vocabulary-phase-489
   heading: '12. Rule induction: stop the wrong `count_bar` answers outside the vocabulary (Phase 489)'
+- anchor: 13-rule-induction-move-countbar-in-and-add-a-fresh-out-of-vocabulary-family-phase-490
+  heading: '13. Rule induction: move `count_bar` in and add a fresh out-of-vocabulary family (Phase 490)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed

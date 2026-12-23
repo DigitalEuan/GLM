@@ -16,6 +16,10 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Last altered 23 December 2026 (Phase 490 pre-registration: §13 moves `count_bar` into the in-vocabulary set and adds the fresh out-of-vocabulary family `diagonal_line`, with marks Y1–Y5 and E1 fixed before any code edit or wider solver run).*
+
+*Pre-registration 23 December 2026 (Phase 490: §13 moves `count_bar` into the in-vocabulary set and adds the fresh out-of-vocabulary family `diagonal_line` so C3 still tests a rule outside the vocabulary after `bar_of_objects`, with marks Y1–Y5 and E1 fixed before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 489 measured: §12 records the measured figures, marks X1–X5 and E1 all met, and the evidence that the 50 stored tasks are seen, not held out; C3 is now met, the report holds 10 of 12 marks, and outside the vocabulary reads 65 right, 0 wrong and 295 refused).*
 
 *Last altered 23 December 2026 (Phase 489 pre-registration: §12 declares one exact operator `bar_of_objects` to stop the 10 wrong `count_bar` out-of-vocabulary answers, with marks X1–X5 and E1 fixed before any code edit or wider solver run).*
@@ -681,6 +685,63 @@ needs no restatement. `colour_conversation.py`'s `EXPECTED_PHASE_481` and
 the Phase 481 pins in `test_colour_route.py` and
 `test_colour_conversation_full.py` are restated to the retaken report, dated.
 No held check ran.
+
+## 13. Rule induction: move `count_bar` in and add a fresh out-of-vocabulary family (Phase 490)
+
+*Added 23 December 2026 (Phase 490). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9; §9 above). No fresh held-out ARC set is in the tree. The 50
+stored tasks, `source_material/done/arc_agi_17/data/training` (byte-identical
+to the supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases
+312, 480, 481, 488 and 489. So every figure here is a **development
+measurement on seen tasks**, not a held-out result, and no held-out claim is
+made. This round follows §12: `bar_of_objects` now matches `count_bar`, so
+`count_bar` is no longer a rule outside the vocabulary and C3 needs a fresh
+out-of-vocabulary family to keep testing the gate against one.
+
+**What is changed.** In `reasoning/colour_induction_study.py`, and nothing
+else:
+
+1. `count_bar` moves from `OUT_VOCAB` to `IN_VOCAB`, with the same generator,
+   rule and seeds; the in-vocabulary set becomes 13 families (1,170 queries at
+   two, three and four demonstrations).
+2. a fresh out-of-vocabulary family `diagonal_line` replaces it: its
+   demonstration inputs are grids with a single non-background marker of one
+   colour, and its true rule draws the main diagonal of the same shape in that
+   marker colour; its 90 queries are drawn by the same integer recurrence.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **Y1** | `colour_induction_study.py`: family membership and counts | `count_bar` is in `IN_VOCAB` and not in `OUT_VOCAB`; `diagonal_line` is in `OUT_VOCAB` and not in `IN_VOCAB`; `IN_VOCAB` holds 13 families (1,170 queries) and `OUT_VOCAB` holds 4 families (360 queries); the `count_bar` generator and `diagonal_line` generator are exact and deterministic |
+| **Y2** | the fresh family `diagonal_line` on its direct control and its 90 queries | the rule gives a same-shape grid with the main diagonal in the marker colour and no other non-background cell; all 90 queries at two, three and four demonstrations are refused by the shipped gate with 0 right and 0 wrong |
+| **Y3** | the in-vocabulary set after the move (1,170 queries) | `count_bar` reads 65 right, 0 wrong and 25 refused of 90 (all 25 ambiguous); in vocabulary 1,003 right, 0 wrong and 167 refused of 1,170; at three demonstrations 354 of 390 (90.77 %), so C1 and C2 stay true |
+| **Y4** | the out-of-vocabulary set after the replacement (360 queries) and the retaken report marks | outside the vocabulary 0 right, 0 wrong and 360 refused of 360 (`translate_right`, `extend_right`, `hollow` and `diagonal_line` each 0 right, 0 wrong and 90 refused), so C3 stays true testing a rule outside the vocabulary; the report holds 10 of 12 marks with C4 and L missed; the 50 stored ARC tasks stay 8 right, 0 wrong and 42 refused; binary 200 of 200 through the router and 200 through `tool induce`; `tool induce` gives `430/050` by the colour solver and `tool arc 1e0a9b12` is right; the invariant reading changes no verdict or answer; the span rule still prevents 0 wrong and costs 15 right | those figures match, with C1, C2, C3, C5, C6, R1, R2, R3, B and T true |
+| **Y5** | the stored report `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh; §13 records its figures and marks; the Phase 178 record in §3 and the Phase 481, 488 and 489 records in §10–§12 stay as written; vocabulary counts, tests and docs carry dated notes; the ARC G6 tally stays at 8 right, 0 wrong, 42 refused and needs no restatement | report fresh, figures match, records dated |
+| **E1** | exactness and the holds | exact integers, tuples and strings only; 0 float sites and 0 certain float divisions in changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
+
+**Expected, if the changes fit as the first probes showed.** The probes ran
+in memory before this declaration and are disclosed here: `count_bar` already
+reads 65 right, 0 wrong and 25 ambiguous of 90 (17, 22 and 26 right at two,
+three and four demonstrations); a candidate `diagonal_line` gives 90
+unsolved refusals with 0 wrong; a candidate `shift_down` also gives 90
+refusals and was rejected as too close to `translate_right`, leaving the
+fresher diagonal rule. The expected figures are therefore: in vocabulary
+1,003 right, 0 wrong and 167 refused of 1,170, with 354 of 390 at three
+demonstrations; outside the vocabulary 0 right, 0 wrong and 360 refused of
+360; the 50 stored ARC tasks 8 right, 0 wrong and 42 refused; binary 200 of
+200; statuses with 90 more `unsolved` (1,003 answered, 24 unread, 124
+ambiguous, 15 untested, 364 unsolved, 0 undefined); the span rule prevented 0
+and cost 15; the first take gives 2 wrong (both in-vocabulary
+`recolour_by_size`); and the report holds 10 of 12 marks (C4 and L missed).
+
+**What this does not do.** It makes no held-out claim; it does not change the
+`count_bar` rule, the vocabulary of `colour_induction.py`, the ARC solver,
+`is_colour_task`, the ask choice, the conversation, the binary pipeline kit
+or `source_material/`.
 
 ## In one paragraph
 
