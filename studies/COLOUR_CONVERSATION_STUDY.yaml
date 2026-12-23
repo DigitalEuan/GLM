@@ -1,0 +1,111 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 23 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'planned: the colour conversation round on the 1,080 in-vocabulary queries read against
+  the 122 ambiguous or unread refusals of the Phase 481 baseline, with marks H1–H8 and E1.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/colour_induction.py
+  - reasoning/colour_induction_study.py
+  - reasoning/pipeline_kit.py
+  - reasoning/vision_stack.py
+  - runtime/conversation.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - evaluation/colour_conversation.py
+  - runtime/colour_question.py
+  - tests/test_colour_conversation.py
+  prose: COLOUR_CONVERSATION_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: COLOUR_CONVERSATION_STUDY
+junctions: []
+last_altered: 23 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
+  - H7
+  - H8
+  - E1
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: When `tool induce` refuses an ambiguous or unread colour task and names a further input, does
+  the conversation hold that ask open on its turn and read a later grid reply back as a new demonstration,
+  so that replying with the true rule's output answers all 122 ambiguous or unread in-vocabulary refusals
+  right within three replies, keeps the ask pool, the tool text and the Phase 173 stack rules unchanged,
+  and do the stored reports and the holds stay unchanged?
+recomputed_by: '`glm_universal.evaluation.colour_conversation.colour_conversation_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-the-code
+  heading: 1. The marks, declared before the code
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-files
+  heading: 3. Files
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-controls-and-refusals
+  heading: 5. Controls and refusals
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Holding the colour-induction ask open in the conversation: reading the reply back as a demonstration'
+verdict: 'The answer should be yes. Phase 484 stored `_derived/colour_ask_pool_report.json` at **122 right,
+  0 wrong, 0 still refused, 123 asks** on the 122 ambiguous or unread in-vocabulary colour refusals of
+  the Phase 481 baseline, with the ask loop run by the measurement itself; the tool refusal already names
+  the input and the mode (*to settle it* or *to read it*), but the conversation does not yet hold that
+  ask open: a grid typed on the next turn is answered as an unrecognised whole query. This round adds
+  a colour question to the conversation''s stack. A `tool induce` turn whose colour refusal names an input
+  holds a question record on that turn (`kind "colour_grid"`, the input, the ask sentence and its mode,
+  and an empty option list because a reply is a free grid). A later turn whose text is a grid (rows of
+  digits `0`-`9` of equal width, separated by `/`) is read against the newest open colour question it
+  fits, under the Phase 173 stack rules unchanged (newest wins and the others are named, `turn N: <grid>`
+  answers turn N, unrelated turns age the question and the window closes it). The reply is read back as
+  a demonstration: the rewritten text is the same task with `; X -> Y` inserted before the query, and
+  the session solves it as it would solve it typed. When the task is still ambiguous or unread the reply
+  turn holds the next ask open. A new report `_derived/colour_conversation_report.json` of 23 December
+  2026 is expected to read all 122 refusals answered right with 0 wrong, 0 still refused, 123 replies
+  (121 in one reply, 1 in two replies), the ask pool and `tool induce` text unchanged, and the Phase 481–484
+  reports unchanged. No held-out claim is made; the 50 stored ARC tasks stay seen.'
+wobble_deps: []
