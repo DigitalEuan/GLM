@@ -26,6 +26,7 @@ faculty: unknown
 file_refs:
   code:
   - evaluation/colour_conversation.py
+  - evaluation/colour_route.py
   - reasoning/colour_induction.py
   - reasoning/colour_induction_study.py
   - reasoning/frame_plane.py
@@ -155,6 +156,8 @@ sections:
   heading: '12. Rule induction: stop the wrong `count_bar` answers outside the vocabulary (Phase 489)'
 - anchor: 13-rule-induction-move-countbar-in-and-add-a-fresh-out-of-vocabulary-family-phase-490
   heading: '13. Rule induction: move `count_bar` in and add a fresh out-of-vocabulary family (Phase 490)'
+- anchor: 14-rule-induction-a-span-rule-family-outside-the-vocabulary-phase-491
+  heading: '14. Rule induction: a span-rule family outside the vocabulary (Phase 491)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed

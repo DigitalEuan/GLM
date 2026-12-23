@@ -16,6 +16,10 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Last altered 23 December 2026 (Phase 491 pre-registration: §14 adds the fresh out-of-vocabulary family `recolour_by_exact_size`, a span-rule family whose demonstrations four fitted families fit but whose leave-one-out test fails, so the shipped gate refuses and the solver without the span rule answers wrong; marks Z1–Z5 and E1 fixed before any code edit or wider solver run).*
+
+*Pre-registration 23 December 2026 (Phase 491: §14 adds the fresh out-of-vocabulary family `recolour_by_exact_size` so the span rule prevents a wrong answer the unread rule does not, so C4 can be met without breaking C1, with marks Z1–Z5 and E1 fixed before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 490 measured: §13 records the measured figures, marks Y1–Y5 and E1 all met, and the evidence that the 50 stored tasks are seen, not held out; `count_bar` is in vocabulary, `diagonal_line` tests C3 outside it with 0 wrong, and the report holds 10 of 12 marks).*
 
 *Last altered 23 December 2026 (Phase 490 pre-registration: §13 moves `count_bar` into the in-vocabulary set and adds the fresh out-of-vocabulary family `diagonal_line`, with marks Y1–Y5 and E1 fixed before any code edit or wider solver run).*
@@ -790,6 +794,83 @@ and the live ask loop gives 137 right, 0 wrong and 151 asks; the stored Phase
 487 report stays the record of 1,080 queries. `colour_conversation.py`'s
 `EXPECTED_PHASE_481` and the Phase 481 pins in `test_colour_route.py` and
 `test_colour_conversation_full.py` are restated, dated. No held check ran.
+
+## 14. Rule induction: a span-rule family outside the vocabulary (Phase 491)
+
+*Added 23 December 2026 (Phase 491). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9; §9 above). No fresh held-out ARC set is in the tree. The 50
+stored tasks, `source_material/done/arc_agi_17/data/training` (byte-identical
+to the supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases
+312, 480, 481, 488, 489 and 490. So every figure here is a **development
+measurement on seen tasks**, not a held-out result, and no held-out claim is
+made. This round answers §9's span-rule bullet ("a family set on which the
+span rule prevents an error the unread rule does not"): the stored report
+misses C4 because the span rule prevented 0 wrong answers and cost 15 right
+answers, and the unread rule already blocks wrong answers from fitted
+families. The round adds one out-of-vocabulary family whose true rule is
+outside the vocabulary, whose demonstrations four fitted families fit, and
+whose leave-one-out test fails, so the shipped gate refuses while the solver
+without the span rule answers wrong.
+
+**What is changed.** In `reasoning/colour_induction_study.py`, and nothing
+else:
+
+1. a fresh out-of-vocabulary family `recolour_by_exact_size` joins
+   `OUT_VOCAB`: its demonstrations are 7×7 grids with two single-colour bars
+   on the top and bottom borders (sizes 4 and 6, each demonstration using a
+   disjoint pair of colours from 1–9), and its query has bars of sizes 5 and
+   7 reusing colours 1 and 2 from the first demonstration; its true rule
+   recolours each 4-connected non-background object by its exact cell count
+   (4→1, 5→2, 6→3, 7→4; any other size keeps its colour) and leaves the
+   background 0 unchanged; the generator is exact and deterministic;
+   `task_with_rule` passes the demonstration count to the generator so the
+   query grid knows which bars to draw;
+2. the out-of-vocabulary set becomes 5 families (450 queries at two, three
+   and four demonstrations).
+
+On each of the 90 queries the fitted families `colour_map`,
+`recolour_by_size`, `recolour_by_rank` and `recolour_by_border` all fit the
+demonstrations, are fully read on the query, and give the same wrong output
+(they carry the demonstrated colour map, not the exact-size map), while
+their leave-one-out test fails because every demonstration has a colour pair
+no other demonstration shows. The shipped gate therefore refuses each query
+as untested; the solver without the span rule answers each query wrong. The
+unread rule does not refuse these queries; the invariant reading skips 1,057
+hypotheses on each because a demonstration brings in a colour, and the 9
+fitted families are tried.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **Z1** | `colour_induction_study.py`: family membership and the new family's direct control | `recolour_by_exact_size` is in `OUT_VOCAB` and not in `IN_VOCAB`; `IN_VOCAB` stays 13 families (1,170 queries) and `OUT_VOCAB` holds 5 families (450 queries); the generator is exact and deterministic; the rule recolours a size-4 bar to colour 1, a size-5 bar to colour 2, a size-6 bar to colour 3 and a size-7 bar to colour 4 on the same shape and leaves background 0 unchanged |
+| **Z2** | the new family's 90 queries at two, three and four demonstrations under the four declared solvers | shipped: 0 right, 0 wrong, 90 refused, every refusal `untested` (all four fitted survivors untested); no span rule: 90 wrong answers (all differ from truth); first take: 0 right, 0 wrong, 90 refused; eager: 90 wrong; the reading without the invariant gives the same verdict and answer on every query; C4 becomes true with the span rule preventing 90 wrong answers and its cost staying 15 |
+| **Z3** | the out-of-vocabulary set (450 queries) and the retaken report marks | outside the vocabulary shipped 0 right, 0 wrong, 450 refused of 450 (`translate_right`, `extend_right`, `hollow`, `diagonal_line` and `recolour_by_exact_size` each 0 right, 0 wrong, 90 refused), so C3 stays true; no span rule outside 90 wrong; the report holds 11 of 12 marks with only L missed (C1, C2, C3, C4, C5, C6, R1, R2, R3, B and T true) |
+| **Z4** | no regression in the stored generator, the ARC solver, the binary tasks and the tool | in vocabulary 1,170 queries: 1,003 right, 0 wrong, 167 refused; at three demonstrations 354 of 390; the 50 stored ARC tasks 8 right, 0 wrong, 42 refused with the same 8 right tasks as §13; binary 200 of 200 through the router and 200 through `tool induce`; `tool induce` gives `430/050` by the colour solver and `tool arc 1e0a9b12` is right; invariant reading skips 627,650 hypotheses over 1,620 queries with 0 verdicts changed; first take gives 2 wrong (both in-vocabulary `recolour_by_size`); eager gives 19 wrong inside and 91 outside; statuses are answered 1,003, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; the live ask loop and the live Phase 487 conversation over the 1,170 in-vocabulary queries stay 137 right, 0 wrong, 151 asks and 1,140 right, 0 wrong, 30 refused | those figures match |
+| **Z5** | the stored report `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh; §14 records its figures and marks; the Phase 178 record in §3 and the Phase 481 and 488–490 records in §10–§13 stay as written; vocabulary counts, tests and docs carry dated notes; the ARC G6 tally stays at 8 right, 0 wrong, 42 refused and needs no restatement; `colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in `test_colour_route.py` and `test_colour_conversation_full.py` are restated to the retaken report | report fresh, figures match, records dated |
+| **E1** | exactness and the holds | exact integers, tuples and strings only; 0 float sites and 0 certain float divisions in changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
+
+**Expected, if the family fits as the first probe showed.** The probe ran in
+memory before this declaration and is disclosed here: with the new family,
+shipped outside reads 0 right, 0 wrong and 450 refused of 450 (each family 0
+right, 0 wrong, 90 refused), and the no-span solver reads 0 right, 90 wrong
+and 360 refused outside (90 prevented and cost unchanged at 15); in
+vocabulary 1,003 right, 0 wrong and 167 refused of 1,170 with 354 of 390 at
+three demonstrations; invariant reading skips 627,650 hypotheses over 1,620
+queries with 0 verdicts changed; statuses are answered 1,003, unread 24,
+ambiguous 124, untested 105, unsolved 364 and undefined 0; first take gives 2
+wrong inside and 0 outside; eager gives 19 wrong inside and 91 outside; the
+50 stored ARC tasks stay 8 right, 0 wrong and 42 refused; binary 200 of 200
+both; and the report holds 11 of 12 marks (C4 now met; only L missed).
+
+**What this does not do.** It makes no held-out claim; it does not change
+`reasoning/colour_induction.py` or its vocabulary; it does not change any
+existing family, generator or rule; it does not retake the stored Phase 486
+`colour_route` report; it does not change `is_colour_task`, the ask choice,
+the conversation, the binary pipeline kit or `source_material/`.
 
 ## In one paragraph
 
