@@ -3,6 +3,11 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 481: three tests added for the widened
+ vocabulary of `COLOUR_INDUCTION_STUDY.md` §10 -- the row-marker fitted family
+ with its unseen-column refusal, the single-colour bar with its two-colour
+ refusal, and the three new ARC answers with the five-task tally).*
+
 *Last altered 16 December 2026 (Phase 312: the tool result comparison includes
  the explicit `source` and `lean_files` labels of `run_tool` while keeping the
  payload equality with `pipeline_kit.induce_text`).*
@@ -164,6 +169,67 @@ def test_tool_induce_routes_colour_and_binary_tasks():
     assert isinstance(b.figures.get("lean_files"), list)
     assert ci.induce_tool_text(_BINARY) == want
     assert b.figures.get("solver") != "colour"
+
+
+def test_row_marker_family_answers_and_refuses_unseen_column():
+    r = _solve("10/01 -> 22/33 ; 01/10 -> 33/22 ? 10/01")
+    assert r["status"] == "answered"
+    assert ci.grid_text(r["answer"]) == "22/33"
+    assert r["survivors"] == ["row_marker_colour"]
+    assert r["tested"] == ["row_marker_colour"]
+    u = _solve("10/01 -> 22/33 ; 01/10 -> 33/22 ? 001/100")
+    assert u["status"] == "unread" and u["answer"] is None
+    assert u["unread"] == {"row_marker_colour": ["marker column 2"]}
+    m = _solve("10/01 -> 22/33 ; 01/10 -> 33/22 ? 11/10")
+    assert m["status"] == "unread" and m["answer"] is None
+    assert m["unread"] == {"row_marker_colour": ["one marker in every row"]}
+
+
+def test_bar_of_cells_answers_one_colour_and_refuses_two():
+    # the operator: one non-background colour gives a bar of its count
+    assert ci.bar_of_cells(((2, 0, 0), (2, 0, 0)), 0) == ((2, 2),)
+    assert ci.bar_of_cells(((0, 2, 0), (0, 0, 2)), 0) == ((2, 2),)
+    # negative: no non-background cell, and two non-background colours
+    assert ci.bar_of_cells(((0, 0), (0, 0)), 0) is None
+    assert ci.bar_of_cells(((2, 3, 0), (2, 0, 0)), 0) is None
+    # negative on the gate: two demos of two colour-2 cells, two cells apart,
+    # and a query with two non-background colours is not answered
+    pairs = [(((2, 0, 0), (0, 2, 0)), ((2, 2),)),
+             (((0, 2, 0), (2, 0, 0)), ((2, 2),))]
+    r = ci.solve(pairs, ((2, 3, 0), (0, 0, 0)))
+    assert r["status"] == "ambiguous" and r["answer"] is None
+    # positive control on the declared stored task
+    ok, _text, fig = ci.arc_text("d631b094")
+    assert ok and fig["right"] == fig["tests"] and fig["wrong"] == 0
+    task = ci.arc_task("d631b094")
+    pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+             for p in task["train"]]
+    r = ci.solve(pairs, ci._g(task["test"][0]["input"]))
+    assert r["status"] == "answered" and "bar_of_cells" in r["survivors"]
+
+
+def test_scale_by_distinct_and_new_arc_answers():
+    # the operator: scale each cell by the count of distinct non-background
+    # colours; no non-background cell gives no output
+    assert ci.scale_by_distinct(((1, 2, 3), (0, 0, 0)), 0) == (
+        (1, 1, 1, 2, 2, 2, 3, 3, 3),
+        (1, 1, 1, 2, 2, 2, 3, 3, 3),
+        (1, 1, 1, 2, 2, 2, 3, 3, 3),
+        (0, 0, 0, 0, 0, 0, 0, 0, 0),
+        (0, 0, 0, 0, 0, 0, 0, 0, 0),
+        (0, 0, 0, 0, 0, 0, 0, 0, 0))
+    assert ci.scale_by_distinct(((0, 0), (0, 0)), 0) is None
+    assert ci.scale_by_distinct(((1, 0), (1, 0)), 0) == ((1, 0), (1, 0))
+    for name, family in (("a85d4709", "row_marker_colour"),
+                         ("b91ae062", "scale_by_distinct"),
+                         ("d631b094", "bar_of_cells")):
+        ok, _text, fig = ci.arc_text(name)
+        assert ok and fig["right"] == fig["tests"] and fig["wrong"] == 0
+        task = ci.arc_task(name)
+        pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+                 for p in task["train"]]
+        r = ci.solve(pairs, ci._g(task["test"][0]["input"]))
+        assert r["status"] == "answered" and family in r["survivors"]
 
 
 def test_tool_arc_reads_a_stored_task():

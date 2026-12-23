@@ -1,9 +1,12 @@
 {
  "arc": {
-  "refused": 48,
+  "refused": 45,
   "right": [
    "1e0a9b12",
-   "ae58858e"
+   "a85d4709",
+   "ae58858e",
+   "b91ae062",
+   "d631b094"
   ],
   "tasks": 50,
   "vision_stack_solved": [
@@ -56,11 +59,11 @@
   "C6": true,
   "L": false,
   "R1": true,
-  "R2": false,
-  "R3": false,
+  "R2": true,
+  "R3": true,
   "T": true
  },
- "met": 7,
+ "met": 9,
  "out_vocab": [
   "translate_right",
   "extend_right",
@@ -68,35 +71,35 @@
   "count_bar"
  ],
  "queries": 30,
- "source_digest": "5463b0d888877e213d9f0bb1df2d8e1926e66b35dcd8584346f6ab16082bb849",
+ "source_digest": "5ff641326667532767ff7c5cb3a137c1aaf9ccc51f7ff6b8d28793b8fb238ee4",
  "synthetic": {
   "by_demos": {
    "2": {
     "in": {
      "queries": 360,
-     "refused": 95,
-     "right": 265,
+     "refused": 98,
+     "right": 262,
      "wrong": 0
     },
     "out": {
      "queries": 120,
-     "refused": 113,
-     "right": 6,
-     "wrong": 1
+     "refused": 102,
+     "right": 14,
+     "wrong": 4
     }
    },
    "3": {
     "in": {
      "queries": 360,
-     "refused": 27,
-     "right": 333,
+     "refused": 28,
+     "right": 332,
      "wrong": 0
     },
     "out": {
      "queries": 120,
-     "refused": 119,
-     "right": 1,
-     "wrong": 0
+     "refused": 110,
+     "right": 6,
+     "wrong": 4
     }
    },
    "4": {
@@ -108,9 +111,9 @@
     },
     "out": {
      "queries": 120,
-     "refused": 119,
-     "right": 0,
-     "wrong": 1
+     "refused": 110,
+     "right": 8,
+     "wrong": 2
     }
    }
   },
@@ -170,27 +173,27 @@
    "count_bar": {
     "eager": {
      "queries": 90,
-     "refused": 79,
-     "right": 7,
-     "wrong": 4
+     "refused": 46,
+     "right": 30,
+     "wrong": 14
     },
     "first_take": {
      "queries": 90,
-     "refused": 82,
-     "right": 7,
-     "wrong": 1
+     "refused": 52,
+     "right": 28,
+     "wrong": 10
     },
     "no_span_rule": {
      "queries": 90,
-     "refused": 82,
-     "right": 7,
-     "wrong": 1
+     "refused": 52,
+     "right": 28,
+     "wrong": 10
     },
     "shipped": {
      "queries": 90,
-     "refused": 82,
-     "right": 7,
-     "wrong": 1
+     "refused": 52,
+     "right": 28,
+     "wrong": 10
     }
    },
    "crop": {
@@ -306,20 +309,20 @@
     },
     "first_take": {
      "queries": 90,
-     "refused": 4,
-     "right": 86,
+     "refused": 5,
+     "right": 85,
      "wrong": 0
     },
     "no_span_rule": {
      "queries": 90,
-     "refused": 4,
-     "right": 86,
+     "refused": 5,
+     "right": 85,
      "wrong": 0
     },
     "shipped": {
      "queries": 90,
-     "refused": 4,
-     "right": 86,
+     "refused": 5,
+     "right": 85,
      "wrong": 0
     }
    },
@@ -410,20 +413,20 @@
     },
     "first_take": {
      "queries": 90,
-     "refused": 26,
-     "right": 64,
+     "refused": 27,
+     "right": 63,
      "wrong": 0
     },
     "no_span_rule": {
      "queries": 90,
-     "refused": 26,
-     "right": 64,
+     "refused": 27,
+     "right": 63,
      "wrong": 0
     },
     "shipped": {
      "queries": 90,
-     "refused": 26,
-     "right": 64,
+     "refused": 27,
+     "right": 63,
      "wrong": 0
     }
    },
@@ -462,20 +465,20 @@
     },
     "first_take": {
      "queries": 90,
-     "refused": 16,
-     "right": 74,
+     "refused": 17,
+     "right": 73,
      "wrong": 0
     },
     "no_span_rule": {
      "queries": 90,
-     "refused": 16,
-     "right": 74,
+     "refused": 17,
+     "right": 73,
      "wrong": 0
     },
     "shipped": {
      "queries": 90,
-     "refused": 16,
-     "right": 74,
+     "refused": 17,
+     "right": 73,
      "wrong": 0
     }
    },
@@ -488,20 +491,20 @@
     },
     "first_take": {
      "queries": 90,
-     "refused": 19,
-     "right": 71,
+     "refused": 20,
+     "right": 70,
      "wrong": 0
     },
     "no_span_rule": {
      "queries": 90,
-     "refused": 19,
-     "right": 71,
+     "refused": 20,
+     "right": 70,
      "wrong": 0
     },
     "shipped": {
      "queries": 90,
-     "refused": 19,
-     "right": 71,
+     "refused": 20,
+     "right": 70,
      "wrong": 0
     }
    },
@@ -514,45 +517,53 @@
     },
     "first_take": {
      "queries": 90,
-     "refused": 89,
+     "refused": 90,
      "right": 0,
-     "wrong": 1
+     "wrong": 0
     },
     "no_span_rule": {
      "queries": 90,
-     "refused": 89,
+     "refused": 90,
      "right": 0,
-     "wrong": 1
+     "wrong": 0
     },
     "shipped": {
      "queries": 90,
-     "refused": 89,
+     "refused": 90,
      "right": 0,
-     "wrong": 1
+     "wrong": 0
     }
    }
   },
   "first_take_wrong": [
    "recolour_by_size/2/6",
    "recolour_by_size/2/14",
-   "translate_right/2/7",
-   "count_bar/4/28"
+   "count_bar/2/2",
+   "count_bar/2/5",
+   "count_bar/2/9",
+   "count_bar/2/20",
+   "count_bar/3/11",
+   "count_bar/3/18",
+   "count_bar/3/24",
+   "count_bar/3/28",
+   "count_bar/4/0",
+   "count_bar/4/1"
   ],
   "invariant": {
    "changed": [],
    "queries": 1440,
-   "skipped": 403660
+   "skipped": 443506
   },
   "span_rule": {
    "cost": 15,
    "prevented": []
   },
   "statuses": {
-   "ambiguous": 97,
-   "answered": 951,
+   "ambiguous": 105,
+   "answered": 976,
    "undefined": 1,
    "unread": 24,
-   "unsolved": 352,
+   "unsolved": 319,
    "untested": 15
   },
   "totals": {
@@ -565,51 +576,51 @@
     },
     "out": {
      "queries": 360,
-     "refused": 348,
-     "right": 7,
-     "wrong": 5
+     "refused": 315,
+     "right": 30,
+     "wrong": 15
     }
    },
    "first_take": {
     "in": {
      "queries": 1080,
-     "refused": 129,
-     "right": 949,
+     "refused": 133,
+     "right": 945,
      "wrong": 2
     },
     "out": {
      "queries": 360,
-     "refused": 351,
-     "right": 7,
-     "wrong": 2
+     "refused": 322,
+     "right": 28,
+     "wrong": 10
     }
    },
    "no_span_rule": {
     "in": {
      "queries": 1080,
-     "refused": 123,
-     "right": 957,
+     "refused": 127,
+     "right": 953,
      "wrong": 0
     },
     "out": {
      "queries": 360,
-     "refused": 351,
-     "right": 7,
-     "wrong": 2
+     "refused": 322,
+     "right": 28,
+     "wrong": 10
     }
    },
    "shipped": {
     "in": {
      "queries": 1080,
-     "refused": 138,
-     "right": 942,
+     "refused": 142,
+     "right": 938,
      "wrong": 0
     },
     "out": {
      "queries": 360,
-     "refused": 351,
-     "right": 7,
-     "wrong": 2
+     "refused": 322,
+     "right": 28,
+     "wrong": 10
     }
    }
   }

@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 23 December 2026 (Phase 481, `COLOUR_INDUCTION_STUDY.md` §10): `colour_induction.py` gains the operators `scale_by_distinct` and `bar_of_cells` and the fitted family `row_marker_colour`, and `arc_relation_graph.py` restates G6 to the live tally of 5 right, 0 wrong, 45 refused; no module is added and the module count stays 385).*
+
 *Last altered 23 December 2026 (Phase 480, `CARRIED_READ_STUDY.md` §7.48): `carried_read.py` gains the rate-1/6 branches of `probability` and `confidence` (common denominator 6^24, a word of weight w weighs 5^(24-w)) and `typed_ladder.py` accepts rate 1/6 in both allowed-rate lists; `runtime/semantic_plan.py` gains the `source-refusal` frame and named refusal; the typed-plans cache is refreshed (digest e53e2bf8b826031fb09c9b6ba6668805fd83d04c1904f56dc3637acf1dbc2510); no module is added and the module count stays 385).*
 
 *Last altered 23 December 2026 (Phase 479, WIRING_ROUND_STUDY):

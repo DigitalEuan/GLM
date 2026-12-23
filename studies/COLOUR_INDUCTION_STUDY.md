@@ -4,9 +4,9 @@
 
 **Question.** Can the agreement gate of `tool induce` be carried from 0/1 grids to colour grids whose shape may change — and onto the 50 stored ARC tasks — without a wrong answer (part A), and can `tool frame` be widened to states `(E, px, py)` in 1+2 dimensions, reading the Thomas–Wigner rotation exactly (part B)?
 
-**Verdict.** Partly. On colour grids the gate gives 0 wrong answers in its vocabulary but falls short of the declared coverage, and on the stored ARC tasks it answers only the 2 the vision stack solves, with 0 wrong — the vocabulary binds, not the gate; `tool frame` in 1+2 dimensions gives 0 wrong answers inside and outside its families and reads all 60 Thomas–Wigner queries with their exact Wigner rotation.
+**Verdict.** Partly. On colour grids the gate gives 0 wrong answers in its vocabulary but falls short of the declared coverage, and on the stored ARC tasks it answers only the 2 the vision stack solves, with 0 wrong — the vocabulary binds, not the gate; `tool frame` in 1+2 dimensions gives 0 wrong answers inside and outside its families and reads all 60 Thomas–Wigner queries with their exact Wigner rotation. A Phase 481 development measurement on the seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three exact families: 5 of 50 right, 0 wrong, 45 refused, and the retaken report holds 9 of 12 marks (R2 and R3 now met; C3, C4 and L missed).
 
-**Deciding figure.** Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wrong, 397 refused of 1,080 in-vocabulary queries; 302 of 360 at three demonstrations; ARC 2 of 50 right, 0 wrong. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.
+**Deciding figure.** Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wrong, 397 refused of 1,080 in-vocabulary queries; 302 of 360 at three demonstrations; ARC 2 of 50 right, 0 wrong. Phase 481 development measurement (seen tasks): 5 of 50 right, 0 wrong, 45 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 9 of 12 marks. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.
 
 **Recomputed by.** (hand-written argument; nothing to recompute)
 
@@ -16,7 +16,9 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
-*Last altered 23 December 2026 (Phase 481 pre-registration: §10 declares one bounded round on the `rule-induction` row — three exact families added to `reasoning/colour_induction.py`, the parameter-free operators `scale_by_distinct` and `bar_of_cells` and the fitted family `row_marker_colour`, with marks V1–V5 and E1 fixed before any code edit or wider solver run; the 50 stored tasks are declared seen, not held out, and no fresh held-out ARC set is in the tree).*
+*Last altered 23 December 2026 (Phase 481 measured: §10 records the measured figures, the marks V1–V5 and E1 (5 of 6 met, V3 missed by its literal 0-wrong-outside condition) and the evidence that the 50 stored tasks are seen, not held out).*
+
+*Pre-registration 23 December 2026 (Phase 481: §10 declares one bounded round on the `rule-induction` row — three exact families added to `reasoning/colour_induction.py`, the parameter-free operators `scale_by_distinct` and `bar_of_cells` and the fitted family `row_marker_colour`, with marks V1–V5 and E1 fixed before any code edit or wider solver run; the 50 stored tasks are declared seen, not held out, and no fresh held-out ARC set is in the tree).*
 
 > **How this reconstruction was made.** From the Phase 178 record of
 > [`MASTER_PLAN.md`](../MASTER_PLAN.md), the "colour induction" and "frame
@@ -374,6 +376,50 @@ declaration and is disclosed here.
 vocabulary beyond the three families; it does not take the separating-example
 ask, the span-rule family set or three-step chains of §9; it does not change
 `source_material/`.
+
+### 10.1 Measured (23 December 2026, after the code edit and the retake)
+
+| mark | measured | outcome |
+|---|---|---|
+| **V1** | 5 of the 50 stored ARC tasks right, 0 wrong, 45 refused (seen tasks; development measurement only) | met |
+| **V2** | `1e0a9b12` and `ae58858e` stay right | met |
+| **V3** | retaken report: C1, C5, C6 and B true, 0 wrong in vocabulary; 10 wrong outside the vocabulary (all `count_bar`; C3 false) | missed |
+| **V4** | focused tests hold: `row_marker_colour` answers its stored task and refuses an unseen marker column and a row with two markers; `bar_of_cells` answers its stored task and gives no output on two non-background colours; `scale_by_distinct` answers its stored task | met |
+| **V5** | report retaken by its own writer and fresh (`source_digest 5ff641326667532767ff7c5cb3a137c1aaf9ccc51f7ff6b8d28793b8fb238ee4`); G6 tally restated to 5 right, 0 wrong, 45 refused, dated | met |
+| **E1** | 0 float sites and 0 certain float divisions in the four changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim | met |
+
+**5 of 6 marks met; V3 missed.** V3's literal condition asked for 0 wrong
+outside the vocabulary. The widened vocabulary changes the outside control:
+28 queries are now right where 351 were refused before, and 10 `count_bar`
+queries answer wrong (2 before the round), so C3 stays false and V3 is
+recorded as missed, not amended. The four marks C1, C5, C6 and B hold and the
+in-vocabulary wrong count is 0.
+
+**The solver on the 50 stored tasks.** 5 right: `1e0a9b12`, `a85d4709`
+(`row_marker_colour`), `ae58858e`, `b91ae062` (`scale_by_distinct`),
+`d631b094` (`bar_of_cells`); 0 wrong; 45 refused; the vision stack solves 2.
+The list matches the expected list fixed above.
+
+**The retaken report** (`reasoning/_data/colour_induction_study.json`) holds
+**9 of 12 marks** (7 of 12 before the round). B, C1, C2, C5, C6, R1, R2, R3
+and T are met; C3, C4 and L are missed. R2 and R3 turn from missed to met
+(ARC 5 right against the vision stack's 2; 5 of 50 right, 45 refused). With
+the shipped gate: in vocabulary 938 right, 0 wrong, 142 refused of 1,080;
+outside 28 right, 10 wrong, 322 refused of 360 (7 right, 2 wrong, 351 refused
+before the round); coverage at three demonstrations 332 of 360 (C2 met); the
+invariant reading skipped 443,506 hypotheses over 1,440 queries with 0
+verdicts changed (C5 met); the span rule prevented 0 wrong answers and cost
+15 right answers (C4 missed); the first take gives 2 wrong inside and 10
+outside; the eager control gives 5 wrong inside and 15 outside; statuses are
+answered 976, unread 24, ambiguous 105, untested 15, unsolved 319, undefined
+1; the binary tasks are unchanged at 200 of 200 through the router and 200
+through `tool induce` (B met); `tool induce` gives `430/050` and `tool arc
+1e0a9b12` is right (T met); the Lean file is missing (L missed).
+
+**Records.** The Phase 178 record in §3 and the reconstruction's §8.1 stay as
+written; §10 supersedes their count on the seen tasks. `ARC_AGI_STUDY.md`
+G6 is restated to 5 right, 0 wrong, 45 refused with a dated note. No held
+check ran.
 
 ## In one paragraph
 

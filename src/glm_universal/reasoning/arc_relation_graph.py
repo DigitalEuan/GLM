@@ -251,15 +251,18 @@ def relation_graph_report(path: Optional[Path] = None) -> Dict[str, object]:
                    and not tool_unknown.ok
                    and route == "tool arc graph")},
         {"mark": "G6",
-         "says": "ARC_50 tasks are byte-identical to arc_agi_17 (2 right, 0 "
-                 "wrong, 48 refused); 04 stores 118 elements, 82 molecules "
-                 "and 36 bonds and needs absent external files or float",
+         "says": "ARC_50 tasks are byte-identical to arc_agi_17 (5 right, 0 "
+                 "wrong, 45 refused on the Phase 481 solver); 04 stores 118 "
+                 "elements, 82 molecules and 36 bonds and needs absent "
+                 "external files or float",
          "holds": (tasks["new_tasks"] == 50 and tasks["old_tasks"] == 50
                    and tasks["overlap"] == 50 and tasks["identical"] == 50
                    and tasks["loader_files"] == 2
-                   and tasks["right"] == 2 and tasks["wrong"] == 0
-                   and tasks["refused"] == 48
-                   and tasks["right_tasks"] == ["1e0a9b12", "ae58858e"]
+                   and tasks["right"] == 5 and tasks["wrong"] == 0
+                   and tasks["refused"] == 45
+                   and tasks["right_tasks"] == ["1e0a9b12", "a85d4709",
+                                                "ae58858e", "b91ae062",
+                                                "d631b094"]
                    and folder_04["elements"] == 118
                    and folder_04["molecules"] == 82
                    and folder_04["bonds"] == 36

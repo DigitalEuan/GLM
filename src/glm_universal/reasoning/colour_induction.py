@@ -4,6 +4,11 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 481: three exact families added to the
+vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §10 -- the parameter-free
+operators ``scale_by_distinct`` and ``bar_of_cells`` and the fitted family
+``row_marker_colour``).*
+
 *Reconstructed 31 October 2026 (repository check): the original was lost in
 the October 2026 reorganisation; rebuilt from ``MASTER_PLAN.md`` (Phase
 178), ``SYSTEM.md`` (the paragraph "Colour grids, objects and the frame
@@ -36,20 +41,25 @@ The vocabulary
 *Parameter-free operators* (:func:`operators`): the eight symmetries of the
 square (``identity``, three turns, two mirrors, the two diagonals); gravity
 towards each side; the crop to the box of the non-background cells; scaling
-by 2 and 3; tiling ``1x2``, ``2x1``, ``2x2``; mirrors (the grid beside its
-mirror image, above it, and the four-fold kaleidoscope); the four halves;
-symmetry completion (a background cell takes the colour of its mirror image
-left-right, up-down, or under both).  *Two-step compositions*: any two
-non-identity operators in turn, read in the same tier as single operators
-(the union tier of ``pipeline_kit``).  *Fitted families*
+by 2 and 3 and by the number of distinct non-background colours
+(``scale_by_distinct``); the single-colour bar of the non-background count
+(``bar_of_cells``: one row of the one non-background colour, as long as the
+count of non-background cells); tiling ``1x2``, ``2x1``, ``2x2``; mirrors
+(the grid beside its mirror image, above it, and the four-fold kaleidoscope);
+the four halves; symmetry completion (a background cell takes the colour of
+its mirror image left-right, up-down, or under both).  *Two-step
+compositions*: any two non-identity operators in turn, read in the same tier
+as single operators (the union tier of ``pipeline_kit``).  *Fitted families*
 (:data:`FITTED`), each with a parameter read off the demonstrations: a
 colour map (the output a function of the input cell by cell,
 ``GLM.ColourInduction.fit_iff_functional``); object recolouring, a
 connected object's new colour a function of its colour and its size class,
 its size rank, or whether it touches the border; enclosed fill (background
-cells not connected to the border through background take one colour); and
-half logic (the two halves either side of a divider, or the two equal
-halves, combined cell by cell by a fitted truth table).
+cells not connected to the border through background take one colour); half
+logic (the two halves either side of a divider, or the two equal halves,
+combined cell by cell by a fitted truth table); and row marker colour (each
+row has one non-background marker and becomes one solid colour, a function of
+the marker's column).
 
 The three layers
 ----------------
@@ -272,6 +282,25 @@ def tile(g: Grid, down: int, across: int) -> Grid:
     return tuple(tuple(row) * across for _ in range(down) for row in g)
 
 
+def scale_by_distinct(g: Grid, bg: int) -> Optional[Grid]:
+    """Scale each cell by the number of distinct non-background colours;
+    ``None`` when the grid has no non-background cell."""
+    cols = {v for row in g for v in row if v != bg}
+    if not cols:
+        return None
+    return scale(g, len(cols))
+
+
+def bar_of_cells(g: Grid, bg: int) -> Optional[Grid]:
+    """One row of the one non-background colour, as long as the count of
+    non-background cells; ``None`` when there are none or more than one
+    non-background colour."""
+    cells = [v for row in g for v in row if v != bg]
+    if not cells or len(set(cells)) != 1:
+        return None
+    return ((cells[0],) * len(cells),)
+
+
 def _mirror_h(g: Grid) -> Grid:
     return tuple(tuple(row) + tuple(reversed(row)) for row in g)
 
@@ -363,6 +392,9 @@ _OPERATORS: Tuple[Operator, ...] = (
     # scaling
     _o("scale2", lambda g, bg: scale(g, 2)),
     _o("scale3", lambda g, bg: scale(g, 3)),
+    _o("scale_by_distinct", scale_by_distinct),
+    # counting bars
+    _o("bar_of_cells", bar_of_cells),
     # tiling
     _o("tile1x2", lambda g, bg: tile(g, 1, 2)),
     _o("tile2x1", lambda g, bg: tile(g, 2, 1)),
@@ -601,6 +633,40 @@ def _apply_halves(orient: str):
     return apply
 
 
+def _fit_row_marker(pairs: Pairs, bg: int):
+    """Each row has one non-background marker and becomes one solid colour;
+    the colour is read from the marker's column."""
+    m: Dict[int, int] = {}
+    for x, y in pairs:
+        if _shape(x) != _shape(y):
+            return None
+        for rx, ry in zip(x, y):
+            cols = [c for c, v in enumerate(rx) if v != bg]
+            if len(cols) != 1 or len(set(ry)) != 1:
+                return None
+            if m.setdefault(cols[0], ry[0]) != ry[0]:
+                return None
+    return m
+
+
+def _apply_row_marker(m, g: Grid, bg: int):
+    rows: List[Optional[Tuple[int, ...]]] = []
+    missing = set()
+    for row in g:
+        cols = [c for c, v in enumerate(row) if v != bg]
+        if len(cols) != 1:
+            return None, ["one marker in every row"]
+        col = cols[0]
+        if col not in m:
+            missing.add(col)
+            rows.append(None)
+        else:
+            rows.append((m[col],) * len(row))
+    if missing:
+        return None, [f"marker column {c}" for c in sorted(missing)]
+    return tuple(rows), []
+
+
 class Family:
     """A fitted family: its fit, its application, and whether it always
     keeps the shape (for the invariant reading)."""
@@ -625,6 +691,7 @@ FITTED: Tuple[Family, ...] = (
     Family("enclosed_fill", _fit_fill, _apply_fill, True),
     Family("half_logic_lr", _fit_halves("lr"), _apply_halves("lr"), False),
     Family("half_logic_tb", _fit_halves("tb"), _apply_halves("tb"), False),
+    Family("row_marker_colour", _fit_row_marker, _apply_row_marker, True),
 )
 
 
@@ -883,10 +950,11 @@ def induce_colour_text(pairs: Pairs, query: Grid
                        f"({_names(surv)}) give this query no output "
                        f"[{said}]"), fig
     return False, ("induce (colour): refused -- nothing in the vocabulary "
-                   "(symmetries, gravity, crops, scaling, tiling, mirrors, "
+                   "(symmetries, gravity, crops, scaling, scaling by "
+                   "distinct colours, single-colour bars, tiling, mirrors, "
                    "halves, symmetry completion, any two in turn, colour "
-                   "maps, object recolouring, enclosed fill, half logic) fits "
-                   f"every demonstration [{said}]"), fig
+                   "maps, object recolouring, enclosed fill, half logic, "
+                   f"row marker colours) fits every demonstration [{said}]"), fig
 
 
 def induce_tool_text(arg: str) -> Tuple[bool, str, Dict[str, object]]:
