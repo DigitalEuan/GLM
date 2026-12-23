@@ -4,6 +4,11 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 482: asking for the separating
+example -- ``candidate_pool``, ``ask_choice``, ``ask_text`` and
+``ask_loop``; ``tool induce`` names one further colour grid in an ambiguous
+or unread refusal; ``COLOUR_ASK_STUDY.md``).*
+
 *Last altered 23 December 2026 (Phase 481: three exact families added to the
 vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §10 -- the parameter-free
 operators ``scale_by_distinct`` and ``bar_of_cells`` and the fitted family
@@ -113,7 +118,8 @@ __all__ = [
     "LEAN_FILE", "LEAN_THEOREMS", "Grid", "parse_grid", "grid_text",
     "parse_task", "is_colour_task", "background", "components",
     "operators", "FITTED", "read_invariants", "read_task", "verdict",
-    "solve", "induce_colour_text", "induce_tool_text", "arc_names",
+    "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
+    "induce_colour_text", "induce_tool_text", "arc_names",
     "arc_task_path", "arc_task", "arc_solve", "arc_text", "USAGE",
 ]
 
@@ -881,6 +887,200 @@ def solve(pairs: Pairs, query: Grid, **kw) -> Dict[str, object]:
     return verdict(read_task(pairs, query), **kw)
 
 
+# ── asking for the separating example ─────────────────────────────────────
+
+def candidate_pool(pairs: Pairs, query: Grid,
+                   bg: Optional[int] = None) -> List[Grid]:
+    """The declared pool of further inputs, in a fixed order, without
+    repeats, never the query or a demonstration input (Phase 482).
+
+    The blank grid of the query's shape; one cell set to the first
+    non-background colour at the four corners and the centre; the query with
+    one non-background cell set to the background (the first eight in
+    reading order); the query with one cell toggled between the background
+    and the first non-background colour (the first eight cells in reading
+    order)."""
+    bg = background(pairs, query) if bg is None else bg
+    h, w = _shape(query)
+    mark = 1 if bg != 1 else 2
+    seen = {query} | {x for x, _ in pairs}
+    pool: List[Grid] = []
+
+    def add(g) -> None:
+        grid = tuple(tuple(row) for row in g)
+        if grid not in seen and grid not in pool:
+            pool.append(grid)
+
+    blank = [[bg] * w for _ in range(h)]
+    for r, c in ((0, 0), (0, w - 1), (h - 1, 0), (h - 1, w - 1),
+                 (h // 2, w // 2)):
+        g = [row[:] for row in blank]
+        g[r][c] = mark
+        add(g)
+    cells = [(r, c) for r in range(h) for c in range(w)]
+    nonbg = [(r, c) for r, c in cells if query[r][c] != bg]
+    for r, c in nonbg[:8]:
+        g = [list(row) for row in query]
+        g[r][c] = bg
+        add(g)
+    for r, c in cells[:8]:
+        g = [list(row) for row in query]
+        g[r][c] = mark if g[r][c] == bg else bg
+        add(g)
+    return pool
+
+
+def _outcome_fn(reading: Dict[str, object], pairs: Pairs, bg: int):
+    """A function giving one survivor's reply on a grid: its output grid or
+    ``None`` (no output, including an unread fitted parameter)."""
+    ops = {o.name: o for o in operators()}
+    fams = {f.name: f for f in FITTED}
+    cached: Dict[str, object] = {}
+
+    def out(s: Survivor, g: Grid) -> Optional[Grid]:
+        if s.kind == "operator":
+            return ops[s.name].run(g, bg)
+        if s.kind == "steps":
+            a, b = s.name.split(" then ")
+            m = ops[a].run(g, bg)
+            return None if m is None else ops[b].run(m, bg)
+        fam = fams[s.name]
+        if s.name not in cached:
+            cached[s.name] = fam.fit(pairs, bg)
+        out_grid, unread = fam.apply(cached[s.name], g, bg)
+        return None if unread else out_grid
+
+    return out
+
+
+def ask_choice(pairs: Pairs, query: Grid,
+               reading: Optional[Dict[str, object]] = None
+               ) -> Optional[Dict[str, object]]:
+    """The one further input to ask about, or ``None`` when the pool has no
+    separating or reading input.
+
+    A candidate is usable when the survivors split on it (at least two
+    distinct replies, no output counted as a reply) or no split occurs and an
+    unread survivor gives an output there.  A splitting candidate comes
+    first, ordered by the worst number of distinct query replies left in one
+    reply block, then the smallest worst block, then the most distinct
+    replies, then pool order; a reading-only candidate is ordered by how
+    many unread survivors it reads, then pool order."""
+    if reading is None:
+        reading = read_task(pairs, query)
+    surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
+    if not surv:
+        return None
+    bg = int(reading["background"])             # type: ignore[arg-type]
+    out = _outcome_fn(reading, pairs, bg)
+    on_query = [out(s, query) for s in surv]
+    unread = [s for s in surv if s.unread]
+    best = None
+    for idx, x in enumerate(candidate_pool(pairs, query, bg)):
+        reps = [out(s, x) for s in surv]
+        distinct = len(set(reps))
+        separates = distinct >= 2
+        reads = sum(1 for s in unread if out(s, x) is not None)
+        if not separates and reads == 0:
+            continue
+        if separates:
+            blocks: Dict[Optional[Grid], List[int]] = {}
+            for i, reply in enumerate(reps):
+                blocks.setdefault(reply, []).append(i)
+            worst_answers = max(len({on_query[i] for i in b})
+                                for b in blocks.values())
+            worst_size = max(len(b) for b in blocks.values())
+            key = (0, worst_answers, worst_size, -distinct, idx)
+            info = {"separates": True, "splits": distinct,
+                    "worst_answers": worst_answers,
+                    "worst_survivors": worst_size, "reads": reads,
+                    "decides": worst_answers == 1}
+        else:
+            key = (1, -reads, 0, 0, idx)
+            info = {"separates": False, "splits": distinct,
+                    "worst_answers": None, "worst_survivors": len(surv),
+                    "reads": reads, "decides": False}
+        if best is None or key < best[0]:
+            best = (key, x, info)
+    if best is None:
+        return None
+    _key, x, info = best
+    return dict(info, input=x, survivors=len(surv))
+
+
+def ask_text(pairs: Pairs, query: Grid,
+             reading: Optional[Dict[str, object]] = None
+             ) -> Tuple[str, Optional[Dict[str, object]]]:
+    """The sentence ``tool induce`` adds to an ambiguous or unread refusal,
+    and the choice behind it (``None`` when the pool has none)."""
+    choice = ask_choice(pairs, query, reading)
+    if choice is None:
+        return ("no grid of the declared pool separates the fitting "
+                "hypotheses or reads the parameter the query needs, so no "
+                "single further example is suggested"), None
+    x = grid_text(choice["input"])             # type: ignore[arg-type]
+    if choice["separates"]:
+        if choice["decides"]:
+            tail = "whatever its reply, the query is then decided"
+        else:
+            tail = (f"its reply leaves at most {choice['worst_survivors']} "
+                    f"of the {choice['survivors']} fitting hypotheses")
+        return (f"to settle it, give the output for {x} -- the fitting "
+                f"hypotheses split {choice['splits']} ways there (no output "
+                f"counts as a reply of its own), and {tail}"), choice
+    return (f"to read it, give the output for {x} -- a fitted hypothesis "
+            "that fits every demonstration gives an output there and can "
+            "read the parameter the query needs"), choice
+
+
+def ask_loop(pairs: Pairs, query: Grid,
+             oracle: Callable[[Grid], Optional[Grid]],
+             max_asks: int = 3) -> Dict[str, object]:
+    """Solve, and while the verdict is ``ambiguous`` or ``unread`` ask the
+    oracle for the chosen input's reply, up to ``max_asks`` times.
+
+    A grid reply is added as a new demonstration and the task is read afresh.
+    A no-output reply keeps only the survivors that also give no output on
+    the asked grid, since the true rule has none there."""
+    demos = list(pairs)
+    reading = read_task(demos, query)
+    r = verdict(reading)
+    asks: List[Dict[str, object]] = []
+    no_input = False
+    while r["status"] in ("ambiguous", "unread") and len(asks) < max_asks:
+        choice = ask_choice(demos, query, reading)
+        if choice is None:
+            no_input = True
+            break
+        x: Grid = choice["input"]                 # type: ignore[assignment]
+        y = oracle(x)
+        before = len(reading["survivors"])      # type: ignore[arg-type]
+        if y is None:
+            out = _outcome_fn(reading, demos, int(reading["background"]))
+            keep = [s for s in reading["survivors"]   # type: ignore[union-attr]
+                    if out(s, x) is None]
+            reading = dict(reading, survivors=keep)
+            r = verdict(reading)
+        else:
+            demos = demos + [(x, y)]
+            reading = read_task(demos, query)
+            r = verdict(reading)
+        asks.append({
+            "input": grid_text(x),
+            "reply": None if y is None else grid_text(y),
+            "separates": choice["separates"],
+            "splits": choice["splits"],
+            "reads": choice["reads"],
+            "before": before,
+            "after": len(reading["survivors"]),   # type: ignore[arg-type]
+            "status": r["status"],
+        })
+    return {"status": r["status"], "answer": r.get("answer"),
+            "asks": asks, "no_input": no_input,
+            "survivors": [s.name for s in reading["survivors"]],
+            "demonstrations": len(demos)}
+
+
 # ── the tool's text ────────────────────────────────────────────────────────
 
 def _names(xs: Sequence[str], k: int = 4) -> str:
@@ -922,20 +1122,28 @@ def induce_colour_text(pairs: Pairs, query: Grid
         need = "; ".join(f"{n} never read {', '.join(u)}"
                          for n, u in r["unread"].items())
         fig["unread"] = sorted(r["unread"])
+        ask_sentence, choice = ask_text(pairs, query, reading)
+        if choice is not None:
+            fig["ask"] = grid_text(choice["input"])
+            fig["ask_separates"] = choice["separates"]
         return False, (f"induce (colour): refused -- a fitted hypothesis that "
                        f"fits every demonstration needs, for this query, a "
                        f"parameter no demonstration showed ({need}) "
                        "(GLM.ColourInduction.unread_fitted_refuses); a "
-                       "demonstration showing it would decide "
+                       f"demonstration showing it would decide; {ask_sentence} "
                        f"[{said}]"), fig
     if r["status"] == "ambiguous":
         fig["answers"] = r["answers"]
+        ask_sentence, choice = ask_text(pairs, query, reading)
+        if choice is not None:
+            fig["ask"] = grid_text(choice["input"])
+            fig["ask_separates"] = choice["separates"]
         return False, (f"induce (colour): refused -- the {len(surv)} "
                        f"hypotheses that fit every demonstration "
                        f"({_names(surv)}) disagree on the query, giving "
                        f"{len(r['answers'])} different answers; any answer "
                        "would be wrong for one of them; another "
-                       f"demonstration would decide [{said}]"), fig
+                       f"demonstration would decide; {ask_sentence} [{said}]"), fig
     if r["status"] == "untested":
         fig["candidate"] = grid_text(r["candidate"])
         return False, (f"induce (colour): refused -- the hypotheses that fit "

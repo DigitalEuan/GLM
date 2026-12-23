@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 23 December 2026 (Phase 482): the study-manifest census rises from 356 to 357 after COLOUR_ASK_STUDY.yaml is added (330 with resolvable names, 27 with none); no tool, opening or intake count changes.*
 """
 from __future__ import annotations
 
@@ -317,8 +318,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 85
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 356
-    assert studies["with_resolvable_names"] == 329
+    assert studies["manifests"] == 357
+    assert studies["with_resolvable_names"] == 330
     assert studies["no_dotted_name"] == 27
     assert studies["unresolved"] == []
     intake = report["intake"]

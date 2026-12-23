@@ -1,0 +1,428 @@
+{
+ "after_asking": {
+  "any_no_input": 7,
+  "asks": 130,
+  "by_family": {
+   "colour_map": {
+    "queries": 90,
+    "refused": 8,
+    "right": 7,
+    "still_refused": 1,
+    "wrong": 0
+   },
+   "complete_h": {
+    "queries": 90,
+    "refused": 8,
+    "right": 8,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "crop": {
+    "queries": 90,
+    "refused": 11,
+    "right": 11,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "enclosed_fill": {
+    "queries": 90,
+    "refused": 0,
+    "right": 0,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "flip_h": {
+    "queries": 90,
+    "refused": 0,
+    "right": 0,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "flip_v_then_scale2": {
+    "queries": 90,
+    "refused": 5,
+    "right": 5,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "gravity_down": {
+    "queries": 90,
+    "refused": 7,
+    "right": 7,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "half_logic": {
+    "queries": 90,
+    "refused": 1,
+    "right": 0,
+    "still_refused": 1,
+    "wrong": 0
+   },
+   "mirror_h": {
+    "queries": 90,
+    "refused": 27,
+    "right": 26,
+    "still_refused": 1,
+    "wrong": 0
+   },
+   "recolour_by_size": {
+    "queries": 90,
+    "refused": 18,
+    "right": 8,
+    "still_refused": 10,
+    "wrong": 0
+   },
+   "scale2": {
+    "queries": 90,
+    "refused": 17,
+    "right": 17,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "tile2x2": {
+    "queries": 90,
+    "refused": 20,
+    "right": 20,
+    "still_refused": 0,
+    "wrong": 0
+   }
+  },
+  "first_no_input": 4,
+  "no_output_replies": 0,
+  "one_ask_right": 109,
+  "reading_asks": 19,
+  "reading_unresolved": [
+   {
+    "demos": 2,
+    "family": "colour_map",
+    "input": "166/666/666/666",
+    "query": 18,
+    "status": "unread"
+   },
+   {
+    "demos": 2,
+    "family": "colour_map",
+    "input": "661/666/666/666",
+    "query": 18,
+    "status": "unread"
+   },
+   {
+    "demos": 2,
+    "family": "colour_map",
+    "input": "666/666/666/166",
+    "query": 18,
+    "status": "unread"
+   },
+   {
+    "demos": 2,
+    "family": "recolour_by_size",
+    "input": "0990000/0000000/0000000/0009999/0000000/0000000",
+    "query": 17,
+    "status": "unread"
+   },
+   {
+    "demos": 2,
+    "family": "recolour_by_size",
+    "input": "400400/400400/000044/444000/000400/000400",
+    "query": 28,
+    "status": "unread"
+   },
+   {
+    "demos": 2,
+    "family": "recolour_by_size",
+    "input": "400400/400400/000404/444000/000400/000400",
+    "query": 28,
+    "status": "unread"
+   },
+   {
+    "demos": 3,
+    "family": "recolour_by_size",
+    "input": "006600/000066/000066/000000/000000/006666/000000",
+    "query": 18,
+    "status": "unread"
+   },
+   {
+    "demos": 3,
+    "family": "recolour_by_size",
+    "input": "1000000/0000000/0000000/0000000/0000000/0000000/0000000",
+    "query": 20,
+    "status": "unread"
+   },
+   {
+    "demos": 3,
+    "family": "recolour_by_size",
+    "input": "0000001/0000000/0000000/0000000/0000000/0000000/0000000",
+    "query": 20,
+    "status": "unread"
+   },
+   {
+    "demos": 3,
+    "family": "recolour_by_size",
+    "input": "0000000/0000000/0000000/0000000/0000000/0000000/1000000",
+    "query": 20,
+    "status": "unread"
+   },
+   {
+    "demos": 4,
+    "family": "recolour_by_size",
+    "input": "1000000/0000000/0000000/0000000/0000000/0000000",
+    "query": 2,
+    "status": "unread"
+   },
+   {
+    "demos": 4,
+    "family": "recolour_by_size",
+    "input": "0000001/0000000/0000000/0000000/0000000/0000000",
+    "query": 2,
+    "status": "unread"
+   },
+   {
+    "demos": 4,
+    "family": "recolour_by_size",
+    "input": "0000000/0000000/0000000/0000000/0000000/1000000",
+    "query": 2,
+    "status": "unread"
+   },
+   {
+    "demos": 4,
+    "family": "recolour_by_size",
+    "input": "0000000/0000222/0000000/0022200/0000000/2200000/0000200",
+    "query": 17,
+    "status": "unread"
+   },
+   {
+    "demos": 4,
+    "family": "recolour_by_size",
+    "input": "0000000/0000222/0000000/0202200/0000000/2200000/0000200",
+    "query": 17,
+    "status": "unread"
+   },
+   {
+    "demos": 4,
+    "family": "recolour_by_size",
+    "input": "0000000/0000222/0000000/0220200/0000000/2200000/0000200",
+    "query": 17,
+    "status": "unread"
+   },
+   {
+    "demos": 4,
+    "family": "recolour_by_size",
+    "input": "1000000/0000000/0000000/0000000/0000000/0000000/0000000",
+    "query": 25,
+    "status": "unread"
+   },
+   {
+    "demos": 4,
+    "family": "recolour_by_size",
+    "input": "0000001/0000000/0000000/0000000/0000000/0000000/0000000",
+    "query": 25,
+    "status": "unread"
+   },
+   {
+    "demos": 4,
+    "family": "recolour_by_size",
+    "input": "0000000/0000000/0000000/0000000/0000000/0000000/1000000",
+    "query": 25,
+    "status": "unread"
+   }
+  ],
+  "right": 109,
+  "separating_asks": 111,
+  "separating_shrink_exceptions": [
+   {
+    "after": 4,
+    "before": 4,
+    "demos": 2,
+    "family": "colour_map",
+    "input": "007/087/000/811",
+    "query": 19,
+    "status": "answered"
+   },
+   {
+    "after": 4,
+    "before": 4,
+    "demos": 2,
+    "family": "colour_map",
+    "input": "15/55/55",
+    "query": 23,
+    "status": "answered"
+   },
+   {
+    "after": 4,
+    "before": 4,
+    "demos": 2,
+    "family": "colour_map",
+    "input": "51/22/55",
+    "query": 29,
+    "status": "answered"
+   },
+   {
+    "after": 4,
+    "before": 4,
+    "demos": 3,
+    "family": "colour_map",
+    "input": "000/585/058",
+    "query": 7,
+    "status": "answered"
+   },
+   {
+    "after": 4,
+    "before": 4,
+    "demos": 3,
+    "family": "colour_map",
+    "input": "1130/9135/1339/9391",
+    "query": 18,
+    "status": "answered"
+   },
+   {
+    "after": 4,
+    "before": 4,
+    "demos": 3,
+    "family": "colour_map",
+    "input": "131/201/113",
+    "query": 28,
+    "status": "answered"
+   }
+  ],
+  "still_by_status": {
+   "ambiguous": 2,
+   "unread": 11
+  },
+  "still_refused": 13,
+  "wrong": 0
+ },
+ "baseline": {
+  "ambiguous": 98,
+  "refusals": 122,
+  "statuses": {
+   "ambiguous": 98,
+   "answered": 938,
+   "unread": 24,
+   "unsolved": 5,
+   "untested": 15
+  },
+  "unread": 24
+ },
+ "exactness": {
+  "certain_float_divisions": {
+   "evaluation/colour_ask.py": 0,
+   "reasoning/colour_induction.py": 0,
+   "reasoning/colour_induction_study.py": 0
+  },
+  "float_sites": {
+   "evaluation/colour_ask.py": 0,
+   "reasoning/colour_induction.py": 0,
+   "reasoning/colour_induction_study.py": 0
+  },
+  "total_certain_float_divisions": 0,
+  "total_float_sites": 0
+ },
+ "fixed_tasks": {
+  "ambiguous": {
+   "ask": "100/000",
+   "ask_separates": true,
+   "demos": 2,
+   "family": "mirror_h",
+   "key_words": true,
+   "names_input": true,
+   "ok": false,
+   "query": "005/071",
+   "seed": 2001,
+   "status": "ambiguous"
+  },
+  "unread": {
+   "ask": "000000/000000/900000/900099/999099/000000",
+   "ask_separates": true,
+   "demos": 2,
+   "family": "recolour_by_size",
+   "key_words": true,
+   "names_input": true,
+   "ok": false,
+   "query": "000000/090000/900000/900099/999099/000000",
+   "seed": 2000,
+   "status": "unread"
+  }
+ },
+ "fresh": false,
+ "marks": {
+  "Q1": true,
+  "Q2": true,
+  "Q3": true,
+  "Q4": true,
+  "Q5": false,
+  "Q6": true,
+  "Q7": true,
+  "Q8": true
+ },
+ "marks_taken": 8,
+ "met": 7,
+ "no_output_control": {
+  "after": 0,
+  "all_outputs_removed": true,
+  "before": 6,
+  "demos": 2,
+  "family": "mirror_h",
+  "final": "unsolved",
+  "first_input": "100/000",
+  "first_reply_none": true,
+  "grade": "refused",
+  "query": "005/071",
+  "removed": 6,
+  "seed": 2001,
+  "survivors_with_output": 6
+ },
+ "phase_481": {
+  "arc_right": [
+   "1e0a9b12",
+   "a85d4709",
+   "ae58858e",
+   "b91ae062",
+   "d631b094"
+  ],
+  "fresh": true,
+  "in": {
+   "queries": 1080,
+   "refused": 142,
+   "right": 938,
+   "wrong": 0
+  },
+  "met": 9,
+  "missed": [
+   "C3",
+   "C4",
+   "L"
+  ],
+  "out": {
+   "queries": 360,
+   "refused": 322,
+   "right": 28,
+   "wrong": 10
+  },
+  "taken": 12
+ },
+ "set": {
+  "demos": [
+   2,
+   3,
+   4
+  ],
+  "families": [
+   "flip_h",
+   "gravity_down",
+   "crop",
+   "scale2",
+   "tile2x2",
+   "mirror_h",
+   "complete_h",
+   "flip_v_then_scale2",
+   "colour_map",
+   "recolour_by_size",
+   "enclosed_fill",
+   "half_logic"
+  ],
+  "max_asks": 3,
+  "queries": 1080
+ },
+ "taken": "2026-12-23"
+}

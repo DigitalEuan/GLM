@@ -7,8 +7,10 @@
 # Last altered 23 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'planned: the ask round on the in-vocabulary refusals read against the Phase 481 baseline
-  of 938 right, 0 wrong and 142 refused of 1,080, with the separate ask marks Q1–Q8 and E1.'
+deciding_figure: 109 of 122 ambiguous or unread in-vocabulary refusals answered right after asking, 0
+  wrong, 13 still refused, 130 asks (all 109 in one ask; pool held an input for 118 of 122); Q1–Q4 and
+  Q6–Q8 met, Q5 missed (7 of 8 marks); Phase 481 report fresh with 938 right, 0 wrong and 142 refused
+  of 1,080.
 directives:
 - D7
 - D13
@@ -16,18 +18,21 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - evaluation/colour_ask.py
   - reasoning/colour_induction.py
   - reasoning/colour_induction_study.py
   - reasoning/pipeline_ask.py
   - tools.py
   lean: []
   lean_held: []
-  lean_missing: []
-  missing:
-  - evaluation/colour_ask.py
-  - tests/test_colour_ask.py
+  lean_missing:
+  - ColourInduction
+  missing: []
   prose: COLOUR_ASK_STUDY.md
-  test: []
+  test:
+  - test_arc_agi.py
+  - test_colour_ask.py
+  - test_colour_induction.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -51,8 +56,17 @@ marks:
   - Q7
   - Q8
   - E1
-  met: []
-  missed: []
+  met:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - Q6
+  - Q7
+  - Q8
+  - E1
+  missed:
+  - Q5
 perturbations: []
 phase: 0
 predecessors: []
@@ -87,12 +101,17 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: Asking for the separating example on colour-induction tasks
-verdict: The answer should be yes. On the 1,080 in-vocabulary queries of the stored colour-induction generator,
-  the shipped solver answers 938 right, 0 wrong and refuses 142; 98 of the refusals are ambiguous and
-  24 are unread. The round adds a declared candidate pool, a choice of one separating or reading input,
-  an ask loop that filters the hypotheses by the oracle's reply (a grid or no output), and a sentence
-  and figure in `tool induce`'s refusal that names the input. The stored report of 23 December 2026 is
-  expected to read most of those refusals answered right after asking, 0 wrong, with every separating
-  ask removing at least one survivor, and the Phase 481 report is retaken and fresh with its figures unchanged.
-  No held-out claim is made; the 50 stored ARC tasks stay seen.
+verdict: 'The result is 7 of 8 marks met; Q5 is missed. On the 1,080 in-vocabulary queries of the stored
+  colour-induction generator, the shipped solver answers 938 right, 0 wrong and refuses 142; 98 of the
+  refusals are ambiguous and 24 are unread. The round adds a declared candidate pool, a choice of one
+  separating or reading input, an ask loop that records the oracle''s reply (a grid or no output), and
+  a sentence and figure in the refusal of `tool induce` that names the input. With the task''s true rule
+  as oracle, asking answers **109 of the 122** ambiguous or unread refusals right within three asks, **0
+  wrong**, 13 still refused, in 130 asks; all 109 right answers took one ask, and the pool holds an input
+  at the first ask for 118 of 122. Marks Q1–Q4 and Q6–Q8 are met and **Q5 is missed** (7 of 8): 6 separating
+  asks on `colour_map` read unread parameters instead of removing a survivor, and all 19 reading asks
+  on `colour_map` and `recolour_by_size` left the unread parameter unresolved. The new report `_derived/colour_ask_report.json`
+  is stored on 23 December 2026 and the Phase 481 report is retaken and fresh with its figures unchanged
+  (938 right, 0 wrong, 142 refused in vocabulary; 28 right, 10 wrong, 322 refused outside; 5 of 50 ARC
+  tasks right; 9 of 12 marks). No held-out claim is made; the 50 stored ARC tasks stay seen.'
 wobble_deps: []

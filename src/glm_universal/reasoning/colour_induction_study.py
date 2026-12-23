@@ -5,6 +5,10 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 482: ``task_with_rule`` returns a
+task's true rule beside its demonstrations and truth, for the ask loop of
+``COLOUR_ASK_STUDY.md``).*
+
 *Reconstructed 31 October 2026 (repository check): the original was lost in
 the October 2026 reorganisation; rebuilt from ``MASTER_PLAN.md`` (Phase 178:
 marks C1-C6, R1-R3, B, L, T; 1,080 in-vocabulary queries; 360 at three
@@ -77,7 +81,8 @@ from . import colour_induction as ci
 from . import pipeline_kit as pk
 
 __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
-           "task", "synthetic", "arc", "binary", "compute", "measure",
+           "task", "task_with_rule", "synthetic", "arc", "binary",
+           "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
 
@@ -374,9 +379,9 @@ def _make(name: str, s: pk.Stream) -> Tuple[Callable[[pk.Stream], Grid], Rule]:
     raise KeyError(name)
 
 
-def task(name: str, seed: int, demos: int):
-    """``(pairs, (query, truth))`` for one task: ``demos`` demonstrations
-    with distinct inputs, and a query input distinct from them."""
+def task_with_rule(name: str, seed: int, demos: int):
+    """``(pairs, (query, truth), rule)`` for one task (Phase 482: the true
+    rule is returned too, so an ask loop can use it as the oracle)."""
     s = pk.Stream(seed * 7919 + sum(ord(c) for c in name) + 178)
     sample, rule = _make(name, s)
     xs: List[Grid] = []
@@ -388,7 +393,14 @@ def task(name: str, seed: int, demos: int):
             xs.append(x)
     pairs = [(x, rule(x)) for x in xs[:demos]]
     q = xs[demos]
-    return pairs, (q, rule(q))
+    return pairs, (q, rule(q)), rule
+
+
+def task(name: str, seed: int, demos: int):
+    """``(pairs, (query, truth))`` for one task: ``demos`` demonstrations
+    with distinct inputs, and a query input distinct from them."""
+    pairs, truth, _rule = task_with_rule(name, seed, demos)
+    return pairs, truth
 
 
 # ── the synthetic measurement ──────────────────────────────────────────────

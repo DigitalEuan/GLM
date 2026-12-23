@@ -16,6 +16,8 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Last altered 23 December 2026 (Phase 482: §9 notes that the separating-example ask is taken in part in COLOUR_ASK_STUDY.md -- 109 of 122 ambiguous or unread in-vocabulary refusals answered right after asking, 0 wrong, Q5 missed on the reading criterion; the conversation-held ask stays open).*
+
 *Last altered 23 December 2026 (Phase 481 measured: §10 records the measured figures, the marks V1–V5 and E1 (5 of 6 met, V3 missed by its literal 0-wrong-outside condition) and the evidence that the 50 stored tasks are seen, not held out).*
 
 *Pre-registration 23 December 2026 (Phase 481: §10 declares one bounded round on the `rule-induction` row — three exact families added to `reasoning/colour_induction.py`, the parameter-free operators `scale_by_distinct` and `bar_of_cells` and the fitted family `row_marker_colour`, with marks V1–V5 and E1 fixed before any code edit or wider solver run; the 50 stored tasks are declared seen, not held out, and no fresh held-out ARC set is in the tree).*
@@ -307,7 +309,13 @@ both give 0 wrong inside and outside the families.
   tasks are no longer held out for this solver;
 * asking for the separating example on colour tasks (C2 missed: 302 of 360 at
   three demonstrations; 192 disagreements and 122 unread parameters are
-  refusals an ask could resolve);
+  refusals an ask could resolve) — **taken in part by Phase 482**
+  ([`COLOUR_ASK_STUDY.md`](COLOUR_ASK_STUDY.md)): the ask loop answers 109 of
+  the 122 ambiguous or unread in-vocabulary refusals right with 0 wrong, 13
+  still refused, 130 asks, and `tool induce` names the input; Q5 is missed
+  (reading asks do not yet resolve the query's unread parameter, and 6
+  separating asks on `colour_map` read instead of removing a survivor);
+  holding the ask open in the conversation stays open;
 * a family set on which the span rule prevents an error the unread rule does
   not (C4 missed at the second take: the span rule cost 83 right answers and
   prevented none);
