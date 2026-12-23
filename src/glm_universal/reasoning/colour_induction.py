@@ -4,6 +4,11 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 484: the two-grid fallback pool --
+``fallback_pool`` is examined by ``ask_choice`` only when the declared pool
+has no usable grid; ``ask_loop`` takes ``fallback=False`` for the unchanged
+control; ``COLOUR_ASK_POOL_STUDY.md``).*
+
 *Last altered 23 December 2026 (Phase 483: the corrected reading ask --
 ``ask_choice`` detects a candidate that triggers the unread parameter the
 query needs and ranks by fully read survivors then labels hit; ``ask_loop``
@@ -936,6 +941,52 @@ def candidate_pool(pairs: Pairs, query: Grid,
     return pool
 
 
+def fallback_pool(pairs: Pairs, query: Grid,
+                  bg: Optional[int] = None) -> List[Grid]:
+    """The declared two-grid fallback pool, used only when
+    :func:`candidate_pool` holds no usable grid (Phase 484).
+
+    ``c1`` is the first non-background colour of the query in reading order,
+    or the phase 482 mark (1, or 2 when the background is 1) when the query
+    has no non-background cell; ``c2`` is the first colour in 1..9 that is
+    neither the background nor ``c1``.  The two grids of the query's shape
+    are the background with (F1) two adjacent cells set to ``c1`` and (F2)
+    the same two cells set to ``c1`` then ``c2``; the cell pair is (0, 0)
+    and (0, 1) when the width is at least 2, else (0, 0) and (1, 0).  A grid
+    with fewer than two cells gives no probe; the query, a demonstration
+    input and a repeat are skipped."""
+    bg = background(pairs, query) if bg is None else bg
+    h, w = _shape(query)
+    cells = [(r, c) for r in range(h) for c in range(w)]
+    c1 = None
+    for r, c in cells:
+        if query[r][c] != bg:
+            c1 = query[r][c]
+            break
+    if c1 is None:
+        c1 = 1 if bg != 1 else 2
+    c2 = next(v for v in range(1, 10) if v not in (bg, c1))
+    seen = {query} | {x for x, _ in pairs}
+    out: List[Grid] = []
+
+    def add(g) -> None:
+        grid = tuple(tuple(row) for row in g)
+        if grid not in seen and grid not in out:
+            out.append(grid)
+
+    if h * w >= 2:
+        pos = ((0, 0), (0, 1)) if w >= 2 else ((0, 0), (1, 0))
+        g = [[bg] * w for _ in range(h)]
+        for r, c in pos:
+            g[r][c] = c1
+        add(g)
+        g = [[bg] * w for _ in range(h)]
+        g[pos[0][0]][pos[0][1]] = c1
+        g[pos[1][0]][pos[1][1]] = c2
+        add(g)
+    return out
+
+
 def _outcome_info(reading: Dict[str, object], pairs: Pairs, bg: int):
     """A function giving one survivor's reply and missing labels on a grid.
 
@@ -976,33 +1027,13 @@ def _outcome_fn(reading: Dict[str, object], pairs: Pairs, bg: int):
     return out
 
 
-def ask_choice(pairs: Pairs, query: Grid,
-               reading: Optional[Dict[str, object]] = None
-               ) -> Optional[Dict[str, object]]:
-    """The one further input to ask about, or ``None`` when the pool has no
-    separating or reading input.
-
-    A candidate triggers an unread parameter the query needs when a fitted
-    survivor's missing labels on the candidate meet that survivor's unread
-    labels on the query; a survivor is fully read there when every label it
-    lacks on the query is triggered.  A candidate is usable when the
-    survivors split on it (at least two distinct replies, no output counted
-    as a reply) or it triggers at least one query unread label.  The choice
-    is the smallest key: the most fully read survivors, then the most labels
-    hit, then a splitting candidate whose every reply block decides the
-    query, then the fewest worst query answers and smallest worst block and
-    most distinct replies (0, 0 and 0 for a non-splitting candidate), then
-    pool order (Phase 483)."""
-    if reading is None:
-        reading = read_task(pairs, query)
-    surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
-    if not surv:
-        return None
-    bg = int(reading["background"])             # type: ignore[arg-type]
-    info = _outcome_info(reading, pairs, bg)
-    on_query = [info(s, query)[0] for s in surv]
+def _pick_choice(surv: List[Survivor], info, on_query: List[Optional[Grid]],
+                 candidates: List[Grid]):
+    """The Phase 483 best usable candidate over ``candidates``, or
+    ``None`` when none splits the survivors or triggers a query unread
+    label."""
     best = None
-    for idx, x in enumerate(candidate_pool(pairs, query, bg)):
+    for idx, x in enumerate(candidates):
         reps: List[Optional[Grid]] = []
         full = 0
         hits = 0
@@ -1041,6 +1072,41 @@ def ask_choice(pairs: Pairs, query: Grid,
                            "hits": hits, "decides": False}
         if best is None or key < best[0]:
             best = (key, x, choice_info)
+    return best
+
+
+def ask_choice(pairs: Pairs, query: Grid,
+               reading: Optional[Dict[str, object]] = None,
+               fallback: bool = True
+               ) -> Optional[Dict[str, object]]:
+    """The one further input to ask about, or ``None`` when the pool has no
+    separating or reading input.
+
+    A candidate triggers an unread parameter the query needs when a fitted
+    survivor's missing labels on the candidate meet that survivor's unread
+    labels on the query; a survivor is fully read there when every label it
+    lacks on the query is triggered.  A candidate is usable when the
+    survivors split on it (at least two distinct replies, no output counted
+    as a reply) or it triggers at least one query unread label.  The choice
+    is the smallest key: the most fully read survivors, then the most labels
+    hit, then a splitting candidate whose every reply block decides the
+    query, then the fewest worst query answers and smallest worst block and
+    most distinct replies (0, 0 and 0 for a non-splitting candidate), then
+    pool order (Phase 483).  When the declared pool holds no usable grid and
+    ``fallback`` is on, the two-grid :func:`fallback_pool` is tried by the
+    same rule (Phase 484)."""
+    if reading is None:
+        reading = read_task(pairs, query)
+    surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
+    if not surv:
+        return None
+    bg = int(reading["background"])             # type: ignore[arg-type]
+    info = _outcome_info(reading, pairs, bg)
+    on_query = [info(s, query)[0] for s in surv]
+    best = _pick_choice(surv, info, on_query, candidate_pool(pairs, query, bg))
+    if best is None and fallback:
+        best = _pick_choice(surv, info, on_query,
+                            fallback_pool(pairs, query, bg))
     if best is None:
         return None
     _key, x, chosen = best
@@ -1074,7 +1140,7 @@ def ask_text(pairs: Pairs, query: Grid,
 
 def ask_loop(pairs: Pairs, query: Grid,
              oracle: Callable[[Grid], Optional[Grid]],
-             max_asks: int = 3) -> Dict[str, object]:
+             max_asks: int = 3, fallback: bool = True) -> Dict[str, object]:
     """Solve, and while the verdict is ``ambiguous`` or ``unread`` ask the
     oracle for the chosen input's reply, up to ``max_asks`` times.
 
@@ -1087,7 +1153,7 @@ def ask_loop(pairs: Pairs, query: Grid,
     asks: List[Dict[str, object]] = []
     no_input = False
     while r["status"] in ("ambiguous", "unread") and len(asks) < max_asks:
-        choice = ask_choice(demos, query, reading)
+        choice = ask_choice(demos, query, reading, fallback=fallback)
         if choice is None:
             no_input = True
             break

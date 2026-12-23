@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 23 December 2026 (Phase 484: COLOUR_ASK_POOL_STUDY.md answers the last two residual refusals with a two-probe fallback pool -- 122 of 122 refusals right, 0 wrong, 123 asks, 8 of 8 marks; this report stays as the Phase 483 record).*
+
 *Created 23 December 2026 by the development round of Phase 483 (directives D7 and D13): the corrected reading ask on colour induction is pre-registered here before any code edit and before the measurement of record.*
 *Last altered 23 December 2026 (Phase 483 pre-registration).*
 
@@ -207,7 +209,10 @@ right of 1,080. The tool sentence also says what the reading grid does.
 studies):**
 (1) the two residual ambiguous refusals named above — a candidate for
     `recolour_by_size` seed 2023 and a second ask for `mirror_h` seed 2024 —
-    under a declared cost bound, or record them as the pool's limit;
+    under a declared cost bound, or record them as the pool's limit — **done
+    in Phase 484** ([`COLOUR_ASK_POOL_STUDY.md`](COLOUR_ASK_POOL_STUDY.md)):
+    the two-probe fallback pool answers all 122 refusals right, 0 wrong,
+    123 asks, 8 of 8 marks;
 (2) hold the ask open in the conversation and read the reply back as a
     demonstration (Phase 173's stacked dialogue can carry it);
 (3) a fresh held-out ARC set (none is in the tree; the 50 stored tasks are

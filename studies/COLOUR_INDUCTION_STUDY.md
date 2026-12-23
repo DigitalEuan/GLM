@@ -16,6 +16,8 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Last altered 23 December 2026 (Phase 484: §9 notes the two-probe fallback pool in COLOUR_ASK_POOL_STUDY.md -- the last two residual ambiguous refusals answered right, all 122 ambiguous or unread in-vocabulary refusals right after asking, 0 wrong, 0 still refused, 123 asks, 8 of 8 marks; the conversation-held ask stays open).*
+
 *Last altered 23 December 2026 (Phase 483: §9 notes that the reading criterion is fixed in COLOUR_ASK_READ_STUDY.md -- 120 of 122 ambiguous or unread in-vocabulary refusals answered right after asking, 0 wrong, 2 still refused, all 24 baseline unread queries right, 8 of 8 marks; the conversation-held ask stays open).*
 
 *Last altered 23 December 2026 (Phase 482: §9 notes that the separating-example ask is taken in part in COLOUR_ASK_STUDY.md -- 109 of 122 ambiguous or unread in-vocabulary refusals answered right after asking, 0 wrong, Q5 missed on the reading criterion; the conversation-held ask stays open).*
@@ -320,8 +322,13 @@ both give 0 wrong inside and outside the families.
   **Phase 483 fixed that criterion**
   ([`COLOUR_ASK_READ_STUDY.md`](COLOUR_ASK_READ_STUDY.md)): 120 of 122
   refusals right, 0 wrong, 2 still refused, all 24 baseline unread queries
-  right, 0 exceptions, 8 of 8 marks; holding the ask open in the conversation
-  stays open;
+  right, 0 exceptions, 8 of 8 marks; **Phase 484 added a two-probe
+  fallback pool** ([`COLOUR_ASK_POOL_STUDY.md`](COLOUR_ASK_POOL_STUDY.md)):
+  tried only when the declared pool has no usable grid, it answers the last
+  two residual refusals right, so all 122 ambiguous or unread in-vocabulary
+  refusals are right with 0 wrong and 0 still refused in 123 asks, at most
+  23 candidate grids per ask, 8 of 8 marks; holding the ask open in the
+  conversation stays open;
 * a family set on which the span rule prevents an error the unread rule does
   not (C4 missed at the second take: the span rule cost 83 right answers and
   prevented none);

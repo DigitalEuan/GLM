@@ -7,8 +7,11 @@
 # Last altered 23 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'planned: the fallback ask round on the 1,080 in-vocabulary queries read against the
-  122 ambiguous or unread refusals of the Phase 483 baseline, with marks S1–S8 and E1.'
+deciding_figure: 122 of 122 ambiguous or unread in-vocabulary refusals answered right after asking, 0
+  wrong, 0 still refused, 123 asks (121 in one ask, 1 in two); fallback disabled gives 120 right, 0 wrong,
+  2 still refused with 120 of 120 traces unchanged; 111 separating asks and 24 reading asks with 0 exceptions;
+  largest pool 23 grids; marks S1–S8 and E1 met (8 of 8); Phase 481 report fresh with 938 right, 0 wrong
+  and 142 refused of 1,080.
 directives:
 - D7
 - D13
@@ -16,16 +19,22 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - evaluation/colour_ask_pool.py
   - reasoning/colour_induction.py
+  - reasoning/colour_induction_study.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/colour_ask_pool.py
-  - tests/test_colour_ask_pool.py
+  missing: []
   prose: COLOUR_ASK_POOL_STUDY.md
-  test: []
+  test:
+  - test_arc_agi.py
+  - test_colour_ask.py
+  - test_colour_ask_pool.py
+  - test_colour_ask_read.py
+  - test_colour_induction.py
+  - test_wiring_round.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -49,7 +58,16 @@ marks:
   - S7
   - S8
   - E1
-  met: []
+  met:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  - S7
+  - S8
+  - E1
   missed: []
 perturbations: []
 phase: 0
@@ -85,14 +103,18 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'When the pool has no usable input: a two-probe fallback ask on colour induction'
-verdict: 'The answer should be yes. Phase 483 stored `_derived/colour_ask_read_report.json` at 120 right,
-  0 wrong and 2 still refused of the 122 ambiguous or unread in-vocabulary refusals, both residual refusals
-  ambiguous: `mirror_h` seed 2024 is still ambiguous after one separating ask and then has no usable input,
-  and `recolour_by_size` seed 2023 has no usable input at the first ask. The round keeps the Phase 482
-  and 483 declared pool and choice unchanged and adds a fallback of at most two grids, tried only when
-  `ask_choice` finds no usable input in that pool: a two-cell bar of the first non-background colour of
-  the query, and a two-cell pair of two distinct colours. A new report `_derived/colour_ask_pool_report.json`
-  of 23 December 2026 is expected to read all 122 refusals answered right with 0 wrong, 0 still refused,
-  121 right in one ask and one right in two asks, and the Phase 483 fixed tasks, no-output control and
-  reports unchanged. No held-out claim is made; the 50 stored ARC tasks stay seen.'
+verdict: 'The result is 8 of 8 marks met. Phase 483 stored `_derived/colour_ask_read_report.json` at 120
+  right, 0 wrong and 2 still refused of the 122 ambiguous or unread in-vocabulary refusals, both residual
+  refusals ambiguous: `mirror_h` seed 2024 was still ambiguous after one separating ask and then had no
+  usable input, and `recolour_by_size` seed 2023 had no usable input at the first ask. The round keeps
+  the Phase 482 and 483 declared pool and choice unchanged and adds a fallback of at most two grids, tried
+  only when `ask_choice` finds no usable input in that pool: a two-cell bar of the first non-background
+  colour of the query, and a two-cell pair of two distinct colours. The new report `_derived/colour_ask_pool_report.json`
+  of 23 December 2026 reads **122 right, 0 wrong, 0 still refused, 123 asks**: 121 of 122 right answers
+  in one ask and `mirror_h` seed 2024 right in two asks (`100/000` then the fallback two-colour grid `120/000`),
+  with the declared pool alone reproducing the Phase 483 tally exactly (120 right, 0 wrong, 2 still refused)
+  and the same ask trace on all 120 right answers; 111 separating asks and 24 reading asks with 0 exceptions;
+  the largest pool is 23 grids; the Phase 483 fixed tool tasks, no-output control and reports are unchanged
+  and the Phase 481 report is fresh with its figures unchanged. No held-out claim is made; the 50 stored
+  ARC tasks stay seen.'
 wobble_deps: []

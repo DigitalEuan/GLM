@@ -15,6 +15,8 @@
 
 *Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
 
+*Last altered 23 December 2026 (Phase 484, `COLOUR_ASK_POOL_STUDY`): `colour_ask_pool.py` adds the two-probe fallback-ask measurement on the in-vocabulary colour-induction generator, the eight marks S1-S8, the two residual tasks, the unchanged control with the fallback disabled and the stored report `_derived/colour_ask_pool_report.json` dated 23 December 2026: all 122 ambiguous or unread refusals answered right after asking, 0 wrong, 0 still refused, 123 asks (121 in one ask), fallback disabled 120 right and 120 of 120 traces unchanged, largest pool 23 grids, 8 of 8 marks.*
+
 *Last altered 23 December 2026 (Phase 483, `COLOUR_ASK_READ_STUDY`): `colour_ask_read.py` adds the corrected reading-ask measurement on the in-vocabulary colour-induction generator, the eight marks R1-R8, the fixed tasks, the no-output control and the stored report `_derived/colour_ask_read_report.json` dated 23 December 2026: 120 of 122 ambiguous or unread refusals answered right after asking, 0 wrong, 2 still refused, 121 asks, all 24 baseline unread queries right, 109 separating asks and 24 reading asks with 0 exceptions, 8 of 8 marks.*
 
 *Last altered 23 December 2026 (Phase 482, `COLOUR_ASK_STUDY`): `colour_ask.py` adds the separating-example ask measurement on the in-vocabulary colour-induction generator, the eight marks Q1-Q8, the fixed tool tasks and the no-output control, and the stored report `_derived/colour_ask_report.json` dated 23 December 2026: 109 of 122 ambiguous or unread refusals answered right after asking, 0 wrong, 13 still refused, 130 asks, Q1-Q4 and Q6-Q8 met and Q5 missed.*
@@ -409,6 +411,16 @@ PYTHONPATH=src python3 -m glm_universal.evaluation.stepwise_health --timeout 120
 
 `--store` writes `_derived/stepwise_health_report.json`. The stored report reads 7/7 answerable correct, 4/4 named refusals, 0 wrong, chains gated yes, controls true and passed yes.
 
+## The two-probe fallback ask (Phase 484, taken 23 December 2026)
+
+`colour_ask_pool.py` re-runs the stored colour-induction generator's in-vocabulary set (1,080 queries) and sends every `ambiguous` or `unread` refusal to `colour_induction.ask_loop` with the task's own true rule as oracle, at most three asks, with the new two-grid fallback pool tried only when the declared Phase 482 and 483 pool holds no usable grid: a two-cell bar of the query's first non-background colour and a two-cell pair of two distinct colours. It reports the baseline, refusals answered right, asks, separating and reading ask outcomes, the two residual tasks, the two fixed Phase 483 tool tasks, the fallback-disabled control and the no-output control:
+
+```
+PYTHONPATH=src python3 -m glm_universal.evaluation.colour_ask_pool --store
+```
+
+`--store` writes `_derived/colour_ask_pool_report.json`. The stored report reads: baseline 938 right, 0 wrong, 142 refused of 1,080 (98 ambiguous, 24 unread); after asking all 122 refusals right, 0 wrong, 0 still refused, 123 asks (121 in one ask; `mirror_h` seed 2024 in two asks with the fallback two-colour grid `120/000`; `recolour_by_size` seed 2023 in one ask with the fallback bar of colour 9); fallback disabled 120 right, 0 wrong, 2 still refused with 120 of 120 ask traces unchanged; 111 separating asks and 24 reading asks with 0 exceptions; largest pool 23 candidate grids (bound 23 per ask, 69 per query); marks S1-S8 met (8 of 8); Phase 481 report fresh and unchanged, Phase 483 and Phase 482 reports unchanged.
+
 ## The corrected reading ask (Phase 483, taken 23 December 2026)
 
 `colour_ask_read.py` re-runs the stored colour-induction generator's in-vocabulary set (1,080 queries) and sends every `ambiguous` or `unread` refusal to `colour_induction.ask_loop` with the task's own true rule as oracle, at most three asks, under the corrected reading choice: a candidate triggers an unread parameter when the fitted family's missing labels on it meet the labels the query lacks, and asks are ranked by fully read survivors, labels hit, deciding split and the declared tie order. It reports the baseline, baseline unread resolution, refusals answered right, asks, separating and reading ask outcomes, the fixed tool tasks and the no-output control:
@@ -746,6 +758,7 @@ The verify frame now reads `do X and Y have the same dimensions?`, `are the dime
 | `reach_patterns.py` | the Phase 465 pattern reach set: three question classes and their 12 questions, five rates, per-class derive-vs-recall split, stored report and command line |
 | `stepwise_gap_probe.py` | the Phase 475 Stepwise adversarial gap probe (re-run in Phase 476 after the A4 repair): 12 declared multi-step questions across branch, loop-boundary and refusal/safety groups, outcomes, named gap, confident-wrong count, stored report and command line |
 | `stepwise_health.py` | the Phase 472 Stepwise Planner health check: 11 declared multi-step questions, step and tool counts, branch recovery, refusals, chain/ladder gate and stored report |
+| `colour_ask_pool.py` | the Phase 484 two-probe fallback ask: the in-vocabulary generator's 1,080 queries, the fallback pool tried only when the declared pool has no usable grid, cost bound 23 candidates per ask, marks S1-S8, the two residual tasks, the fixed tasks, the fallback-disabled and no-output controls, stored report and command line |
 | `colour_ask_read.py` | the Phase 483 corrected reading ask: the in-vocabulary generator's 1,080 queries, trigger detection and ranking, ask records of triggered and resolved labels, marks R1-R8, fixed tasks, no-output control, stored report and command line |
 | `colour_ask.py` | the Phase 482 colour-ask round: the in-vocabulary colour-induction generator's 1,080 queries, the ask loop with the true rule as oracle, marks Q1-Q8, the fixed tool tasks, the no-output control, stored report and command line |
 | `comparison_reference.py` | the Phase 471 comparison-reference set: three question classes and their 12 questions, answered-with-clause and named-refusals rates, baseline and stored report, command line |

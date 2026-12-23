@@ -1,0 +1,445 @@
+{
+ "after_asking": {
+  "any_no_input": 0,
+  "asks": 123,
+  "by_family": {
+   "colour_map": {
+    "queries": 90,
+    "refused": 8,
+    "right": 8,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "complete_h": {
+    "queries": 90,
+    "refused": 8,
+    "right": 8,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "crop": {
+    "queries": 90,
+    "refused": 11,
+    "right": 11,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "enclosed_fill": {
+    "queries": 90,
+    "refused": 0,
+    "right": 0,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "flip_h": {
+    "queries": 90,
+    "refused": 0,
+    "right": 0,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "flip_v_then_scale2": {
+    "queries": 90,
+    "refused": 5,
+    "right": 5,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "gravity_down": {
+    "queries": 90,
+    "refused": 7,
+    "right": 7,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "half_logic": {
+    "queries": 90,
+    "refused": 1,
+    "right": 1,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "mirror_h": {
+    "queries": 90,
+    "refused": 27,
+    "right": 27,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "recolour_by_size": {
+    "queries": 90,
+    "refused": 18,
+    "right": 18,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "scale2": {
+    "queries": 90,
+    "refused": 17,
+    "right": 17,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "tile2x2": {
+    "queries": 90,
+    "refused": 20,
+    "right": 20,
+    "still_refused": 0,
+    "wrong": 0
+   }
+  },
+  "first_no_input": 1,
+  "no_output_replies": 0,
+  "one_ask_right": 121,
+  "reading_asks": 24,
+  "reading_unresolved": [],
+  "right": 122,
+  "separating_asks": 111,
+  "separating_exceptions": [],
+  "still_by_status": {},
+  "still_refused": 0,
+  "wrong": 0
+ },
+ "baseline": {
+  "ambiguous": 98,
+  "refusals": 122,
+  "statuses": {
+   "ambiguous": 98,
+   "answered": 938,
+   "unread": 24,
+   "unsolved": 5,
+   "untested": 15
+  },
+  "unread": 24
+ },
+ "baseline_unread": {
+  "right": 24,
+  "still_unread": 0,
+  "unread": 24,
+  "wrong": 0
+ },
+ "control_no_fallback": {
+  "right": 120,
+  "still_refused": 2,
+  "trace_mismatches": [],
+  "traces_unchanged": 120,
+  "wrong": 0
+ },
+ "cost_bound": {
+  "asks_per_query_max": 3,
+  "base_pool_max": 21,
+  "candidates_per_ask_max": 23,
+  "candidates_per_query_max": 69,
+  "fallback_max": 2,
+  "fallback_tried": 3,
+  "max_candidates_seen": 23
+ },
+ "exactness": {
+  "certain_float_divisions": {
+   "evaluation/colour_ask_pool.py": 0,
+   "reasoning/colour_induction.py": 0,
+   "reasoning/colour_induction_study.py": 0
+  },
+  "float_sites": {
+   "evaluation/colour_ask_pool.py": 0,
+   "reasoning/colour_induction.py": 0,
+   "reasoning/colour_induction_study.py": 0
+  },
+  "total_certain_float_divisions": 0,
+  "total_float_sites": 0
+ },
+ "fixed_tasks": {
+  "ambiguous": {
+   "ask": "100/000",
+   "ask_loop_asks": 1,
+   "ask_loop_grade": "right",
+   "ask_loop_status": "answered",
+   "ask_separates": true,
+   "demos": 2,
+   "family": "mirror_h",
+   "first_triggered": false,
+   "key_words": true,
+   "mode_matches": true,
+   "names_input": true,
+   "ok": false,
+   "query": "005/071",
+   "seed": 2001,
+   "status": "ambiguous"
+  },
+  "unread": {
+   "ask": "000000/090000/900000/000099/999099/000000",
+   "ask_loop_asks": 1,
+   "ask_loop_grade": "right",
+   "ask_loop_status": "answered",
+   "ask_separates": false,
+   "demos": 2,
+   "family": "recolour_by_size",
+   "first_triggered": true,
+   "key_words": true,
+   "mode_matches": true,
+   "names_input": true,
+   "ok": false,
+   "query": "000000/090000/900000/900099/999099/000000",
+   "seed": 2000,
+   "status": "unread"
+  }
+ },
+ "fresh": false,
+ "marks": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S5": true,
+  "S6": true,
+  "S7": true,
+  "S8": true
+ },
+ "marks_taken": 8,
+ "met": 8,
+ "no_output_control": {
+  "after": 0,
+  "all_outputs_removed": true,
+  "before": 6,
+  "demos": 2,
+  "family": "mirror_h",
+  "final": "unsolved",
+  "first_input": "100/000",
+  "first_reply_none": true,
+  "grade": "refused",
+  "query": "005/071",
+  "removed": 6,
+  "seed": 2001,
+  "survivors_with_output": 6
+ },
+ "phase_481": {
+  "arc_right": [
+   "1e0a9b12",
+   "a85d4709",
+   "ae58858e",
+   "b91ae062",
+   "d631b094"
+  ],
+  "fresh": true,
+  "in": {
+   "queries": 1080,
+   "refused": 142,
+   "right": 938,
+   "wrong": 0
+  },
+  "met": 9,
+  "missed": [
+   "C3",
+   "C4",
+   "L"
+  ],
+  "out": {
+   "queries": 360,
+   "refused": 322,
+   "right": 28,
+   "wrong": 10
+  },
+  "taken": 12
+ },
+ "phase_482": {
+  "Q5": false,
+  "Q8": true,
+  "ambiguous": 98,
+  "asks": 130,
+  "fresh": false,
+  "marks_taken": 8,
+  "met": 7,
+  "one_ask_right": 109,
+  "refusals": 122,
+  "right": 109,
+  "still_refused": 13,
+  "stored": true,
+  "taken": "2026-12-23",
+  "unread": 24,
+  "wrong": 0
+ },
+ "phase_483": {
+  "ambiguous": 98,
+  "asks": 121,
+  "fresh": false,
+  "marks_taken": 8,
+  "met": 8,
+  "one_ask_right": 120,
+  "reading_asks": 24,
+  "refusals": 122,
+  "right": 120,
+  "separating_asks": 109,
+  "statuses": {
+   "ambiguous": 98,
+   "answered": 938,
+   "unread": 24,
+   "unsolved": 5,
+   "untested": 15
+  },
+  "still_refused": 2,
+  "stored": true,
+  "taken": "2026-12-23",
+  "unread": 24,
+  "unread_right": 24,
+  "wrong": 0
+ },
+ "residual_tasks": {
+  "mirror_h_2024": {
+   "ask_inputs": [
+    "100/000",
+    "120/000"
+   ],
+   "ask_status": "answered",
+   "ask_trace": [
+    {
+     "after": 6,
+     "before": 7,
+     "hits": 0,
+     "input": "100/000",
+     "reads": 0,
+     "reply": "100001/000000",
+     "resolved": [],
+     "separates": true,
+     "splits": 2,
+     "status": "ambiguous",
+     "triggered": {}
+    },
+    {
+     "after": 4,
+     "before": 6,
+     "hits": 0,
+     "input": "120/000",
+     "reads": 0,
+     "reply": "120021/000000",
+     "resolved": [],
+     "separates": true,
+     "splits": 2,
+     "status": "answered",
+     "triggered": {}
+    }
+   ],
+   "asks": 2,
+   "demos": 2,
+   "fallback_pool": [
+    "110/000",
+    "120/000"
+   ],
+   "family": "mirror_h",
+   "first_choice": {
+    "decides": false,
+    "input": "100/000",
+    "separates": true,
+    "splits": 2
+   },
+   "grade": "right",
+   "query": "000/000",
+   "second_choice": {
+    "decides": true,
+    "input": "120/000",
+    "separates": true,
+    "splits": 2
+   },
+   "seed": 2024,
+   "status": "ambiguous",
+   "tool_figure": {
+    "answers": [
+     "(none)",
+     "000000/000000"
+    ],
+    "ask": "100/000",
+    "ask_separates": true,
+    "background": 0,
+    "demonstrations": 2,
+    "skipped_by_invariant": 193,
+    "solver": "colour",
+    "status": "ambiguous",
+    "survivors": 7,
+    "tried": 686
+   },
+   "tool_ok": false,
+   "tool_text": "induce (colour): refused -- the 7 hypotheses that fit every demonstration (mirror_h, gravity_right then mirror_h, scale_by_distinct then mirror_h, mirror_h then flip_h and 3 more) disagree on the query, giving 2 different answers; any answer would be wrong for one of them; another demonstration would decide; to settle it, give the output for 100/000 -- the fitting hypotheses split 2 ways there (no output counts as a reply of its own), and its reply leaves at most 6 of the 7 fitting hypotheses [background 0; every demonstration keeps the colour set, so 193 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 686 tried]",
+   "truth": "000000/000000"
+  },
+  "recolour_by_size_2023": {
+   "ask_inputs": [
+    "990000/000000/000000/000000/000000/000000/000000"
+   ],
+   "ask_status": "answered",
+   "ask_trace": [
+    {
+     "after": 1,
+     "before": 2,
+     "hits": 0,
+     "input": "990000/000000/000000/000000/000000/000000/000000",
+     "reads": 0,
+     "reply": "770000/000000/000000/000000/000000/000000/000000",
+     "resolved": [],
+     "separates": true,
+     "splits": 2,
+     "status": "answered",
+     "triggered": {}
+    }
+   ],
+   "asks": 1,
+   "demos": 2,
+   "fallback_pool": [
+    "990000/000000/000000/000000/000000/000000/000000",
+    "910000/000000/000000/000000/000000/000000/000000"
+   ],
+   "family": "recolour_by_size",
+   "first_choice": {
+    "decides": true,
+    "input": "990000/000000/000000/000000/000000/000000/000000",
+    "separates": true,
+    "splits": 2
+   },
+   "grade": "right",
+   "query": "009999/000000/900000/099990/000000/099000/099000",
+   "second_choice": null,
+   "seed": 2023,
+   "status": "ambiguous",
+   "tool_figure": {
+    "answers": [
+     "002222/000000/100000/022220/000000/022000/022000",
+     "002222/000000/700000/022220/000000/022000/022000"
+    ],
+    "ask": "990000/000000/000000/000000/000000/000000/000000",
+    "ask_separates": true,
+    "background": 0,
+    "demonstrations": 2,
+    "skipped_by_invariant": 871,
+    "solver": "colour",
+    "status": "ambiguous",
+    "survivors": 2,
+    "tried": 8
+   },
+   "tool_ok": false,
+   "tool_text": "induce (colour): refused -- the 2 hypotheses that fit every demonstration (recolour_by_size, recolour_by_rank) disagree on the query, giving 2 different answers; any answer would be wrong for one of them; another demonstration would decide; to settle it, give the output for 990000/000000/000000/000000/000000/000000/000000 -- the fitting hypotheses split 2 ways there (no output counts as a reply of its own), and whatever its reply, the query is then decided [background 0; every demonstration keeps the shape, so 871 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 8 tried]",
+   "truth": "002222/000000/100000/022220/000000/022000/022000"
+  }
+ },
+ "set": {
+  "demos": [
+   2,
+   3,
+   4
+  ],
+  "families": [
+   "flip_h",
+   "gravity_down",
+   "crop",
+   "scale2",
+   "tile2x2",
+   "mirror_h",
+   "complete_h",
+   "flip_v_then_scale2",
+   "colour_map",
+   "recolour_by_size",
+   "enclosed_fill",
+   "half_logic"
+  ],
+  "max_asks": 3,
+  "queries": 1080
+ },
+ "taken": "2026-12-23"
+}

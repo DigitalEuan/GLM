@@ -76,6 +76,7 @@ question: When the colour-induction solver refuses an ambiguous or unread task, 
   481 solver figures, the stored reports, the iron catch test and the holds stay unchanged?
 recomputed_by: '`glm_universal.evaluation.colour_ask.colour_ask_report`'
 related:
+- COLOUR_ASK_POOL_STUDY
 - COLOUR_ASK_READ_STUDY
 reversibility:
   class: unknown

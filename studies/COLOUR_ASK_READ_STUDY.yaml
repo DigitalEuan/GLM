@@ -74,7 +74,8 @@ question: When the Phase 482 ask loop's reading choice is corrected to ask for a
   refusals right with no wrong answer, does every ask either remove a survivor or resolve the query's
   unread parameter, and do the Phase 482 figures and the holds stay unchanged?
 recomputed_by: '`glm_universal.evaluation.colour_ask_read.colour_ask_read_report`'
-related: []
+related:
+- COLOUR_ASK_POOL_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1
