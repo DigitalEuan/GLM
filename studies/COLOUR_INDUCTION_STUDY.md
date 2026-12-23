@@ -14,6 +14,8 @@
 
 ---
 
+*Pre-registration 23 December 2026 (Phase 494: §17 takes the line-drawing part of the first open item of §9, with one parameter-free line-drawing operator `lines_to_hub` and marks F1–F5 and E1 fixed before any code edit or wider solver run).*
+
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
 *Correction 23 December 2026 (Phase 492 pre-registration: §15's invariant skip of the chain tier checks colour counts and new colours only, not shape, because a turn or transpose changes shape; the boundary probe found the `chain4` rule's `transpose` changes a non-square shape; marks J1–J5 and E1 unchanged).*
@@ -1261,8 +1263,112 @@ report is fresh with digest
 `ARC_AGI_STUDY.md` G6 and §8 and `reasoning/arc_relation_graph.py` G6 are
 restated, dated; the `EXPECTED_PHASE_481` and test pins carry the nine ARC
 names; the stored Phase 486 `colour_route` and Phase 487
-`colour_conversation_full` reports are not retaken and stay as the records of
-their rounds.
+`colour_conversation_full` reports are not retaken and stay as the records of their rounds.
+
+## 17. Rule induction: a line-drawing operator to the hub on the stored ARC tasks (Phase 494)
+
+*Added 23 December 2026 (Phase 494). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the **line-drawing** part of the first open
+item of §9: "a wider vocabulary that pays its way on real grids (per-object
+operators, line drawing, local rules — a first try at local rules gave 0 new
+solves and was not shipped), measured on a **fresh held-out ARC set**: the 50
+stored tasks are no longer held out for this solver". The per-object operators
+part was taken by Phase 493 (§16); a first try at local rules gave 0 new
+solves and is not retaken. No fresh held-out ARC set is in the tree. The 50
+stored tasks, `source_material/done/arc_agi_17/data/training` (byte-identical
+to the supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases
+312, 480, 481, 488, 489, 490, 491, 492 and 493. So every figure here is a
+**development measurement on seen tasks**, not a held-out result, and no
+held-out claim is made. The round adds one exact line-drawing operator, with
+no new family generator and no change to any set count.
+
+**What is changed.** In `reasoning/colour_induction.py` and the records, and
+nothing else:
+
+1. one parameter-free **line-drawing operator** joins the vocabulary of
+   `reasoning/colour_induction.py`: `lines_to_hub(g, bg)`, placed after
+   `lift_objects`.
+   * **The hub and the markers.** It splits the grid into its 4-connected
+     non-background objects (`components(g, bg)`). It returns `None` (no
+     output, so the operator does not fit) unless exactly one object has more
+     than one cell (the **hub**) and every other object is a single cell (a
+     **marker**).
+   * **The lines.** Let the hub's row span be `h0..h1` and its column span
+     `c0..c1`. For each marker of colour `c` at `(r, k)`: if `h0 <= r <= h1`
+     and `k < c0`, it writes `c` along row `r` from column `k + 1` to
+     `c0 - 1`; if `h0 <= r <= h1` and `k > c1`, it writes `c` along row `r`
+     from column `c1 + 1` to `k - 1`; if `c0 <= k <= c1` and `r < h0`, it
+     writes `c` along column `k` from row `r + 1` to `h0 - 1`; if
+     `c0 <= k <= c1` and `r > h1`, it writes `c` along column `k` from row
+     `h1 + 1` to `r - 1`. A marker that shares neither a hub row nor a hub
+     column is left alone. Each line runs from the marker to the edge of the
+     hub, in the marker's own colour.
+   * **Refusals.** It returns `None` when any line would write over a cell
+     that is not background (so overlapping lines or a line through another
+     object are refused, never painted over). The grid shape is kept.
+   * It has `shape_keep=True` and `count_keep=False`, so it is skipped by the
+     invariant reading when a demonstration breaks shape or brings a new
+     colour; it is not in `chain_steps()`, which stays the 11
+     cell-permutation steps (7 symmetries and 4 gravities); the operator
+     count in `operators()` grows from 34 to 35.
+   * It carries `composes=False`: the two-step reading takes only operators
+     with `composes=True`, so `lines_to_hub` is tried as a single operator
+     only. The declaration fixes this because a probe in memory found that if
+     it joins the two-step chains, 9 in-vocabulary queries that are answered
+     right become ambiguous (`lines_to_hub` then a later step or an earlier
+     step then `lines_to_hub`); the operator is kept out of chains so the
+     stored synthetic tallies stay as they are. The composable `firsts` list
+     therefore stays at 32 operators.
+2. no task family, no set count, no fitted family and no other operator is
+   changed: `IN_VOCAB` stays 15 families (1,350 queries), `OUT_VOCAB` stays
+   5 families (450 queries), and `reasoning/colour_induction_study.py` only
+   gains dated notes.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **F1** | the new line-drawing operator in `reasoning/colour_induction.py` | `lines_to_hub` is in `operators()` with `shape_keep=True`, `count_keep=False` and `composes=False`; `operators()` holds 35 operators, `chain_steps()` still holds the 11 cell-permutation steps and the composable `firsts` list holds 32 operators, not 33; a direct control with one 2x2 hub and aligned markers draws the horizontal and vertical lines to the hub and leaves unaligned markers alone; a grid with two multi-cell objects, a grid with no multi-cell object and a line that would cross another object return `None`; a two-step reading never names `lines_to_hub`; the focused tests hold |
+| **F2** | the 50 stored ARC tasks (seen, development only) and `tool arc` | the stored tasks read **10 right, 0 wrong, 40 refused**; the new right task is `d43fd935`, answered right by `lines_to_hub` on all three of its training pairs and on its test; the other 9 right tasks are the same 9 (`00dbd492`, `1e0a9b12`, `45737921`, `5521c0d9`, `7953d61e`, `a85d4709`, `ae58858e`, `b91ae062`, `d631b094`); no task becomes wrong; `tool arc d43fd935` is right; the ARC graph G6 tally is restated to 10 right, 0 wrong and 40 refused |
+| **F3** | no regression on the in-vocabulary set, the tool and the report marks | in vocabulary 1,350 queries: 1,183 right, 0 wrong, 167 refused; at three demonstrations 414 of 450 (92.00 %), so C1 and C2 stay true; statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; span rule prevents 90 wrong answers at a cost of 15 (C4 stays met); first take gives 2 wrong; eager gives 19 wrong inside; `tool induce` gives `430/050` by the colour solver; the report holds 11 of 12 marks with only L missed; the live ask loop stays 137 right, 0 wrong, 151 asks and the live Phase 487 conversation over 1,350 queries reads 1,320 right, 0 wrong, 30 refused | those figures match |
+| **F4** | no regression outside, binary tasks, chain tier and invariant reading | outside the vocabulary 450 queries: 0 right, 0 wrong, 450 refused, so C3 stays true; binary 200 of 200 through the router and 200 through `tool induce`; eager gives 91 wrong outside; invariant reading skips 641,709 hypotheses over 1,800 queries with 0 verdicts changed (640,627 plus 1,082 queries where `lines_to_hub` is skipped); the chain tier figures stay 544 queries, 324,038 extensions tried, 0 bounded, 64 states at most and 180 survivors; `tool arc 1e0a9b12` is right; no task moves from right to refused except the stored tally above | those figures match |
+| **F5** | the stored report, records, pins and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh; §17 records its figures and marks; §3 and §10–§16 stay as written; `ARC_AGI_STUDY.md` G6 and §8 and `reasoning/arc_relation_graph.py` G6 are restated, dated, to 10 right, 0 wrong, 40 refused with the ten task names; `colour_conversation.py`'s `EXPECTED_PHASE_481` and the pins in `test_arc_agi.py`, `test_colour_route.py` and `test_colour_conversation_full.py` carry the ten names; `test_colour_induction.py` gains one test for `lines_to_hub` and `d43fd935` (23 tests); vocabulary counts, tests and docs carry dated notes | report fresh, figures match, records dated |
+| **E1** | exactness and the holds | exact integers, tuples and strings only; 0 float sites and 0 certain float divisions in changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1-G3 unchanged; no held check run; no Lean claim |
+
+**Expected, if the changes fit as the probes showed.** The probes ran in
+memory before this declaration and are disclosed here: `lines_to_hub` fits
+all three training pairs and the test answer of `d43fd935` (10 right, 0
+wrong, 40 refused over the 50 stored tasks: the old 9 right plus `d43fd935`),
+and no other stored task fits it; tried as a single operator only (not in
+two-step chains), it changes no synthetic verdict or answer, keeps the chain
+figures at 544 queries, 324,038 extensions, 0 bounded and 64 states at most,
+adds one skipped hypothesis on 1,082 of the 1,800 queries (invariant skipped
+641,709, up from 640,627, with 0 verdicts changed), and leaves the live ask
+loop (137 right, 0 wrong, 151 asks) and the live Phase 487 conversation
+(1,320 right, 0 wrong, 30 refused) unchanged; kept in two-step chains it
+would turn 9 answered in-vocabulary queries into ambiguous refusals, so
+`composes=False` is declared. The expected figures are therefore: stored ARC
+10 right, 0 wrong, 40 refused; in vocabulary 1,350 queries 1,183 right, 0
+wrong, 167 refused with 414 of 450 at three demonstrations; outside the
+vocabulary 450 queries 0 right, 0 wrong, 450 refused; binary 200 of 200 both;
+statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved
+364, undefined 0; invariant skipped 641,709 with 0 verdicts changed; span rule
+prevents 90 and costs 15; first take gives 2 wrong; eager gives 19 wrong
+inside and 91 outside; the live ask loop stays 137 right, 0 wrong, 151 asks;
+the live Phase 487 conversation gives 1,320 right, 0 wrong, 30 refused; and
+the report holds 11 of 12 marks (only L missed).
+
+**What this does not do.** It makes no held-out claim; it adds no other
+operator, no local-rule family and no new task family; it does not change any
+operator, fitted family, chain step, task generator or set count; it does not
+compose `lines_to_hub` in two-step chains or in the chain ladder; it does not
+retake the stored Phase 486 `colour_route` or Phase 487
+`colour_conversation_full` reports; it does not change `is_colour_task`,
+the ask choice, the conversation, the binary pipeline kit or
+`source_material/`.
 
 ## In one paragraph
 
