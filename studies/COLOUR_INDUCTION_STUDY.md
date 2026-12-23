@@ -14,6 +14,8 @@
 
 ---
 
+*Pre-registration 23 December 2026 (Phase 495: §18 takes the local-rule part of §9, measures one fitted 3x3 local background rule as a candidate family on the seen stored ARC tasks and the synthetic sets, keeps it out of the shipped vocabulary under a declared decision rule, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 494 measured: §17 records the measured figures, marks F1–F5 and E1 all met, and the evidence that the 50 stored tasks are seen, not held out; the line-drawing operator `lines_to_hub` answers `d43fd935` right so the stored ARC tally is 10 right, 0 wrong, 40 refused, in vocabulary stays 1,183 right, 0 wrong, 167 refused of 1,350, outside stays 0 right, 0 wrong, 450 refused of 450, invariant skipped is 641,709 with 0 verdicts changed, and the report holds 11 of 12 marks with only L missed).*
 
 *Pre-registration 23 December 2026 (Phase 494: §17 takes the line-drawing part of the first open item of §9, with one parameter-free line-drawing operator `lines_to_hub` and marks F1–F5 and E1 fixed before any code edit or wider solver run).*
@@ -1427,6 +1429,104 @@ restated, dated; the `EXPECTED_PHASE_481` and test pins carry the ten ARC
 names; the stored Phase 486 `colour_route` and Phase 487
 `colour_conversation_full` reports are not retaken and stay as the records of
 their rounds.
+
+## 18. Rule induction: a local-rule family measured, not shipped, on the stored ARC tasks (Phase 495)
+
+*Added 23 December 2026 (Phase 495). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the **local-rule** part of the first open item
+of §9: "a wider vocabulary that pays its way on real grids (per-object
+operators, line drawing, local rules — a first try at local rules gave 0 new
+solves and was not shipped), measured on a **fresh held-out ARC set**: the 50
+stored tasks are no longer held out for this solver". Per-object operators
+were taken by Phase 493 (§16) and line drawing by Phase 494 (§17). No fresh
+held-out ARC set is in the tree. The 50 stored tasks,
+`source_material/done/arc_agi_17/data/training` (byte-identical to the
+supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases 312,
+480, 481, 488, 489, 490, 491, 492, 493 and 494. So every figure here is a
+**development measurement on seen tasks**, not a held-out result, and no
+held-out claim is made.
+
+**What the round tests.** A local rule reads each output cell from a small
+neighbourhood of that cell. The round builds one exact local-rule candidate,
+measures it as a window on how far such a rule can go under the gate, and
+follows a decision rule fixed now: it joins the shipped vocabulary only if it
+answers at least one stored ARC task right, gives 0 wrong answers and loses
+no answered query on the 1,800 synthetic queries; otherwise it stays out of
+the shipped vocabulary and the round records the measurement.
+
+**What is changed.** In `reasoning/colour_induction.py`,
+`reasoning/colour_induction_study.py` and the records, and nothing else:
+
+1. one exact fitted **local-rule candidate** is defined in
+   `reasoning/colour_induction.py` as `CANDIDATE_FITTED`, a fitted family
+   named `local_rule_3x3` with `shape_keep=True`:
+   * It requires every demonstration input and output to have the same
+     shape. Every non-background input cell must keep its colour (otherwise
+     the family does not fit).
+   * Each background cell's **key** is its 3x3 neighbourhood, read in row
+     order as nine colours with cells outside the grid read as the
+     background. The fitted table maps each key to the output colour the
+     demonstrations gave it; two cells with the same key and different
+     output colours mean the family does not fit.
+   * On a query, a background cell whose key the table holds takes the
+     mapped colour; a background cell whose key it lacks is **unread** and
+     the whole output is `None` with that neighbourhood named. Non-background
+     cells stay as they are. It is tested by leave-one-out like the other
+     fitted families of `FITTED`.
+2. `read_task(pairs, query, invariant=True, fitted=None)` and
+   `colour_induction_study.synthetic(fitted=None)` accept an optional
+   sequence of fitted families; when it is `None` they use `FITTED` exactly
+   as before, so the shipped reading is unchanged by construction.
+3. `colour_induction_study.local_rule_candidate()` measures the candidate
+   with `synthetic(fitted=FITTED + (CANDIDATE_FITTED,))` and on the 50
+   stored tasks, and `compute()` records it in the stored report under
+   `local_rule_candidate`. `CANDIDATE_FITTED` is **not** added to `FITTED`:
+   `FITTED` holds 9 families and `operators()` holds 35 operators before and
+   after.
+4. no task family, no set count, no shipped operator and no other fitted
+   family is changed: `IN_VOCAB` stays 15 families (1,350 queries),
+   `OUT_VOCAB` stays 5 families (450 queries).
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **H1** | the candidate family, the fitted argument and the controls in `reasoning/colour_induction.py` | `CANDIDATE_FITTED.name == "local_rule_3x3"` with `shape_keep=True` and `CANDIDATE_FITTED` is not in `FITTED`; `FITTED` holds 9 families, `operators()` holds 35 and `chain_steps()` holds 11; `read_task(..., fitted=...)` and `synthetic(fitted=...)` take the optional fitted list and default to the shipped reading; a positive control on a 5x5 shadow rule (a background cell becomes 2 when colour 1 is directly above it; three identical demonstrations and a shifted query) is answered right by the candidate alone and tested by leave-one-out; a single demonstration is refused `untested` (the span rule); a query with an unseen 3x3 neighbourhood is refused `unread`; a grid whose non-background cell changes colour is not fitted (`unsolved`); the focused tests hold (`test_colour_induction.py` 24 tests) |
+| **H2** | the candidate on the 50 stored ARC tasks (seen, development only) | the candidate fits **1** stored task, `396d80d7`, with 52 keys; on its test query it leaves 16 neighbourhoods unread and its leave-one-out test fails on both held-out pairs; on the 50 stored tasks with the candidate as a survivor it answers **0 right, 0 wrong**, so the stored tally stays **10 right, 0 wrong, 40 refused**; the shipped tally is unchanged and no task is lost or made wrong |
+| **H3** | the candidate on the 1,800 synthetic queries | with the candidate added to the fitted list: in vocabulary 1,350 queries **1,152 right, 0 wrong, 198 refused**; at two demonstrations 323 of 450, at three 405 of 450 (90.00 %), at four 424 of 450; outside the vocabulary 450 queries 0 right, 0 wrong, 450 refused; statuses answered 1,152, unread 53, ambiguous 126, untested 106, unsolved 363, undefined 0; span rule prevents 91 wrong answers at a cost of 15; first take gives 2 wrong; eager gives 19 wrong inside and 92 wrong outside; invariant reading skips 642,421 hypotheses with 0 verdicts changed; chain tier runs on 543 queries, tries 324,038 extensions, 0 bounded, 64 states at most and 180 survivors; 0 wrong answers appear inside or outside the vocabulary |
+| **H4** | the declared decision and the shipped no-regression | under the decision rule the candidate is **not added** to `FITTED` (it answers no stored task right and would cost 31 answered in-vocabulary queries); `FITTED` stays 9 families and `operators()` 35; the shipped figures stay exactly as Phase 494: in vocabulary 1,183 right, 0 wrong, 167 refused; at three demonstrations 414 of 450 (92.00 %); statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; outside 450 queries 0 right, 0 wrong, 450 refused; binary 200 of 200 through the router and 200 through `tool induce`; span rule 90 prevented and 15 cost; first take 2 wrong; eager 19 wrong inside and 91 outside; invariant skipped 641,709 with 0 verdicts changed; chain tier 544 queries, 324,038 tried, 0 bounded, 64 states at most, 180 survivors; live ask loop 137 right, 0 wrong, 151 asks; live Phase 487 conversation 1,320 right, 0 wrong, 30 refused; report 11 of 12 marks with only L missed |
+| **H5** | the stored report, records, pins and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh, with a `local_rule_candidate` block carrying the candidate's stored-task and synthetic figures; §18 records its figures and marks; §3 and §10–§17 stay as written; the ARC G6 tally stays 10 right, 0 wrong, 40 refused and `colour_conversation.py`'s `EXPECTED_PHASE_481` and the test pins need no restatement; `test_colour_induction.py` gains one test (24 tests); vocabulary counts, tests and docs carry dated notes |
+| **E1** | exactness and the holds | exact integers, tuples and strings only; 0 float sites and 0 certain float divisions in changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1-G3 unchanged; no held check run; no Lean claim |
+
+**Expected, because the probes showed it.** The probes ran in memory before
+this declaration and are disclosed here: the candidate fits one stored task,
+`396d80d7` (52 keys, 16 unread neighbourhoods on its test query, leave-one-out
+failing on both held-out pairs), answers no stored task right, and as a
+shipped family would cost 31 answered in-vocabulary queries (1,183 to 1,152)
+and move coverage at three demonstrations from 414 to 405 of 450 (90.00 %);
+so the expected outcome is that it is measured and **not shipped**, and the
+shipped tallies stay as Phase 494. The candidate's own expected synthetic
+figures are: in vocabulary 1,152 right, 0 wrong, 198 refused; two, three and
+four demonstrations 323, 405 and 424 of 450; outside 0 right, 0 wrong, 450
+refused; statuses answered 1,152, unread 53, ambiguous 126, untested 106,
+unsolved 363; span 91 prevented and 15 cost; first take 2 wrong; eager 19
+wrong inside and 92 outside; invariant skipped 642,421 with 0 verdicts
+changed; chain 543 queries, 324,038 tried, 0 bounded, 64 states at most, 180
+survivors. A probe also tried a parameter-free local majority operator (each
+cell takes the most frequent colour among itself and its four neighbours); it
+fits no stored task and changes no shipped synthetic answer, so it is
+disclosed here but not monitored in the measurement.
+
+**What this does not do.** It makes no held-out claim; it adds no family to
+the shipped vocabulary; it adds no new task family, no new operator and no
+change to the generator or set counts; it does not try structured local-rule
+classes beyond the declared candidate; it does not retake the stored Phase
+486 `colour_route` or Phase 487 `colour_conversation_full` reports; it does
+not change `is_colour_task`, the ask choice, the conversation, the binary
+pipeline kit or `source_material/`.
 
 ## In one paragraph
 

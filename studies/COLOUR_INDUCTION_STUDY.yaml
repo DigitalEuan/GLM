@@ -179,6 +179,9 @@ sections:
   heading: '16. Rule induction: a per-object lift operator on the stored ARC tasks (Phase 493)'
 - anchor: 17-rule-induction-a-line-drawing-operator-to-the-hub-on-the-stored-arc-tasks-phase-494
   heading: '17. Rule induction: a line-drawing operator to the hub on the stored ARC tasks (Phase 494)'
+- anchor: 18-rule-induction-a-local-rule-family-measured-not-shipped-on-the-stored-arc-tasks-phase-495
+  heading: '18. Rule induction: a local-rule family measured, not shipped, on the stored ARC tasks (Phase
+    495)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed
