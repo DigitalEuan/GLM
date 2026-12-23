@@ -14,6 +14,8 @@
 
 ---
 
+*Pre-registration 23 December 2026 (Phase 499: §22 takes the open item named at the end of §20 and §21 — a way to test a wrong-but-fitting hypothesis sooner than the Phase 497 five separating asks — and declares a readable frame probe for the local-rule candidate `local_rule_3x3`: frames of height and width 3 to 5 whose one-cell border is one colour and whose interior is background, kept only when the candidate can fully read them, and asked only when its reply differs from another survivor's reply, with marks H1–H5 and E1 fixed before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 498 measured: §21 records the measured figures, marks H1–H5 and E1 all 6 met; the structured local-rule class `local_rule_small` (held as `CANDIDATE_SMALL`, not in `FITTED`) holds 728 rules in four shapes and fits 0 of the 50 stored tasks, so the stored tally stays 10 right, 0 wrong, 40 refused; on the 1,800 synthetic queries it fits 20 queries and its own answer is 5 right, 11 wrong, 4 unread, and with it added the in-vocabulary set would read 1,172 right, 0 wrong, 178 refused (losing 11 answered queries), so it is measured and not shipped; the shipped tallies stay as Phase 497, report 11 of 12 marks with only L missed).*
 
 *Pre-registration 23 December 2026 (Phase 498: §21 takes the first open option named at the end of §18.1 and repeated in §20 — a structured local-rule class with only a few parameters — and defines the candidate family `local_rule_small` (held as `CANDIDATE_SMALL`) with four small rule shapes over the eight neighbours, measures it on the seen 50 stored ARC tasks and the 1,800 synthetic queries, keeps it out of the shipped vocabulary under a declared decision rule, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
@@ -2148,6 +2150,122 @@ stored report is fresh with digest
 0 wrong, 40 refused; the stored Phase 486 `colour_route` and Phase 487
 `colour_conversation_full` reports are not retaken and stay as the records
 of their rounds.
+
+## 22. Rule induction: a readable frame probe that tests a wrong-but-fitting hypothesis sooner (Phase 499)
+
+*Added 23 December 2026 (Phase 499). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the second open option named at the end of
+§20 and repeated in §21: "a way to test a wrong-but-fitting hypothesis
+sooner than the Phase 497 five separating asks". In §20, on the three
+`enclosed_fill` queries `2/4`, `2/21` and `3/27`, the wrong-but-fitting local
+table `local_rule_3x3` survived the Phase 483 separating choice for five asks
+each, because grids where the candidate cannot read its keys do not refute
+it: it extends its table instead. No fresh held-out ARC set is in the tree.
+The 50 stored tasks were seen in Phase 178 and again in Phases 312 and
+480–498, so every figure here is a **development measurement on seen
+tasks**, not a held-out result, and no held-out claim is made.
+
+**What the round tests.** The round builds a declared probe aimed at a
+wrong-but-fitting hypothesis: a **readable frame** — a small rectangular
+frame of one colour with a background interior that the candidate can fully
+read, where its predicted output differs from another survivor's predicted
+output. One oracle reply then contradicts the candidate by output and removes
+it in one ask. The round measures the declared continuation on the 7
+still-refused candidate-unread synthetic queries of §20 and ships nothing:
+`FITTED` stays 9 families, `operators()` 35, `chain_steps()` 11, the candidate
+stays out of `FITTED`, and the shipped solver, its ask machinery and its
+report tallies stay exactly as Phase 498.
+
+**What is changed.** In `reasoning/colour_induction.py`,
+`reasoning/colour_induction_study.py` and the records, and nothing else:
+
+1. `reasoning/colour_induction.py` gains the readable frame probe for the
+   local-rule candidate `local_rule_3x3` (all exact integers, tuples and
+   strings), and the three functions are in `__all__`:
+   * `frame_probe_pool(pairs, query, bg=None)` builds the declared frame
+     pool in fixed order: height `h` in `(3, 4, 5)`, width `w` in
+     `(3, 4, 5)`, border colour `c` in 1..9 with `c != bg`; the grid is `h`
+     by `w` of the background with a one-cell border of colour `c` and the
+     interior still background. The query, a demonstration input and a repeat
+     grid are skipped. A frame is kept only when the candidate fitted on
+     `pairs` (the demonstrations) can fully read it: `_apply_local_rule_3x3`
+     on the frame gives no unread label. The pool is empty when the candidate
+     does not fit the demonstrations.
+   * `frame_ask_choice(pairs, query, reading=None, bg=None)` reads with
+     `FITTED + (CANDIDATE_FITTED,)` when `reading` is `None`, and returns the
+     first frame of that pool on which the candidate survivor's reply differs
+     from at least one other survivor's reply (no output counted as a reply),
+     or `None` when no candidate survivor is present or no frame splits it
+     that way.
+   * `frame_ask_loop(pairs, query, oracle, max_asks=3)` reads with
+     `FITTED + (CANDIDATE_FITTED,)`; while the verdict is `ambiguous` and a
+     `local_rule_3x3` survivor is present, it asks the oracle for the grid of
+     `frame_ask_choice`, adds a grid reply as a new demonstration and reads
+     afresh, up to `max_asks` times. A no-output reply keeps only the
+     survivors that also give no output on the probe and adds no
+     demonstration, as `ask_loop` does; when the choice is `None`, `no_input`
+     is set and the loop stops.
+2. `colour_induction_study.frame_ask()` measures the declared continuation
+   on the 7 still-refused candidate-unread synthetic queries of §20 and
+   `compute()` records it in the stored report under `frame_ask`:
+   * it finds the refused set as `local_rule_ask_needs()` does: a
+     `local_rule_3x3` survivor with unread labels on the query and
+     `local_rule_ask_loop` at 3 asks not answered;
+   * for each refused query it continues in a fixed order: local probes,
+     `local_rule_ask_loop` up to `max_asks=12` (need `more_local` if
+     answered); if `unread`, the shipped `ask_loop` at 3 asks on the
+     demonstrations so far (need `shipped_after_local`); if `ambiguous`, the
+     new `frame_ask_loop` up to 3 asks on the demonstrations so far (need
+     `frame_after_local`);
+   * each query record holds `family`, `demos`, `query`, `seed`, `need`,
+     `local_asks`, `shipped_asks`, `frame_asks`, `frame_pool` (the size of
+     the readable frame pool at the `ambiguous` point, 0 otherwise),
+     `status`, `grade` (`right`, `wrong` or `refused`), `survivors` and
+     `frames` (each frame ask's `input`, `candidate`, `reply`, `refutes`,
+     `status`);
+   * the block holds `family`, `shipped: false`, `max_local_asks` (12),
+     `max_shipped_asks` (3), `max_frame_asks` (3), `queries`, `right`,
+     `wrong`, `refused`, `asks`, `local_asks`, `shipped_asks`, `frame_asks`,
+     `more_local`, `shipped_after_local`, `frame_after_local`, and `list`;
+   * `frame_ask` is exported in `colour_induction_study.py`'s `__all__`.
+3. no new solver rule, no new shipped ask, no task family, no set count, no
+   label, no shipped operator and no other fitted family is changed;
+   `IN_VOCAB` stays 15 families (1,350 queries) and `OUT_VOCAB` stays 5
+   families (450 queries).
+
+**Probes (disclosed).** Before this study was written I probed the planned
+probe with the declared machinery on the 3 queries that needed 5 separating
+asks each in §20. After the local probes (4 asks on `2/4`, 4 on `2/21`
+and 2 on `3/27`) the candidate is read on the query and wrong on it; the
+readable frame pool holds 4, 7 and 7 grids respectively, and the first
+splitting frame in the declared order answers each query right in **1 ask**:
+`enclosed_fill` 2/4 picks `5555/5005/5005/5555` with candidate reply
+`5555/5005/5005/5555` and true reply `5555/5775/5775/5555`; `enclosed_fill`
+2/21 picks `9999/9009/9009/9999` with candidate reply
+`9999/9009/9009/9999` and true reply `9999/9559/9559/9999`; `enclosed_fill`
+3/27 picks `22222/20002/20002/22222` with candidate reply
+`22222/24042/24042/22222` and true reply `22222/24442/24442/22222`; after
+each reply the candidate is refuted and `enclosed_fill` and
+`enclosed_fill_by_size` answer right. Over all 7 refused queries the declared
+continuation gives **7 of 7 right, 0 wrong, 0 refused, in 29 asks** (25
+local, 1 shipped, 3 frame), with `more_local` 3, `shipped_after_local` 1 and
+`frame_after_local` 3; the frame asks are 3 instead of the 15 separating asks
+of §20 (12 fewer asks). So the expected outcome is that the probe is
+measured and **not shipped**, and the shipped tallies stay as Phase 498.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **H1** | the probe, the choice and the loop in `reasoning/colour_induction.py` | `frame_probe_pool`, `frame_ask_choice` and `frame_ask_loop` are in `__all__`; `frame_probe_pool(pairs, query, bg=None)` gives, in the fixed order `h` in `(3, 4, 5)`, `w` in `(3, 4, 5)`, border colour `c` in 1..9 with `c != bg`, the `h` by `w` background grids with a one-cell border of colour `c`, skipping the query, demonstration inputs and repeats, keeping only frames the candidate `local_rule_3x3` fitted on `pairs` fully reads (no unread), and gives `[]` when the candidate does not fit; `frame_ask_choice` gives the first pool frame on which the candidate survivor's reply differs from at least one other survivor's reply over `FITTED + (CANDIDATE_FITTED,)`, else `None`; `frame_ask_loop(pairs, query, oracle, max_asks=3)` reads with `FITTED + (CANDIDATE_FITTED,)`, asks while the verdict is `ambiguous` and a `local_rule_3x3` survivor is present, adds a grid reply as a newly added demonstration, keeps only survivors with no output on a no-output reply and adds no demonstration then, and sets `no_input` when no frame splits the candidate; `FITTED` stays 9 families, `operators()` 35, `chain_steps()` 11, `CANDIDATE_FITTED` and `CANDIDATE_SMALL` stay out of `FITTED`; the focused tests hold (`test_colour_induction.py` 28 tests) |
+| **H2** | the controls on the 3 `enclosed_fill` states and the span and no-output controls | after the local probes of §20, on `enclosed_fill` 2/4 (4 local asks) the readable frame pool holds **4** grids and the choice is `5555/5005/5005/5555` with candidate reply `5555/5005/5005/5555` and true reply `5555/5775/5775/5555`, answering right in **1 ask** with survivors `enclosed_fill` and `enclosed_fill_by_size`; on `enclosed_fill` 2/21 (4 local asks) the pool holds **7** grids and the choice is `9999/9009/9009/9999` with candidate reply `9999/9009/9009/9999` and true reply `9999/9559/9559/9999`, right in **1 ask**; on `enclosed_fill` 3/27 (2 local asks) the pool holds **7** grids and the choice is `22222/20002/20002/22222` with candidate reply `22222/24042/24042/22222` and true reply `22222/24442/24442/22222`, right in **1 ask** with survivors `enclosed_fill` and `enclosed_fill_by_size`; `max_asks=0` on the 2/4 state stays `ambiguous` with 0 asks; a no-output oracle reply on the first probe adds no demonstration and leaves status `unsolved` in 1 ask; the pool is empty when the candidate does not fit and never holds a frame the candidate cannot fully read; `ask_choice`, `ask_loop`, `ask_text`, `local_rule_pool`, `local_rule_ask_choice`, `local_rule_ask_loop` and the shipped `read_task` are unchanged |
+| **H3** | the 7 still-refused queries of §20 under the declared continuation | all **7 of 7** are answered **right, 0 wrong, 0 refused, in 29 asks** (25 local, 1 shipped, 3 frame), with `more_local` 3, `shipped_after_local` 1 and `frame_after_local` 3; the 3 frame asks are 1 ask each instead of the 5 separating asks each of §20 (3 instead of 15, 12 fewer asks), and their first frames, candidate replies and true replies are the ones in H2; the other 4 queries are unchanged: `complete_h` 2/3 right in 6 local asks, `complete_h` 4/2 right in 4 local asks, `recolour_by_size` 2/14 right in 1 local ask and 1 shipped ask, `enclosed_fill` 2/17 right in 4 local asks; the pool sizes at the `ambiguous` point are 4, 7 and 7; the stored `frame_ask` block records the totals, counts and list above |
+| **H4** | the shipped no-regression | nothing is shipped: `FITTED` stays 9 families, `operators()` 35, `chain_steps()` 11; the shipped figures stay exactly as Phase 498: stored ARC 10 right, 0 wrong, 40 refused; in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350 (three demonstrations 414 of 450, 92.00 %); statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; outside 450 queries 0 right, 0 wrong, 450 refused; binary 200 of 200 through the router and 200 through `tool induce`; span rule 90 prevented and 15 cost; first take 2 wrong; eager 19 wrong inside and 91 outside; invariant skipped 641,709 with 0 verdicts changed; chain 544 queries, 324,038 tried, 0 bounded, 64 states at most, 180 survivors; live ask loop 137 right, 0 wrong, 151 asks; live Phase 487 conversation 1,320 right, 0 wrong, 30 refused; report 11 of 12 marks with only L missed; the `local_rule_ask`, `local_rule_ask_needs` and `local_rule_small` blocks of §19–§21 are unchanged |
+| **H5** | the stored report, test, records and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh, with a `frame_ask` block carrying the figures above; §3 and §10–§21 stay as written; the ARC G6 tally stays 10 right, 0 wrong, 40 refused and `colour_conversation.py`'s `EXPECTED_PHASE_481` and the test pins need no restatement; `test_colour_induction.py` gains one test (28 tests) and focused tests pass **103** (71 across six colour, ARC and wiring files and 32 across the three ask files); vocabulary counts, tests and docs carry dated notes |
+| **E1** | the hold-still checks | 0 float sites and 0 certain float divisions in the changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
 
 ## In one paragraph
 

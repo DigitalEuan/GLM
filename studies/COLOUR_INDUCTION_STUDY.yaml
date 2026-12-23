@@ -208,6 +208,9 @@ sections:
 - anchor: 21-rule-induction-a-structured-local-rule-class-with-few-parameters-measured-and-not-shipped-phase-498
   heading: '21. Rule induction: a structured local-rule class with few parameters, measured and not shipped
     (Phase 498)'
+- anchor: 22-rule-induction-a-readable-frame-probe-that-tests-a-wrong-but-fitting-hypothesis-sooner-phase-499
+  heading: '22. Rule induction: a readable frame probe that tests a wrong-but-fitting hypothesis sooner
+    (Phase 499)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed
