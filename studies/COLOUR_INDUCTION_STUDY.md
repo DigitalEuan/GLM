@@ -4,9 +4,9 @@
 
 **Question.** Can the agreement gate of `tool induce` be carried from 0/1 grids to colour grids whose shape may change — and onto the 50 stored ARC tasks — without a wrong answer (part A), and can `tool frame` be widened to states `(E, px, py)` in 1+2 dimensions, reading the Thomas–Wigner rotation exactly (part B)?
 
-**Verdict.** Partly. On colour grids the gate gives 0 wrong answers in its vocabulary but falls short of the declared coverage, and on the stored ARC tasks it answers only the 2 the vision stack solves, with 0 wrong — the vocabulary binds, not the gate; `tool frame` in 1+2 dimensions gives 0 wrong answers inside and outside its families and reads all 60 Thomas–Wigner queries with their exact Wigner rotation. A Phase 481 development measurement on the seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three exact families: 5 of 50 right, 0 wrong, 45 refused, and the retaken report holds 9 of 12 marks (R2 and R3 now met; C3, C4 and L missed).
+**Verdict.** Partly. On colour grids the gate gives 0 wrong answers in its vocabulary but falls short of the declared coverage, and on the stored ARC tasks it answers only the 2 the vision stack solves, with 0 wrong — the vocabulary binds, not the gate; `tool frame` in 1+2 dimensions gives 0 wrong answers inside and outside its families and reads all 60 Thomas–Wigner queries with their exact Wigner rotation. A Phase 481 development measurement on the seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three exact families: 5 of 50 right, 0 wrong, 45 refused, and the retaken report holds 9 of 12 marks (R2 and R3 now met; C3, C4 and L missed). A Phase 488 development measurement on the same seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three further exact families: 8 of 50 right, 0 wrong, 42 refused, and the retaken report still holds 9 of 12 marks (C3, C4 and L missed; the 200 binary tasks and synthetic figures are unchanged).
 
-**Deciding figure.** Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wrong, 397 refused of 1,080 in-vocabulary queries; 302 of 360 at three demonstrations; ARC 2 of 50 right, 0 wrong. Phase 481 development measurement (seen tasks): 5 of 50 right, 0 wrong, 45 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 9 of 12 marks. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.
+**Deciding figure.** Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wrong, 397 refused of 1,080 in-vocabulary queries; 302 of 360 at three demonstrations; ARC 2 of 50 right, 0 wrong. Phase 481 development measurement (seen tasks): 5 of 50 right, 0 wrong, 45 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 9 of 12 marks. Phase 488 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 28 right, 10 wrong, 322 refused of 360 outside; binary 200 of 200; 9 of 12 marks. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.
 
 **Recomputed by.** (hand-written argument; nothing to recompute)
 
@@ -16,7 +16,7 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
-*Last altered 23 December 2026 (Phase 488 pre-registration: §11 declares one bounded round on the `rule-induction` row -- three exact families added to `reasoning/colour_induction.py`, the parameter-free operators `tile_turn` and `swap_in_objects` and the fitted family `enclosed_fill_by_size`, with marks W1–W5 and E1 fixed before any code edit; the 50 stored tasks are declared seen, not held out, and no fresh held-out ARC set is in the tree).*
+*Last altered 23 December 2026 (Phase 488 measured: §11 records the measured figures, marks W1–W5 and E1 all met, and the evidence that the 50 stored tasks are seen, not held out; the solver answers 8 of 50 right, 0 wrong and 42 refused).*
 
 *Pre-registration 23 December 2026 (Phase 488: §11 declares three exact families on the seen 50 stored ARC tasks, with marks W1–W5 and E1 fixed before any code edit or wider solver run).*
 
@@ -527,6 +527,50 @@ vocabulary beyond the three families; it does not take the separating-example
 ask, the span-rule family set or three-step chains of §9; it does not change
 `is_colour_task`, the ask choice, the conversation, the binary pipeline kit or
 `source_material/`.
+
+### 11.1 Measured (23 December 2026, after the code edit and the retake)
+
+| mark | measured | outcome |
+|---|---|---|
+| **W1** | 8 of the 50 stored ARC tasks right, 0 wrong, 42 refused (seen tasks; development measurement only) | met |
+| **W2** | `1e0a9b12`, `a85d4709`, `ae58858e`, `b91ae062` and `d631b094` all stay right | met |
+| **W3** | focused tests hold: 3 tests added in `test_colour_induction.py`; `tile_turn` answers `7953d61e` and refuses a non-square grid; `swap_in_objects` answers `45737921` and refuses one-colour and three-colour objects; `enclosed_fill_by_size` answers `00dbd492`, refuses an unseen size when demonstrated fills differ and uses the one-colour default; 59 tests pass across `test_colour_induction.py` (16), `test_arc_agi.py` (6), `test_colour_conversation.py` (11), `test_colour_conversation_full.py` (8), `test_colour_route.py` (10) and `test_wiring_round.py` (8); the three ask files pass 32 more | met |
+| **W4** | retaken report: C1, C5, C6 and B true, 0 wrong in vocabulary; in vocabulary 938 right, 0 wrong, 142 refused of 1,080; outside 28 right, 10 wrong, 322 refused of 360 (C3 false on the 10 `count_bar` wrong); binary 200 of 200 through the router and 200 through `tool induce` | met |
+| **W5** | report retaken by its own writer and fresh (`source_digest 093bc572fd85cef5274099eb16858a9c1012b71120da87ab18bcedc54167e73a`); G6 tally restated live to 8 right, 0 wrong, 42 refused, dated | met |
+| **E1** | 0 float sites and 0 certain float divisions in the four changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim | met |
+
+**6 of 6 marks met: W1–W5 and E1.** The Phase 488 round adds three
+further exact families to the vocabulary: `tile_turn`, `swap_in_objects` and
+`enclosed_fill_by_size`. The 200 binary tasks and synthetic figures are
+unchanged, with the invariant reading skipping 498,534 hypotheses over 1,440
+queries with 0 verdicts changed.
+
+**The solver on the 50 stored tasks.** 8 right: `00dbd492`
+(`enclosed_fill_by_size`), `1e0a9b12`, `45737921` (`swap_in_objects`),
+`7953d61e` (`tile_turn`), `a85d4709` (`row_marker_colour`), `ae58858e`,
+`b91ae062` (`scale_by_distinct`) and `d631b094` (`bar_of_cells`); 0 wrong;
+42 refused; the vision stack solves 2. The five tasks right before the round
+stay right. The three new families each answer their declared task and pass
+their declared negative controls.
+
+**The retaken report** (`reasoning/_data/colour_induction_study.json`) is
+fresh and holds **9 of 12 marks**, as before the round: B, C1, C2, C5, C6,
+R1, R2, R3 and T are met; C3, C4 and L are missed. With the shipped gate: in
+vocabulary 938 right, 0 wrong, 142 refused of 1,080; outside 28 right, 10
+wrong, 322 refused of 360; coverage at three demonstrations 332 of 360 (C2
+met); the invariant reading skipped 498,534 hypotheses over 1,440 queries
+with 0 verdicts changed (C5 met); the span rule prevented 0 wrong answers and
+cost 15 right answers (C4 missed); the first take gives 12 wrong; statuses are
+answered 976, unread 24, ambiguous 105, untested 15, unsolved 319, undefined
+1; the binary tasks are unchanged at 200 of 200 through the router and 200
+through `tool induce` (B met); `tool induce` gives `430/050` by the colour
+solver and `tool arc 1e0a9b12` is right (T met); the Lean file is missing (L
+missed).
+
+**Records.** The Phase 178 record in §3 and the Phase 481 record in §10 stay
+as written; §11 supersedes their count on the seen tasks. `ARC_AGI_STUDY.md`
+G6 is restated to 8 right, 0 wrong, 42 refused with a dated note, and
+`test_arc_agi.py`'s pin matches. No held check ran.
 
 ## In one paragraph
 

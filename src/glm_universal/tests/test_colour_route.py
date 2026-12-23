@@ -3,6 +3,10 @@
 
 *Created 23 December 2026 (Phase 486).*
 
+*Last altered 23 December 2026 (Phase 488: the Phase 481 stored-report pin
+moves to the eight ARC right tasks of the retaken report after the three new
+colour-induction families of `COLOUR_INDUCTION_STUDY.md` §11).*
+
 The boundary is ``enclosed_fill`` seed 3008 at three demonstrations: colours
 0 and 1, four grids of shapes 7x7, 5x7, 5x5 and 6x7.  The tests pin the rule,
 the named task through ``tool induce``, the unchanged 200 pipeline-kit binary
@@ -155,7 +159,8 @@ def test_phase_481_report_fresh_and_unchanged():
     outs = r["synthetic"]["totals"]["shipped"]["out"]
     assert ins == {"queries": 1080, "right": 938, "wrong": 0, "refused": 142}
     assert outs == {"queries": 360, "right": 28, "wrong": 10, "refused": 322}
-    assert r["arc"]["right"] == ["1e0a9b12", "a85d4709", "ae58858e",
+    assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
+                                 "7953d61e", "a85d4709", "ae58858e",
                                  "b91ae062", "d631b094"]
     assert r["arc"]["wrong"] == []
     b = r["binary"]

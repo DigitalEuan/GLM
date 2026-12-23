@@ -10,8 +10,10 @@ controls: []
 deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wrong, 397 refused of 1,080
   in-vocabulary queries; 302 of 360 at three demonstrations; ARC 2 of 50 right, 0 wrong. Phase 481 development
   measurement (seen tasks): 5 of 50 right, 0 wrong, 45 refused; 938 right, 0 wrong, 142 refused of 1,080
-  in vocabulary; 9 of 12 marks. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside
-  the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
+  in vocabulary; 9 of 12 marks. Phase 488 development measurement (seen tasks): 8 of 50 right, 0 wrong,
+  42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 28 right, 10 wrong, 322 refused
+  of 360 outside; binary 200 of 200; 9 of 12 marks. Part B 8 of 8 marks at the second take: 536 right,
+  0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
 directives:
 - D13
 evidence: []
@@ -34,9 +36,13 @@ file_refs:
   prose: COLOUR_INDUCTION_STUDY.md
   test:
   - test_arc_agi.py
+  - test_colour_conversation.py
+  - test_colour_conversation_full.py
   - test_colour_induction.py
+  - test_colour_route.py
   - test_connected_machine.py
   - test_frame_plane.py
+  - test_wiring_round.py
   wheel: []
 follow_ups: []
 hand_fields:
@@ -154,5 +160,8 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   and outside its families and reads all 60 Thomas–Wigner queries with their exact Wigner rotation. A
   Phase 481 development measurement on the seen 50 stored ARC tasks (no held-out claim) widens the vocabulary
   by three exact families: 5 of 50 right, 0 wrong, 45 refused, and the retaken report holds 9 of 12 marks
-  (R2 and R3 now met; C3, C4 and L missed).'
+  (R2 and R3 now met; C3, C4 and L missed). A Phase 488 development measurement on the same seen 50 stored
+  ARC tasks (no held-out claim) widens the vocabulary by three further exact families: 8 of 50 right,
+  0 wrong, 42 refused, and the retaken report still holds 9 of 12 marks (C3, C4 and L missed; the 200
+  binary tasks and synthetic figures are unchanged).'
 wobble_deps: []

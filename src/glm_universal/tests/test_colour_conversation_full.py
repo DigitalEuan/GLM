@@ -3,6 +3,14 @@
 
 *Created 23 December 2026 (Phase 487).*
 
+*Last altered 23 December 2026 (Phase 488: the Phase 481 stored-report pin
+moves to the eight ARC right tasks of the retaken report after the three new
+colour-induction families of `COLOUR_INDUCTION_STUDY.md` §11; the live check
+compares the fixed tool checks and row statuses rather than the reason texts'
+hypothesis counts, which the wider vocabulary changes, and reads the retaken
+Phase 481 report. The stored Phase 487 report stays unchanged as that round's
+record.)*
+
 The measurement re-runs the Phase 485 conversation after the Phase 486 route
 fix: ``enclosed_fill`` seed 3008 is answered right with no question, the
 answered-baseline block reads 938 right with 0 refused, and the total over the
@@ -174,7 +182,8 @@ def test_phases_481_to_486_unchanged():
         "queries": 1080, "right": 938, "wrong": 0, "refused": 142}
     assert r["synthetic"]["totals"]["shipped"]["out"] == {
         "queries": 360, "right": 28, "wrong": 10, "refused": 322}
-    assert r["arc"]["right"] == ["1e0a9b12", "a85d4709", "ae58858e",
+    assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
+                                 "7953d61e", "a85d4709", "ae58858e",
                                  "b91ae062", "d631b094"]
     assert r["met"] == 9 and r["taken"] == 12
     assert sorted(k for k, v in r["marks"].items() if not v) == \
@@ -186,10 +195,22 @@ def test_live_measurement_matches_the_stored_report():
     stored = CF.load()
     assert stored is not None
     for key in ("baseline", "conversation", "named", "fixed_dialogues",
-                "stack_scripts", "controls", "tool_fixed", "ask_loop",
-                "phase_481", "phase_482", "phase_483", "phase_484",
+                "stack_scripts", "controls", "ask_loop",
+                "phase_482", "phase_483", "phase_484",
                 "phase_485", "phase_486", "marks", "met", "marks_taken"):
         assert live[key] == stored[key], key
+    # Phase 488 widened the vocabulary: the reason texts count more
+    # hypotheses, and the retaken Phase 481 report has eight ARC right tasks;
+    # the tool checks, row statuses and Phase 487 report marks do not move.
+    assert live["tool_fixed"]["checks"] == stored["tool_fixed"]["checks"]
+    for name, row in live["tool_fixed"]["rows"].items():
+        old = stored["tool_fixed"]["rows"][name]
+        for field in ("ok", "status", "ask", "ask_separates"):
+            assert row[field] == old[field], (name, field)
+    assert live["phase_481"]["fresh"] is True
+    assert live["phase_481"]["arc_right"] == [
+        "00dbd492", "1e0a9b12", "45737921", "7953d61e",
+        "a85d4709", "ae58858e", "b91ae062", "d631b094"]
     assert live["met"] == live["marks_taken"] == 9
     assert live["conversation"]["total_right"] == 1060
     assert live["conversation"]["total_refused"] == 20

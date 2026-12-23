@@ -4,6 +4,12 @@ demonstration (Phase 485, ``studies/COLOUR_CONVERSATION_STUDY.md``).
 
 Created 23 December 2026 (Phase 485).
 
+*Last altered 23 December 2026 (Phase 488: ``EXPECTED_PHASE_481``'s
+``arc_right`` list is restated to the eight tasks of the retaken Phase 481
+report after the three new colour-induction families of
+``COLOUR_INDUCTION_STUDY.md`` §11; the synthetic figures, marks and the other
+constants stay unchanged).*
+
 The stored colour-induction generator's in-vocabulary set is re-run through
 :class:`glm_universal.runtime.conversation.Conversation`: every one of the
 1,080 queries is asked as the turn ``tool induce <demonstrations> ? <query>``.
@@ -55,7 +61,8 @@ TAKEN = "2026-12-23"
 EXPECTED_PHASE_481: Dict[str, object] = {
     "in": {"queries": 1080, "right": 938, "wrong": 0, "refused": 142},
     "out": {"queries": 360, "right": 28, "wrong": 10, "refused": 322},
-    "arc_right": ["1e0a9b12", "a85d4709", "ae58858e", "b91ae062", "d631b094"],
+    "arc_right": ["00dbd492", "1e0a9b12", "45737921", "7953d61e",
+                  "a85d4709", "ae58858e", "b91ae062", "d631b094"],
     "met": 9,
     "taken": 12,
     "missed": ["C3", "C4", "L"],

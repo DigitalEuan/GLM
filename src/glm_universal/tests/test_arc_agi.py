@@ -3,9 +3,9 @@
 Created 16 December 2026 (Phase 312).  The marks are those of
 ``studies/ARC_AGI_STUDY.md`` §3, declared before the module and tool existed.
 
-*Last altered 23 December 2026 (Phase 481: the live solver tally over the 50
-stored tasks is 5 right, 0 wrong and 45 refused after the three new
-colour-induction families of ``COLOUR_INDUCTION_STUDY.md`` §10; mark G6's
+*Last altered 23 December 2026 (Phase 488: the live solver tally over the 50
+stored tasks is 8 right, 0 wrong and 42 refused after the three new
+colour-induction families of ``COLOUR_INDUCTION_STUDY.md`` §11; mark G6's
 recorded tally is restated, dated).*
 """
 
@@ -78,9 +78,10 @@ def test_arc50_tasks_identical_and_solver_tally():
     assert tasks["new_tasks"] == tasks["old_tasks"] == 50
     assert tasks["overlap"] == tasks["identical"] == 50
     assert tasks["loader_files"] == 2
-    assert tasks["right"] == 5 and tasks["wrong"] == 0
-    assert tasks["refused"] == 45
-    assert tasks["right_tasks"] == ["1e0a9b12", "a85d4709", "ae58858e",
+    assert tasks["right"] == 8 and tasks["wrong"] == 0
+    assert tasks["refused"] == 42
+    assert tasks["right_tasks"] == ["00dbd492", "1e0a9b12", "45737921",
+                                    "7953d61e", "a85d4709", "ae58858e",
                                     "b91ae062", "d631b094"]
     folder = report["folder_04"]
     assert folder["elements"] == 118

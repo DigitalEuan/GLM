@@ -4,6 +4,11 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 488: three exact families added to
+the vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §11 -- the parameter-free
+operators ``tile_turn`` and ``swap_in_objects`` and the fitted family
+``enclosed_fill_by_size``).*
+
 *Last altered 23 December 2026 (Phase 486: the routing rule -- ``is_colour_task`` also counts a task whose grids do not all share one shape as a colour task, so a shape-mixed 0/1 task such as ``enclosed_fill`` seed 3008 reaches the colour solver; ``COLOUR_ROUTE_STUDY.md``).*
 
 *Last altered 23 December 2026 (Phase 484: the two-grid fallback pool --
@@ -62,22 +67,27 @@ towards each side; the crop to the box of the non-background cells; scaling
 by 2 and 3 and by the number of distinct non-background colours
 (``scale_by_distinct``); the single-colour bar of the non-background count
 (``bar_of_cells``: one row of the one non-background colour, as long as the
-count of non-background cells); tiling ``1x2``, ``2x1``, ``2x2``; mirrors
-(the grid beside its mirror image, above it, and the four-fold kaleidoscope);
-the four halves; symmetry completion (a background cell takes the colour of
-its mirror image left-right, up-down, or under both).  *Two-step
-compositions*: any two non-identity operators in turn, read in the same tier
-as single operators (the union tier of ``pipeline_kit``).  *Fitted families*
-(:data:`FITTED`), each with a parameter read off the demonstrations: a
-colour map (the output a function of the input cell by cell,
-``GLM.ColourInduction.fit_iff_functional``); object recolouring, a
+count of non-background cells); swapping the two colours inside each
+connected two-colour object (``swap_in_objects``); tiling ``1x2``, ``2x1``,
+``2x2`` and the four quarter turns (``tile_turn``: rows
+``g | rotate270(g)`` and ``rotate180(g) | rotate90(g)`` on a square grid);
+mirrors (the grid beside its mirror image, above it, and the four-fold
+kaleidoscope); the four halves; symmetry completion (a background cell takes
+the colour of its mirror image left-right, up-down, or under both).
+*Two-step compositions*: any two non-identity operators in turn, read in the
+same tier as single operators (the union tier of ``pipeline_kit``).
+*Fitted families* (:data:`FITTED`), each with a parameter read off the
+demonstrations: a colour map (the output a function of the input cell by
+cell, ``GLM.ColourInduction.fit_iff_functional``); object recolouring, a
 connected object's new colour a function of its colour and its size class,
 its size rank, or whether it touches the border; enclosed fill (background
-cells not connected to the border through background take one colour); half
-logic (the two halves either side of a divider, or the two equal halves,
-combined cell by cell by a fitted truth table); and row marker colour (each
-row has one non-background marker and becomes one solid colour, a function of
-the marker's column).
+cells not connected to the border through background take one colour), and
+enclosed fill by the region's cell count (``enclosed_fill_by_size``: the
+fill colour a function of the enclosed region's size, with a one-colour
+default when all demonstrated fills agree); half logic (the two halves either
+side of a divider, or the two equal halves, combined cell by cell by a fitted
+truth table); and row marker colour (each row has one non-background marker
+and becomes one solid colour, a function of the marker's column).
 
 The three layers
 ----------------
@@ -330,6 +340,50 @@ def bar_of_cells(g: Grid, bg: int) -> Optional[Grid]:
     return ((cells[0],) * len(cells),)
 
 
+def tile_turn(g: Grid, bg: int) -> Optional[Grid]:
+    """On a square grid, the 2x2 tiling of its four quarter turns: rows
+    ``g | rotate270(g)`` above ``rotate180(g) | rotate90(g)``; ``None`` on a
+    non-square grid."""
+    h, w = _shape(g)
+    if h != w:
+        return None
+    a, b, c, d = g, _rot270(g), _rot180(g), _rot90(g)
+    return tuple([a[i] + b[i] for i in range(h)]
+                 + [c[i] + d[i] for i in range(h)])
+
+
+def swap_in_objects(g: Grid, bg: int) -> Optional[Grid]:
+    """Swap the two colours inside every 4-connected non-background object
+    (objects joined through any non-background colour); ``None`` when any
+    object holds fewer or more than two colours."""
+    h, w = _shape(g)
+    seen = [[False] * w for _ in range(h)]
+    swaps: List[Tuple[int, int, List[Tuple[int, int]]]] = []
+    for r in range(h):
+        for c in range(w):
+            if seen[r][c] or g[r][c] == bg:
+                continue
+            stack, cells = [(r, c)], []
+            seen[r][c] = True
+            while stack:
+                a, b = stack.pop()
+                cells.append((a, b))
+                for aa, bb in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                    if 0 <= aa < h and 0 <= bb < w and not seen[aa][bb] \
+                            and g[aa][bb] != bg:
+                        seen[aa][bb] = True
+                        stack.append((aa, bb))
+            cols = sorted({g[a][b] for a, b in cells})
+            if len(cols) != 2:
+                return None
+            swaps.append((cols[0], cols[1], cells))
+    out = [list(row) for row in g]
+    for a, b, cells in swaps:
+        for r, c in cells:
+            out[r][c] = b if g[r][c] == a else a
+    return tuple(tuple(row) for row in out)
+
+
 def _mirror_h(g: Grid) -> Grid:
     return tuple(tuple(row) + tuple(reversed(row)) for row in g)
 
@@ -424,10 +478,13 @@ _OPERATORS: Tuple[Operator, ...] = (
     _o("scale_by_distinct", scale_by_distinct),
     # counting bars
     _o("bar_of_cells", bar_of_cells),
+    # swapping colours inside objects
+    _o("swap_in_objects", swap_in_objects, False, True),
     # tiling
     _o("tile1x2", lambda g, bg: tile(g, 1, 2)),
     _o("tile2x1", lambda g, bg: tile(g, 2, 1)),
     _o("tile2x2", lambda g, bg: tile(g, 2, 2)),
+    _o("tile_turn", tile_turn),
     # mirrors
     _o("mirror_h", lambda g, bg: _mirror_h(g)),
     _o("mirror_v", lambda g, bg: _mirror_v(g)),
@@ -662,6 +719,73 @@ def _apply_halves(orient: str):
     return apply
 
 
+def _enclosed_regions(g: Grid, bg: int) -> List[Tuple[Tuple[int, int], ...]]:
+    """The 4-connected regions of enclosed background cells."""
+    inside = set(_enclosed(g, bg))
+    seen = set()
+    regions: List[Tuple[Tuple[int, int], ...]] = []
+    for start in sorted(inside):
+        if start in seen:
+            continue
+        stack, cells = [start], []
+        seen.add(start)
+        while stack:
+            r, c = stack.pop()
+            cells.append((r, c))
+            for rr, cc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if (rr, cc) in inside and (rr, cc) not in seen:
+                    seen.add((rr, cc))
+                    stack.append((rr, cc))
+        regions.append(tuple(sorted(cells)))
+    return regions
+
+
+def _fit_enclosed_size(pairs: Pairs, bg: int):
+    """Each enclosed background region is filled by a colour read from its
+    cell count; when every demonstrated fill has one colour, that colour is
+    the default for an unseen size."""
+    m: Dict[int, int] = {}
+    for x, y in pairs:
+        if _shape(x) != _shape(y):
+            return None
+        regions = _enclosed_regions(x, bg)
+        inside = {cell for reg in regions for cell in reg}
+        for r, (rx, ry) in enumerate(zip(x, y)):
+            for c, (a, b) in enumerate(zip(rx, ry)):
+                if (r, c) not in inside and a != b:
+                    return None
+        for reg in regions:
+            outs = {y[r][c] for r, c in reg}
+            if len(outs) != 1:
+                return None
+            colour = outs.pop()
+            if m.setdefault(len(reg), colour) != colour:
+                return None
+    values = list(m.values())
+    default = values[0] if values and len(set(values)) == 1 else None
+    return (m, default)
+
+
+def _apply_enclosed_size(param, g: Grid, bg: int):
+    m, default = param
+    out = [list(row) for row in g]
+    missing = set()
+    for reg in _enclosed_regions(g, bg):
+        size = len(reg)
+        if size in m:
+            colour = m[size]
+        elif default is not None:
+            colour = default
+        else:
+            missing.add(size)
+            continue
+        for r, c in reg:
+            out[r][c] = colour
+    if missing:
+        return None, [f"enclosed region of size {k}" for k in sorted(missing)]
+    return tuple(tuple(row) for row in out), []
+
+
 def _fit_row_marker(pairs: Pairs, bg: int):
     """Each row has one non-background marker and becomes one solid colour;
     the colour is read from the marker's column."""
@@ -718,6 +842,8 @@ FITTED: Tuple[Family, ...] = (
     Family("recolour_by_border", _fit_recolour("border"),
            _apply_recolour("border"), True),
     Family("enclosed_fill", _fit_fill, _apply_fill, True),
+    Family("enclosed_fill_by_size", _fit_enclosed_size,
+           _apply_enclosed_size, True),
     Family("half_logic_lr", _fit_halves("lr"), _apply_halves("lr"), False),
     Family("half_logic_tb", _fit_halves("tb"), _apply_halves("tb"), False),
     Family("row_marker_colour", _fit_row_marker, _apply_row_marker, True),

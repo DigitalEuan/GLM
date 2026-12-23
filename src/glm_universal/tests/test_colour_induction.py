@@ -3,6 +3,12 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 488: three tests added for the widened
+ vocabulary of `COLOUR_INDUCTION_STUDY.md` §11 -- `tile_turn` with its
+ non-square refusal and its stored task, `swap_in_objects` with its one-colour
+ and three-colour refusals and its stored task, and `enclosed_fill_by_size`
+ with its unseen-size refusal, one-colour default and stored task).*
+
 *Last altered 23 December 2026 (Phase 481: three tests added for the widened
  vocabulary of `COLOUR_INDUCTION_STUDY.md` §10 -- the row-marker fitted family
  with its unseen-column refusal, the single-colour bar with its two-colour
@@ -230,6 +236,74 @@ def test_scale_by_distinct_and_new_arc_answers():
                  for p in task["train"]]
         r = ci.solve(pairs, ci._g(task["test"][0]["input"]))
         assert r["status"] == "answered" and family in r["survivors"]
+
+
+def test_tile_turn_answers_its_stored_task_and_refuses_non_square():
+    g = ((1, 2), (3, 4))
+    assert ci.tile_turn(g, 0) == ((1, 2, 2, 4), (3, 4, 1, 3),
+                                  (4, 3, 3, 1), (2, 1, 4, 2))
+    assert ci.tile_turn(((1, 2, 3), (4, 5, 6)), 0) is None
+    ok, _text, fig = ci.arc_text("7953d61e")
+    assert ok and fig["right"] == fig["tests"] and fig["wrong"] == 0
+    task = ci.arc_task("7953d61e")
+    pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+             for p in task["train"]]
+    r = ci.solve(pairs, ci._g(task["test"][0]["input"]))
+    assert r["status"] == "answered"
+    assert "tile_turn" in r["survivors"] and "tile_turn" in r["tested"]
+
+
+def test_swap_in_objects_answers_its_stored_task_and_refuses_other_counts():
+    assert ci.swap_in_objects(((1, 2), (2, 0)), 0) == ((2, 1), (1, 0))
+    assert ci.swap_in_objects(((1, 1), (0, 0)), 0) is None
+    assert ci.swap_in_objects(((1, 2, 0), (3, 0, 0)), 0) is None
+    ok, _text, fig = ci.arc_text("45737921")
+    assert ok and fig["right"] == fig["tests"] and fig["wrong"] == 0
+    task = ci.arc_task("45737921")
+    pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+             for p in task["train"]]
+    r = ci.solve(pairs, ci._g(task["test"][0]["input"]))
+    assert r["status"] == "answered"
+    assert "swap_in_objects" in r["survivors"]
+    assert r["tested"] == ["swap_in_objects"]
+
+
+def test_enclosed_fill_by_size_answers_refuses_and_defaults():
+    fam = next(f for f in ci.FITTED if f.name == "enclosed_fill_by_size")
+    ring1 = ((2, 2, 2, 0, 0), (2, 0, 2, 0, 0), (2, 2, 2, 0, 0),
+             (0, 0, 0, 0, 0), (0, 0, 0, 0, 0))
+    out1 = ((2, 2, 2, 0, 0), (2, 3, 2, 0, 0), (2, 2, 2, 0, 0),
+            (0, 0, 0, 0, 0), (0, 0, 0, 0, 0))
+    ring4 = ((2, 2, 2, 2, 0, 0), (2, 0, 0, 2, 0, 0), (2, 0, 0, 2, 0, 0),
+             (2, 2, 2, 2, 0, 0), (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))
+    out4 = ((2, 2, 2, 2, 0, 0), (2, 4, 4, 2, 0, 0), (2, 4, 4, 2, 0, 0),
+            (2, 2, 2, 2, 0, 0), (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))
+    ring2 = ((2, 2, 2, 2, 0, 0), (2, 0, 0, 2, 0, 0), (2, 2, 2, 2, 0, 0),
+             (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))
+    pairs = [(ring1, out1), (ring4, out4)]
+    param = fam.fit(pairs, 0)
+    out, unread = fam.apply(param, ring2, 0)
+    assert out is None and unread == ["enclosed region of size 2"]
+    r = ci.solve(pairs, ring2)
+    assert r["status"] == "unread" and r["answer"] is None
+    assert r["unread"]["enclosed_fill_by_size"] == ["enclosed region of size 2"]
+    # one demonstrated fill colour: an unseen size takes that colour
+    out1c = ((2, 2, 2, 0, 0), (2, 3, 2, 0, 0), (2, 2, 2, 0, 0),
+             (0, 0, 0, 0, 0), (0, 0, 0, 0, 0))
+    out4c = ((2, 2, 2, 2, 0, 0), (2, 3, 3, 2, 0, 0), (2, 3, 3, 2, 0, 0),
+             (2, 2, 2, 2, 0, 0), (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))
+    param_c = fam.fit([(ring1, out1c), (ring4, out4c)], 0)
+    out_c, unread_c = fam.apply(param_c, ring2, 0)
+    assert unread_c == [] and out_c[1][1] == 3 and out_c[1][2] == 3
+    ok, _text, fig = ci.arc_text("00dbd492")
+    assert ok and fig["right"] == fig["tests"] and fig["wrong"] == 0
+    task = ci.arc_task("00dbd492")
+    pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+             for p in task["train"]]
+    r = ci.solve(pairs, ci._g(task["test"][0]["input"]))
+    assert r["status"] == "answered"
+    assert "enclosed_fill_by_size" in r["survivors"]
+    assert "enclosed_fill_by_size" in r["tested"]
 
 
 def test_tool_arc_reads_a_stored_task():

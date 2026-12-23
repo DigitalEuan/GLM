@@ -1,8 +1,11 @@
 {
  "arc": {
-  "refused": 45,
+  "refused": 42,
   "right": [
+   "00dbd492",
    "1e0a9b12",
+   "45737921",
+   "7953d61e",
    "a85d4709",
    "ae58858e",
    "b91ae062",
@@ -71,7 +74,7 @@
   "count_bar"
  ],
  "queries": 30,
- "source_digest": "7150bf72c4b5003190ba7d33aef37b7cab44da26a7ca6ab24f30dd5a770b5adf",
+ "source_digest": "093bc572fd85cef5274099eb16858a9c1012b71120da87ab18bcedc54167e73a",
  "synthetic": {
   "by_demos": {
    "2": {
@@ -552,7 +555,7 @@
   "invariant": {
    "changed": [],
    "queries": 1440,
-   "skipped": 443506
+   "skipped": 498534
   },
   "span_rule": {
    "cost": 15,
