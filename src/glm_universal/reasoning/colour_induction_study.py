@@ -5,6 +5,8 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 495: ``synthetic`` accepts an optional ``fitted`` list and ``local_rule_candidate`` measures the candidate family ``local_rule_3x3`` of ``COLOUR_INDUCTION_STUDY.md`` §18 on the seen 50 stored ARC tasks and the 1,800 synthetic queries; the candidate is not in the shipped ``FITTED``; the sets stay 15 families (1,350 queries) inside and 5 families (450 queries) outside and the stored report is retaken with the candidate block).*
+
 *Last altered 23 December 2026 (Phase 494: no family and no set count changes; the line-drawing operator ``lines_to_hub`` joins ``COLOUR_INDUCTION_STUDY.md`` §17 and the stored report is retaken; the in-vocabulary set stays 15 families (1,350 queries) and the out-of-vocabulary set stays 5 families (450 queries)).*
 
 *Last altered 23 December 2026 (Phase 493: no family and no set count changes; the per-object operator ``lift_objects`` joins ``COLOUR_INDUCTION_STUDY.md`` §16 and the stored report is retaken; the in-vocabulary set stays 15 families (1,350 queries) and the out-of-vocabulary set stays 5 families (450 queries)).*
@@ -108,7 +110,8 @@ from . import colour_induction as ci
 from . import pipeline_kit as pk
 
 __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
-           "task", "task_with_rule", "synthetic", "arc", "binary",
+           "task", "task_with_rule", "synthetic", "arc",
+           "local_rule_candidate", "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -513,7 +516,9 @@ SOLVERS: Dict[str, Dict[str, bool]] = {
 }
 
 
-def synthetic() -> Dict[str, object]:
+def synthetic(fitted=None) -> Dict[str, object]:
+    """Run the 1,800 synthetic queries; ``fitted`` is an optional fitted
+    family list for the reading, default the shipped ``FITTED`` (Phase 495)."""
     sides = ("in", "out")
     totals = {s: {side: _blank_tally() for side in sides} for s in SOLVERS}
     by_demos = {str(d): {side: _blank_tally() for side in sides}
@@ -532,10 +537,11 @@ def synthetic() -> Dict[str, object]:
         for d in DEMOS:
             for q in range(QUERIES):
                 pairs, (qx, qy) = task(fam, q + 1000 * d, d)
-                reading = ci.read_task(pairs, qx)
+                reading = ci.read_task(pairs, qx, fitted=fitted)
                 res = {s: ci.verdict(reading, **kw)
                        for s, kw in SOLVERS.items()}
-                plain = ci.verdict(ci.read_task(pairs, qx, invariant=False))
+                plain = ci.verdict(ci.read_task(pairs, qx, invariant=False,
+                                                fitted=fitted))
                 invariant["queries"] += 1
                 invariant["skipped"] += reading["skipped_by_invariant"]
                 ch = reading.get("chain", {})
@@ -605,6 +611,71 @@ def arc() -> Dict[str, object]:
             "vision_stack_solved": _vision_solved(tasks) if names else []}
 
 
+def local_rule_candidate() -> Dict[str, object]:
+    """Measure the candidate fitted 3x3 local background rule
+    (``colour_induction.CANDIDATE_FITTED``) on the seen 50 stored ARC tasks
+    and the 1,800 synthetic queries with it added to the fitted list
+    (Phase 495, ``COLOUR_INDUCTION_STUDY.md`` §18).  The candidate is not in
+    the shipped ``FITTED``."""
+    fam = ci.CANDIDATE_FITTED
+    fams = ci.FITTED + (fam,)
+    names = ci.arc_names()
+    fits: List[str] = []
+    details: Dict[str, Dict[str, object]] = {}
+    right: List[str] = []
+    wrong: List[str] = []
+    for name in names:
+        task = ci.arc_task(name)
+        if task is None:
+            continue
+        pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+                 for p in task["train"]]
+        first = task["test"][0]
+        q = ci._g(first["input"])
+        want = ci._g(first["output"]) if "output" in first else None
+        bg = ci.background(pairs, q)
+        table = fam.fit(pairs, bg)
+        if table is not None:
+            fits.append(name)
+            out, unread = fam.apply(table, q, bg)
+            grade = ("refused" if unread else
+                     "right" if out == want else "wrong")
+            details[name] = {
+                "keys": len(table), "unread": len(unread),
+                "tested": ci._loo_tested(fam, pairs, bg),
+                "test": grade}
+        r = ci.verdict(ci.read_task(pairs, q, fitted=fams))
+        if r["status"] == "answered":
+            if r["answer"] == want:
+                right.append(name)
+            else:
+                wrong.append(name)
+    arc_block = {"tasks": len(names), "fits": sorted(fits),
+                 "details": details, "right": sorted(right),
+                 "wrong": sorted(wrong),
+                 "refused": len(names) - len(right) - len(wrong)}
+    syn = synthetic(fitted=fams)
+    return {
+        "family": fam.name, "shipped": False, "arc": arc_block,
+        "synthetic": {
+            "in": syn["totals"]["shipped"]["in"],
+            "out": syn["totals"]["shipped"]["out"],
+            "no_span_rule": syn["totals"]["no_span_rule"],
+            "first_take": syn["totals"]["first_take"],
+            "eager": syn["totals"]["eager"],
+            "by_demos": {d: syn["by_demos"][d]["in"]
+                         for d in sorted(syn["by_demos"])},
+            "statuses": syn["statuses"],
+            "invariant": {"skipped": syn["invariant"]["skipped"],
+                          "changed": len(syn["invariant"]["changed"])},
+            "span_rule": {"prevented": len(syn["span_rule"]["prevented"]),
+                          "cost": syn["span_rule"]["cost"]},
+            "first_take_wrong": len(syn["first_take_wrong"]),
+            "chain": syn["chain"],
+        },
+    }
+
+
 # ── binary tasks unchanged ─────────────────────────────────────────────────
 
 def _binary_arg(name: str, q: int) -> str:
@@ -668,6 +739,7 @@ def _tool() -> Dict[str, object]:
 
 def compute() -> Dict[str, object]:
     report = {"synthetic": synthetic(), "arc": arc(), "binary": binary(),
+              "local_rule_candidate": local_rule_candidate(),
               "lean": _lean(), "tool": _tool(), "queries": QUERIES,
               "demos": list(DEMOS), "in_vocab": list(IN_VOCAB),
               "out_vocab": list(OUT_VOCAB)}

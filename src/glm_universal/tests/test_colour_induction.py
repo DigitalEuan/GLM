@@ -3,6 +3,12 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 495: one test added for the local-rule
+ candidate `local_rule_3x3` of `COLOUR_INDUCTION_STUDY.md` §18 -- 9 fitted
+ families, 35 operators, 11 chain steps, the 5x5 shadow control with its
+ span-rule and unread controls, the non-background-change refusal, the one
+ stored task it fits (`396d80d7`), and its measured, not shipped, figures).*
+
 *Last altered 23 December 2026 (Phase 494: one test added for the line-drawing
  operator `lines_to_hub` of `COLOUR_INDUCTION_STUDY.md` §17 -- 35 operators,
  11 chain steps, no two-step composition, the hub-line control, the no-hub,
@@ -547,6 +553,73 @@ def test_lines_to_hub_draws_lines_from_aligned_markers_and_refuses():
     assert "lines_to_hub" in r["tested"]
     assert not any("lines_to_hub" in name for name in r["survivors"]
                    if name != "lines_to_hub")
+
+
+def test_local_rule_candidate_fits_one_stored_task_and_is_not_shipped():
+    assert ci.CANDIDATE_FITTED.name == "local_rule_3x3"
+    assert ci.CANDIDATE_FITTED.shape_keep
+    assert ci.CANDIDATE_FITTED not in ci.FITTED
+    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.chain_steps()) == 11
+
+    def shadow(ones):
+        grid = [[0] * 5 for _ in range(5)]
+        for r, c in ones:
+            grid[r][c] = 1
+        out = [row[:] for row in grid]
+        for r in range(5):
+            for c in range(5):
+                if grid[r][c] == 0 and r > 0 and grid[r - 1][c] == 1:
+                    out[r][c] = 2
+        return ci._g(grid), ci._g(out)
+
+    a, b = shadow([(2, 2)])
+    q, want = shadow([(1, 1)])
+    only = (ci.CANDIDATE_FITTED,)
+    # positive control: three demonstrations and a shifted query answered
+    # right by the candidate alone, tested by leave-one-out
+    r = ci.verdict(ci.read_task([(a, b), (a, b), (a, b)], q, fitted=only))
+    assert r["status"] == "answered" and r["answer"] == want
+    assert r["tested"] == ["local_rule_3x3"]
+    # span rule: one demonstration is never tested
+    r = ci.verdict(ci.read_task([(a, b)], q, fitted=only))
+    assert r["status"] == "untested"
+    # unread: a query with two adjacent 1s has unseen 3x3 neighbourhoods
+    r = ci.verdict(ci.read_task([(a, b), (a, b), (a, b)],
+                                shadow([(2, 2), (2, 3)])[0], fitted=only))
+    assert r["status"] == "unread"
+    # a non-background cell that changes colour is not fitted
+    x = ci._g([[0, 1], [0, 0]])
+    y = ci._g([[0, 2], [0, 0]])
+    r = ci.verdict(ci.read_task([(x, y)], x, fitted=only))
+    assert r["status"] == "unsolved"
+    # the stored task it fits: 52 keys, 16 unread on the query, not tested
+    task = ci.arc_task("396d80d7")
+    pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+             for p in task["train"]]
+    query = ci._g(task["test"][0]["input"])
+    bg = ci.background(pairs, query)
+    table = ci.CANDIDATE_FITTED.fit(pairs, bg)
+    assert table is not None and len(table) == 52
+    out, unread = ci.CANDIDATE_FITTED.apply(table, query, bg)
+    assert out is None and len(unread) == 16
+    assert ci._loo_tested(ci.CANDIDATE_FITTED, pairs, bg) is False
+    # the stored report records the candidate and the shipped tallies stay
+    report = cis.current()
+    assert report is not None
+    cand = report["local_rule_candidate"]
+    assert cand["family"] == "local_rule_3x3" and cand["shipped"] is False
+    assert cand["arc"]["fits"] == ["396d80d7"]
+    assert cand["arc"]["details"]["396d80d7"] == {
+        "keys": 52, "unread": 16, "tested": False, "test": "refused"}
+    assert cand["arc"]["right"] == report["arc"]["right"]
+    assert cand["arc"]["wrong"] == [] and cand["arc"]["refused"] == 40
+    assert cand["synthetic"]["in"] == {
+        "queries": 1350, "right": 1152, "wrong": 0, "refused": 198}
+    assert cand["synthetic"]["out"] == {
+        "queries": 450, "right": 0, "wrong": 0, "refused": 450}
+    assert cand["synthetic"]["by_demos"]["3"] == {
+        "queries": 450, "right": 405, "wrong": 0, "refused": 45}
 
 
 def test_tool_arc_reads_a_stored_task():

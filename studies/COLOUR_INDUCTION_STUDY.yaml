@@ -30,8 +30,13 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   development measurement (seen tasks): 10 of 50 right, 0 wrong, 40 refused; 1,183 right, 0 wrong, 167
   refused of 1,350 in vocabulary; 0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200; 11
   of 12 marks (only L missed); the line-drawing operator answers `d43fd935` right and leaves the stored
-  synthetic figures unchanged. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside
-  the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
+  synthetic figures unchanged. Phase 495 development measurement (seen tasks): 10 of 50 right, 0 wrong,
+  40 refused; 1,183 right, 0 wrong, 167 refused of 1,350 in vocabulary; 0 right, 0 wrong, 450 refused
+  of 450 outside; binary 200 of 200; 11 of 12 marks (only L missed); the fitted 3x3 local-rule candidate
+  fits 1 stored task (`396d80d7`), answers 0 stored tasks right, and would cost 31 answered in-vocabulary
+  queries (1,152 right, 0 wrong, 198 refused with it added), so it is measured and not shipped. Part B
+  8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside;
+  Thomas–Wigner 60 of 60.'
 directives:
 - D13
 evidence: []
@@ -233,5 +238,10 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   0 wrong, 40 refused (`d43fd935` is the new right task); in vocabulary 1,183 right, 0 wrong, 167 refused
   of 1,350; outside the vocabulary 0 right, 0 wrong, 450 refused of 450; the invariant reading skips 641,709
   hypotheses over 1,800 queries with 0 verdicts changed; and the retaken report holds 11 of 12 marks (only
-  L missed; the 200 binary tasks are unchanged).'
+  L missed; the 200 binary tasks are unchanged). A Phase 495 development measurement on the same seen
+  50 stored ARC tasks (no held-out claim) measures one fitted 3x3 local background rule as a candidate
+  family, kept out of the shipped vocabulary under a declared decision rule: the candidate fits 1 stored
+  task (`396d80d7`) and answers 0 stored tasks right and 0 wrong, so the stored tally stays 10 of 50 right,
+  0 wrong, 40 refused; with the candidate added it would lose 31 answered in-vocabulary queries (1,183
+  to 1,152), so it is not shipped and the shipped tallies stay as Phase 494.'
 wobble_deps: []

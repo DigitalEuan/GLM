@@ -57,6 +57,138 @@
   "sorry": 0,
   "theorems": 0
  },
+ "local_rule_candidate": {
+  "arc": {
+   "details": {
+    "396d80d7": {
+     "keys": 52,
+     "test": "refused",
+     "tested": false,
+     "unread": 16
+    }
+   },
+   "fits": [
+    "396d80d7"
+   ],
+   "refused": 40,
+   "right": [
+    "00dbd492",
+    "1e0a9b12",
+    "45737921",
+    "5521c0d9",
+    "7953d61e",
+    "a85d4709",
+    "ae58858e",
+    "b91ae062",
+    "d43fd935",
+    "d631b094"
+   ],
+   "tasks": 50,
+   "wrong": []
+  },
+  "family": "local_rule_3x3",
+  "shipped": false,
+  "synthetic": {
+   "by_demos": {
+    "2": {
+     "queries": 450,
+     "refused": 127,
+     "right": 323,
+     "wrong": 0
+    },
+    "3": {
+     "queries": 450,
+     "refused": 45,
+     "right": 405,
+     "wrong": 0
+    },
+    "4": {
+     "queries": 450,
+     "refused": 26,
+     "right": 424,
+     "wrong": 0
+    }
+   },
+   "chain": {
+    "bounded": 0,
+    "max_states": 64,
+    "queries": 543,
+    "skipped": 274,
+    "survivors": 180,
+    "tried": 324038
+   },
+   "eager": {
+    "in": {
+     "queries": 1350,
+     "refused": 17,
+     "right": 1314,
+     "wrong": 19
+    },
+    "out": {
+     "queries": 450,
+     "refused": 358,
+     "right": 0,
+     "wrong": 92
+    }
+   },
+   "first_take": {
+    "in": {
+     "queries": 1350,
+     "refused": 163,
+     "right": 1185,
+     "wrong": 2
+    },
+    "out": {
+     "queries": 450,
+     "refused": 450,
+     "right": 0,
+     "wrong": 0
+    }
+   },
+   "first_take_wrong": 2,
+   "in": {
+    "queries": 1350,
+    "refused": 198,
+    "right": 1152,
+    "wrong": 0
+   },
+   "invariant": {
+    "changed": 0,
+    "skipped": 642421
+   },
+   "no_span_rule": {
+    "in": {
+     "queries": 1350,
+     "refused": 183,
+     "right": 1167,
+     "wrong": 0
+    },
+    "out": {
+     "queries": 450,
+     "refused": 359,
+     "right": 0,
+     "wrong": 91
+    }
+   },
+   "out": {
+    "queries": 450,
+    "refused": 450,
+    "right": 0,
+    "wrong": 0
+   },
+   "span_rule": {
+    "cost": 15,
+    "prevented": 91
+   },
+   "statuses": {
+    "ambiguous": 126,
+    "answered": 1152,
+    "unread": 53,
+    "unsolved": 363,
+    "untested": 106
+   }
+  }
+ },
  "marks": {
   "B": true,
   "C1": true,
@@ -80,7 +212,7 @@
   "recolour_by_exact_size"
  ],
  "queries": 30,
- "source_digest": "fda360ee9174b17d13fcbd94cd10d7ef10ce375bb001d722be5a0df94381b2eb",
+ "source_digest": "080b22ac91267c8348b35d1173113a9eb8291ef14a2d2c8861b415aef6fc785d",
  "synthetic": {
   "by_demos": {
    "2": {

@@ -4,6 +4,12 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 495: one fitted 3x3 local background
+rule defined as the candidate family ``CANDIDATE_FITTED`` of
+``COLOUR_INDUCTION_STUDY.md`` §18 and measured without being added to
+``FITTED``; ``read_task`` accepts an optional ``fitted`` list, default the
+shipped ``FITTED``).*
+
 *Last altered 23 December 2026 (Phase 494: one exact line-drawing operator
 added to the vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §17 --
 ``lines_to_hub`` draws a straight line of a marker's colour from each
@@ -180,7 +186,8 @@ __all__ = [
     "LEAN_FILE", "LEAN_THEOREMS", "Grid", "parse_grid", "grid_text",
     "parse_task", "is_colour_task", "background", "components",
     "operators", "CHAIN_MIN_STEPS", "CHAIN_MAX_STEPS", "CHAIN_STEP_BOUND",
-    "chain_steps", "FITTED", "read_invariants", "read_task", "verdict",
+    "chain_steps", "FITTED", "CANDIDATE_FITTED", "read_invariants",
+    "read_task", "verdict",
     "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
     "induce_colour_text", "induce_tool_text", "arc_names",
     "arc_task_path", "arc_task", "arc_solve", "arc_text", "USAGE",
@@ -955,6 +962,61 @@ def _apply_row_marker(m, g: Grid, bg: int):
     return tuple(rows), []
 
 
+def _neighbourhood_3x3(g: Grid, r: int, c: int, bg: int) -> Tuple[int, ...]:
+    """The 3x3 neighbourhood of ``(r, c)`` in row order, cells outside the
+    grid read as the background (Phase 495)."""
+    h, w = _shape(g)
+    return tuple(g[rr][cc] if 0 <= rr < h and 0 <= cc < w else bg
+                 for rr in range(r - 1, r + 2) for cc in range(c - 1, c + 2))
+
+
+def _fit_local_rule_3x3(pairs: Pairs, bg: int):
+    """The candidate fitted 3x3 local background rule (Phase 495,
+    ``COLOUR_INDUCTION_STUDY.md`` §18): shape kept, every non-background
+    cell unchanged, and each background cell's output colour read from its
+    3x3 neighbourhood key.  ``None`` when a demonstration breaks the shape,
+    changes a non-background cell, or maps one key to two colours."""
+    m: Dict[Tuple[int, ...], int] = {}
+    for x, y in pairs:
+        if _shape(x) != _shape(y):
+            return None
+        for r in range(len(x)):
+            for c in range(len(x[0])):
+                if x[r][c] != bg:
+                    if y[r][c] != x[r][c]:
+                        return None
+                    continue
+                k = _neighbourhood_3x3(x, r, c, bg)
+                if m.setdefault(k, y[r][c]) != y[r][c]:
+                    return None
+    return m
+
+
+def _apply_local_rule_3x3(m, g: Grid, bg: int):
+    """Apply the candidate 3x3 local background rule; a background cell
+    whose neighbourhood key the table lacks is unread and the output is
+    ``None`` (Phase 495)."""
+    missing = set()
+    rows: List[Tuple[int, ...]] = []
+    for r in range(len(g)):
+        row: List[int] = []
+        for c in range(len(g[0])):
+            if g[r][c] != bg:
+                row.append(g[r][c])
+                continue
+            k = _neighbourhood_3x3(g, r, c, bg)
+            if k not in m:
+                missing.add(k)
+                row.append(bg)
+            else:
+                row.append(m[k])
+        rows.append(tuple(row))
+    if missing:
+        return None, [f"3x3 neighbourhood {''.join(str(v) for v in k)}"
+                      for k in sorted(missing)]
+    return tuple(rows), []
+
+
 class Family:
     """A fitted family: its fit, its application, and whether it always
     keeps the shape (for the invariant reading)."""
@@ -983,6 +1045,11 @@ FITTED: Tuple[Family, ...] = (
     Family("half_logic_tb", _fit_halves("tb"), _apply_halves("tb"), False),
     Family("row_marker_colour", _fit_row_marker, _apply_row_marker, True),
 )
+
+#: The Phase 495 local-rule candidate: measured, not shipped, so it is not in
+#: :data:`FITTED` (``COLOUR_INDUCTION_STUDY.md`` §18).
+CANDIDATE_FITTED: Family = Family("local_rule_3x3", _fit_local_rule_3x3,
+                                  _apply_local_rule_3x3, True)
 
 
 # ── the invariant reading ──────────────────────────────────────────────────
@@ -1139,11 +1206,13 @@ def _chain_reading(pairs: Pairs, query: Grid, bg: int, inv: Dict[str, bool],
     return figures
 
 
-def read_task(pairs: Pairs, query: Grid, invariant: bool = True
+def read_task(pairs: Pairs, query: Grid, invariant: bool = True,
+              fitted: Optional[Sequence[Family]] = None
               ) -> Dict[str, object]:
     """Every survivor of the vocabulary on these demonstrations, with its
     output on the query; the invariants read and the hypotheses they let the
-    solver skip.  The verdict is :func:`verdict`'s."""
+    solver skip.  The verdict is :func:`verdict`'s.  ``fitted`` is the fitted
+    families to try; ``None`` means the shipped :data:`FITTED` (Phase 495)."""
     bg = background(pairs, query)
     inv = read_invariants(pairs)
     ops = operators()
@@ -1196,7 +1265,7 @@ def read_task(pairs: Pairs, query: Grid, invariant: bool = True
                                           None if q is None else b.run(q, bg),
                                           [], True))
 
-    for fam in FITTED:
+    for fam in (FITTED if fitted is None else tuple(fitted)):
         if invariant and fam.shape_keep and not inv["shape_kept"]:
             skipped += 1
             continue
