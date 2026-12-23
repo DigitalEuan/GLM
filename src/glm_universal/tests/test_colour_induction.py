@@ -3,6 +3,12 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 498: one test added for the structured
+ local-rule class `local_rule_small` of `COLOUR_INDUCTION_STUDY.md` §21 -- 9
+ fitted families, 35 operators, 11 chain steps, 728 rules in four shapes, the
+ 5x5 shadow control and its unread, span-rule and fit-refusal controls, and
+ the stored `local_rule_small` block with its own fits and synthetic reading).*
+
 *Last altered 23 December 2026 (Phase 497: one test added for what the 7
  still-refused candidate-unread synthetic queries need (`COLOUR_INDUCTION_STUDY.md`
  §20) -- the live 6-ask, shipped-ask and 5-separating-ask continuations, and
@@ -832,6 +838,96 @@ def test_local_rule_ask_needs_works_out_the_seven_refused_queries():
     assert ask["right"] == 25 and ask["wrong"] == 0
     assert ask["refused"] == 7 and ask["asks"] == 54
     assert report["arc"]["wrong"] == [] and report["arc"]["refused"] == 40
+    assert report["met"] == 11 and report["taken"] == 12
+    assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
+
+
+def test_local_rule_small_class_has_few_parameters_and_is_not_shipped():
+    assert "CANDIDATE_SMALL" in ci.__all__
+    assert "local_rule_small" in cis.__all__
+    assert ci.CANDIDATE_SMALL.name == "local_rule_small"
+    assert ci.CANDIDATE_SMALL.shape_keep
+    assert ci.CANDIDATE_SMALL not in ci.FITTED
+    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.chain_steps()) == 11
+
+    def shadow(ones):
+        grid = [[0] * 5 for _ in range(5)]
+        for r, c in ones:
+            grid[r][c] = 1
+        out = [row[:] for row in grid]
+        for r in range(5):
+            for c in range(5):
+                if grid[r][c] == 0 and r > 0 and grid[r - 1][c] == 1:
+                    out[r][c] = 2
+        return ci._g(grid), ci._g(out)
+
+    a, b = shadow([(2, 2)])
+    q, want = shadow([(1, 1)])
+    only = (ci.CANDIDATE_SMALL,)
+    # positive control: three demonstrations and a shifted query answered
+    # right by the class alone, tested by leave-one-out
+    r = ci.verdict(ci.read_task([(a, b), (a, b), (a, b)], q, fitted=only))
+    assert r["status"] == "answered" and r["answer"] == want
+    assert r["tested"] == ["local_rule_small"]
+    # the class fits two consistent rules on the shadow control
+    rules = ci.CANDIDATE_SMALL.fit([(a, b)], 0)
+    assert rules == (("shadow", -1, 0, 2), ("trigger", -1, 0, 1, 2))
+    # span rule: one demonstration is never tested
+    r = ci.verdict(ci.read_task([(a, b)], q, fitted=only))
+    assert r["status"] == "untested"
+    # a query with colour 3 above: the two consistent rules disagree there
+    g3 = [[0] * 5 for _ in range(5)]
+    g3[0][1] = 3
+    q3 = ci._g(g3)
+    out3, unread3 = ci.CANDIDATE_SMALL.apply(rules, q3, 0)
+    assert out3 is None and unread3 == ["local rule at 1,1"]
+    r = ci.verdict(ci.read_task([(a, b), (a, b), (a, b)], q3, fitted=only))
+    assert r["status"] == "unread"
+    assert r["unread"]["local_rule_small"] == ["local rule at 1,1"]
+    # no fit: non-background change, shape change, no consistent rule
+    x = ci._g([[0, 1], [0, 0]])
+    assert ci.CANDIDATE_SMALL.fit([(x, ci._g([[0, 2], [0, 0]]))], 0) is None
+    assert ci.CANDIDATE_SMALL.fit([(a, b[:4])], 0) is None
+    assert ci.CANDIDATE_SMALL.fit([(ci._g([[0]]), ci._g([[2]]))], 0) is None
+    # the stored report records the class and the shipped tallies stay
+    report = cis.current()
+    assert report is not None
+    small = report["local_rule_small"]
+    assert small["family"] == "local_rule_small"
+    assert small["shipped"] is False
+    assert small["rule_shapes"] == ["copy", "shadow", "trigger", "count"]
+    assert small["rules"] == {"copy": 8, "shadow": 72, "trigger": 576,
+                              "count": 72, "total": 728}
+    assert small["arc"]["fits"] == []
+    assert small["arc"]["right"] == report["arc"]["right"]
+    assert small["arc"]["wrong"] == [] and small["arc"]["refused"] == 40
+    assert small["own"]["fits"] == 20
+    assert small["own"]["right"] == 5 and small["own"]["wrong"] == 11
+    assert small["own"]["unread"] == 4
+    assert len(small["own"]["list"]) == 20
+    assert small["own"]["list"][0] == {
+        "family": "gravity_down", "demos": 2, "query": 11,
+        "seed": 2011, "rules": 488, "grade": "unread"}
+    syn = small["synthetic"]
+    assert syn["in"] == {"queries": 1350, "right": 1172, "wrong": 0,
+                         "refused": 178}
+    assert syn["out"] == {"queries": 450, "right": 0, "wrong": 0,
+                          "refused": 450}
+    assert syn["by_demos"]["2"] == {"queries": 450, "right": 334,
+                                    "wrong": 0, "refused": 116}
+    assert syn["by_demos"]["3"] == {"queries": 450, "right": 409,
+                                    "wrong": 0, "refused": 41}
+    assert syn["by_demos"]["4"] == {"queries": 450, "right": 429,
+                                    "wrong": 0, "refused": 21}
+    assert syn["statuses"] == {"answered": 1172, "unread": 26,
+                               "ambiguous": 133, "untested": 105,
+                               "unsolved": 364}
+    assert syn["span_rule"] == {"prevented": 90, "cost": 15}
+    assert syn["invariant"] == {"skipped": 642422, "changed": 0}
+    assert syn["first_take_wrong"] == 2
+    assert report["synthetic"]["totals"]["shipped"]["in"] == {
+        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
     assert report["met"] == 11 and report["taken"] == 12
     assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
 

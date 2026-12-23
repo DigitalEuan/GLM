@@ -5,6 +5,8 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 498: ``local_rule_small`` measures the structured local-rule class ``CANDIDATE_SMALL`` of ``COLOUR_INDUCTION_STUDY.md`` §21 on the seen 50 stored ARC tasks and the 1,800 synthetic queries — its own fits and grades, and the synthetic reading with it added to the fitted list — and the stored report is retaken with the ``local_rule_small`` block; the candidate is not in the shipped ``FITTED``).*
+
 *Last altered 23 December 2026 (Phase 497: ``local_rule_ask_needs`` works out what the 7 still-refused candidate-unread synthetic queries of ``COLOUR_INDUCTION_STUDY.md`` §19 need — more local probes, the shipped ask after a refuted candidate, or separating asks from the declared pools with the combined survivors — by measurement only; no solver, pool or family changes and the stored report is retaken with the ``local_rule_ask_needs`` block).*
 
 *Last altered 23 December 2026 (Phase 496: ``local_rule_ask`` measures the local-neighbourhood ask of ``COLOUR_INDUCTION_STUDY.md`` §19 on the 1,800 synthetic queries with the task's own true rule as oracle at 3 asks and records the declared probe pool on the stored task ``396d80d7``; the candidate stays not shipped, the sets stay 15 families (1,350 queries) inside and 5 families (450 queries) outside and the stored report is retaken with the ask block).*
@@ -116,7 +118,7 @@ from . import pipeline_kit as pk
 __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
            "task", "task_with_rule", "synthetic", "arc",
            "local_rule_candidate", "local_rule_ask", "local_rule_ask_needs",
-           "binary",
+           "local_rule_small", "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -899,6 +901,93 @@ def local_rule_ask_needs() -> Dict[str, object]:
     }
 
 
+def local_rule_small() -> Dict[str, object]:
+    """Measure the candidate structured local-rule class with few parameters
+    (``colour_induction.CANDIDATE_SMALL``) on the seen 50 stored ARC tasks
+    and the 1,800 synthetic queries (Phase 498,
+    ``COLOUR_INDUCTION_STUDY.md`` §21).  The candidate is not in the shipped
+    ``FITTED``.  Records the stored tasks it fits and the tally with it added,
+    its own fits and grades on the synthetic queries, and the synthetic
+    reading with it added to the fitted list."""
+    fam = ci.CANDIDATE_SMALL
+    fams = ci.FITTED + (fam,)
+    names = ci.arc_names()
+    fits: List[str] = []
+    right: List[str] = []
+    wrong: List[str] = []
+    for name in names:
+        item = ci.arc_task(name)
+        if item is None:
+            continue
+        pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+                 for p in item["train"]]
+        first = item["test"][0]
+        q = ci._g(first["input"])
+        want = ci._g(first["output"]) if "output" in first else None
+        bg = ci.background(pairs, q)
+        rules = fam.fit(pairs, bg)
+        if rules is not None:
+            fits.append(name)
+        r = ci.verdict(ci.read_task(pairs, q, fitted=fams))
+        if r["status"] == "answered":
+            if r["answer"] == want:
+                right.append(name)
+            else:
+                wrong.append(name)
+    arc_block = {"tasks": len(names), "fits": sorted(fits),
+                 "right": sorted(right), "wrong": sorted(wrong),
+                 "refused": len(names) - len(right) - len(wrong)}
+    own: Dict[str, object] = {"fits": 0, "right": 0, "wrong": 0,
+                              "unread": 0, "list": []}
+    own_list: List[Dict[str, object]] = []
+    for fam_name in IN_VOCAB + OUT_VOCAB:
+        for d in DEMOS:
+            for qn in range(QUERIES):
+                seed = qn + 1000 * d
+                pairs, (qx, qy) = task(fam_name, seed, d)
+                bg = ci.background(pairs, qx)
+                rules = fam.fit(pairs, bg)
+                if rules is None:
+                    continue
+                out, unread = fam.apply(rules, qx, bg)
+                if unread:
+                    grade = "unread"
+                elif out == qy:
+                    grade = "right"
+                else:
+                    grade = "wrong"
+                own[grade] = int(own[grade]) + 1    # type: ignore[arg-type]
+                own["fits"] = int(own["fits"]) + 1  # type: ignore[arg-type]
+                own_list.append({"family": fam_name, "demos": d, "query": qn,
+                                 "seed": seed, "rules": len(rules),
+                                 "grade": grade})
+    own["list"] = own_list
+    syn = synthetic(fitted=fams)
+    return {
+        "family": fam.name, "shipped": False,
+        "rule_shapes": ["copy", "shadow", "trigger", "count"],
+        "rules": {"copy": 8, "shadow": 72, "trigger": 576, "count": 72,
+                  "total": 728},
+        "arc": arc_block, "own": own,
+        "synthetic": {
+            "in": syn["totals"]["shipped"]["in"],
+            "out": syn["totals"]["shipped"]["out"],
+            "no_span_rule": syn["totals"]["no_span_rule"],
+            "first_take": syn["totals"]["first_take"],
+            "eager": syn["totals"]["eager"],
+            "by_demos": {d: syn["by_demos"][d]["in"]
+                         for d in sorted(syn["by_demos"])},
+            "statuses": syn["statuses"],
+            "invariant": {"skipped": syn["invariant"]["skipped"],
+                          "changed": len(syn["invariant"]["changed"])},
+            "span_rule": {"prevented": len(syn["span_rule"]["prevented"]),
+                          "cost": syn["span_rule"]["cost"]},
+            "first_take_wrong": len(syn["first_take_wrong"]),
+            "chain": syn["chain"],
+        },
+    }
+
+
 # ── binary tasks unchanged ─────────────────────────────────────────────────
 
 def _binary_arg(name: str, q: int) -> str:
@@ -965,6 +1054,7 @@ def compute() -> Dict[str, object]:
               "local_rule_candidate": local_rule_candidate(),
               "local_rule_ask": local_rule_ask(),
               "local_rule_ask_needs": local_rule_ask_needs(),
+              "local_rule_small": local_rule_small(),
               "lean": _lean(), "tool": _tool(), "queries": QUERIES,
               "demos": list(DEMOS), "in_vocab": list(IN_VOCAB),
               "out_vocab": list(OUT_VOCAB)}

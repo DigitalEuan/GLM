@@ -4,6 +4,14 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 498: one candidate structured
+local-rule class with few parameters defined as ``CANDIDATE_SMALL`` of
+``COLOUR_INDUCTION_STUDY.md`` §21 -- the fitted family ``local_rule_small``
+with 728 rules in four shapes (``copy``, ``shadow``, ``trigger``, ``count``)
+over the eight neighbours; the family fits to the tuple of consistent rules
+and a background cell where those rules disagree is unread; measured without
+being added to ``FITTED``).*
+
 *Last altered 23 December 2026 (Phase 496: the local-neighbourhood ask of
 ``COLOUR_INDUCTION_STUDY.md`` §19 -- ``local_rule_pool``,
 ``local_rule_ask_choice`` and ``local_rule_ask_loop`` build one 3x3 probe
@@ -196,7 +204,8 @@ __all__ = [
     "LEAN_FILE", "LEAN_THEOREMS", "Grid", "parse_grid", "grid_text",
     "parse_task", "is_colour_task", "background", "components",
     "operators", "CHAIN_MIN_STEPS", "CHAIN_MAX_STEPS", "CHAIN_STEP_BOUND",
-    "chain_steps", "FITTED", "CANDIDATE_FITTED", "read_invariants",
+    "chain_steps", "FITTED", "CANDIDATE_FITTED", "CANDIDATE_SMALL",
+    "read_invariants",
     "read_task", "verdict",
     "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
     "local_rule_pool", "local_rule_ask_choice", "local_rule_ask_loop",
@@ -1028,6 +1037,156 @@ def _apply_local_rule_3x3(m, g: Grid, bg: int):
     return tuple(rows), []
 
 
+#: The eight neighbour offsets of the structured local-rule class (Phase
+#: 498, ``COLOUR_INDUCTION_STUDY.md`` §21), in fixed order.
+_LOCAL_OFFSETS: Tuple[Tuple[int, int], ...] = (
+    (-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1))
+
+
+def _local_neighbour(g: Grid, r: int, c: int, dr: int, dc: int,
+                     bg: int) -> int:
+    """The colour of the neighbour of ``(r, c)`` at offset ``(dr, dc)``, with
+    a cell outside the grid read as the background (Phase 498)."""
+    rr, cc = r + dr, c + dc
+    if 0 <= rr < len(g) and 0 <= cc < len(g[0]):
+        return g[rr][cc]
+    return bg
+
+
+def _fit_local_rule_small(pairs: Pairs, bg: int):
+    """The candidate structured local-rule class (Phase 498,
+    ``COLOUR_INDUCTION_STUDY.md`` §21): shape kept, every non-background cell
+    unchanged, and background cells read by one of 728 structured rules over
+    the eight neighbours -- ``copy`` (offset), ``shadow`` (offset, colour),
+    ``trigger`` (offset, source colour, output colour) and ``count``
+    (threshold, colour).  Returns the tuple of all consistent rules in the
+    fixed order ``copy``, ``shadow``, ``trigger``, ``count``; ``None`` when
+    none is consistent or a shape or non-background cell breaks."""
+    for x, y in pairs:
+        if _shape(x) != _shape(y):
+            return None
+        for r in range(len(x)):
+            for c in range(len(x[0])):
+                if x[r][c] != bg and y[r][c] != x[r][c]:
+                    return None
+    rules: List[Tuple[object, ...]] = []
+    for dr, dc in _LOCAL_OFFSETS:
+        ok = True
+        for x, y in pairs:
+            for r in range(len(x)):
+                for c in range(len(x[0])):
+                    if x[r][c] != bg:
+                        continue
+                    if y[r][c] != _local_neighbour(x, r, c, dr, dc, bg):
+                        ok = False
+                        break
+                if not ok:
+                    break
+            if not ok:
+                break
+        if ok:
+            rules.append(("copy", dr, dc))
+    for dr, dc in _LOCAL_OFFSETS:
+        for col in range(1, 10):
+            ok = True
+            for x, y in pairs:
+                for r in range(len(x)):
+                    for c in range(len(x[0])):
+                        if x[r][c] != bg:
+                            continue
+                        want = (col if _local_neighbour(x, r, c, dr, dc, bg)
+                                != bg else bg)
+                        if y[r][c] != want:
+                            ok = False
+                            break
+                    if not ok:
+                        break
+                if not ok:
+                    break
+            if ok:
+                rules.append(("shadow", dr, dc, col))
+    for dr, dc in _LOCAL_OFFSETS:
+        for a in range(1, 10):
+            for col in range(1, 10):
+                if a == col:
+                    continue
+                ok = True
+                for x, y in pairs:
+                    for r in range(len(x)):
+                        for c in range(len(x[0])):
+                            if x[r][c] != bg:
+                                continue
+                            want = (col if _local_neighbour(
+                                x, r, c, dr, dc, bg) == a else bg)
+                            if y[r][c] != want:
+                                ok = False
+                                break
+                        if not ok:
+                            break
+                    if not ok:
+                        break
+                if ok:
+                    rules.append(("trigger", dr, dc, a, col))
+    for k in range(1, 9):
+        for col in range(1, 10):
+            ok = True
+            for x, y in pairs:
+                for r in range(len(x)):
+                    for c in range(len(x[0])):
+                        if x[r][c] != bg:
+                            continue
+                        n = sum(1 for a, b in _LOCAL_OFFSETS
+                                if _local_neighbour(x, r, c, a, b, bg) != bg)
+                        want = col if n >= k else bg
+                        if y[r][c] != want:
+                            ok = False
+                            break
+                    if not ok:
+                        break
+                if not ok:
+                    break
+            if ok:
+                rules.append(("count", k, col))
+    return tuple(rules) if rules else None
+
+
+def _apply_local_rule_small(rules, g: Grid, bg: int):
+    """Apply the candidate structured local-rule class: a background cell
+    takes the colour every consistent rule predicts, or is unread (label
+    ``local rule at r,c`` in row order) when the rules disagree and the
+    output is ``None`` then (Phase 498)."""
+    if not rules:
+        return None, ["no structured local rule"]
+    out = [list(row) for row in g]
+    missing: set = set()
+    for r in range(len(g)):
+        for c in range(len(g[0])):
+            if g[r][c] != bg:
+                continue
+            preds: set = set()
+            for rule in rules:
+                kind = rule[0]
+                if kind == "copy":
+                    preds.add(_local_neighbour(g, r, c, rule[1], rule[2], bg))
+                elif kind == "shadow":
+                    preds.add(rule[3] if _local_neighbour(
+                        g, r, c, rule[1], rule[2], bg) != bg else bg)
+                elif kind == "trigger":
+                    preds.add(rule[4] if _local_neighbour(
+                        g, r, c, rule[1], rule[2], bg) == rule[3] else bg)
+                else:
+                    n = sum(1 for dr, dc in _LOCAL_OFFSETS
+                            if _local_neighbour(g, r, c, dr, dc, bg) != bg)
+                    preds.add(rule[2] if n >= rule[1] else bg)
+            if len(preds) != 1:
+                missing.add((r, c))
+            else:
+                out[r][c] = next(iter(preds))
+    if missing:
+        return None, [f"local rule at {r},{c}" for r, c in sorted(missing)]
+    return tuple(tuple(row) for row in out), []
+
+
 class Family:
     """A fitted family: its fit, its application, and whether it always
     keeps the shape (for the invariant reading)."""
@@ -1061,6 +1220,11 @@ FITTED: Tuple[Family, ...] = (
 #: :data:`FITTED` (``COLOUR_INDUCTION_STUDY.md`` §18).
 CANDIDATE_FITTED: Family = Family("local_rule_3x3", _fit_local_rule_3x3,
                                   _apply_local_rule_3x3, True)
+
+#: The Phase 498 structured local-rule candidate: measured, not shipped, so it
+#: is not in :data:`FITTED` (``COLOUR_INDUCTION_STUDY.md`` §21).
+CANDIDATE_SMALL: Family = Family("local_rule_small", _fit_local_rule_small,
+                                 _apply_local_rule_small, True)
 
 
 # ── the invariant reading ──────────────────────────────────────────────────

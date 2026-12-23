@@ -43,8 +43,13 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   refused; 1,183 right, 0 wrong, 167 refused of 1,350 in vocabulary; 0 right, 0 wrong, 450 refused of
   450 outside; binary 200 of 200; report 11 of 12 marks (only L missed); all 7 still-refused candidate-unread
   synthetic queries are answered right, 0 wrong, in 41 asks by the declared continuation (3 need more
-  local probes, 1 the shipped ask, 3 separating asks); 6 of 6 marks met. Part B 8 of 8 marks at the second
-  take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
+  local probes, 1 the shipped ask, 3 separating asks); 6 of 6 marks met. Phase 498 development measurement
+  (seen tasks): stored ARC 10 right, 0 wrong, 40 refused; 1,183 right, 0 wrong, 167 refused of 1,350 in
+  vocabulary; the structured local-rule class `local_rule_small` fits 0 stored tasks and 20 synthetic
+  queries (own 5 right, 11 wrong, 4 unread), with it added 1,172 right, 0 wrong, 178 refused, so it is
+  measured and not shipped; 11 of 12 marks (only L missed); 6 of 6 study marks met. Part B 8 of 8 marks
+  at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner
+  60 of 60.'
 directives:
 - D13
 evidence: []
@@ -272,5 +277,9 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   alone (6, 4 and 4 asks), 1 needs 1 local ask that refutes the candidate and then 1 shipped ask, and
   3 need 4, 4 and 2 local asks and then 5 separating asks from the declared pools each; all 7 are answered
   right, 0 wrong, in 41 asks, the candidate stays not shipped and the shipped tallies stay as Phase 496,
-  with all 6 marks met.'
+  with all 6 marks met. A Phase 498 development measurement on the same seen 50 stored ARC tasks (no held-out
+  claim) defines a candidate structured local-rule class with few parameters, `local_rule_small` (728
+  rules in four shapes): it fits 0 stored tasks and answers 0 stored tasks right, and with it added the
+  synthetic set would lose 11 answered queries, so it is measured and not shipped; the shipped tallies
+  stay as Phase 497 and the retaken report holds 11 of 12 marks.'
 wobble_deps: []
