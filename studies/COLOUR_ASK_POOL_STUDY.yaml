@@ -77,7 +77,8 @@ question: When the declared colour-induction ask pool holds no usable input, doe
   with no wrong answer and no change to any query the declared pool already answers, and do the stored
   reports and the holds stay unchanged?
 recomputed_by: '`glm_universal.evaluation.colour_ask_pool.colour_ask_pool_report`'
-related: []
+related:
+- COLOUR_CONVERSATION_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1

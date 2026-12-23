@@ -1,6 +1,12 @@
 """``glm_universal.runtime.conversation`` -- the turn that refers back to an
 earlier turn, and the three ways it can refuse to.
 
+*Last altered 23 December 2026 (Phase 485: a colour-induction ask held open --
+``tool induce`` refusal turns carry a colour question (:mod:`colour_question`), a
+grid reply is read against the newest open colour question under the Phase 173
+stack rules, and the reply is read back as a new demonstration;
+``COLOUR_CONVERSATION_STUDY.md``).*
+
 *Last altered 18 December 2026 (Phase 347: :meth:`Conversation._solve_text`
 hands an across-domains question to the engineering frame, so the declared
 contexts and the tie offer are reached from the base conversation too).*
@@ -344,10 +350,26 @@ def question_put(solution) -> Optional[Mapping]:
     return tie.get("question") or None
 
 
+def _match_reply(record: Mapping, text: str) -> Optional[str]:
+    """The reply token ``text`` gives to ``record``: a colour-grid question
+    reads one grid reply (:func:`colour_question.parse_reply`), every other
+    question the Phase 146 :func:`timed_question.match_reply` rule."""
+    from . import colour_question as cq
+    if cq.is_colour_question(dict(record)):
+        return cq.parse_reply(text)
+    from ..reasoning import timed_question as tq
+    return tq.match_reply(dict(record), text)
+
+
 def reply_rewrite(asked: str, record: Mapping, token: str) -> str:
     """``locate albedo`` + the reply *no* to ``word:absorbed`` ->
     ``locate albedo given word:absorbed is no``; a query that already carries
-    replies gains one more."""
+    replies gains one more.  A colour-grid reply is read back as a new
+    demonstration: ``tool induce ... ? Q`` gains ``; X -> Y`` before the
+    query (:func:`colour_question.append_demo`)."""
+    if str(record.get("kind")) == "colour_grid":
+        from . import colour_question as cq
+        return cq.append_demo(asked, str(record["input"]), token)
     reply = f"{record['key']} is {token}"
     if re.search(r"\s+given\s+", asked, re.IGNORECASE):
         return f"{asked.rstrip()}; {reply}"
@@ -430,13 +452,26 @@ class Conversation:
             return self.session.ask_engineering(text)
         return self.session.ask(text)
 
+    def _question_of(self, asked: str, solution) -> Optional[Mapping]:
+        """The question a turn leaves open: the Phase 146 tie question of a
+        solved answer, or the colour-induction ask of a refused ``tool induce``
+        turn (Phase 485)."""
+        found = question_put(solution)
+        if found is not None:
+            return found
+        if solution.kind == "tool" and not solution.ok:
+            from . import colour_question as cq
+            return cq.question_from_text(asked)
+        return None
+
     def _record(self, text: str, asked: str, solution,
                 binding: Optional[Binding]) -> Turn:
         turn = Turn(index=len(self._turns), text=text, asked=asked,
                     kind=solution.kind, ok=bool(solution.ok),
                     answer=solution.answer,
                     mentions=self._mentions_of(len(self._turns), solution),
-                    binding=binding, question=question_put(solution))
+                    binding=binding,
+                    question=self._question_of(asked, solution))
         self._turns.append(turn)
         return turn
 
@@ -577,7 +612,7 @@ class Conversation:
             ties = self.open_ties()
             return ties[0] if ties else None
         for turn in reversed(self._turns):
-            if turn.ok and turn.question:
+            if turn.question:
                 return turn
             if turn.binding is not None and turn.binding.shape == "reply":
                 return None
@@ -618,9 +653,8 @@ class Conversation:
         """The turns whose window-closed question ``text`` would have
         answered: so that a late reply is said to be late, rather than read
         as a whole query without a word (Phase 173)."""
-        from ..reasoning import timed_question as tq
         return tuple(t.index for t in self.expired_ties()
-                     if tq.match_reply(t.question, text) is not None)
+                     if _match_reply(t.question, text) is not None)
 
     def _read_stack(self) -> Tuple[Tuple[Turn, ...], Tuple[Turn, ...]]:
         """The open questions and the window-closed ones, newest first."""
@@ -631,7 +665,7 @@ class Conversation:
             if replied:
                 stack = [e for e in stack
                          if e[0].index != turn.binding.antecedent_turn]
-            if turn.ok and turn.question:
+            if turn.question:
                 stack.insert(0, [turn, 0])
             elif not replied:
                 for e in stack:
@@ -652,12 +686,11 @@ class Conversation:
         question only, if that one is open.  Without the stack, against the
         single open question.
         """
-        from ..reasoning import timed_question as tq
         if not (OPEN_TIE_STACK and RESUME_OPEN_TIE):
             turn = self.open_tie()
             if turn is None:
                 return None
-            token = tq.match_reply(turn.question, text)
+            token = _match_reply(turn.question, text)
             return None if token is None else (turn, token, ())
         ties = self.open_ties()
         if not ties:
@@ -667,7 +700,7 @@ class Conversation:
             n, said = int(addressed.group(1)), addressed.group(2)
             for turn in ties:
                 if turn.index == n:
-                    token = tq.match_reply(turn.question, said)
+                    token = _match_reply(turn.question, said)
                     return None if token is None else (turn, token, ())
             return None
         named = self._named_selection(text)
@@ -675,9 +708,9 @@ class Conversation:
             if named["status"] != "one":
                 return None
             turn = named["turn"]
-            token = tq.match_reply(turn.question, named["said"])
+            token = _match_reply(turn.question, named["said"])
             return None if token is None else (turn, token, ())
-        fits = [(turn, tq.match_reply(turn.question, text)) for turn in ties]
+        fits = [(turn, _match_reply(turn.question, text)) for turn in ties]
         fits = [(turn, token) for turn, token in fits if token is not None]
         if not fits:
             return None

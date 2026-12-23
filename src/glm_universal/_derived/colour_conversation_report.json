@@ -1,0 +1,529 @@
+{
+ "ask_loop": {
+  "asks": 123,
+  "right": 122,
+  "wrong": 0
+ },
+ "baseline": {
+  "ambiguous": 98,
+  "refusals": 122,
+  "statuses": {
+   "ambiguous": 98,
+   "answered": 938,
+   "unread": 24,
+   "unsolved": 5,
+   "untested": 15
+  },
+  "unread": 24
+ },
+ "controls": {
+  "fresh_session_no_answer": true,
+  "fresh_session_tool_no_tie": true,
+  "non_grid_leaves_open": true,
+  "non_grid_not_reply": true,
+  "non_grid_shapes": {
+   "12/345": null,
+   "desc/ribe": null,
+   "hello world": null,
+   "maybe": null
+  },
+  "non_grid_then_binds": true,
+  "non_grid_whole_query": true,
+  "padded_grid_read": true,
+  "quoted_grid_read": true,
+  "quoted_reply_shape": true
+ },
+ "conversation": {
+  "answered_baseline": {
+   "queries": 938,
+   "refused": 1,
+   "refused_tasks": [
+    [
+     "enclosed_fill",
+     3008,
+     3
+    ]
+   ],
+   "right": 937,
+   "wrong": 0
+  },
+  "binding_exceptions": [],
+  "bindings_ok": 123,
+  "by_family": {
+   "colour_map": {
+    "queries": 90,
+    "refused": 8,
+    "right": 8,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "complete_h": {
+    "queries": 90,
+    "refused": 8,
+    "right": 8,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "crop": {
+    "queries": 90,
+    "refused": 11,
+    "right": 11,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "enclosed_fill": {
+    "queries": 90,
+    "refused": 0,
+    "right": 0,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "flip_h": {
+    "queries": 90,
+    "refused": 0,
+    "right": 0,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "flip_v_then_scale2": {
+    "queries": 90,
+    "refused": 5,
+    "right": 5,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "gravity_down": {
+    "queries": 90,
+    "refused": 7,
+    "right": 7,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "half_logic": {
+    "queries": 90,
+    "refused": 1,
+    "right": 1,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "mirror_h": {
+    "queries": 90,
+    "refused": 27,
+    "right": 27,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "recolour_by_size": {
+    "queries": 90,
+    "refused": 18,
+    "right": 18,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "scale2": {
+    "queries": 90,
+    "refused": 17,
+    "right": 17,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "tile2x2": {
+    "queries": 90,
+    "refused": 20,
+    "right": 20,
+    "still_refused": 0,
+    "wrong": 0
+   }
+  },
+  "non_refusal_tasks": 958,
+  "one_reply_right": 121,
+  "question_mismatches": [],
+  "questions": 123,
+  "questions_match_choice": 123,
+  "questions_on_non_refusals": 0,
+  "read_questions": 12,
+  "recolour_2023_one_reply": true,
+  "replies": 123,
+  "rewrite_exceptions": [],
+  "rewrites_ok": 123,
+  "right": 122,
+  "settle_questions": 111,
+  "still_by_status": {},
+  "still_refused": 0,
+  "tasks_questioned": 122,
+  "total_refused": 21,
+  "total_right": 1059,
+  "total_wrong": 0,
+  "two_reply_right": 1,
+  "two_reply_tasks": [
+   [
+    "mirror_h",
+    2024,
+    2
+   ]
+  ],
+  "wrong": 0
+ },
+ "cost_bound": {
+  "candidates_per_ask_max": 23,
+  "candidates_per_query_max": 69,
+  "max_candidates_seen": 23,
+  "max_replies_seen": 2,
+  "replies_per_task_max": 3
+ },
+ "exactness": {
+  "certain_float_divisions": {
+   "evaluation/colour_conversation.py": 0,
+   "runtime/colour_question.py": 0,
+   "runtime/conversation.py": 0
+  },
+  "float_sites": {
+   "evaluation/colour_conversation.py": 0,
+   "runtime/colour_question.py": 0,
+   "runtime/conversation.py": 0
+  },
+  "total_certain_float_divisions": 0,
+  "total_float_sites": 0
+ },
+ "fixed_dialogues": {
+  "mirror_h_2001": {
+   "demos": 2,
+   "expected_ok": true,
+   "family": "mirror_h",
+   "final_answer": "005500/071170",
+   "grade": "right",
+   "name": "mirror_h_2001",
+   "query": "005/071",
+   "replies": [
+    "100001/000000"
+   ],
+   "seed": 2001,
+   "truth": "005500/071170",
+   "turns": [
+    {
+     "answered": "005500/071170",
+     "binding": {
+      "antecedent_turn": 0,
+      "rewritten": "tool induce 040/110/008 -> 040040/110011/008800 ; 60/93 -> 6006/9339 ; 100/000 -> 100001/000000 ? 005/071",
+      "shape": "reply"
+     },
+     "index": 0,
+     "next_question": null,
+     "ok": false,
+     "question": {
+      "input": "100/000",
+      "mode": "settle",
+      "separates": true
+     },
+     "reply": "100001/000000",
+     "reply_true": true,
+     "status": "answered"
+    }
+   ]
+  },
+  "mirror_h_2024": {
+   "demos": 2,
+   "expected_ok": true,
+   "family": "mirror_h",
+   "final_answer": "000000/000000",
+   "grade": "right",
+   "name": "mirror_h_2024",
+   "query": "000/000",
+   "replies": [
+    "100001/000000",
+    "120021/000000"
+   ],
+   "seed": 2024,
+   "truth": "000000/000000",
+   "turns": [
+    {
+     "answered": null,
+     "binding": {
+      "antecedent_turn": 0,
+      "rewritten": "tool induce 00/06/00 -> 0000/0660/0000 ; 00/06 -> 0000/0660 ; 100/000 -> 100001/000000 ? 000/000",
+      "shape": "reply"
+     },
+     "index": 0,
+     "next_question": {
+      "input": "120/000",
+      "mode": "settle",
+      "separates": true
+     },
+     "ok": false,
+     "question": {
+      "input": "100/000",
+      "mode": "settle",
+      "separates": true
+     },
+     "reply": "100001/000000",
+     "reply_true": true,
+     "status": "asked"
+    },
+    {
+     "answered": "000000/000000",
+     "binding": {
+      "antecedent_turn": 1,
+      "rewritten": "tool induce 00/06/00 -> 0000/0660/0000 ; 00/06 -> 0000/0660 ; 100/000 -> 100001/000000 ; 120/000 -> 120021/000000 ? 000/000",
+      "shape": "reply"
+     },
+     "index": 1,
+     "next_question": null,
+     "ok": false,
+     "question": {
+      "input": "120/000",
+      "mode": "settle",
+      "separates": true
+     },
+     "reply": "120021/000000",
+     "reply_true": true,
+     "status": "answered"
+    }
+   ]
+  },
+  "recolour_by_size_2000": {
+   "demos": 2,
+   "expected_ok": true,
+   "family": "recolour_by_size",
+   "final_answer": "000000/050000/400000/400044/444044/000000",
+   "grade": "right",
+   "name": "recolour_by_size_2000",
+   "query": "000000/090000/900000/900099/999099/000000",
+   "replies": [
+    "000000/050000/500000/000044/111044/000000"
+   ],
+   "seed": 2000,
+   "truth": "000000/050000/400000/400044/444044/000000",
+   "turns": [
+    {
+     "answered": "000000/050000/400000/400044/444044/000000",
+     "binding": {
+      "antecedent_turn": 0,
+      "rewritten": "tool induce 0009900/0000000/0000000/0090000/0090000/0000000 -> 0001100/0000000/0000000/0010000/0010000/0000000 ; 000000/090000/000000/000900/000990/000000/000000 -> 000000/050000/000000/000100/000110/000000/000000 ; 000000/090000/900000/000099/999099/000000 -> 000000/050000/500000/000044/111044/000000 ? 000000/090000/900000/900099/999099/000000",
+      "shape": "reply"
+     },
+     "index": 0,
+     "next_question": null,
+     "ok": false,
+     "question": {
+      "input": "000000/090000/900000/000099/999099/000000",
+      "mode": "read",
+      "separates": false
+     },
+     "reply": "000000/050000/500000/000044/111044/000000",
+     "reply_true": true,
+     "status": "answered"
+    }
+   ]
+  },
+  "recolour_by_size_2023": {
+   "demos": 2,
+   "expected_ok": true,
+   "family": "recolour_by_size",
+   "final_answer": "002222/000000/100000/022220/000000/022000/022000",
+   "grade": "right",
+   "name": "recolour_by_size_2023",
+   "query": "009999/000000/900000/099990/000000/099000/099000",
+   "replies": [
+    "770000/000000/000000/000000/000000/000000/000000"
+   ],
+   "seed": 2023,
+   "truth": "002222/000000/100000/022220/000000/022000/022000",
+   "turns": [
+    {
+     "answered": "002222/000000/100000/022220/000000/022000/022000",
+     "binding": {
+      "antecedent_turn": 0,
+      "rewritten": "tool induce 0099900/0900000/0000000/0000990/0000990/0000000/0000000 -> 0077700/0100000/0000000/0000220/0000220/0000000/0000000 ; 0000900/0000900/9999090/0000090/0000000/0000000 -> 0000700/0000700/2222070/0000070/0000000/0000000 ; 990000/000000/000000/000000/000000/000000/000000 -> 770000/000000/000000/000000/000000/000000/000000 ? 009999/000000/900000/099990/000000/099000/099000",
+      "shape": "reply"
+     },
+     "index": 0,
+     "next_question": null,
+     "ok": false,
+     "question": {
+      "input": "990000/000000/000000/000000/000000/000000/000000",
+      "mode": "settle",
+      "separates": true
+     },
+     "reply": "770000/000000/000000/000000/000000/000000/000000",
+     "reply_true": true,
+     "status": "answered"
+    }
+   ]
+  }
+ },
+ "fresh": false,
+ "marks": {
+  "H1": true,
+  "H2": true,
+  "H3": true,
+  "H4": true,
+  "H5": true,
+  "H6": true,
+  "H7": true,
+  "H8": true
+ },
+ "marks_taken": 8,
+ "met": 8,
+ "phase_481": {
+  "arc_right": [
+   "1e0a9b12",
+   "a85d4709",
+   "ae58858e",
+   "b91ae062",
+   "d631b094"
+  ],
+  "fresh": true,
+  "in": {
+   "queries": 1080,
+   "refused": 142,
+   "right": 938,
+   "wrong": 0
+  },
+  "met": 9,
+  "missed": [
+   "C3",
+   "C4",
+   "L"
+  ],
+  "out": {
+   "queries": 360,
+   "refused": 322,
+   "right": 28,
+   "wrong": 10
+  },
+  "taken": 12
+ },
+ "phase_482": {
+  "Q5": false,
+  "Q8": true,
+  "ambiguous": 98,
+  "asks": 130,
+  "fresh": false,
+  "marks_taken": 8,
+  "met": 7,
+  "one_ask_right": 109,
+  "refusals": 122,
+  "right": 109,
+  "still_refused": 13,
+  "stored": true,
+  "taken": "2026-12-23",
+  "unread": 24,
+  "wrong": 0
+ },
+ "phase_483": {
+  "ambiguous": 98,
+  "asks": 121,
+  "fresh": false,
+  "marks_taken": 8,
+  "met": 8,
+  "one_ask_right": 120,
+  "reading_asks": 24,
+  "refusals": 122,
+  "right": 120,
+  "separating_asks": 109,
+  "statuses": {
+   "ambiguous": 98,
+   "answered": 938,
+   "unread": 24,
+   "unsolved": 5,
+   "untested": 15
+  },
+  "still_refused": 2,
+  "stored": true,
+  "taken": "2026-12-23",
+  "unread": 24,
+  "unread_right": 24,
+  "wrong": 0
+ },
+ "phase_484": {
+  "ambiguous": 98,
+  "asks": 123,
+  "fresh": false,
+  "marks_taken": 8,
+  "max_candidates_seen": 23,
+  "met": 8,
+  "one_ask_right": 121,
+  "refusals": 122,
+  "right": 122,
+  "still_refused": 0,
+  "stored": true,
+  "taken": "2026-12-23",
+  "unread": 24,
+  "wrong": 0
+ },
+ "set": {
+  "demos": [
+   2,
+   3,
+   4
+  ],
+  "families": [
+   "flip_h",
+   "gravity_down",
+   "crop",
+   "scale2",
+   "tile2x2",
+   "mirror_h",
+   "complete_h",
+   "flip_v_then_scale2",
+   "colour_map",
+   "recolour_by_size",
+   "enclosed_fill",
+   "half_logic"
+  ],
+  "max_replies": 3,
+  "queries": 1080
+ },
+ "stack_scripts": {
+  "named_older": true,
+  "newest_wins": true,
+  "stack_off_binds": true,
+  "stack_off_open": true,
+  "two_open": true,
+  "unrelated_binds": true,
+  "unrelated_keeps": true,
+  "window": 5,
+  "window_expired": true,
+  "window_open": true
+ },
+ "taken": "2026-12-23",
+ "tool_fixed": {
+  "checks": {
+   "ambiguous_2001": true,
+   "answered": true,
+   "fallback_2023": true,
+   "residual_2024": true,
+   "unread_2000": true
+  },
+  "rows": {
+   "mirror_h_2001": {
+    "ask": "100/000",
+    "ask_separates": true,
+    "ok": false,
+    "status": "ambiguous",
+    "text": "induce (colour): refused -- the 6 hypotheses that fit every demonstration (mirror_h, crop then mirror_h, mirror_h then flip_h, mirror_h then crop and 2 more) disagree on the query, giving 2 different answers; any answer would be wrong for one of them; another demonstration would decide; to settle it, give the output for 100/000 -- the fitting hypotheses split 3 ways there (no output counts as a reply of its own), and whatever its reply, the query is then decided [background 0; every demonstration keeps the colour set, so 193 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 686 tried]"
+   },
+   "mirror_h_2024": {
+    "ask": "100/000",
+    "ask_separates": true,
+    "ok": false,
+    "status": "ambiguous",
+    "text": "induce (colour): refused -- the 7 hypotheses that fit every demonstration (mirror_h, gravity_right then mirror_h, scale_by_distinct then mirror_h, mirror_h then flip_h and 3 more) disagree on the query, giving 2 different answers; any answer would be wrong for one of them; another demonstration would decide; to settle it, give the output for 100/000 -- the fitting hypotheses split 2 ways there (no output counts as a reply of its own), and its reply leaves at most 6 of the 7 fitting hypotheses [background 0; every demonstration keeps the colour set, so 193 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 686 tried]"
+   },
+   "recolour_by_size_2000": {
+    "ask": "000000/090000/900000/000099/999099/000000",
+    "ask_separates": false,
+    "ok": false,
+    "status": "unread",
+    "text": "induce (colour): refused -- a fitted hypothesis that fits every demonstration needs, for this query, a parameter no demonstration showed (recolour_by_size never read object key (9, '4-7'); recolour_by_rank never read object key (9, 2)) (GLM.ColourInduction.unread_fitted_refuses); a demonstration showing it would decide; to read it, give the output for 000000/090000/900000/000099/999099/000000 -- a fitted hypothesis that fits every demonstration lacks a parameter there that the query needs, and the output reads it [background 0; every demonstration keeps the shape, so 871 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 8 tried]"
+   },
+   "recolour_by_size_2023": {
+    "ask": "990000/000000/000000/000000/000000/000000/000000",
+    "ask_separates": true,
+    "ok": false,
+    "status": "ambiguous",
+    "text": "induce (colour): refused -- the 2 hypotheses that fit every demonstration (recolour_by_size, recolour_by_rank) disagree on the query, giving 2 different answers; any answer would be wrong for one of them; another demonstration would decide; to settle it, give the output for 990000/000000/000000/000000/000000/000000/000000 -- the fitting hypotheses split 2 ways there (no output counts as a reply of its own), and whatever its reply, the query is then decided [background 0; every demonstration keeps the shape, so 871 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 8 tried]"
+   }
+  }
+ }
+}

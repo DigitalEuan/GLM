@@ -78,6 +78,7 @@ recomputed_by: '`glm_universal.evaluation.colour_ask.colour_ask_report`'
 related:
 - COLOUR_ASK_POOL_STUDY
 - COLOUR_ASK_READ_STUDY
+- COLOUR_CONVERSATION_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1

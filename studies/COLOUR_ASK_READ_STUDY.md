@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 23 December 2026 (Phase 485: COLOUR_CONVERSATION_STUDY.md holds the ask open in the conversation and reads a grid reply back as a demonstration -- 122 of 122 refusals right with 0 wrong in 123 replies, 8 of 8 marks; this report stays as the Phase 483 record).*
+
 *Last altered 23 December 2026 (Phase 484: COLOUR_ASK_POOL_STUDY.md answers the last two residual refusals with a two-probe fallback pool -- 122 of 122 refusals right, 0 wrong, 123 asks, 8 of 8 marks; this report stays as the Phase 483 record).*
 
 *Created 23 December 2026 by the development round of Phase 483 (directives D7 and D13): the corrected reading ask on colour induction is pre-registered here before any code edit and before the measurement of record.*
@@ -214,7 +216,9 @@ studies):**
     the two-probe fallback pool answers all 122 refusals right, 0 wrong,
     123 asks, 8 of 8 marks;
 (2) hold the ask open in the conversation and read the reply back as a
-    demonstration (Phase 173's stacked dialogue can carry it);
+    demonstration (Phase 173's stacked dialogue can carry it) — **done in
+    Phase 485** ([`COLOUR_CONVERSATION_STUDY.md`](COLOUR_CONVERSATION_STUDY.md)):
+    all 122 refusals right with 0 wrong in 123 replies, 8 of 8 marks;
 (3) a fresh held-out ARC set (none is in the tree; the 50 stored tasks are
     seen), the span-rule family set and chains of three or more steps;
 (4) parked owner items — calibration gates G1–G3 await owner sign-off in

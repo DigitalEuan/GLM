@@ -16,6 +16,8 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Last altered 23 December 2026 (Phase 485: §9 notes the conversation-held ask in COLOUR_CONVERSATION_STUDY.md -- a refused `tool induce` colour turn holds the ask open and a grid reply is read back as a demonstration, all 122 ambiguous or unread in-vocabulary refusals right with 0 wrong in 123 replies, 8 of 8 marks).*
+
 *Last altered 23 December 2026 (Phase 484: §9 notes the two-probe fallback pool in COLOUR_ASK_POOL_STUDY.md -- the last two residual ambiguous refusals answered right, all 122 ambiguous or unread in-vocabulary refusals right after asking, 0 wrong, 0 still refused, 123 asks, 8 of 8 marks; the conversation-held ask stays open).*
 
 *Last altered 23 December 2026 (Phase 483: §9 notes that the reading criterion is fixed in COLOUR_ASK_READ_STUDY.md -- 120 of 122 ambiguous or unread in-vocabulary refusals answered right after asking, 0 wrong, 2 still refused, all 24 baseline unread queries right, 8 of 8 marks; the conversation-held ask stays open).*
@@ -327,15 +329,21 @@ both give 0 wrong inside and outside the families.
   tried only when the declared pool has no usable grid, it answers the last
   two residual refusals right, so all 122 ambiguous or unread in-vocabulary
   refusals are right with 0 wrong and 0 still refused in 123 asks, at most
-  23 candidate grids per ask, 8 of 8 marks; holding the ask open in the
-  conversation stays open;
+  23 candidate grids per ask, 8 of 8 marks; **Phase 485 carried the ask
+  into the conversation**
+  ([`COLOUR_CONVERSATION_STUDY.md`](COLOUR_CONVERSATION_STUDY.md)): a refused
+  `tool induce` turn holds a colour question open, a grid reply is read back
+  as a new demonstration and the task is re-solved, all 122 refusals right
+  with 0 wrong in 123 replies (121 in one reply, `mirror_h` seed 2024 in
+  two), the ask pool and tool text unchanged, 8 of 8 marks;
 * a family set on which the span rule prevents an error the unread rule does
   not (C4 missed at the second take: the span rule cost 83 right answers and
   prevented none);
 * chains of three or more steps under a declared cost bound per step (D13)
   rather than enumeration;
-* when choosing the example, count *no output* as a reply of its own; hold the
-  ask open in the conversation and read the reply back as a demonstration;
+* when choosing the example, count *no output* as a reply of its own (done in
+  Phases 482–484); hold the ask open in the conversation and read the reply
+  back as a demonstration (done in Phase 485, `COLOUR_CONVERSATION_STUDY.md`);
 * re-running the kit's neural learners on the exact labels (needs
   `numpy`/`torch`).
 

@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 23 December 2026 (Phase 485: COLOUR_CONVERSATION_STUDY.md holds the ask open in the conversation and reads a grid reply back as a demonstration -- 122 of 122 refusals right with 0 wrong in 123 replies, 8 of 8 marks; this report stays as the Phase 482 record).*
+
 *Last altered 23 December 2026 (Phase 484: COLOUR_ASK_POOL_STUDY.md answers the last two residual refusals with a two-probe fallback pool -- all 122 ambiguous or unread in-vocabulary refusals right, 0 wrong, 0 still refused, 123 asks, 8 of 8 marks; this report stays as the Phase 482 record).*
 
 *Last altered 23 December 2026 (Phase 483: COLOUR_ASK_READ_STUDY.md fixes the Q5 finding -- the corrected reading choice triggers the missing parameter and counts a separating ask as good when it shrinks or reads; 120 of 122 refusals right, 0 wrong, all 24 baseline unread queries right, 8 of 8 marks; this report stays as the Phase 482 record).*
@@ -222,7 +224,9 @@ from 938 to 1,047 right of 1,080.
     answered in Phase 484 ([`COLOUR_ASK_POOL_STUDY.md`](COLOUR_ASK_POOL_STUDY.md)):
     all 122 refusals right, 0 wrong, 0 still refused, 123 asks, 8 of 8 marks;
 (2) hold the ask open in the conversation and read the reply back as a
-    demonstration (Phase 173's stacked dialogue can carry it);
+    demonstration (Phase 173's stacked dialogue can carry it) — **done in
+    Phase 485** ([`COLOUR_CONVERSATION_STUDY.md`](COLOUR_CONVERSATION_STUDY.md)):
+    all 122 refusals right with 0 wrong in 123 replies, 8 of 8 marks;
 (3) a fresh held-out ARC set (none is in the tree; the 50 stored tasks are
     seen), the span-rule family set and chains of three or more steps under a
     declared cost bound per step;

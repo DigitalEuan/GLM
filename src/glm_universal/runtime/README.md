@@ -16,6 +16,8 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
+*Last altered 23 December 2026 (Phase 485, `COLOUR_CONVERSATION_STUDY`): `colour_question.py` holds a refused colour-induction ask open on a conversation turn and reads a grid reply back as a demonstration; `conversation.py` binds it through the Phase 173 stack rules unchanged.*
+
 A few modules turn the substrate, the carriers and the reasoning kernel
 into something a person can hold a conversation with:
 
@@ -198,6 +200,15 @@ licensed candidates the layer raises `FollowUpError` with reason
 the ordinary solver, so this layer can add an answer and never change
 one.  `GLM.Conversation` is the proved half and
 `../../../studies/CONVERSATION_STUDY.md` the measurement.
+
+Since Phase 485 (`COLOUR_CONVERSATION_STUDY.md`) a `tool induce` turn whose
+colour refusal is ambiguous or unread holds a colour question open on that
+turn (`colour_question.py`): a later turn that is one grid (rows of digits
+`0`–`9` of equal width, separated by `/`) is read against the newest open
+colour question under the same stack rules, and is read back as a new
+demonstration — the session solves the task with `; X -> Y` inserted before
+the query.  When the verdict is still ambiguous or unread, the reply turn
+holds the next colour question.
 
 ### The plan store
 

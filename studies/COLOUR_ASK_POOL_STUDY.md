@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 23 December 2026 (Phase 485: COLOUR_CONVERSATION_STUDY.md holds the ask open in the conversation and reads a grid reply back as a demonstration -- all 122 refusals answered right with 0 wrong in 123 replies, 8 of 8 marks; this report stays as the Phase 484 record).*
+
 *Last altered 23 December 2026 (Phase 484 measured: 8 of 8 marks; 122 of 122 refusals right, 0 wrong, 123 asks).*
 
 *Created 23 December 2026 by the development round of Phase 484 (directives D7 and D13): the pool's limit on the two residual ambiguous colour refusals is pre-registered here before any code edit and before the measurement of record.*
@@ -137,6 +139,6 @@ By family, the refusals answered right of the refusals asked about: all 122 of 1
 **How this round helps the GLM:** when `tool induce` refuses an ambiguous colour query and its declared pool holds no useful grid, it now tries a small declared fallback built from the query's own colours: a two-cell bar in the query's colour, and a two-cell pair of two distinct colours. That answers the last two residual colour refusals right with no wrong answer, so the ask loop with the true rule as oracle now answers all 122 ambiguous or unread in-vocabulary refusals right (the set rises from 938 to 1,060 right of 1,080), in 123 asks, with the bounded pool unchanged elsewhere.
 
 **Next upcoming tasks (from `COLOUR_INDUCTION_STUDY.md` §9 and the colour studies):**
-(1) hold the ask open in the conversation and read the reply back as a demonstration (Phase 173's stacked dialogue can carry it);
+(1) hold the ask open in the conversation and read the reply back as a demonstration — **done in Phase 485** ([`COLOUR_CONVERSATION_STUDY.md`](COLOUR_CONVERSATION_STUDY.md)): a refused `tool induce` colour turn holds the ask open, a grid reply is read back as a new demonstration and re-solved, all 122 refusals right with 0 wrong in 123 replies, 8 of 8 marks;
 (2) a fresh held-out ARC set (none is in the tree; the 50 stored tasks are seen), the span-rule family set and chains of three or more steps under a declared cost bound per step;
 (3) parked owner items — calibration gates G1–G3 await owner sign-off in `SCALE_CALIBRATION_STUDY.md`, the owner-side Lean build (Q-003) and the standing-check release (Q-002); holds stay on `ubp_system_kb`, `ubp_lang_kb_combined_v4`, the owner Lean build and the standing checks.
