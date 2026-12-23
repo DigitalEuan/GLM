@@ -16,6 +16,10 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Last altered 23 December 2026 (Phase 489 pre-registration: §12 declares one exact operator `bar_of_objects` to stop the 10 wrong `count_bar` out-of-vocabulary answers, with marks X1–X5 and E1 fixed before any code edit or wider solver run).*
+
+*Pre-registration 23 December 2026 (Phase 489: §12 declares one exact operator `bar_of_objects` on the seen 50 stored ARC tasks and the synthetic generator, with marks X1–X5 and E1 fixed before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 488 measured: §11 records the measured figures, marks W1–W5 and E1 all met, and the evidence that the 50 stored tasks are seen, not held out; the solver answers 8 of 50 right, 0 wrong and 42 refused).*
 
 *Pre-registration 23 December 2026 (Phase 488: §11 declares three exact families on the seen 50 stored ARC tasks, with marks W1–W5 and E1 fixed before any code edit or wider solver run).*
@@ -571,6 +575,66 @@ missed).
 as written; §11 supersedes their count on the seen tasks. `ARC_AGI_STUDY.md`
 G6 is restated to 8 right, 0 wrong, 42 refused with a dated note, and
 `test_arc_agi.py`'s pin matches. No held check ran.
+
+## 12. Rule induction: stop the wrong `count_bar` answers outside the vocabulary (Phase 489)
+
+*Added 23 December 2026 (Phase 489). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9; §9 above). No fresh held-out ARC set is in the tree. The 50
+stored tasks, `source_material/done/arc_agi_17/data/training` (byte-identical
+to the supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases
+312, 480, 481 and 488. So every figure here is a **development measurement on
+seen tasks**, not a held-out result, and no held-out claim is made. This
+round continues §9's second bullet ("the span-rule family set") and §11's
+recorded miss: the stored report misses C3 (0 wrong outside the vocabulary)
+on 10 wrong `count_bar` queries of 360 out-of-vocabulary queries. In each of
+those 10 queries, the demonstrations show only isolated cells, so
+`bar_of_cells` fits the count of cells, while the query has two or more
+4-adjacent cells and the true rule (`count_bar`) draws a bar as long as the
+number of 4-connected objects, not the number of cells.
+
+**What is added.** One exact operator to the vocabulary of
+`reasoning/colour_induction.py`, and nothing else:
+
+1. operator `bar_of_objects`: when every non-background cell has the same
+   colour, draw one row of that colour as long as the number of 4-connected
+   non-background objects (:func:`components`); an empty grid or a grid with
+   more than one non-background colour gives no output. This is a separate
+   operator; `bar_of_cells` keeps its cell-count meaning and its Phase 481
+   direct control.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **X1** | the new operator `bar_of_objects` on direct controls: two adjacent non-background cells of one colour give a one-cell bar, two separated cells give a two-cell bar, an empty grid gives no output, and two non-background colours give no output; `bar_of_cells` answers two adjacent cells with a two-cell bar as before; `operators()` includes both | the focused tests hold |
+| **X2** | the 90 `count_bar` out-of-vocabulary queries at two, three and four demonstrations | 0 wrong (10 before the round), exactly 65 right and 25 refused (the 25 refused are ambiguous): the 10 wrong queries of §11 now refuse; all 28 right of §11 stay right; 37 of the 52 refusals of §11 become right |
+| **X3** | C3 in the retaken stored report on all 360 out-of-vocabulary queries | C3 true with 0 wrong; outside the vocabulary 65 right, 0 wrong, 295 refused (the other three out-of-vocabulary families still 0 right and 90 refused each); the report holds 10 of 12 marks with only C4 and L missed |
+| **X4** | no regression in the stored synthetic generator, the ARC solver, the binary tasks and the tool: in vocabulary 938 right, 0 wrong, 142 refused of 1,080; at three demonstrations 332 of 360; the 50 stored ARC tasks 8 right, 0 wrong, 42 refused with the same 8 right tasks as §11; binary 200 of 200 through the router and 200 through `tool induce`; `tool induce` gives `430/050` by the colour solver and `tool arc 1e0a9b12` is right; the invariant reading changes no verdict or answer; the span rule still prevents 0 wrong and costs 15 right | those figures match, with C1, C2, C5, C6, R1, R2, R3, B and T true |
+| **X5** | the stored report `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh; §12 records its figures and marks; the Phase 178 record in §3, the Phase 481 record in §10 and the Phase 488 record in §11 stay as written; vocabulary counts, tests and docs carry dated notes; the ARC G6 tally stays at 8 right, 0 wrong, 42 refused and needs no restatement | report fresh, figures match, records dated |
+| **E1** | exactness and the holds | exact integers, tuples and strings only; 0 float sites and 0 certain float divisions in changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
+
+**Expected, if the operator fits as a first probe showed.** The first probe
+added `bar_of_objects` in memory before this declaration and is disclosed
+here. It gave on the 90 `count_bar` queries 65 right, 0 wrong and 25
+ambiguous refusals; outside the vocabulary 65 right, 0 wrong and 295 refused
+of 360; in vocabulary 938 right, 0 wrong and 142 refused of 1,080, with 332
+of 360 at three demonstrations; 8 of 50 stored ARC tasks right, 0 wrong and
+42 refused; binary 200 of 200 through the router and through `tool induce`;
+the invariant reading skipped 520,550 hypotheses over 1,440 queries with 0
+verdicts changed; the span rule prevented 0 wrong answers and cost 15 right
+answers; the first take gives 2 wrong (both in-vocabulary `recolour_by_size`)
+instead of 12; statuses are answered 1,003, unread 24, ambiguous 124,
+untested 15, unsolved 274 and undefined 0; and the report holds 10 of 12
+marks (C4 and L missed).
+
+**What this does not do.** It makes no held-out claim; it does not change
+`bar_of_cells` or any other existing operator; it does not take the
+separating-example ask, other span-rule families or three-step chains of §9;
+it does not change `is_colour_task`, the ask choice, the conversation, the
+binary pipeline kit or `source_material/`.
 
 ## In one paragraph
 
