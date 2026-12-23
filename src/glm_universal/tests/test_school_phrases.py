@@ -6,6 +6,10 @@ controls, exactness, routing and the stored measurement.
 
 *Created 16 December 2026 (Phase 309).*
 
+*Last altered 23 December 2026 (Phase 487, COLOUR_CONVERSATION_FULL_STUDY:
+the language pins are leveled to the live 1,876 records, 541 YAML and 362
+study manifests).*
+
 *Last altered 23 December 2026 (Phase 479, WIRING_ROUND_STUDY: the new
 study manifest joins the harvest, so the live totals read 1,870 records
 (45 prose, 535 YAML including 356 study manifests, 87 derivations and

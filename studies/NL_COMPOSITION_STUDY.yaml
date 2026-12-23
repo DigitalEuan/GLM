@@ -4,11 +4,11 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 22 December 2026 (study_manifest --sync).
+# Last altered 23 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 8 of 8 marks met; 10 of 10 dialogues, 14 of 14 compositions, 14 of 14 paraphrases, 8
-  of 8 refusal controls and 8 of 8 old controls; 1,869 harvested records, 0 failed source checks, 87 derivations
+  of 8 refusal controls and 8 of 8 old controls; 1,876 harvested records, 0 failed source checks, 87 derivations
   re-derived.
 directives: []
 evidence: []
@@ -41,7 +41,7 @@ follow_ups: []
 hand_fields: []
 id: NL_COMPOSITION_STUDY
 junctions: []
-last_altered: 22 December 2026
+last_altered: 23 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -101,7 +101,7 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: Wider natural-language composition — meanings, context and the definition harvest
-verdict: 'Yes on the declared benchmark. The harvest reads 1,869 deterministic meaning records with full
+verdict: 'Yes on the declared benchmark. The harvest reads 1,876 deterministic meaning records with full
   facets and provenance from 18 sources (structured registers, prose definitions, later-paragraph definitions,
   code-block definitions, YAML data and general YAML scalar paths), and every record passes its live source
   check. Composition over those meanings answers all 10 full-meaning dialogues, all 14 composition dialogues

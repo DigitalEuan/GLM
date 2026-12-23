@@ -1,0 +1,210 @@
+"""Tests for the colour conversation over the 1,080 set after the route fix
+(Phase 487, ``COLOUR_CONVERSATION_FULL_STUDY``, marks M1-M8 and E1).
+
+*Created 23 December 2026 (Phase 487).*
+
+The measurement re-runs the Phase 485 conversation after the Phase 486 route
+fix: ``enclosed_fill`` seed 3008 is answered right with no question, the
+answered-baseline block reads 938 right with 0 refused, and the total over the
+1,080 queries reads 1,060 right, 0 wrong and 20 governed refused.  The tests
+pin the named task, the stored report, the unchanged Phase 481-486 reports
+and the exactness of the changed modules.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from glm_universal.evaluation import colour_conversation as CC
+from glm_universal.evaluation import colour_conversation_full as CF
+from glm_universal.evaluation import colour_route as CR
+from glm_universal.reasoning import colour_induction as ci
+from glm_universal.reasoning import colour_induction_study as cis
+from glm_universal.reasoning.exactness import (module_certain_float_divisions,
+                                               module_float_sites)
+
+_NAMED_ANSWER = "0001110/0001110/0001110/0001110/0001110/0001110"
+
+
+def _has_float(value) -> bool:
+    if isinstance(value, float):
+        return True
+    if isinstance(value, dict):
+        return any(_has_float(v) for v in value.values())
+    if isinstance(value, (list, tuple)):
+        return any(_has_float(v) for v in value)
+    return False
+
+
+def test_named_boundary_task_answered_right_without_question():
+    named = CF._named()
+    assert named["family"] == "enclosed_fill"
+    assert named["seed"] == 3008 and named["demos"] == 3
+    assert named["is_colour_task"] is True
+    assert named["truth"] == _NAMED_ANSWER
+    assert named["ok"] is True
+    assert named["answer"] == _NAMED_ANSWER
+    assert named["solver"] == "colour"
+    assert named["status"] == "answered"
+    assert named["has_ask"] is False
+    assert named["question"] is None
+    assert named["question_from_text"] is None
+
+
+def test_stored_report_marks_and_figure():
+    stored = CF.load()
+    assert stored is not None
+    assert stored["taken"] == "2026-12-23" and stored["fresh"] is False
+    marks = stored["marks"]
+    for key in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "E1"):
+        assert marks[key] is True, key
+    assert stored["met"] == 9 and stored["marks_taken"] == 9
+    assert _has_float(stored) is False
+    c = stored["conversation"]
+    assert c["total_right"] == 1060
+    assert c["total_wrong"] == 0
+    assert c["total_refused"] == 20
+    assert c["governed_refusals"] == {"untested": 15, "unsolved": 5}
+    text = CF.render(stored)
+    assert "total over the set: 1060 right, 0 wrong, 20 refused" in text
+    assert "9 of 9 marks" in text
+
+
+def test_baseline_and_answered_block():
+    stored = CF.load()
+    assert stored is not None
+    assert stored["baseline"]["statuses"] == {
+        "answered": 938, "ambiguous": 98, "unread": 24,
+        "untested": 15, "unsolved": 5}
+    assert stored["baseline"]["refusals"] == 122
+    assert stored["baseline"]["ambiguous"] == 98
+    assert stored["baseline"]["unread"] == 24
+    c = stored["conversation"]
+    assert c["answered_baseline"] == {
+        "queries": 938, "right": 938, "wrong": 0, "refused": 0,
+        "refused_tasks": []}
+    assert c["by_baseline_status"]["untested"] == {
+        "queries": 15, "right": 0, "wrong": 0, "refused": 15}
+    assert c["by_baseline_status"]["unsolved"] == {
+        "queries": 5, "right": 0, "wrong": 0, "refused": 5}
+    assert c["by_baseline_status"]["answered"] == {
+        "queries": 938, "right": 938, "wrong": 0, "refused": 0}
+    named = stored["named"]
+    assert named["answer"] == _NAMED_ANSWER
+    assert named["solver"] == "colour" and named["has_ask"] is False
+    assert named["question"] is None
+
+
+def test_questions_and_replies():
+    stored = CF.load()
+    assert stored is not None
+    c = stored["conversation"]
+    assert c["questions"] == 123
+    assert c["tasks_questioned"] == 122
+    assert c["settle_questions"] == 111
+    assert c["read_questions"] == 12
+    assert c["questions_match_choice"] == 123
+    assert c["question_mismatches"] == []
+    assert c["questions_on_non_refusals"] == 0
+    assert c["non_refusal_tasks"] == 958
+    assert c["replies"] == 123
+    assert c["right"] == 122 and c["wrong"] == 0
+    assert c["still_refused"] == 0
+    assert c["one_reply_right"] == 121
+    assert c["two_reply_right"] == 1
+    assert c["two_reply_tasks"] == [["mirror_h", 2024, 2]]
+    assert c["recolour_2023_one_reply"] is True
+    assert c["bindings_ok"] == 123 and c["rewrites_ok"] == 123
+    assert c["binding_exceptions"] == []
+    assert c["rewrite_exceptions"] == []
+
+
+def test_fixed_checks_unchanged():
+    stored = CF.load()
+    assert stored is not None
+    fixed = stored["fixed_dialogues"]
+    assert all(bool(v["expected_ok"]) for v in fixed.values())
+    assert set(fixed) == {"mirror_h_2024", "recolour_by_size_2023",
+                          "recolour_by_size_2000", "mirror_h_2001"}
+    stack = stored["stack_scripts"]
+    for key in ("two_open", "newest_wins", "named_older",
+                "unrelated_keeps", "unrelated_binds", "window_open",
+                "window_expired", "stack_off_open", "stack_off_binds"):
+        assert stack[key] is True, key
+    controls = stored["controls"]
+    for key in ("non_grid_not_reply", "non_grid_leaves_open",
+                "non_grid_whole_query", "non_grid_then_binds",
+                "quoted_grid_read", "padded_grid_read",
+                "quoted_reply_shape", "fresh_session_no_answer",
+                "fresh_session_tool_no_tie"):
+        assert controls[key] is True, key
+    assert all(bool(v) for v in stored["tool_fixed"]["checks"].values())
+    assert stored["ask_loop"] == {"right": 122, "wrong": 0, "asks": 123}
+    assert stored["cost_bound"]["max_candidates_seen"] == 23
+    assert stored["cost_bound"]["candidates_per_ask_max"] == 23
+    assert stored["cost_bound"]["candidates_per_query_max"] == 69
+
+
+def test_phases_481_to_486_unchanged():
+    ok, info = CC._phase_482_unchanged()
+    assert ok and info["met"] == 7 and info["Q5"] is False
+    ok, info = CC._phase_483_unchanged()
+    assert ok and info["right"] == 120 and info["still_refused"] == 2
+    ok, info = CC._phase_484_unchanged()
+    assert ok and info["right"] == 122 and info["asks"] == 123
+    ok, info = CR._phase_485_unchanged()
+    assert ok
+    assert info["total_right"] == 1059 and info["total_refused"] == 21
+    assert info["questions"] == 123 and info["right"] == 122
+    ok, info = CF._phase_486_unchanged()
+    assert ok
+    assert info["met"] == 8 and info["marks_taken"] == 9
+    assert info["N3"] is False
+    assert info["old_colour"] == 1079 and info["new_colour"] == 1080
+    assert info["tool"]["right"] == 938 and info["tool"]["refused"] == 142
+    assert info["named_tool_ok"] is True
+    assert info["named_tool_answer"] == _NAMED_ANSWER
+    assert info["ask_loop"] == {"right": 122, "wrong": 0, "asks": 123}
+    assert (info["binary_same_router"], info["binary_same_tool"],
+            info["binary_routed_to_colour"]) == (200, 200, 0)
+    assert cis.state()["verdict"] == "current"
+    r = cis.current()
+    assert r is not None
+    assert r["synthetic"]["totals"]["shipped"]["in"] == {
+        "queries": 1080, "right": 938, "wrong": 0, "refused": 142}
+    assert r["synthetic"]["totals"]["shipped"]["out"] == {
+        "queries": 360, "right": 28, "wrong": 10, "refused": 322}
+    assert r["arc"]["right"] == ["1e0a9b12", "a85d4709", "ae58858e",
+                                 "b91ae062", "d631b094"]
+    assert r["met"] == 9 and r["taken"] == 12
+    assert sorted(k for k, v in r["marks"].items() if not v) == \
+        ["C3", "C4", "L"]
+
+
+def test_live_measurement_matches_the_stored_report():
+    live = CF.colour_conversation_full_report()
+    stored = CF.load()
+    assert stored is not None
+    for key in ("baseline", "conversation", "named", "fixed_dialogues",
+                "stack_scripts", "controls", "tool_fixed", "ask_loop",
+                "phase_481", "phase_482", "phase_483", "phase_484",
+                "phase_485", "phase_486", "marks", "met", "marks_taken"):
+        assert live[key] == stored[key], key
+    assert live["met"] == live["marks_taken"] == 9
+    assert live["conversation"]["total_right"] == 1060
+    assert live["conversation"]["total_refused"] == 20
+    assert live["named"]["ok"] is True
+    assert live["named"]["question"] is None
+
+
+def test_exactness_on_changed_modules():
+    root = Path(CF.__file__).resolve().parents[1]
+    for rel in ("evaluation/colour_conversation_full.py",
+                "reasoning/yaml_tag_tasks.py",
+                "reasoning/nl_composition_tasks.py",
+                "tests/test_colour_conversation_full.py"):
+        path = root / rel
+        assert module_float_sites(path) == {}, rel
+        assert len(module_certain_float_divisions(path)) == 0, rel
+    assert ci.is_colour_task(*ci.parse_task(
+        "10/00 -> 01/00 ; 00/10 -> 00/01 ? 10/10")[:2]) is False

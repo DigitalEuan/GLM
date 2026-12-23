@@ -7,9 +7,9 @@
 # Last altered 23 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: Pending; the probe predicts 1,060 right, 0 wrong and 20 refused through the conversation
-  (938 answered right before any question, 122 answered right after 123 replies), with the Phase 485 report
-  unchanged at 1,059 right, 0 wrong and 21 refused.
+deciding_figure: 13 of 13 marks met (9 of 9 report marks and all 4 Part B marks); the conversation answers
+  1,060 right, 0 wrong and 20 refused, `enclosed_fill` seed 3008 answered right with no question; 298
+  of 298 language tests pass; 1,876 harvested records with 0 failed checks.
 directives:
 - D7
 - D13
@@ -18,6 +18,7 @@ faculty: unknown
 file_refs:
   code:
   - evaluation/colour_conversation.py
+  - evaluation/colour_conversation_full.py
   - reasoning/colour_induction.py
   - reasoning/colour_induction_study.py
   - reasoning/indefinite_integrals.py
@@ -41,11 +42,12 @@ file_refs:
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/colour_conversation_full.py
-  - tests/test_colour_conversation_full.py
+  missing: []
   prose: COLOUR_CONVERSATION_FULL_STUDY.md
   test:
+  - test_colour_conversation.py
+  - test_colour_conversation_full.py
+  - test_colour_route.py
   - test_indefinite_integrals.py
   - test_language_sources.py
   - test_nl_composition.py
@@ -86,7 +88,20 @@ marks:
   - P3
   - P4
   - E1
-  met: []
+  met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - M8
+  - P1
+  - P2
+  - P3
+  - P4
+  - E1
   missed: []
 perturbations: []
 phase: 0
@@ -122,6 +137,22 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The colour conversation after the route fix, and the language pins leveled to the live harvest
-verdict: Pre-registered on 23 December 2026 before any code edit; the measurement of record is pending
-  under marks M1–M8, P1–P4 and E1.
+verdict: 'The result is 13 of 13 marks met: 9 of 9 report marks and all 4 Part B marks. The colour conversation
+  over the 1,080 in-vocabulary queries after the Phase 486 route fix answers **1,060 right, 0 wrong and
+  20 refused**, and the 20 refusals are the governed 15 `untested` and 5 `unsolved`. `enclosed_fill` seed
+  3008 at three demonstrations is now answered right with no question (`0001110/0001110/0001110/0001110/0001110/0001110`);
+  the answered-baseline block reads 938 right, 0 wrong and 0 refused (was 937 right, 0 wrong and 1 refused:
+  the named task). The conversation holds 123 questions on 122 tasks (111 to settle, 12 to read), all
+  matching `ask_choice`, 0 on the 958 non-refusals; 123 replies give 122 right, 0 wrong and 0 still refused,
+  with 121 right in one reply and `mirror_h` seed 2024 at two demonstrations in two replies; 123 of 123
+  bindings and rewrites are clean. The fixed dialogues, stack scripts, non-grid controls, fixed tool tasks
+  and ask loop (122 right, 0 wrong, 123 asks; largest pool 23 grids) are unchanged. The new report `_derived/colour_conversation_full_report.json`
+  is stored on 23 December 2026; the Phase 485 report stays unchanged at 1,059 right, 0 wrong and 21 refused;
+  the Phase 486 report stays unchanged (8 of 9 marks, N3 missed); the Phase 481 report is fresh with figures
+  unchanged; Phases 482–484 are unchanged. The language pins and 12 stored reports are leveled to the
+  live harvest after this round''s manifest: 1,876 records (45 prose, 541 YAML including 362 study manifests,
+  87 derivations and 1,290 structured records); the 12 language test files pass 298 of 298 tests with
+  0 failed (baseline sample `test_yaml_tags.py`: 3 failed, 27 passed). No colour solver or conversation
+  module changes; `source_material/` is unchanged; no label, calibration gate G1–G3 or iron catch test
+  is edited; no held check ran and no Lean claim is made.'
 wobble_deps: []

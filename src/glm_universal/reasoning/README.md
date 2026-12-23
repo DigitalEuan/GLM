@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 23 December 2026 (Phase 487, `COLOUR_CONVERSATION_FULL_STUDY`): `yaml_tag_tasks.py` raises `YAML_MINIMUM` from 535 to 541 and `STUDY_MINIMUM` from 356 to 362 (so `TOTAL_RECORDS` is 1,876) and `nl_composition_tasks.py` raises the yaml minimum to 541 with the new study manifest; the 12 language stored reports are re-taken and fresh at 1,876 records; no module is added and the module count stays 385).*
+
 *Last altered 23 December 2026 (Phase 486, `COLOUR_ROUTE_STUDY.md`): `colour_induction.py`'s `is_colour_task` also counts a task whose grids do not all share one shape (the shapes of demonstration inputs, demonstration outputs and the query), so a shape-mixed 0/1 task such as `enclosed_fill` seed 3008 reaches the colour solver while one-shape binary tasks go to the pipeline kit unchanged; no module is added and the module count stays 385).*
 
 *Last altered 23 December 2026 (Phase 484, `COLOUR_ASK_POOL_STUDY.md`): `colour_induction.py` gains `fallback_pool` (a two-cell bar of the query's first non-background colour and a two-cell pair of two distinct colours, at most two grids) used by `ask_choice` only when the declared pool has no usable grid; `ask_loop` gains `fallback=False` for the unchanged control; no module is added and the module count stays 385).*
