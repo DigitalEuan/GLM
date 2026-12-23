@@ -1,0 +1,116 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 23 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: To be measured.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/derive_dashboard.py
+  - reasoning/derive_facade.py
+  - reasoning/derive_tasks.py
+  - reasoning/dialogue_rest.py
+  - reasoning/dialogue_rest_tasks.py
+  - reasoning/dynamic_plan.py
+  - reasoning/fabrication_plan.py
+  - reasoning/hidden_memory.py
+  - reasoning/indefinite_integrals.py
+  - reasoning/item_depth.py
+  - reasoning/language_sources.py
+  - reasoning/leech_class_map.py
+  - reasoning/machine_composition.py
+  - reasoning/machine_dynamics.py
+  - reasoning/method_discovery.py
+  - reasoning/nl_composition.py
+  - reasoning/physical_plan.py
+  - reasoning/prose_codeblocks.py
+  - reasoning/prose_definitions.py
+  - reasoning/prose_paragraphs.py
+  - reasoning/prose_shapes.py
+  - reasoning/residue_anchor.py
+  - reasoning/route_assembly.py
+  - reasoning/school_phrases.py
+  - reasoning/yaml_aliases.py
+  - reasoning/yaml_grammar.py
+  - reasoning/yaml_nodes.py
+  - reasoning/yaml_tag_tasks.py
+  - reasoning/yaml_tags.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - reasoning/formula_wheel_vna.py
+  - reasoning/rgb_inputs.py
+  - reasoning/wiring_availability.py
+  prose: WIRING_ROUND_STUDY.md
+  test:
+  - test_connected_two.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: WIRING_ROUND_STUDY
+junctions: []
+last_altered: 23 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  - R7
+  - R8
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can one wiring round read the owner's supplied calibrated VNA S11(f) traces and the supplied
+  audio and puzzle inputs into the GLM as exact answer surfaces, repair the reasoning wiring census, and
+  measure exactly how the rest of the machine is plugged in and available to the GLM — with supplied bytes
+  unchanged, the holds kept, the iron catch test unchanged and no Lean or measured-RF claim?
+recomputed_by: '`glm_universal.reasoning.wiring_availability.measure`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-round-takes
+  heading: 1. What the round takes
+- anchor: 2-the-marks-declared-before-any-code
+  heading: 2. The marks, declared before any code
+- anchor: 3-exact-protocol-and-controls
+  heading: 3. Exact protocol and controls
+- anchor: 4-lean-obligations
+  heading: 4. Lean obligations
+- anchor: 5-what-this-round-does-not-do
+  heading: 5. What this round does not do
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Wiring round: VNA traces, audio and puzzle inputs, and what the GLM can reach'
+verdict: To be measured.
+wobble_deps: []
