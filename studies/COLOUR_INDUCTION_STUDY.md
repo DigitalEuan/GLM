@@ -20,6 +20,10 @@
 
 *Correction 23 December 2026 (Phase 492 pre-registration: §15's mark J4 and expected paragraph said 414 of 420 at three demonstrations by an arithmetic slip; 15 families hold 450 queries at three demonstrations, so the condition is 414 of 450 (92.00 %); marks J1–J5 and E1 unchanged).*
 
+*Last altered 23 December 2026 (Phase 493 pre-registration: §16 declares one parameter-free per-object operator `lift_objects` that moves each 4-connected object up by its own height, tried as a single operator only and not as a step of a two-step chain, with marks K1–K5 and E1 fixed before any code edit or wider solver run).*
+
+*Pre-registration 23 December 2026 (Phase 493: §16 takes the first open item of §9, a wider vocabulary that pays its way on real grids, with one per-object operator `lift_objects` and marks K1–K5 and E1).*
+
 *Last altered 23 December 2026 (Phase 492 measured: §15 records the measured figures, marks J1–J5 and E1 all met, and the evidence that the 50 stored tasks are seen, not held out; the bounded chain ladder answers the fresh in-vocabulary families `chain3` and `chain4` 90 right each with 0 wrong, in vocabulary reads 1,183 right, 0 wrong, 167 refused of 1,350, outside the vocabulary stays 0 right, 0 wrong, 450 refused of 450, and the report holds 11 of 12 marks with only L missed).*
 
 *Last altered 23 December 2026 (Phase 492 pre-registration: §15 declares the bounded chain ladder in `reasoning/colour_induction.py` -- three- and four-step chains over the 11 cell-permutation operators, deepened only on failure, states merged by their output on every demonstration and the query, a declared bound of 64 states per step, every extension counted -- and the two fresh in-vocabulary families `chain3` and `chain4`, with marks J1–J5 and E1 fixed before any code edit or wider solver run).*
@@ -1112,6 +1116,98 @@ over 1,350 queries reads 1,320 right, 0 wrong, 30 refused; the stored Phase
 `colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in
 `test_colour_route.py` and `test_colour_conversation_full.py` are restated,
 dated. No held check ran.
+
+## 16. Rule induction: a per-object lift operator on the stored ARC tasks (Phase 493)
+
+*Added 23 December 2026 (Phase 493). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the first open item of §9: "a wider vocabulary
+that pays its way on real grids (per-object operators, line drawing, local
+rules — a first try at local rules gave 0 new solves and was not shipped),
+measured on a **fresh held-out ARC set**: the 50 stored tasks are no longer
+held out for this solver". No fresh held-out ARC set is in the tree. The 50
+stored tasks, `source_material/done/arc_agi_17/data/training` (byte-identical
+to the supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases
+312, 480, 481, 488, 489, 490, 491 and 492. So every figure here is a
+**development measurement on seen tasks**, not a held-out result, and no
+held-out claim is made. The round takes the **per-object operators** part of
+the open item: one new exact operator that moves objects, with no new family
+generator and no change to any set count.
+
+**What is changed.** In `reasoning/colour_induction.py` and the records, and
+nothing else:
+
+1. one parameter-free **per-object operator** joins the vocabulary of
+   `reasoning/colour_induction.py`: `lift_objects(g, bg)`.
+   * It splits the grid into its 4-connected non-background objects
+     (`components(g, bg)`) and moves each object up by its own height: an
+     object whose top row is `r0` and bottom row is `r1` has height
+     `h = r1 - r0 + 1`, and each of its cells `(r, c)` goes to `(r - h, c)`.
+     The grid shape is kept, and every colour count is kept when the move is
+     defined.
+   * It returns `None` (no output, so the operator does not fit) when any
+     moved cell would leave the grid or land on a cell already taken by
+     another object. It never moves part of an object.
+   * It has `shape_keep=True` and `count_keep=False`, so it is skipped by the
+     invariant reading when a demonstration breaks shape or brings a new
+     colour; it is not in `chain_steps()`, which stays the 11
+     cell-permutation steps (7 symmetries and 4 gravities); the operator
+     count in `operators()` grows from 33 to 34.
+   * It carries `composes=False`: the two-step reading takes only operators
+     with `composes=True`, so `lift_objects` is tried as a single operator
+     only. The declaration fixes this because a probe in memory found that
+     if it joins the two-step chains, 11 in-vocabulary queries that are
+     answered right become ambiguous (`lift_objects then gravity_down` twice,
+     `lift_objects then crop` five times and `lift_objects then bar_of_cells`
+     or `lift_objects then bar_of_objects` four times); the operator is kept
+     out of chains so the stored synthetic tallies stay as they are.
+2. no task family, no set count, no fitted family and no other operator is
+   changed: `IN_VOCAB` stays 15 families (1,350 queries), `OUT_VOCAB` stays
+   5 families (450 queries), and `reasoning/colour_induction_study.py` only
+   gains dated notes.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **K1** | the new per-object operator in `reasoning/colour_induction.py` | `lift_objects` is in `operators()` with `shape_keep=True`, `count_keep=False` and `composes=False`; `operators()` holds 34 operators and `chain_steps()` still holds the 11 cell-permutation steps; a direct rectangle control moves each object up by its own height; an object touching the top row, and two objects whose moves would overlap, return `None`; a two-step reading never names `lift_objects` (the `firsts` list holds 32 operators, not 33); the focused tests hold |
+| **K2** | the 50 stored ARC tasks (seen, development only) and `tool arc` | the stored tasks read **9 right, 0 wrong, 41 refused**; the new right task is `5521c0d9`, answered right by `lift_objects` on all its training pairs and on its test; the other 8 right tasks are the same 8 (`00dbd492`, `1e0a9b12`, `45737921`, `7953d61e`, `a85d4709`, `ae58858e`, `b91ae062`, `d631b094`); no task becomes wrong; `tool arc 5521c0d9` is right; the ARC graph G6 tally is restated to 9 right, 0 wrong and 41 refused |
+| **K3** | no regression on the in-vocabulary set, the tool and the report marks | in vocabulary 1,350 queries: 1,183 right, 0 wrong, 167 refused; at three demonstrations 414 of 450 (92.00 %), so C1 and C2 stay true; statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; span rule prevents 90 wrong answers at a cost of 15 (C4 stays met); first take gives 2 wrong; eager gives 19 wrong inside; `tool induce` gives `430/050` by the colour solver; the report holds 11 of 12 marks with only L missed; the live ask loop stays 137 right, 0 wrong, 151 asks and the live Phase 487 conversation over 1,350 queries reads 1,320 right, 0 wrong, 30 refused | those figures match |
+| **K4** | no regression outside, binary tasks, chain tier and invariant reading | outside the vocabulary 450 queries: 0 right, 0 wrong, 450 refused, so C3 stays true; binary 200 of 200 through the router and 200 through `tool induce`; eager gives 91 wrong outside; invariant reading skips 640,627 hypotheses over 1,800 queries with 0 verdicts changed (639,545 plus 1,082 queries where `lift_objects` is skipped); the chain tier figures stay 544 queries, 324,038 extensions tried, 0 bounded, 64 states at most and 180 survivors; `tool arc 1e0a9b12` is right; no task moves from right to refused except the stored tally above | those figures match |
+| **K5** | the stored report, records, pins and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh; §16 records its figures and marks; §3 and §10–§15 stay as written; `ARC_AGI_STUDY.md` G6 and §8 and `reasoning/arc_relation_graph.py` G6 are restated, dated, to 9 right, 0 wrong, 41 refused with the nine task names; `colour_conversation.py`'s `EXPECTED_PHASE_481` and the pins in `test_arc_agi.py`, `test_colour_route.py` and `test_colour_conversation_full.py` carry the nine names; `test_colour_induction.py` gains one test for `lift_objects` and `5521c0d9` (22 tests); vocabulary counts, tests and docs carry dated notes | report fresh, figures match, records dated |
+| **E1** | exactness and the holds | exact integers, tuples and strings only; 0 float sites and 0 certain float divisions in changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1-G3 unchanged; no held check run; no Lean claim |
+
+**Expected, if the changes fit as the probes showed.** The probes ran in
+memory before this declaration and are disclosed here: `lift_objects` fits all
+three training pairs and the test answer of `5521c0d9` (9 right, 0 wrong, 41
+refused over the 50 stored tasks: the old 8 right plus `5521c0d9`), and no
+other stored task fits it; tried as a single operator only (not in two-step
+chains), it changes no synthetic verdict or answer, keeps the chain figures
+at 544 queries, 324,038 extensions, 0 bounded and 64 states at most, and adds
+one skipped hypothesis on 1,082 of the 1,800 queries (invariant skipped
+640,627, up from 639,545, with 0 verdicts changed); kept in two-step chains
+it would turn 11 answered in-vocabulary queries into ambiguous refusals, so
+`composes=False` is declared. The expected figures are therefore: stored ARC
+9 right, 0 wrong, 41 refused; in vocabulary 1,350 queries 1,183 right, 0
+wrong, 167 refused with 414 of 450 at three demonstrations; outside the
+vocabulary 450 queries 0 right, 0 wrong, 450 refused; binary 200 of 200 both;
+statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved
+364, undefined 0; invariant skipped 640,627 with 0 verdicts changed; span rule
+prevents 90 and costs 15; first take gives 2 wrong; eager gives 19 wrong
+inside and 91 outside; the live ask loop stays 137 right, 0 wrong, 151 asks;
+the live Phase 487 conversation gives 1,320 right, 0 wrong, 30 refused; and
+the report holds 11 of 12 marks (only L missed).
+
+**What this does not do.** It makes no held-out claim; it adds no other
+operator, no line-drawing or local-rule family and no new task family; it
+does not change any operator, fitted family, chain step, task generator or
+set count; it does not compose `lift_objects` in two-step chains or in the
+chain ladder; it does not retake the stored Phase 486 `colour_route` or Phase
+487 `colour_conversation_full` reports; it does not change `is_colour_task`,
+the ask choice, the conversation, the binary pipeline kit or
+`source_material/`.
 
 ## In one paragraph
 

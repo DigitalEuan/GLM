@@ -34,6 +34,7 @@ file_refs:
   - evaluation/colour_conversation.py
   - evaluation/colour_conversation_full.py
   - evaluation/colour_route.py
+  - reasoning/arc_relation_graph.py
   - reasoning/colour_induction.py
   - reasoning/colour_induction_study.py
   - reasoning/frame_plane.py
@@ -167,6 +168,8 @@ sections:
   heading: '14. Rule induction: a span-rule family outside the vocabulary (Phase 491)'
 - anchor: 15-rule-induction-chains-of-three-and-four-steps-under-a-declared-cost-bound-phase-492
   heading: '15. Rule induction: chains of three and four steps under a declared cost bound (Phase 492)'
+- anchor: 16-rule-induction-a-per-object-lift-operator-on-the-stored-arc-tasks-phase-493
+  heading: '16. Rule induction: a per-object lift operator on the stored ARC tasks (Phase 493)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed
