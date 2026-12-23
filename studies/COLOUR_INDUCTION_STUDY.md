@@ -16,6 +16,10 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Last altered 23 December 2026 (Phase 488 pre-registration: §11 declares one bounded round on the `rule-induction` row -- three exact families added to `reasoning/colour_induction.py`, the parameter-free operators `tile_turn` and `swap_in_objects` and the fitted family `enclosed_fill_by_size`, with marks W1–W5 and E1 fixed before any code edit; the 50 stored tasks are declared seen, not held out, and no fresh held-out ARC set is in the tree).*
+
+*Pre-registration 23 December 2026 (Phase 488: §11 declares three exact families on the seen 50 stored ARC tasks, with marks W1–W5 and E1 fixed before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 486: §9 notes the routing rule in COLOUR_ROUTE_STUDY.md -- `is_colour_task` also counts a task whose grids do not all share one shape, so `enclosed_fill` seed 3008 is answered right through `tool induce`; 200 of 200 binary pipeline-kit queries unchanged; 8 of 9 marks met, N3 missed as declared).*
 
 *Last altered 23 December 2026 (Phase 485: §9 notes the conversation-held ask in COLOUR_CONVERSATION_STUDY.md -- a refused `tool induce` colour turn holds the ask open and a grid reply is read back as a demonstration, all 122 ambiguous or unread in-vocabulary refusals right with 0 wrong in 123 replies, 8 of 8 marks).*
@@ -459,6 +463,70 @@ through `tool induce` (B met); `tool induce` gives `430/050` and `tool arc
 written; §10 supersedes their count on the seen tasks. `ARC_AGI_STUDY.md`
 G6 is restated to 5 right, 0 wrong, 45 refused with a dated note. No held
 check ran.
+
+## 11. Rule induction widened again: three exact families on the stored ARC tasks (Phase 488)
+
+*Added 23 December 2026 (Phase 488). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9; §9 above). No fresh held-out ARC set is in the tree. The 50
+stored tasks, `source_material/done/arc_agi_17/data/training` (byte-identical
+to the supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases
+312, 480 and 481. So every figure here is a **development measurement on seen
+tasks**, not a held-out result, and no held-out claim is made. This round
+continues §9's first bullet ("a wider vocabulary that pays its way on real
+grids") and §10's three families, which left 45 of the 50 stored tasks refused.
+
+**What is added.** Three exact families to the vocabulary of
+`reasoning/colour_induction.py`, and nothing else:
+
+1. operator `tile_turn`: on a square grid, the 2×2 tiling of its four quarter
+   turns in reading order: rows `g | rotate270(g)` on top and
+   `rotate180(g) | rotate90(g)` below; a non-square grid gives no output;
+2. operator `swap_in_objects`: partition the non-background cells into
+   4-connected objects through any non-background colour; when every object
+   holds exactly two colours, swap those two colours inside each object;
+   an object with fewer or more than two colours gives no output; it keeps
+   the shape;
+3. fitted family `enclosed_fill_by_size`: for each 4-connected enclosed
+   background region (a background cell not 4-connected to the border
+   through background), the fill colour is a function of the region's number
+   of cells, fitted across the demonstrations; all cells outside the enclosed
+   regions stay unchanged; when every demonstrated fill has one colour, that
+   colour is the default for any region size the demonstrations did not show;
+   otherwise a query region whose size no demonstration showed is unread and
+   refuses. It is tested by leave-one-out like the other fitted families of
+   `FITTED`.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **W1** | the widened solver on the 50 stored ARC tasks (seen tasks; development measurement only) | at least 8 right and 0 wrong: the five right of §10 plus one task for each new family (`00dbd492` under `enclosed_fill_by_size`, `45737921` under `swap_in_objects`, `7953d61e` under `tile_turn`), 0 wrong and 42 refused |
+| **W2** | the five tasks right before the round: `1e0a9b12`, `a85d4709`, `ae58858e`, `b91ae062`, `d631b094` | all five stay right |
+| **W3** | each new family has a positive control on its declared task and a negative control that refuses: `tile_turn` answers `7953d61e` and gives no output on a non-square grid; `swap_in_objects` answers `45737921` and gives no output on an object with one colour or three colours; `enclosed_fill_by_size` answers `00dbd492`, refuses with unread when the demonstrated fills differ and the query has an unseen enclosed-region size, and fills an unseen size with the one demonstrated fill colour when all demonstrated fills share one colour | the focused tests hold |
+| **W4** | the stored synthetic generator, the invariant reading and the binary tasks: retaken report marks C1, C5, C6 and B; in vocabulary 938 right, 0 wrong, 142 refused of 1,080; outside 28 right, 10 wrong, 322 refused of 360 (C3 stays false on the 10 `count_bar` wrong as before the round); binary 200 of 200 through the router and 200 through `tool induce` | C1, C5, C6 and B true, with 0 wrong in vocabulary and no more than 10 wrong outside |
+| **W5** | the stored report `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh; §11 records its figures and marks; the Phase 178 record in §3 and the §10 record stay as written; `ARC_AGI`'s mark G6 recomputes the solver tally live through `reasoning/colour_induction.arc_solve`, so G6's recorded tally and `test_arc_agi.py`'s pin are restated to the new exact tally, dated | report fresh, figures match, G6 restated |
+| **E1** | exactness and the holds | exact integers, tuples and strings only; 0 float sites and 0 certain float divisions in changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
+
+**Expected, if the families fit as a first probe showed.** The 8 right
+tasks would be `00dbd492`, `1e0a9b12`, `45737921`, `7953d61e`, `a85d4709`,
+`ae58858e`, `b91ae062` and `d631b094`, with 0 wrong and 42 refused. The first
+probe ran on those three candidate rules before this declaration and is
+disclosed here. An earlier probe of an exact-size enclosed fill without the
+one-colour default broke 69 in-vocabulary synthetic answers (869 right and
+211 refused instead of 938 right and 142 refused); that version was rejected,
+and the declared family adds the one-colour default so the synthetic figures
+stay at 938 right, 0 wrong, 142 refused in vocabulary and 28 right, 10 wrong,
+322 refused outside; the invariant reading skips 498,534 hypotheses over
+1,440 queries with 0 verdicts changed; the binary tasks stay 200 of 200.
+
+**What this does not do.** It makes no held-out claim; it does not widen the
+vocabulary beyond the three families; it does not take the separating-example
+ask, the span-rule family set or three-step chains of §9; it does not change
+`is_colour_task`, the ask choice, the conversation, the binary pipeline kit or
+`source_material/`.
 
 ## In one paragraph
 

@@ -137,6 +137,8 @@ sections:
   heading: 9. What is left
 - anchor: 10-rule-induction-widened-three-exact-families-on-the-stored-arc-tasks-phase-481
   heading: '10. Rule induction widened: three exact families on the stored ARC tasks (Phase 481)'
+- anchor: 11-rule-induction-widened-again-three-exact-families-on-the-stored-arc-tasks-phase-488
+  heading: '11. Rule induction widened again: three exact families on the stored ARC tasks (Phase 488)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed
