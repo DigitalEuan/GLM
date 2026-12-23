@@ -43,7 +43,9 @@
   "recolour_by_size",
   "enclosed_fill",
   "half_logic",
-  "count_bar"
+  "count_bar",
+  "chain3",
+  "chain4"
  ],
  "lean": {
   "declared": 5,
@@ -76,14 +78,14 @@
   "recolour_by_exact_size"
  ],
  "queries": 30,
- "source_digest": "2196f4de1e5be7bf0954b3d5b6a7b16fee64d2e3c4aee926965a4235890ce679",
+ "source_digest": "25ea013a3fcf7f8186f49b312de4dbd4c7a1db145729ab36a19059b067afe776",
  "synthetic": {
   "by_demos": {
    "2": {
     "in": {
-     "queries": 390,
+     "queries": 450,
      "refused": 111,
-     "right": 279,
+     "right": 339,
      "wrong": 0
     },
     "out": {
@@ -95,9 +97,9 @@
    },
    "3": {
     "in": {
-     "queries": 390,
+     "queries": 450,
      "refused": 36,
-     "right": 354,
+     "right": 414,
      "wrong": 0
     },
     "out": {
@@ -109,9 +111,9 @@
    },
    "4": {
     "in": {
-     "queries": 390,
+     "queries": 450,
      "refused": 20,
-     "right": 370,
+     "right": 430,
      "wrong": 0
     },
     "out": {
@@ -122,7 +124,67 @@
     }
    }
   },
+  "chain": {
+   "bounded": 0,
+   "max_states": 64,
+   "queries": 544,
+   "skipped": 275,
+   "survivors": 180,
+   "tried": 324038
+  },
   "families": {
+   "chain3": {
+    "eager": {
+     "queries": 90,
+     "refused": 0,
+     "right": 90,
+     "wrong": 0
+    },
+    "first_take": {
+     "queries": 90,
+     "refused": 0,
+     "right": 90,
+     "wrong": 0
+    },
+    "no_span_rule": {
+     "queries": 90,
+     "refused": 0,
+     "right": 90,
+     "wrong": 0
+    },
+    "shipped": {
+     "queries": 90,
+     "refused": 0,
+     "right": 90,
+     "wrong": 0
+    }
+   },
+   "chain4": {
+    "eager": {
+     "queries": 90,
+     "refused": 0,
+     "right": 90,
+     "wrong": 0
+    },
+    "first_take": {
+     "queries": 90,
+     "refused": 0,
+     "right": 90,
+     "wrong": 0
+    },
+    "no_span_rule": {
+     "queries": 90,
+     "refused": 0,
+     "right": 90,
+     "wrong": 0
+    },
+    "shipped": {
+     "queries": 90,
+     "refused": 0,
+     "right": 90,
+     "wrong": 0
+    }
+   },
    "colour_map": {
     "eager": {
      "queries": 90,
@@ -598,8 +660,8 @@
   ],
   "invariant": {
    "changed": [],
-   "queries": 1620,
-   "skipped": 627650
+   "queries": 1800,
+   "skipped": 639545
   },
   "span_rule": {
    "cost": 15,
@@ -698,7 +760,7 @@
   },
   "statuses": {
    "ambiguous": 124,
-   "answered": 1003,
+   "answered": 1183,
    "unread": 24,
    "unsolved": 364,
    "untested": 105
@@ -706,9 +768,9 @@
   "totals": {
    "eager": {
     "in": {
-     "queries": 1170,
+     "queries": 1350,
      "refused": 17,
-     "right": 1134,
+     "right": 1314,
      "wrong": 19
     },
     "out": {
@@ -720,9 +782,9 @@
    },
    "first_take": {
     "in": {
-     "queries": 1170,
+     "queries": 1350,
      "refused": 158,
-     "right": 1010,
+     "right": 1190,
      "wrong": 2
     },
     "out": {
@@ -734,9 +796,9 @@
    },
    "no_span_rule": {
     "in": {
-     "queries": 1170,
+     "queries": 1350,
      "refused": 152,
-     "right": 1018,
+     "right": 1198,
      "wrong": 0
     },
     "out": {
@@ -748,9 +810,9 @@
    },
    "shipped": {
     "in": {
-     "queries": 1170,
+     "queries": 1350,
      "refused": 167,
-     "right": 1003,
+     "right": 1183,
      "wrong": 0
     },
     "out": {

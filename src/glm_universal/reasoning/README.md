@@ -15,6 +15,8 @@
 
 *Last altered 23 December 2026 (Phase 487, `COLOUR_CONVERSATION_FULL_STUDY`): `yaml_tag_tasks.py` raises `YAML_MINIMUM` from 535 to 541 and `STUDY_MINIMUM` from 356 to 362 (so `TOTAL_RECORDS` is 1,876) and `nl_composition_tasks.py` raises the yaml minimum to 541 with the new study manifest; the 12 language stored reports are re-taken and fresh at 1,876 records; no module is added and the module count stays 385).*
 
+*Last altered 23 December 2026 (Phase 492, `COLOUR_INDUCTION_STUDY.md` §15): `colour_induction.py` gains the bounded chain ladder (`CHAIN_MIN_STEPS = 3`, `CHAIN_MAX_STEPS = 4`, `CHAIN_STEP_BOUND = 64`, `chain_steps()` of 11 cell-permutation steps, tried only when the lower tiers leave the task with no survivor, states merged by output, every extension counted); `colour_induction_study.py` adds the fresh in-vocabulary families `chain3` and `chain4`; the sets are 15 families (1,350 queries) inside and 5 families (450 queries) outside; no module is added and the module count stays 385).*
+
 *Last altered 23 December 2026 (Phase 491, `COLOUR_INDUCTION_STUDY.md` §14): `colour_induction_study.py` adds the fresh out-of-vocabulary span-rule family `recolour_by_exact_size`; the sets are 13 families (1,170 queries) inside and 5 families (450 queries) outside; the span rule prevents 90 wrong answers at a cost of 15, so C4 is met; no module is added and the module count stays 385).*
 
 *Last altered 23 December 2026 (Phase 490, `COLOUR_INDUCTION_STUDY.md` §13): `colour_induction_study.py` moves `count_bar` into `IN_VOCAB` and adds the fresh out-of-vocabulary family `diagonal_line`; the sets are 13 families (1,170 queries) inside and 4 families (360 queries) outside; no module is added and the module count stays 385).*

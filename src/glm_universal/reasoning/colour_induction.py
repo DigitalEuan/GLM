@@ -4,6 +4,13 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 492: the bounded chain ladder added to
+the vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §15 -- chains of three and
+four steps over the 11 non-identity cell-permutation operators, tried only
+when the lower tiers leave the task with no survivor, states merged by output
+on every demonstration and the query, a declared bound of 64 states per step,
+every extension counted).*
+
 *Last altered 23 December 2026 (Phase 489: one exact operator added to the
 vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §12 -- ``bar_of_objects`` counts
 4-connected non-background objects instead of cells, so the 10 wrong
@@ -83,6 +90,15 @@ kaleidoscope); the four halves; symmetry completion (a background cell takes
 the colour of its mirror image left-right, up-down, or under both).
 *Two-step compositions*: any two non-identity operators in turn, read in the
 same tier as single operators (the union tier of ``pipeline_kit``).
+*The bounded chain ladder* (:func:`chain_steps`, :func:`_chain_reading`):
+chains of three to four steps over the 11 non-identity cell-permutation
+operators (the seven non-identity symmetries and the four gravities), tried
+only when the lower tiers leave the task with no survivor; the ladder
+deepens one step at a time, merges partial chains with the same output on
+every demonstration input and the query, counts every extension it tries,
+and carries at most ``CHAIN_STEP_BOUND`` (64) distinct states after a step;
+if a step raises the frontier above the bound the tier stops and discards its
+readings (the task stays ``unsolved``).
 *Fitted families* (:data:`FITTED`), each with a parameter read off the
 demonstrations: a colour map (the output a function of the input cell by
 cell, ``GLM.ColourInduction.fit_iff_functional``); object recolouring, a
@@ -147,7 +163,8 @@ from .vision_stack import size_bucket
 __all__ = [
     "LEAN_FILE", "LEAN_THEOREMS", "Grid", "parse_grid", "grid_text",
     "parse_task", "is_colour_task", "background", "components",
-    "operators", "FITTED", "read_invariants", "read_task", "verdict",
+    "operators", "CHAIN_MIN_STEPS", "CHAIN_MAX_STEPS", "CHAIN_STEP_BOUND",
+    "chain_steps", "FITTED", "read_invariants", "read_task", "verdict",
     "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
     "induce_colour_text", "induce_tool_text", "arc_names",
     "arc_task_path", "arc_task", "arc_solve", "arc_text", "USAGE",
@@ -162,6 +179,12 @@ LEAN_THEOREMS: Tuple[str, ...] = (
 
 Grid = Tuple[Tuple[int, ...], ...]
 Pairs = Sequence[Tuple[Grid, Grid]]
+
+#: The chain ladder (Phase 492, ``COLOUR_INDUCTION_STUDY.md`` §15): chains of
+#: three or four costed steps, at most 64 distinct states kept after a step.
+CHAIN_MIN_STEPS = 3
+CHAIN_MAX_STEPS = 4
+CHAIN_STEP_BOUND = 64
 
 USAGE = ("give demonstrations and a query: 'IN -> OUT ; IN -> OUT ? QUERY', "
          "each grid as rows of colours 0-9 split by '/', e.g. tool induce "
@@ -522,6 +545,13 @@ _OPERATORS: Tuple[Operator, ...] = (
 def operators() -> Tuple[Operator, ...]:
     """The parameter-free operators of the vocabulary, in reading order."""
     return _OPERATORS
+
+
+def chain_steps() -> Tuple[Operator, ...]:
+    """The 11 costed steps of the chain ladder: the non-identity
+    cell-permutation operators (seven symmetries and four gravities)."""
+    return tuple(o for o in _OPERATORS
+                 if o.name != "identity" and o.count_keep)
 
 
 # ── objects ────────────────────────────────────────────────────────────────
@@ -930,6 +960,98 @@ def _loo_tested(fam: Family, pairs: Pairs, bg: int) -> bool:
     return False
 
 
+def _chain_reading(pairs: Pairs, query: Grid, bg: int, inv: Dict[str, bool],
+                   bound: int = CHAIN_STEP_BOUND, invariant: bool = True
+                   ) -> Dict[str, object]:
+    """The bounded chain ladder: chains of ``CHAIN_MIN_STEPS`` to
+    ``CHAIN_MAX_STEPS`` costed steps, deepened one step at a time.
+
+    Every extension tried at every step is counted (``tried``), and the
+    figures keep the distinct states kept after each step (``ladder``).  A
+    partial chain is merged with another when both have the same output on
+    every demonstration input and on the query (an exact merge).  When a step
+    raises the frontier above ``bound`` states the tier stops and discards its
+    readings (``bounded``), so a truncated search never answers.  The
+    invariant reading skips the whole tier when no cell-permutation chain can
+    fit (a chain keeps the colour counts and adds no colour; shape is not
+    checked because a turn or transpose changes a shape), counting one
+    skipped hypothesis.  """
+    figures: Dict[str, object] = {
+        "ran": True, "lower_status": "unsolved", "skipped": 0,
+        "tried": 0, "bounded": False, "max_states": 0, "ladder": [],
+        "survivors": [], "chains": [],
+    }
+    if invariant and _skip_op(inv, True, False):
+        figures["skipped"] = 1
+        return figures
+    steps = chain_steps()
+    demos_in = [x for x, _ in pairs]
+    demos_out = tuple(y for _, y in pairs)
+    seen: set = set()
+    frontier: List[Tuple[Tuple[str, ...], Tuple[Grid, ...], Grid]] = []
+    tried = 0
+    ladder: List[List[int]] = []
+    max_states = 0
+    bounded = False
+    survivors: List[Survivor] = []
+    chains: List[str] = []
+    for op in steps:
+        tried += 1
+        outs = tuple(op.run(x, bg) for x in demos_in)
+        q = op.run(query, bg)
+        if any(g is None for g in outs) or q is None:
+            continue
+        key = (outs, q)
+        if key in seen:
+            continue
+        seen.add(key)
+        frontier.append(((op.name,), outs, q))
+    max_states = max(max_states, len(frontier))
+    ladder.append([1, len(frontier), tried])
+    if len(frontier) > bound:
+        bounded = True
+    depth = 2
+    while not bounded and depth <= CHAIN_MAX_STEPS:
+        before = tried
+        nxt: List[Tuple[Tuple[str, ...], Tuple[Grid, ...], Grid]] = []
+        for names, outs, q in frontier:
+            for op in steps:
+                tried += 1
+                outs2 = tuple(op.run(g, bg) for g in outs)
+                if any(g is None for g in outs2):
+                    continue
+                q2 = op.run(q, bg)
+                if q2 is None:
+                    continue
+                key = (outs2, q2)
+                if key in seen:
+                    continue
+                seen.add(key)
+                nm = names + (op.name,)
+                if outs2 == demos_out and depth >= CHAIN_MIN_STEPS:
+                    label = " then ".join(nm)
+                    survivors.append(Survivor(label, "chain", q2, [], True))
+                    chains.append(label)
+                nxt.append((nm, outs2, q2))
+        max_states = max(max_states, len(nxt))
+        ladder.append([depth, len(nxt), tried - before])
+        if len(nxt) > bound:
+            bounded = True
+            break
+        frontier = nxt
+        depth += 1
+        if not frontier:
+            break
+    if bounded:
+        survivors = []
+        chains = []
+    figures.update({
+        "tried": tried, "bounded": bounded, "max_states": max_states,
+        "ladder": ladder, "survivors": survivors, "chains": chains,
+    })
+    return figures
+
+
 def read_task(pairs: Pairs, query: Grid, invariant: bool = True
               ) -> Dict[str, object]:
     """Every survivor of the vocabulary on these demonstrations, with its
@@ -998,9 +1120,15 @@ def read_task(pairs: Pairs, query: Grid, invariant: bool = True
         out, unread = fam.apply(p, query, bg)
         survivors.append(Survivor(fam.name, "fitted", out, list(unread),
                                   _loo_tested(fam, pairs, bg)))
+    chain: Dict[str, object] = {"ran": False}
+    if not survivors:
+        chain = _chain_reading(pairs, query, bg, inv, invariant=invariant)
+        if chain.get("skipped"):
+            skipped += 1
+        survivors.extend(chain["survivors"])
     return {"background": bg, "invariants": inv, "survivors": survivors,
             "skipped_by_invariant": skipped, "tried": tried,
-            "demonstrations": len(pairs)}
+            "demonstrations": len(pairs), "chain": chain}
 
 
 def verdict(reading: Dict[str, object], *, span_rule: bool = True,

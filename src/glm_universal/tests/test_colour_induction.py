@@ -3,6 +3,12 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 492: two tests added for the bounded
+ chain ladder and the fresh in-vocabulary families `chain3` and `chain4` of
+ `COLOUR_INDUCTION_STUDY.md` §15 -- the 11 step operators, the three-step and
+ four-step controls, the lower-tier control, the truncation bound and the
+ invariant skip, and the two fresh rules and family counts).*
+
 *Last altered 23 December 2026 (Phase 491: one test added for the fresh
  out-of-vocabulary family `recolour_by_exact_size` of
  `COLOUR_INDUCTION_STUDY.md` §14 -- the rule recolours objects by exact cell
@@ -255,7 +261,7 @@ def test_count_bar_inside_and_diagonal_line_outside():
     assert "count_bar" in cis.IN_VOCAB and "count_bar" not in cis.OUT_VOCAB
     assert "diagonal_line" in cis.OUT_VOCAB
     assert "diagonal_line" not in cis.IN_VOCAB
-    assert len(cis.IN_VOCAB) == 13 and len(cis.OUT_VOCAB) == 5
+    assert len(cis.IN_VOCAB) == 15 and len(cis.OUT_VOCAB) == 5
     pairs, (query, truth) = cis.task("diagonal_line", 7, 2)
     for x, y in pairs + [(query, truth)]:
         assert (len(y), len(y[0])) == (len(x), len(x[0]))
@@ -296,6 +302,66 @@ def test_recolour_by_exact_size_exercises_the_span_rule():
             plain = ci.verdict(ci.read_task(pairs, qx, invariant=False))
             assert (plain["status"], plain.get("answer")) == \
                 (sh["status"], sh.get("answer"))
+
+
+def test_chain_ladder_answers_three_and_four_steps_with_a_bound():
+    assert ci.CHAIN_MIN_STEPS == 3 and ci.CHAIN_MAX_STEPS == 4
+    assert ci.CHAIN_STEP_BOUND == 64
+    steps = ci.chain_steps()
+    assert len(steps) == 11
+    assert {o.name for o in steps} == {
+        "rotate90", "rotate180", "rotate270", "flip_h", "flip_v",
+        "transpose", "antitranspose", "gravity_down", "gravity_up",
+        "gravity_left", "gravity_right"}
+    assert all(o.count_keep for o in steps)
+    for fam, demos in (("chain3", 2), ("chain4", 3)):
+        pairs, (qx, qy) = cis.task(fam, 2000, demos)
+        reading = ci.read_task(pairs, qx)
+        r = ci.verdict(reading)
+        ch = reading["chain"]
+        assert r["status"] == "answered" and r["answer"] == qy
+        assert ch["ran"] is True and ch["lower_status"] == "unsolved"
+        assert ch["bounded"] is False and ch["tried"] > 0
+        assert 0 < ch["max_states"] <= ci.CHAIN_STEP_BOUND
+        assert ch["chains"] and r["tested"]
+    # a lower-tier survivor keeps the chain tier off
+    pairs, (qx, qy) = cis.task("flip_h", 2000, 2)
+    reading = ci.read_task(pairs, qx)
+    assert ci.verdict(reading)["status"] == "answered"
+    assert reading["chain"] == {"ran": False}
+    # a bound of one state truncates and refuses without a chain survivor
+    pairs, (qx, qy) = cis.task("chain3", 2000, 2)
+    reading = ci.read_task(pairs, qx)
+    cut = ci._chain_reading(pairs, qx, reading["background"],
+                            reading["invariants"], bound=1)
+    assert cut["bounded"] is True and cut["survivors"] == []
+    assert cut["chains"] == [] and cut["tried"] > 0
+    # the invariant reading skips the whole tier when counts change
+    inv = {"counts_kept": False, "no_new_colour": True, "shape_kept": True}
+    skip = ci._chain_reading(pairs, qx, reading["background"], inv)
+    assert skip["skipped"] == 1 and skip["tried"] == 0
+    assert skip["survivors"] == []
+
+
+def test_chain_families_rules_and_counts():
+    assert "chain3" in cis.IN_VOCAB and "chain4" in cis.IN_VOCAB
+    assert "chain3" not in cis.OUT_VOCAB and "chain4" not in cis.OUT_VOCAB
+    assert len(cis.IN_VOCAB) == 15 and len(cis.OUT_VOCAB) == 5
+
+    def three(g):
+        return tuple(tuple(reversed(r))
+                     for r in ci.gravity(ci.gravity(g, 0, "left"), 0, "down"))
+
+    for fam, rule in (("chain3", three),
+                      ("chain4", lambda g: ci._transpose(three(g)))):
+        for d in cis.DEMOS:
+            pairs, (qx, qy) = cis.task(fam, 2000, d)
+            for x, y in pairs + [(qx, qy)]:
+                assert y == rule(x)
+                assert ci._colours(y) == ci._colours(x)
+            if d == 2:
+                r = ci.solve(pairs, qx)
+                assert r["status"] == "answered" and r["answer"] == qy
 
 
 def test_scale_by_distinct_and_new_arc_answers():

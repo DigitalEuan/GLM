@@ -19,8 +19,12 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   0 right, 0 wrong, 360 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Phase 491 development
   measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,003 right, 0 wrong, 167 refused of 1,170
   in vocabulary; 0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200; 11 of 12 marks (only
-  L missed); the span rule prevents 90 wrong answers at a cost of 15. Part B 8 of 8 marks at the second
-  take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
+  L missed); the span rule prevents 90 wrong answers at a cost of 15. Phase 492 development measurement
+  (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,183 right, 0 wrong, 167 refused of 1,350 in vocabulary;
+  0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200; 11 of 12 marks (only L missed); the
+  bounded chain ladder answers `chain3` and `chain4` 90 right each, tries 324,038 extensions over 544
+  queries and stays within 64 states after a step. Part B 8 of 8 marks at the second take: 536 right,
+  0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
 directives:
 - D13
 evidence: []
@@ -195,5 +199,12 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,003 right, 0 wrong, 167
   refused of 1,170; outside the vocabulary 0 right, 0 wrong, 450 refused of 450; the span rule prevents
   90 wrong answers at a cost of 15, so C4 is now met; and the retaken report holds 11 of 12 marks (only
-  L missed; the 200 binary tasks are unchanged).'
+  L missed; the 200 binary tasks are unchanged). A Phase 492 development measurement on the same seen
+  50 stored ARC tasks (no held-out claim) adds a bounded chain ladder of three and four steps over the
+  11 cell-permutation operators and the fresh in-vocabulary families `chain3` and `chain4`: the 50 stored
+  tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350;
+  outside the vocabulary 0 right, 0 wrong, 450 refused of 450; the chain tier answers both fresh families
+  90 right each with 0 wrong, tries 324,038 extensions over 544 queries and stays within its 64-state
+  bound on every measured task; and the retaken report holds 11 of 12 marks (only L missed; the 200 binary
+  tasks are unchanged).'
 wobble_deps: []

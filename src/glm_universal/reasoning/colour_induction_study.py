@@ -5,6 +5,12 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 492: the fresh in-vocabulary families
+``chain3`` and ``chain4`` join ``IN_VOCAB``, following
+``COLOUR_INDUCTION_STUDY.md`` §15; the in-vocabulary set is 15 families
+(1,350 queries) and the out-of-vocabulary set stays 5 families (450
+queries); the stored report records the chain ladder's cost).*
+
 *Last altered 23 December 2026 (Phase 491: the fresh out-of-vocabulary
 family ``recolour_by_exact_size`` joins ``OUT_VOCAB``, following
 ``COLOUR_INDUCTION_STUDY.md`` §14; the in-vocabulary set is 13 families
@@ -33,18 +39,20 @@ the original's.*
 
 What is measured
 ----------------
-Thirteen in-vocabulary task families on colour grids, thirty queries each at
-two, three and four demonstrations (1,170 queries), and five families
+Fifteen in-vocabulary task families on colour grids, thirty queries each at
+two, three and four demonstrations (1,350 queries), and five families
 outside the vocabulary (450 queries), drawn by a fixed integer recurrence
 (:class:`pipeline_kit.Stream`): ``flip_h``, ``gravity_down``, ``crop``,
 ``scale2``, ``tile2x2``, ``mirror_h``, ``complete_h`` (symmetry
 completion), ``flip_v_then_scale2`` (two steps), ``colour_map``,
-``recolour_by_size``, ``enclosed_fill``, ``half_logic``, ``count_bar``;
-outside: ``translate_right``, ``extend_right``, ``hollow``,
+``recolour_by_size``, ``enclosed_fill``, ``half_logic``, ``count_bar``,
+``chain3`` (three cell-permutation steps), ``chain4`` (four cell-permutation
+steps); outside: ``translate_right``, ``extend_right``, ``hollow``,
 ``diagonal_line``, ``recolour_by_exact_size``.  (Phase 490 moved ``count_bar``
 in and added ``diagonal_line`` outside; Phase 491 added
-``recolour_by_exact_size`` outside; the reconstruction had twelve inside and
-``count_bar`` outside.)  Solvers:
+``recolour_by_exact_size`` outside; Phase 492 added ``chain3`` and
+``chain4`` inside; the reconstruction had twelve inside and ``count_bar``
+outside.)  Solvers:
 **shipped** (the gate with the invariant reading, the span rule and the
 unread rule); **no span rule** (a fitted family counts as tested by its fit);
 **first take** (a survivor with an unread parameter is set aside, not a
@@ -121,7 +129,7 @@ Grid = ci.Grid
 IN_VOCAB: Tuple[str, ...] = (
     "flip_h", "gravity_down", "crop", "scale2", "tile2x2", "mirror_h",
     "complete_h", "flip_v_then_scale2", "colour_map", "recolour_by_size",
-    "enclosed_fill", "half_logic", "count_bar")
+    "enclosed_fill", "half_logic", "count_bar", "chain3", "chain4")
 OUT_VOCAB: Tuple[str, ...] = ("translate_right", "extend_right", "hollow",
                               "diagonal_line", "recolour_by_exact_size")
 
@@ -202,6 +210,18 @@ def _dense(s: pk.Stream, palette: List[int]) -> Grid:
     h, w = s.between(2, 4), s.between(2, 4)
     return _freeze([[palette[s.below(len(palette))] for _ in range(w)]
                     for _ in range(h)])
+
+
+def _dense45(s: pk.Stream) -> Grid:
+    """A 4x4 to 5x5 grid, about half the cells coloured 1-5 on background
+    0 (the sampler of the chain families, Phase 492)."""
+    h, w = s.between(4, 5), s.between(4, 5)
+    g = _blank(h, w)
+    for r in range(h):
+        for c in range(w):
+            if s.below(2):
+                g[r][c] = 1 + s.below(5)
+    return _freeze(g)
 
 
 _SHAPES: Tuple[Tuple[Tuple[int, int], ...], ...] = (
@@ -378,6 +398,13 @@ def _make(name: str, s: pk.Stream, demos: int = 2
                         out[r][c] = 0
             return _freeze(out)
         return (lambda t: _filled_rects(t, colour)), hollowed
+    if name in ("chain3", "chain4"):
+        def chained(g: Grid) -> Grid:
+            h = tuple(tuple(reversed(r))
+                      for r in ci.gravity(ci.gravity(g, bg, "left"),
+                                          bg, "down"))
+            return ci._transpose(h) if name == "chain4" else h
+        return _dense45, chained
     if name == "count_bar":
         colour = _colour(s)
 
@@ -494,6 +521,8 @@ def synthetic() -> Dict[str, object]:
     span_prevented: List[str] = []
     span_cost = 0
     first_take_wrong: List[str] = []
+    chain_stat = {"queries": 0, "tried": 0, "bounded": 0, "skipped": 0,
+                  "max_states": 0, "survivors": 0}
     for fam in IN_VOCAB + OUT_VOCAB:
         side = "in" if fam in IN_VOCAB else "out"
         for d in DEMOS:
@@ -505,6 +534,15 @@ def synthetic() -> Dict[str, object]:
                 plain = ci.verdict(ci.read_task(pairs, qx, invariant=False))
                 invariant["queries"] += 1
                 invariant["skipped"] += reading["skipped_by_invariant"]
+                ch = reading.get("chain", {})
+                if isinstance(ch, dict) and ch.get("ran"):
+                    chain_stat["queries"] += 1
+                    chain_stat["tried"] += ch["tried"]
+                    chain_stat["bounded"] += 1 if ch["bounded"] else 0
+                    chain_stat["skipped"] += ch["skipped"]
+                    chain_stat["max_states"] = max(chain_stat["max_states"],
+                                                   ch["max_states"])
+                    chain_stat["survivors"] += len(ch["survivors"])
                 sh = res["shipped"]
                 if (plain["status"], plain.get("answer")) != \
                         (sh["status"], sh.get("answer")):
@@ -529,7 +567,7 @@ def synthetic() -> Dict[str, object]:
     return {"totals": totals, "by_demos": by_demos, "families": families,
             "statuses": statuses, "invariant": invariant,
             "span_rule": {"prevented": span_prevented, "cost": span_cost},
-            "first_take_wrong": first_take_wrong}
+            "first_take_wrong": first_take_wrong, "chain": chain_stat}
 
 
 # ── ARC ────────────────────────────────────────────────────────────────────

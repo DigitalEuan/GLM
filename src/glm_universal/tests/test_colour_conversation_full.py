@@ -3,6 +3,12 @@
 
 *Created 23 December 2026 (Phase 487).*
 
+*Last altered 23 December 2026 (Phase 492: the Phase 481 and live conversation
+pins move to the retaken report after the in-vocabulary families `chain3`
+and `chain4` join the set: in vocabulary 1,350 queries, 1,183 right, 0 wrong,
+167 refused; live baseline answered 1,183; live conversation 1,320 right, 0
+wrong, 30 refused).*
+
 *Last altered 23 December 2026 (Phase 491: the Phase 481 stored-report pin
 moves to the retaken report after the out-of-vocabulary family
 `recolour_by_exact_size` joins the set: in vocabulary 1,170 queries, 1,003
@@ -196,7 +202,7 @@ def test_phases_481_to_486_unchanged():
     r = cis.current()
     assert r is not None
     assert r["synthetic"]["totals"]["shipped"]["in"] == {
-        "queries": 1170, "right": 1003, "wrong": 0, "refused": 167}
+        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
     assert r["synthetic"]["totals"]["shipped"]["out"] == {
         "queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
@@ -227,12 +233,12 @@ def test_live_measurement_with_count_bar_in_vocabulary():
             assert row[field] == old[field], (name, field)
     assert stored["marks"]["M1"] and stored["met"] == 9
     assert live["baseline"]["statuses"] == {
-        "answered": 1003, "ambiguous": 123, "unread": 24,
+        "answered": 1183, "ambiguous": 123, "unread": 24,
         "untested": 15, "unsolved": 5}
     assert live["ask_loop"] == {"right": 137, "wrong": 0, "asks": 151}
     assert live["phase_481"]["fresh"] is True
     assert live["phase_481"]["in"] == {
-        "queries": 1170, "right": 1003, "wrong": 0, "refused": 167}
+        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
     assert live["phase_481"]["out"] == {
         "queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert live["phase_481"]["arc_right"] == [
@@ -243,7 +249,7 @@ def test_live_measurement_with_count_bar_in_vocabulary():
     assert live["conversation"]["right"] == 137
     assert live["conversation"]["wrong"] == 0
     assert live["conversation"]["still_refused"] == 10
-    assert live["conversation"]["total_right"] == 1140
+    assert live["conversation"]["total_right"] == 1320
     assert live["conversation"]["total_wrong"] == 0
     assert live["conversation"]["total_refused"] == 30
     assert live["named"]["ok"] is True

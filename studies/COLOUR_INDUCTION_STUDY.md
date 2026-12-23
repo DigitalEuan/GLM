@@ -4,9 +4,9 @@
 
 **Question.** Can the agreement gate of `tool induce` be carried from 0/1 grids to colour grids whose shape may change — and onto the 50 stored ARC tasks — without a wrong answer (part A), and can `tool frame` be widened to states `(E, px, py)` in 1+2 dimensions, reading the Thomas–Wigner rotation exactly (part B)?
 
-**Verdict.** Partly. On colour grids the gate gives 0 wrong answers in its vocabulary but falls short of the declared coverage, and on the stored ARC tasks it answers only the 2 the vision stack solves, with 0 wrong — the vocabulary binds, not the gate; `tool frame` in 1+2 dimensions gives 0 wrong answers inside and outside its families and reads all 60 Thomas–Wigner queries with their exact Wigner rotation. A Phase 481 development measurement on the seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three exact families: 5 of 50 right, 0 wrong, 45 refused, and the retaken report holds 9 of 12 marks (R2 and R3 now met; C3, C4 and L missed). A Phase 488 development measurement on the same seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three further exact families: 8 of 50 right, 0 wrong, 42 refused, and the retaken report still holds 9 of 12 marks (C3, C4 and L missed; the 200 binary tasks and synthetic figures are unchanged). A Phase 489 development measurement on the same seen 50 stored ARC tasks (no held-out claim) adds one exact operator, `bar_of_objects`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; outside the vocabulary 65 right, 0 wrong, 295 refused of 360; and the retaken report holds 10 of 12 marks (C3 now met; C4 and L missed; the 200 binary tasks and in-vocabulary figures are unchanged). A Phase 490 development measurement on the same seen 50 stored ARC tasks (no held-out claim) moves `count_bar` into the in-vocabulary set and adds the fresh out-of-vocabulary family `diagonal_line`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,003 right, 0 wrong, 167 refused of 1,170; outside the vocabulary 0 right, 0 wrong, 360 refused of 360; and the retaken report holds 10 of 12 marks (C3 now tests a rule outside the vocabulary; C4 and L missed; the 200 binary tasks are unchanged). A Phase 491 development measurement on the same seen 50 stored ARC tasks (no held-out claim) adds the fresh out-of-vocabulary span-rule family `recolour_by_exact_size`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,003 right, 0 wrong, 167 refused of 1,170; outside the vocabulary 0 right, 0 wrong, 450 refused of 450; the span rule prevents 90 wrong answers at a cost of 15, so C4 is now met; and the retaken report holds 11 of 12 marks (only L missed; the 200 binary tasks are unchanged).
+**Verdict.** Partly. On colour grids the gate gives 0 wrong answers in its vocabulary but falls short of the declared coverage, and on the stored ARC tasks it answers only the 2 the vision stack solves, with 0 wrong — the vocabulary binds, not the gate; `tool frame` in 1+2 dimensions gives 0 wrong answers inside and outside its families and reads all 60 Thomas–Wigner queries with their exact Wigner rotation. A Phase 481 development measurement on the seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three exact families: 5 of 50 right, 0 wrong, 45 refused, and the retaken report holds 9 of 12 marks (R2 and R3 now met; C3, C4 and L missed). A Phase 488 development measurement on the same seen 50 stored ARC tasks (no held-out claim) widens the vocabulary by three further exact families: 8 of 50 right, 0 wrong, 42 refused, and the retaken report still holds 9 of 12 marks (C3, C4 and L missed; the 200 binary tasks and synthetic figures are unchanged). A Phase 489 development measurement on the same seen 50 stored ARC tasks (no held-out claim) adds one exact operator, `bar_of_objects`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; outside the vocabulary 65 right, 0 wrong, 295 refused of 360; and the retaken report holds 10 of 12 marks (C3 now met; C4 and L missed; the 200 binary tasks and in-vocabulary figures are unchanged). A Phase 490 development measurement on the same seen 50 stored ARC tasks (no held-out claim) moves `count_bar` into the in-vocabulary set and adds the fresh out-of-vocabulary family `diagonal_line`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,003 right, 0 wrong, 167 refused of 1,170; outside the vocabulary 0 right, 0 wrong, 360 refused of 360; and the retaken report holds 10 of 12 marks (C3 now tests a rule outside the vocabulary; C4 and L missed; the 200 binary tasks are unchanged). A Phase 491 development measurement on the same seen 50 stored ARC tasks (no held-out claim) adds the fresh out-of-vocabulary span-rule family `recolour_by_exact_size`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,003 right, 0 wrong, 167 refused of 1,170; outside the vocabulary 0 right, 0 wrong, 450 refused of 450; the span rule prevents 90 wrong answers at a cost of 15, so C4 is now met; and the retaken report holds 11 of 12 marks (only L missed; the 200 binary tasks are unchanged). A Phase 492 development measurement on the same seen 50 stored ARC tasks (no held-out claim) adds a bounded chain ladder of three and four steps over the 11 cell-permutation operators and the fresh in-vocabulary families `chain3` and `chain4`: the 50 stored tasks stay 8 of 50 right, 0 wrong, 42 refused; in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350; outside the vocabulary 0 right, 0 wrong, 450 refused of 450; the chain tier answers both fresh families 90 right each with 0 wrong, tries 324,038 extensions over 544 queries and stays within its 64-state bound on every measured task; and the retaken report holds 11 of 12 marks (only L missed; the 200 binary tasks are unchanged).
 
-**Deciding figure.** Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wrong, 397 refused of 1,080 in-vocabulary queries; 302 of 360 at three demonstrations; ARC 2 of 50 right, 0 wrong. Phase 481 development measurement (seen tasks): 5 of 50 right, 0 wrong, 45 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 9 of 12 marks. Phase 488 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 28 right, 10 wrong, 322 refused of 360 outside; binary 200 of 200; 9 of 12 marks. Phase 489 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 65 right, 0 wrong, 295 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Phase 490 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,003 right, 0 wrong, 167 refused of 1,170 in vocabulary; 0 right, 0 wrong, 360 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Phase 491 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,003 right, 0 wrong, 167 refused of 1,170 in vocabulary; 0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200; 11 of 12 marks (only L missed); the span rule prevents 90 wrong answers at a cost of 15. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.
+**Deciding figure.** Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wrong, 397 refused of 1,080 in-vocabulary queries; 302 of 360 at three demonstrations; ARC 2 of 50 right, 0 wrong. Phase 481 development measurement (seen tasks): 5 of 50 right, 0 wrong, 45 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 9 of 12 marks. Phase 488 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 28 right, 10 wrong, 322 refused of 360 outside; binary 200 of 200; 9 of 12 marks. Phase 489 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 938 right, 0 wrong, 142 refused of 1,080 in vocabulary; 65 right, 0 wrong, 295 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Phase 490 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,003 right, 0 wrong, 167 refused of 1,170 in vocabulary; 0 right, 0 wrong, 360 refused of 360 outside; binary 200 of 200; 10 of 12 marks. Phase 491 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,003 right, 0 wrong, 167 refused of 1,170 in vocabulary; 0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200; 11 of 12 marks (only L missed); the span rule prevents 90 wrong answers at a cost of 15. Phase 492 development measurement (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,183 right, 0 wrong, 167 refused of 1,350 in vocabulary; 0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200; 11 of 12 marks (only L missed); the bounded chain ladder answers `chain3` and `chain4` 90 right each, tries 324,038 extensions over 544 queries and stays within 64 states after a step. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.
 
 **Recomputed by.** (hand-written argument; nothing to recompute)
 
@@ -19,6 +19,8 @@
 *Correction 23 December 2026 (Phase 492 pre-registration: §15's invariant skip of the chain tier checks colour counts and new colours only, not shape, because a turn or transpose changes shape; the boundary probe found the `chain4` rule's `transpose` changes a non-square shape; marks J1–J5 and E1 unchanged).*
 
 *Correction 23 December 2026 (Phase 492 pre-registration: §15's mark J4 and expected paragraph said 414 of 420 at three demonstrations by an arithmetic slip; 15 families hold 450 queries at three demonstrations, so the condition is 414 of 450 (92.00 %); marks J1–J5 and E1 unchanged).*
+
+*Last altered 23 December 2026 (Phase 492 measured: §15 records the measured figures, marks J1–J5 and E1 all met, and the evidence that the 50 stored tasks are seen, not held out; the bounded chain ladder answers the fresh in-vocabulary families `chain3` and `chain4` 90 right each with 0 wrong, in vocabulary reads 1,183 right, 0 wrong, 167 refused of 1,350, outside the vocabulary stays 0 right, 0 wrong, 450 refused of 450, and the report holds 11 of 12 marks with only L missed).*
 
 *Last altered 23 December 2026 (Phase 492 pre-registration: §15 declares the bounded chain ladder in `reasoning/colour_induction.py` -- three- and four-step chains over the 11 cell-permutation operators, deepened only on failure, states merged by their output on every demonstration and the query, a declared bound of 64 states per step, every extension counted -- and the two fresh in-vocabulary families `chain3` and `chain4`, with marks J1–J5 and E1 fixed before any code edit or wider solver run).*
 
@@ -1046,6 +1048,70 @@ family or existing family generator; it does not retake the stored Phase 486
 `colour_route` or Phase 487 `colour_conversation_full` reports; it does not
 change `is_colour_task`, the ask choice, the conversation, the binary
 pipeline kit or `source_material/`.
+
+### 15.1 Measured (23 December 2026, after the code edit and the retake)
+
+| mark | measured | outcome |
+|---|---|---|
+| **J1** | focused tests hold: `CHAIN_MIN_STEPS = 3`, `CHAIN_MAX_STEPS = 4` and `CHAIN_STEP_BOUND = 64`; `chain_steps()` holds the 11 non-identity cell-permutation operators (7 symmetries and 4 gravities); a direct three-step control and a direct four-step control are answered right with their chain survivors; a lower-tier survivor (`flip_h`) leaves the chain tier off (`ran` false); a truncation control with a bound of 1 state refuses without a chain survivor (`bounded` true, 0 survivors); and the invariant reading skips the whole tier when colour counts change (1 skipped, 0 tried) | met |
+| **J2** | `chain3` and `chain4` are in `IN_VOCAB` and not in `OUT_VOCAB`; `IN_VOCAB` holds 15 families (1,350 queries) and `OUT_VOCAB` holds 5 families (450 queries); both generators are exact and deterministic; every demonstration and query keeps the shape and the colour counts; the direct rules hold: `chain3` is `gravity_left`, then `gravity_down`, then `flip_h`; `chain4` is those three then `transpose` | met |
+| **J3** | on the 90 queries of `chain3` and the 90 queries of `chain4` the shipped solver answers 90 right, 0 wrong and 0 refused each (180 right of 180); all 180 were `unsolved` before the tier; the chain tier ran on 544 queries (364 existing `unsolved` plus the 180 fresh), tried 324,038 operator extensions, skipped 275 queries by the invariant reading, had 0 bounded tasks, and its largest frontier after a step was 64 states (at the bound, never over) | met |
+| **J4** | in vocabulary 1,350 queries: 1,183 right, 0 wrong, 167 refused; at three demonstrations 414 of 450 (92.00 %), so C1 and C2 stay true; outside the vocabulary 450 queries: 0 right, 0 wrong, 450 refused, so C3 stays true; the 50 stored ARC tasks stay 8 right (`00dbd492`, `1e0a9b12`, `45737921`, `7953d61e`, `a85d4709`, `ae58858e`, `b91ae062`, `d631b094`), 0 wrong, 42 refused; binary 200 of 200 through the router and 200 through `tool induce`; `tool induce` gives `430/050` by the colour solver and `tool arc 1e0a9b12` is right; invariant reading skipped 639,545 hypotheses over 1,800 queries with 0 verdicts changed; span rule prevented 90 wrong answers and cost 15 right answers (C4 stays met); first take gives 2 wrong (both in-vocabulary `recolour_by_size`); eager control gives 19 wrong inside and 91 outside; statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; the report holds 11 of 12 marks with only L missed; the live ask loop stays 137 right, 0 wrong, 151 asks and the live Phase 487 conversation over 1,350 queries reads 1,320 right, 0 wrong, 30 refused | met |
+| **J5** | report retaken by its own writer and fresh (`source_digest 25ea013a3fcf7f8186f49b312de4dbd4c7a1db145729ab36a19059b067afe776`); §3 and §10–§14 stay as written; tests and docs dated; G6 stays 8 right, 0 wrong, 42 refused; `colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in `test_colour_route.py` and `test_colour_conversation_full.py` are restated to the retaken report | met |
+| **E1** | 0 float sites and 0 certain float divisions in the changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim | met |
+
+**6 of 6 marks met: J1–J5 and E1.** The Phase 492 round adds the bounded
+chain ladder of three and four steps to `reasoning/colour_induction.py` and
+the fresh in-vocabulary families `chain3` and `chain4` to
+`reasoning/colour_induction_study.py`. Both fresh families are answered 90
+right each with 0 wrong and 0 refused, so the in-vocabulary set grows to 15
+families and 1,350 queries: 1,183 right, 0 wrong and 167 refused, with 414 of
+450 (92.00 %) at three demonstrations, so C1 and C2 stay met. Outside the
+vocabulary the 450 queries stay 0 right, 0 wrong and 450 refused, so no chain
+answer appears outside and C3 stays met. The 50 stored ARC tasks stay 8 right,
+0 wrong and 42 refused; binary tasks 200 of 200 both; the span rule prevents
+90 wrong answers at a cost of 15 so C4 stays met; the invariant reading skips
+639,545 hypotheses over 1,800 queries with 0 verdicts changed; the first take
+gives 2 wrong; the eager control gives 19 wrong inside and 91 outside;
+statuses are answered 1,183, unread 24, ambiguous 124, untested 105, unsolved
+364 and undefined 0; the report holds **11 of 12 marks** with only L missed.
+
+**The chain ladder's cost and the two declaration corrections.** The chain
+tier ran on 544 queries (the 364 `unsolved` queries of the stored set and the
+180 fresh queries) and tried 324,038 operator extensions; the invariant
+reading skipped the tier on 275 of those 544 queries (no cell-permutation
+chain can fit when colour counts change or a colour is new), so the measured
+extension count is lower than the 460,680 of the pre-registration's probe
+(which ran the ladder on every `unsolved` query; the correction note in §15
+records this). No measured task was bounded: the largest frontier after a step
+was 64 distinct states, at the declared bound and never over. Mark J4's
+three-demonstration condition was corrected before the measurement from 414
+of 420 to 414 of 450 by an arithmetic slip in the declaration (15 families
+hold 450 queries at three demonstrations); the measured figure is 414 of 450
+(92.00 %), at or above the declared 90 % of C2.
+
+**The two fresh families.** `chain3` (dense 4×4 to 5×5 grids, rule
+`gravity_left` then `gravity_down` then `flip_h`) and `chain4` (those three
+steps then `transpose`) each sample grids with colours 1–5 on background 0,
+about half coloured. Every one of their 180 queries was `unsolved` before the
+round; the chain tier answered all 180 right, with 90 right, 0 wrong and 0
+refused each. A direct three-step control and a direct four-step control pass,
+and the truncation control with a bound of 1 state refuses without a chain
+survivor. Focused tests pass **96**: 64 across `test_colour_induction.py`
+(21), `test_arc_agi.py` (6), `test_colour_conversation.py` (11),
+`test_colour_conversation_full.py` (8), `test_colour_route.py` (10) and
+`test_wiring_round.py` (8), and 32 across the three ask files.
+
+**Records.** The Phase 178 record in §3 and the Phase 481 and 488–491 records
+in §10–§14 stay as written; §15 supersedes their counts on the synthetic
+sets. `ARC_AGI_STUDY.md` G6 stays 8 right, 0 wrong, 42 refused. The live ask
+loop stays 137 right, 0 wrong, 151 asks and the live Phase 487 conversation
+over 1,350 queries reads 1,320 right, 0 wrong, 30 refused; the stored Phase
+487 report stays the record of 1,080 queries. The stored Phase 486
+`colour_route` report is not retaken and stays the record of its round.
+`colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in
+`test_colour_route.py` and `test_colour_conversation_full.py` are restated,
+dated. No held check ran.
 
 ## In one paragraph
 

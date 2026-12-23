@@ -3,6 +3,12 @@
 
 *Created 23 December 2026 (Phase 486).*
 
+*Last altered 23 December 2026 (Phase 492: the Phase 481 stored-report pin
+moves to the retaken report after the in-vocabulary families `chain3` and
+`chain4` join the set: in vocabulary 1,350 queries, 1,183 right, 0 wrong, 167
+refused; outside 450 queries, 0 right, 0 wrong, 450 refused; the ask loop
+stays 137 right, 0 wrong and 151 asks).*
+
 *Last altered 23 December 2026 (Phase 491: the Phase 481 stored-report pin
 moves to the retaken report after the out-of-vocabulary family
 `recolour_by_exact_size` joins the set: in vocabulary 1,170 queries, 1,003
@@ -174,7 +180,7 @@ def test_phase_481_report_fresh_and_unchanged():
     assert r is not None
     ins = r["synthetic"]["totals"]["shipped"]["in"]
     outs = r["synthetic"]["totals"]["shipped"]["out"]
-    assert ins == {"queries": 1170, "right": 1003, "wrong": 0, "refused": 167}
+    assert ins == {"queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
     assert outs == {"queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
                                  "7953d61e", "a85d4709", "ae58858e",
@@ -212,7 +218,8 @@ def test_fixed_tool_tasks_unchanged():
 
 
 def test_ask_loop_with_count_bar_in_vocabulary():
-    # Phase 490 moved count_bar into the in-vocabulary set (1,170 queries).
+    # Phase 490 moved count_bar in; Phases 491-492 widened the set to 1,350
+    # queries, all new ones answered without a question.
     assert cr._ask_loop() == {"right": 137, "wrong": 0, "asks": 151}
 
 
