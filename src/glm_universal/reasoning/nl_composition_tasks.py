@@ -23,6 +23,10 @@ round and must stay as they were.
 
 *Created 15 December 2026 (Phase 302; pre-registered before code).*
 
+*Last altered 23 December 2026 (Phase 479, WIRING_ROUND_STUDY: the YAML
+count rises from 534 to 535 with the new study manifest; the 45 prose
+records, the 87 derivations and the other 12 source counts are unchanged).*
+
 *Last altered 22 December 2026 (Phase 478, LANGUAGE_PIN_LEVEL_STUDY: the
 YAML count rises from 533 to 534 with the new study manifest; the 45 prose
 records, the 87 derivations and the other 12 source counts are unchanged).*
@@ -268,7 +272,7 @@ MARKS: Tuple[str, ...] = ("H1", "H2", "M1", "M2", "M3", "R1", "R2", "O1")
 #: Minimum harvested full-meaning records by source, declared before the run.
 HARVEST_MINIMUMS = {
     "prose": 45,
-    "yaml": 534,
+    "yaml": 535,
     "physics": 726,
     "chemistry": 118,
     "molecules": 51,

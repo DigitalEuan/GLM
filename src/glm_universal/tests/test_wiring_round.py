@@ -1,0 +1,347 @@
+"""Tests for the Phase 479 wiring round (WIRING_ROUND_STUDY, marks R1-R8).
+
+The supplied VNA S11(f) traces, the supplied audio and puzzle inputs, their
+GLM surfaces, the repaired reasoning wiring census and the availability
+census.  Supplied bytes are read only; mutations are made on temporary copies.
+
+*Created 23 December 2026 (Phase 479).*
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import tempfile
+from pathlib import Path
+
+from glm_universal import tools
+from glm_universal.reasoning import exactness
+from glm_universal.reasoning import formula_wheel_vna as fv
+from glm_universal.reasoning import rgb_inputs as ri
+from glm_universal.reasoning import rgb_working as rw
+from glm_universal.reasoning import wiring_availability as wa
+from glm_universal.runtime import toolbox as tb
+
+ROOT = Path(__file__).resolve().parents[3]
+DECLARED_17 = (
+    "derive_dashboard", "derive_facade", "derive_tasks", "dialogue_rest",
+    "dialogue_rest_tasks", "dynamic_plan", "fabrication_plan", "item_depth",
+    "leech_class_map", "machine_composition", "machine_dynamics",
+    "method_discovery", "physical_plan", "residue_anchor", "route_assembly",
+    "yaml_tag_tasks", "yaml_tags",
+)
+
+
+def _has_float(value) -> bool:
+    if isinstance(value, float):
+        return True
+    if isinstance(value, dict):
+        return any(_has_float(item) for item in value.values())
+    if isinstance(value, (list, tuple)):
+        return any(_has_float(item) for item in value)
+    return False
+
+
+# ---------------------------------------------------------------------------
+# R1-R2: the supplied VNA S11(f) traces
+
+
+def test_vna_files_exact_and_unchanged():
+    report = fv.measure()
+    summary = report["summary"]
+    assert summary["files"] == 3
+    assert summary["points_total"] == 503
+    assert summary["option_lines_ok"] is True
+    assert summary["all_frequencies_strictly_increasing"] is True
+    assert summary["all_bytes_unchanged"] is True
+    assert summary["all_match_recorded"] is True
+    assert summary["rf_validation_claimed"] is False
+    assert summary["de_embedding_done"] is False
+    assert summary["blind_ranking_score_written"] is False
+    short = report["files"]["short.s1p"]
+    delay = report["files"]["delay_short.s1p"]
+    ring = report["files"]["ring slot measured.s1p"]
+    assert short["points"] == 201 and delay["points"] == 201
+    assert ring["points"] == 101
+    assert short["option"] == delay["option"] == ring["option"] == "# GHz S RI R 50.0"
+    assert short["bytes"] == 14037 and delay["bytes"] == 18331
+    assert ring["bytes"] == 10103
+    assert short["exact_minus_one_points"] == 201
+    assert short["first_point"]["normalized_impedance"] == {
+        "real": {"numerator": 0, "denominator": 1},
+        "imag": {"numerator": 0, "denominator": 1},
+    }
+    assert delay["points_below_unit_magnitude"] == 103
+    assert delay["points_above_unit_magnitude"] == 98
+    assert delay["points_at_unit_magnitude"] == 0
+    assert ring["points_positive_passive"] == 101
+    assert ring["min_squared_magnitude"] == {
+        "frequency_ghz": {"numerator": 34339999999, "denominator": 400000000},
+        "value": {"numerator": 60938325423925685567137,
+                  "denominator": 12500000000000000000000000},
+    }
+    assert ring["max_squared_magnitude"] == {
+        "frequency_ghz": {"numerator": 13618749999, "denominator": 125000000},
+        "value": {"numerator": 840489350889578362813769,
+                  "denominator": 1000000000000000000000000},
+    }
+    assert _has_float(report["summary"]) is False
+
+
+def test_vna_refusals_on_temporary_copies():
+    with tempfile.TemporaryDirectory() as tmp:
+        good = ROOT / "source_material" / "ToDo" / "formula_wheel" / "short.s1p"
+        text = good.read_text(encoding="ascii")
+        bad_option = Path(tmp) / "bad_option.s1p"
+        bad_option.write_text(text.replace("# GHz S RI R 50.0", "# GHz S MA R 50.0"),
+                              encoding="ascii")
+        try:
+            fv.read_s1p(bad_option)
+            raise AssertionError("a magnitude/angle option line was accepted")
+        except ValueError as exc:
+            assert "unsupported Touchstone option line" in str(exc)
+        unordered = Path(tmp) / "unordered.s1p"
+        unordered.write_text(
+            "# GHz S RI R 50.0\n75.0 -1.0 0.0\n75.0 -1.0 0.0\n",
+            encoding="ascii")
+        try:
+            fv.read_s1p(unordered)
+            raise AssertionError("a repeated frequency was accepted")
+        except ValueError as exc:
+            assert "strictly increasing" in str(exc)
+        no_option = Path(tmp) / "no_option.s1p"
+        no_option.write_text("75.0 -1.0 0.0\n", encoding="ascii")
+        try:
+            fv.read_s1p(no_option)
+            raise AssertionError("data before the option line was accepted")
+        except ValueError as exc:
+            assert "option line" in str(exc)
+    try:
+        fv.read_s1p(Path("/nonexistent/formula_wheel_vna_missing.s1p"))
+        raise AssertionError("a missing file was accepted")
+    except FileNotFoundError:
+        pass
+
+
+def test_vna_tool_route_and_no_float():
+    assert tb.phrase_tool("what do the supplied VNA traces show") == "tool formula wheel vna"
+    assert tb.phrase_tool("formula wheel vna") == "tool formula wheel vna"
+    tool = tb.tool_named("formula wheel vna")
+    assert tool is not None and tool.module == "reasoning.formula_wheel_vna"
+    assert (ROOT / tool.study).exists()
+    got = tb.run_tool("tool formula wheel vna")
+    assert got.ok, got.text
+    assert "201 + 201 + 101 = 503" in got.text
+    assert "short.s1p exact -1+0j at 201/201 points" in got.text
+    assert "101/101 passive" in got.text
+    assert got.figures["summary"]["all_match_recorded"] is True
+    refused = tb.run_tool("tool formula wheel vna extra")
+    assert refused.ok is False and "refused" in refused.text
+    path = ROOT / "src" / "glm_universal" / "reasoning" / "formula_wheel_vna.py"
+    assert exactness.module_float_sites(path) == {}
+
+
+# ---------------------------------------------------------------------------
+# R3-R5: the supplied audio and puzzle inputs
+
+
+def test_audio_exact_and_tamper_controls():
+    audio = ri.audio_report()
+    assert audio["bytes"] == 43467
+    assert audio["matches_recorded"] is True
+    assert audio["bytes_unchanged"] is True
+    assert audio["frames"] == 52
+    assert audio["frame_lengths"] == [835, 836]
+    assert audio["frame_bytes"] == 43467
+    assert audio["skipped_bytes"] == 0
+    assert audio["bitrates_kbps"] == [256]
+    assert audio["sample_rates_hz"] == [44100]
+    assert audio["channels"] == [2]
+    assert audio["channel_modes"] == ["joint stereo"]
+    assert audio["has_id3v2"] is False
+    assert audio["has_xing"] is False
+    assert audio["has_info"] is False
+    assert audio["lame_offset"] == 36
+    assert audio["samples"] == 59904
+    assert audio["duration_seconds"] == {"numerator": 1664, "denominator": 1225}
+    assert audio["pcm_decoded"] is False
+    assert audio["wav_written"] is False
+    assert _has_float(audio) is False
+    with tempfile.TemporaryDirectory() as tmp:
+        original = ri.AUDIO_PATH.read_bytes()
+        mutated = bytearray(original)
+        mutated[-1] ^= 0x01
+        copy = Path(tmp) / "mutated.mp3"
+        copy.write_bytes(bytes(mutated))
+        report = ri.audio_report(path=copy)
+        assert report["frames"] == 52
+        assert report["matches_recorded"] is False
+        truncated = Path(tmp) / "truncated.mp3"
+        truncated.write_bytes(original[:-1])
+        try:
+            ri.audio_report(path=truncated)
+            raise AssertionError("a truncated MP3 was accepted")
+        except ValueError as exc:
+            assert "truncated" in str(exc)
+        tagged = Path(tmp) / "tagged.mp3"
+        tagged.write_bytes(b"ID3" + original)
+        try:
+            ri.audio_report(path=tagged)
+            raise AssertionError("an ID3v2-tagged file was accepted")
+        except ValueError as exc:
+            assert "ID3v2" in str(exc)
+
+
+def test_puzzle_exact_and_mutation_controls():
+    puzzle = ri.puzzle_report()
+    assert puzzle["bytes"] == 416612
+    assert puzzle["matches_recorded"] is True
+    assert puzzle["bytes_unchanged"] is True
+    assert puzzle["rows"] == 1000
+    assert puzzle["starting_tokens"] == 3513
+    assert puzzle["target_tokens"] == 26902
+    assert puzzle["total_tokens"] == 30415
+    views = puzzle["stored_step41"]["views"]
+    assert set(views) == {"ordinal_value_address", "row_local_gap_address"}
+    for name in views:
+        assert views[name]["streams"] == 1000
+        assert views[name]["matched_rows"] == 1000
+        assert views[name]["tokens"] == 30415
+        assert views[name]["all_rows_match"] is True
+    assert puzzle["stored_step41"]["all_rows_match"] is True
+    assert puzzle["supplied_scripts_run"] is False
+    assert puzzle["stored_measurements_retaken"] is False
+    assert _has_float(puzzle) is False
+    with tempfile.TemporaryDirectory() as tmp:
+        rows = list(csv.reader(io.StringIO(ri.PUZZLES_PATH.read_text(encoding="utf-8"))))
+        header, first = rows[0], rows[1]
+        targets = json.loads(first[2])
+        targets = targets[:-1]
+        first[2] = json.dumps(targets, separators=(", ", ": "))
+        out = Path(tmp) / "puzzles_short.csv"
+        with out.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(header)
+            writer.writerow(first)
+            for row in rows[2:]:
+                writer.writerow(row)
+        changed = ri.puzzle_report(path=out)
+        assert changed["matches_recorded"] is False
+        assert changed["total_tokens"] == 30414
+        assert changed["stored_step41"]["views"]["ordinal_value_address"]["matched_rows"] == 999
+        assert changed["stored_step41"]["all_rows_match"] is False
+        bad = Path(tmp) / "bad_columns.csv"
+        bad.write_text("id,value\nx,1\n", encoding="utf-8")
+        try:
+            ri.puzzle_report(path=bad)
+            raise AssertionError("a CSV with other columns was accepted")
+        except ValueError as exc:
+            assert "columns" in str(exc)
+        stored = json.loads(ri.STEP41_PATH.read_text(encoding="utf-8"))
+        for domain in stored["domains"]:
+            if domain["domain"] == "integer_puzzle_codebook":
+                for view in domain["views"]:
+                    if view["name"] == "ordinal_value_address":
+                        view["streams"][0]["length"] += 1
+        stored_copy = Path(tmp) / "step41_changed.json"
+        stored_copy.write_text(json.dumps(stored), encoding="utf-8")
+        changed_stored = ri.puzzle_report(step41_path=stored_copy)
+        assert changed_stored["stored_step41"]["views"]["ordinal_value_address"]["matched_rows"] == 999
+        assert changed_stored["stored_step41"]["all_rows_match"] is False
+
+
+def test_inputs_topic_routes_and_cli():
+    assert "inputs" in rw.TOPICS
+    answer = rw.content_answer("inputs")
+    assert answer["known"] is True and answer["refused"] is False
+    assert answer["topic"] == "inputs"
+    assert _has_float(answer["answer"]) is False
+    text = rw.content_text("inputs", answer["answer"])
+    assert text.startswith("inputs: audio ")
+    assert "inputs: inputs:" not in text
+    report = rw.audit()
+    assert set(report["content"]) == set(rw.TOPICS)
+    assert _has_float(report["content"]) is False
+    assert tb.phrase_tool("what audio and puzzle inputs does rgb study supply") == "tool rgb working inputs"
+    assert tb.phrase_tool("what does rgb working say about the supplied inputs") == "tool rgb working inputs"
+    got = tb.run_tool("tool rgb working inputs")
+    assert got.ok, got.text
+    assert "52 frames" in got.text and "300415" not in got.text
+    assert "1000/1000 ordinal_value_address" in got.text
+
+    class Args:
+        topic = "inputs"
+        json = False
+
+    out = io.StringIO()
+    import contextlib
+    with contextlib.redirect_stdout(out):
+        assert tools._rgb_working(Args()) == 0
+    assert "inputs: audio" in out.getvalue()
+    path = ROOT / "src" / "glm_universal" / "reasoning" / "rgb_inputs.py"
+    assert exactness.module_float_sites(path) == {}
+
+
+# ---------------------------------------------------------------------------
+# R6-R7: the wiring census and the availability census
+
+
+def test_reasoning_wiring_census_is_clean():
+    census = tb.wiring_census()
+    assert census["undeclared"] == []
+    assert census["stale_declarations"] == []
+    assert census["reached"] + len(census["declared"]) == census["reasoning"]
+    assert "hidden_memory" not in tb.MEASUREMENT_ONLY
+    for name in DECLARED_17:
+        assert name in tb.MEASUREMENT_ONLY, name
+        assert len(tb.MEASUREMENT_ONLY[name]) > 20
+        assert (ROOT / "src" / "glm_universal" / "reasoning" / f"{name}.py").exists()
+    got = tb.run_tool("tool wiring")
+    assert got.ok, got.text
+    assert "undeclared" not in got.text or "0 undeclared" in got.text
+
+
+def test_availability_census_and_tool_route():
+    assert tb.phrase_tool("what is available to the GLM") == "tool wiring availability"
+    assert tb.phrase_tool("check the wiring availability") == "tool wiring availability"
+    report = wa.measure()
+    tools_report = report["tools"]
+    assert tools_report["count"] == 104
+    assert tools_report["unique_names"] is True
+    assert tools_report["modules_import"] == 104
+    assert tools_report["import_failures"] == []
+    assert tools_report["study_refs"] == 91
+    assert tools_report["study_refs_exist"] == 91
+    assert tools_report["study_refs_missing"] == []
+    assert tools_report["phrase_openings"] == 241
+    assert tools_report["tools_with_opening"] == 85
+    assert tools_report["unmatched_templates"] == []
+    studies = report["studies"]
+    assert studies["manifests"] == 356
+    assert studies["with_resolvable_names"] == 329
+    assert studies["no_dotted_name"] == 27
+    assert studies["unresolved"] == []
+    intake = report["intake"]
+    assert intake["records"] == 66
+    assert intake["stages"] == {"absorbed": 35, "closed": 14,
+                               "lean_written": 5, "study_drafted": 4,
+                               "tested": 5, "triaged": 3}
+    assert intake["glm_use_pass"] == 27
+    assert intake["glm_use_none"] == 39
+    assert intake["glm_use_fail"] == 0
+    assert intake["todo"] == 17
+    assert intake["todo_never_run"] == ["lean_recovery", "lean_to_add"]
+    reasoning = report["reasoning"]
+    assert reasoning["reasoning"] == 385
+    assert reasoning["reached"] == 309
+    assert len(reasoning["declared"]) == 76
+    assert reasoning["undeclared"] == []
+    assert reasoning["stale_declarations"] == []
+    assert _has_float(report) is False
+    got = tb.run_tool("tool wiring availability")
+    assert got.ok, got.text
+    assert "tools 104" in got.text and "undeclared 0, stale 0" in got.text
+    refused = tb.run_tool("tool wiring availability extra")
+    assert refused.ok is False and "refused" in refused.text
+    path = ROOT / "src" / "glm_universal" / "reasoning" / "wiring_availability.py"
+    assert exactness.module_float_sites(path) == {}

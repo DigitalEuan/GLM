@@ -7,11 +7,20 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.**<!--figure:reasoning-modules-->352<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->385<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 23 December 2026 (Phase 479, WIRING_ROUND_STUDY):
+`formula_wheel_vna.py`, `rgb_inputs.py` and `wiring_availability.py` are
+added and counted here, with their table rows; the module count is 385,
+leveled to the live package figure (the earlier note read 352); the 12
+language stored reports are re-taken and fresh at 1,870 records (45 prose,
+535 YAML including 356 study manifests, 87 derivations, 1,290 structured)
+with `yaml_tag_tasks` `YAML_MINIMUM` 535 and `STUDY_MINIMUM` 356 and
+`nl_composition_tasks` yaml minimum 535.*
 
 *Last altered 22 December 2026 (Phase 478, LANGUAGE_PIN_LEVEL_STUDY): nine task modules raise `STRUCTURED_TOTAL` from 1,214 to 1,290, `yaml_tag_tasks.py` raises `YAML_MINIMUM` from 445 to 534 and `STUDY_MINIMUM` from 266 to 355 (so `TOTAL_RECORDS` is 1,869), and `nl_composition_tasks.py` raises the yaml minimum to 534 with the new study manifest; the 11 language stored reports are re-taken and fresh at 6 of 6 marks and 1,869 records, no module is added and the module count stays 352.*
 
@@ -82,7 +91,7 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **352 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **385 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party
@@ -235,6 +244,10 @@ Sections 1–4 below describe these in detail.
 | `role_binding.py` | role–filler binding: a typed relation between two named carriers written as one 24-bit word, `bind(role, a, b) = role · parity(a) ⊕ parity(a) ⊕ parity(b)`. Exclusive-or is a group operation, so unbinding is the same operation again and the filler's *reading* comes back with no side condition; turning that reading into a **name** is a second and strictly weaker step, which refuses under `ambiguous-recovery` or `no-carrier` whenever the register's parity readings do not separate the filler. The supplied elementwise-product binding is kept beside it as the refuted control | `python3 -m glm_universal.tools binding` |
 | `typed_plans.py` | the typed question planner's measurement: the frozen probe, its paraphrases and the pre-registered held-out, adversarial and stress sets asked through `GeometricSession.ask` and through the planner (`runtime/semantic_plan.py`), scored against labels written before the planner existed, every gain classified as a table read, an address or a derivation; the report is stored behind a digest (`python3 -m glm_universal.tools plans --write`) |
 | `trajectory_licensing.py` | the licence tag and the demotion set of `CONVERSATION_LICENSING_STUDY.md` §2: the declared chains tagged by the register's own admission test, asked in the order that can refuse, with the byte-for-byte control, the answers strict mode gives up, and the missing-node proposer read under the supplied `nearest-held` rule and the declared `midpoint-exact` one | (study instrument) |
+
+| `formula_wheel_vna.py` | the three supplied calibrated VNA S11(f) Touchstone traces read exactly and read-only: byte sizes and SHA-256, option line, strict frequency order, exact `Fraction` values, exact squared magnitudes, `short.s1p` 201 of 201 points exactly `-1 + 0j`, `ring slot measured.s1p` 101 of 101 passive points, no float site and no RF-validation claim | `tool formula wheel vna` |
+| `rgb_inputs.py` | the supplied MPEG-1 Layer III audio snapshot and puzzle CSV read exactly and read-only: 52 frames of 835 or 836 bytes, 59,904 frame samples, exact duration 1664/1225 s, 1,000 puzzle rows, 30,415 tokens checked against both stored Step 41 stream views (1,000/1,000 each), no PCM decode | `tool rgb working inputs` |
+| `wiring_availability.py` | the availability census of the machine: 104 tools, 241 openings covering 85 tools, study `recomputed_by` names, intake records and `glm_use`, and the reasoning wiring census (385 modules, 309 reached, 76 declared, 0 undeclared, 0 stale) | `tool wiring availability` |
 
 ---
 

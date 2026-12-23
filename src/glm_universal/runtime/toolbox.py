@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 23 December 2026 (Phase 479: `tool formula wheel vna` reads the
+three supplied calibrated VNA S11(f) traces exactly, `tool rgb working inputs`
+adds the supplied audio and puzzle inputs topic, and `tool wiring availability`
+reports the exact availability census with the reasoning wiring census clean;
+marks R1-R8 in `studies/WIRING_ROUND_STUDY.md`).
 Last altered 21 December 2026 (Phase 437: `tool dimensions request [files|lean|claims|numbers|place]`
 answers from `reasoning/dimensions_request.py` -- the supplied `dimensions_aristotle`
 `RequestProject/` Lean folder read against the tree, marks R1-R8 first -- with
@@ -2823,9 +2828,6 @@ MEASUREMENT_ONLY: Mapping[str, str] = {
     "formula_wheel_ranking": "the candidate table's blind ranking, measured "
                              "by its own test; `tools` has no line for it "
                              "and the ranking is not a surface",
-    "hidden_memory": "the supplied hidden-memory note's benchmark, run by "
-                     "`tools hidden-memory`; it measures a note, and no "
-                     "question asks it",
     "hidden_memory_words": "the same benchmark said in words, printed by "
                            "`tools hidden-memory` beside it",
     "intake_census": "what the intake ledger holds, measured; its own test "
@@ -2847,6 +2849,59 @@ MEASUREMENT_ONLY: Mapping[str, str] = {
     "word_certificate_study": "every word of the address book certified "
                               "(RGB_STUDY §13), run by `tools "
                               "word-certificate`",
+    # 23 December 2026 (Phase 479, WIRING_ROUND_STUDY): the seventeen modules
+    # the wiring census found undeclared.  Each is a measurement or planning
+    # module read by its study, its tests or one `tools ...` line; none is a
+    # query surface, so each is declared measurement-only with its reason.
+    "derive_dashboard": "the derivation dashboard and gap report built from "
+                        "the derive round, read by the evaluation support and "
+                        "its tests; no single query asks it",
+    "derive_facade": "the derivation front door and acceptance ledger "
+                     "(GLM_PATCH_REVIEW step 3), read by its tests and the "
+                     "derive dashboard; no query asks it",
+    "derive_tasks": "the planner's thirty derivation tasks "
+                    "(GLM_PATCH_REVIEW step 2), read by derive_facade and "
+                    "its tests; no query asks it",
+    "dialogue_rest": "the marks and dialogue battery of "
+                     "DIALOGUE_REST_STUDY (Phase 301), read by its study "
+                     "and tests; no query asks it",
+    "dialogue_rest_tasks": "the declared dialogues and marks table of "
+                           "DIALOGUE_REST_STUDY (Phase 301), read by "
+                           "dialogue_rest and its tests; no query asks it",
+    "dynamic_plan": "the continuous device models of the supplied "
+                    "cent_compiler package, run by `tools dynamic-plan`; no "
+                    "query asks it",
+    "fabrication_plan": "the declared fabrication geometry of the supplied "
+                        "cent_compiler package, run by `tools "
+                        "fabrication-plan`; no query asks it",
+    "item_depth": "D23's folder census of every supplied item, run by "
+                  "`tools item-depth`; no query asks it",
+    "leech_class_map": "the supplied cent_compiler 24-bit class map read "
+                       "on the machine's Leech basis, run by `tools "
+                       "leech-class-map`; no query asks it",
+    "machine_composition": "the whole-machine stage audit of the supplied "
+                           "cent_compiler package, run by `tools "
+                           "machine-composition`; no query asks it",
+    "machine_dynamics": "the time-domain rational models of the supplied "
+                        "cent_compiler package, run by `tools "
+                        "machine-dynamics`; no query asks it",
+    "method_discovery": "the inventory-based method candidate list from "
+                        "the supplied cent_compiler package, run by `tools "
+                        "method-discovery`; no query asks it",
+    "physical_plan": "the reference netlist and floorplan of the supplied "
+                     "cent_compiler package, run by `tools physical-plan`; "
+                     "no query asks it",
+    "residue_anchor": "the supplied pirg_lattice Hensel square anchors "
+                      "read exactly, run by `tools residue-anchor`; no "
+                      "query asks it",
+    "route_assembly": "the typed component contracts and exact route "
+                      "assembly of the supplied cent_compiler package, run "
+                      "by `tools route-assembly`; no query asks it",
+    "yaml_tags": "the YAML explicit tags census of YAML_TAGS_STUDY, read "
+                 "by its study, tests and language reports; no query asks it",
+    "yaml_tag_tasks": "the declared YAML tags census table of "
+                      "YAML_TAGS_STUDY (Phase 319), read by yaml_tags and "
+                      "its tests; no query asks it",
     # 31 October 2026 (repository check): seven declarations removed --
     # native_parity ("the measuring half of `tool native parity`, whose
     # operation lives in native_ledger"), native_words ("the measuring half
@@ -3133,6 +3188,43 @@ def _formula_wheel_layers(arg: str) -> ToolResult:
     payload = fwa.layers_tool_text(report)
     return ToolResult(bool(report["holds"]), payload["text"],
                       dict(payload["figures"]))
+
+
+def _formula_wheel_vna(arg: str) -> ToolResult:
+    """``tool formula wheel vna``: the three supplied calibrated S11(f) traces."""
+    if arg.strip():
+        return ToolResult(False, "formula wheel vna: refused -- the answer "
+                          "reads the three supplied .s1p files; use `tool "
+                          "formula wheel vna`", {"usage": "tool formula wheel vna"})
+    from ..reasoning import formula_wheel_vna as fv
+    report = fv.measure()
+    summary = dict(report["summary"])
+    ok = bool(summary["all_match_recorded"] and summary["all_bytes_unchanged"]
+              and summary["option_lines_ok"])
+    files = {}
+    for name, info in report["files"].items():
+        files[name] = {
+            "points": info["points"],
+            "bytes": info["bytes"],
+            "sha256": info["sha256"],
+            "matches_recorded": info.get("matches_recorded"),
+            "exact_minus_one_points": info["exact_minus_one_points"],
+            "min_squared_magnitude": info["min_squared_magnitude"],
+            "max_squared_magnitude": info["max_squared_magnitude"],
+        }
+    return ToolResult(ok, fv.answer_text(report),
+                      {"summary": summary, "files": files})
+
+
+def _wiring_availability(arg: str) -> ToolResult:
+    """``tool wiring availability``: the exact availability census."""
+    if arg.strip():
+        return ToolResult(False, "wiring availability: refused -- the census "
+                          "takes no argument; use `tool wiring availability`",
+                          {"usage": "tool wiring availability"})
+    from ..reasoning import wiring_availability as wa
+    report = wa.measure()
+    return ToolResult(True, wa.answer_text(report), {"report": report})
 
 
 def _atlas(arg: str) -> ToolResult:
@@ -7269,6 +7361,20 @@ TOOLS: Tuple[Tool, ...] = (
          "derive, refusal", (),
          "studies/FORMULA_WHEEL_LAYERS_STUDY.md", _formula_wheel_layers,
          takes="nothing: the 41 supplied cases are the input"),
+    # 23 December 2026 (Phase 479): the wiring round -- the supplied VNA
+    # S11(f) traces read exactly, and the availability census over tools,
+    # studies, intake and the reasoning wiring census.
+    Tool("formula wheel vna", "reasoning.formula_wheel_vna", "the three "
+         "supplied calibrated VNA S11(f) traces read exactly",
+         "derive, refusal", (),
+         "studies/WIRING_ROUND_STUDY.md", _formula_wheel_vna,
+         takes="nothing: the three supplied .s1p files are the input"),
+    Tool("wiring availability", "reasoning.wiring_availability", "one "
+         "exact census of what the GLM can reach: tools, openings, "
+         "studies, intake and reasoning modules",
+         "address, refusal", (),
+         "studies/WIRING_ROUND_STUDY.md", _wiring_availability,
+         takes="nothing: the answer is the census itself"),
 )
 
 
@@ -7816,6 +7922,19 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     # 17 December 2026 (Phase 332): the formula-wheel four-layer adapter.
     (r"(?:run |show |read |give me )?(?:the )?formula wheel layers"
      r"(?: study| report)?", "tool formula wheel layers"),
+    # 23 December 2026 (Phase 479): the wiring round tools.
+    (r"(?:run |show |read |give me )?(?:the )?formula wheel vna"
+     r"(?: traces| files)?(?: study| report)?", "tool formula wheel vna"),
+    (r"what (?:do|does) (?:the )?supplied vna (?:traces|s11 files?|files?) "
+     r"(?:show|say|contain|hold)", "tool formula wheel vna"),
+    (r"(?:run |show |check )?(?:the )?wiring availability"
+     r"(?: census| report| study)?", "tool wiring availability"),
+    (r"what (?:is|are) available to the glm", "tool wiring availability"),
+    (r"what can the glm reach", "tool wiring availability"),
+    (r"what (?:audio and puzzle|supplied) inputs does rgb (?:study|working) "
+     r"supply", "tool rgb working inputs"),
+    (r"what does rgb working say about (?:the )?(?:supplied )?inputs",
+     "tool rgb working inputs"),
 )
 
 

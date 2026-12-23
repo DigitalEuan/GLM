@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 21 December 2026
+last_altered: 23 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: done/GLM_IMPROVEMENT_ROADMAP.md
@@ -2279,6 +2279,17 @@ items:
     result: pass
     detail: 'passed: 5 tests (four exact layers and the eleven-field evidence schema)'
     date: 17 December 2026
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "what do the supplied VNA traces show"
+    date: 23 December 2026
+    shows: 'the GLM answers the three supplied VNA S11(f) traces exactly: 201 + 201 + 101 = 503 points
+      over 75-110 GHz, short 201/201 exact -1+0j, ring slot 101/101 passive, bytes and SHA-256 unchanged'
+    status: pass
+    output: 'ANSWER  formula wheel vna: 3 supplied S11(f) files, 201 + 201 + 101 = 503 points over
+      75 to 110 GHz; short.s1p exact -1+0j at 201/201 points; delay_short.s1p |S11|^2 below 1 at 103
+      and above 1 at 98 points; ring slot measured.s1p 101/101 passive, min |S11|^2 0.004875 at 85.849999
+      GHz and max |S11|^2 0.840489 at 108.949999 GHz; bytes and SHA-256 match the record and stay
+      unchanged (True); read only'
   parts:
   - part: 'Priority 1: the cases through the real register'
     status: absorbed
@@ -2308,8 +2319,10 @@ items:
     studies:
     - FORMULA_WHEEL_RANKING_STUDY
     note: 'DEFERRED by the owner on 17 December 2026 (Priority 2): the supplied table cannot carry
-      the blind ranking (no glm_score, no held-out row); waits on calibrated VNA S11(f) traces, a
-      real load and held-out frequencies; no measured RF validation is claimed'
+      the blind ranking (no glm_score, no held-out row). 23 December 2026 (Phase 479, WIRING_ROUND_STUDY):
+      the owner''s three calibrated VNA S11(f) traces are now read exactly by `tool formula wheel
+      vna`, closing the data gap; the blind ranking waits on held-out frequencies and a filled `glm_score`
+      that never sees the physical figures; no measured RF validation is claimed'
   - part: 'Priority 5: typed operators (complex power with conjugation)'
     status: open
     studies:
@@ -2368,14 +2381,19 @@ items:
     `short.s1p` (14,037 bytes, SHA-256 b1b77b240976...9d78) and `delay_short.s1p` (18,331 bytes, SHA-256
     ddb0a75da787...8e67), from the scikit-rf data set, byte-identical to the attached files; the blind-ranking
     wiring waits on the queued development work and no measured RF validation is claimed.'
-  last_action: '21 December 2026: the owner supplied three calibrated VNA S11(f) files (`ring slot measured.s1p`,
-    `short.s1p`, `delay_short.s1p`), brought in from the scikit-rf data set and recorded with size and
-    SHA-256; Priority 2 wiring is queued and not done this round'
-  next_step: '21 December 2026: the owner supplied the calibrated VNA S11(f) files, so the Priority 2
-    data gap is closed and the blind-ranking wiring is queued; no measured RF validation is claimed.
-    Earlier (D-008 4.1 and 4.2 done, FORMULA_WHEEL_LAYERS_STUDY, 4 of 4 marks L1-L4, 5 tests): Priority
-    2 (blind RF ranking) and Priority 5 (explicit physical operators in Lean) remain deferred and blocked
-    in this ledger; the supplied 06 and 08 scripts still fail on unsupplied modules; run no held checks.'
+  last_action: '23 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what do the supplied
+    VNA traces show" -- the GLM answers the three supplied VNA S11(f) traces exactly: 201 + 201 +
+    101 = 503 points over 75-110 GHz, short 201/201 exact -1+0j, ring slot 101/101 passive, bytes
+    and SHA-256 unchanged'
+  next_step: '23 December 2026 (Phase 479, WIRING_ROUND_STUDY): the three supplied VNA S11(f) traces
+    are wired into the GLM read-only as `tool formula wheel vna` with exact rational reads (201 +
+    201 + 101 = 503 points; short 201/201 exact -1+0j; ring slot 101/101 passive) and a passing `intake
+    use`; the blind ranking itself stays open and still needs held-out frequencies and a filled `glm_score`
+    column that never sees the physical figures; no de-embedding, blind score or measured RF validation
+    is claimed. Earlier (D-008 4.1 and 4.2, FORMULA_WHEEL_LAYERS_STUDY, marks L1-L4, 5 tests): the
+    four-layer adapter and eleven-field envelope schema are done; Priority 5 typed operators are built
+    and not absorbed; the supplied 06 and 08 scripts still fail on unsupplied modules; run no held
+    checks.'
 - id: glm_vision_experiments_v14
   path: done/glm_vision_experiments_v14.py
   kind: code
@@ -10367,35 +10385,32 @@ items:
   - RGB_WORKING_STUDY
   - RGB_WORKING_USE_STUDY
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "what does rgb working say about reversible read perspectives"
-    date: 21 December 2026
-    shows: 'the GLM answers the Step 41 reversible read perspectives from verified stored records:
-      300000 audio frames at 44100 Hz, final checkpoint relation hits 826/75000 absolute and 23062/75000
-      temporal, puzzle 0/4284 both views'
+    command: .venv/bin/python src/GLM.py -q "what audio and puzzle inputs does rgb study supply"
+    date: 23 December 2026
+    shows: 'the GLM answers the supplied audio and puzzle inputs exactly: 52 MPEG-1 Layer III frames
+      at 44,100 Hz joint stereo (59,904 frame samples, no PCM decode) and 1,000 puzzle rows with 30,415
+      tokens matching the Step 41 stored row lengths 1000/1000 in both views'
     status: pass
-    output: 'ANSWER  rgb working: step41: audio_pcm16 300000 frames at 44100 Hz, views absolute_sample_address
-      and temporal_delta_address, final checkpoint relation hits 826/75000 absolute and 23062/75000
-      temporal, relation bitmap payload bytes 232724 and 188252; integer_puzzle_codebook 1000 rows,
-      final relation hits 0/4284 and 0/4284, context coverage 1/4284 and 2/4284; mapping roundtrips
-      True [read as `tool '
-  last_action: '21 December 2026 (Phase 430): `RGB_WORKING_USE_STUDY.md` makes the verified stored
-    results available to the GLM by topic: 12 topics in `content_answer`, exact stored values (Step
-    41 hits 826/75000 absolute and 23062/75000 temporal, Step 42 14 views, Step 43 16 views and horizons
-    [1,2,4,7], Step 44 4 views with 329718/231183 model bytes saved, top-k 21 cases and 92 comparisons,
-    memory decision, adaptive selections, 8 review statuses/answers, Step 32-40 counts and totals,
-    certificate 7/43/72/6, rewire and documents), no float values, 14 focused tests pass, specific
-    GLM questions exit 0, and `intake use` records the passing Step 41 run. Marks A1-A6 met; supplied
-    bytes unchanged; no script run or measurement retaken.'
-  next_step: '21 December 2026: the owner supplied the missing audio input `kittenstrike1-quothello-therequot-158832.mp3`,
-    brought in from GitHub to `source_material/ToDo/rgb_study/` (43,467 bytes, 42.4 KB, SHA-256 4fd527d163cb...b5cf5,
-    from Pixabay; convert to PCM16 `.wav` if needed at wiring time), named `source_material/done/hiding_in_floats/elf/puzzles.csv`
-    for the puzzle rows, and stated that the RGB colour metric as a semantic distance works only for
-    carefully assigned words. The wiring is queued; the item data stage stays study_drafted and no
-    run, retake or held check is claimed. Earlier (Phase 430, RGB_WORKING_USE_STUDY.md): marks A1-A6
-    are met and the intake `glm_use` records the passing Step 41 GLM question; remaining gaps are the
-    absent external images/audio and output paths, the 17 absent working and 10 absent script references
-    in supplied prose, the two supplied-document hash typos left untouched, runtime/PIL/replay and benchmark
-    measurements, and the owner-side Lean build; the census and full retake stay locked.'
+    output: 'ANSWER  rgb working: inputs: audio kittenstrike1-quothello-therequot-158832.mp3 43467
+      bytes, MPEG-1 Layer III 256 kbps 44100 Hz joint stereo 52 frames, 59904 frame samples, duration
+      1664/1225 s, no PCM decode; puzzle puzzles.csv 1000 rows, 3513 starting + 26902 target = 30415
+      tokens, Step 41 stored row lengths agree 1000/1000 ordinal_value_address and 1000/1000 row_local_gap_address;
+      supplied byte'
+  last_action: '23 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what audio and puzzle
+    inputs does rgb study supply" -- the GLM answers the supplied audio and puzzle inputs exactly:
+    52 MPEG-1 Layer III frames at 44,100 Hz joint stereo (59,904 frame samples, no PCM decode) and
+    1,000 puzzle rows with 30,415 tokens matching the Step 41 stored row lengths 1000/1000 in both
+    views'
+  next_step: '23 December 2026 (Phase 479, WIRING_ROUND_STUDY): the supplied audio input `kittenstrike1-quothello-therequot-158832.mp3`
+    (43,467 bytes, SHA-256 4fd527d163cb...b5cf5) and the named `source_material/done/hiding_in_floats/elf/puzzles.csv`
+    are wired into the GLM as the `inputs` topic of `rgb working` (`tool rgb working inputs`): 52
+    MPEG-1 Layer III frames at 44,100 Hz joint stereo (59,904 frame samples, no PCM decode) and 1,000
+    puzzle rows with 30,415 tokens matching the Step 41 stored row lengths 1000/1000 in both views;
+    passing `intake use`; the item data stage stays study_drafted and no run, retake or held check
+    is claimed. Earlier (Phase 430, RGB_WORKING_USE_STUDY.md): marks A1-A6 met; remaining gaps are
+    the absent external images/audio output paths, the 17 absent working and 10 absent script references
+    in supplied prose, the two supplied-document hash typos left untouched, runtime/PIL/replay and
+    benchmark measurements, the owner-side Lean build and the locked census and full retake.'
 - id: ARC_AGI
   path: done/ARC_AGI
   kind: code

@@ -129,8 +129,8 @@
  "language": {
   "prose": 45,
   "structured": 1290,
-  "total": 1869,
-  "yaml": 534
+  "total": 1870,
+  "yaml": 535
  },
  "marks": {
   "I1": true,
@@ -220,6 +220,6 @@
   "wrong": 0
  },
  "sources": {
-  "yaml": "6e6fdc2ad41d18b5e4e067e6e69407f351ceb67e5ae591ee54ca8844eebbd029"
+  "yaml": "b4e1c35214a97359bf9c490cb14c78877f06d539951b061ad34e7754affa4be2"
  }
 }

@@ -7,6 +7,18 @@ absence of a float on the path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 305).*
 
+*Last altered 23 December 2026 (Phase 479, WIRING_ROUND_STUDY: the new
+study manifest joins the harvest, so the live totals read 1,870 records
+(45 prose, 535 YAML including 356 study manifests, 87 derivations and
+1,290 structured records); the pins and stored language reports follow
+the live harvest).*
+
+*Last altered 23 December 2026 (Phase 479, WIRING_ROUND_STUDY: the new
+study manifest joins the harvest, so the live totals read 1,870 records
+(45 prose, 535 YAML including 356 study manifests, 87 derivations and
+1,290 structured records); the pins and stored language reports follow
+the live harvest).*
+
 *Last altered 22 December 2026 (Phase 478, LANGUAGE_PIN_LEVEL_STUDY: the
 harvest pins are leveled to the live 1,869 records, 534 YAML, 87 derivations
 and 1,290 structured records; the Phase 305 baseline is unchanged).*
@@ -159,10 +171,10 @@ class TestTheShapeHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1869
+        assert checked["checked"] == checked["fresh_total"] == 1870
         assert checked["checked"] >= T.TOTAL_RECORDS
         assert checked["counts"].get("prose", 0) == 45
-        assert checked["counts"].get("yaml", 0) == 534
+        assert checked["counts"].get("yaml", 0) == 535
         assert checked["derivations_rechecked"] == 87
         fresh = PS.extract_records()
         assert len(fresh) == T.MINIMUM_NEW_RECORDS
@@ -309,8 +321,8 @@ class TestTheMeasurement:
             T.TERM_TABLE_PATTERN: 8,
             T.BULLET_PATTERN: 3,
         }
-        assert stored["language"]["counts"] == {"prose": 45, "yaml": 534}
-        assert stored["language"]["yaml"]["studies"] == 355
+        assert stored["language"]["counts"] == {"prose": 45, "yaml": 535}
+        assert stored["language"]["yaml"]["studies"] == 356
         assert stored["structured"]["records_total"] == 1290
         assert stored["prior_studies"]["phase_302"]["held"] == 8
         assert stored["prior_studies"]["phase_303"]["held"] == 6

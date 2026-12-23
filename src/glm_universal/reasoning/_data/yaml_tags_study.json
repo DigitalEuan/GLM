@@ -177,16 +177,16 @@
  "language": {
   "counts": {
    "prose": 45,
-   "yaml": 534
+   "yaml": 535
   },
   "fresh_records": 0,
   "minima": {
    "prose": 45,
-   "yaml": 534
+   "yaml": 535
   },
-  "study_minimum": 355,
+  "study_minimum": 356,
   "verification": {
-   "checked": 1869,
+   "checked": 1870,
    "counts": {
     "chemistry": 118,
     "derivation": 87,
@@ -201,23 +201,23 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 534
+    "yaml": 535
    },
    "derivations_rechecked": 87,
    "failed": [],
-   "fresh_total": 1869,
+   "fresh_total": 1870,
    "ok": true,
-   "records_total": 1869
+   "records_total": 1870
   },
   "yaml": {
    "non_scalar": 40,
    "scalar_paths": 61,
    "slice_aliases": 2,
    "slice_scalars": 75,
-   "studies": 355,
+   "studies": 356,
    "tags": 0,
    "witness": 1,
-   "yaml": 534
+   "yaml": 535
   }
  },
  "marks": {
@@ -245,7 +245,7 @@
   "T6"
  ],
  "marks_missed": [],
- "module_digest": "2a48d2468587541e65f7fc0e6554b56dfa401f94fbe99ade465c87c5a7fced02",
+ "module_digest": "8d310266d2dff02154a001f5ca6f392b52c373a7bd91d958731e124feb878eb5",
  "of": 6,
  "phase": 319,
  "prior_studies": {
@@ -334,12 +334,12 @@
    "ledger": 1,
    "other": 0
   },
-  "bytes_total": 7944270,
+  "bytes_total": 7945264,
   "files": [
    {
     "bucket": "ledger",
-    "bytes": 714612,
-    "lines": 10578,
+    "bytes": 715606,
+    "lines": 10593,
     "path": "source_material/INTAKE.yaml",
     "tags": 0
    },
@@ -689,7 +689,7 @@
   ],
   "files_total": 50,
   "files_with_tags": [],
-  "lines_total": 80256,
+  "lines_total": 80271,
   "parse_errors": [],
   "tag_count": 0,
   "tag_events": []
@@ -698,7 +698,7 @@
   "by_pattern": {},
   "records": 0,
   "sources": {
-   "yaml_tags": "890c4664c137c95b5c01a067a88a2e2a5507c84859ebf544e1176fb739b79781"
+   "yaml_tags": "f958f9c3182adb0a4236b1467fe00f9379582c3751e55a9a09f3ec81b99df157"
   }
  },
  "structured": {

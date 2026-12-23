@@ -6,6 +6,12 @@ controls, exactness, routing and the stored measurement.
 
 *Created 16 December 2026 (Phase 309).*
 
+*Last altered 23 December 2026 (Phase 479, WIRING_ROUND_STUDY: the new
+study manifest joins the harvest, so the live totals read 1,870 records
+(45 prose, 535 YAML including 356 study manifests, 87 derivations and
+1,290 structured records); the pins and stored language reports follow
+the live harvest).*
+
 *Last altered 16 December 2026 (Phase 310: the school-form count is 22 after
 the indefinite-integral form; the declared spoken-power fragments are
 unchanged).*

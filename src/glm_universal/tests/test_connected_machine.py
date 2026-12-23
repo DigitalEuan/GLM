@@ -346,7 +346,11 @@ class TestTheToolbox(unittest.TestCase):
                                    "sortie4_audit", "sortie5_audit",
                                    "sortie6_audit", "lattice_studies_audit",
                                    # 18 December 2026 (Phase 336): the P7 split.
-                                   "sparse_chemistry_p7"})
+                                   "sparse_chemistry_p7",
+                                   # 23 December 2026 (Phase 479): the wiring
+                                   # round's VNA reader and availability census.
+                                   "formula_wheel_vna",
+                                   "wiring_availability"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation

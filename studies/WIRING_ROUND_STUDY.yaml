@@ -7,7 +7,11 @@
 # Last altered 23 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: To be measured.
+deciding_figure: '385 reasoning modules: 309 reached, 76 declared measurement-only, 0 undeclared and 0
+  stale; 104 tools; 356 study manifests; 66 intake records; live harvest 1,870 records — with three supplied
+  VNA traces (201 / 201 / 101 exact points; `short.s1p` 201/201 exactly `-1 + 0j`) and the supplied audio
+  and puzzle inputs (52 MPEG-1 Layer III frames, 59,904 samples, exact duration 1664/1225 s; 1,000 puzzle
+  rows, 30,415 tokens matching both Step 41 views 1,000/1,000) wired and readable.'
 directives:
 - D7
 - D13
@@ -22,6 +26,7 @@ file_refs:
   - reasoning/dialogue_rest_tasks.py
   - reasoning/dynamic_plan.py
   - reasoning/fabrication_plan.py
+  - reasoning/formula_wheel_vna.py
   - reasoning/hidden_memory.py
   - reasoning/indefinite_integrals.py
   - reasoning/item_depth.py
@@ -37,8 +42,11 @@ file_refs:
   - reasoning/prose_paragraphs.py
   - reasoning/prose_shapes.py
   - reasoning/residue_anchor.py
+  - reasoning/rgb_inputs.py
+  - reasoning/rgb_working.py
   - reasoning/route_assembly.py
   - reasoning/school_phrases.py
+  - reasoning/wiring_availability.py
   - reasoning/yaml_aliases.py
   - reasoning/yaml_grammar.py
   - reasoning/yaml_nodes.py
@@ -47,10 +55,7 @@ file_refs:
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - reasoning/formula_wheel_vna.py
-  - reasoning/rgb_inputs.py
-  - reasoning/wiring_availability.py
+  missing: []
   prose: WIRING_ROUND_STUDY.md
   test:
   - test_connected_two.py
@@ -76,7 +81,15 @@ marks:
   - R6
   - R7
   - R8
-  met: []
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  - R7
+  - R8
   missed: []
 perturbations: []
 phase: 0
@@ -107,10 +120,15 @@ sections:
   heading: 5. What this round does not do
 - anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
   heading: 6. The next upcoming development tasks, and the benefit note
-status: open
+- anchor: 7-measured-result-23-december-2026
+  heading: 7. Measured result (23 December 2026)
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Wiring round: VNA traces, audio and puzzle inputs, and what the GLM can reach'
-verdict: To be measured.
+verdict: Yes — one wiring round reads the three supplied VNA S11(f) traces and the supplied audio and
+  puzzle inputs as exact, hash-checked answer surfaces, repairs the wiring census and returns the availability
+  census to the GLM, with supplied bytes unchanged, the holds kept, the iron catch test unchanged and
+  no Lean or measured-RF claim.
 wobble_deps: []

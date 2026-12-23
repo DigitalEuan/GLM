@@ -15,6 +15,7 @@ module exists.  The result is reached by ``tool rgb working`` and
 
 *Created 21 December 2026 (Phase 428).*
 *Last altered 21 December 2026 (Phase 430: exact stored-result topic answers).*
+*Last altered 23 December 2026 (Phase 479: the supplied audio and puzzle inputs join the content answers as topic `inputs`).*
 """
 from __future__ import annotations
 
@@ -27,7 +28,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from . import exactness, rgb_scripts as rgb_core
+from . import exactness, rgb_inputs, rgb_scripts as rgb_core
 
 __all__ = [
     "ITEM",
@@ -2788,6 +2789,7 @@ def _content_report(objs: Dict[str, dict], stored: Dict[str, object],
         "script_count_defect_repaired": documents.get("script_count_defect_repaired"),
         "actual_scripts": documents.get("actual_scripts"),
     }
+    content["inputs"] = rgb_inputs.inputs_answer()
     return content
 
 
@@ -2810,11 +2812,13 @@ _TOPIC_ALIASES = {
     "certificate": "certificate", "cert": "certificate",
     "rewire": "rewire", "paths": "rewire",
     "documents": "documents", "defects": "documents",
+    "inputs": "inputs", "input": "inputs", "supplied_inputs": "inputs",
+    "audio_input": "inputs", "puzzle_input": "inputs",
 }
 
 TOPICS = ("step41", "step42", "step43", "step44", "topk", "memory",
           "adaptive", "review", "steps32_40", "certificate", "rewire",
-          "documents")
+          "documents", "inputs")
 
 
 def _topic_key(topic: str) -> str:
@@ -2998,6 +3002,8 @@ def content_text(topic: str, answer: Dict[str, object]) -> str:
             f"script count repaired {answer.get('script_count_defect_repaired')} "
             f"with {answer.get('actual_scripts')} scripts"
         )
+    if topic == "inputs":
+        return rgb_inputs.answer_text(answer)
     return str(answer)
 
 
