@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 23 December 2026 (Phase 486): the study-manifest census rises from 360 to 361 after COLOUR_ROUTE_STUDY.yaml is added (334 with resolvable names, 27 with none); no tool, opening or intake count changes.*
 *Last altered 23 December 2026 (Phase 485): the study-manifest census rises from 359 to 360 after COLOUR_CONVERSATION_STUDY.yaml is added (333 with resolvable names, 27 with none); no tool, opening or intake count changes.*
 *Last altered 23 December 2026 (Phase 484): the study-manifest census rises from 358 to 359 after COLOUR_ASK_POOL_STUDY.yaml is added (332 with resolvable names, 27 with none); no tool, opening or intake count changes.*
 *Last altered 23 December 2026 (Phase 483): the study-manifest census rises from 357 to 358 after COLOUR_ASK_READ_STUDY.yaml is added (331 with resolvable names, 27 with none); no tool, opening or intake count changes.*
@@ -321,8 +322,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 85
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 360
-    assert studies["with_resolvable_names"] == 333
+    assert studies["manifests"] == 361
+    assert studies["with_resolvable_names"] == 334
     assert studies["no_dotted_name"] == 27
     assert studies["unresolved"] == []
     intake = report["intake"]

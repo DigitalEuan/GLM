@@ -21,6 +21,9 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 23 December 2026 (Phase 486: `_colour_reason` names grids of
+different shapes for the routing rule of `COLOUR_ROUTE_STUDY.md`, so a
+shape-mixed task such as `enclosed_fill` seed 3008 goes to the colour solver).
 Last altered 23 December 2026 (Phase 479: `tool formula wheel vna` reads the
 three supplied calibrated VNA S11(f) traces exactly, `tool rgb working inputs`
 adds the supplied audio and puzzle inputs topic, and `tool wiring availability`
@@ -3064,12 +3067,16 @@ def _shape(g) -> Tuple[int, int]:
 def _colour_reason(pairs, query) -> str:
     """Why a task is for the colour solver, or ``""`` if it is binary and
     every pair keeps its shape (Phase 178: *a task whose grids carry more
-    than two colours or change shape*)."""
+    than two colours or change shape*; Phase 486: also the grids of the task
+    do not all share one shape, which the binary pipeline kit cannot read)."""
     grids = [g for p in pairs for g in p] + [query]
     colours = sorted({v for g in grids for row in g for v in row})
     why = []
     if any(v not in (0, 1) for v in colours):
         why.append(f"colours {', '.join(map(str, colours))}")
+    shapes = {_shape(g) for g in grids}
+    if len(shapes) > 1:
+        why.append(f"grids of {len(shapes)} different shapes")
     changed = sum(1 for a, b in pairs if _shape(a) != _shape(b))
     if changed:
         why.append(f"{changed} demonstration{'' if changed == 1 else 's'} "
@@ -3092,7 +3099,10 @@ def _induce(arg: str) -> ToolResult:
     than two colours or change shape goes to the colour solver; while
     ``reasoning/colour_induction.py`` is missing it is refused, naming the
     module.  Binary tasks whose grids keep their shape go to the pipeline
-    kit unchanged.
+    kit unchanged.  Since Phase 486 a task whose grids do not all share one
+    shape is a colour task too (``COLOUR_ROUTE_STUDY.md``): the pipeline kit
+    needs one shape throughout, so a shape-mixed 0/1 task such as
+    ``enclosed_fill`` seed 3008 goes to the colour solver.
     """
     from ..reasoning import pipeline_kit as pk
     ci = _colour_solver()

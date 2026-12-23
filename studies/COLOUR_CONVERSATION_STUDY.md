@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 23 December 2026 (Phase 486: COLOUR_ROUTE_STUDY.md fixes the routing boundary recorded below -- `is_colour_task` now counts a task whose grids do not all share one shape as a colour task, so `enclosed_fill` seed 3008 is answered right through `tool induce`; marks N1-N8 and E1, 8 of 9 met with N3 missed; this report stays as the Phase 485 record).*
+
 *Last altered 23 December 2026 (Phase 485 measured: 8 of 8 marks; 122 of 122 refusals right through the conversation, 0 wrong, 123 replies).*
 
 *Created 23 December 2026 by the development round of Phase 485 (directives D7 and D13): holding the colour-induction ask open in the conversation and reading the reply back as a demonstration is pre-registered here before any code edit and before the measurement of record.*
@@ -147,5 +149,5 @@ By family, the refusals answered right of the refusals asked about: all 122 of 1
 
 **Next upcoming tasks (from `COLOUR_INDUCTION_STUDY.md` §9 and the colour studies):**
 (1) a wider vocabulary that pays its way on real grids (per-object operators, line drawing, local rules — a first try at local rules gave 0 new solves), measured on a **fresh held-out ARC set** (none is in the tree; the 50 stored tasks are seen), the span-rule family set and chains of three or more steps under a declared cost bound per step;
-(2) the routing boundary met in this round: `enclosed_fill` seed 3008 (background and one colour, same shape) does not count as a colour task in `is_colour_task`, so `tool induce` sends it to the binary pipeline kit, which refuses it; a round can declare whether such a task belongs to the colour route;
+(2) the routing boundary met in this round — **done in Phase 486** ([`COLOUR_ROUTE_STUDY.md`](COLOUR_ROUTE_STUDY.md)): `is_colour_task` now counts a task whose grids do not all share one shape as a colour task (the cause is the grids' shapes 7×7, 5×7, 5×5 and 6×7, not only the colours), so `tool induce` answers `enclosed_fill` seed 3008 right; 200 of 200 binary queries unchanged; 8 of 9 marks met, N3 missed as declared;
 (3) parked owner items — calibration gates G1–G3 await owner sign-off in `SCALE_CALIBRATION_STUDY.md`, the owner-side Lean build (Q-003) and the standing-check release (Q-002); holds stay on `ubp_system_kb`, `ubp_lang_kb_combined_v4`, the owner Lean build and the standing checks.

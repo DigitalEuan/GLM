@@ -87,7 +87,8 @@ question: When `tool induce` refuses an ambiguous or unread colour task and name
   right within three replies, keeps the ask pool, the tool text and the Phase 173 stack rules unchanged,
   and do the stored reports and the holds stay unchanged?
 recomputed_by: '`glm_universal.evaluation.colour_conversation.colour_conversation_report`'
-related: []
+related:
+- COLOUR_ROUTE_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1

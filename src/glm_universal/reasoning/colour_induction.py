@@ -4,6 +4,8 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 486: the routing rule -- ``is_colour_task`` also counts a task whose grids do not all share one shape as a colour task, so a shape-mixed 0/1 task such as ``enclosed_fill`` seed 3008 reaches the colour solver; ``COLOUR_ROUTE_STUDY.md``).*
+
 *Last altered 23 December 2026 (Phase 484: the two-grid fallback pool --
 ``fallback_pool`` is examined by ``ask_choice`` only when the declared pool
 has no usable grid; ``ask_loop`` takes ``fallback=False`` for the unchanged
@@ -211,11 +213,21 @@ def parse_task(arg: str) -> Tuple[Optional[List[Tuple[Grid, Grid]]],
 
 
 def is_colour_task(pairs: Pairs, query: Grid) -> bool:
-    """A colour task: some cell holds a colour other than 0 and 1, or some
-    demonstration changes shape.  Every other task is a binary one-shape
-    task and goes to :mod:`pipeline_kit` exactly as before."""
+    """A colour task: some cell holds a colour other than 0 and 1, the
+    grids do not all share one shape, or some demonstration changes shape.
+    Every other task is a binary one-shape task and goes to
+    :mod:`pipeline_kit` exactly as before.
+
+    Phase 486 (``COLOUR_ROUTE_STUDY.md``): the shape clause reads all the
+    grids of the task (demonstration inputs, demonstration outputs and the
+    query), because the binary pipeline kit needs its demonstrations and
+    query to share one shape.  A task whose grids differ in shape from one
+    another, such as ``enclosed_fill`` seed 3008 (shapes 7x7, 5x7, 5x5 and
+    6x7 in colours 0 and 1), is therefore a colour task."""
     grids = [g for p in pairs for g in p] + [query]
     if any(v not in (0, 1) for g in grids for row in g for v in row):
+        return True
+    if len({_shape(g) for g in grids}) > 1:
         return True
     return any(_shape(a) != _shape(b) for a, b in pairs)
 

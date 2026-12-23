@@ -16,6 +16,8 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
+*Last altered 23 December 2026 (Phase 486, `COLOUR_ROUTE_STUDY`): `toolbox._colour_reason` names grids of different shapes for the routing rule that sends a shape-mixed task (such as `enclosed_fill` seed 3008) to the colour solver.*
+
 *Last altered 23 December 2026 (Phase 485, `COLOUR_CONVERSATION_STUDY`): `colour_question.py` holds a refused colour-induction ask open on a conversation turn and reads a grid reply back as a demonstration; `conversation.py` binds it through the Phase 173 stack rules unchanged.*
 
 A few modules turn the substrate, the carriers and the reasoning kernel
@@ -209,6 +211,14 @@ colour question under the same stack rules, and is read back as a new
 demonstration — the session solves the task with `; X -> Y` inserted before
 the query.  When the verdict is still ambiguous or unread, the reply turn
 holds the next colour question.
+
+Since Phase 486 (`COLOUR_ROUTE_STUDY.md`) a `tool induce` task whose grids
+do not all share one shape is a colour task: `reasoning/colour_induction.is_colour_task`
+reads the shapes of all the grids, so a shape-mixed 0/1 task such as
+`enclosed_fill` seed 3008 reaches the colour solver instead of the binary
+pipeline kit, which needs one shape throughout.  `toolbox._colour_reason`
+names `grids of N different shapes` when the colour module is unavailable;
+the `tool induce` route and its text shape are otherwise unchanged.
 
 ### The plan store
 

@@ -1,0 +1,709 @@
+{
+ "ask_loop": {
+  "asks": 123,
+  "right": 122,
+  "wrong": 0
+ },
+ "binary": {
+  "differ": [],
+  "fixed": {
+   "induce_tool_text_matches": true,
+   "is_colour_task": false,
+   "pipeline_ok": false,
+   "tool_figures_match": true,
+   "tool_ok": false,
+   "tool_source": "lean",
+   "tool_text_matches": true
+  },
+  "pipeline_status": {
+   "ambiguous": 9,
+   "answered": 191
+  },
+  "queries": 200,
+  "routed_to_colour": 0,
+  "same_router": 200,
+  "same_tool": 200,
+  "shape_mixed": 0
+ },
+ "controls": {
+  "checks": {
+   "binary_false": true,
+   "mixed_01_true": true,
+   "one_shape_01_false": true,
+   "recolour_true": true,
+   "shape_change_pair_true": true
+  },
+  "reasons": {
+   "binary": "",
+   "mixed_01": "grids of 2 different shapes",
+   "named": "grids of 4 different shapes",
+   "recolour": "colours 0, 1, 2, 3, 4, 5"
+  }
+ },
+ "exactness": {
+  "certain_float_divisions": {
+   "evaluation/colour_route.py": 0,
+   "reasoning/colour_induction.py": 0,
+   "runtime/toolbox.py": 0
+  },
+  "float_sites": {
+   "evaluation/colour_route.py": 0,
+   "reasoning/colour_induction.py": 0,
+   "runtime/toolbox.py": 0
+  },
+  "total_certain_float_divisions": 0,
+  "total_float_sites": 0
+ },
+ "fresh": false,
+ "in_vocab": {
+  "baseline": {
+   "ambiguous": 98,
+   "answered": 938,
+   "unread": 24,
+   "unsolved": 5,
+   "untested": 15
+  },
+  "by_family": {
+   "colour_map": {
+    "queries": 90,
+    "refused": 12,
+    "right": 78,
+    "wrong": 0
+   },
+   "complete_h": {
+    "queries": 90,
+    "refused": 8,
+    "right": 82,
+    "wrong": 0
+   },
+   "crop": {
+    "queries": 90,
+    "refused": 11,
+    "right": 79,
+    "wrong": 0
+   },
+   "enclosed_fill": {
+    "queries": 90,
+    "refused": 0,
+    "right": 90,
+    "wrong": 0
+   },
+   "flip_h": {
+    "queries": 90,
+    "refused": 0,
+    "right": 90,
+    "wrong": 0
+   },
+   "flip_v_then_scale2": {
+    "queries": 90,
+    "refused": 5,
+    "right": 85,
+    "wrong": 0
+   },
+   "gravity_down": {
+    "queries": 90,
+    "refused": 7,
+    "right": 83,
+    "wrong": 0
+   },
+   "half_logic": {
+    "queries": 90,
+    "refused": 7,
+    "right": 83,
+    "wrong": 0
+   },
+   "mirror_h": {
+    "queries": 90,
+    "refused": 27,
+    "right": 63,
+    "wrong": 0
+   },
+   "recolour_by_size": {
+    "queries": 90,
+    "refused": 28,
+    "right": 62,
+    "wrong": 0
+   },
+   "scale2": {
+    "queries": 90,
+    "refused": 17,
+    "right": 73,
+    "wrong": 0
+   },
+   "tile2x2": {
+    "queries": 90,
+    "refused": 20,
+    "right": 70,
+    "wrong": 0
+   }
+  },
+  "changes": [
+   {
+    "colours": [
+     0,
+     1
+    ],
+    "demos": 3,
+    "family": "enclosed_fill",
+    "new": true,
+    "old": false,
+    "seed": 3008,
+    "shapes": [
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      7,
+      7
+     ]
+    ]
+   }
+  ],
+  "changes_to_binary": [],
+  "changes_to_colour": [
+   [
+    "enclosed_fill",
+    3008,
+    3,
+    false,
+    true
+   ]
+  ],
+  "new_binary": 0,
+  "new_colour": 1080,
+  "old_binary": 1,
+  "old_colour": 1079,
+  "one_shape_01_colour": 0,
+  "queries": 1080,
+  "refusing": {
+   "ambiguous": 98,
+   "unread": 24
+  },
+  "shape_mixed_colour": 1074,
+  "tool": {
+   "refused": 142,
+   "refused_status": {
+    "ambiguous": 98,
+    "unread": 24,
+    "unsolved": 5,
+    "untested": 15
+   },
+   "right": 938,
+   "wrong": 0
+  }
+ },
+ "marks": {
+  "E1": true,
+  "N1": true,
+  "N2": true,
+  "N3": false,
+  "N4": true,
+  "N5": true,
+  "N6": true,
+  "N7": true,
+  "N8": true
+ },
+ "marks_taken": 9,
+ "met": 8,
+ "named": {
+  "arg": "0111000/0101000/0101000/0101000/0101000/0101000/0111000 -> 0111000/0111000/0111000/0111000/0111000/0111000/0111000 ; 1111110/1000010/1111110/0000000/0000000 -> 1111110/1111110/1111110/0000000/0000000 ; 00111/00101/00101/00111/00000 -> 00111/00111/00111/00111/00000 ? 0001110/0001010/0001010/0001010/0001010/0001110",
+  "colour_answer": "0001110/0001110/0001110/0001110/0001110/0001110",
+  "colour_status": "answered",
+  "colour_survivors": [
+   "enclosed_fill"
+  ],
+  "colours": [
+   0,
+   1
+  ],
+  "demos": 3,
+  "family": "enclosed_fill",
+  "grids": [
+   "0111000/0101000/0101000/0101000/0101000/0101000/0111000",
+   "0111000/0111000/0111000/0111000/0111000/0111000/0111000",
+   "1111110/1000010/1111110/0000000/0000000",
+   "1111110/1111110/1111110/0000000/0000000",
+   "00111/00101/00101/00111/00000",
+   "00111/00111/00111/00111/00000",
+   "0001110/0001010/0001010/0001010/0001010/0001110"
+  ],
+  "induce_tool_text_answer": "0001110/0001110/0001110/0001110/0001110/0001110",
+  "induce_tool_text_ok": true,
+  "induce_tool_text_solver": "colour",
+  "new_route": true,
+  "old_route": false,
+  "pipeline_ok": false,
+  "pipeline_status": "unsolved",
+  "pipeline_tried": 0,
+  "reason": "grids of 4 different shapes",
+  "seed": 3008,
+  "shapes": [
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    7
+   ]
+  ],
+  "tool_answer": "0001110/0001110/0001110/0001110/0001110/0001110",
+  "tool_has_ask": false,
+  "tool_ok": true,
+  "tool_solver": "colour",
+  "tool_status": "answered",
+  "tool_text": "induce (colour): 0001110/0001110/0001110/0001110/0001110/0001110, given by every one of the 1 hypotheses that fit all 3 demonstrations (enclosed_fill), enclosed_fill tested; GLM.ColourInduction.gate_sound makes it the true rule's answer whenever the true rule is in the vocabulary [background 0; every demonstration keeps the colour set, the shape, so 133 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 746 tried]",
+  "truth": "0001110/0001110/0001110/0001110/0001110/0001110"
+ },
+ "named_transcript": {
+  "answer": "0001110/0001110/0001110/0001110/0001110/0001110",
+  "ok": true,
+  "question": null,
+  "question_from_text": null
+ },
+ "out_vocab": {
+  "changes": [
+   {
+    "colours": [
+     0,
+     1
+    ],
+    "demos": 2,
+    "family": "hollow",
+    "new": true,
+    "old": false,
+    "seed": 2009,
+    "shapes": [
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      5
+     ]
+    ]
+   },
+   {
+    "colours": [
+     0,
+     1
+    ],
+    "demos": 2,
+    "family": "hollow",
+    "new": true,
+    "old": false,
+    "seed": 2013,
+    "shapes": [
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7,
+      6
+     ]
+    ]
+   },
+   {
+    "colours": [
+     0,
+     1
+    ],
+    "demos": 2,
+    "family": "hollow",
+    "new": true,
+    "old": false,
+    "seed": 2024,
+    "shapes": [
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      7
+     ]
+    ]
+   },
+   {
+    "colours": [
+     0,
+     1
+    ],
+    "demos": 3,
+    "family": "hollow",
+    "new": true,
+    "old": false,
+    "seed": 3013,
+    "shapes": [
+     [
+      6,
+      7
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      7,
+      6
+     ]
+    ]
+   },
+   {
+    "colours": [
+     0,
+     1
+    ],
+    "demos": 3,
+    "family": "hollow",
+    "new": true,
+    "old": false,
+    "seed": 3021,
+    "shapes": [
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ]
+   },
+   {
+    "colours": [
+     0,
+     1
+    ],
+    "demos": 4,
+    "family": "hollow",
+    "new": true,
+    "old": false,
+    "seed": 4010,
+    "shapes": [
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      6,
+      7
+     ]
+    ]
+   },
+   {
+    "colours": [
+     0,
+     1
+    ],
+    "demos": 4,
+    "family": "hollow",
+    "new": true,
+    "old": false,
+    "seed": 4025,
+    "shapes": [
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      5
+     ]
+    ]
+   }
+  ],
+  "changes_to_binary": [],
+  "changes_to_colour": [
+   [
+    "hollow",
+    2009,
+    2,
+    false,
+    true
+   ],
+   [
+    "hollow",
+    2013,
+    2,
+    false,
+    true
+   ],
+   [
+    "hollow",
+    2024,
+    2,
+    false,
+    true
+   ],
+   [
+    "hollow",
+    3013,
+    3,
+    false,
+    true
+   ],
+   [
+    "hollow",
+    3021,
+    3,
+    false,
+    true
+   ],
+   [
+    "hollow",
+    4010,
+    4,
+    false,
+    true
+   ],
+   [
+    "hollow",
+    4025,
+    4,
+    false,
+    true
+   ]
+  ],
+  "new_binary": 0,
+  "new_colour": 360,
+  "old_binary": 7,
+  "old_colour": 353,
+  "queries": 360
+ },
+ "phase_481": {
+  "arc_right": [
+   "1e0a9b12",
+   "a85d4709",
+   "ae58858e",
+   "b91ae062",
+   "d631b094"
+  ],
+  "arc_wrong": [],
+  "binary_routed_to_colour": 0,
+  "binary_same_router": 200,
+  "binary_same_tool": 200,
+  "fresh": true,
+  "in": {
+   "queries": 1080,
+   "refused": 142,
+   "right": 938,
+   "wrong": 0
+  },
+  "met": 9,
+  "missed": [
+   "C3",
+   "C4",
+   "L"
+  ],
+  "out": {
+   "queries": 360,
+   "refused": 322,
+   "right": 28,
+   "wrong": 10
+  },
+  "taken": 12
+ },
+ "phase_482": {
+  "Q5": false,
+  "Q8": true,
+  "ambiguous": 98,
+  "asks": 130,
+  "fresh": false,
+  "marks_taken": 8,
+  "met": 7,
+  "one_ask_right": 109,
+  "refusals": 122,
+  "right": 109,
+  "still_refused": 13,
+  "stored": true,
+  "taken": "2026-12-23",
+  "unread": 24,
+  "wrong": 0
+ },
+ "phase_483": {
+  "ambiguous": 98,
+  "asks": 121,
+  "fresh": false,
+  "marks_taken": 8,
+  "met": 8,
+  "one_ask_right": 120,
+  "reading_asks": 24,
+  "refusals": 122,
+  "right": 120,
+  "separating_asks": 109,
+  "statuses": {
+   "ambiguous": 98,
+   "answered": 938,
+   "unread": 24,
+   "unsolved": 5,
+   "untested": 15
+  },
+  "still_refused": 2,
+  "stored": true,
+  "taken": "2026-12-23",
+  "unread": 24,
+  "unread_right": 24,
+  "wrong": 0
+ },
+ "phase_484": {
+  "ambiguous": 98,
+  "asks": 123,
+  "fresh": false,
+  "marks_taken": 8,
+  "max_candidates_seen": 23,
+  "met": 8,
+  "one_ask_right": 121,
+  "refusals": 122,
+  "right": 122,
+  "still_refused": 0,
+  "stored": true,
+  "taken": "2026-12-23",
+  "unread": 24,
+  "wrong": 0
+ },
+ "phase_485": {
+  "fixed_ok": true,
+  "fresh": false,
+  "marks_taken": 8,
+  "met": 8,
+  "questions": 123,
+  "read": 12,
+  "replies": 123,
+  "right": 122,
+  "settle": 111,
+  "still_refused": 0,
+  "stored": true,
+  "taken": "2026-12-23",
+  "tasks_questioned": 122,
+  "total_refused": 21,
+  "total_right": 1059,
+  "total_wrong": 0,
+  "wrong": 0
+ },
+ "set": {
+  "demos": [
+   2,
+   3,
+   4
+  ],
+  "in_queries": 1080,
+  "in_vocab": [
+   "flip_h",
+   "gravity_down",
+   "crop",
+   "scale2",
+   "tile2x2",
+   "mirror_h",
+   "complete_h",
+   "flip_v_then_scale2",
+   "colour_map",
+   "recolour_by_size",
+   "enclosed_fill",
+   "half_logic"
+  ],
+  "out_queries": 360,
+  "out_vocab": [
+   "translate_right",
+   "extend_right",
+   "hollow",
+   "count_bar"
+  ],
+  "queries": 30
+ },
+ "taken": "2026-12-23",
+ "tool_fixed": {
+  "checks": {
+   "ambiguous_2001": true,
+   "answered": true,
+   "fallback_2023": true,
+   "residual_2024": true,
+   "unread_2000": true
+  },
+  "rows": {
+   "mirror_h_2001": {
+    "answer": null,
+    "ask": "100/000",
+    "ask_separates": true,
+    "ok": false,
+    "status": "ambiguous",
+    "text": "induce (colour): refused -- the 6 hypotheses that fit every demonstration (mirror_h, crop then mirror_h, mirror_h then flip_h, mirror_h then crop and 2 more) disagree on the query, giving 2 different answers; any answer would be wrong for one of them; another demonstration would decide; to settle it, give the output for 100/000 -- the fitting hypotheses split 3 ways there (no output counts as a reply of its own), and whatever its reply, the query is then decided [background 0; every demonstration keeps the colour set, so 193 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 686 tried]"
+   },
+   "mirror_h_2024": {
+    "answer": null,
+    "ask": "100/000",
+    "ask_separates": true,
+    "ok": false,
+    "status": "ambiguous",
+    "text": "induce (colour): refused -- the 7 hypotheses that fit every demonstration (mirror_h, gravity_right then mirror_h, scale_by_distinct then mirror_h, mirror_h then flip_h and 3 more) disagree on the query, giving 2 different answers; any answer would be wrong for one of them; another demonstration would decide; to settle it, give the output for 100/000 -- the fitting hypotheses split 2 ways there (no output counts as a reply of its own), and its reply leaves at most 6 of the 7 fitting hypotheses [background 0; every demonstration keeps the colour set, so 193 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 686 tried]"
+   },
+   "recolour_by_size_2000": {
+    "answer": null,
+    "ask": "000000/090000/900000/000099/999099/000000",
+    "ask_separates": false,
+    "ok": false,
+    "status": "unread",
+    "text": "induce (colour): refused -- a fitted hypothesis that fits every demonstration needs, for this query, a parameter no demonstration showed (recolour_by_size never read object key (9, '4-7'); recolour_by_rank never read object key (9, 2)) (GLM.ColourInduction.unread_fitted_refuses); a demonstration showing it would decide; to read it, give the output for 000000/090000/900000/000099/999099/000000 -- a fitted hypothesis that fits every demonstration lacks a parameter there that the query needs, and the output reads it [background 0; every demonstration keeps the shape, so 871 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 8 tried]"
+   },
+   "recolour_by_size_2023": {
+    "answer": null,
+    "ask": "990000/000000/000000/000000/000000/000000/000000",
+    "ask_separates": true,
+    "ok": false,
+    "status": "ambiguous",
+    "text": "induce (colour): refused -- the 2 hypotheses that fit every demonstration (recolour_by_size, recolour_by_rank) disagree on the query, giving 2 different answers; any answer would be wrong for one of them; another demonstration would decide; to settle it, give the output for 990000/000000/000000/000000/000000/000000/000000 -- the fitting hypotheses split 2 ways there (no output counts as a reply of its own), and whatever its reply, the query is then decided [background 0; every demonstration keeps the shape, so 871 hypotheses were skipped by the invariant reading (GLM.ColourInduction.count_perm) and 8 tried]"
+   }
+  }
+ }
+}

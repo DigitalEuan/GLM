@@ -16,6 +16,8 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Last altered 23 December 2026 (Phase 486: §9 notes the routing rule in COLOUR_ROUTE_STUDY.md -- `is_colour_task` also counts a task whose grids do not all share one shape, so `enclosed_fill` seed 3008 is answered right through `tool induce`; 200 of 200 binary pipeline-kit queries unchanged; 8 of 9 marks met, N3 missed as declared).*
+
 *Last altered 23 December 2026 (Phase 485: §9 notes the conversation-held ask in COLOUR_CONVERSATION_STUDY.md -- a refused `tool induce` colour turn holds the ask open and a grid reply is read back as a demonstration, all 122 ambiguous or unread in-vocabulary refusals right with 0 wrong in 123 replies, 8 of 8 marks).*
 
 *Last altered 23 December 2026 (Phase 484: §9 notes the two-probe fallback pool in COLOUR_ASK_POOL_STUDY.md -- the last two residual ambiguous refusals answered right, all 122 ambiguous or unread in-vocabulary refusals right after asking, 0 wrong, 0 still refused, 123 asks, 8 of 8 marks; the conversation-held ask stays open).*
@@ -335,7 +337,15 @@ both give 0 wrong inside and outside the families.
   `tool induce` turn holds a colour question open, a grid reply is read back
   as a new demonstration and the task is re-solved, all 122 refusals right
   with 0 wrong in 123 replies (121 in one reply, `mirror_h` seed 2024 in
-  two), the ask pool and tool text unchanged, 8 of 8 marks;
+  two), the ask pool and tool text unchanged, 8 of 8 marks; **Phase 486 fixed
+  the shape-mixed routing boundary**
+  ([`COLOUR_ROUTE_STUDY.md`](COLOUR_ROUTE_STUDY.md)): `is_colour_task` now
+  also counts a task whose grids do not all share one shape (the cause for
+  `enclosed_fill` seed 3008 is shapes 7×7, 5×7, 5×5 and 6×7), so
+  `tool induce` answers it right, 1,080 of 1,080 in-vocabulary queries count
+  as colour tasks, 938 right and 0 wrong through `induce_tool_text`, the 200
+  binary pipeline-kit queries unchanged, 8 of 9 marks (N3 missed as
+  declared);
 * a family set on which the span rule prevents an error the unread rule does
   not (C4 missed at the second take: the span rule cost 83 right answers and
   prevented none);
