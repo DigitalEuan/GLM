@@ -1,0 +1,100 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 23 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'planned: the corrected ask round on the 1,080 in-vocabulary queries read against the
+  122 ambiguous or unread refusals of the Phase 482 baseline, with marks R1–R8 and E1.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/colour_induction.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - evaluation/colour_ask_read.py
+  - tests/test_colour_ask_read.py
+  prose: COLOUR_ASK_READ_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: COLOUR_ASK_READ_STUDY
+junctions: []
+last_altered: 23 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  - R7
+  - R8
+  - E1
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: When the Phase 482 ask loop's reading choice is corrected to ask for a grid that triggers the
+  same unread parameter the query needs, does asking answer more ambiguous or unread colour-induction
+  refusals right with no wrong answer, does every ask either remove a survivor or resolve the query's
+  unread parameter, and do the Phase 482 figures and the holds stay unchanged?
+recomputed_by: '`glm_universal.evaluation.colour_ask_read.colour_ask_read_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-the-code
+  heading: 1. The marks, declared before the code
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-files
+  heading: 3. Files
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-controls-and-refusals
+  heading: 5. Controls and refusals
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Reading the parameter the query needs: a corrected reading ask on colour induction'
+verdict: 'The answer should be yes. Phase 482 stored `_derived/colour_ask_report.json` at 109 right, 0
+  wrong, 13 still refused of 122 refusals, with Q5 missed because the reading rule asked for a grid on
+  which an unread survivor already gives an output instead of a grid that triggers the missing parameter,
+  and because a separating ask that read the unread parameter without shrinking the survivor count was
+  counted as an exception. The round changes only the choice in `ask_choice`: a candidate triggers an
+  unread parameter when the fitted family''s missing labels on that candidate meet the labels the query
+  lacks; candidates are ranked by fully read survivors, then labels hit, then deciding split, then the
+  declared tie order. The ask loop records what it read and resolved, the tool sentence for a reading
+  ask states the missing parameter, and a new report `_derived/colour_ask_read_report.json` of 23 December
+  2026 is expected to read all 24 baseline unread queries answered right with 0 wrong, most refusals recovered
+  in one ask, and every ask shrinking or resolving with 0 exceptions. No held-out claim is made; the 50
+  stored ARC tasks stay seen.'
+wobble_deps: []
