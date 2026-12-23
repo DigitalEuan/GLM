@@ -16,6 +16,10 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Last altered 23 December 2026 (Phase 492 pre-registration: §15 declares the bounded chain ladder in `reasoning/colour_induction.py` -- three- and four-step chains over the 11 cell-permutation operators, deepened only on failure, states merged by their output on every demonstration and the query, a declared bound of 64 states per step, every extension counted -- and the two fresh in-vocabulary families `chain3` and `chain4`, with marks J1–J5 and E1 fixed before any code edit or wider solver run).*
+
+*Pre-registration 23 December 2026 (Phase 492: §15 declares chains of three and four steps under a declared cost bound per step, replacing enumeration by a stepwise ladder that deepens only on failure with merged states and a 64-state bound per step, and adds the in-vocabulary families `chain3` and `chain4`, with marks J1–J5 and E1 fixed before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 491 measured: §14 records the measured figures, marks Z1–Z5 and E1 all met, and the evidence that the 50 stored tasks are seen, not held out; the fresh out-of-vocabulary span-rule family `recolour_by_exact_size` makes C4 met with the span rule preventing 90 wrong answers, and the report holds 11 of 12 marks with only L missed).*
 
 *Last altered 23 December 2026 (Phase 491 pre-registration: §14 adds the fresh out-of-vocabulary family `recolour_by_exact_size`, a span-rule family whose demonstrations four fitted families fit but whose leave-one-out test fails, so the shipped gate refuses and the solver without the span rule answers wrong; marks Z1–Z5 and E1 fixed before any code edit or wider solver run).*
@@ -927,6 +931,109 @@ Phase 487 report stays the record of 1,080 queries. The stored Phase 486
 `colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in
 `test_colour_route.py` and `test_colour_conversation_full.py` are restated,
 dated. No held check ran.
+
+## 15. Rule induction: chains of three and four steps under a declared cost bound (Phase 492)
+
+*Added 23 December 2026 (Phase 492). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9; §9 above). No fresh held-out ARC set is in the tree. The 50
+stored tasks, `source_material/done/arc_agi_17/data/training` (byte-identical
+to the supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases
+312, 480, 481, 488, 489, 490 and 491. So every figure here is a **development
+measurement on seen tasks**, not a held-out result, and no held-out claim is
+made. This round answers §9's third bullet ("chains of three or more steps
+under a declared cost bound per step (D13) rather than enumeration"): the
+vocabulary holds single operators and two-step compositions only, and no
+family needs three or more steps.
+
+**What is changed.** In `reasoning/colour_induction.py` and
+`reasoning/colour_induction_study.py`, and nothing else:
+
+1. a **bounded chain ladder** joins the vocabulary of
+   `reasoning/colour_induction.py`:
+   * the declared constants are `CHAIN_MIN_STEPS = 3`, `CHAIN_MAX_STEPS = 4`
+     and `CHAIN_STEP_BOUND = 64`; `chain_steps()` returns the 11 costed
+     steps, the non-identity cell-permutation operators (the seven
+     non-identity symmetries plus the four gravities), each step costing one
+     application on every demonstration input and the query;
+   * the ladder is tried only when the lower tiers (single operators,
+     two-step chains, fitted families) leave the task with no survivor, so
+     the lower refusal is always `unsolved` and stays on record in the
+     reading's `chain` figures;
+   * it deepens one step at a time from depth 1 to `CHAIN_MAX_STEPS`; a
+     partial chain is merged with another when both have the same output on
+     every demonstration input and on the query (an exact merge: no future
+     extension can tell them apart); a chain of depth 3 or 4 that reproduces
+     every demonstration output is a survivor, tested by its fit;
+   * the frontier after any step is bounded by `CHAIN_STEP_BOUND = 64`
+     distinct states, so a step costs at most 64 x 11 = 704 operator
+     applications; if a step raises the frontier above the bound the tier
+     stops and discards its readings, so the task stays `unsolved` and a
+     truncated search never answers;
+   * every operator extension tried at every step is counted and reported in
+     the reading's `chain` figures, with the number of distinct states kept
+     per step;
+   * the invariant reading skips the whole chain tier when a demonstration
+     changes the colour counts or the shape or shows a new colour (no
+     cell-permutation chain can fit), counting the skipped tier as one
+     hypothesis in `skipped_by_invariant`, as a fitted family counts one;
+2. two fresh in-vocabulary families join `IN_VOCAB` in
+   `reasoning/colour_induction_study.py`: `chain3` and `chain4`, thirty
+   queries each at two, three and four demonstrations, drawn by the same
+   integer recurrence. Both sample dense 4x4, 4x5, 5x4 or 5x5 grids with
+   about half the cells coloured (colours 1-5 on background 0). The true rule
+   of `chain3` is `gravity_left`, then `gravity_down`, then `flip_h`; the
+   true rule of `chain4` is those three steps then `transpose`. Every step
+   keeps the shape and the colour counts. `IN_VOCAB` becomes 15 families
+   (1,350 queries) and `OUT_VOCAB` stays 5 families (450 queries).
+
+On both fresh families no single operator, no two-step chain and no fitted
+family fits the demonstrations, so every query reaches the chain tier; the
+tier's cost is bounded per step and its answer is checked against truth like
+every other family.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **J1** | the bounded chain ladder in `reasoning/colour_induction.py`: its constants and step vocabulary, its exact merge, its per-step bound, its counted cost and its deepening only on failure | `CHAIN_MIN_STEPS = 3`, `CHAIN_MAX_STEPS = 4`, `CHAIN_STEP_BOUND = 64`; `chain_steps()` holds the 11 non-identity cell-permutation operators; a direct three-step control is answered right by the tier with its chain survivor, a direct four-step control is answered right, a lower-tier-survivor control runs no chain tier, and a truncation control with a bound of 1 state refuses without a chain survivor; the focused tests hold |
+| **J2** | the fresh families in `reasoning/colour_induction_study.py` | `chain3` and `chain4` are in `IN_VOCAB` and not in `OUT_VOCAB`; `IN_VOCAB` holds 15 families (1,350 queries) and `OUT_VOCAB` holds 5 families (450 queries); both generators are exact and deterministic; every demonstration and query keeps the shape and the colour counts; the direct rules of `chain3` (three steps) and `chain4` (four steps) hold |
+| **J3** | the 90 queries of `chain3` and the 90 queries of `chain4` under the shipped solver | every one of the 180 queries is `unsolved` before the round and answered right by the chain tier: 90 right, 0 wrong, 0 refused each; no measured task exceeds the bound of 64 distinct states after a step; the chain extensions tried are counted |
+| **J4** | no regression in the stored sets, the ARC solver, the binary tasks, the tool and the report marks | in vocabulary 1,350 queries: 1,183 right, 0 wrong, 167 refused; at three demonstrations 414 of 420 (98.57 %), so C1 and C2 stay true; outside the vocabulary 450 queries: 0 right, 0 wrong, 450 refused, so C3 stays true; the 50 stored ARC tasks stay 8 right, 0 wrong, 42 refused with the same 8 right tasks; binary 200 of 200 through the router and 200 through `tool induce`; `tool induce` gives `430/050` by the colour solver and `tool arc 1e0a9b12` is right; the invariant reading changes no verdict or answer over 1,800 queries; the span rule prevents 90 wrong answers at a cost of 15 (C4 stays met); statuses are answered 1,183, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; the report holds 11 of 12 marks with only L missed; the live ask loop stays 137 right, 0 wrong, 151 asks and the live Phase 487 conversation over 1,350 queries reads 1,320 right, 0 wrong, 30 refused | those figures match |
+| **J5** | the stored report `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh; §15 records its figures and marks; the Phase 178 record in §3 and the Phase 481 and 488-491 records in §10-§14 stay as written; vocabulary counts, tests and docs carry dated notes; the ARC G6 tally stays 8 right, 0 wrong, 42 refused and needs no restatement; `colour_conversation.py`'s `EXPECTED_PHASE_481` and the Phase 481 pins in `test_colour_route.py` and `test_colour_conversation_full.py` are restated to the retaken report | report fresh, figures match, records dated |
+| **E1** | exactness and the holds | exact integers, tuples and strings only; 0 float sites and 0 certain float divisions in changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1-G3 unchanged; no held check run; no Lean claim |
+
+**Expected, if the changes fit as the first probes showed.** The probes ran
+in memory before this declaration and are disclosed here: over the stored
+1,620 synthetic queries the ladder ran on the 364 `unsolved` queries, tried
+236,940 operator extensions, merged states to a frontier of at most 64
+distinct states after a step, changed no verdict and gave no new answer; over
+the 50 stored ARC tasks it tried 43,296 extensions with no change; on the
+fresh families all 90 queries of `chain3` and all 90 of `chain4` were
+`unsolved` before the tier and every one is answered right by the tier
+(trying 111,870 extensions per family), so over the stored synthetic set the
+ladder tries 460,680 extensions. The expected figures are therefore: in
+vocabulary 1,350 queries 1,183 right, 0 wrong, 167 refused, with 414 of 420 at
+three demonstrations; outside the vocabulary 0 right, 0 wrong, 450 refused;
+the 50 stored ARC tasks 8 right, 0 wrong, 42 refused; binary 200 of 200 both;
+statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved 364,
+undefined 0; the invariant reading skips more hypotheses than the 627,650 of
+Phase 491 over 1,620 queries and changes no verdict or answer over 1,800
+queries; the span rule prevents 90 and costs 15; the first take gives 2 wrong;
+the eager control gives 19 wrong inside and 91 outside; the live ask loop
+stays 137 right, 0 wrong, 151 asks; the live Phase 487 conversation gives
+1,320 right, 0 wrong, 30 refused; and the report holds 11 of 12 marks (only L
+missed).
+
+**What this does not do.** It makes no held-out claim; it does not widen the
+chain step vocabulary beyond the 11 cell-permutation operators; it does not
+raise the ladder above four steps; it does not change any operator, fitted
+family or existing family generator; it does not retake the stored Phase 486
+`colour_route` or Phase 487 `colour_conversation_full` reports; it does not
+change `is_colour_task`, the ask choice, the conversation, the binary
+pipeline kit or `source_material/`.
 
 ## In one paragraph
 

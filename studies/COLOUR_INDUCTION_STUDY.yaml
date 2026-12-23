@@ -28,6 +28,7 @@ faculty: unknown
 file_refs:
   code:
   - evaluation/colour_conversation.py
+  - evaluation/colour_conversation_full.py
   - evaluation/colour_route.py
   - reasoning/colour_induction.py
   - reasoning/colour_induction_study.py
@@ -160,6 +161,8 @@ sections:
   heading: '13. Rule induction: move `count_bar` in and add a fresh out-of-vocabulary family (Phase 490)'
 - anchor: 14-rule-induction-a-span-rule-family-outside-the-vocabulary-phase-491
   heading: '14. Rule induction: a span-rule family outside the vocabulary (Phase 491)'
+- anchor: 15-rule-induction-chains-of-three-and-four-steps-under-a-declared-cost-bound-phase-492
+  heading: '15. Rule induction: chains of three and four steps under a declared cost bound (Phase 492)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed
