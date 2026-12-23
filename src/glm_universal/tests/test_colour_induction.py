@@ -3,6 +3,12 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 497: one test added for what the 7
+ still-refused candidate-unread synthetic queries need (`COLOUR_INDUCTION_STUDY.md`
+ §20) -- the live 6-ask, shipped-ask and 5-separating-ask continuations, and
+ the stored `local_rule_ask_needs` block: 7 of 7 right, 0 wrong, 0 refused,
+ 41 asks).*
+
 *Last altered 23 December 2026 (Phase 496: one test added for the
  local-neighbourhood ask of `COLOUR_INDUCTION_STUDY.md` §19 -- the probe
  pool and choice, the 5x5 shadow control answered right in 2 asks with 0
@@ -740,6 +746,91 @@ def test_local_rule_ask_reads_unread_neighbourhoods_and_respects_the_holds():
     assert report["arc"]["right"] == [
         "00dbd492", "1e0a9b12", "45737921", "5521c0d9", "7953d61e",
         "a85d4709", "ae58858e", "b91ae062", "d43fd935", "d631b094"]
+    assert report["arc"]["wrong"] == [] and report["arc"]["refused"] == 40
+    assert report["met"] == 11 and report["taken"] == 12
+    assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
+
+
+def test_local_rule_ask_needs_works_out_the_seven_refused_queries():
+    assert "local_rule_ask_needs" in cis.__all__
+    assert ci.CANDIDATE_FITTED not in ci.FITTED
+    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.chain_steps()) == 11
+    fams = ci.FITTED + (ci.CANDIDATE_FITTED,)
+    # complete_h 2/3: unread at 3 asks, right at 6 asks by local probes alone
+    pairs, (qx, qy), rule = cis.task_with_rule("complete_h", 2003, 2)
+    at3 = ci.local_rule_ask_loop(pairs, qx, rule, max_asks=3)
+    assert at3["status"] == "unread"
+    at6 = ci.local_rule_ask_loop(pairs, qx, rule, max_asks=6)
+    assert at6["status"] == "answered" and at6["answer"] == qy
+    assert len(at6["asks"]) == 6
+    # recolour_by_size 2/14: one local probe refutes the candidate, then the
+    # shipped ask answers right in one more ask
+    pairs, (qx, qy), rule = cis.task_with_rule("recolour_by_size", 2014, 2)
+    local = ci.local_rule_ask_loop(pairs, qx, rule, max_asks=12)
+    assert local["status"] == "unread" and len(local["asks"]) == 1
+    assert local["survivors"] == ["recolour_by_size"]
+    demos = cis._demos_after_asks(pairs, local["asks"])
+    shipped = ci.ask_loop(demos, qx, rule, max_asks=3)
+    assert shipped["status"] == "answered" and shipped["answer"] == qy
+    assert len(shipped["asks"]) == 1
+    # enclosed_fill 2/4 and 3/27: ambiguous after 4 and 2 local asks, then
+    # five separating asks from the declared pools with the combined survivors
+    for seed, d, want_local in ((2004, 2, 4), (3027, 3, 2)):
+        pairs, (qx, qy), rule = cis.task_with_rule("enclosed_fill", seed, d)
+        local = ci.local_rule_ask_loop(pairs, qx, rule, max_asks=12)
+        assert local["status"] == "ambiguous"
+        assert len(local["asks"]) == want_local
+        demos = cis._demos_after_asks(pairs, local["asks"])
+        sep = cis._separating_asks(demos, qx, rule, 5)
+        assert sep["verdict"]["status"] == "answered"
+        assert sep["verdict"]["answer"] == qy
+        assert len(sep["asks"]) == 5
+    # the stored report records what the 7 need and the shipped block of §19
+    # is unchanged
+    report = cis.current()
+    assert report is not None
+    needs = report["local_rule_ask_needs"]
+    assert needs["family"] == "local_rule_3x3" and needs["shipped"] is False
+    assert needs["max_local_asks"] == 12
+    assert needs["max_shipped_asks"] == 3
+    assert needs["max_separating_asks"] == 8
+    assert needs["queries"] == 7 and needs["right"] == 7
+    assert needs["wrong"] == 0 and needs["refused"] == 0
+    assert needs["asks"] == 41 and needs["local_asks"] == 25
+    assert needs["shipped_asks"] == 1 and needs["separating_asks"] == 15
+    assert needs["more_local"] == 3 and needs["shipped_after_local"] == 1
+    assert needs["separating_after_local"] == 3
+
+    def row(family, d, q, seed, at3, need, la, sa, pa, surv):
+        return {"family": family, "demos": d, "query": q, "seed": seed,
+                "status_at_3": at3, "need": need, "local_asks": la,
+                "shipped_asks": sa, "separating_asks": pa,
+                "status": "answered", "grade": "right", "survivors": surv}
+
+    assert needs["list"] == [
+        row("complete_h", 2, 3, 2003, "unread", "more_local", 6, 0, 0,
+            ["complete_h", "complete_h then complete_h"]),
+        row("complete_h", 4, 2, 4002, "unread", "more_local", 4, 0, 0,
+            ["complete_h", "complete_h then complete_h"]),
+        row("recolour_by_size", 2, 14, 2014, "unread",
+            "shipped_after_local", 1, 1, 0, ["recolour_by_size"]),
+        row("enclosed_fill", 2, 4, 2004, "unread",
+            "separating_after_local", 4, 0, 5,
+            ["enclosed_fill", "enclosed_fill_by_size"]),
+        row("enclosed_fill", 2, 17, 2017, "unread", "more_local", 4, 0, 0,
+            ["enclosed_fill", "enclosed_fill_by_size", "local_rule_3x3"]),
+        row("enclosed_fill", 2, 21, 2021, "unread",
+            "separating_after_local", 4, 0, 5,
+            ["enclosed_fill", "enclosed_fill_by_size"]),
+        row("enclosed_fill", 3, 27, 3027, "ambiguous",
+            "separating_after_local", 2, 0, 5,
+            ["enclosed_fill", "enclosed_fill_by_size"]),
+    ]
+    ask = report["local_rule_ask"]
+    assert ask["queries"] == 1800 and ask["unread"] == 32
+    assert ask["right"] == 25 and ask["wrong"] == 0
+    assert ask["refused"] == 7 and ask["asks"] == 54
     assert report["arc"]["wrong"] == [] and report["arc"]["refused"] == 40
     assert report["met"] == 11 and report["taken"] == 12
     assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]

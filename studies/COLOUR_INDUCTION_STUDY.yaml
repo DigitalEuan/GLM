@@ -39,8 +39,12 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   167 refused of 1,350 in vocabulary; 0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200;
   11 of 12 marks (only L missed); the local-neighbourhood ask answers 25 of 32 candidate-unread synthetic
   queries right, 0 wrong, 7 still refused, in 54 asks at 3 asks; 5 of 6 marks met as written (H2 missed
-  on its no-output clause). Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside
-  the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
+  on its no-output clause). Phase 497 development measurement (seen tasks): 10 of 50 right, 0 wrong, 40
+  refused; 1,183 right, 0 wrong, 167 refused of 1,350 in vocabulary; 0 right, 0 wrong, 450 refused of
+  450 outside; binary 200 of 200; report 11 of 12 marks (only L missed); all 7 still-refused candidate-unread
+  synthetic queries are answered right, 0 wrong, in 41 asks by the declared continuation (3 need more
+  local probes, 1 the shipped ask, 3 separating asks); 6 of 6 marks met. Part B 8 of 8 marks at the second
+  take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
 directives:
 - D13
 evidence: []
@@ -259,5 +263,11 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   the ask loop answers 25 right, 0 wrong and 7 still refused in 54 asks; on `396d80d7` the declared probe
   pool holds 16 grids and the first shows the first missing key at its centre; the stored tally stays
   10 right, 0 wrong, 40 refused, the candidate stays not shipped, and 5 of 6 marks are met as written
-  (H2 missed on its no-output clause, recorded in §19).'
+  (H2 missed on its no-output clause, recorded in §19). A Phase 497 development measurement on the same
+  seen 50 stored ARC tasks (no held-out claim) works out what the 7 still-refused candidate-unread synthetic
+  queries of Phase 496 need, using only the declared machinery: 3 are answered right by more local probes
+  alone (6, 4 and 4 asks), 1 needs 1 local ask that refutes the candidate and then 1 shipped ask, and
+  3 need 4, 4 and 2 local asks and then 5 separating asks from the declared pools each; all 7 are answered
+  right, 0 wrong, in 41 asks, the candidate stays not shipped and the shipped tallies stay as Phase 496,
+  with all 6 marks met.'
 wobble_deps: []

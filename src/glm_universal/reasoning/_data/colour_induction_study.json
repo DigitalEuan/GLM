@@ -103,6 +103,145 @@
   "unread": 32,
   "wrong": 0
  },
+ "local_rule_ask_needs": {
+  "asks": 41,
+  "family": "local_rule_3x3",
+  "list": [
+   {
+    "demos": 2,
+    "family": "complete_h",
+    "grade": "right",
+    "local_asks": 6,
+    "need": "more_local",
+    "query": 3,
+    "seed": 2003,
+    "separating_asks": 0,
+    "shipped_asks": 0,
+    "status": "answered",
+    "status_at_3": "unread",
+    "survivors": [
+     "complete_h",
+     "complete_h then complete_h"
+    ]
+   },
+   {
+    "demos": 4,
+    "family": "complete_h",
+    "grade": "right",
+    "local_asks": 4,
+    "need": "more_local",
+    "query": 2,
+    "seed": 4002,
+    "separating_asks": 0,
+    "shipped_asks": 0,
+    "status": "answered",
+    "status_at_3": "unread",
+    "survivors": [
+     "complete_h",
+     "complete_h then complete_h"
+    ]
+   },
+   {
+    "demos": 2,
+    "family": "recolour_by_size",
+    "grade": "right",
+    "local_asks": 1,
+    "need": "shipped_after_local",
+    "query": 14,
+    "seed": 2014,
+    "separating_asks": 0,
+    "shipped_asks": 1,
+    "status": "answered",
+    "status_at_3": "unread",
+    "survivors": [
+     "recolour_by_size"
+    ]
+   },
+   {
+    "demos": 2,
+    "family": "enclosed_fill",
+    "grade": "right",
+    "local_asks": 4,
+    "need": "separating_after_local",
+    "query": 4,
+    "seed": 2004,
+    "separating_asks": 5,
+    "shipped_asks": 0,
+    "status": "answered",
+    "status_at_3": "unread",
+    "survivors": [
+     "enclosed_fill",
+     "enclosed_fill_by_size"
+    ]
+   },
+   {
+    "demos": 2,
+    "family": "enclosed_fill",
+    "grade": "right",
+    "local_asks": 4,
+    "need": "more_local",
+    "query": 17,
+    "seed": 2017,
+    "separating_asks": 0,
+    "shipped_asks": 0,
+    "status": "answered",
+    "status_at_3": "unread",
+    "survivors": [
+     "enclosed_fill",
+     "enclosed_fill_by_size",
+     "local_rule_3x3"
+    ]
+   },
+   {
+    "demos": 2,
+    "family": "enclosed_fill",
+    "grade": "right",
+    "local_asks": 4,
+    "need": "separating_after_local",
+    "query": 21,
+    "seed": 2021,
+    "separating_asks": 5,
+    "shipped_asks": 0,
+    "status": "answered",
+    "status_at_3": "unread",
+    "survivors": [
+     "enclosed_fill",
+     "enclosed_fill_by_size"
+    ]
+   },
+   {
+    "demos": 3,
+    "family": "enclosed_fill",
+    "grade": "right",
+    "local_asks": 2,
+    "need": "separating_after_local",
+    "query": 27,
+    "seed": 3027,
+    "separating_asks": 5,
+    "shipped_asks": 0,
+    "status": "answered",
+    "status_at_3": "ambiguous",
+    "survivors": [
+     "enclosed_fill",
+     "enclosed_fill_by_size"
+    ]
+   }
+  ],
+  "local_asks": 25,
+  "max_local_asks": 12,
+  "max_separating_asks": 8,
+  "max_shipped_asks": 3,
+  "more_local": 3,
+  "queries": 7,
+  "refused": 0,
+  "right": 7,
+  "separating_after_local": 3,
+  "separating_asks": 15,
+  "shipped": false,
+  "shipped_after_local": 1,
+  "shipped_asks": 1,
+  "wrong": 0
+ },
  "local_rule_candidate": {
   "arc": {
    "details": {
@@ -258,7 +397,7 @@
   "recolour_by_exact_size"
  ],
  "queries": 30,
- "source_digest": "26007e360bf3040adda1bda614b87629abf1669055f3f71f169501ead4459a49",
+ "source_digest": "508187a0f02c7968f2a94de544ead6fd1af1d1983df826ed589a6ec91e5fa6f7",
  "synthetic": {
   "by_demos": {
    "2": {
