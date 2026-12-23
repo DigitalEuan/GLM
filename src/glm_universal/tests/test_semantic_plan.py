@@ -158,7 +158,7 @@ class TestPlansOverTheSession:
         assert unlike.ok and unlike.expected["holds"] == "False"
 
     def test_no_plan_is_the_grammar_exactly(self, session):
-        text = "why is the sky blue?"
+        text = "what is the capital of france?"
         assert SP.candidate_plans(text, SP.Grounder(session)) == ()
         bare, planned = session.ask(text), SP.ask_planned(session, text)
         assert (bare.ok, bare.answer) == (planned.ok, planned.answer)

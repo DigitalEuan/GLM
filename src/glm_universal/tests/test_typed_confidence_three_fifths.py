@@ -3,6 +3,10 @@ distances 0..3 as GLM-BAT (Phase 403).
 
 *Created 20 December 2026.*
 
+*Last altered 23 December 2026 (Phase 480: the six controls outside the
+slice move from bit-flip rate 1/6 to rate 1/7, because rate 1/6 is now said
+as GLM-BAT in `CARRIED_READ_STUDY.md` §7.48).*
+
 These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.47:
 
 * the six declared questions are said as one certificate step, admitted
@@ -11,7 +15,7 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.47:
 * a lie at the last step of each said plan is refused at its step;
 * no answer moves with the gate on and off;
 * the substrate facts outside the slice (confidence at distances 0..2 and
-  the probability outcomes at rate 1/6) return no chain;
+  the probability outcomes at rate 1/7) return no chain;
 * two said facts in one program walk the Golay census once;
 * every said program fits the stage budget.
 """
@@ -46,17 +50,17 @@ QUESTIONS = (
 )
 UNSAID = (
     "how confident is a golay decoding at distance 0 at a bit-flip rate "
-    "of 1/6",
+    "of 1/7",
     "how confident is a golay decoding at distance 1 at a bit-flip rate "
-    "of 1/6",
+    "of 1/7",
     "how confident is a golay decoding at distance 2 at a bit-flip rate "
-    "of 1/6",
+    "of 1/7",
     "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 1/6",
+    "bit-flip rate of 1/7",
     "what is the probability that the golay decoder is wrong at a "
-    "bit-flip rate of 1/6",
+    "bit-flip rate of 1/7",
     "what is the probability that the golay decoder refuses at a "
-    "bit-flip rate of 1/6",
+    "bit-flip rate of 1/7",
 )
 
 

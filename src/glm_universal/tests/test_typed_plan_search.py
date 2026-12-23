@@ -2,6 +2,10 @@
 
 *Created 20 December 2026.*
 
+*Last altered 23 December 2026 (Phase 480: the sky question now carries the
+`source-refusal` plan and is named as a refusal, so the fallthrough control is
+`how tall is mount everest?`).*
+
 *Last altered 22 December 2026 (Phase 458, STALE_PLAN_SEARCH_STUDY): the
 `STILL` list named the substrate probability question at rate 1/5, which
 is now said as one admitted certificate step; `STILL` keeps only
@@ -48,7 +52,7 @@ QUESTIONS = (
     ("describe speed_of_light", "answered", "describe=speed_of_light"),
 )
 UNSAID = (
-    "why is the sky blue?",
+    "how tall is mount everest?",
     "what does velocity mean?",
 )
 STILL = (

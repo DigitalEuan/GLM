@@ -2,6 +2,10 @@
 
 *Created 18 December 2026.*
 
+*Last altered 23 December 2026 (Phase 480: the substrate control outside the
+slice moves from bit-flip rate 1/6 to rate 1/7, because rate 1/6 is now said
+in `CARRIED_READ_STUDY.md` §7.48).*
+
 *Last altered 22 December 2026 (Phase 458, STALE_PLAN_SEARCH_STUDY): the
 stale expectation that `factorise 1000000007` and the covering-radius
 substrate question return no chain is set right.  The factorise chain bound
@@ -227,8 +231,8 @@ def test_the_plan_kinds_not_yet_said_return_no_chain(session):
     for text, kind, value in (
             ("factorise 2199023255552", "factorise", "2^41"),
             ("what is the probability that the golay decoder is right at a "
-             "bit-flip rate of 1/6", "substrate",
-             "1968860626220703125/4738381338321616896")):
+             "bit-flip rate of 1/7", "substrate",
+             "14917126435456942080/27368747340080916343")):
         p = SP.plan_question(session, text)
         assert p.verdict == "answered", text
         assert p.chosen.plan.compute == kind, text

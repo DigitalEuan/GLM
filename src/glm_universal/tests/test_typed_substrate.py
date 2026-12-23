@@ -2,6 +2,11 @@
 
 *Created 18 December 2026.*
 
+*Last altered 23 December 2026 (Phase 480: the three controls outside the
+slice are the stated questions at bit-flip rate 1/7; covering radius, xor
+closure and probability at 1/10 are now said in
+`CARRIED_READ_STUDY.md` §7.48).*
+
 These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.8:
 
 * the ten declared substrate questions are said as one certificate step,
@@ -37,10 +42,12 @@ QUESTIONS = (
     ("what is the kissing number of the leech lattice", "196560"),
 )
 UNSAID = (
-    "what is the covering radius of the golay code",
-    "is the xor of two golay codewords a codeword",
     "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 1/10",
+    "bit-flip rate of 1/7",
+    "what is the probability that the golay decoder is wrong at a "
+    "bit-flip rate of 1/7",
+    "what is the probability that the golay decoder refuses at a "
+    "bit-flip rate of 1/7",
 )
 
 

@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 23 December 2026 (Phase 480: §7.48 measured -- the rate-1/6 `probability` (right, wrong and refused) and `confidence` (distances 0..3) substrate facts are said as GLM-BAT in seven declared questions, admitted with one certificate step computed at step 1 and no carried step, values 1968860626220703125/4738381338321616896, 135058510117950419/526486815369068544, 379393095956875/1156831381426176, 59604644775390625/59721088187109376, 2384185791015625/2426206139109376, 95367431640625/109509593829376 and 3814697265625/8213064011776, programs 176,468, 176,423, 176,423, 151,719, 168,085, 176,287 and 180,324 machine steps, largest 180,324 and all seven sum to 1,205,729, a lie at the last step refused at step 1, the gate on and off leaving all seven answers unchanged, six controls at rate 1/7 returning no chain, and probability right and wrong at rate 1/6 in one program walking the census once at 176,834 steps; the `source-refusal` frame refuses the five declared sky wordings as a named refusal naming the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) and the content words, names the cause word "no register", leaves two grounded why controls unread by the frame and the gold answer at 79, and keeps the reach probe at 33 of 34 correct, 0 wrong and 1 refused canonical and paraphrased, 34 of 34 stable, the refusal read by the typed planner under plan `source-refusal` with empty faculty on both sides (by reader canonical typed planner 23 correct, 0 wrong, 1 refused, nl composition 3, frames 7, grammar key gone; by frame `source-refusal` 1; plans named 24 canonical, 25 paraphrased), while the grammar-alone probe stays at 2 of 34 correct, 1 wrong, 31 refused canonical and 2 correct, 0 wrong, 32 refused paraphrased (31 stable); 5 focused tests of `test_typed_rate_sixth.py` pass in 194.65 s, the other seven test files pass 80 tests and 17 subtests; the typed-plans cache is refreshed (digest e53e2bf8b826031fb09c9b6ba6668805fd83d04c1904f56dc3637acf1dbc2510); changed modules 0 float sites and 0 float divisions; no held check, stored study retake or Lean verification is claimed).*
+
 *Last altered 23 December 2026 (Phase 480 pre-registration: §7.48 declares two bounded additions on the machine-reading row -- the `probability` (right, wrong and refused) and `confidence` (distances 0..3) substrate facts at bit-flip rate 1/6 said as GLM-BAT chains, with seven declared questions and the marks T1-T4, C1, C2 and P1; and a typed planner frame `source-refusal` that refuses the reach's why-shaped sky questions with a source-grounded message naming the four declared source tables and their 184 rows, with five declared wordings and the marks R1-R3; E1 and the holds stay declared before any code edit, and no new GLM-BAT program or frame was written before this declaration).*
 
 *Last altered 20 December 2026 (Phase 403: the `confidence` substrate fact at rate 3/5 for distances 0..3 is said as GLM-BAT in §7.47 -- 6 declared questions admitted with one certificate step computed at step 1 and no carried step, values 16777216/14580343795681, 4194304/2426890031449, 1048576/404276596321 and 262144/67369460509, programs 151,693, 168,094, 176,306, 180,363, 151,693 and 168,094 machine steps, largest 180,363 and all six sum to 996,243, a lie at the last step refused at step 1, the gate on and off leaves all six answers unchanged, the six controls (confidence at distances 0..2 rate 1/6 and probability right/wrong/refused rate 1/6) return no chain, and distances 0 and 1 at rate 3/5 in one program walk the census once at 188,784 steps; 5 focused tests pass in 114.37 s; the named rate list is complete, with other rates such as 1/6 and the prime above 10^9 unsaid; no held check, stored retake or Lean verification is claimed).*
@@ -5282,7 +5284,11 @@ reads 33 of 34 correct, 0 wrong, 1 refused (`nl-unknown`); by reader
 frames 7, grammar 0 correct, 0 wrong, 1 refused; paraphrased: typed planner
 24 correct, 0 wrong, 0 refused, nl composition 2, frames 7; plans named are 23
 canonical and 24 paraphrased. The grammar-alone probe reads 2 of 34 correct,
-0 wrong, 31 refused.
+1 wrong and 31 refused canonical, and 2 correct, 0 wrong and 32 refused
+paraphrased, with 31 stable (*correction recorded with the measurement: the
+pre-registration wrote "0 wrong, 31 refused" for both sides by a slip; the
+frame lives in the typed planner only and the grammar-alone probe is
+unchanged*).
 
 **Part A rule.** At `p = 1/6` the complement is `q = 5/6` and the common
 denominator is `6^24`: a word of weight `w` weighs `5^(24-w)`.
@@ -5354,12 +5360,71 @@ is `what is the atomic number of gold?` (value `79`).
 | **C2** | two said facts walk the census once | probability right and wrong at rate 1/6 in one two-step program compute both steps, carry nothing, call the census once and are admitted |
 | **P1** | the program budget holds | every declared program is at most 200,000 machine steps and each count is recorded |
 | **R1** | the reach refusal is source-grounded | the five declared why wordings each return `ok False`, `answer` and `error` beginning `no register source explains the question`, `named_refusal True`, `verdict refused`, plan frame `source-refusal`, and a message naming the 4 declared source tables, 184 rows, the four table names and each content word |
-| **R2** | the frame moves no grounded answer | the two grounded why controls get no `source-refusal` plan; the answered control reads `79`; the reach probe reads 33 of 34 correct, 0 wrong, 1 refused canonical and paraphrased with 34 of 34 paraphrase stable; `nl-unknown` is read by the typed planner with plan `source-refusal` and faculty `""` on both sides; by reader canonical typed planner 23 correct, 0 wrong, 1 refused and the grammar key is gone; by frame `source-refusal` 1; plans named 24 canonical and 25 paraphrased; the grammar-alone probe reads 2 of 34, 0 wrong, 31 refused |
+| **R2** | the frame moves no grounded answer | the two grounded why controls get no `source-refusal` plan; the answered control reads `79`; the reach probe reads 33 of 34 correct, 0 wrong, 1 refused canonical and paraphrased with 34 of 34 paraphrase stable; `nl-unknown` is read by the typed planner with plan `source-refusal` and faculty `""` on both sides; by reader canonical typed planner 23 correct, 0 wrong, 1 refused and the grammar key is gone; by frame `source-refusal` 1; plans named 24 canonical and 25 paraphrased; the grammar-alone probe reads 2 of 34, 1 wrong, 31 refused canonical (2 correct, 0 wrong, 32 refused paraphrased, 31 stable) |
 | **R3** | the refusal names a declared cause | the refusal text contains `no register`, a word of `CAUSE_WORDS["no-register"]`, so the held-out `p-nl-unknown-*` cause stays matched |
 | **E1** | exactness, records and holds | changed modules have 0 float sites and 0 float divisions; the focused tests pass; the manifest is synced and checks; `brief --check`, `dates`, `intake check` and `git diff --check` pass; no held check ran; no label, calibration gate G1-G3 or iron catch test (`55.84` against `55.845`, D-021) changed; `source_material/` bytes unchanged; no Lean verification is claimed |
 
 No new GLM-BAT program was written or run before this declaration. No held
 check is released or run: no corpus check, cache census, pinned take or
 sign-off gate.
+
+**What the run showed.** Marks T1-T4, C1, C2, R1-R3, P1 and E1 are met.
+All seven declared rate-1/6 questions are admitted with one certificate step
+computed at step 1 and no carried step; the values are the three probability
+fractions `1968860626220703125/4738381338321616896`,
+`135058510117950419/526486815369068544` and
+`379393095956875/1156831381426176`, and the four confidence fractions
+`59604644775390625/59721088187109376`, `2384185791015625/2426206139109376`,
+`95367431640625/109509593829376` and `3814697265625/8213064011776`. The
+programs cost 176,468, 176,423, 176,423, 151,719, 168,085, 176,287 and
+180,324 machine steps; the largest is 180,324 and all seven sum to 1,205,729.
+A lie at the last step is refused at step 1 in all seven. With the gate on
+and off the seven answers are identical. The six controls at rate 1/7
+(probability right, wrong and refused, and confidence at distances 0, 1 and
+2) return no chain. Probability right and wrong at rate 1/6 in one program
+compute both steps, carry nothing, call the census once and are admitted at
+176,834 machine steps.
+
+The source-grounded refusal holds for all five declared why wordings: each
+returns `ok False`, `answer` and `error` beginning `refused: no register
+source explains the question`, `named_refusal True`, `verdict refused`, plan
+frame `source-refusal` with empty faculty, and the message names the 4
+declared source tables (184 rows: element, molecule, fixed_point,
+substance_point) and the question's content words. The two grounded why
+controls get no `source-refusal` plan and `what is the atomic number of gold?`
+still reads `79`. The refusal text contains `no register`, a word of
+`CAUSE_WORDS["no-register"]`. The reach probe reads 33 of 34 correct, 0 wrong
+and 1 refused canonical and paraphrased, with 34 of 34 stable; `nl-unknown`
+is read by the typed planner with plan `source-refusal` and empty faculty on
+both sides; by reader canonical is typed planner 23 correct, 0 wrong and 1
+refused, nl composition 3 and frames 7, and the grammar key is gone; by frame
+`source-refusal` is 1 on both sides; plans named are 24 canonical and 25
+paraphrased; the plan split stays derive 14 / table 9 canonical and derive 14
+/ table 10 paraphrased. The typed-plans cache is refreshed (digest
+`e53e2bf8b826031fb09c9b6ba6668805fd83d04c1904f56dc3637acf1dbc2510`).
+
+The changed modules `carried_read.py`, `typed_ladder.py` and
+`semantic_plan.py` have 0 float sites and 0 float divisions. The focused
+tests pass: `test_typed_rate_sixth.py` 5 passed in 194.65 s;
+`test_source_refusal.py`, `test_semantic_plan.py`,
+`test_derive_dashboard.py` and `test_typed_plan_search.py` 55 passed and 17
+subtests passed in 111.80 s; `test_typed_confidence_three_fifths.py`,
+`test_typed_certificates.py` and `test_typed_factorisations.py` 20 passed in
+199.86 s; `test_typed_substrate.py` 5 passed in 168.38 s. The manifest is
+synced and checks; `brief --check`, `dates`, `intake check` and
+`git diff --check` pass.
+
+**Not claimed.** Other rates (such as 1/7) and the prime bound above 10^9
+stay unsaid for the substrate facts. The generated machine program is not
+proved in Lean here. No held check ran (no corpus check, cache census, pinned
+take or sign-off gate); no stored language or study measurement was retaken
+(only the typed-plans cache is refreshed); no label, calibration gate G1-G3
+or iron catch test (`55.84` against `55.845`, D-021) changed;
+`source_material/` bytes are unchanged; no Lean verification is claimed.
+
+*Correction 23 December 2026 (Phase 480 measured: the grammar-alone probe
+reads 2 correct, 1 wrong and 31 refused canonical, and 2 correct, 0 wrong and
+32 refused paraphrased, 31 stable; the pre-registration wrote 0 wrong and 31
+refused for both sides; the probe is unchanged).*
 
 *Last altered 23 December 2026 (Phase 480).*

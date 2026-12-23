@@ -1,5 +1,11 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 23 December 2026 (Phase 480, CARRIED_READ_STUDY §7.48: the
+named frame `source-refusal` refuses a why-shaped question which no declared
+source table row names, with a message naming the four source tables and
+their 184 rows; `ask_planned` returns it as a named refusal and the refusing
+outcome has faculty "").*
+
 *Last altered 22 December 2026 (Phase 471, COMPARISON_REFERENCE_STUDY: the
 ordering sentence names the quantity and unit of a declared scale, the
 measure comparison names the quantity of its declared unit table, and a
@@ -2543,6 +2549,58 @@ def frame_substrate(t: str, g: Grounder) -> List[Plan]:
                  compute="substrate", args=(key,) + tuple(args))]
 
 
+_WHY_SHAPE = re.compile(r"^(?:explain\s+)?(?:why|what causes|what makes)\b")
+
+_WHY_STOP = frozenset((
+    "why", "what", "how", "causes", "makes", "explain", "look", "appear",
+    "during", "is", "the", "of", "to", "a", "an", "and", "do", "does",
+    "it", "this", "that", "so", "as", "by", "with", "from", "in", "on",
+    "at", "for", "or", "but", "if", "then", "than", "these", "those",
+    "its", "while", "be", "are", "was", "were", "been", "being", "am",
+    "make", "looks", "appears", "seems", "which", "when", "where", "who",
+))
+
+
+def frame_source_refusal(t: str, g: Grounder) -> List[Plan]:
+    """A why-shaped question that no declared source row names (Phase 480).
+
+    The frame reads one cleaned why / what-causes / what-makes question (with
+    an optional leading ``explain``) and stops the words that carry no
+    subject.  It searches every row key and alias of every table of the
+    field surface whose kind is ``source`` (the element, molecule and fixed
+    point tables).  When no source row names any subject word, the frame
+    plans a named refusal that states what was searched -- the number of
+    source tables, their rows and their names -- and that none names the
+    words.  A question whose subject a source row names gets no plan from
+    this frame, so every grounded question keeps the reading it had.
+    """
+    if not _WHY_SHAPE.match(t):
+        return []
+    words = [w for w in re.findall(r"[a-z]+", t) if w not in _WHY_STOP]
+    if not words:
+        return []
+    sources = [table for table in g.surface.tables()
+               if table.kind == "source"]
+    names = [table.name for table in sources]
+    rows = sum(len(table.rows()) for table in sources)
+    tokens = set()
+    for table in sources:
+        for key in table.rows():
+            tokens.update(re.findall(r"[a-z]+", str(key).lower()))
+        for alias in table.aliases():
+            tokens.update(re.findall(r"[a-z]+", str(alias).lower()))
+    if any(word in tokens for word in words):
+        return []
+    message = (
+        f"no register source explains the question: the {len(sources)} "
+        f"declared source tables ({rows} rows: {', '.join(names)}) were "
+        f"searched and no row key or alias names any of the words "
+        f"{', '.join(dict.fromkeys(words))}")
+    return [Plan("source-refusal", "refuse",
+                 (Slot("subject", " ".join(words), t, "why-shape"),),
+                 compute="source-refusal", args=(message,))]
+
+
 #: The frames, in the order they are tried.  Every frame is tried; the order
 #: only fixes the order candidates are listed in, never which one wins --
 #: :func:`accept` is independent of it.
@@ -2575,6 +2633,7 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("field", frame_field),
     ("describe", frame_describe),
     ("substrate", frame_substrate),
+    ("source-refusal", frame_source_refusal),
 )
 
 
@@ -2743,6 +2802,8 @@ def run_plan(session, plan: Plan) -> Outcome:
             elif plan.compute == "measure-compare":
                 value, answer = _compute_measure_compare(*plan.args)  # type: ignore[arg-type]
             elif plan.compute == "missing-reference":
+                raise Refusal(str(plan.args[0]))
+            elif plan.compute == "source-refusal":
                 raise Refusal(str(plan.args[0]))
             elif plan.compute == "isotope-mass":
                 value, answer = _compute_isotope_mass(*plan.args)  # type: ignore[arg-type]
@@ -2982,11 +3043,11 @@ def run_plan(session, plan: Plan) -> Outcome:
             else:                                   # pragma: no cover
                 raise Refusal(f"no computation {plan.compute!r}")
         except Refusal as refusal:
+            faculty = ("table" if plan.compute in (
+                "nuclide-halflife", "nuclide-stability")
+                else "" if plan.compute == "source-refusal" else "derive")
             return Outcome(plan, False, "", "", reason=str(refusal),
-                           kind=f"compute:{plan.compute}",
-                           faculty="table" if plan.compute in (
-                               "nuclide-halflife", "nuclide-stability")
-                           else "derive")
+                           kind=f"compute:{plan.compute}", faculty=faculty)
         recall = plan.compute in ("nuclide-halflife", "nuclide-stability")
         return Outcome(plan, True, value, answer,
                        kind=f"compute:{plan.compute}",
@@ -3220,8 +3281,10 @@ def ask_planned(session, text: str) -> Solution:
                                     "|values| > 1"),))
     solution = session.ask(text)
     if planned.verdict == "refused":
-        if any(o.plan.compute == "missing-reference"
-               for o in planned.outcomes):
+        named = [o.plan.compute for o in planned.outcomes
+                 if o.plan.compute in ("missing-reference",
+                                       "source-refusal")]
+        if named:
             reason = planned.reason
             return Solution(query=query, kind="plan",
                             answer=f"refused: {reason}", ok=False,
@@ -3230,7 +3293,9 @@ def ask_planned(session, text: str) -> Solution:
                                      "verdict": "refused",
                                      "named_refusal": True},
                             steps=(Step("plan", reason,
-                                        "missing reference"),))
+                                        "source-grounded refusal"
+                                        if "source-refusal" in named
+                                        else "missing reference"),))
         from ..reasoning import typed_ladder as tl
         machine = tl.search_check(planned) if tl.ON else None
         if machine is not None and not machine["admitted"]:

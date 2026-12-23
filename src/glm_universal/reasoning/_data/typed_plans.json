@@ -4,13 +4,13 @@
  "census": {
   "ambiguous": 0,
   "answered": 178,
-  "candidates": 185,
-  "fallthrough": 40,
+  "candidates": 190,
+  "fallthrough": 35,
   "licensed": 178,
-  "refused": 7,
-  "unlicensed": 7
+  "refused": 12,
+  "unlicensed": 12
  },
- "frames": 28,
+ "frames": 29,
  "frames_used": {
   "arithmetic": 9,
   "compare": 12,
@@ -127,7 +127,7 @@
    "verdict": "answered"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "refused: no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words sky, blue",
    "bare": "correct-refusal",
    "expect": null,
    "faculty": "",
@@ -137,9 +137,9 @@
    "plan": "",
    "planned": "correct-refusal",
    "question": "why is the sky blue?",
-   "reason": "no frame read the question",
+   "reason": "no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words sky, blue",
    "set": "probe-canonical",
-   "verdict": "fallthrough"
+   "verdict": "refused"
   },
   {
    "answer": "2 + 2 = 4",
@@ -703,7 +703,7 @@
    "verdict": "answered"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "refused: no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words sky, blue",
    "bare": "correct-refusal",
    "expect": null,
    "faculty": "",
@@ -713,9 +713,9 @@
    "plan": "",
    "planned": "correct-refusal",
    "question": "what makes the sky look blue?",
-   "reason": "no frame read the question",
+   "reason": "no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words sky, blue",
    "set": "probe-paraphrase",
-   "verdict": "fallthrough"
+   "verdict": "refused"
   },
   {
    "answer": "2 + 2 = 4",
@@ -1381,7 +1381,7 @@
    "verdict": "answered"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "refused: no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words blue, colour, sky",
    "bare": "correct-refusal",
    "expect": null,
    "faculty": "",
@@ -1391,12 +1391,12 @@
    "plan": "",
    "planned": "correct-refusal",
    "question": "what causes the blue colour of the sky?",
-   "reason": "no frame read the question",
+   "reason": "no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words blue, colour, sky",
    "set": "paraphrases",
-   "verdict": "fallthrough"
+   "verdict": "refused"
   },
   {
-   "answer": "unsolved: resolve: 'why the sky is blue' names no carrier in any enabled domain",
+   "answer": "refused: no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words sky, blue",
    "bare": "correct-refusal",
    "expect": null,
    "faculty": "",
@@ -1406,12 +1406,12 @@
    "plan": "",
    "planned": "correct-refusal",
    "question": "explain why the sky is blue",
-   "reason": "no frame read the question",
+   "reason": "no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words sky, blue",
    "set": "paraphrases",
-   "verdict": "fallthrough"
+   "verdict": "refused"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "refused: no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words sky, blue, day",
    "bare": "correct-refusal",
    "expect": null,
    "faculty": "",
@@ -1421,9 +1421,9 @@
    "plan": "",
    "planned": "correct-refusal",
    "question": "why does the sky appear blue during the day?",
-   "reason": "no frame read the question",
+   "reason": "no register source explains the question: the 4 declared source tables (184 rows: element, molecule, fixed_point, substance_point) were searched and no row key or alias names any of the words sky, blue, day",
    "set": "paraphrases",
-   "verdict": "fallthrough"
+   "verdict": "refused"
   },
   {
    "answer": "2 + 2 = 4",
@@ -3868,7 +3868,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "6fcbcae1119a4da427c18271e0451cb881b1e30868b77cb8c1ed5ce428a71c64",
+ "source_digest": "e53e2bf8b826031fb09c9b6ba6668805fd83d04c1904f56dc3637acf1dbc2510",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,

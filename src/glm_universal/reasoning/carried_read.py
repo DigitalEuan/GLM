@@ -57,9 +57,10 @@ Phase 151 carried every value that came from outside the machine.  Here:
   ``probability`` at rate 1/5; Phase 395: ``confidence`` at rate 1/5 for
   distances 0..3; Phase 396: ``probability`` at rate 1/3; Phase 397:
   ``confidence`` at rate 1/3; Phase 398: ``probability`` at rate 3/10;
-  Phase 399: ``confidence`` at rate 3/10; Phase 400: ``probability`` at
+  Phase 399: ``confidence`` at rate 3/10;   Phase 400: ``probability`` at
   rate 2/5; Phase 401: ``confidence`` at rate 2/5; Phase 402:
-  ``probability`` at rate 3/5; Phase 403: ``confidence`` at rate 3/5) and
+  ``probability`` at rate 3/5; Phase 403: ``confidence`` at rate 3/5;
+  Phase 480: ``probability`` and ``confidence`` at rate 1/6) and
   the exact folds ``even``,
   ``odd``, ``max``, ``min`` are computed (:func:`compute`).
 
@@ -76,6 +77,11 @@ list beyond them.  Widening it is adding a row.
 Exactness
 ---------
 Integers, :class:`fractions.Fraction` and strings only.
+
+*Last altered 23 December 2026 (Phase 480: ``probability`` and
+``confidence`` at bit-flip rate 1/6 for right, wrong, refused and distances
+0..3 from the Golay census and the confidence coset counters;
+studies/CARRIED_READ_STUDY.md §7.48).*
 
 *Last altered 20 December 2026 (Phase 403: ``confidence`` at rate 3/5
 for distances 0..3 from the confidence coset counters;
@@ -963,6 +969,7 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 raise Unsaid("a probability rate that is not a pair of "
                              "numbers") from None
             if den <= 0 or (num not in (0, den) and 4 * num != den
+                            and 6 * num != den
                             and 3 * num != den and 10 * num != 3 * den
                             and 5 * num != 2 * den
                             and 5 * num != 3 * den
@@ -1514,6 +1521,59 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                     "SET /A XN=XN/XA", "SET /A XD=XD/XA",
                     f"SET S{k}=%XN%/%XD%"]
                 return "verdict"
+            if 6 * num == den:
+                weights = tm.refusal_weights()
+                b.lines += [
+                    "REM at rate 1/6 the common denominator is 6^24 and a "
+                    "word of weight w weighs 5^(24-w)",
+                    tm.census_lines_for(b, minimum=True, refuse=True),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    "SET /A XW=1", "SET /A XP=1", "SET /A XI=0"]
+                ptop, pdone = b.label("PVP"), b.label("PVPD")
+                b.lines += [
+                    f":{ptop}", f"IF %XI% GEQ 24 GOTO {pdone}",
+                    "SET /A XW=XW*6", "SET /A XP=XP*5",
+                    "SET /A XI=XI+1", f"GOTO {ptop}", f":{pdone}",
+                    "SET /A XR=0", "SET /A XU=0", "SET /A XT=1",
+                    "SET /A XI=0"]
+                ctop, cdone = b.label("PVC"), b.label("PVCD")
+                b.lines += [
+                    f":{ctop}", f"IF %XI% GTR 3 GOTO {cdone}",
+                    "SET /A XU=XU+XT",
+                    "SET /A XR=XR+XT*XP",
+                    "SET /A XT=XT*(24-XI)/(XI+1)",
+                    "SET /A XP=XP/5",
+                    "SET /A XI=XI+1", f"GOTO {ctop}", f":{cdone}",
+                    "SET /A XC=XT/6",
+                    "SET /A XT=YNALL-XU",
+                    "IF %XC% NEQ %XT% EXIT /B 2",
+                    "IF %YF4W4% NEQ 6 EXIT /B 2",
+                    "SET /A XS=" + "+".join(f"YF4W{w}" for w in weights),
+                    "IF %XS% NEQ %YNALL% EXIT /B 2",
+                    "SET /A XF=0", "SET /A XP=1"]
+                for w in range(24, -1, -1):
+                    if w in weights:
+                        b.lines.append(f"SET /A XF=XF+YF4W{w}*XP")
+                    if w:
+                        b.lines.append("SET /A XP=XP*5")
+                b.lines.append("SET /A XF=XF*XC")
+                if which == "right":
+                    b.lines.append("SET /A XN=XR")
+                elif which == "refused":
+                    b.lines.append("SET /A XN=XF")
+                else:
+                    b.lines.append("SET /A XN=XW-XR-XF")
+                gtop, gdone = b.label("PVG"), b.label("PVGD")
+                b.lines += [
+                    "SET /A XD=XW", "SET /A XA=XN", "SET /A XB=XD",
+                    f":{gtop}", f"IF %XB% EQU 0 GOTO {gdone}",
+                    "SET /A XT=XA-(XA/XB)*XB",
+                    "SET /A XA=XB", "SET /A XB=XT",
+                    f"GOTO {gtop}", f":{gdone}",
+                    "SET /A XN=XN/XA", "SET /A XD=XD/XA",
+                    f"SET S{k}=%XN%/%XD%"]
+                return "verdict"
             if 4 * num == den:
                 weights = tm.refusal_weights()
                 b.lines += [
@@ -1585,6 +1645,7 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                 raise Unsaid("a confidence argument that is not a "
                              "number") from None
             if den <= 0 or (2 * num != den and 3 * num != den
+                            and 6 * num != den
                             and 10 * num != 3 * den
                             and 4 * num != den and 5 * num != 2 * den
                             and 5 * num != 3 * den
@@ -1897,6 +1958,37 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                     if w:
                         b.lines.append("SET /A XP=XP*2")
                 ctop, cdone = b.label("CQG"), b.label("CQGD")
+                b.lines += [
+                    "SET /A XA=XN", "SET /A XB=XD",
+                    f":{ctop}", f"IF %XB% EQU 0 GOTO {cdone}",
+                    "SET /A XT=XA-(XA/XB)*XB",
+                    "SET /A XA=XB", "SET /A XB=XT",
+                    f"GOTO {ctop}", f":{cdone}",
+                    "SET /A XN=XN/XA", "SET /A XD=XD/XA",
+                    f"SET S{k}=%XN%/%XD%"]
+                return "verdict"
+            if 6 * num == den:
+                weights = tm.confidence_weights(dist)
+                b.lines += [
+                    "REM at rate 1/6 the posterior is 5^(24-d) over the "
+                    "coset weight sum of 5^(24-w)",
+                    tm.census_lines_for(b, minimum=True, confidence=dist),
+                    "IF %YNALL% NEQ 4096 EXIT /B 2",
+                    "IF %YNMIN% NEQ 8 EXIT /B 2",
+                    f"SET /A XK={dist}",
+                    "SET /A XT=(YNMIN-1)/2",
+                    "IF %XK% GTR %XT% EXIT /B 2",
+                    "SET /A XS=" + "+".join(f"YC{dist}W{w}" for w in weights),
+                    "IF %XS% NEQ %YNALL% EXIT /B 2",
+                    "SET /A XD=0", "SET /A XP=1", "SET /A XN=0"]
+                for w in range(24, -1, -1):
+                    if w in weights:
+                        b.lines.append(f"SET /A XD=XD+YC{dist}W{w}*XP")
+                    if w == dist:
+                        b.lines.append("SET /A XN=XP")
+                    if w:
+                        b.lines.append("SET /A XP=XP*5")
+                ctop, cdone = b.label("CVG"), b.label("CVGD")
                 b.lines += [
                     "SET /A XA=XN", "SET /A XB=XD",
                     f":{ctop}", f"IF %XB% EQU 0 GOTO {cdone}",

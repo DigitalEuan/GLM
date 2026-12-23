@@ -44,6 +44,9 @@ file_refs:
   prose: CARRIED_READ_STUDY.md
   test:
   - test_carried_read.py
+  - test_derive_dashboard.py
+  - test_semantic_plan.py
+  - test_source_refusal.py
   - test_tool_machine.py
   - test_typed_always_right.py
   - test_typed_bounds.py
@@ -85,6 +88,7 @@ file_refs:
   - test_typed_probability_three_fifths.py
   - test_typed_probability_three_tenths.py
   - test_typed_probability_two_fifths.py
+  - test_typed_rate_sixth.py
   - test_typed_substrate.py
   - test_typed_unique_fraction.py
   - test_typed_weights.py
@@ -138,6 +142,8 @@ marks:
   - T4
   - T5
   - P1
+  - R3
+  - E1
   missed:
   - F1
 perturbations: []
