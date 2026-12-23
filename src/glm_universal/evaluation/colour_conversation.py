@@ -4,6 +4,8 @@ demonstration (Phase 485, ``studies/COLOUR_CONVERSATION_STUDY.md``).
 
 Created 23 December 2026 (Phase 485).
 
+*Last altered 23 December 2026 (Phase 493: ``EXPECTED_PHASE_481``'s ``arc_right`` list gains ``5521c0d9`` after the per-object operator ``lift_objects`` of ``COLOUR_INDUCTION_STUDY.md`` §16; the synthetic figures and the stored Phase 485 to 487 reports stay as the records of their rounds).*
+
 *Last altered 23 December 2026 (Phase 492: ``EXPECTED_PHASE_481`` is restated
 to the retaken report after the in-vocabulary families ``chain3`` and
 ``chain4`` join the set: in vocabulary 1,350 queries, 1,183 right, 0 wrong,
@@ -85,8 +87,9 @@ TAKEN = "2026-12-23"
 EXPECTED_PHASE_481: Dict[str, object] = {
     "in": {"queries": 1350, "right": 1183, "wrong": 0, "refused": 167},
     "out": {"queries": 450, "right": 0, "wrong": 0, "refused": 450},
-    "arc_right": ["00dbd492", "1e0a9b12", "45737921", "7953d61e",
-                  "a85d4709", "ae58858e", "b91ae062", "d631b094"],
+    "arc_right": ["00dbd492", "1e0a9b12", "45737921", "5521c0d9",
+                  "7953d61e", "a85d4709", "ae58858e", "b91ae062",
+                  "d631b094"],
     "met": 11,
     "taken": 12,
     "missed": ["L"],

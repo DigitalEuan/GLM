@@ -3,6 +3,12 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 493: one test added for the per-object
+ operator `lift_objects` of `COLOUR_INDUCTION_STUDY.md` §16 -- 34 operators,
+ 11 chain steps, no two-step composition, the up-by-height control, the
+ top-edge and overlap refusals, and the stored task `5521c0d9` answered
+ right by `lift_objects`).*
+
 *Last altered 23 December 2026 (Phase 492: two tests added for the bounded
  chain ladder and the fresh in-vocabulary families `chain3` and `chain4` of
  `COLOUR_INDUCTION_STUDY.md` §15 -- the 11 step operators, the three-step and
@@ -454,6 +460,39 @@ def test_enclosed_fill_by_size_answers_refuses_and_defaults():
     assert r["status"] == "answered"
     assert "enclosed_fill_by_size" in r["survivors"]
     assert "enclosed_fill_by_size" in r["tested"]
+
+
+def test_lift_objects_moves_objects_up_by_their_height_and_refuses():
+    ops = {o.name: o for o in ci.operators()}
+    assert len(ci.operators()) == 34 and len(ci.chain_steps()) == 11
+    op = ops["lift_objects"]
+    assert op.shape_keep and not op.count_keep and not op.composes
+    firsts = [o for o in ci.operators()
+              if o.name != "identity" and o.composes]
+    assert len(firsts) == 32 and "lift_objects" not in {o.name for o in firsts}
+    block = ((0, 0, 0, 0), (0, 0, 0, 0), (0, 2, 2, 0), (0, 2, 2, 0),
+             (0, 0, 0, 0))
+    moved = ((0, 2, 2, 0), (0, 2, 2, 0), (0, 0, 0, 0), (0, 0, 0, 0),
+             (0, 0, 0, 0))
+    assert ci.lift_objects(block, 0) == moved
+    # an object on the top row cannot move up by its height
+    top = ((3, 3, 0), (3, 3, 0), (0, 0, 0))
+    assert ci.lift_objects(top, 0) is None
+    # two objects whose moves land on the same cell refuse, never half move
+    clash = ((0, 0, 0), (0, 0, 0), (0, 3, 0), (0, 2, 0), (0, 2, 0))
+    assert ci.lift_objects(clash, 0) is None
+    ok, _text, fig = ci.arc_text("5521c0d9")
+    assert ok and fig["status"] == "right" and fig["wrong"] == 0
+    assert fig["right"] == fig["tests"]
+    task = ci.arc_task("5521c0d9")
+    pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+             for p in task["train"]]
+    bg = ci.background(pairs)
+    assert all(ci.lift_objects(x, bg) == y for x, y in pairs)
+    r = ci.solve(pairs, ci._g(task["test"][0]["input"]))
+    assert r["status"] == "answered"
+    assert "lift_objects" in r["survivors"]
+    assert "lift_objects" in r["tested"]
 
 
 def test_tool_arc_reads_a_stored_task():

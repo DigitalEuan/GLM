@@ -3,6 +3,8 @@
 
 *Created 23 December 2026 (Phase 486).*
 
+*Last altered 23 December 2026 (Phase 493: the Phase 481 stored-report pin's `arc_right` list gains `5521c0d9` after the per-object operator `lift_objects` of `COLOUR_INDUCTION_STUDY.md` §16; the synthetic figures stay 1,183 right, 0 wrong, 167 refused of 1,350 and 0 right, 0 wrong, 450 refused of 450).*
+
 *Last altered 23 December 2026 (Phase 492: the Phase 481 stored-report pin
 moves to the retaken report after the in-vocabulary families `chain3` and
 `chain4` join the set: in vocabulary 1,350 queries, 1,183 right, 0 wrong, 167
@@ -183,8 +185,8 @@ def test_phase_481_report_fresh_and_unchanged():
     assert ins == {"queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
     assert outs == {"queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
-                                 "7953d61e", "a85d4709", "ae58858e",
-                                 "b91ae062", "d631b094"]
+                                 "5521c0d9", "7953d61e", "a85d4709",
+                                 "ae58858e", "b91ae062", "d631b094"]
     assert r["arc"]["wrong"] == []
     b = r["binary"]
     assert (b["same_router"], b["same_tool"], b["routed_to_colour"]) == \

@@ -23,8 +23,12 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   (seen tasks): 8 of 50 right, 0 wrong, 42 refused; 1,183 right, 0 wrong, 167 refused of 1,350 in vocabulary;
   0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200; 11 of 12 marks (only L missed); the
   bounded chain ladder answers `chain3` and `chain4` 90 right each, tries 324,038 extensions over 544
-  queries and stays within 64 states after a step. Part B 8 of 8 marks at the second take: 536 right,
-  0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
+  queries and stays within 64 states after a step. Phase 493 development measurement (seen tasks): 9 of
+  50 right, 0 wrong, 41 refused; 1,183 right, 0 wrong, 167 refused of 1,350 in vocabulary; 0 right, 0
+  wrong, 450 refused of 450 outside; binary 200 of 200; 11 of 12 marks (only L missed); the per-object
+  lift operator answers `5521c0d9` right and leaves the stored synthetic figures unchanged. Part B 8 of
+  8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside;
+  Thomas–Wigner 60 of 60.'
 directives:
 - D13
 evidence: []
@@ -209,5 +213,10 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   outside the vocabulary 0 right, 0 wrong, 450 refused of 450; the chain tier answers both fresh families
   90 right each with 0 wrong, tries 324,038 extensions over 544 queries and stays within its 64-state
   bound on every measured task; and the retaken report holds 11 of 12 marks (only L missed; the 200 binary
-  tasks are unchanged).'
+  tasks are unchanged). A Phase 493 development measurement on the same seen 50 stored ARC tasks (no held-out
+  claim) adds one per-object operator `lift_objects`, which moves each 4-connected object up by its own
+  height: the 50 stored tasks read 9 of 50 right, 0 wrong, 41 refused (`5521c0d9` is the new right task);
+  in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350; outside the vocabulary 0 right, 0 wrong, 450
+  refused of 450; the invariant reading skips 640,627 hypotheses over 1,800 queries with 0 verdicts changed;
+  and the retaken report holds 11 of 12 marks (only L missed; the 200 binary tasks are unchanged).'
 wobble_deps: []

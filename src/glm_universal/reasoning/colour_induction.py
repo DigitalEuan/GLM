@@ -4,6 +4,12 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 493: one exact per-object operator
+added to the vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §16 --
+``lift_objects`` moves each 4-connected object up by its own height, keeps
+the shape, returns ``None`` when a move would leave the grid or overlap, and
+carries ``composes=False`` so it is tried as a single operator only).*
+
 *Last altered 23 December 2026 (Phase 492: the bounded chain ladder added to
 the vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §15 -- chains of three and
 four steps over the 11 non-identity cell-permutation operators, tried only
@@ -424,6 +430,25 @@ def swap_in_objects(g: Grid, bg: int) -> Optional[Grid]:
     return tuple(tuple(row) for row in out)
 
 
+def lift_objects(g: Grid, bg: int) -> Optional[Grid]:
+    """Move each 4-connected non-background object up by its own height: an
+    object with top row r0 and bottom row r1 moves up h = r1 - r0 + 1 rows
+    (Phase 493).  ``None`` when a moved cell leaves the grid or lands on a
+    cell already taken by another object."""
+    h, w = _shape(g)
+    out = [[bg] * w for _ in range(h)]
+    for col, cells in components(g, bg):
+        r0 = min(r for r, c in cells)
+        r1 = max(r for r, c in cells)
+        shift = -(r1 - r0 + 1)
+        for r, c in cells:
+            nr = r + shift
+            if nr < 0 or out[nr][c] != bg:
+                return None
+            out[nr][c] = col
+    return tuple(tuple(row) for row in out)
+
+
 def _mirror_h(g: Grid) -> Grid:
     return tuple(tuple(row) + tuple(reversed(row)) for row in g)
 
@@ -478,21 +503,23 @@ Op = Callable[[Grid, int], Optional[Grid]]
 class Operator:
     """A parameter-free operator, with what it always keeps: the colour
     counts (``count_keep``: a cell permutation) and the shape
-    (``shape_keep``)."""
+    (``shape_keep``).  ``composes`` says whether the operator is used as a
+    step of a two-step chain; ``lift_objects`` is not (Phase 493)."""
 
-    __slots__ = ("name", "run", "count_keep", "shape_keep")
+    __slots__ = ("name", "run", "count_keep", "shape_keep", "composes")
 
     def __init__(self, name: str, run: Op, count_keep: bool,
-                 shape_keep: bool):
+                 shape_keep: bool, composes: bool = True):
         self.name = name
         self.run = run
         self.count_keep = count_keep
         self.shape_keep = shape_keep
+        self.composes = composes
 
 
 def _o(name: str, run: Op, count_keep: bool = False,
-       shape_keep: bool = False) -> Operator:
-    return Operator(name, run, count_keep, shape_keep)
+       shape_keep: bool = False, composes: bool = True) -> Operator:
+    return Operator(name, run, count_keep, shape_keep, composes)
 
 
 _OPERATORS: Tuple[Operator, ...] = (
@@ -521,6 +548,8 @@ _OPERATORS: Tuple[Operator, ...] = (
     _o("bar_of_objects", bar_of_objects),
     # swapping colours inside objects
     _o("swap_in_objects", swap_in_objects, False, True),
+    # per-object lift (single operator only, not a two-step chain step)
+    _o("lift_objects", lift_objects, False, True, composes=False),
     # tiling
     _o("tile1x2", lambda g, bg: tile(g, 1, 2)),
     _o("tile2x1", lambda g, bg: tile(g, 2, 1)),
@@ -1087,7 +1116,7 @@ def read_task(pairs: Pairs, query: Grid, invariant: bool = True
             survivors.append(Survivor(op.name, "operator", op.run(query, bg),
                                       [], True))
 
-    firsts = [o for o in ops if o.name != "identity"]
+    firsts = [o for o in ops if o.name != "identity" and o.composes]
     for a in firsts:
         mids = None
         for b in firsts:

@@ -3,6 +3,8 @@
 
 *Created 23 December 2026 (Phase 487).*
 
+*Last altered 23 December 2026 (Phase 493: the Phase 481 stored-report and live `arc_right` pins gain `5521c0d9` after the per-object operator `lift_objects` of `COLOUR_INDUCTION_STUDY.md` §16; the synthetic and live conversation figures stay unchanged).*
+
 *Last altered 23 December 2026 (Phase 492: the Phase 481 and live conversation
 pins move to the retaken report after the in-vocabulary families `chain3`
 and `chain4` join the set: in vocabulary 1,350 queries, 1,183 right, 0 wrong,
@@ -206,8 +208,8 @@ def test_phases_481_to_486_unchanged():
     assert r["synthetic"]["totals"]["shipped"]["out"] == {
         "queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
-                                 "7953d61e", "a85d4709", "ae58858e",
-                                 "b91ae062", "d631b094"]
+                                 "5521c0d9", "7953d61e", "a85d4709",
+                                 "ae58858e", "b91ae062", "d631b094"]
     assert r["met"] == 11 and r["taken"] == 12
     assert sorted(k for k, v in r["marks"].items() if not v) == ["L"]
 
@@ -242,8 +244,9 @@ def test_live_measurement_with_count_bar_in_vocabulary():
     assert live["phase_481"]["out"] == {
         "queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert live["phase_481"]["arc_right"] == [
-        "00dbd492", "1e0a9b12", "45737921", "7953d61e",
-        "a85d4709", "ae58858e", "b91ae062", "d631b094"]
+        "00dbd492", "1e0a9b12", "45737921", "5521c0d9",
+        "7953d61e", "a85d4709", "ae58858e", "b91ae062",
+        "d631b094"]
     assert live["phase_481"]["met"] == 11
     assert live["marks"]["M7"] and live["marks"]["M8"]
     assert live["conversation"]["right"] == 137
