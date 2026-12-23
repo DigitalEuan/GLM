@@ -193,6 +193,9 @@ sections:
     495)'
 - anchor: 19-rule-induction-asking-for-a-grid-that-shows-the-unread-local-neighbourhoods-phase-496
   heading: '19. Rule induction: asking for a grid that shows the unread local neighbourhoods (Phase 496)'
+- anchor: 20-rule-induction-what-the-7-still-refused-candidate-unread-synthetic-queries-need-phase-497
+  heading: '20. Rule induction: what the 7 still-refused candidate-unread synthetic queries need (Phase
+    497)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed

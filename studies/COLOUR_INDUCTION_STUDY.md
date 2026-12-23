@@ -14,6 +14,8 @@
 
 ---
 
+*Pre-registration 23 December 2026 (Phase 497: §20 takes the 7 still-refused candidate-unread synthetic queries of §19, works out what each one needs — more local probes, the shipped ask after a refuted candidate, or separating asks from the declared pools — by measurement only, ships nothing new, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 496 measured: §19 records the measured figures, marks H1, H3–H5 and E1 met and H2 met in part — its no-output clause was mis-stated and is recorded as missed, so 5 of 6 marks as written; the local-neighbourhood ask of the candidate family `local_rule_3x3` answers 25 of 32 candidate-unread synthetic queries right with 0 wrong, 7 still refused, in 54 asks at 3 asks, and on `396d80d7` the declared pool holds 16 probes whose first shows the first missing key at its centre; the candidate stays not shipped and the shipped tallies stay as Phase 495: stored ARC 10 right, 0 wrong, 40 refused, in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350, outside 0 right, 0 wrong, 450 refused of 450, invariant skipped 641,709 with 0 verdicts changed, report 11 of 12 marks with only L missed).*
 
 *Pre-registration 23 December 2026 (Phase 496: §19 takes the next step named in §18, adding an ask for a grid that shows the unread 3x3 local neighbourhoods of the Phase 495 candidate family `local_rule_3x3`, measuring the ask with the true rule as oracle on the synthetic sets and structurally on the stored task `396d80d7`, keeping the candidate not shipped and the shipped ask loop unchanged, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
@@ -1790,6 +1792,93 @@ report is fresh with digest
 0 wrong, 40 refused; the stored Phase 486 `colour_route` and Phase 487
 `colour_conversation_full` reports are not retaken and stay as the records
 of their rounds.
+
+## 20. Rule induction: what the 7 still-refused candidate-unread synthetic queries need (Phase 497)
+
+*Added 23 December 2026 (Phase 497). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the open question left by §19: of the 32
+candidate-unread synthetic queries, 25 were answered right by the
+local-neighbourhood ask at 3 asks, 0 wrong, and 7 were still refused. No
+fresh held-out ARC set is in the tree. The 50 stored tasks were seen in
+Phase 178 and again in Phases 312 and 480–496, so every figure here is a
+**development measurement on seen tasks**, not a held-out result, and no
+held-out claim is made.
+
+**What the round tests.** The round works out by measurement what each of
+the 7 refused queries needs, using the declared machinery already in the
+repo and adding no new solver rule: the local-neighbourhood ask of Phase
+496 continued past 3 asks, the shipped ask of Phases 482–484 once the
+candidate is gone or the query is unread for another reason, and the
+declared Phase 482–484 pools (`candidate_pool`, then the two-grid
+`fallback_pool`) with the Phase 483 choice rule (`_pick_choice`) applied to
+the combined survivors once the query is `ambiguous`. It ships nothing new:
+`FITTED` stays 9 families, `operators()` 35, `chain_steps()` 11, the
+candidate stays out of `FITTED`, and the shipped solver, its ask machinery
+and its report tallies stay exactly as Phase 496.
+
+**What is changed.** In `reasoning/colour_induction_study.py` and the
+records, and nothing else:
+
+1. `colour_induction_study.local_rule_ask_needs()` measures the 7 refused
+   queries and `compute()` records it in the stored report under
+   `local_rule_ask_needs`:
+   * it finds the refused set the same way `local_rule_ask()` does: on the
+     1,800 synthetic queries (`IN_VOCAB` 1,350 and `OUT_VOCAB` 450),
+     every query where a `local_rule_3x3` survivor has unread labels on the
+     query goes to `ci.local_rule_ask_loop(pairs, qx, rule, max_asks=3)`;
+     the queries not answered at 3 asks are the refused set;
+   * for each refused query it continues in a fixed order:
+     1. local probes, `ci.local_rule_ask_loop(pairs, qx, rule,
+        max_asks=12)`; if that answers, the need is `more_local` and the
+        local asks are counted;
+     2. if the verdict is `unread`, the shipped
+        `ci.ask_loop(demos_so_far, qx, rule, max_asks=3)` on the
+        demonstrations so far; the need is `shipped_after_local` and the
+        shipped asks are counted;
+     3. if the verdict is `ambiguous`, separating asks up to 8 times: read
+        with `FITTED + (CANDIDATE_FITTED,)`, compute each survivor's reply
+        on the query and each grid of `ci.candidate_pool(demos, qx, bg) +
+        ci.fallback_pool(demos, qx, bg)` with `ci._outcome_info(...,
+        fitted=FITTED + (CANDIDATE_FITTED,))`, take the Phase 483 choice
+        `ci._pick_choice`, ask the oracle for that grid, add the reply as a
+        demonstration and read afresh; the need is `separating_after_local`
+        and the separating asks are counted;
+   * each query record holds `family`, `demos`, `query`, `seed`,
+     `status_at_3`, `need`, `local_asks`, `shipped_asks`,
+     `separating_asks`, `status`, `grade` (`right`, `wrong` or `refused`)
+     and `survivors` (the final survivor names); the block holds the totals
+     `queries`, `right`, `wrong`, `refused`, `asks`, `local_asks`,
+     `shipped_asks`, `separating_asks`, the counts `more_local`,
+     `shipped_after_local` and `separating_after_local`, `max_local_asks`
+     (12), `max_shipped_asks` (3), `max_separating_asks` (8), `family` and
+     `shipped: false`;
+2. no new solver rule, no new ask pool, no task family, no set count, no
+   label, no shipped operator and no other fitted family is changed;
+   `IN_VOCAB` stays 15 families (1,350 queries) and `OUT_VOCAB` stays 5
+   families (450 queries).
+
+**Probes (disclosed).** Before this study was written I probed the planned
+measurement with the declared machinery: the refused set is exactly 7
+queries; 3 are answered right by more local probes alone (6, 4 and 4 asks);
+1 needs 1 local ask to refute the candidate and then the shipped ask answers
+it right in 1 more ask; 3 need 4, 4 and 2 local asks to read the query keys
+and then 5 separating asks from the declared pools each, answered right in
+all three cases; all 7 are answered right, 0 wrong, in 41 asks (25 local,
+1 shipped, 15 separating).
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **H1** | the instrument `local_rule_ask_needs()` and `compute()` in `reasoning/colour_induction_study.py` | the function is exported in `__all__`, finds the refused set on the 1,800 synthetic queries exactly as `local_rule_ask()` does (candidate survivor with unread labels on the query and `local_rule_ask_loop` at 3 asks not answered), continues each query in the fixed order (local probes up to `max_asks=12`; if `unread`, shipped `ask_loop` at 3 asks; if `ambiguous`, separating asks from `candidate_pool` then `fallback_pool` with `_pick_choice` and `_outcome_info(..., fitted=...)` up to 8 asks), records the per-query and total fields declared above, and the report holds the block under `local_rule_ask_needs`; `FITTED` stays 9 families, `operators()` 35, `chain_steps()` 11, and no solver, pool, family or shipped ask code changes |
+| **H2** | the refused set | the refused set is **7** queries: `complete_h` 2 demos query 3 (seed 2003), `complete_h` 4 demos query 2 (seed 4002), `recolour_by_size` 2 demos query 14 (seed 2014), `enclosed_fill` 2 demos query 4 (seed 2004), `enclosed_fill` 2 demos query 17 (seed 2017), `enclosed_fill` 2 demos query 21 (seed 2021), `enclosed_fill` 3 demos query 27 (seed 3027) |
+| **H3** | more local probes alone | 3 of the 7 are answered right by local probes alone: `complete_h` 2/3 in 6 asks, `complete_h` 4/2 in 4 asks, `enclosed_fill` 2/17 in 4 asks; `need` is `more_local`, `shipped_asks` 0, `separating_asks` 0 and `grade` `right` for each |
+| **H4** | the swapped machinery and the totals | `recolour_by_size` 2/14 needs 1 local ask (the candidate is refuted) and then the shipped ask answers it right in 1 more ask (`shipped_after_local`, 2 asks in all); `enclosed_fill` 2/4 and 2/21 need 4 local asks and then 5 separating asks (`separating_after_local`, 9 asks in all); `enclosed_fill` 3/27 needs 2 local asks and then 5 separating asks (7 asks in all); all **7 of 7** are answered **right, 0 wrong, 0 refused, in 41 asks** (25 local, 1 shipped, 15 separating); the counts are `more_local` 3, `shipped_after_local` 1, `separating_after_local` 3 |
+| **H5** | the stored report, test, records and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh, with a `local_rule_ask_needs` block carrying the figures above; §3 and §10–§19 stay as written; the ARC G6 tally stays 10 right, 0 wrong, 40 refused; the shipped figures stay exactly as Phase 496: in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350 (three demonstrations 414 of 450, 92.00 %); statuses answered 1,183, unread 24, ambiguous 124, untested 105, unsolved 364, undefined 0; outside 450 queries 0 right, 0 wrong, 450 refused; binary 200 of 200 both; span 90 prevented and 15 cost; first take 2 wrong; eager 19 wrong inside and 91 outside; invariant skipped 641,709 with 0 verdicts changed; chain 544 queries, 324,038 tried, 0 bounded, 64 states at most, 180 survivors; live ask loop 137 right, 0 wrong, 151 asks; live Phase 487 conversation 1,320 right, 0 wrong, 30 refused; report 11 of 12 marks with only L missed; the `local_rule_ask` block of §19 is unchanged; `test_colour_induction.py` gains one test (26 tests); vocabulary counts, tests and docs carry dated notes |
+| **E1** | the hold-still checks | 0 float sites and 0 certain float divisions in the changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
 
 ## In one paragraph
 
