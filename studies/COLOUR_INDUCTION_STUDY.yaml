@@ -47,9 +47,13 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   (seen tasks): stored ARC 10 right, 0 wrong, 40 refused; 1,183 right, 0 wrong, 167 refused of 1,350 in
   vocabulary; the structured local-rule class `local_rule_small` fits 0 stored tasks and 20 synthetic
   queries (own 5 right, 11 wrong, 4 unread), with it added 1,172 right, 0 wrong, 178 refused, so it is
-  measured and not shipped; 11 of 12 marks (only L missed); 6 of 6 study marks met. Part B 8 of 8 marks
-  at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner
-  60 of 60.'
+  measured and not shipped; 11 of 12 marks (only L missed); 6 of 6 study marks met. Phase 499 development
+  measurement (seen tasks): stored ARC 10 right, 0 wrong, 40 refused; 1,183 right, 0 wrong, 167 refused
+  of 1,350 in vocabulary; the readable frame probe tests the wrong-but-fitting local table in 1 ask on
+  each of the 3 `enclosed_fill` queries (5 separating asks each in §20), so all 7 still-refused queries
+  are answered right, 0 wrong, in 29 asks (25 local, 1 shipped, 3 frame); nothing is shipped; 11 of 12
+  marks (only L missed); 6 of 6 study marks met. Part B 8 of 8 marks at the second take: 536 right, 0
+  wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
 directives:
 - D13
 evidence: []
@@ -284,5 +288,9 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   claim) defines a candidate structured local-rule class with few parameters, `local_rule_small` (728
   rules in four shapes): it fits 0 stored tasks and answers 0 stored tasks right, and with it added the
   synthetic set would lose 11 answered queries, so it is measured and not shipped; the shipped tallies
-  stay as Phase 497 and the retaken report holds 11 of 12 marks.'
+  stay as Phase 497 and the retaken report holds 11 of 12 marks. A Phase 499 development measurement on
+  the seen tasks (no held-out claim) adds a readable frame probe for the wrong-but-fitting local table
+  `local_rule_3x3`: on the 3 `enclosed_fill` queries that needed 5 separating asks each in §20, one readable
+  frame contradicts the candidate by output in 1 ask each, so all 7 still-refused queries are answered
+  right, 0 wrong, in 29 asks (12 fewer); nothing is shipped and the shipped tallies stay as Phase 498.'
 wobble_deps: []

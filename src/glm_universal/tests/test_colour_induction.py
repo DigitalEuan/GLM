@@ -3,6 +3,12 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 499: one test added for the readable
+ frame probe of `COLOUR_INDUCTION_STUDY.md` §22 -- the readable frame pool,
+ the choice and the loop, the three `enclosed_fill` controls answered right in
+ 1 ask each instead of 5 separating asks, the `max_asks=0` and no-output
+ controls, and the stored `frame_ask` block: 7 of 7 right, 0 wrong, 29 asks).*
+
 *Last altered 23 December 2026 (Phase 498: one test added for the structured
  local-rule class `local_rule_small` of `COLOUR_INDUCTION_STUDY.md` §21 -- 9
  fitted families, 35 operators, 11 chain steps, 728 rules in four shapes, the
@@ -928,6 +934,125 @@ def test_local_rule_small_class_has_few_parameters_and_is_not_shipped():
     assert syn["first_take_wrong"] == 2
     assert report["synthetic"]["totals"]["shipped"]["in"] == {
         "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+    assert report["met"] == 11 and report["taken"] == 12
+    assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
+
+
+def test_frame_probe_tests_a_wrong_fitting_hypothesis_in_one_ask():
+    for name in ("frame_probe_pool", "frame_ask_choice", "frame_ask_loop"):
+        assert name in ci.__all__
+    assert "frame_ask" in cis.__all__
+    assert ci.CANDIDATE_FITTED not in ci.FITTED
+    assert ci.CANDIDATE_SMALL not in ci.FITTED
+    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.chain_steps()) == 11
+
+    # enclosed_fill 2/4: after 4 local asks the pool holds 4 readable frames,
+    # the choice is the 4x4 frame of 5s, and one ask refutes the candidate
+    pairs, (qx, qy), rule = cis.task_with_rule("enclosed_fill", 2004, 2)
+    local = ci.local_rule_ask_loop(pairs, qx, rule, max_asks=12)
+    assert local["status"] == "ambiguous" and len(local["asks"]) == 4
+    demos = cis._demos_after_asks(pairs, local["asks"])
+    bg = ci.background(demos, qx)
+    assert len(ci.frame_probe_pool(demos, qx, bg)) == 4
+    assert ci.frame_ask_choice(demos, qx, bg=bg) == \
+        ci.parse_grid("5555/5005/5005/5555")
+    loop = ci.frame_ask_loop(demos, qx, rule, max_asks=3)
+    assert loop["status"] == "answered" and loop["answer"] == qy
+    assert loop["survivors"] == ["enclosed_fill", "enclosed_fill_by_size"]
+    assert len(loop["asks"]) == 1
+    a = loop["asks"][0]
+    assert a["input"] == "5555/5005/5005/5555"
+    assert a["candidate"] == "5555/5005/5005/5555"
+    assert a["reply"] == "5555/5775/5775/5555"
+    assert a["refutes"] is True
+    # max_asks=0 stays ambiguous with 0 asks
+    z = ci.frame_ask_loop(demos, qx, rule, max_asks=0)
+    assert z["status"] == "ambiguous" and z["asks"] == []
+    # a no-output reply adds no demonstration and drops the readable survivors
+    n = ci.frame_ask_loop(demos, qx, lambda g: None, max_asks=3)
+    assert len(n["asks"]) == 1 and n["status"] == "unsolved"
+    assert n["demonstrations"] == len(demos)
+
+    # enclosed_fill 2/21: pool of 7, one ask right
+    pairs, (qx, qy), rule = cis.task_with_rule("enclosed_fill", 2021, 2)
+    local = ci.local_rule_ask_loop(pairs, qx, rule, max_asks=12)
+    demos = cis._demos_after_asks(pairs, local["asks"])
+    bg = ci.background(demos, qx)
+    assert len(ci.frame_probe_pool(demos, qx, bg)) == 7
+    assert ci.frame_ask_choice(demos, qx, bg=bg) == \
+        ci.parse_grid("9999/9009/9009/9999")
+    loop = ci.frame_ask_loop(demos, qx, rule, max_asks=3)
+    assert loop["status"] == "answered" and loop["answer"] == qy
+    assert len(loop["asks"]) == 1
+    assert loop["asks"][0]["candidate"] == "9999/9009/9009/9999"
+    assert loop["asks"][0]["reply"] == "9999/9559/9559/9999"
+
+    # enclosed_fill 3/27: pool of 7, the 5x5 frame, one ask right
+    pairs, (qx, qy), rule = cis.task_with_rule("enclosed_fill", 3027, 3)
+    local = ci.local_rule_ask_loop(pairs, qx, rule, max_asks=12)
+    demos = cis._demos_after_asks(pairs, local["asks"])
+    bg = ci.background(demos, qx)
+    assert len(ci.frame_probe_pool(demos, qx, bg)) == 7
+    assert ci.frame_ask_choice(demos, qx, bg=bg) == \
+        ci.parse_grid("22222/20002/20002/22222")
+    loop = ci.frame_ask_loop(demos, qx, rule, max_asks=3)
+    assert loop["status"] == "answered" and loop["answer"] == qy
+    assert loop["survivors"] == ["enclosed_fill", "enclosed_fill_by_size"]
+    assert len(loop["asks"]) == 1
+    assert loop["asks"][0]["candidate"] == "22222/24042/24042/22222"
+    assert loop["asks"][0]["reply"] == "22222/24442/24442/22222"
+
+    # the pool is empty when the candidate does not fit, and only readable
+    # non-demonstration frames are kept
+    x = ci._g([[0, 1], [0, 0]])
+    assert ci.frame_probe_pool([(x, ci._g([[0, 2], [0, 0]]))], x) == []
+    ring = ci._g([[5, 5, 5], [5, 0, 5], [5, 5, 5]])
+    filled = ci._g([[5, 5, 5], [5, 7, 5], [5, 5, 5]])
+    assert ci.frame_probe_pool([(ring, filled)], ring) == []
+
+    # the stored report records the block and the shipped tallies stay
+    report = cis.current()
+    assert report is not None
+    fa = report["frame_ask"]
+    assert fa["family"] == "local_rule_3x3" and fa["shipped"] is False
+    assert fa["max_local_asks"] == 12
+    assert fa["max_shipped_asks"] == 3
+    assert fa["max_frame_asks"] == 3
+    assert fa["queries"] == 7 and fa["right"] == 7
+    assert fa["wrong"] == 0 and fa["refused"] == 0
+    assert fa["asks"] == 29 and fa["local_asks"] == 25
+    assert fa["shipped_asks"] == 1 and fa["frame_asks"] == 3
+    assert fa["more_local"] == 3 and fa["shipped_after_local"] == 1
+    assert fa["frame_after_local"] == 3
+    assert len(fa["list"]) == 7
+    rows = {(r["family"], r["demos"], r["query"]): r
+            for r in fa["list"]}
+    r24 = rows[("enclosed_fill", 2, 4)]
+    assert r24["need"] == "frame_after_local"
+    assert r24["local_asks"] == 4 and r24["frame_asks"] == 1
+    assert r24["frame_pool"] == 4 and r24["grade"] == "right"
+    assert r24["frames"] == [{"input": "5555/5005/5005/5555",
+                              "candidate": "5555/5005/5005/5555",
+                              "reply": "5555/5775/5775/5555",
+                              "refutes": True, "status": "answered"}]
+    r221 = rows[("enclosed_fill", 2, 21)]
+    assert r221["frame_pool"] == 7
+    assert r221["frames"][0]["input"] == "9999/9009/9009/9999"
+    assert r221["frames"][0]["reply"] == "9999/9559/9559/9999"
+    r327 = rows[("enclosed_fill", 3, 27)]
+    assert r327["local_asks"] == 2 and r327["frame_pool"] == 7
+    assert r327["frames"][0]["input"] == "22222/20002/20002/22222"
+    assert r327["frames"][0]["reply"] == "22222/24442/24442/22222"
+    assert rows[("complete_h", 2, 3)]["local_asks"] == 6
+    assert rows[("complete_h", 4, 2)]["local_asks"] == 4
+    assert rows[("enclosed_fill", 2, 17)]["local_asks"] == 4
+    r2014 = rows[("recolour_by_size", 2, 14)]
+    assert r2014["local_asks"] == 1 and r2014["shipped_asks"] == 1
+    assert report["synthetic"]["totals"]["shipped"]["in"] == {
+        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+    assert report["local_rule_small"]["own"]["fits"] == 20
+    assert report["local_rule_ask_needs"]["asks"] == 41
     assert report["met"] == 11 and report["taken"] == 12
     assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
 

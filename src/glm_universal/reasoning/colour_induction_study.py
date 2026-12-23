@@ -5,6 +5,8 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 499: ``frame_ask`` measures the declared continuation on the 7 still-refused candidate-unread synthetic queries of ``COLOUR_INDUCTION_STUDY.md`` §20 — local probes up to 12 asks, the shipped ``ask_loop`` if unread, then the new readable frame probe if ambiguous — and the stored report is retaken with the ``frame_ask`` block; the candidate is not in the shipped ``FITTED``).*
+
 *Last altered 23 December 2026 (Phase 498: ``local_rule_small`` measures the structured local-rule class ``CANDIDATE_SMALL`` of ``COLOUR_INDUCTION_STUDY.md`` §21 on the seen 50 stored ARC tasks and the 1,800 synthetic queries — its own fits and grades, and the synthetic reading with it added to the fitted list — and the stored report is retaken with the ``local_rule_small`` block; the candidate is not in the shipped ``FITTED``).*
 
 *Last altered 23 December 2026 (Phase 497: ``local_rule_ask_needs`` works out what the 7 still-refused candidate-unread synthetic queries of ``COLOUR_INDUCTION_STUDY.md`` §19 need — more local probes, the shipped ask after a refuted candidate, or separating asks from the declared pools with the combined survivors — by measurement only; no solver, pool or family changes and the stored report is retaken with the ``local_rule_ask_needs`` block).*
@@ -118,7 +120,7 @@ from . import pipeline_kit as pk
 __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
            "task", "task_with_rule", "synthetic", "arc",
            "local_rule_candidate", "local_rule_ask", "local_rule_ask_needs",
-           "local_rule_small", "binary",
+           "local_rule_small", "frame_ask", "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -988,6 +990,101 @@ def local_rule_small() -> Dict[str, object]:
     }
 
 
+def frame_ask() -> Dict[str, object]:
+    """Measure the declared continuation of Phase 499 on the 7 still-refused
+    candidate-unread synthetic queries of §20 (``COLOUR_INDUCTION_STUDY.md``
+    §22): local probes up to ``max_asks=12`` (``more_local``); if ``unread``,
+    the shipped ``ask_loop`` at 3 asks (``shipped_after_local``); if
+    ``ambiguous``, the new readable frame probe ``ci.frame_ask_loop`` at 3
+    asks (``frame_after_local``).  No solver, pool or family changes; the
+    candidate is not in the shipped ``FITTED``."""
+    fam = ci.CANDIDATE_FITTED
+    fams = ci.FITTED + (fam,)
+    max_local, max_shipped, max_frame = 12, 3, 3
+    records: List[Dict[str, object]] = []
+    for fam_name in IN_VOCAB + OUT_VOCAB:
+        for d in DEMOS:
+            for qn in range(QUERIES):
+                seed = qn + 1000 * d
+                pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+                reading = ci.read_task(pairs, qx, fitted=fams)
+                if not any(s.name == fam.name and s.unread
+                           for s in reading["survivors"]):
+                    continue
+                first = ci.local_rule_ask_loop(pairs, qx, rule, max_asks=3)
+                if first["status"] == "answered":
+                    continue
+                local = ci.local_rule_ask_loop(pairs, qx, rule,
+                                               max_asks=max_local)
+                local_asks = len(local["asks"])
+                shipped_asks = frame_asks = 0
+                frame_pool = 0
+                frames: List[Dict[str, object]] = []
+                if local["status"] == "answered":
+                    need = "more_local"
+                    final_status = local["status"]
+                    final_answer = local.get("answer")
+                    final_surv = list(local["survivors"])
+                elif local["status"] == "ambiguous":
+                    need = "frame_after_local"
+                    demos = _demos_after_asks(pairs, local["asks"])
+                    bg = ci.background(demos, qx)
+                    frame_pool = len(ci.frame_probe_pool(demos, qx, bg))
+                    loop = ci.frame_ask_loop(demos, qx, rule,
+                                             max_asks=max_frame)
+                    frames = [{k: a[k] for k in ("input", "candidate",
+                                                  "reply", "refutes",
+                                                  "status")}
+                              for a in loop["asks"]]
+                    frame_asks = len(frames)
+                    final_status = loop["status"]
+                    final_answer = loop.get("answer")
+                    final_surv = list(loop["survivors"])
+                else:
+                    need = "shipped_after_local"
+                    demos = _demos_after_asks(pairs, local["asks"])
+                    shipped = ci.ask_loop(demos, qx, rule,
+                                          max_asks=max_shipped)
+                    shipped_asks = len(shipped["asks"])
+                    final_status = shipped["status"]
+                    final_answer = shipped.get("answer")
+                    final_surv = list(shipped["survivors"])
+                grade = ("refused" if final_status != "answered"
+                         else "right" if final_answer == qy else "wrong")
+                records.append({
+                    "family": fam_name, "demos": d, "query": qn,
+                    "seed": seed, "need": need, "local_asks": local_asks,
+                    "shipped_asks": shipped_asks,
+                    "frame_asks": frame_asks, "frame_pool": frame_pool,
+                    "status": final_status, "grade": grade,
+                    "survivors": final_surv, "frames": frames})
+
+    def _sum(key: str) -> int:
+        return sum(int(r[key]) for r in records)    # type: ignore[arg-type]
+
+    return {
+        "family": fam.name, "shipped": False,
+        "max_local_asks": max_local, "max_shipped_asks": max_shipped,
+        "max_frame_asks": max_frame,
+        "queries": len(records),
+        "right": sum(1 for r in records if r["grade"] == "right"),
+        "wrong": sum(1 for r in records if r["grade"] == "wrong"),
+        "refused": sum(1 for r in records if r["grade"] == "refused"),
+        "asks": _sum("local_asks") + _sum("shipped_asks")
+        + _sum("frame_asks"),
+        "local_asks": _sum("local_asks"),
+        "shipped_asks": _sum("shipped_asks"),
+        "frame_asks": _sum("frame_asks"),
+        "more_local": sum(1 for r in records
+                          if r["need"] == "more_local"),
+        "shipped_after_local": sum(
+            1 for r in records if r["need"] == "shipped_after_local"),
+        "frame_after_local": sum(
+            1 for r in records if r["need"] == "frame_after_local"),
+        "list": records,
+    }
+
+
 # ── binary tasks unchanged ─────────────────────────────────────────────────
 
 def _binary_arg(name: str, q: int) -> str:
@@ -1055,6 +1152,7 @@ def compute() -> Dict[str, object]:
               "local_rule_ask": local_rule_ask(),
               "local_rule_ask_needs": local_rule_ask_needs(),
               "local_rule_small": local_rule_small(),
+              "frame_ask": frame_ask(),
               "lean": _lean(), "tool": _tool(), "queries": QUERIES,
               "demos": list(DEMOS), "in_vocab": list(IN_VOCAB),
               "out_vocab": list(OUT_VOCAB)}

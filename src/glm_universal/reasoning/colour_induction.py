@@ -4,6 +4,14 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 499: the readable frame probe of
+``COLOUR_INDUCTION_STUDY.md`` §22 -- ``frame_probe_pool`` builds small
+frame grids the local-rule candidate ``local_rule_3x3`` can fully read,
+``frame_ask_choice`` picks the first frame on which its reply differs from
+another survivor's reply, and ``frame_ask_loop`` asks the oracle while the
+verdict is ``ambiguous`` and the candidate is present; measured and not
+shipped, so ``FITTED`` and the shipped ask machinery are unchanged).*
+
 *Last altered 23 December 2026 (Phase 498: one candidate structured
 local-rule class with few parameters defined as ``CANDIDATE_SMALL`` of
 ``COLOUR_INDUCTION_STUDY.md`` §21 -- the fitted family ``local_rule_small``
@@ -209,6 +217,7 @@ __all__ = [
     "read_task", "verdict",
     "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
     "local_rule_pool", "local_rule_ask_choice", "local_rule_ask_loop",
+    "frame_probe_pool", "frame_ask_choice", "frame_ask_loop",
     "induce_colour_text", "induce_tool_text", "arc_names",
     "arc_task_path", "arc_task", "arc_solve", "arc_text", "USAGE",
 ]
@@ -1915,6 +1924,133 @@ def local_rule_ask_loop(pairs: Pairs, query: Grid,
         asks.append({"input": grid_text(x),
                      "reply": None if y is None else grid_text(y),
                      "reads": sum(len(s.unread) for s in cand),
+                     "before": before,
+                     "after": len(reading["survivors"]),  # type: ignore[arg-type]
+                     "status": r["status"]})
+    return {"status": r["status"], "answer": r.get("answer"),
+            "asks": asks, "no_input": no_input,
+            "survivors": [s.name for s in reading["survivors"]],
+            "demonstrations": len(demos)}
+
+
+def frame_probe_pool(pairs: Pairs, query: Grid,
+                     bg: Optional[int] = None) -> List[Grid]:
+    """The declared readable frame probes for the local-rule candidate
+    ``local_rule_3x3`` (Phase 499, ``COLOUR_INDUCTION_STUDY.md`` §22).
+
+    Frames in fixed order: height ``h`` in ``(3, 4, 5)``, width ``w`` in
+    ``(3, 4, 5)``, border colour ``c`` in 1..9 with ``c != bg``; the grid is
+    ``h`` by ``w`` of the background with a one-cell border of colour ``c``
+    and the interior still background.  The query, a demonstration input and
+    a repeat grid are skipped.  A frame is kept only when the candidate
+    fitted on ``pairs`` can fully read it (no unread label from
+    :func:`_apply_local_rule_3x3`).  The pool is empty when the candidate
+    does not fit the demonstrations."""
+    bg = background(pairs, query) if bg is None else bg
+    table = _fit_local_rule_3x3(pairs, bg)
+    if table is None:
+        return []
+    seen = {query} | {x for x, _ in pairs}
+    out: List[Grid] = []
+    for h in (3, 4, 5):
+        for w in (3, 4, 5):
+            for c in range(1, 10):
+                if c == bg:
+                    continue
+                grid = [[bg] * w for _ in range(h)]
+                for j in range(w):
+                    grid[0][j] = c
+                    grid[h - 1][j] = c
+                for i in range(h):
+                    grid[i][0] = c
+                    grid[i][w - 1] = c
+                g = tuple(tuple(row) for row in grid)
+                if g in seen or g in out:
+                    continue
+                _pred, unread = _apply_local_rule_3x3(table, g, bg)
+                if unread:
+                    continue
+                out.append(g)
+    return out
+
+
+def frame_ask_choice(pairs: Pairs, query: Grid,
+                     reading: Optional[Dict[str, object]] = None,
+                     bg: Optional[int] = None) -> Optional[Grid]:
+    """The first frame of :func:`frame_probe_pool` on which the candidate
+    survivor's reply differs from at least one other survivor's reply, or
+    ``None`` when no candidate survivor is present or no frame splits it
+    that way (Phase 499, ``COLOUR_INDUCTION_STUDY.md`` §22)."""
+    fams = FITTED + (CANDIDATE_FITTED,)
+    if reading is None:
+        reading = read_task(pairs, query, fitted=fams)
+    surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
+    if not any(s.name == CANDIDATE_FITTED.name for s in surv):
+        return None
+    bg = int(reading["background"]) if bg is None else bg  # type: ignore[arg-type]
+    info = _outcome_info(reading, pairs, bg, fitted=fams)
+    for g in frame_probe_pool(pairs, query, bg):
+        reps = [info(s, g)[0] for s in surv]
+        cand = [rep for s, rep in zip(surv, reps)
+                if s.name == CANDIDATE_FITTED.name]
+        if not cand:
+            continue
+        c_pred = cand[0]
+        if any(rep != c_pred for s, rep in zip(surv, reps)
+               if s.name != CANDIDATE_FITTED.name):
+            return g
+    return None
+
+
+def frame_ask_loop(pairs: Pairs, query: Grid,
+                   oracle: Callable[[Grid], Optional[Grid]],
+                   max_asks: int = 3) -> Dict[str, object]:
+    """Solve with the shipped families plus the local-rule candidate, and
+    while the verdict is ``ambiguous`` and a ``local_rule_3x3`` survivor is
+    present, ask the oracle for the chosen readable frame, add a grid reply
+    as a new demonstration and read afresh, up to ``max_asks`` asks
+    (Phase 499, ``COLOUR_INDUCTION_STUDY.md`` §22).
+
+    A no-output reply keeps only the survivors that also give no output on
+    the probe and adds no demonstration, as :func:`ask_loop` does.  The
+    candidate is not in the shipped ``FITTED`` and this loop does not change
+    :func:`ask_loop`."""
+    fams = FITTED + (CANDIDATE_FITTED,)
+    demos = list(pairs)
+    reading = read_task(demos, query, fitted=fams)
+    r = verdict(reading)
+    asks: List[Dict[str, object]] = []
+    no_input = False
+    while r["status"] == "ambiguous" and len(asks) < max_asks:
+        surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
+        if not any(s.name == CANDIDATE_FITTED.name for s in surv):
+            break
+        bg = int(reading["background"])             # type: ignore[arg-type]
+        x = frame_ask_choice(demos, query, reading, bg)
+        if x is None:
+            no_input = True
+            break
+        before = len(surv)
+        info = _outcome_info(reading, demos, bg, fitted=fams)
+        c_pred = None
+        for s in surv:
+            if s.name == CANDIDATE_FITTED.name:
+                c_pred = info(s, x)[0]
+        y = oracle(x)
+        if y is None:
+            out = _outcome_fn(reading, demos, bg, fitted=fams)
+            keep = [s for s in surv if out(s, x) is None]
+            reading = dict(reading, survivors=keep)
+            r = verdict(reading)
+        else:
+            demos = demos + [(x, y)]
+            reading = read_task(demos, query, fitted=fams)
+            r = verdict(reading)
+        asks.append({"input": grid_text(x),
+                     "candidate": None if c_pred is None else grid_text(c_pred),
+                     "reply": None if y is None else grid_text(y),
+                     "refutes": bool(y is not None and c_pred is not None
+                                     and y != c_pred),
                      "before": before,
                      "after": len(reading["survivors"]),  # type: ignore[arg-type]
                      "status": r["status"]})
