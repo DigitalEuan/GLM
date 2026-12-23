@@ -16,6 +16,8 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 22 October 2026 (the date of the Phase 178 record); the marks of each part were committed before that part's first measurement.
 
+*Last altered 23 December 2026 (Phase 481 pre-registration: §10 declares one bounded round on the `rule-induction` row — three exact families added to `reasoning/colour_induction.py`, the parameter-free operators `scale_by_distinct` and `bar_of_cells` and the fitted family `row_marker_colour`, with marks V1–V5 and E1 fixed before any code edit or wider solver run; the 50 stored tasks are declared seen, not held out, and no fresh held-out ARC set is in the tree).*
+
 > **How this reconstruction was made.** From the Phase 178 record of
 > [`MASTER_PLAN.md`](../MASTER_PLAN.md), the "colour induction" and "frame
 > plane" rows and the paragraph "Colour grids, objects and the frame plane" of
@@ -320,6 +322,58 @@ time reversal) as declared families rather than refusals — taken by Phase 179
 `plane_partner` is the reason for this round's span guard, which had been
 argued from a measurement; 3+1 dimensions; holding `tool frame`'s ask open in
 the conversation.
+
+## 10. Rule induction widened: three exact families on the stored ARC tasks (Phase 481)
+
+*Added 23 December 2026 (Phase 481). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9; §9 above). No fresh held-out ARC set is in the tree. The 50
+stored tasks, `source_material/done/arc_agi_17/data/training` (byte-identical
+to the supplied `ARC_AGI/ARC_50`), were seen in Phase 178 and again in Phases
+312 and 480. So every figure here is a **development measurement on seen
+tasks**, not a held-out result, and no held-out claim is made. This round
+answers §9's first bullet in part ("a wider vocabulary that pays its way on
+real grids").
+
+**What is added.** Three exact families to the vocabulary of
+`reasoning/colour_induction.py`, and nothing else:
+
+1. operator `scale_by_distinct`: scale each cell by `k` by `k`, where `k` is
+   the number of distinct non-background colours of the input (`k ≥ 1`);
+2. operator `bar_of_cells`: if the grid has at least one non-background cell
+   and all non-background cells have one colour `c`, output one row of `k`
+   copies of `c`, where `k` is the number of non-background cells; otherwise
+   no output;
+3. fitted family `row_marker_colour`: every row has exactly one
+   non-background cell (its marker) and the output has the input's shape with
+   each row one colour; the row's colour is a function of the marker's
+   column, fitted across the demonstrations. It is tested by leave-one-out
+   like the other fitted families of `FITTED`; a query row whose marker
+   column no demonstration showed is unread and refuses.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **V1** | the widened solver on the 50 stored ARC tasks (seen tasks; development measurement only) | at least 5 right and 0 wrong |
+| **V2** | the two tasks right before the round: `1e0a9b12`, `ae58858e` | both stay right |
+| **V3** | the stored synthetic generator, the invariant reading and the binary tasks: retaken report marks C1, C5, C6 and B | C1, C5, C6 and B true, with 0 wrong in vocabulary and 0 wrong outside |
+| **V4** | each new family has a positive control on its declared task and a negative control that refuses: an unseen marker column for `row_marker_colour`, a grid with two non-background colours for `bar_of_cells`, a row with two markers for `row_marker_colour` | the focused tests hold |
+| **V5** | the stored report `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh; §10 records its figures and marks; the Phase 178 record in §3 and the reconstruction's §8.1 stay as written; `ARC_AGI`'s mark G6 recomputes the solver tally live through `reasoning/colour_induction.arc_solve`, so G6's recorded tally and `test_arc_agi.py`'s pin are restated to the new exact tally, dated | report fresh, figures match, G6 restated |
+| **E1** | exactness and the holds | exact integers, tuples and strings only; 0 float sites and 0 float divisions in changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
+
+**Expected, if the families fit as a first probe showed.** The 5 right tasks
+would be `1e0a9b12`, `ae58858e`, `a85d4709` (`row_marker_colour`),
+`b91ae062` (`scale_by_distinct`) and `d631b094` (`bar_of_cells`), with 0 wrong
+and 45 refused. The first probe ran on those two candidate rules before this
+declaration and is disclosed here.
+
+**What this does not do.** It makes no held-out claim; it does not widen the
+vocabulary beyond the three families; it does not take the separating-example
+ask, the span-rule family set or three-step chains of §9; it does not change
+`source_material/`.
 
 ## In one paragraph
 
