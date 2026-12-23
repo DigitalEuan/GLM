@@ -1,0 +1,98 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 23 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'planned: the fallback ask round on the 1,080 in-vocabulary queries read against the
+  122 ambiguous or unread refusals of the Phase 483 baseline, with marks S1–S8 and E1.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/colour_induction.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - evaluation/colour_ask_pool.py
+  - tests/test_colour_ask_pool.py
+  prose: COLOUR_ASK_POOL_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: COLOUR_ASK_POOL_STUDY
+junctions: []
+last_altered: 23 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  - S7
+  - S8
+  - E1
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: When the declared colour-induction ask pool holds no usable input, does a two-grid fallback
+  built from the query's own colours answer the two residual ambiguous refusals right within three asks,
+  with no wrong answer and no change to any query the declared pool already answers, and do the stored
+  reports and the holds stay unchanged?
+recomputed_by: '`glm_universal.evaluation.colour_ask_pool.colour_ask_pool_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-the-code
+  heading: 1. The marks, declared before the code
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-files
+  heading: 3. Files
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-controls-and-refusals
+  heading: 5. Controls and refusals
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'When the pool has no usable input: a two-probe fallback ask on colour induction'
+verdict: 'The answer should be yes. Phase 483 stored `_derived/colour_ask_read_report.json` at 120 right,
+  0 wrong and 2 still refused of the 122 ambiguous or unread in-vocabulary refusals, both residual refusals
+  ambiguous: `mirror_h` seed 2024 is still ambiguous after one separating ask and then has no usable input,
+  and `recolour_by_size` seed 2023 has no usable input at the first ask. The round keeps the Phase 482
+  and 483 declared pool and choice unchanged and adds a fallback of at most two grids, tried only when
+  `ask_choice` finds no usable input in that pool: a two-cell bar of the first non-background colour of
+  the query, and a two-cell pair of two distinct colours. A new report `_derived/colour_ask_pool_report.json`
+  of 23 December 2026 is expected to read all 122 refusals answered right with 0 wrong, 0 still refused,
+  121 right in one ask and one right in two asks, and the Phase 483 fixed tasks, no-output control and
+  reports unchanged. No held-out claim is made; the 50 stored ARC tasks stay seen.'
+wobble_deps: []
