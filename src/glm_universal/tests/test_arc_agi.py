@@ -3,6 +3,8 @@
 Created 16 December 2026 (Phase 312).  The marks are those of
 ``studies/ARC_AGI_STUDY.md`` §3, declared before the module and tool existed.
 
+*Last altered 23 December 2026 (Phase 494: the live solver tally over the 50 stored tasks is 10 right, 0 wrong and 40 refused after the line-drawing operator ``lines_to_hub`` of ``COLOUR_INDUCTION_STUDY.md`` §17 adds ``d43fd935``; mark G6's recorded tally is restated, dated).*
+
 *Last altered 23 December 2026 (Phase 493: the live solver tally over the 50 stored tasks is 9 right, 0 wrong and 41 refused after the per-object operator ``lift_objects`` of ``COLOUR_INDUCTION_STUDY.md`` §16 adds ``5521c0d9``; mark G6's recorded tally is restated, dated).*
 
 *Last altered 23 December 2026 (Phase 488: the live solver tally over the 50
@@ -80,11 +82,12 @@ def test_arc50_tasks_identical_and_solver_tally():
     assert tasks["new_tasks"] == tasks["old_tasks"] == 50
     assert tasks["overlap"] == tasks["identical"] == 50
     assert tasks["loader_files"] == 2
-    assert tasks["right"] == 9 and tasks["wrong"] == 0
-    assert tasks["refused"] == 41
+    assert tasks["right"] == 10 and tasks["wrong"] == 0
+    assert tasks["refused"] == 40
     assert tasks["right_tasks"] == ["00dbd492", "1e0a9b12", "45737921",
                                     "5521c0d9", "7953d61e", "a85d4709",
-                                    "ae58858e", "b91ae062", "d631b094"]
+                                    "ae58858e", "b91ae062", "d43fd935",
+                                    "d631b094"]
     folder = report["folder_04"]
     assert folder["elements"] == 118
     assert folder["molecules"] == 82

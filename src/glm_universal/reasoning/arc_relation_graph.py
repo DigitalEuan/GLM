@@ -1,5 +1,9 @@
 """The supplied ``ARC_AGI/ARC_50`` colour-relation graph, read exactly.
 
+*Last altered 23 December 2026 (Phase 494: G6 restated live to 10 right, 0
+wrong and 40 refused after the line-drawing operator ``lines_to_hub`` of
+``COLOUR_INDUCTION_STUDY.md`` §17 adds ``d43fd935``).*
+
 *Last altered 23 December 2026 (Phase 488: G6 restated live to 8 right, 0
 wrong and 42 refused after the three new colour-induction families of
 ``COLOUR_INDUCTION_STUDY.md`` §11).*
@@ -255,20 +259,20 @@ def relation_graph_report(path: Optional[Path] = None) -> Dict[str, object]:
                    and not tool_unknown.ok
                    and route == "tool arc graph")},
         {"mark": "G6",
-         "says": "ARC_50 tasks are byte-identical to arc_agi_17 (9 right, 0 "
-                 "wrong, 41 refused on the Phase 493 solver); 04 stores 118 "
+         "says": "ARC_50 tasks are byte-identical to arc_agi_17 (10 right, 0 "
+                 "wrong, 40 refused on the Phase 494 solver); 04 stores 118 "
                  "elements, 82 molecules and 36 bonds and needs absent "
                  "external files or float",
          "holds": (tasks["new_tasks"] == 50 and tasks["old_tasks"] == 50
                    and tasks["overlap"] == 50 and tasks["identical"] == 50
                    and tasks["loader_files"] == 2
-                   and tasks["right"] == 9 and tasks["wrong"] == 0
-                   and tasks["refused"] == 41
+                   and tasks["right"] == 10 and tasks["wrong"] == 0
+                   and tasks["refused"] == 40
                    and tasks["right_tasks"] == ["00dbd492", "1e0a9b12",
                                                 "45737921", "5521c0d9",
                                                 "7953d61e", "a85d4709",
                                                 "ae58858e", "b91ae062",
-                                                "d631b094"]
+                                                "d43fd935", "d631b094"]
                    and folder_04["elements"] == 118
                    and folder_04["molecules"] == 82
                    and folder_04["bonds"] == 36

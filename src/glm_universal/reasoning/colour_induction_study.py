@@ -5,6 +5,8 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 494: no family and no set count changes; the line-drawing operator ``lines_to_hub`` joins ``COLOUR_INDUCTION_STUDY.md`` §17 and the stored report is retaken; the in-vocabulary set stays 15 families (1,350 queries) and the out-of-vocabulary set stays 5 families (450 queries)).*
+
 *Last altered 23 December 2026 (Phase 493: no family and no set count changes; the per-object operator ``lift_objects`` joins ``COLOUR_INDUCTION_STUDY.md`` §16 and the stored report is retaken; the in-vocabulary set stays 15 families (1,350 queries) and the out-of-vocabulary set stays 5 families (450 queries)).*
 
 *Last altered 23 December 2026 (Phase 492: the fresh in-vocabulary families

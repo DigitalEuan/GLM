@@ -4,15 +4,17 @@
 
 **Question.** What does the supplied `ARC_AGI` item give the machine across its two folders, `04` and `ARC_50`?
 
-**Verdict.** `ARC_50` adds one exact capability: its 161-node, 140-edge colour-relation graph state is read without float by `reasoning/arc_relation_graph.py` and answered as `tool arc graph`, with all 6 marks G1-G6 met. Its 50 task files are byte-identical to the existing `arc_agi_17/data/training` set, so `tool arc` already covers them (2 right, 0 wrong, 48 refused at Phase 312; 9 right, 0 wrong, 41 refused at Phase 493, a dated restatement; 8 right, 0 wrong, 42 refused at Phase 488). The `04` folder is read and set aside: its encoding system is float-based and depends on an external `GMHGL` module and KB file that are not present.
+**Verdict.** `ARC_50` adds one exact capability: its 161-node, 140-edge colour-relation graph state is read without float by `reasoning/arc_relation_graph.py` and answered as `tool arc graph`, with all 6 marks G1-G6 met. Its 50 task files are byte-identical to the existing `arc_agi_17/data/training` set, so `tool arc` already covers them (2 right, 0 wrong, 48 refused at Phase 312; 10 right, 0 wrong, 40 refused at Phase 494, a dated restatement; 9 right, 0 wrong, 41 refused at Phase 493; 8 right, 0 wrong, 42 refused at Phase 488). The `04` folder is read and set aside: its encoding system is float-based and depends on an external `GMHGL` module and KB file that are not present.
 
-**Deciding figure.** 161 unique nodes, 140 edges, edge weight 2,022 reconciled across 7 transform types, 92 colour pairs, 10 global colour mappings with 7 distinct values, 50 task files byte-identical to `arc_agi_17` (9 right, 0 wrong, 41 refused at Phase 493; 8 right, 0 wrong, 42 refused at Phase 488; 2 right, 0 wrong, 48 refused at Phase 312), 6 of 6 marks and 6 tests.
+**Deciding figure.** 161 unique nodes, 140 edges, edge weight 2,022 reconciled across 7 transform types, 92 colour pairs, 10 global colour mappings with 7 distinct values, 50 task files byte-identical to `arc_agi_17` (10 right, 0 wrong, 40 refused at Phase 494; 9 right, 0 wrong, 41 refused at Phase 493; 8 right, 0 wrong, 42 refused at Phase 488; 2 right, 0 wrong, 48 refused at Phase 312), 6 of 6 marks and 6 tests.
 
 **Recomputed by.** `glm_universal.reasoning.arc_relation_graph.relation_graph_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 16 December 2026 by `python3 -m glm_universal.intake scaffold ARC_AGI` (directive D22). §3 was written before the module, tool route or tests existed.*
+
+*Last altered 23 December 2026 (Phase 494: the live solver tally over the 50 stored tasks is restated to 10 right, 0 wrong and 40 refused after the line-drawing operator `lines_to_hub` of `COLOUR_INDUCTION_STUDY.md` §17 adds `d43fd935`; G6 and §8 are dated-amended and the Phase 312, 481, 488 and 493 records are kept).*
 
 *Last altered 23 December 2026 (Phase 493: the live solver tally over the 50 stored tasks is restated to 9 right, 0 wrong and 41 refused after the per-object operator `lift_objects` of `COLOUR_INDUCTION_STUDY.md` §16 adds `5521c0d9`; G6 and §8 are dated-amended and the Phase 312, 481 and 488 records are kept).*
 
@@ -29,7 +31,7 @@
 * `04/` — the data-object encoding system: MOG/Golay encodings of elements, molecules and bonds, experiment scripts, training runs, images, stored JSON results and two Lean attempts. The stored results name 118 elements, 82 molecules and 36 bonds. The README's `scripts/ubp_unified_v5.py` is a symlink to `../../GMHGL/ubp_unified_v5.py`, which is absent; the KB loader points to `/home/z/my-project/upload/ubp_system_kb.json`; the README's `mog_cube_1/` folder is absent; and `encoding_spec.py` uses `float(`. The folder is read as named evidence and set aside in §6.
 * `ARC_50/` — 50 ARC tasks with train/test pairs, an `arc_loader` package and `data/crg_state.json`, a 161-node, 140-edge colour-relation graph state.
 
-What this round takes: the exact reading and validation of `crg_state.json`, carried as `reasoning/arc_relation_graph.py` and `tool arc graph`; and a byte-for-byte check that the 50 tasks are the existing `arc_agi_17` set, measured through the existing `tool arc` (9 right, 0 wrong, 41 refused at Phase 493; 8 right, 0 wrong, 42 refused at Phase 488; 5 right, 0 wrong, 45 refused at Phase 481; 2 right, 0 wrong, 48 refused at Phase 312). The `arc_loader` package is not copied: the existing tool reads the same JSON schema, and adding a second loader would give one task format two sources (D21).
+What this round takes: the exact reading and validation of `crg_state.json`, carried as `reasoning/arc_relation_graph.py` and `tool arc graph`; and a byte-for-byte check that the 50 tasks are the existing `arc_agi_17` set, measured through the existing `tool arc` (10 right, 0 wrong, 40 refused at Phase 494; 9 right, 0 wrong, 41 refused at Phase 493; 8 right, 0 wrong, 42 refused at Phase 488; 5 right, 0 wrong, 45 refused at Phase 481; 2 right, 0 wrong, 48 refused at Phase 312). The `arc_loader` package is not copied: the existing tool reads the same JSON schema, and adding a second loader would give one task format two sources (D21).
 
 ## 2. The questions
 
@@ -47,14 +49,14 @@ What this round takes: the exact reading and validation of `crg_state.json`, car
 | **G3** | the colour relations read exactly: edge colours lie in 0..9, 92 distinct input/output colour pairs, the global mapping has 10 keys 0..9 with values 0..9 and 7 distinct output values | the counts and ranges match |
 | **G4** | no float on the path: position deltas and size ratios are `Fraction` values (68 and 48 distinct values), and the module has no float literal, no `float()` call and no certain float division | the exactness census reports none and the values are all `Fraction` |
 | **G5** | the tool and route answer: `tool arc graph` reports the exact graph counts and figures; `tool arc` with no argument still lists 50 tasks and `tool arc 1e0a9b12` is still right; the English phrase `read the arc relation graph` reaches `tool arc graph`; an unknown task is still refused | every tool and route check holds |
-| **G6** | the folder evidence holds: all 50 `ARC_50` task files are byte-identical to `arc_agi_17/data/training`; the existing solver answers 9 right, 0 wrong and 41 refused (Phase 493 restatement, dated 23 December 2026; at Phase 488 it answered 8 right, 0 wrong and 42 refused; at Phase 481 it answered 5 right, 0 wrong and 45 refused; at Phase 312 it answered 2 right, 0 wrong and 48 refused); `04/data` declares 118 elements, 82 molecules and 36 bonds; `04/scripts/ubp_unified_v5.py` does not resolve and `encoding_spec.py` uses `float(` | every measured fact holds |
+| **G6** | the folder evidence holds: all 50 `ARC_50` task files are byte-identical to `arc_agi_17/data/training`; the existing solver answers 10 right, 0 wrong and 40 refused (Phase 494 restatement, dated 23 December 2026; at Phase 493 it answered 9 right, 0 wrong and 41 refused; at Phase 488 it answered 8 right, 0 wrong and 42 refused; at Phase 481 it answered 5 right, 0 wrong and 45 refused; at Phase 312 it answered 2 right, 0 wrong and 48 refused); `04/data` declares 118 elements, 82 molecules and 36 bonds; `04/scripts/ubp_unified_v5.py` does not resolve and `encoding_spec.py` uses `float(` | every measured fact holds |
 
 The study fails as a whole if any mark fails. No Lean verification is claimed; the two supplied Lean attempts in `04/` are not built here and no new Lean file is written.
 
 ## 4. Controls
 
 * The task comparison reads bytes of both supplied folders, not parsed JSON, so formatting also has to agree.
-* The solver tally is recomputed over all 50 `ARC_50` task files with the existing `colour_induction.arc_solve`; the nine right tasks are `00dbd492`, `1e0a9b12`, `45737921`, `5521c0d9`, `7953d61e`, `a85d4709`, `ae58858e`, `b91ae062` and `d631b094` (Phase 493; the eight right at Phase 488 were the same list without `5521c0d9`; the five right at Phase 481 were `1e0a9b12`, `a85d4709`, `ae58858e`, `b91ae062` and `d631b094`; at Phase 312 the two right tasks were `1e0a9b12` and `ae58858e`), and no task is wrong.
+* The solver tally is recomputed over all 50 `ARC_50` task files with the existing `colour_induction.arc_solve`; the ten right tasks are `00dbd492`, `1e0a9b12`, `45737921`, `5521c0d9`, `7953d61e`, `a85d4709`, `ae58858e`, `b91ae062`, `d43fd935` and `d631b094` (Phase 494; the nine right at Phase 493 were the same list without `d43fd935`; the eight right at Phase 488 were the same list without `5521c0d9`; the five right at Phase 481 were `1e0a9b12`, `a85d4709`, `ae58858e`, `b91ae062` and `d631b094`; at Phase 312 the two right tasks were `1e0a9b12` and `ae58858e`), and no task is wrong.
 * The graph reader parses floats with `Fraction`; an altered stored count would fail the per-type reconciliation, and the module's float census is run on the source file itself.
 * The tool controls include the existing task list, one right task, the unknown-task refusal and the English route.
 
@@ -84,7 +86,7 @@ No Lean obligation is added this round. The supplied `04/encoding_definition_att
 
 ## 8. The measurement
 
-The module and tests were written after §3, and `relation_graph_report()` recomputes the marks of §3 from the supplied folders: 161 unique nodes, 140 edges, total weight 2,022 reconciled across 7 transform types, 92 colour pairs, 10 global mappings with 7 distinct values, 68 position deltas and 48 size ratios as exact `Fraction` values, 50 task files byte-identical to `arc_agi_17`, the existing solver at 9 right, 0 wrong and 41 refused (Phase 493; 8 right, 0 wrong and 42 refused at Phase 488; 5 right, 0 wrong and 45 refused at Phase 481; 2 right, 0 wrong and 48 refused at Phase 312), and the stored `04` counts 118 elements, 82 molecules and 36 bonds. `test_arc_agi.py` holds 6 tests; all 6 of 6 marks hold.
+The module and tests were written after §3, and `relation_graph_report()` recomputes the marks of §3 from the supplied folders: 161 unique nodes, 140 edges, total weight 2,022 reconciled across 7 transform types, 92 colour pairs, 10 global mappings with 7 distinct values, 68 position deltas and 48 size ratios as exact `Fraction` values, 50 task files byte-identical to `arc_agi_17`, the existing solver at 10 right, 0 wrong and 40 refused (Phase 494; 9 right, 0 wrong and 41 refused at Phase 493; 8 right, 0 wrong and 42 refused at Phase 488; 5 right, 0 wrong and 45 refused at Phase 481; 2 right, 0 wrong and 48 refused at Phase 312), and the stored `04` counts 118 elements, 82 molecules and 36 bonds. `test_arc_agi.py` holds 6 tests; all 6 of 6 marks hold.
 
 | mark | result |
 |---|---|
@@ -94,6 +96,8 @@ The module and tests were written after §3, and `relation_graph_report()` recom
 | **G4** | met |
 | **G5** | met |
 | **G6** | met |
+
+*Last altered 23 December 2026 (Phase 494: G6 restated live to 10 right, 0 wrong, 40 refused with `d43fd935` added; the line-drawing operator `lines_to_hub` is declared in `COLOUR_INDUCTION_STUDY.md` §17).*
 
 *Last altered 23 December 2026 (Phase 493: G6 restated live to 9 right, 0 wrong, 41 refused with `5521c0d9` added; the per-object operator `lift_objects` is declared in `COLOUR_INDUCTION_STUDY.md` §16).*
 

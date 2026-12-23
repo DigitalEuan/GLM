@@ -3,6 +3,12 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 494: one test added for the line-drawing
+ operator `lines_to_hub` of `COLOUR_INDUCTION_STUDY.md` §17 -- 35 operators,
+ 11 chain steps, no two-step composition, the hub-line control, the no-hub,
+ two-hub and crossing refusals, and the stored task `d43fd935` answered right
+ by `lines_to_hub`).*
+
 *Last altered 23 December 2026 (Phase 493: one test added for the per-object
  operator `lift_objects` of `COLOUR_INDUCTION_STUDY.md` §16 -- 34 operators,
  11 chain steps, no two-step composition, the up-by-height control, the
@@ -464,7 +470,7 @@ def test_enclosed_fill_by_size_answers_refuses_and_defaults():
 
 def test_lift_objects_moves_objects_up_by_their_height_and_refuses():
     ops = {o.name: o for o in ci.operators()}
-    assert len(ci.operators()) == 34 and len(ci.chain_steps()) == 11
+    assert len(ci.operators()) == 35 and len(ci.chain_steps()) == 11
     op = ops["lift_objects"]
     assert op.shape_keep and not op.count_keep and not op.composes
     firsts = [o for o in ci.operators()
@@ -493,6 +499,54 @@ def test_lift_objects_moves_objects_up_by_their_height_and_refuses():
     assert r["status"] == "answered"
     assert "lift_objects" in r["survivors"]
     assert "lift_objects" in r["tested"]
+
+
+def test_lines_to_hub_draws_lines_from_aligned_markers_and_refuses():
+    ops = {o.name: o for o in ci.operators()}
+    assert len(ci.operators()) == 35 and len(ci.chain_steps()) == 11
+    op = ops["lines_to_hub"]
+    assert op.shape_keep and not op.count_keep and not op.composes
+    firsts = [o for o in ci.operators()
+              if o.name != "identity" and o.composes]
+    assert len(firsts) == 32 and "lines_to_hub" not in {o.name for o in firsts}
+    # one 2x2 hub at rows 2-3, cols 2-3: 2 draws down its column, 1 draws
+    # right along its row, 6 and 5 are not aligned with the hub and stay put
+    grid = ((0, 0, 2, 0, 6),
+            (0, 0, 0, 0, 0),
+            (1, 0, 3, 3, 0),
+            (0, 0, 3, 3, 4),
+            (0, 5, 0, 0, 0))
+    want = ((0, 0, 2, 0, 6),
+            (0, 0, 2, 0, 0),
+            (1, 1, 3, 3, 0),
+            (0, 0, 3, 3, 4),
+            (0, 5, 0, 0, 0))
+    assert ci.lines_to_hub(grid, 0) == want
+    # no hub: every object is a single cell
+    assert ci.lines_to_hub(((0, 1), (2, 0)), 0) is None
+    # two multi-cell objects: no single hub
+    two = ((2, 2, 0, 0), (0, 0, 0, 0), (3, 3, 0, 0), (3, 3, 0, 0))
+    assert ci.lines_to_hub(two, 0) is None
+    # a line that would cross another object refuses, never paints over it
+    cross = ((0, 0, 0, 0, 0),
+             (0, 0, 0, 3, 3),
+             (2, 0, 5, 3, 3),
+             (0, 0, 0, 0, 0))
+    assert ci.lines_to_hub(cross, 0) is None
+    ok, _text, fig = ci.arc_text("d43fd935")
+    assert ok and fig["status"] == "right" and fig["wrong"] == 0
+    assert fig["right"] == fig["tests"]
+    task = ci.arc_task("d43fd935")
+    pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+             for p in task["train"]]
+    bg = ci.background(pairs)
+    assert all(ci.lines_to_hub(x, bg) == y for x, y in pairs)
+    r = ci.solve(pairs, ci._g(task["test"][0]["input"]))
+    assert r["status"] == "answered"
+    assert "lines_to_hub" in r["survivors"]
+    assert "lines_to_hub" in r["tested"]
+    assert not any("lines_to_hub" in name for name in r["survivors"]
+                   if name != "lines_to_hub")
 
 
 def test_tool_arc_reads_a_stored_task():

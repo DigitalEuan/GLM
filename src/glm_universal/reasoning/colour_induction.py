@@ -4,6 +4,14 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 494: one exact line-drawing operator
+added to the vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §17 --
+``lines_to_hub`` draws a straight line of a marker's colour from each
+single-cell marker aligned with the one multi-cell object (the hub) to the
+hub's edge, keeps the shape, returns ``None`` on a line that would cross
+another object or when there is not exactly one hub, and carries
+``composes=False`` so it is tried as a single operator only).*
+
 *Last altered 23 December 2026 (Phase 493: one exact per-object operator
 added to the vocabulary of ``COLOUR_INDUCTION_STUDY.md`` §16 --
 ``lift_objects`` moves each 4-connected object up by its own height, keeps
@@ -88,7 +96,9 @@ by 2 and 3 and by the number of distinct non-background colours
 count of non-background cells; ``bar_of_objects``: one row of the one
 non-background colour, as long as the count of 4-connected non-background
 objects); swapping the two colours inside an
-connected two-colour object (``swap_in_objects``); tiling ``1x2``, ``2x1``,
+connected two-colour object (``swap_in_objects``); lifting each 4-connected
+object up by its own height (``lift_objects``); drawing a straight line of a
+marker's colour to the one multi-cell hub (``lines_to_hub``); tiling ``1x2``, ``2x1``,
 ``2x2`` and the four quarter turns (``tile_turn``: rows
 ``g | rotate270(g)`` and ``rotate180(g) | rotate90(g)`` on a square grid);
 mirrors (the grid beside its mirror image, above it, and the four-fold
@@ -449,6 +459,52 @@ def lift_objects(g: Grid, bg: int) -> Optional[Grid]:
     return tuple(tuple(row) for row in out)
 
 
+def lines_to_hub(g: Grid, bg: int) -> Optional[Grid]:
+    """Draw a straight line from each single-cell marker to the hub: the
+    one 4-connected non-background object with more than one cell (Phase
+    494).  A marker that shares a row of the hub's row span draws along its
+    row to the hub's nearer column edge; a marker that shares a column of
+    the hub's column span draws along its column to the hub's nearer row
+    edge; a marker that shares neither is left alone.  ``None`` when there is
+    not exactly one hub and every other object is a single cell, or when a
+    line would write over a cell that is not background."""
+    comps = components(g, bg)
+    big = [(col, cells) for col, cells in comps if len(cells) > 1]
+    if len(big) != 1:
+        return None
+    _hub_col, hub_cells = big[0]
+    h0 = min(r for r, _ in hub_cells)
+    h1 = max(r for r, _ in hub_cells)
+    c0 = min(c for _, c in hub_cells)
+    c1 = max(c for _, c in hub_cells)
+    out = [list(row) for row in g]
+    for col, cells in comps:
+        if len(cells) > 1:
+            continue
+        r, c = cells[0]
+        if h0 <= r <= h1:
+            if c < c0:
+                line = [(r, cc) for cc in range(c + 1, c0)]
+            elif c > c1:
+                line = [(r, cc) for cc in range(c1 + 1, c)]
+            else:
+                return None
+        elif c0 <= c <= c1:
+            if r < h0:
+                line = [(rr, c) for rr in range(r + 1, h0)]
+            elif r > h1:
+                line = [(rr, c) for rr in range(h1 + 1, r)]
+            else:
+                return None
+        else:
+            continue
+        for rr, cc in line:
+            if out[rr][cc] != bg:
+                return None
+            out[rr][cc] = col
+    return tuple(tuple(row) for row in out)
+
+
 def _mirror_h(g: Grid) -> Grid:
     return tuple(tuple(row) + tuple(reversed(row)) for row in g)
 
@@ -550,6 +606,8 @@ _OPERATORS: Tuple[Operator, ...] = (
     _o("swap_in_objects", swap_in_objects, False, True),
     # per-object lift (single operator only, not a two-step chain step)
     _o("lift_objects", lift_objects, False, True, composes=False),
+    # line drawing to the hub (single operator only, not a two-step chain step)
+    _o("lines_to_hub", lines_to_hub, False, True, composes=False),
     # tiling
     _o("tile1x2", lambda g, bg: tile(g, 1, 2)),
     _o("tile2x1", lambda g, bg: tile(g, 2, 1)),

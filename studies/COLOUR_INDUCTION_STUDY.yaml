@@ -26,9 +26,12 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   queries and stays within 64 states after a step. Phase 493 development measurement (seen tasks): 9 of
   50 right, 0 wrong, 41 refused; 1,183 right, 0 wrong, 167 refused of 1,350 in vocabulary; 0 right, 0
   wrong, 450 refused of 450 outside; binary 200 of 200; 11 of 12 marks (only L missed); the per-object
-  lift operator answers `5521c0d9` right and leaves the stored synthetic figures unchanged. Part B 8 of
-  8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside;
-  Thomas–Wigner 60 of 60.'
+  lift operator answers `5521c0d9` right and leaves the stored synthetic figures unchanged. Phase 494
+  development measurement (seen tasks): 10 of 50 right, 0 wrong, 40 refused; 1,183 right, 0 wrong, 167
+  refused of 1,350 in vocabulary; 0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200; 11
+  of 12 marks (only L missed); the line-drawing operator answers `d43fd935` right and leaves the stored
+  synthetic figures unchanged. Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside
+  the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
 directives:
 - D13
 evidence: []
@@ -220,5 +223,12 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   height: the 50 stored tasks read 9 of 50 right, 0 wrong, 41 refused (`5521c0d9` is the new right task);
   in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350; outside the vocabulary 0 right, 0 wrong, 450
   refused of 450; the invariant reading skips 640,627 hypotheses over 1,800 queries with 0 verdicts changed;
-  and the retaken report holds 11 of 12 marks (only L missed; the 200 binary tasks are unchanged).'
+  and the retaken report holds 11 of 12 marks (only L missed; the 200 binary tasks are unchanged). A Phase
+  494 development measurement on the same seen 50 stored ARC tasks (no held-out claim) adds one exact
+  line-drawing operator, `lines_to_hub`, which draws a straight line from each single-cell marker aligned
+  with the one multi-cell object (the hub) to the hub''s edge: the 50 stored tasks read 10 of 50 right,
+  0 wrong, 40 refused (`d43fd935` is the new right task); in vocabulary 1,183 right, 0 wrong, 167 refused
+  of 1,350; outside the vocabulary 0 right, 0 wrong, 450 refused of 450; the invariant reading skips 641,709
+  hypotheses over 1,800 queries with 0 verdicts changed; and the retaken report holds 11 of 12 marks (only
+  L missed; the 200 binary tasks are unchanged).'
 wobble_deps: []
