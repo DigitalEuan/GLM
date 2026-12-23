@@ -1,0 +1,127 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 23 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: Pending; the probe predicts 1,060 right, 0 wrong and 20 refused through the conversation
+  (938 answered right before any question, 122 answered right after 123 replies), with the Phase 485 report
+  unchanged at 1,059 right, 0 wrong and 21 refused.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - evaluation/colour_conversation.py
+  - reasoning/colour_induction.py
+  - reasoning/colour_induction_study.py
+  - reasoning/indefinite_integrals.py
+  - reasoning/language_sources.py
+  - reasoning/nl_composition.py
+  - reasoning/nl_composition_tasks.py
+  - reasoning/pipeline_kit.py
+  - reasoning/prose_codeblocks.py
+  - reasoning/prose_definitions.py
+  - reasoning/prose_paragraphs.py
+  - reasoning/prose_shapes.py
+  - reasoning/school_phrases.py
+  - reasoning/yaml_aliases.py
+  - reasoning/yaml_grammar.py
+  - reasoning/yaml_nodes.py
+  - reasoning/yaml_tag_tasks.py
+  - reasoning/yaml_tags.py
+  - runtime/colour_question.py
+  - runtime/conversation.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - evaluation/colour_conversation_full.py
+  - tests/test_colour_conversation_full.py
+  prose: COLOUR_CONVERSATION_FULL_STUDY.md
+  test:
+  - test_indefinite_integrals.py
+  - test_language_sources.py
+  - test_nl_composition.py
+  - test_prose_codeblocks.py
+  - test_prose_definitions.py
+  - test_prose_paragraphs.py
+  - test_prose_shapes.py
+  - test_school_phrases.py
+  - test_wiring_round.py
+  - test_yaml_aliases.py
+  - test_yaml_grammar.py
+  - test_yaml_nodes.py
+  - test_yaml_tags.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: COLOUR_CONVERSATION_FULL_STUDY
+junctions: []
+last_altered: 23 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - M8
+  - P1
+  - P2
+  - P3
+  - P4
+  - E1
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: After Phase 486 routes a shape-mixed task to the colour solver, does the full colour conversation
+  over the 1,080 in-vocabulary queries answer 1,060 right with 0 wrong and 20 refused, and do the language
+  test pins and stored reports go back level with the live harvest of 1,876 records, with the holds, calibration
+  gates and iron catch test unchanged?
+recomputed_by: '`glm_universal.evaluation.colour_conversation_full.colour_conversation_full_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-marks-declared-before-the-code
+  heading: 1. The marks, declared before the code
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-files
+  heading: 3. Files
+- anchor: 4-the-result
+  heading: 4. The result
+- anchor: 5-controls-and-refusals
+  heading: 5. Controls and refusals
+- anchor: 6-the-next-upcoming-development-tasks-and-the-benefit-note
+  heading: 6. The next upcoming development tasks, and the benefit note
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The colour conversation after the route fix, and the language pins leveled to the live harvest
+verdict: Pre-registered on 23 December 2026 before any code edit; the measurement of record is pending
+  under marks M1–M8, P1–P4 and E1.
+wobble_deps: []
