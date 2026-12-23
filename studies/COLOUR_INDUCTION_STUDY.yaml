@@ -34,9 +34,13 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   40 refused; 1,183 right, 0 wrong, 167 refused of 1,350 in vocabulary; 0 right, 0 wrong, 450 refused
   of 450 outside; binary 200 of 200; 11 of 12 marks (only L missed); the fitted 3x3 local-rule candidate
   fits 1 stored task (`396d80d7`), answers 0 stored tasks right, and would cost 31 answered in-vocabulary
-  queries (1,152 right, 0 wrong, 198 refused with it added), so it is measured and not shipped. Part B
-  8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside the families, 0 wrong of 360 outside;
-  Thomas–Wigner 60 of 60.'
+  queries (1,152 right, 0 wrong, 198 refused with it added), so it is measured and not shipped. Phase
+  496 development measurement (seen tasks): 10 of 50 right, 0 wrong, 40 refused; 1,183 right, 0 wrong,
+  167 refused of 1,350 in vocabulary; 0 right, 0 wrong, 450 refused of 450 outside; binary 200 of 200;
+  11 of 12 marks (only L missed); the local-neighbourhood ask answers 25 of 32 candidate-unread synthetic
+  queries right, 0 wrong, 7 still refused, in 54 asks at 3 asks; 5 of 6 marks met as written (H2 missed
+  on its no-output clause). Part B 8 of 8 marks at the second take: 536 right, 0 wrong of 1,080 inside
+  the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
 directives:
 - D13
 evidence: []
@@ -245,5 +249,12 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   family, kept out of the shipped vocabulary under a declared decision rule: the candidate fits 1 stored
   task (`396d80d7`) and answers 0 stored tasks right and 0 wrong, so the stored tally stays 10 of 50 right,
   0 wrong, 40 refused; with the candidate added it would lose 31 answered in-vocabulary queries (1,183
-  to 1,152), so it is not shipped and the shipped tallies stay as Phase 494.'
+  to 1,152), so it is not shipped and the shipped tallies stay as Phase 494. A Phase 496 development measurement
+  on the same seen 50 stored ARC tasks (no held-out claim) adds the ask for a grid that shows the unread
+  3x3 neighbourhoods of the Phase 495 candidate: on the 1,800 synthetic queries 32 queries have the candidate
+  leaving local neighbourhoods unread on the query and, with the task''s true rule as oracle at 3 asks,
+  the ask loop answers 25 right, 0 wrong and 7 still refused in 54 asks; on `396d80d7` the declared probe
+  pool holds 16 grids and the first shows the first missing key at its centre; the stored tally stays
+  10 right, 0 wrong, 40 refused, the candidate stays not shipped, and 5 of 6 marks are met as written
+  (H2 missed on its no-output clause, recorded in §19).'
 wobble_deps: []

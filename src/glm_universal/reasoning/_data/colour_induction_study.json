@@ -57,6 +57,52 @@
   "sorry": 0,
   "theorems": 0
  },
+ "local_rule_ask": {
+  "asks": 54,
+  "by_demos": {
+   "2": {
+    "asks": 37,
+    "refused": 5,
+    "right": 15,
+    "unread": 20,
+    "wrong": 0
+   },
+   "3": {
+    "asks": 9,
+    "refused": 1,
+    "right": 6,
+    "unread": 7,
+    "wrong": 0
+   },
+   "4": {
+    "asks": 8,
+    "refused": 1,
+    "right": 4,
+    "unread": 5,
+    "wrong": 0
+   }
+  },
+  "family": "local_rule_3x3",
+  "max_asks": 3,
+  "no_input": 0,
+  "queries": 1800,
+  "refused": 7,
+  "right": 25,
+  "shipped": false,
+  "stored": {
+   "asked": false,
+   "background": 7,
+   "centre_is_unread_key": true,
+   "first_key": "177777777",
+   "first_probe": "177/777/777",
+   "keys": 52,
+   "pool": 16,
+   "task": "396d80d7",
+   "unread": 16
+  },
+  "unread": 32,
+  "wrong": 0
+ },
  "local_rule_candidate": {
   "arc": {
    "details": {
@@ -212,7 +258,7 @@
   "recolour_by_exact_size"
  ],
  "queries": 30,
- "source_digest": "080b22ac91267c8348b35d1173113a9eb8291ef14a2d2c8861b415aef6fc785d",
+ "source_digest": "26007e360bf3040adda1bda614b87629abf1669055f3f71f169501ead4459a49",
  "synthetic": {
   "by_demos": {
    "2": {

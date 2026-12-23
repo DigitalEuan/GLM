@@ -5,6 +5,8 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 496: ``local_rule_ask`` measures the local-neighbourhood ask of ``COLOUR_INDUCTION_STUDY.md`` §19 on the 1,800 synthetic queries with the task's own true rule as oracle at 3 asks and records the declared probe pool on the stored task ``396d80d7``; the candidate stays not shipped, the sets stay 15 families (1,350 queries) inside and 5 families (450 queries) outside and the stored report is retaken with the ask block).*
+
 *Last altered 23 December 2026 (Phase 495: ``synthetic`` accepts an optional ``fitted`` list and ``local_rule_candidate`` measures the candidate family ``local_rule_3x3`` of ``COLOUR_INDUCTION_STUDY.md`` §18 on the seen 50 stored ARC tasks and the 1,800 synthetic queries; the candidate is not in the shipped ``FITTED``; the sets stay 15 families (1,350 queries) inside and 5 families (450 queries) outside and the stored report is retaken with the candidate block).*
 
 *Last altered 23 December 2026 (Phase 494: no family and no set count changes; the line-drawing operator ``lines_to_hub`` joins ``COLOUR_INDUCTION_STUDY.md`` §17 and the stored report is retaken; the in-vocabulary set stays 15 families (1,350 queries) and the out-of-vocabulary set stays 5 families (450 queries)).*
@@ -111,7 +113,7 @@ from . import pipeline_kit as pk
 
 __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
            "task", "task_with_rule", "synthetic", "arc",
-           "local_rule_candidate", "binary",
+           "local_rule_candidate", "local_rule_ask", "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -676,6 +678,84 @@ def local_rule_candidate() -> Dict[str, object]:
     }
 
 
+def local_rule_ask() -> Dict[str, object]:
+    """Measure the local-neighbourhood ask of the candidate family
+    (``colour_induction.CANDIDATE_FITTED``) on the 1,800 synthetic queries
+    with the task's own true rule as oracle at ``max_asks=3``, and the
+    declared probe pool on the stored task ``396d80d7`` (Phase 496,
+    ``COLOUR_INDUCTION_STUDY.md`` §19).  The candidate is not in the
+    shipped ``FITTED`` and the shipped ask loop is unchanged."""
+    fam = ci.CANDIDATE_FITTED
+    fams = ci.FITTED + (fam,)
+    max_asks = 3
+    queries = unread = right = wrong = refused = asks = no_input = 0
+    by_demos: Dict[str, Dict[str, int]] = {
+        str(d): {"unread": 0, "right": 0, "wrong": 0,
+                 "refused": 0, "asks": 0}
+        for d in sorted(DEMOS)}
+    for fam_name in IN_VOCAB + OUT_VOCAB:
+        for d in DEMOS:
+            for qn in range(QUERIES):
+                seed = qn + 1000 * d
+                pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+                queries += 1
+                reading = ci.read_task(pairs, qx, fitted=fams)
+                if not any(s.name == fam.name and s.unread
+                           for s in reading["survivors"]):
+                    continue
+                unread += 1
+                row = by_demos[str(d)]
+                row["unread"] += 1
+                loop = ci.local_rule_ask_loop(pairs, qx, rule,
+                                              max_asks=max_asks)
+                row["asks"] += len(loop["asks"])
+                asks += len(loop["asks"])
+                if loop["no_input"]:
+                    no_input += 1
+                if loop["status"] == "answered":
+                    key = "right" if loop["answer"] == qy else "wrong"
+                else:
+                    key = "refused"
+                row[key] += 1
+                if key == "right":
+                    right += 1
+                elif key == "wrong":
+                    wrong += 1
+                else:
+                    refused += 1
+    # the stored task the candidate fits: the probe pool only, since stored
+    # tasks carry no true rule to answer a probe
+    task = ci.arc_task("396d80d7")
+    pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+             for p in task["train"]]
+    query = ci._g(task["test"][0]["input"])
+    bg = ci.background(pairs, query)
+    table = fam.fit(pairs, bg)
+    _out, unread_labels = fam.apply(table, query, bg)
+    pool = ci.local_rule_pool(pairs, query, bg)
+    first = pool[0] if pool else None
+    keys = [k for k in sorted({ci._neighbourhood_3x3(query, r, c, bg)
+                               for r in range(len(query))
+                               for c in range(len(query[0]))
+                               if query[r][c] == bg}) if k not in table]
+    centre = (ci._neighbourhood_3x3(first, 1, 1, bg)
+              if first is not None else None)
+    stored = {
+        "task": "396d80d7", "background": bg, "keys": len(table),
+        "unread": len(unread_labels), "pool": len(pool),
+        "first_probe": None if first is None else ci.grid_text(first),
+        "first_key": None if not keys else "".join(str(v) for v in keys[0]),
+        "centre_is_unread_key": bool(first is not None and keys
+                                     and centre == keys[0]),
+        "asked": False,
+    }
+    return {"family": fam.name, "shipped": False, "max_asks": max_asks,
+            "queries": queries, "unread": unread, "right": right,
+            "wrong": wrong, "refused": refused, "asks": asks,
+            "no_input": no_input, "by_demos": by_demos,
+            "stored": stored}
+
+
 # ── binary tasks unchanged ─────────────────────────────────────────────────
 
 def _binary_arg(name: str, q: int) -> str:
@@ -740,6 +820,7 @@ def _tool() -> Dict[str, object]:
 def compute() -> Dict[str, object]:
     report = {"synthetic": synthetic(), "arc": arc(), "binary": binary(),
               "local_rule_candidate": local_rule_candidate(),
+              "local_rule_ask": local_rule_ask(),
               "lean": _lean(), "tool": _tool(), "queries": QUERIES,
               "demos": list(DEMOS), "in_vocab": list(IN_VOCAB),
               "out_vocab": list(OUT_VOCAB)}

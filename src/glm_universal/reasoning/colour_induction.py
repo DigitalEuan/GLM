@@ -4,6 +4,16 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 496: the local-neighbourhood ask of
+``COLOUR_INDUCTION_STUDY.md`` §19 -- ``local_rule_pool``,
+``local_rule_ask_choice`` and ``local_rule_ask_loop`` build one 3x3 probe
+grid per unread 3x3 neighbourhood key of the candidate family
+``local_rule_3x3`` on the query, ask the oracle for the first probe not yet
+asked, add a grid reply as a demonstration and read afresh, up to
+``max_asks`` asks; ``_outcome_info`` and ``_outcome_fn`` take an optional
+``fitted`` list; ``FITTED``, the shipped ask machinery and the candidate's
+not-shipped status are unchanged).*
+
 *Last altered 23 December 2026 (Phase 495: one fitted 3x3 local background
 rule defined as the candidate family ``CANDIDATE_FITTED`` of
 ``COLOUR_INDUCTION_STUDY.md`` §18 and measured without being added to
@@ -189,6 +199,7 @@ __all__ = [
     "chain_steps", "FITTED", "CANDIDATE_FITTED", "read_invariants",
     "read_task", "verdict",
     "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
+    "local_rule_pool", "local_rule_ask_choice", "local_rule_ask_loop",
     "induce_colour_text", "induce_tool_text", "arc_names",
     "arc_task_path", "arc_task", "arc_solve", "arc_text", "USAGE",
 ]
@@ -1427,15 +1438,17 @@ def fallback_pool(pairs: Pairs, query: Grid,
     return out
 
 
-def _outcome_info(reading: Dict[str, object], pairs: Pairs, bg: int):
+def _outcome_info(reading: Dict[str, object], pairs: Pairs, bg: int,
+                  fitted=None):
     """A function giving one survivor's reply and missing labels on a grid.
 
     The reply is its output grid or ``None`` (no output, including an unread
     fitted parameter); the labels are the fitted family's missing labels on
     that grid (empty for an operator and when the family can give an
-    output).  Phase 483."""
+    output).  Phase 483.  ``fitted`` is the fitted family list, default the
+    shipped ``FITTED`` (Phase 496)."""
     ops = {o.name: o for o in operators()}
-    fams = {f.name: f for f in FITTED}
+    fams = {f.name: f for f in (FITTED if fitted is None else tuple(fitted))}
     cached: Dict[str, object] = {}
 
     def info(s: Survivor, g: Grid) -> Tuple[Optional[Grid], List[str]]:
@@ -1456,10 +1469,12 @@ def _outcome_info(reading: Dict[str, object], pairs: Pairs, bg: int):
     return info
 
 
-def _outcome_fn(reading: Dict[str, object], pairs: Pairs, bg: int):
+def _outcome_fn(reading: Dict[str, object], pairs: Pairs, bg: int,
+                fitted=None):
     """A function giving one survivor's reply on a grid: its output grid or
-    ``None`` (no output, including an unread fitted parameter)."""
-    info = _outcome_info(reading, pairs, bg)
+    ``None`` (no output, including an unread fitted parameter).  ``fitted``
+    is passed to :func:`_outcome_info` (Phase 496)."""
+    info = _outcome_info(reading, pairs, bg, fitted)
 
     def out(s: Survivor, g: Grid) -> Optional[Grid]:
         return info(s, g)[0]
@@ -1638,6 +1653,107 @@ def ask_loop(pairs: Pairs, query: Grid,
             "after": len(reading["survivors"]),   # type: ignore[arg-type]
             "status": r["status"],
         })
+    return {"status": r["status"], "answer": r.get("answer"),
+            "asks": asks, "no_input": no_input,
+            "survivors": [s.name for s in reading["survivors"]],
+            "demonstrations": len(demos)}
+
+
+def local_rule_pool(pairs: Pairs, query: Grid,
+                    bg: Optional[int] = None) -> List[Grid]:
+    """The declared probe grids for the unread 3x3 neighbourhoods of the
+    local-rule candidate on the query (Phase 496,
+    ``COLOUR_INDUCTION_STUDY.md`` §19).
+
+    One 3x3 grid per unread neighbourhood key the candidate lacks on a
+    background cell of the query, in sorted key order: the grid whose three
+    rows are the key's three rows.  The centre cell of that grid is
+    background (a key of a background cell has the background at its
+    centre), so its 3x3 neighbourhood is exactly that key.  The query, a
+    demonstration input and a repeat grid are skipped.  The pool is empty
+    when the candidate does not fit the demonstrations."""
+    bg = background(pairs, query) if bg is None else bg
+    table = _fit_local_rule_3x3(pairs, bg)
+    if table is None:
+        return []
+    keys = set()
+    for r in range(len(query)):
+        for c in range(len(query[0])):
+            if query[r][c] != bg:
+                continue
+            k = _neighbourhood_3x3(query, r, c, bg)
+            if k not in table:
+                keys.add(k)
+    seen = {query} | {x for x, _ in pairs}
+    out: List[Grid] = []
+    for k in sorted(keys):
+        g = (tuple(k[0:3]), tuple(k[3:6]), tuple(k[6:9]))
+        if g not in seen and g not in out:
+            out.append(g)
+    return out
+
+
+def local_rule_ask_choice(pairs: Pairs, query: Grid,
+                          bg: Optional[int] = None,
+                          asked: Sequence[Grid] = ()) -> Optional[Grid]:
+    """The first grid of :func:`local_rule_pool` that is not in ``asked``
+    (the probes already asked), or ``None`` when none is left (Phase 496)."""
+    seen = set(asked)
+    for g in local_rule_pool(pairs, query, bg):
+        if g not in seen:
+            return g
+    return None
+
+
+def local_rule_ask_loop(pairs: Pairs, query: Grid,
+                        oracle: Callable[[Grid], Optional[Grid]],
+                        max_asks: int = 3) -> Dict[str, object]:
+    """Solve with the shipped families plus the local-rule candidate, and
+    while the verdict is ``unread`` because a ``local_rule_3x3`` survivor
+    leaves 3x3 neighbourhoods unread on the query, ask the oracle for the
+    first probe grid of :func:`local_rule_pool` not yet asked, add a grid
+    reply as a new demonstration and read afresh, up to ``max_asks`` asks
+    (Phase 496, ``COLOUR_INDUCTION_STUDY.md`` §19).
+
+    A no-output reply keeps only the survivors that also give no output on
+    the probe, as :func:`ask_loop` does.  The candidate is not in the
+    shipped ``FITTED`` and this loop does not change :func:`ask_loop`."""
+    fams = FITTED + (CANDIDATE_FITTED,)
+    demos = list(pairs)
+    reading = read_task(demos, query, fitted=fams)
+    r = verdict(reading)
+    asks: List[Dict[str, object]] = []
+    asked: List[Grid] = []
+    no_input = False
+    while r["status"] == "unread" and len(asks) < max_asks:
+        surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
+        cand = [s for s in surv
+                if s.name == CANDIDATE_FITTED.name and s.unread]
+        if not cand:
+            break
+        bg = int(reading["background"])             # type: ignore[arg-type]
+        x = local_rule_ask_choice(demos, query, bg, asked)
+        if x is None:
+            no_input = True
+            break
+        asked.append(x)
+        before = len(surv)
+        y = oracle(x)
+        if y is None:
+            out = _outcome_fn(reading, demos, bg, fitted=fams)
+            keep = [s for s in surv if out(s, x) is None]
+            reading = dict(reading, survivors=keep)
+            r = verdict(reading)
+        else:
+            demos = demos + [(x, y)]
+            reading = read_task(demos, query, fitted=fams)
+            r = verdict(reading)
+        asks.append({"input": grid_text(x),
+                     "reply": None if y is None else grid_text(y),
+                     "reads": sum(len(s.unread) for s in cand),
+                     "before": before,
+                     "after": len(reading["survivors"]),  # type: ignore[arg-type]
+                     "status": r["status"]})
     return {"status": r["status"], "answer": r.get("answer"),
             "asks": asks, "no_input": no_input,
             "survivors": [s.name for s in reading["survivors"]],

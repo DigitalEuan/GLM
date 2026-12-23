@@ -3,6 +3,13 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 496: one test added for the
+ local-neighbourhood ask of `COLOUR_INDUCTION_STUDY.md` §19 -- the probe
+ pool and choice, the 5x5 shadow control answered right in 2 asks with 0
+ wrong, the max-asks-0 and no-output controls, the empty pool when the
+ candidate does not fit, the 16-grid pool on `396d80d7` and the stored
+ `local_rule_ask` block).*
+
 *Last altered 23 December 2026 (Phase 495: one test added for the local-rule
  candidate `local_rule_3x3` of `COLOUR_INDUCTION_STUDY.md` §18 -- 9 fitted
  families, 35 operators, 11 chain steps, the 5x5 shadow control with its
@@ -620,6 +627,122 @@ def test_local_rule_candidate_fits_one_stored_task_and_is_not_shipped():
         "queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert cand["synthetic"]["by_demos"]["3"] == {
         "queries": 450, "right": 405, "wrong": 0, "refused": 45}
+
+
+def test_local_rule_ask_reads_unread_neighbourhoods_and_respects_the_holds():
+    for name in ("local_rule_pool", "local_rule_ask_choice",
+                 "local_rule_ask_loop"):
+        assert name in ci.__all__
+    assert ci.CANDIDATE_FITTED not in ci.FITTED
+    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.chain_steps()) == 11
+
+    def shadow(ones):
+        grid = [[0] * 5 for _ in range(5)]
+        for r, c in ones:
+            grid[r][c] = 1
+        out = [row[:] for row in grid]
+        for r in range(5):
+            for c in range(5):
+                if grid[r][c] == 0 and r > 0 and grid[r - 1][c] == 1:
+                    out[r][c] = 2
+        return ci._g(grid), ci._g(out)
+
+    def rule(g):
+        h, w = len(g), len(g[0])
+        out = [[g[r][c] if g[r][c] != 0 else 0 for c in range(w)]
+               for r in range(h)]
+        for r in range(h):
+            for c in range(w):
+                if g[r][c] == 0 and r > 0 and g[r - 1][c] == 1:
+                    out[r][c] = 2
+        return tuple(tuple(row) for row in out)
+
+    a, b = shadow([(2, 2)])
+    q1, w1 = shadow([(1, 1)])
+    q2, w2 = shadow([(2, 2), (2, 3)])
+    pairs = [(a, b), (a, b), (a, b)]
+    fams = ci.FITTED + (ci.CANDIDATE_FITTED,)
+    # a single-1 query is already answered: no probe, no ask
+    assert ci.local_rule_pool(pairs, q1) == []
+    loop = ci.local_rule_ask_loop(pairs, q1, rule, max_asks=3)
+    assert loop["status"] == "answered" and loop["answer"] == w1
+    assert loop["asks"] == []
+    # a two-1 query is unread: 4 declared probes, one per missing key, in
+    # sorted key order, each showing its key at the centre cell
+    table = ci.CANDIDATE_FITTED.fit(pairs, 0)
+    before = ci.verdict(ci.read_task(pairs, q2, fitted=fams))
+    assert before["status"] == "unread"
+    pool = ci.local_rule_pool(pairs, q2)
+    assert [ci.grid_text(g) for g in pool] == [
+        "000/000/011", "000/000/110", "011/000/000", "110/000/000"]
+    for g in pool:
+        key = ci._neighbourhood_3x3(g, 1, 1, 0)
+        assert key not in table and g[1][1] == 0
+        assert ci.grid_text(g).replace("/", "") == "".join(
+            str(v) for v in key)
+    assert ci.local_rule_ask_choice(pairs, q2) == pool[0]
+    assert ci.local_rule_ask_choice(pairs, q2, asked=pool) is None
+    # the ask loop answers the two-1 query right in 2 asks with 0 wrong
+    loop = ci.local_rule_ask_loop(pairs, q2, rule, max_asks=3)
+    assert loop["status"] == "answered" and loop["answer"] == w2
+    assert len(loop["asks"]) == 2 and loop["no_input"] is False
+    assert [a["input"] for a in loop["asks"]] == [
+        "000/000/011", "011/000/000"]
+    assert loop["asks"][0]["reads"] == 4
+    # max_asks=0 leaves the query unread with no ask
+    loop = ci.local_rule_ask_loop(pairs, q2, rule, max_asks=0)
+    assert loop["status"] == "unread" and loop["asks"] == []
+    # a no-output reply adds no demonstration and keeps the candidate, which
+    # also gives no output on the probe, as the general no-output rule does
+    loop = ci.local_rule_ask_loop(pairs, q2, lambda g: None, max_asks=3)
+    assert loop["status"] == "unread" and len(loop["asks"]) == 3
+    assert loop["demonstrations"] == 3
+    assert loop["survivors"] == ["local_rule_3x3"]
+    # a candidate that does not fit gives an empty pool
+    x = ci._g([[0, 1], [0, 0]])
+    y = ci._g([[0, 2], [0, 0]])
+    assert ci.local_rule_pool([(x, y)], x) == []
+    # the stored task it fits: 16 unread neighbourhoods, 16 probes, the
+    # first probe shows the first missing key at its centre
+    task = ci.arc_task("396d80d7")
+    pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+             for p in task["train"]]
+    query = ci._g(task["test"][0]["input"])
+    bg = ci.background(pairs, query)
+    stored_pool = ci.local_rule_pool(pairs, query, bg)
+    assert len(stored_pool) == 16
+    assert ci.grid_text(stored_pool[0]) == "177/777/777"
+    assert ci._neighbourhood_3x3(stored_pool[0], 1, 1, bg) == (1, 7, 7, 7, 7,
+                                                              7, 7, 7, 7)
+    # the stored report records the ask and the candidate is still not shipped
+    report = cis.current()
+    assert report is not None
+    ask = report["local_rule_ask"]
+    assert ask["family"] == "local_rule_3x3"
+    assert ask["shipped"] is False and ask["max_asks"] == 3
+    assert ask["queries"] == 1800 and ask["unread"] == 32
+    assert ask["right"] == 25 and ask["wrong"] == 0
+    assert ask["refused"] == 7 and ask["asks"] == 54
+    assert ask["no_input"] == 0
+    assert ask["by_demos"]["2"] == {
+        "unread": 20, "right": 15, "wrong": 0, "refused": 5, "asks": 37}
+    assert ask["by_demos"]["3"] == {
+        "unread": 7, "right": 6, "wrong": 0, "refused": 1, "asks": 9}
+    assert ask["by_demos"]["4"] == {
+        "unread": 5, "right": 4, "wrong": 0, "refused": 1, "asks": 8}
+    assert ask["stored"] == {
+        "task": "396d80d7", "background": 7, "keys": 52, "unread": 16,
+        "pool": 16, "first_probe": "177/777/777",
+        "first_key": "177777777", "centre_is_unread_key": True,
+        "asked": False}
+    assert report["local_rule_candidate"]["shipped"] is False
+    assert report["arc"]["right"] == [
+        "00dbd492", "1e0a9b12", "45737921", "5521c0d9", "7953d61e",
+        "a85d4709", "ae58858e", "b91ae062", "d43fd935", "d631b094"]
+    assert report["arc"]["wrong"] == [] and report["arc"]["refused"] == 40
+    assert report["met"] == 11 and report["taken"] == 12
+    assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
 
 
 def test_tool_arc_reads_a_stored_task():
