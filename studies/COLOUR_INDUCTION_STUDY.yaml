@@ -102,6 +102,7 @@ question: Can the agreement gate of `tool induce` be carried from 0/1 grids to c
   B)?
 recomputed_by: (hand-written argument; nothing to recompute)
 related:
+- COLOUR_ASK_READ_STUDY
 - COLOUR_ASK_STUDY
 - GLM_ACADEMIC_PAPER
 - IMPROPER_FRAME_STUDY

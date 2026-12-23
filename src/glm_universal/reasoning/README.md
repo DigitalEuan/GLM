@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 23 December 2026 (Phase 483, `COLOUR_ASK_READ_STUDY.md`): `colour_induction.py`'s `ask_choice` triggers the unread parameter the query needs and ranks by fully read survivors then labels hit; `ask_loop` records what each ask triggered and resolved; the reading sentence names the missing parameter; no module is added and the module count stays 385).*
+
 *Last altered 23 December 2026 (Phase 482, `COLOUR_ASK_STUDY.md`): `colour_induction.py` gains the separating-example ask (`candidate_pool`, `ask_choice`, `ask_text`, `ask_loop`) and `colour_induction_study.py` gains `task_with_rule`; `tool induce` names one further grid in an ambiguous or unread colour refusal; no module is added and the module count stays 385).*
 
 *Last altered 23 December 2026 (Phase 481, `COLOUR_INDUCTION_STUDY.md` §10): `colour_induction.py` gains the operators `scale_by_distinct` and `bar_of_cells` and the fitted family `row_marker_colour`, and `arc_relation_graph.py` restates G6 to the live tally of 5 right, 0 wrong, 45 refused; no module is added and the module count stays 385).*

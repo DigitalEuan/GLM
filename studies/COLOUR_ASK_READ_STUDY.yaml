@@ -7,8 +7,10 @@
 # Last altered 23 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'planned: the corrected ask round on the 1,080 in-vocabulary queries read against the
-  122 ambiguous or unread refusals of the Phase 482 baseline, with marks R1–R8 and E1.'
+deciding_figure: 120 of 122 ambiguous or unread in-vocabulary refusals answered right after asking, 0
+  wrong, 2 still refused, 121 asks (all 120 in one ask; first ask held an input for 121 of 122); 24 of
+  24 baseline unread queries right; 0 separating exceptions and 0 unresolved reading asks; marks R1–R8
+  and E1 met (8 of 8); Phase 481 report fresh with 938 right, 0 wrong and 142 refused of 1,080.
 directives:
 - D7
 - D13
@@ -16,16 +18,20 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - evaluation/colour_ask_read.py
   - reasoning/colour_induction.py
+  - reasoning/colour_induction_study.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - evaluation/colour_ask_read.py
-  - tests/test_colour_ask_read.py
+  missing: []
   prose: COLOUR_ASK_READ_STUDY.md
-  test: []
+  test:
+  - test_arc_agi.py
+  - test_colour_ask.py
+  - test_colour_ask_read.py
+  - test_colour_induction.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -49,7 +55,16 @@ marks:
   - R7
   - R8
   - E1
-  met: []
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  - R7
+  - R8
+  - E1
   missed: []
 perturbations: []
 phase: 0
@@ -85,16 +100,19 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'Reading the parameter the query needs: a corrected reading ask on colour induction'
-verdict: 'The answer should be yes. Phase 482 stored `_derived/colour_ask_report.json` at 109 right, 0
-  wrong, 13 still refused of 122 refusals, with Q5 missed because the reading rule asked for a grid on
-  which an unread survivor already gives an output instead of a grid that triggers the missing parameter,
+verdict: 'The result is 8 of 8 marks met. Phase 482 stored `_derived/colour_ask_report.json` at 109 right,
+  0 wrong, 13 still refused of 122 refusals, with Q5 missed because the reading rule asked for a grid
+  on which an unread survivor already gives an output instead of a grid that triggers the missing parameter,
   and because a separating ask that read the unread parameter without shrinking the survivor count was
-  counted as an exception. The round changes only the choice in `ask_choice`: a candidate triggers an
-  unread parameter when the fitted family''s missing labels on that candidate meet the labels the query
-  lacks; candidates are ranked by fully read survivors, then labels hit, then deciding split, then the
-  declared tie order. The ask loop records what it read and resolved, the tool sentence for a reading
-  ask states the missing parameter, and a new report `_derived/colour_ask_read_report.json` of 23 December
-  2026 is expected to read all 24 baseline unread queries answered right with 0 wrong, most refusals recovered
-  in one ask, and every ask shrinking or resolving with 0 exceptions. No held-out claim is made; the 50
-  stored ARC tasks stay seen.'
+  counted as an exception. The round changes only the ask choice: a candidate triggers an unread parameter
+  when a fitted family is missing one of the labels the query needs; candidates are ranked by fully read
+  survivors, then labels hit, then when the survivors split, then the declared order. The ask loop records
+  what it read and resolved, the tool sentence for a reading ask names the missing parameter, and the
+  new report `_derived/colour_ask_read_report.json` of 23 December 2026 reads **120 right, 0 wrong, 2
+  still refused, 121 asks**, all 120 right answers in one ask, all **24 of 24** baseline unread queries
+  right, 109 separating asks and 24 reading asks with **0 exceptions**, and the two fixed tool tasks and
+  no-output control as declared. The Phase 481 report is retaken and fresh with its figures unchanged
+  (938 right, 0 wrong, 142 refused in vocabulary; 28 right, 10 wrong, 322 refused outside; 5 of 50 ARC
+  tasks right; 9 of 12 marks); the Phase 482 report is unchanged. No held-out claim is made; the 50 stored
+  ARC tasks stay seen.'
 wobble_deps: []

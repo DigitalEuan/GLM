@@ -1,0 +1,271 @@
+{
+ "after_asking": {
+  "any_no_input": 2,
+  "asks": 121,
+  "by_family": {
+   "colour_map": {
+    "queries": 90,
+    "refused": 8,
+    "right": 8,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "complete_h": {
+    "queries": 90,
+    "refused": 8,
+    "right": 8,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "crop": {
+    "queries": 90,
+    "refused": 11,
+    "right": 11,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "enclosed_fill": {
+    "queries": 90,
+    "refused": 0,
+    "right": 0,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "flip_h": {
+    "queries": 90,
+    "refused": 0,
+    "right": 0,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "flip_v_then_scale2": {
+    "queries": 90,
+    "refused": 5,
+    "right": 5,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "gravity_down": {
+    "queries": 90,
+    "refused": 7,
+    "right": 7,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "half_logic": {
+    "queries": 90,
+    "refused": 1,
+    "right": 1,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "mirror_h": {
+    "queries": 90,
+    "refused": 27,
+    "right": 26,
+    "still_refused": 1,
+    "wrong": 0
+   },
+   "recolour_by_size": {
+    "queries": 90,
+    "refused": 18,
+    "right": 17,
+    "still_refused": 1,
+    "wrong": 0
+   },
+   "scale2": {
+    "queries": 90,
+    "refused": 17,
+    "right": 17,
+    "still_refused": 0,
+    "wrong": 0
+   },
+   "tile2x2": {
+    "queries": 90,
+    "refused": 20,
+    "right": 20,
+    "still_refused": 0,
+    "wrong": 0
+   }
+  },
+  "first_no_input": 1,
+  "no_output_replies": 0,
+  "one_ask_right": 120,
+  "reading_asks": 24,
+  "reading_unresolved": [],
+  "right": 120,
+  "separating_asks": 109,
+  "separating_exceptions": [],
+  "still_by_status": {
+   "ambiguous": 2
+  },
+  "still_refused": 2,
+  "wrong": 0
+ },
+ "baseline": {
+  "ambiguous": 98,
+  "refusals": 122,
+  "statuses": {
+   "ambiguous": 98,
+   "answered": 938,
+   "unread": 24,
+   "unsolved": 5,
+   "untested": 15
+  },
+  "unread": 24
+ },
+ "baseline_unread": {
+  "right": 24,
+  "still_unread": 0,
+  "unread": 24,
+  "wrong": 0
+ },
+ "exactness": {
+  "certain_float_divisions": {
+   "evaluation/colour_ask_read.py": 0,
+   "reasoning/colour_induction.py": 0,
+   "reasoning/colour_induction_study.py": 0
+  },
+  "float_sites": {
+   "evaluation/colour_ask_read.py": 0,
+   "reasoning/colour_induction.py": 0,
+   "reasoning/colour_induction_study.py": 0
+  },
+  "total_certain_float_divisions": 0,
+  "total_float_sites": 0
+ },
+ "fixed_tasks": {
+  "ambiguous": {
+   "ask": "100/000",
+   "ask_loop_asks": 1,
+   "ask_loop_grade": "right",
+   "ask_loop_status": "answered",
+   "ask_separates": true,
+   "demos": 2,
+   "family": "mirror_h",
+   "first_triggered": false,
+   "key_words": true,
+   "mode_matches": true,
+   "names_input": true,
+   "ok": false,
+   "query": "005/071",
+   "seed": 2001,
+   "status": "ambiguous"
+  },
+  "unread": {
+   "ask": "000000/090000/900000/000099/999099/000000",
+   "ask_loop_asks": 1,
+   "ask_loop_grade": "right",
+   "ask_loop_status": "answered",
+   "ask_separates": false,
+   "demos": 2,
+   "family": "recolour_by_size",
+   "first_triggered": true,
+   "key_words": true,
+   "mode_matches": true,
+   "names_input": true,
+   "ok": false,
+   "query": "000000/090000/900000/900099/999099/000000",
+   "seed": 2000,
+   "status": "unread"
+  }
+ },
+ "fresh": false,
+ "marks": {
+  "R1": true,
+  "R2": true,
+  "R3": true,
+  "R4": true,
+  "R5": true,
+  "R6": true,
+  "R7": true,
+  "R8": true
+ },
+ "marks_taken": 8,
+ "met": 8,
+ "no_output_control": {
+  "after": 0,
+  "all_outputs_removed": true,
+  "before": 6,
+  "demos": 2,
+  "family": "mirror_h",
+  "final": "unsolved",
+  "first_input": "100/000",
+  "first_reply_none": true,
+  "grade": "refused",
+  "query": "005/071",
+  "removed": 6,
+  "seed": 2001,
+  "survivors_with_output": 6
+ },
+ "phase_481": {
+  "arc_right": [
+   "1e0a9b12",
+   "a85d4709",
+   "ae58858e",
+   "b91ae062",
+   "d631b094"
+  ],
+  "fresh": true,
+  "in": {
+   "queries": 1080,
+   "refused": 142,
+   "right": 938,
+   "wrong": 0
+  },
+  "met": 9,
+  "missed": [
+   "C3",
+   "C4",
+   "L"
+  ],
+  "out": {
+   "queries": 360,
+   "refused": 322,
+   "right": 28,
+   "wrong": 10
+  },
+  "taken": 12
+ },
+ "phase_482": {
+  "Q5": false,
+  "Q8": true,
+  "ambiguous": 98,
+  "asks": 130,
+  "fresh": false,
+  "marks_taken": 8,
+  "met": 7,
+  "one_ask_right": 109,
+  "refusals": 122,
+  "right": 109,
+  "still_refused": 13,
+  "stored": true,
+  "taken": "2026-12-23",
+  "unread": 24,
+  "wrong": 0
+ },
+ "set": {
+  "demos": [
+   2,
+   3,
+   4
+  ],
+  "families": [
+   "flip_h",
+   "gravity_down",
+   "crop",
+   "scale2",
+   "tile2x2",
+   "mirror_h",
+   "complete_h",
+   "flip_v_then_scale2",
+   "colour_map",
+   "recolour_by_size",
+   "enclosed_fill",
+   "half_logic"
+  ],
+  "max_asks": 3,
+  "queries": 1080
+ },
+ "taken": "2026-12-23"
+}

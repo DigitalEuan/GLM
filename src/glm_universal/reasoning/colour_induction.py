@@ -4,6 +4,12 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 483: the corrected reading ask --
+``ask_choice`` detects a candidate that triggers the unread parameter the
+query needs and ranks by fully read survivors then labels hit; ``ask_loop``
+records what each ask triggered and resolved; the reading sentence names the
+missing parameter; ``COLOUR_ASK_READ_STUDY.md``).*
+
 *Last altered 23 December 2026 (Phase 482: asking for the separating
 example -- ``candidate_pool``, ``ask_choice``, ``ask_text`` and
 ``ask_loop``; ``tool induce`` names one further colour grid in an ambiguous
@@ -930,25 +936,42 @@ def candidate_pool(pairs: Pairs, query: Grid,
     return pool
 
 
-def _outcome_fn(reading: Dict[str, object], pairs: Pairs, bg: int):
-    """A function giving one survivor's reply on a grid: its output grid or
-    ``None`` (no output, including an unread fitted parameter)."""
+def _outcome_info(reading: Dict[str, object], pairs: Pairs, bg: int):
+    """A function giving one survivor's reply and missing labels on a grid.
+
+    The reply is its output grid or ``None`` (no output, including an unread
+    fitted parameter); the labels are the fitted family's missing labels on
+    that grid (empty for an operator and when the family can give an
+    output).  Phase 483."""
     ops = {o.name: o for o in operators()}
     fams = {f.name: f for f in FITTED}
     cached: Dict[str, object] = {}
 
-    def out(s: Survivor, g: Grid) -> Optional[Grid]:
+    def info(s: Survivor, g: Grid) -> Tuple[Optional[Grid], List[str]]:
         if s.kind == "operator":
-            return ops[s.name].run(g, bg)
+            return ops[s.name].run(g, bg), []
         if s.kind == "steps":
             a, b = s.name.split(" then ")
             m = ops[a].run(g, bg)
-            return None if m is None else ops[b].run(m, bg)
+            return (None if m is None else ops[b].run(m, bg)), []
         fam = fams[s.name]
         if s.name not in cached:
             cached[s.name] = fam.fit(pairs, bg)
         out_grid, unread = fam.apply(cached[s.name], g, bg)
-        return None if unread else out_grid
+        if unread:
+            return None, list(unread)
+        return out_grid, []
+
+    return info
+
+
+def _outcome_fn(reading: Dict[str, object], pairs: Pairs, bg: int):
+    """A function giving one survivor's reply on a grid: its output grid or
+    ``None`` (no output, including an unread fitted parameter)."""
+    info = _outcome_info(reading, pairs, bg)
+
+    def out(s: Survivor, g: Grid) -> Optional[Grid]:
+        return info(s, g)[0]
 
     return out
 
@@ -959,29 +982,42 @@ def ask_choice(pairs: Pairs, query: Grid,
     """The one further input to ask about, or ``None`` when the pool has no
     separating or reading input.
 
-    A candidate is usable when the survivors split on it (at least two
-    distinct replies, no output counted as a reply) or no split occurs and an
-    unread survivor gives an output there.  A splitting candidate comes
-    first, ordered by the worst number of distinct query replies left in one
-    reply block, then the smallest worst block, then the most distinct
-    replies, then pool order; a reading-only candidate is ordered by how
-    many unread survivors it reads, then pool order."""
+    A candidate triggers an unread parameter the query needs when a fitted
+    survivor's missing labels on the candidate meet that survivor's unread
+    labels on the query; a survivor is fully read there when every label it
+    lacks on the query is triggered.  A candidate is usable when the
+    survivors split on it (at least two distinct replies, no output counted
+    as a reply) or it triggers at least one query unread label.  The choice
+    is the smallest key: the most fully read survivors, then the most labels
+    hit, then a splitting candidate whose every reply block decides the
+    query, then the fewest worst query answers and smallest worst block and
+    most distinct replies (0, 0 and 0 for a non-splitting candidate), then
+    pool order (Phase 483)."""
     if reading is None:
         reading = read_task(pairs, query)
     surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
     if not surv:
         return None
     bg = int(reading["background"])             # type: ignore[arg-type]
-    out = _outcome_fn(reading, pairs, bg)
-    on_query = [out(s, query) for s in surv]
-    unread = [s for s in surv if s.unread]
+    info = _outcome_info(reading, pairs, bg)
+    on_query = [info(s, query)[0] for s in surv]
     best = None
     for idx, x in enumerate(candidate_pool(pairs, query, bg)):
-        reps = [out(s, x) for s in surv]
+        reps: List[Optional[Grid]] = []
+        full = 0
+        hits = 0
+        for s in surv:
+            reply, missing = info(s, x)
+            reps.append(reply)
+            if s.unread:
+                qmiss = set(s.unread)
+                miss = set(missing)
+                hits += len(miss & qmiss)
+                if qmiss and qmiss <= miss:
+                    full += 1
         distinct = len(set(reps))
         separates = distinct >= 2
-        reads = sum(1 for s in unread if out(s, x) is not None)
-        if not separates and reads == 0:
+        if not separates and hits == 0:
             continue
         if separates:
             blocks: Dict[Optional[Grid], List[int]] = {}
@@ -990,22 +1026,25 @@ def ask_choice(pairs: Pairs, query: Grid,
             worst_answers = max(len({on_query[i] for i in b})
                                 for b in blocks.values())
             worst_size = max(len(b) for b in blocks.values())
-            key = (0, worst_answers, worst_size, -distinct, idx)
-            info = {"separates": True, "splits": distinct,
-                    "worst_answers": worst_answers,
-                    "worst_survivors": worst_size, "reads": reads,
-                    "decides": worst_answers == 1}
+            key = (-full, -hits,
+                   0 if worst_answers == 1 else 1,
+                   worst_answers, worst_size, -distinct, idx)
+            choice_info = {"separates": True, "splits": distinct,
+                           "worst_answers": worst_answers,
+                           "worst_survivors": worst_size, "reads": full,
+                           "hits": hits, "decides": worst_answers == 1}
         else:
-            key = (1, -reads, 0, 0, idx)
-            info = {"separates": False, "splits": distinct,
-                    "worst_answers": None, "worst_survivors": len(surv),
-                    "reads": reads, "decides": False}
+            key = (-full, -hits, 1, 0, 0, 0, idx)
+            choice_info = {"separates": False, "splits": distinct,
+                           "worst_answers": None,
+                           "worst_survivors": len(surv), "reads": full,
+                           "hits": hits, "decides": False}
         if best is None or key < best[0]:
-            best = (key, x, info)
+            best = (key, x, choice_info)
     if best is None:
         return None
-    _key, x, info = best
-    return dict(info, input=x, survivors=len(surv))
+    _key, x, chosen = best
+    return dict(chosen, input=x, survivors=len(surv))
 
 
 def ask_text(pairs: Pairs, query: Grid,
@@ -1029,8 +1068,8 @@ def ask_text(pairs: Pairs, query: Grid,
                 f"hypotheses split {choice['splits']} ways there (no output "
                 f"counts as a reply of its own), and {tail}"), choice
     return (f"to read it, give the output for {x} -- a fitted hypothesis "
-            "that fits every demonstration gives an output there and can "
-            "read the parameter the query needs"), choice
+            "that fits every demonstration lacks a parameter there that the "
+            "query needs, and the output reads it"), choice
 
 
 def ask_loop(pairs: Pairs, query: Grid,
@@ -1053,24 +1092,42 @@ def ask_loop(pairs: Pairs, query: Grid,
             no_input = True
             break
         x: Grid = choice["input"]                 # type: ignore[assignment]
+        bg = int(reading["background"])           # type: ignore[arg-type]
+        before_surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
+        info = _outcome_info(reading, demos, bg)
+        triggered: Dict[str, List[str]] = {}
+        for s in before_surv:
+            if not s.unread:
+                continue
+            _reply, missing = info(s, x)
+            hit = sorted(set(missing) & set(s.unread))
+            if hit:
+                triggered[s.name] = hit
         y = oracle(x)
-        before = len(reading["survivors"])      # type: ignore[arg-type]
+        before = len(before_surv)
         if y is None:
-            out = _outcome_fn(reading, demos, int(reading["background"]))
-            keep = [s for s in reading["survivors"]   # type: ignore[union-attr]
-                    if out(s, x) is None]
+            out = _outcome_fn(reading, demos, bg)
+            keep = [s for s in before_surv if out(s, x) is None]
             reading = dict(reading, survivors=keep)
             r = verdict(reading)
         else:
             demos = demos + [(x, y)]
             reading = read_task(demos, query)
             r = verdict(reading)
+        after_unread = {s.name for s in reading["survivors"]   # type: ignore[union-attr]
+                        if s.unread}
+        resolved = (sorted(name for name in triggered
+                           if name not in after_unread)
+                    if y is not None else [])
         asks.append({
             "input": grid_text(x),
             "reply": None if y is None else grid_text(y),
             "separates": choice["separates"],
             "splits": choice["splits"],
             "reads": choice["reads"],
+            "hits": choice["hits"],
+            "triggered": triggered,
+            "resolved": resolved,
             "before": before,
             "after": len(reading["survivors"]),   # type: ignore[arg-type]
             "status": r["status"],

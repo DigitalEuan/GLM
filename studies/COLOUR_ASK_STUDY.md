@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 23 December 2026 (Phase 483: COLOUR_ASK_READ_STUDY.md fixes the Q5 finding -- the corrected reading choice triggers the missing parameter and counts a separating ask as good when it shrinks or reads; 120 of 122 refusals right, 0 wrong, all 24 baseline unread queries right, 8 of 8 marks; this report stays as the Phase 482 record).*
+
 *Created 23 December 2026 by the development round of Phase 482 (directives D7 and D13; owner direction D-021, D-022 and D-024): the separating-example ask on colour induction is pre-registered here before any code edit and before any wider solver run.*
 
 ## 0. What this document is
@@ -211,7 +213,10 @@ from 938 to 1,047 right of 1,080.
     triggers the same unread parameter the query needs, so a reading ask
     resolves it (16 `recolour_by_size` and 3 `colour_map` cases), and test a
     separating ask by whether the reply removed a survivor **or** read an
-    unread parameter;
+    unread parameter — **done in Phase 483**
+    ([`COLOUR_ASK_READ_STUDY.md`](COLOUR_ASK_READ_STUDY.md)): 120 of 122
+    refusals right, 0 wrong, 2 still refused, all 24 baseline unread queries
+    right, 0 exceptions, 8 of 8 marks;
 (2) hold the ask open in the conversation and read the reply back as a
     demonstration (Phase 173's stacked dialogue can carry it);
 (3) a fresh held-out ARC set (none is in the tree; the 50 stored tasks are

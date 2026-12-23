@@ -75,7 +75,8 @@ question: When the colour-induction solver refuses an ambiguous or unread task, 
   the true rule replying turn those refusals into right answers with no wrong answer, while the Phase
   481 solver figures, the stored reports, the iron catch test and the holds stay unchanged?
 recomputed_by: '`glm_universal.evaluation.colour_ask.colour_ask_report`'
-related: []
+related:
+- COLOUR_ASK_READ_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1
