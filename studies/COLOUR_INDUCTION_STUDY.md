@@ -20,6 +20,8 @@
 
 *Last altered 24 December 2026 (Phase 503 measured: §26 records the measured figures, marks H1–H5 and E1 all 6 met; the declared shipping rule ships the count-probe ordering of §25 as the default of `ask_choice`, `ask_text` and `ask_loop` (`count_probes=True`; `count_probes=False` keeps Phase 484 legacy) and keeps the other six measured candidates out (`local_rule_3x3`, `local_rule_ask`, `local_rule_small`, `frame_ask`, `invariant_refute`, `ask_coverage`). Shipped ask over the 147 askable in-vocabulary queries: 147 right, 0 wrong, 0 refused, 149 asks against legacy 137 right, 0 wrong, 10 refused, 151 asks; coverage 1,330 right, 0 wrong, 20 refused of 1,350; the 1,080-query subset 122 right in 122 asks against legacy 123 asks; fixed tasks `mirror_h` 2024 `120/000` and `recolour_by_size` 2023 `990/000/009` right in 1 ask; cost bound 26/78; `shipping_decision` stored; §18–§25 blocks unchanged with legacy controls; report fresh (`source_digest 9b4af7a1…1fea`), 11 of 12 report marks (only L missed); live conversation 147 right, 0 wrong, 0 refused, 149 replies, total 1,330 right, 20 refused; live evaluation helpers/tests moved, stored `_derived` reports unchanged; focused tests 107, 32 in `test_colour_induction.py`; `FITTED` 9, operators 35, chain steps 11; iron catch test and holds unchanged).*
 
+*Pre-registration 24 December 2026 (Phase 504: §27 takes the 20 governed in-vocabulary refusals left after Phase 503 — 15 `untested` and 5 `unsolved` that the shipped ask never reaches — declares the measured candidate family `half_logic_zero` (held as `CANDIDATE_HALF`) and a readable fitted probe loop (`governed_probe_pool`, `governed_ask_choice`, `governed_ask_loop`), measures each mechanism alone and together on the 20, the 1,350 in-vocabulary queries, the 450 outside queries and the 50 stored ARC tasks, ships nothing, records a `governed_refusals` block, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
+
 *Pre-registration 24 December 2026 (Phase 503: §26 fixes a shipping decision rule for the measured and unshipped candidates of §18–§25, declares the count-probe ask ordering of §25 shipped into `ask_choice`, `ask_text` and `ask_loop` with an explicit legacy control, keeps the other six measured candidates out, measures the decision in a `shipping_decision` block, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
 
 *Pre-registration 24 December 2026 (Phase 502: §25 works out why a true reply still leaves the 10 `count_bar` in-vocabulary refusals `unsolved` or `ambiguous` in §24, declares a single-colour 3x3 count-probe pool put ahead of the existing declared pools with the Phase 483 choice rule, measures the diagnosis and the new probe and ask ordering on the 10 and the 147 askable queries, ships nothing, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
@@ -3262,6 +3264,173 @@ files); the specified float checks remain zero; no hold was run.
 | **H4** | met | six candidates stay out; §18–§25 blocks unchanged from Phase 502; `FITTED` 9, `operators()` 35, `chain_steps()` 11; stored ARC 10/0/40 and binary 200/200; report 11 of 12 with only L missed |
 | **H5** | met | stored report fresh at `9b4af7a1744653111df1f623eafef651efdceb7e0fd41efab6413039ee041fea` with `shipping_decision` and unchanged §18–§25 blocks; 32 tests in `test_colour_induction.py`, focused tests 107; stored `_derived` reports unchanged records; live evaluation helpers/tests moved to the shipped ask; docs, READMEs and manifest dated |
 | **E1** | met | 0 float sites and 0 certain float divisions in the changed code modules; `source_material/` unchanged; no label edited; iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
+
+## 27. Rule induction: the 20 governed in-vocabulary refusals — a zero-off half family and a readable fitted probe (Phase 504)
+
+**The state after Phase 503.** The shipped count-probe ask of §26 answers
+every askable in-vocabulary query; 20 of 1,350 in-vocabulary queries remain
+refused because the shipped ask never reaches them. The 20 governed refusals
+are fixed before the code edit:
+
+- **15 `untested`**: `colour_map` 2/5, 2/7, 2/20, 2/21; `recolour_by_size`
+  2/1, 2/5, 2/8, 2/10, 2/12, 2/15, 2/18, 2/19, 2/22, 2/24; `half_logic`
+  2/25. Each holds one fitted survivor with the right output whose
+  leave-one-out test is false (the demonstration set has too few mapping keys
+  for the family parameter to be read from all but one pair), so `verdict`
+  returns `untested`. The shipped ask handles only `unread` and `ambiguous`,
+  so it asks nothing.
+- **5 `unsolved`**: `half_logic` 2/7, 2/10, 3/7, 3/22, 4/29. On each the
+  background is colour 5, the same as the divider colour; `_split` rejects a
+  divider equal to the background, and `half_logic_lr` uses the background as
+  its logical off colour instead of 0, so no fitted survivor remains.
+
+**What this round does.** Measurement only: nothing new is shipped. This
+round declares one candidate family and one readable fitted probe loop, adds
+them as exported helpers in `reasoning/colour_induction.py`, records a
+`governed_refusals` block in `reasoning/colour_induction_study.py`, and adds
+one test. It does not change `FITTED` (9 families), `operators()` (35),
+`chain_steps()` (11), `read_task`, `verdict`, `solve`, `ask_choice`,
+`ask_text`, `ask_loop` or their defaults, the shipped gate, the 50 stored ARC
+tasks, labels, calibration gates G1–G3, holds or the iron catch test. All
+stored report blocks from §18–§26 must stay unchanged; the stored report is
+retaken fresh by its own writer because module source changes.
+
+**Candidate family `half_logic_zero`.** Held as the exported
+`CANDIDATE_HALF` (`Family("half_logic_zero", _fit_half_zero,
+_apply_half_zero, False)`) and not in `FITTED`. A grid splits when its width
+is odd and at least 3, the middle column has one colour only (any colour,
+including the background), and the left and right parts are non-empty with
+equal width. Fit requires every demonstration to split and each half's shape
+to match the output shape; it reads a table mapping the key `(va != 0, vb !=
+0)` of each left/right cell pair (fixed logical off colour 0, not the
+background) to the output colour, returning `None` on any conflicting key.
+Apply splits the query, returns `(None, ["half cells (a, b)", ...])` sorted
+by key for every key absent from the table, and otherwise returns the table
+output with no unread labels. On each of the five `unsolved` rows the fit
+table holds all four keys `(False, False)`, `(False, True)`, `(True, False)`
+and `(True, True)` and predicts the stored true output. On `half_logic` 2/25
+with the candidate added both `half_logic_lr` and `half_logic_zero` fit and
+both are `untested` before any probe.
+
+**Readable fitted probe.** Exported helpers, not called by the shipped ask:
+
+- `governed_probe_pool(pairs, query, bg=None)` returns the ordered probe
+  pool: the concatenation `candidate_pool(pairs, query, bg) + fallback_pool(
+  pairs, query, bg) + count_probe_pool(pairs, query, bg)` in that fixed order,
+  duplicates removed keeping the first. `bg` defaults to
+  `background(pairs, query)`.
+- `governed_ask_choice(pairs, query, reading=None, fitted=None)` uses
+  `fitted = FITTED` when `None`, reads fresh with `read_task(pairs, query,
+  fitted=fitted)` when `reading` is `None`, and returns `None` unless
+  `verdict(reading)["status"] == "untested"`. It takes the live survivors
+  (not unread), requires a non-empty list, every live survivor output
+  non-`None`, and every survivor name in the family names of `fitted`. For
+  each grid in `governed_probe_pool` in order, it fits each live survivor's
+  family on the current demonstrations and applies it to the grid; the first
+  grid where every live survivor is fully read (output non-`None`, unread
+  empty) and all outputs agree is chosen. It returns `{"input": grid,
+  "survivors": len(survivors), "reads": len(live)}`, else `None`.
+- `governed_ask_loop(pairs, query, oracle, max_asks=3, fitted=None)` uses
+  `fitted = FITTED` when `None`, starts from `read_task(pairs, query,
+  fitted=fitted)` and records `start_status = verdict(...)["status"]`. While
+  the status is `untested` and `len(asks) < max_asks`, it asks
+  `governed_ask_choice`; if no choice exists it stops with `no_input = True`
+  and no ask. For a choice `x` it records `before = len(survivors)`, calls
+  `oracle(x)`, and (a) when the reply is `None`, appends `{"input":
+  grid_text(x), "reply": None, "before": before, "after": 0, "status":
+  "no_output"}`, removes all survivors (all are fully read and predicted an
+  output, so all are refuted), re-reads the verdict to `unsolved`, and stops;
+  (b) otherwise appends the demonstration `(x, reply)`, re-reads with the same
+  fitted families, and appends `{"input": grid_text(x), "reply":
+  grid_text(reply), "before": before, "after": len(survivors), "status":
+  new_status}`. It returns `{"status", "answer", "start_status", "asks",
+  "no_input", "survivors", "tested", "demonstrations"}` where `survivors`
+  is the list of survivor names, `tested` is `verdict(...)["tested"]`, and
+  `demonstrations` is the final count of demonstrations. On the synthetic
+  sets the true rule is the oracle; the stored ARC tasks have no oracle for
+  an arbitrary probe input, so the probe is measured on the synthetic sets
+  and the candidate-only tally is measured on ARC.
+
+**Expected figures.** Measured probes show: candidate alone on the 20 gives
+5 right, 0 wrong, 15 refused, 0 asks (5 `unsolved` right in 0 asks); probe
+alone on the 20 gives 15 right, 0 wrong, 5 refused, 15 asks (one ask each,
+including `half_logic` 2/25); together they give 20 right, 0 wrong, 0 refused,
+15 asks (5 in 0 asks, 15 in 1 ask). On the 1,350 in-vocabulary queries:
+candidate alone 1,188 right, 0 wrong, 162 refused; probe alone 1,198 right,
+0 wrong, 152 refused, 15 asks; together 1,203 right, 0 wrong, 147 refused,
+15 asks, against the shipped 1,183 right, 0 wrong, 167 refused. On the 450
+outside queries: candidate alone stays 0 right, 0 wrong, 450 refused; probe
+alone and together stay 0 right, 0 wrong, 450 refused with 90 asks (the 90
+`untested` outside queries each asked once and refuted, no wrong answer). On
+the 50 seen stored ARC tasks (no held-out claim) candidate plus shipped stays
+10 right, 0 wrong, 40 refused. The first governed probe is `colour_map` 2/5
+input `08/07` with reply `94/98` (one live survivor, `reads` 1), answered
+right in one ask. With the candidate added, `half_logic` 2/25 chooses
+`0005202/0405202/0005222` (`reads` 2, two survivors) and its true reply is
+`000/010/000`. The default shipped `ask_loop` over the 20 still gives 0
+right, 0 wrong, 20 refused, 0 asks; `max_asks=0` on the first untested row
+stays `untested` with 0 asks; a no-output oracle on it ends `unsolved` in
+1 ask with `reply` `None` and demonstrations 2.
+
+**Expected report block.** `governed_refusals()` in
+`reasoning/colour_induction_study.py` is exported in `__all__` and called by
+`compute()`; the stored report records it under `governed_refusals` with:
+
+- top level: `shipped` false, `candidate` `"half_logic_zero"`, `fitted` 9,
+  `operators` 35, `chain_steps` 11;
+- `governed`: `queries` 20, `untested` 15, `unsolved` 5, `by_family`
+  (`colour_map`: 4 untested, `recolour_by_size`: 10 untested, `half_logic`:
+  1 untested and 5 unsolved), and `rows` of
+  `{family, demos, query, seed, status, survivors}` in family, demonstration,
+  query order;
+- `candidate_only`: `on_governed` (`queries` 20, `right` 5, `wrong` 0,
+  `refused` 15, `asks` 0), `on_unsolved` (`queries` 5, `right` 5, `wrong` 0,
+  `refused` 0, rows with `family`, `demos`, `query`, `seed`, `survivors`,
+  `tested`), `on_untested` (`queries` 15, `right` 0, `wrong` 0, `refused`
+  15, `asks` 0), `in_vocab` (`queries` 1,350, `right` 1,188, `wrong` 0,
+  `refused` 162), `outside` (`queries` 450, `right` 0, `wrong` 0, `refused`
+  450), `arc` (`queries` 50, `right` 10, `wrong` 0, `refused` 40),
+  `changed_rows` 5;
+- `probe_only`: `on_governed` (`queries` 20, `right` 15, `wrong` 0,
+  `refused` 5, `asks` 15), `on_untested` (`queries` 15, `right` 15, `wrong`
+  0, `refused` 0, `asks` 15), `on_unsolved` (`queries` 5, `right` 0, `wrong`
+  0, `refused` 5, `asks` 0), `in_vocab` (`queries` 1,350, `right` 1,198,
+  `wrong` 0, `refused` 152, `asks` 15), `outside` (`queries` 450, `right` 0,
+  `wrong` 0, `refused` 450, `asks` 90), and `rows` of 20 row records with
+  `family`, `demos`, `query`, `seed`, `start_status`, `status`, `grade`,
+  `asks` and `probes` (each `{input, reply, before, after, status}`);
+- `combined`: `on_governed` (`queries` 20, `right` 20, `wrong` 0, `refused`
+  0, `asks` 15, same 20 `rows` schema), `in_vocab` (`queries` 1,350,
+  `right` 1,203, `wrong` 0, `refused` 147, `asks` 15), `outside` (`queries`
+  450, `right` 0, `wrong` 0, `refused` 450, `asks` 90), `arc` (`queries` 50,
+  `right` 10, `wrong` 0, `refused` 40, `probes` 0);
+- `controls`: `first_probe` (`family` `colour_map`, `demos` 2, `query` 5,
+  `choice` `{input: "08/07", survivors: 1, reads: 1}`, `input` `"08/07"`,
+  `reply` `"94/98"`, `status` `"answered"`, `asks` 1), `half_logic_2_25`
+  (`survivors` `["half_logic_lr", "half_logic_zero"]`, `start_status`
+  `"untested"`, `choice` `{input:
+  "0005202/0405202/0005222", survivors: 2, reads: 2}`, `reply`
+  `"000/010/000"`), `max_asks_0` (`status` `"untested"`, `asks` 0,
+  `no_input` false), `no_output` (`status` `"unsolved"`, `asks` 1, `reply`
+  `None`, `demonstrations` 2), `default_ask_loop` (`right` 0, `wrong` 0,
+  `refused` 20, `asks` 0), `shipped_in_vocab` (`right` 1,183, `wrong` 0,
+  `refused` 167), `shipped_outside` (`right` 0, `wrong` 0, `refused` 450),
+  `shipped_arc` (`right` 10, `wrong` 0, `refused` 40), and `candidate_math`
+  (`names` list of fitted family names, `keys` list of four table keys on the
+  five unsolved rows, `even_split` false, `nonuniform_split` false,
+  `missing_unread` `"half cells (False, True)"` on a crafted grid whose table
+  omits that key).
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **H1** | the candidate interface in `reasoning/colour_induction.py` | `CANDIDATE_HALF` is exported with name `half_logic_zero`, not in `FITTED`; `FITTED` 9 families, `operators()` 35, `chain_steps()` 11; it splits odd width ≥3 with one-colour middle column (background allowed), rejects even width, non-uniform middle column and shape mismatch, fits a table keyed by `(left != 0, right != 0)` with all four keys on each of the five `unsolved` rows and predicts their true outputs, returns `(None, ["half cells (False, True)"])` when a key is missing; with it added, the five `unsolved` rows read answered right and tested `half_logic_zero`, `half_logic` 2/25 reads `untested` with both `half_logic_lr` and `half_logic_zero`, and `read_task`/`verdict` are unchanged |
+| **H2** | the readable fitted probe interface and its fixed controls | `governed_probe_pool`, `governed_ask_choice` and `governed_ask_loop` are exported, default to shipped `FITTED`, pick the first grid in deduplicated `candidate_pool + fallback_pool + count_probe_pool` where every live fitted survivor is fully read and agrees, and return the declared keys; first `colour_map` 2/5 choice is `{"input": "08/07", "survivors": 1, "reads": 1}`, true reply `94/98`, answered right in 1 ask; `half_logic` 2/25 with candidate added chooses `0005202/0405202/0005222` with `reads` 2 and reply `000/010/000`; `max_asks=0` stays `untested` with 0 asks; a no-output oracle adds no demonstration and ends `unsolved` in 1 ask; default `ask_choice`, `ask_text`, `ask_loop` and their `count_probes=True` path are unchanged and default `ask_loop` over the 20 gives 0 asks |
+| **H3** | candidate alone on the governed rows and controls | with `FITTED + (CANDIDATE_HALF,)` and no probe: on the 20 governed rows 5 right, 0 wrong, 15 refused, 0 asks (all five `unsolved` right and tested, all 15 `untested` still refused); in vocabulary 1,188 right, 0 wrong, 162 refused with exactly 5 changed rows (the five `unsolved`); outside 0 right, 0 wrong, 450 refused; ARC 10 right, 0 wrong, 40 refused; shipped controls unchanged: 1,183 right, 0 wrong, 167 refused inside, 0 right, 0 wrong, 450 refused outside, 10 right, 0 wrong, 40 refused ARC |
+| **H4** | probe-only and combined tallies and controls | probe-only with shipped `FITTED` on the 20: 15 right, 0 wrong, 5 refused, 15 asks (one per `untested`, 0 asks on the five `unsolved`), in vocabulary 1,198 right, 0 wrong, 152 refused, 15 asks, outside 0 right, 0 wrong, 450 refused, 90 asks (90 untested outside asked once, refuted, 0 wrong); combined with candidate: on the 20 20 right, 0 wrong, 0 refused, 15 asks (histogram `{"0": 5, "1": 15}`), including first probe `08/07` -> `94/98` and `half_logic` 2/25 `0005202/0405202/0005222` -> `000/010/000`, five `unsolved` right in 0 asks; in vocabulary 1,203 right, 0 wrong, 147 refused, 15 asks; outside 0 right, 0 wrong, 450 refused, 90 asks; ARC candidate-only 10 right, 0 wrong, 40 refused with 0 probes |
+| **H5** | the stored block, report, tests and docs | `governed_refusals` exported and stored with the declared schema and values; all §18–§26 stored blocks (`local_rule_candidate`, `local_rule_ask`, `local_rule_ask_needs`, `local_rule_small`, `frame_ask`, `invariant_refute`, `ask_coverage`, `count_bar_ask`, `shipping_decision`) unchanged from Phase 503; stored report retaken fresh by its own writer with 11 of 12 report marks (only L missed); `test_colour_induction.py` gains one test (33 tests) and focused tests pass **108** (76 across six colour, ARC and wiring files and 32 across three ask files); vocabulary counts, tests and docs carry dated notes; nothing new is shipped |
+| **E1** | the hold-still checks | 0 float sites and 0 certain float divisions in the changed code modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim; no held-out claim (the 50 stored ARC tasks are seen) |
 
 ## In one paragraph
 
