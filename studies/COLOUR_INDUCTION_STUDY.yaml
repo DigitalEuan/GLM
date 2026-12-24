@@ -223,6 +223,9 @@ sections:
 - anchor: 23-rule-induction-refusing-wrong-but-fitting-hypotheses-with-the-invariants-every-demonstration-keeps-phase-500
   heading: '23. Rule induction: refusing wrong-but-fitting hypotheses with the invariants every demonstration
     keeps (Phase 500)'
+- anchor: 24-rule-induction-how-far-the-declared-asking-continuation-lifts-coverage-over-the-refused-in-vocabulary-queries-phase-501
+  heading: '24. Rule induction: how far the declared asking continuation lifts coverage over the refused
+    in-vocabulary queries (Phase 501)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed

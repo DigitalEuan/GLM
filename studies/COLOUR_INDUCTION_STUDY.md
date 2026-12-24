@@ -14,6 +14,8 @@
 
 ---
 
+*Pre-registration 24 December 2026 (Phase 501: §24 takes the asking question left by §19–§22 — how far the declared asking continuation (local probes, the shipped ask and the readable frame probe) lifts coverage over the refused in-vocabulary synthetic queries, and at what ask cost — measures the fixed chain on every in-vocabulary askable refusal (147 measured: 24 unread and 123 ambiguous; the request's 148 counts the 1 out-of-vocabulary ambiguous query with the 24 unread), measures each stage alone as a control, ships nothing, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
+
 *Pre-registration 23 December 2026 (Phase 500: §23 takes the first fresh idea at rank 2 of the Phase 499 brainstorm — test a wrong-but-fitting hypothesis with the invariants every demonstration keeps, shape, colour counts and no new colour, so a candidate can be refused without asking anyone — and declares `invariant_breaks` and `refute_by_invariant` on the survivors of a reading, measures the refined gate against the shipped gate over the 1,800 synthetic queries and the 50 stored ARC tasks with the shipped fitted set and with each local-rule candidate added, counts accidental invariants, ships only under a declared decision rule, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
 
 *Last altered 23 December 2026 (Phase 500 measured: §23 records the measured figures; marks H1, H2, H4, H5 and E1 met and **H3 missed** as written (5 of 6 met), because the pre-registered mark stated the refined in-vocabulary tally as 1,187 right, 163 refused and 0 refuted survivors right; measured, the 4 `complete_h` right gains and 4 `chain4` right losses cancel so the inside tally stays 1,183 right, 0 wrong, 167 refused, and 8 of the 17 refuted survivors were right on the query, recorded without revision). The demonstration-invariant test (`invariant_breaks`, `refute_by_invariant`) with the shipped fitted set refutes 11 queries and 17 survivors (9 wrong on the query, 8 right), gains 4 `complete_h` right answers, loses 4 `chain4` right answers and adds 1 wrong `translate_right` answer outside; 10 accidental-invariant rows show why demo-kept invariants are not laws; the decision rule refuses it: measured and not shipped, stored ARC 10 right of 50, report 11 of 12 marks with only L missed).*
@@ -2548,6 +2550,132 @@ report is fresh with digest
 and `arc_relation_graph.py` G6 stay 10 right, 0 wrong, 40 refused; the stored
 Phase 486 `colour_route` and Phase 487 `colour_conversation_full` reports are
 not retaken and stay as the records of their rounds.
+
+## 24. Rule induction: how far the declared asking continuation lifts coverage over the refused in-vocabulary queries (Phase 501)
+
+*Added 24 December 2026 (Phase 501). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the asking question left by §19–§22: how far
+the declared asking continuation — local probes, the shipped ask and the
+readable frame probe — lifts coverage over the refused in-vocabulary
+synthetic queries, and at what ask cost. No fresh held-out ARC set is in the
+tree. The 50 stored tasks were seen in Phase 178 and again in Phases 312 and
+480–500, so every figure here is a **development measurement on seen tasks**,
+not a held-out result, and no held-out claim is made.
+
+**What the round tests.** The round measures the declared asking continuation
+on every in-vocabulary synthetic query that the shipped gate refuses as
+`ambiguous` or `unread` (the askable refusals), with the task's own true rule
+as oracle, and measures each stage alone on the same set as a control. It
+ships nothing: no solver rule, no ask function, no task family, no set count,
+no label and no shipped operator changes; `FITTED` stays 9 families,
+`operators()` 35, `chain_steps()` 11, `CANDIDATE_FITTED` and
+`CANDIDATE_SMALL` stay out of `FITTED`, and the shipped solver, its ask
+machinery and its report tallies stay exactly as Phase 500.
+
+The round request names 148 refused in-vocabulary queries. Measured, 167
+in-vocabulary queries are refused: **147 askable** (`unread` 24, `ambiguous`
+123) and 20 governed (`untested` 15, `unsolved` 5) for which no ask is
+declared. The stored `statuses` over all 1,800 queries sum to 24 + 124 = 148
+only when the 1 out-of-vocabulary `ambiguous` query is counted with the 24
+in-vocabulary unread queries. This round measures the 147 in-vocabulary
+askable refusals; the 20 governed refusals stay refused.
+
+**The declared continuation, fixed now.** On each askable query, in this
+fixed order, each stage on the demonstrations so far (a grid reply is added
+as a new demonstration):
+
+1. local probes: `ci.local_rule_ask_loop(demos, qx, rule, max_asks=12)`;
+2. if not answered, the shipped ask: `ci.ask_loop(demos, qx, rule,
+   max_asks=3)`;
+3. if still not answered, the readable frame probe:
+   `ci.frame_ask_loop(demos, qx, rule, max_asks=3)`.
+
+The need is `more_local` when stage 1 answers, `shipped_after_local` when
+stage 2 answers, `frame_after_local` when stage 3 answers, and `still_refused`
+otherwise.
+
+**What is changed.** In `reasoning/colour_induction_study.py` and the
+records, and nothing else:
+
+1. `colour_induction_study.ask_coverage()` measures the declared continuation
+   and the three standalone controls, and `compute()` records it in the
+   stored report under `ask_coverage`:
+   * it reads all 1,350 in-vocabulary synthetic queries once with the shipped
+     `ci.read_task(pairs, qx)` and counts the baseline `verdict` statuses; the
+     askable set is the queries whose shipped status is `ambiguous` or
+     `unread`;
+   * for each askable query it runs the fixed three-stage chain above,
+     recording `family`, `demos`, `query`, `seed`, `start_status`, `need`,
+     `local_asks`, `shipped_asks`, `frame_asks`, `status`, `grade` (`right`,
+     `wrong` or `refused`) and `survivors` (the final survivor names);
+   * on the same askable set it measures each stage alone from the original
+     demonstrations: local probes at `max_asks=12`, shipped ask at
+     `max_asks=3`, readable frame probe at `max_asks=3`, each with `right`,
+     `wrong`, `refused` and `asks`;
+   * the block holds `family`, `shipped: false`, `max_local_asks` (12),
+     `max_shipped_asks` (3), `max_frame_asks` (3), `queries` (the askable
+     set), `baseline` (the in-vocabulary statuses), `refused_before`,
+     `askable`, `right`, `wrong`, `refused`, `asks`, `local_asks`,
+     `shipped_asks`, `frame_asks`, `more_local`, `shipped_after_local`,
+     `frame_after_local`, `still_refused`, `by_demos` (per demonstration
+     count: `queries`, `right`, `wrong`, `refused`, `asks`, `local_asks`,
+     `shipped_asks`, `frame_asks`), `ask_histogram` (queries by total asks),
+     `coverage` (`of`, `before` and `after`, each `right`, `wrong`,
+     `refused` over the 1,350 in-vocabulary queries), `stages` (the three
+     standalone controls) and `list` (the per-query rows);
+   * `ask_coverage` is exported in `colour_induction_study.py`'s `__all__`.
+2. no solver rule, no ask function, no pool, no task family, no set count, no
+   label and no shipped operator is changed; `IN_VOCAB` stays 15 families
+   (1,350 queries) and `OUT_VOCAB` stays 5 families (450 queries).
+
+**Probes (disclosed).** Before this study was written I probed the planned
+measurement with the declared machinery. The shipped baseline over the 1,350
+in-vocabulary queries is **1,183 answered, 24 unread, 123 ambiguous, 15
+untested, 5 unsolved** (167 refused); the askable set is **147** (24 unread,
+123 ambiguous). The declared continuation answers **137 right, 0 wrong, 10
+still refused, in 156 asks** (10 local, 146 shipped, 0 frame): `more_local`
+5, `shipped_after_local` 132, `frame_after_local` 0, `still_refused` 10. The
+in-vocabulary coverage rises from 1,183 right, 0 wrong, 167 refused to
+**1,320 right, 0 wrong, 30 refused** of 1,350 (137 more right, 137 fewer
+refused). By demonstrations: at two, 94 askable, 87 right, 0 wrong, 7 refused,
+103 asks (9 local, 94 shipped); at three, 34 askable, 33 right, 0 wrong, 1
+refused, 34 asks (1 local, 33 shipped); at four, 19 askable, 17 right, 0
+wrong, 2 refused, 19 asks (0 local, 19 shipped). By total asks per query:
+140 queries take 1 ask, 5 take 2 asks (`mirror_h` 2/24, `recolour_by_size`
+2/14 with 1 local and 1 shipped, `count_bar` 2/5, 2/8 and 2/27), and 2 take 3
+asks (`gravity_down` 2/11 and `complete_h` 2/25, both 3 local asks); the
+maximum is 3 asks per query. The 5 `more_local` queries are `gravity_down`
+2/11 (seed 2011, 3 asks), `complete_h` 2/0 (2000, 1), `complete_h` 2/7
+(2007, 1), `complete_h` 2/25 (2025, 3) and `complete_h` 3/4 (3004, 1). The 10
+still-refused queries are all `count_bar` ambiguous at baseline: two
+demonstrations queries 1, 5, 13, 19, 23, 26 and 29; three demonstrations query
+19; four demonstrations queries 20 and 28. Nine end `unsolved` with 0
+survivors and one (`count_bar` 2/29, seed 2029) stays `ambiguous` with 27
+survivors. Each stage alone on the 147: local probes give **5 right, 0 wrong,
+142 refused, 10 asks**; the shipped ask gives **137 right, 0 wrong, 10
+refused, 151 asks**; the readable frame probe gives **0 right, 0 wrong, 147
+refused, 0 asks**. The combined chain answers the same 137 right queries as
+the shipped ask alone (the shipped ask alone matches the stored live ask
+loop figure of 137 right, 0 wrong, 151 asks) and costs 5 more asks (156
+against 151): the local probes spend 10 local asks on 5 queries the shipped
+ask also answers and cut the shipped asks from 151 to 146. The frame probe
+asks 0 because no local-rule candidate survivor reaches an ambiguous state on
+these 147. So the expected outcome is that the continuation is measured and
+**not shipped**, and the shipped tallies stay as Phase 500.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **H1** | the instrument `ask_coverage()` and `compute()` in `reasoning/colour_induction_study.py` | `ask_coverage` is exported in `__all__` and recorded in the stored report under `ask_coverage`; it reads the 1,350 in-vocabulary queries once with the shipped `read_task`, selects the queries whose shipped status is `ambiguous` or `unread`, runs the fixed chain local (`max_asks=12`), then shipped (`max_asks=3`), then frame (`max_asks=3`) on the demonstrations so far, measures each stage alone from the original demonstrations on the same set, records the per-query and total fields declared above, and reports `shipped: false`; `reasoning/colour_induction.py` is unchanged, `FITTED` stays 9 families, `operators()` 35, `chain_steps()` 11, `CANDIDATE_FITTED` and `CANDIDATE_SMALL` stay out of `FITTED`, and the focused tests hold (`test_colour_induction.py` 30 tests) |
+| **H2** | the baseline and the askable set | over the 1,350 in-vocabulary synthetic queries the shipped statuses are **answered 1,183, unread 24, ambiguous 123, untested 15, unsolved 5**; refused 167; the askable set is **147** (24 unread, 123 ambiguous); the 20 governed refusals (15 untested, 5 unsolved) are not asked; the block records `queries` 147, `refused_before` 167 and `askable` 147; the request's 148 is the 24 unread and 124 ambiguous over both sets, the extra ambiguous being out of vocabulary |
+| **H3** | the declared continuation and the coverage lift | the continuation answers **137 right, 0 wrong, 10 still refused, in 156 asks** (10 local, 146 shipped, 0 frame); `more_local` 5, `shipped_after_local` 132, `frame_after_local` 0, `still_refused` 10; the in-vocabulary coverage moves from 1,183 right, 0 wrong, 167 refused to **1,320 right, 0 wrong, 30 refused** of 1,350; by demonstrations: two 94 askable, 87 right, 0 wrong, 7 refused, 103 asks (9 local, 94 shipped); three 34 askable, 33 right, 0 wrong, 1 refused, 34 asks (1 local, 33 shipped); four 19 askable, 17 right, 0 wrong, 2 refused, 19 asks (0 local, 19 shipped); `ask_histogram` is 1 ask 140, 2 asks 5, 3 asks 2, and the maximum is 3 asks per query |
+| **H4** | the stage controls, the per-query details and the shipped no-regression | each stage alone on the 147: local **5 right, 0 wrong, 142 refused, 10 asks**; shipped ask **137 right, 0 wrong, 10 refused, 151 asks**; frame **0 right, 0 wrong, 147 refused, 0 asks**; the chain answers the same 137 right queries as the shipped ask alone in 5 more asks (156 against 151), the local probes spending 10 local asks and cutting shipped asks from 151 to 146; the 5 `more_local` queries are `gravity_down` 2/11 (seed 2011, 3 asks), `complete_h` 2/0 (2000, 1), `complete_h` 2/7 (2007, 1), `complete_h` 2/25 (2025, 3) and `complete_h` 3/4 (3004, 1); the 5 two-ask queries are `mirror_h` 2/24, `recolour_by_size` 2/14 (1 local and 1 shipped), `count_bar` 2/5, 2/8 and 2/27; the 10 still refused are all `count_bar` ambiguous baseline (`2/1`, `2/5`, `2/13`, `2/19`, `2/23`, `2/26`, `2/29`, `3/19`, `4/20`, `4/28`), 9 ending `unsolved` with 0 survivors and `count_bar` 2/29 (seed 2029) `ambiguous` with 27 survivors; frame asks 0 because no local-rule candidate survivor reaches an ambiguous state on these 147; no ask function changes; the shipped figures stay exactly as Phase 500: stored ARC 10 right, 0 wrong, 40 refused; in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350 (three demonstrations 414 of 450, 92.00 %); outside 450 queries 0 right, 0 wrong, 450 refused; binary 200 of 200 both; span rule 90 prevented and 15 cost; first take 2 wrong; eager 19 wrong inside and 91 outside; invariant skipped 641,709 with 0 verdicts changed; chain 544 queries, 324,038 tried, 0 bounded, 64 states at most, 180 survivors; live ask loop 137 right, 0 wrong, 151 asks; live Phase 487 conversation 1,320 right, 0 wrong, 30 refused; report 11 of 12 marks with only L missed; the §19–§23 blocks unchanged |
+| **H5** | the stored report, test, records and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh, with an `ask_coverage` block carrying the figures above; §3 and §10–§23 stay as written; the ARC G6 tally stays 10 right, 0 wrong, 40 refused and `colour_conversation.py`'s `EXPECTED_PHASE_481` and the test pins need no restatement; `test_colour_induction.py` gains one test (30 tests) and focused tests pass **105** (73 across six colour, ARC and wiring files and 32 across the three ask files); vocabulary counts, tests and docs carry dated notes |
+| **E1** | the hold-still checks | 0 float sites and 0 certain float divisions in the changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
 
 ## In one paragraph
 
