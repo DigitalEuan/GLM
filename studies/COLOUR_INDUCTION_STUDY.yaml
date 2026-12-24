@@ -58,7 +58,11 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   17 survivors refuted (9 wrong, 8 right); in vocabulary 1,183 right, 0 wrong, 167 refused (unchanged:
   4 gained and 4 lost); outside 0 right, 1 wrong, 449 refused; 9 changed queries; 10 accidental-invariant
   rows; stored ARC 10 right, 0 wrong, 40 refused; binary 200 of 200; report 11 of 12 marks (only L missed);
-  5 of 6 study marks met (H3 missed).'
+  5 of 6 study marks met (H3 missed). Phase 501 development measurement (seen tasks): the declared asking
+  continuation on 147 in-vocabulary askable refusals answers 137 right, 0 wrong, 10 still refused, 156
+  asks; coverage 1,183 to 1,320 right of 1,350 (0 wrong, refused 167 to 30); the shipped ask alone 137
+  right, 151 asks; frame probe 0 asks; nothing shipped; stored ARC 10 right, 0 wrong, 40 refused; binary
+  200 of 200; report 11 of 12 marks (only L missed); 6 of 6 study marks met.'
 directives:
 - D13
 evidence: []
@@ -98,7 +102,7 @@ hand_fields:
 - marks
 id: COLOUR_INDUCTION_STUDY
 junctions: []
-last_altered: 23 December 2026
+last_altered: 24 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -308,5 +312,9 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   wrong-but-fitting survivors: 11 queries and 17 survivors are refuted (9 wrong on the query, 8 right),
   4 `complete_h` right answers are gained, 4 `chain4` right answers are lost and 1 wrong `translate_right`
   answer appears outside, so it is measured and not shipped (marks H1, H2, H4, H5 and E1 met, H3 missed
-  on an arithmetic slip; 10 accidental-invariant rows).'
+  on an arithmetic slip; 10 accidental-invariant rows). A Phase 501 development measurement on the seen
+  tasks measures the declared asking continuation over the 147 in-vocabulary askable refusals: 137 right,
+  0 wrong, 10 still refused, in 156 asks, lifting in-vocabulary coverage from 1,183 right, 0 wrong, 167
+  refused to 1,320 right, 0 wrong, 30 refused of 1,350; the shipped ask alone answers the same 137 right
+  in 151 asks and the frame probe asks 0; nothing is shipped.'
 wobble_deps: []

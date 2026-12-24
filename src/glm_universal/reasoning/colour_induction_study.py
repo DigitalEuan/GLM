@@ -122,7 +122,8 @@ from . import pipeline_kit as pk
 __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
            "task", "task_with_rule", "synthetic", "arc",
            "local_rule_candidate", "local_rule_ask", "local_rule_ask_needs",
-           "local_rule_small", "frame_ask", "invariant_refute", "binary",
+           "local_rule_small", "frame_ask", "invariant_refute",
+           "ask_coverage", "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -1320,6 +1321,160 @@ def invariant_refute() -> Dict[str, object]:
     }
 
 
+def ask_coverage() -> Dict[str, object]:
+    """Measure Phase 501 (``COLOUR_INDUCTION_STUDY.md`` §24): run the
+    declared asking continuation on every in-vocabulary synthetic query that
+    the shipped gate refuses as ``ambiguous`` or ``unread`` (the askable
+    refusals), in the fixed order local probes (``local_rule_ask_loop``,
+    ``max_asks=12``), then the shipped ask (``ask_loop``, ``max_asks=3``),
+    then the readable frame probe (``frame_ask_loop``, ``max_asks=3``), each
+    on the demonstrations so far; and measure each stage alone on the same
+    set from the original demonstrations.  No solver, family, pool or ask
+    code changes; nothing is shipped."""
+    fam = ci.CANDIDATE_FITTED
+    max_local, max_shipped, max_frame = 12, 3, 3
+    baseline: Dict[str, int] = {}
+    base_right = base_wrong = 0
+    askable: List[Tuple] = []
+    for fam_name in IN_VOCAB:
+        for d in DEMOS:
+            for qn in range(QUERIES):
+                seed = qn + 1000 * d
+                pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+                vb = ci.verdict(ci.read_task(pairs, qx))
+                st_name = str(vb["status"])
+                baseline[st_name] = baseline.get(st_name, 0) + 1
+                if st_name == "answered":
+                    if vb.get("answer") == qy:
+                        base_right += 1
+                    else:
+                        base_wrong += 1
+                    continue
+                if st_name not in ("ambiguous", "unread"):
+                    continue
+                askable.append((fam_name, d, qn, seed, pairs, qx, qy, rule,
+                                st_name))
+    records: List[Dict[str, object]] = []
+    for (fam_name, d, qn, seed, pairs, qx, qy, rule,
+         start_status) in askable:
+        demos = list(pairs)
+        local = ci.local_rule_ask_loop(demos, qx, rule,
+                                       max_asks=max_local)
+        local_asks = len(local["asks"])
+        demos = _demos_after_asks(demos, local["asks"])
+        final = local
+        need = "more_local" if local["status"] == "answered" else None
+        shipped_asks = frame_asks = 0
+        if need is None:
+            shipped = ci.ask_loop(demos, qx, rule, max_asks=max_shipped)
+            shipped_asks = len(shipped["asks"])
+            demos = _demos_after_asks(demos, shipped["asks"])
+            final = shipped
+            if shipped["status"] == "answered":
+                need = "shipped_after_local"
+        if need is None:
+            frame = ci.frame_ask_loop(demos, qx, rule, max_asks=max_frame)
+            frame_asks = len(frame["asks"])
+            final = frame
+            need = ("frame_after_local" if frame["status"] == "answered"
+                    else "still_refused")
+        records.append({
+            "family": fam_name, "demos": d, "query": qn, "seed": seed,
+            "start_status": start_status, "need": need,
+            "local_asks": local_asks, "shipped_asks": shipped_asks,
+            "frame_asks": frame_asks, "status": final["status"],
+            "grade": _vgrade(final, qy),
+            "survivors": list(final["survivors"]),   # type: ignore[arg-type]
+        })
+    stages: Dict[str, object] = {}
+    for label, max_a in (("local", max_local),
+                         ("shipped", max_shipped),
+                         ("frame", max_frame)):
+        s_right = s_wrong = s_refused = s_asks = 0
+        for (_fam_name, _d, _qn, _seed, pairs, qx, qy, rule,
+             _start) in askable:
+            if label == "local":
+                res = ci.local_rule_ask_loop(pairs, qx, rule,
+                                             max_asks=max_a)
+            elif label == "shipped":
+                res = ci.ask_loop(pairs, qx, rule, max_asks=max_a)
+            else:
+                res = ci.frame_ask_loop(pairs, qx, rule, max_asks=max_a)
+            s_asks += len(res["asks"])
+            g = _vgrade(res, qy)
+            if g == "right":
+                s_right += 1
+            elif g == "wrong":
+                s_wrong += 1
+            else:
+                s_refused += 1
+        stages[label] = {"max_asks": max_a, "right": s_right,
+                         "wrong": s_wrong, "refused": s_refused,
+                         "asks": s_asks}
+
+    def _sum(key: str) -> int:
+        return sum(int(r[key]) for r in records)    # type: ignore[arg-type]
+
+    right = sum(1 for r in records if r["grade"] == "right")
+    wrong = sum(1 for r in records if r["grade"] == "wrong")
+    refused = sum(1 for r in records if r["grade"] == "refused")
+    local_asks = _sum("local_asks")
+    shipped_asks = _sum("shipped_asks")
+    frame_asks = _sum("frame_asks")
+    by_demos: Dict[str, Dict[str, int]] = {}
+    for d in sorted(DEMOS):
+        rs = [r for r in records if r["demos"] == d]
+        by_demos[str(d)] = {
+            "queries": len(rs),
+            "right": sum(1 for r in rs if r["grade"] == "right"),
+            "wrong": sum(1 for r in rs if r["grade"] == "wrong"),
+            "refused": sum(1 for r in rs if r["grade"] == "refused"),
+            "asks": sum(int(r["local_asks"]) + int(r["shipped_asks"])
+                        + int(r["frame_asks"]) for r in rs),
+            "local_asks": sum(int(r["local_asks"]) for r in rs),
+            "shipped_asks": sum(int(r["shipped_asks"]) for r in rs),
+            "frame_asks": sum(int(r["frame_asks"]) for r in rs),
+        }
+    histogram: Dict[str, int] = {}
+    for r in records:
+        k = str(int(r["local_asks"]) + int(r["shipped_asks"])
+                + int(r["frame_asks"]))
+        histogram[k] = histogram.get(k, 0) + 1
+    total = sum(baseline.values())
+    refused_before = total - base_right - base_wrong
+    after_right = base_right + right
+    after_wrong = base_wrong + wrong
+    after_refused = total - after_right - after_wrong
+    return {
+        "family": fam.name, "shipped": False,
+        "max_local_asks": max_local, "max_shipped_asks": max_shipped,
+        "max_frame_asks": max_frame,
+        "queries": len(records), "baseline": baseline,
+        "refused_before": refused_before, "askable": len(askable),
+        "right": right, "wrong": wrong, "refused": refused,
+        "asks": local_asks + shipped_asks + frame_asks,
+        "local_asks": local_asks, "shipped_asks": shipped_asks,
+        "frame_asks": frame_asks,
+        "more_local": sum(1 for r in records
+                          if r["need"] == "more_local"),
+        "shipped_after_local": sum(
+            1 for r in records if r["need"] == "shipped_after_local"),
+        "frame_after_local": sum(
+            1 for r in records if r["need"] == "frame_after_local"),
+        "still_refused": sum(1 for r in records
+                             if r["need"] == "still_refused"),
+        "by_demos": by_demos, "ask_histogram": histogram,
+        "coverage": {
+            "of": total,
+            "before": {"right": base_right, "wrong": base_wrong,
+                       "refused": refused_before},
+            "after": {"right": after_right, "wrong": after_wrong,
+                      "refused": after_refused},
+        },
+        "stages": stages, "list": records,
+    }
+
+
 # ── binary tasks unchanged ─────────────────────────────────────────────────
 
 def _binary_arg(name: str, q: int) -> str:
@@ -1389,6 +1544,7 @@ def compute() -> Dict[str, object]:
               "local_rule_small": local_rule_small(),
               "frame_ask": frame_ask(),
               "invariant_refute": invariant_refute(),
+              "ask_coverage": ask_coverage(),
               "lean": _lean(), "tool": _tool(), "queries": QUERIES,
               "demos": list(DEMOS), "in_vocab": list(IN_VOCAB),
               "out_vocab": list(OUT_VOCAB)}

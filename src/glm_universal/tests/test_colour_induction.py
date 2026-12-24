@@ -1231,3 +1231,93 @@ def test_invariant_refute_tests_a_wrong_fitting_hypothesis_without_an_ask():
         "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
     assert report["met"] == 11 and report["taken"] == 12
     assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
+
+
+def test_ask_coverage_measures_the_declared_asking_continuation():
+    assert "ask_coverage" in cis.__all__
+    assert ci.CANDIDATE_FITTED not in ci.FITTED
+    assert ci.CANDIDATE_SMALL not in ci.FITTED
+    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.chain_steps()) == 11
+
+    report = cis.current()
+    assert report is not None
+    ac = report["ask_coverage"]
+    assert ac["family"] == "local_rule_3x3" and ac["shipped"] is False
+    assert ac["max_local_asks"] == 12
+    assert ac["max_shipped_asks"] == 3 and ac["max_frame_asks"] == 3
+    assert ac["baseline"] == {"answered": 1183, "unread": 24,
+                             "ambiguous": 123, "untested": 15,
+                             "unsolved": 5}
+    assert ac["queries"] == 147 and ac["askable"] == 147
+    assert ac["refused_before"] == 167
+    assert ac["right"] == 137 and ac["wrong"] == 0 and ac["refused"] == 10
+    assert ac["asks"] == 156 and ac["local_asks"] == 10
+    assert ac["shipped_asks"] == 146 and ac["frame_asks"] == 0
+    assert ac["more_local"] == 5 and ac["shipped_after_local"] == 132
+    assert ac["frame_after_local"] == 0 and ac["still_refused"] == 10
+    assert ac["coverage"] == {
+        "of": 1350,
+        "before": {"right": 1183, "wrong": 0, "refused": 167},
+        "after": {"right": 1320, "wrong": 0, "refused": 30}}
+    assert ac["by_demos"]["2"] == {
+        "queries": 94, "right": 87, "wrong": 0, "refused": 7,
+        "asks": 103, "local_asks": 9, "shipped_asks": 94,
+        "frame_asks": 0}
+    assert ac["by_demos"]["3"] == {
+        "queries": 34, "right": 33, "wrong": 0, "refused": 1,
+        "asks": 34, "local_asks": 1, "shipped_asks": 33,
+        "frame_asks": 0}
+    assert ac["by_demos"]["4"] == {
+        "queries": 19, "right": 17, "wrong": 0, "refused": 2,
+        "asks": 19, "local_asks": 0, "shipped_asks": 19,
+        "frame_asks": 0}
+    assert ac["ask_histogram"] == {"1": 140, "2": 5, "3": 2}
+    assert ac["stages"]["local"] == {
+        "max_asks": 12, "right": 5, "wrong": 0, "refused": 142,
+        "asks": 10}
+    assert ac["stages"]["shipped"] == {
+        "max_asks": 3, "right": 137, "wrong": 0, "refused": 10,
+        "asks": 151}
+    assert ac["stages"]["frame"] == {
+        "max_asks": 3, "right": 0, "wrong": 0, "refused": 147,
+        "asks": 0}
+
+    rows = {(r["family"], r["demos"], r["query"]): r for r in ac["list"]}
+    assert len(rows) == 147
+    for key, asks in ((("gravity_down", 2, 11), 3),
+                      (("complete_h", 2, 0), 1),
+                      (("complete_h", 2, 7), 1),
+                      (("complete_h", 2, 25), 3),
+                      (("complete_h", 3, 4), 1)):
+        row = rows[key]
+        assert row["need"] == "more_local" and row["grade"] == "right"
+        assert row["local_asks"] == asks
+        assert row["shipped_asks"] == 0 and row["frame_asks"] == 0
+    r214 = rows[("recolour_by_size", 2, 14)]
+    assert r214["need"] == "shipped_after_local"
+    assert r214["local_asks"] == 1 and r214["shipped_asks"] == 1
+    assert r214["grade"] == "right"
+    refused = [r for r in ac["list"] if r["grade"] == "refused"]
+    assert len(refused) == 10
+    assert all(r["family"] == "count_bar" for r in refused)
+    assert all(r["start_status"] == "ambiguous" for r in refused)
+    assert all(r["need"] == "still_refused" for r in refused)
+    assert {(r["demos"], r["query"]) for r in refused} == {
+        (2, 1), (2, 5), (2, 13), (2, 19), (2, 23), (2, 26), (2, 29),
+        (3, 19), (4, 20), (4, 28)}
+    unsolved = [r for r in refused if r["status"] == "unsolved"]
+    assert len(unsolved) == 9 and all(r["survivors"] == []
+                                       for r in unsolved)
+    r229 = rows[("count_bar", 2, 29)]
+    assert r229["status"] == "ambiguous"
+    assert len(r229["survivors"]) == 27
+
+    assert report["synthetic"]["totals"]["shipped"]["in"] == {
+        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+    assert report["synthetic"]["totals"]["shipped"]["out"] == {
+        "queries": 450, "right": 0, "wrong": 0, "refused": 450}
+    assert report["frame_ask"]["asks"] == 29
+    assert report["invariant_refute"]["decision"] == "not_shipped"
+    assert report["met"] == 11 and report["taken"] == 12
+    assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
