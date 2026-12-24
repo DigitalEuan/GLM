@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 24 December 2026 (repository tidy-up: the supplied-item link followed `GLM_IMPROVEMENT_ROADMAP` to `source_material/done/`, where the intake ledger files it).*
+
 *Last altered 11 December 2026 (I3's control read: §8 now holds the two readings on the same thirty questions, the control's own answers and refusals, and §4's prediction about the control corrected against the data).*
 
 *Last altered 10 December 2026 (tier-0 repair: the "Recomputed by" cell now carries the corpus's declared `NO_FUNCTION` wording, `(hand-written argument; nothing to recompute)`; the document is an argument, and the cell says so with the one string the check reads).*
@@ -24,7 +26,7 @@
 
 A **pre-registration** for the intake of one supplied item, with one part of it now measured. It was written at intake, before any module of the round existed. §8 holds the reading taken on 11 December 2026: the planner's figure and the control's, on the same thirty questions. I1 and I3 are met; I2 and I4 are not read here.
 
-The item is [`source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md`](../source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md) (kind: plan); its record is `GLM_IMPROVEMENT_ROADMAP` in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml), where it stands at *triaged*.
+The item is [`source_material/done/GLM_IMPROVEMENT_ROADMAP.md`](../source_material/done/GLM_IMPROVEMENT_ROADMAP.md) (kind: plan); its record is `GLM_IMPROVEMENT_ROADMAP` in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml), where it stands at *triaged*.
 
 ## 1. What the item offers, and what is taken from it
 

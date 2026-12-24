@@ -16,6 +16,8 @@
 
 *Last altered 31 October 2026 (repository check: commands run from the repository root; 22 directives; the studies taken in through the intake; the intake of new material through `source_material/ToDo/` and `done/`; the study manifests as data; the two owner-run check scripts; the Phase 183 session note in `archive/` listed under its new name; later the same day the Lean written / Lean verified stages and the two wheel items staged until the owner's Lean build, then the intake's `retest` and `accept`, then the two wheel items installed provisionally by the owner's decision). Earlier: 29 October 2026 (reorganisation: src/ layout, YAML study pairs, wheels centralized).*
 
+*Last altered 24 December 2026 (repository tidy-up: two completed-development archive records added to the archive list, the current documents slimmed, and the reading order now names `AIM.md`, `BUILD_ORDER.md`, `CAPABILITY_MAP.md` and `GLM_REPOSITORY_MAP.md`).*
+
 *Last altered 1 November 2026 (repository check: the two owner-run scripts listed in the order to run them, the Lean build first).*
 
 *Last altered 15 November 2026 (Phase 189: the census of the two received Lean deliveries, `LEAN_DELIVERIES_CENSUS_STUDY.md`, added to the studies below).*
@@ -107,6 +109,10 @@ needed to understand the state now, and nothing in it has been deleted.
 2. [`DIGEST.md`](DIGEST.md) — the whole corpus at tier 0, one row per document.
 3. [`README.md`](README.md) — the repository's front door: what the system is,
    and what has been built.
+3a. [`AIM.md`](AIM.md) — the aim: what we are building, the two measures, and
+   how a round is judged; with [`BUILD_ORDER.md`](BUILD_ORDER.md) as the route
+   and [`CAPABILITY_MAP.md`](CAPABILITY_MAP.md) as the map of the derivation
+   engines already in the tree.
 4. [`STATUS.md`](STATUS.md) — the To-Do list: what is open, where the work
    stands in one screen, and how a run is closed.
    [`SYSTEM.md`](SYSTEM.md) — what the system is now, every instrument with
@@ -118,6 +124,8 @@ needed to understand the state now, and nothing in it has been deleted.
 
 Then, as the task requires:
 
+* the repository map — [`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md),
+  the five faces and where a new file goes;
 * the package — [`src/glm_universal/README.md`](src/glm_universal/README.md), which
   reaches every sub-package README; the one source of constants and shared paths is
   [`src/glm_universal/constants.py`](src/glm_universal/constants.py) (directive D21);
@@ -332,6 +340,13 @@ made against a list rather than a hope.
 * [`archive/STATUS_ROUNDS_ARCHIVE.md`](archive/STATUS_ROUNDS_ARCHIVE.md) —
   the running account the status document carried up to Phase 110, and its
   candidate list as named, moved out when it became a To-Do list.
+* [`archive/DEVELOPMENT_NOTES_ARCHIVE.md`](archive/DEVELOPMENT_NOTES_ARCHIVE.md) —
+  completed development notes moved out of `STATUS.md` and `WORK.yaml` on
+  24 December 2026 (through Phase 505), with the old "Just closed" stack.
+* [`archive/WHITEBOARD_ARCHIVE.md`](archive/WHITEBOARD_ARCHIVE.md) — the closed
+  round notes and older working notes moved out of `WHITEBOARD.md` on
+  24 December 2026 (through Phase 505); the root board holds only the round in
+  flight.
 * [`archive/PACKAGE_README_ARCHIVE.md`](archive/PACKAGE_README_ARCHIVE.md) —
   the package change log, row by row.
 * [`archive/PROJECT_DIRECTIVES_RATIONALE_ARCHIVE.md`](archive/PROJECT_DIRECTIVES_RATIONALE_ARCHIVE.md)

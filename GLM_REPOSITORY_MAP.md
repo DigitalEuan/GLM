@@ -14,7 +14,7 @@
 
 ---
 
-*Last altered 13 December 2026 (Phase 233: the map rewritten to the directive — five faces, the path rule, the moves still to land, and the tool that reports them). Earlier: 31 October 2026 (repository check: tier-0 block; 22 directives; `source_material/` in `ToDo/` and `done/`; the one wheels folder; `src/lean/awaiting_recovery/`; `scripts/`).*
+*Last altered 24 December 2026 (repository tidy-up: `AIM.md`, `BUILD_ORDER.md` and `CAPABILITY_MAP.md` placed in the `state` face; `DEVELOPMENT_NOTES_ARCHIVE.md` and `WHITEBOARD_ARCHIVE.md` added to the archive). Earlier: 13 December 2026 (Phase 233: the map rewritten to the directive — five faces, the path rule, the moves still to land, and the tool that reports them). Earlier: 31 October 2026 (repository check: tier-0 block; 22 directives; `source_material/` in `ToDo/` and `done/`; the one wheels folder; `src/lean/awaiting_recovery/`; `scripts/`).*
 
 The directive says the repository is the machine's structure, not a diary of
 how the machine was built ([`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md),
@@ -104,7 +104,8 @@ before a change — which `knowledge.reader` already treats as a record and
 never walks.
 
 `archive/` holds the records of closed rounds: `MASTER_PLAN_ARCHIVE.md`,
-`STATUS_ROUNDS_ARCHIVE.md`, `PROJECT_DIRECTIVES_RATIONALE_ARCHIVE.md`,
+`STATUS_ROUNDS_ARCHIVE.md`, `DEVELOPMENT_NOTES_ARCHIVE.md`,
+`WHITEBOARD_ARCHIVE.md`, `PROJECT_DIRECTIVES_RATIONALE_ARCHIVE.md`,
 `PHASE_183_SESSION_NOTE_ARCHIVE.md` and `PACKAGE_README_ARCHIVE.md`. A
 document is a record by the corpus's own rule — an `_ARCHIVE.md` suffix, the
 session note, or a path under `archive/` (`corpus.inventory`).
@@ -139,6 +140,7 @@ where a reader already looks, and this table is the whole of what is owed.
 | `WORK.yaml` | the open work as data, one row per `STATUS.md` §2.1 line |
 | `CAPABILITY_ASSESSMENT.md`, `REASONING_CAPABILITY.md` | what the machine can do, measured, and whether it reasons |
 | `GLM_REPOSITORY_MAP.md` | this map |
+| `AIM.md`, `BUILD_ORDER.md`, `CAPABILITY_MAP.md` | what the aim is, the leverage-ordered build route, and the buried capability map |
 | `DIGEST.md`, `FIGURES.md` | generated: every document at tier 0, and every figure |
 | `LICENSE`, `.glm_*.json` | the licence, and the stored gate, sign-off and suite records |
 

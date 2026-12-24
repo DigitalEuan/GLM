@@ -40,7 +40,8 @@ Nothing here constructs a float, writes a file, or reads a document other than
 the map it is checked against.
 
 *Created 13 December 2026 (Phase 233: the repository, reorganised to the
-directive).*
+directive).  Last altered 24 December 2026 (repository tidy-up: AIM.md,
+BUILD_ORDER.md and CAPABILITY_MAP.md placed in the state face).*
 """
 from __future__ import annotations
 
@@ -108,6 +109,9 @@ DECLARED: Mapping[str, str] = {
     "STATUS.md": "state",
     "WORK.yaml": "state",
     "GLM_REPOSITORY_MAP.md": "state",
+    "AIM.md": "state",
+    "BUILD_ORDER.md": "state",
+    "CAPABILITY_MAP.md": "state",
     "CAPABILITY_ASSESSMENT.md": "state",
     "REASONING_CAPABILITY.md": "state",
     "DIGEST.md": "state",

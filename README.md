@@ -22,139 +22,121 @@ https://github.com/DigitalEuan/GLM
 
 ---
 
+*Last altered 24 December 2026 (repository tidy-up: the About section and the navigation were rewritten to the current tree; stale round notes moved to `archive/`).*
+
+## About
+
+The Geometric Language Machine (GLM) is a reasoning system built on an exact
+substrate: the extended binary Golay code, the Leech lattice, and exact integer
+and rational arithmetic. No float sits on any path that feeds a result. It
+answers from its registers and from derivations, and it refuses when no
+derivation is licensed — it never guesses.
+
 This repository holds the Geometric Language Machine system — the code that
 runs it, the prose that describes it, and the many studies that came out of
 developing it so far.
 
+The aim is in [`AIM.md`](AIM.md): grow `derive`, widen `reach`, never
+`confident-wrong`. Each round moves one open line toward that aim.
+
 ## Where to start
 
-0. [`AGENTS.md`](AGENTS.md) — if you are a session working here, person or
-   agent: run `PYTHONPATH=src python3 -m glm_universal.tools brief` first. It
-   reads the work register (`WORK.yaml`), the study manifests and the stored
-   gates into one page and names the next action.
-1. [`ENTRY.md`](ENTRY.md) — what to read, in what order, and what may be
-   skipped.
-2. [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) — the Positioning section
-   (what is claimed and what is not) and the standing rules.
-3. [`STATUS.md`](STATUS.md) — the To-Do list; [`SYSTEM.md`](SYSTEM.md) — what
-   the system is now and every instrument with its current figure.
-4. [`DIGEST.md`](DIGEST.md) — every document at tier 0, on one page.
-5. [`ITERATE.md`](ITERATE.md) — how a round is picked up, worked and closed.
+| read | what it answers |
+|---|---|
+| [`AIM.md`](AIM.md) | what we are building, the two measures, and how a round is judged |
+| [`BUILD_ORDER.md`](BUILD_ORDER.md) | what to build next, in the order that raises the aim most |
+| [`CAPABILITY_MAP.md`](CAPABILITY_MAP.md) | the derivation engines already in the tree, and where each lives |
+| [`AGENTS.md`](AGENTS.md) | what a session — a person or an agent — must know before it changes the tree |
+| [`ENTRY.md`](ENTRY.md) | what to read, in what order, and what may be skipped |
+| [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) | the positioning, the target and the 24 standing rules |
+| [`SYSTEM.md`](SYSTEM.md) | what the system is now, every instrument and its current figure |
+| [`STATUS.md`](STATUS.md), [`WORK.yaml`](WORK.yaml) | the To-Do list, and the same open work as data |
+| [`ITERATE.md`](ITERATE.md) | how a round is picked up, worked and closed |
+| [`DIGEST.md`](DIGEST.md) | every document at tier 0, on one page |
+| [`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md) | the tree's five faces and where a new file goes |
+| [`CAPABILITY_ASSESSMENT.md`](CAPABILITY_ASSESSMENT.md), [`REASONING_CAPABILITY.md`](REASONING_CAPABILITY.md) | what the machine can do, measured, and whether it reasons |
 
-> **Before running anything** — two notes that have cost work before (all
-> nine are in [`ITERATE.md`](ITERATE.md) §0.1, *Run-order hazards*):
->
-> * **Don't edit documents while `corpus --refresh` is running.** It
->   rewrites them from the copies it read when it started.
-> * **Re-take order matters after editing `evaluation/cases.py`.** Some saved
->   results read others. Re-take `queryesc`, `budget-guard-frozen` and
->   `ties-ladder-frozen` first, then the rest, then refresh the corpus last.
->
-> **Standing rule (directive D21):** every fundamental constant, shared path
-> and pinned value is defined once, in
-> [`src/glm_universal/constants.py`](src/glm_universal/constants.py), and
-> imported from there ([`ITERATE.md`](ITERATE.md) §0.2).
+For a session, the first command is `brief`: it reads the work register, the
+study manifests and the stored records into one page and names the next action.
 
-## 1. The GLM system
+```bash
+PYTHONPATH=src python3 -m glm_universal.tools brief
+PYTHONPATH=src python3 -m glm_universal.reasoning.derive_dashboard
+```
+
+## Before you run a command
+
+* **The standing checks are held** (the owner's decision; `AGENTS.md` §0).
+  `corpus --check`, `--refresh`, `--write` and `--remeasure`, the cache census,
+  the pinned takes and sign-off runs do not run without the owner's word. A
+  session asks first. Read-only commands such as `brief`, `signoff --verify`
+  and `tools layout` still answer.
+* **Don't edit documents while `corpus --refresh` is running**, if the owner
+  has released it: it rewrites them from the copies it read when it started.
+* **One definition (D21):** every fundamental constant, shared path and pinned
+  value lives in
+  [`src/glm_universal/constants.py`](src/glm_universal/constants.py), and is
+  imported from there.
+
+## The system
 
 The GLM is a substrate-native reasoning system built on an exact substrate:
 the extended binary Golay code, the Leech lattice, and exact integer and
 rational arithmetic on them — no floating point on any path that feeds a
-result. The package lives in [`src/glm_universal/`](src/glm_universal/README.md) as
-`glm_universal`, and holds <!--figure:registers-->8 registers<!--/figure-->
-of carriers reached through <!--figure:query-kinds-->32 query kinds<!--/figure-->,
-one of which dispatches <!--figure:report-subjects-->68 report subjects<!--/figure-->.
+result. The package lives in
+[`src/glm_universal/`](src/glm_universal/README.md) as `glm_universal`, and
+holds <!--figure:registers-->8 registers<!--/figure--> of carriers reached
+through <!--figure:query-kinds-->32 query kinds<!--/figure-->, one of which
+dispatches <!--figure:report-subjects-->68 report subjects<!--/figure-->.
 The formal development is
 [`src/lean/RequestProject/GLM/`](src/lean/RequestProject/GLM/README.md),
 <!--figure:lean-files-->435 Lean files<!--/figure--> with no `sorry`, built
-from the repository root with `lake build`.
+from the repository root with `lake build` (or `scripts/rebuild_lean.sh`, which
+also writes the axiom audit log).
 
 ```bash
-python3 src/GLM.py -q "address of golay"                    # one query
-PYTHONPATH=src python3 -m glm_universal.tools --help      # the study instruments
+python3 src/GLM.py -q "address of golay"                              # one query
+PYTHONPATH=src python3 -m glm_universal.tools --help                  # the study instruments
+PYTHONPATH=src python3 -m glm_universal.corpus --ask "what bears on the Golay code?"
 ```
 
-## 1b. Previous rounds closed
-
-The repository check of 31 October 2026 put the repository back together after the October
-reorganisation and the arrival of new supplied material (the full record is in
-[`STATUS.md`](STATUS.md) §1b and [`MASTER_PLAN.md`](MASTER_PLAN.md)):
-
-* **Lost parts reconstructed or recorded.** Python modules lost in the reorganisation
-  (for example `runtime/respell.py`, `runtime/sinter.py`, `reasoning/carried_read.py`,
-  `reasoning/planner_ladder.py`, `reasoning/hole_reports_l5.py`, `corpus/dates.py`) were
-  rebuilt from their studies and tests; each says *Reconstructed 31 October 2026* in its
-  docstring. Lean files that existed only as placeholders are recorded as missing in
-  [`studies/_lean_files_needed.md`](studies/_lean_files_needed.md), and the files that
-  import them wait in `src/lean/awaiting_recovery/`, out of the build.
-* **Studies as data.** Every study has a validated YAML manifest; the GLM answers `study`
-  questions from them, and `glm_universal.corpus.study_manifest`, `study_index` and
-  `study_links` keep the manifests, the index and the links honest.
-* **New material has a way in.** The owner's material goes into `source_material/ToDo/`
-  and is taken through the intake (directive D22,
-  [`source_material/README.md`](source_material/README.md)) to a Lean-verified, measured
-  stage before anything is absorbed — Lean verified meaning that the owner's build record
-  matches the item's Lean files — and finished items are filed in `source_material/done/`.
-* **Two owner-run scripts** — `scripts/rebuild_lean.sh` (rebuilds `.lake` and runs the
-  axiom audit) and `scripts/check_repository.sh` (every Python gate) — write their logs to
-  `scripts/logs/` for the next round to read, since `lake build` could not be run here; each
-  exits 1 when a required step fails and 0 only when every step passes.
-
-## 2. What the machine can actually do so far, measured
+## What the machine can do so far, measured
 
 [`CAPABILITY_ASSESSMENT.md`](CAPABILITY_ASSESSMENT.md) reports what happened
-when the machine was run, and [`REASONING_CAPABILITY.md`](REASONING_CAPABILITY.md)
-asks whether it reasons. The end-to-end evaluation, the benchmark suites, the
-capability probes and the test suite are listed with their commands and
-current figures in [`SYSTEM.md`](SYSTEM.md) §1; refusals are stated as
-boundaries, never hidden.
+when the machine was run, and
+[`REASONING_CAPABILITY.md`](REASONING_CAPABILITY.md) asks whether it reasons.
+The end-to-end evaluation, the benchmark suites, the capability probes and the
+test suite are listed with their commands and current figures in
+[`SYSTEM.md`](SYSTEM.md) §1; refusals are stated as boundaries, never hidden.
+The current scores on the aim's measures — derive and reach — are printed by
+`derive_dashboard`.
 
-## 3. The supplied material, and the intake
+## Supplied material, and the intake
 
-The material the owner supplies goes into [`source_material/`](source_material/README.md):
-`ToDo/` holds what is still being taken in, `done/` what has been absorbed or closed, and
-`INTAKE.yaml` is the ledger of every item and its stage. An item is absorbed into the
-package only after it has a study, has been tested, has its Lean written and then verified
-by a passing build (the record `scripts/rebuild_lean.sh` writes, matched against the item's
-Lean files and everything they import) and has been measured to help the GLM (directive D22;
-the pipeline itself is [`studies/INTAKE_PIPELINE_STUDY.md`](studies/INTAKE_PIPELINE_STUDY.md)).
-The two wheel items of the repository check — the Integer and Monster wheels
-(`glm_wheels_bundle`) and fifteen cent formula wheels (`cent_compiler_v12`) — are tested and
-measured, and by the owner's decision are already in the one wheels folder,
-`src/glm_universal/wheels/`, **marked provisional** until that build confirms them: the GLM
-answers from them, and every such answer says it rests on a provisional wheel.
+The material the owner supplies goes into
+[`source_material/`](source_material/README.md): `ToDo/` holds what is still
+being taken in, `done/` what has been absorbed or closed, and `INTAKE.yaml` is
+the ledger of every item and its stage. An item is absorbed into the package
+only after it has a study, tests, Lean written and verified by the owner's
+passing build record (`scripts/rebuild_lean.sh`), and a measured gain accepted
+against the study's criterion (directive D22; the pipeline itself is
+[`studies/INTAKE_PIPELINE_STUDY.md`](studies/INTAKE_PIPELINE_STUDY.md)).
+Absorbed wheels live in the one wheels folder,
+`src/glm_universal/wheels/`.
 
 ```bash
 PYTHONPATH=src python3 -m glm_universal.intake status
 ```
 
-Each supplied document that makes claims is restated sentence by sentence and given
-verdicts — for example
+Each supplied document that makes claims is restated sentence by sentence and
+given verdicts — for example
 [`studies/GLM_UNIFICATION_BLUEPRINT_AUDIT.md`](studies/GLM_UNIFICATION_BLUEPRINT_AUDIT.md)
 and [`studies/GLM_STUDY_CATALOG_AUDIT.md`](studies/GLM_STUDY_CATALOG_AUDIT.md)
 — and Appendix C of
-[`studies/GLM_ACADEMIC_PAPER.md`](studies/GLM_ACADEMIC_PAPER.md) says, part by
-part, what has been brought in and what is still left.
+[`studies/GLM_ACADEMIC_PAPER.md`](studies/GLM_ACADEMIC_PAPER.md) says, part
+by part, what has been brought in and what is still left.
 
-## 4. Checking it without checking it twice
-
-Every test file and instrument is signed against a digest of everything it
-reads; `signoff --verify` re-checks the signatures without running anything,
-and a round's close runs only what moved.
-
-```bash
-PYTHONPATH=src python3 -m glm_universal.corpus --check
-PYTHONPATH=src python3 -m glm_universal.signoff --verify
-```
-
-## 5. The documents are data too
-
-Every current-state document opens with a tier-0 block, the generated
-[`DIGEST.md`](DIGEST.md) collects them, and `corpus --check` fails if a verdict
-stops being grounded in its document or a link breaks.
-`corpus --ask "…"` returns the sections that bear on a question.
-
-## Layout
+## Where things are
 
 | path | what |
 |---|---|
@@ -162,23 +144,28 @@ stops being grounded in its document or a link breaks.
 | `src/glm_universal/wheels/` | the one wheels folder: every wheel the GLM uses, once it has passed the intake |
 | `studies/` | one study per question (`.md`) with its manifest (`.yaml`), its pre-registered marks and what came out |
 | `source_material/` | the material the owner supplied: `ToDo/`, `done/` and the `INTAKE.yaml` ledger |
-| `scripts/` | the two owner-run scripts and their logs (`scripts/logs/`) |
-| `archive/` | records of earlier rounds |
+| `scripts/` | the two owner-run scripts (`rebuild_lean.sh`, `check_repository.sh`) and their logs |
+| `archive/` | records of closed rounds |
+| `_frozen/` | frozen baselines of paths the machine answered before a change |
+| the root | the current-state documents, `WORK.yaml`, `DIGEST.md`, `FIGURES.md`, and the records `MASTER_PLAN.md` and `WHITEBOARD.md` |
 
-Every command in these documents is run from the repository root, with `PYTHONPATH=src`
-for the package (`src/GLM.py` adds it itself).
+The root state documents describe the system now; the studies say what each
+round asked and found; the package and the Lean development are what the
+studies measure and prove; the supplied material is what the rounds were drawn
+from. [`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md) gives the full map and
+the rule for where a new file goes.
 
-## The layout in one paragraph
+Every command in these documents is run from the repository root, with
+`PYTHONPATH=src` for the package (`src/GLM.py` adds it itself).
 
-The state documents at the root say what the system is and what is still to
-do; the studies say what each round asked and found; the package and the Lean
-development are what the studies measure and prove; the supplied material is
-what the rounds were drawn from.
+## The documents are data too
 
-## The figures, and why none of them is typed in
-
-Every count in a state document that can move — registers, query kinds,
-report subjects, Lean files, test files — is an inline figure rewritten by
-`corpus --refresh` from the code that computes it (`src/glm_universal/figures.py`,
-[`FIGURES.md`](FIGURES.md)), and `src/glm_universal/tests/test_figures.py`
-fails if a document drifts from it.
+Every current-state document opens with a tier-0 block, the generated
+[`DIGEST.md`](DIGEST.md) collects them, and `corpus --ask "…"` returns the
+sections that bear on a question. Every count in a state document that can move
+— registers, query kinds, report subjects, Lean files, test files — is an
+inline figure computed by `src/glm_universal/figures.py` and listed in
+[`FIGURES.md`](FIGURES.md); `src/glm_universal/tests/test_figures.py` fails if
+a document drifts from it. `corpus --check` (held, like the other standing
+checks) fails if a verdict stops being grounded in its document, a link breaks,
+or a generated block drifts.
