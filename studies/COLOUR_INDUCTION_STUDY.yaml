@@ -95,6 +95,7 @@ file_refs:
   - reasoning/colour_induction_study.py
   - reasoning/frame_plane.py
   - reasoning/frame_plane_study.py
+  - runtime/colour_question.py
   - tools.py
   lean:
   - AxiomAuditAll
@@ -257,6 +258,9 @@ sections:
 - anchor: 27-rule-induction-the-20-governed-in-vocabulary-refusals-a-zero-off-half-family-and-a-readable-fitted-probe-phase-504
   heading: '27. Rule induction: the 20 governed in-vocabulary refusals — a zero-off half family and a
     readable fitted probe (Phase 504)'
+- anchor: 28-rule-induction-ship-the-zero-off-half-family-and-the-readable-fitted-probe-decide-whether-both-can-ship-phase-505
+  heading: '28. Rule induction: ship the zero-off half family and the readable fitted probe — decide whether
+    both can ship (Phase 505)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed
