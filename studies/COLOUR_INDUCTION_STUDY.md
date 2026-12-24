@@ -18,6 +18,8 @@
 
 *Last altered 24 December 2026 (Phase 502 measured: §25 records the measured figures, marks H1–H5 and E1 all 6 met; the 10 `count_bar` in-vocabulary refusals of §24 are diagnosed under the shipped ask — 9 `unsolved` with 0 survivors and `count_bar` 2/29 `ambiguous` with 27 survivors and `no_input` true, 8 of the 9 `unsolved` ending on a first probe that holds colour 1 not in the query with 0 survivors predicting the true reply — and the declared count-probe ordering (`count_probe_pool`, `count_ask_choice`, `count_ask_loop`; 3x3 single-colour probes ahead of the existing declared pools with the Phase 483 choice rule) answers all 10 right, 0 wrong, 0 refused in 10 asks (1 each) and all 147 askable in-vocabulary queries right, 0 wrong, 0 refused in 149 asks (145 in 1 ask, `count_bar` 2/8 and 2/27 in 2); in-vocabulary coverage rises from 1,183 right, 0 wrong, 167 refused to 1,330 right, 0 wrong, 20 refused of 1,350 (the 15 `untested` and 5 `unsolved` governed refusals remain); the shipped ask over the 147 stays 137 right, 0 wrong, 10 refused, 151 asks; nothing is shipped, `FITTED` 9 families, `operators()` 35 and `chain_steps()` 11; report retaken fresh (`source_digest c50ad837...03ff`), 11 of 12 marks (only L missed), §19–§24 blocks unchanged; focused tests 106 and 31 in `test_colour_induction.py`; no hold changed).*
 
+*Pre-registration 24 December 2026 (Phase 503: §26 fixes a shipping decision rule for the measured and unshipped candidates of §18–§25, declares the count-probe ask ordering of §25 shipped into `ask_choice`, `ask_text` and `ask_loop` with an explicit legacy control, keeps the other six measured candidates out, measures the decision in a `shipping_decision` block, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
+
 *Pre-registration 24 December 2026 (Phase 502: §25 works out why a true reply still leaves the 10 `count_bar` in-vocabulary refusals `unsolved` or `ambiguous` in §24, declares a single-colour 3x3 count-probe pool put ahead of the existing declared pools with the Phase 483 choice rule, measures the diagnosis and the new probe and ask ordering on the 10 and the 147 askable queries, ships nothing, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
 
 *Pre-registration 24 December 2026 (Phase 501: §24 takes the asking question left by §19–§22 — how far the declared asking continuation (local probes, the shipped ask and the readable frame probe) lifts coverage over the refused in-vocabulary synthetic queries, and at what ask cost — measures the fixed chain on every in-vocabulary askable refusal (147 measured: 24 unread and 123 ambiguous; the request's 148 counts the 1 out-of-vocabulary ambiguous query with the 24 unread), measures each stage alone as a control, ships nothing, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
@@ -3000,6 +3002,183 @@ in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350; outside 0 right,
 with 0 verdicts changed; live ask loop 137 right, 0 wrong, 151 asks; live
 Phase 487 conversation 1,320 right, 0 wrong, 30 refused. The count probes
 remain a measured candidate, not part of the shipped ask.
+
+## 26. Rule induction: ship the count-probe ask ordering and keep the other measured candidates out (Phase 503)
+
+*Added 24 December 2026 (Phase 503). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the decision left by §18–§25: whether the
+measured count-probe ordering of Phase 502, and the other measured
+candidates, should ship. No fresh held-out ARC set is in the tree. The 50
+stored tasks were seen in Phase 178 and again in Phases 312 and 480–502, so
+every figure here is a **development measurement on seen tasks**, not a
+held-out result, and no held-out claim is made.
+
+**What the round tests.** The round applies one fixed decision rule to every
+measured, unshipped candidate of §18–§25 and records the decision for
+each in a new `shipping_decision` block. A candidate that passes the rule
+ships into the shipped code; a candidate that fails stays a measured helper
+only. The expected outcome, from the probes below, is that the count-probe
+ordering of §25 ships and the other six candidates stay out. The round
+changes no task family, set count, label, operator, fitted family, chain step,
+calibration gate, hold or iron catch test, and no stored `_derived` report is
+retaken.
+
+**The decision rule, fixed now.** For each measured candidate of §18–§25, in
+its declared measurement set, ship it into the shipped code only if all of
+these hold:
+
+1. it adds at least one right answer with 0 wrong answers and loses no right
+   answer against the current shipped mechanism on that set; for an ask or
+   probe ordering the set is the 147 in-vocabulary askable queries with the
+   task's true rule as oracle, and the candidate's total asks on that set are
+   no more than the shipped ask's total asks;
+2. it needs no candidate family or mechanism that fails clause 1 or is not
+   itself shipped;
+3. on the 50 stored ARC tasks it changes no right answer and adds no wrong
+   answer, and on the 1,800 synthetic queries with the shipped fitted set it
+   changes no solver-right answer and adds no wrong answer;
+4. it changes no task family, set count, label, operator, `FITTED` family
+   count (9), `operators()` count (35), `chain_steps()` count (11),
+   calibration gate G1–G3, hold or iron catch test (`55.84` against `55.845`,
+   D-021), and the stored reports and §18–§25 measurement blocks stay as
+   the record; where a historical block used the old shipped ask, its function
+   keeps an explicit legacy control (`count_probes=False`) so the block stays
+   unchanged.
+
+Otherwise the candidate stays out of shipped code, and the round records its
+measured figures and why.
+
+**The measured candidates, fixed now.** Seven measured candidates are in
+scope; the instruments that only measure them (`ask_coverage`,
+`local_rule_ask_needs`, `count_bar_ask`) are not candidates.
+
+| id | candidate | phase | measured figures (seen tasks) | expected decision |
+|---|---|---|---|---|
+| `count_probe_ordering` | single-colour 3x3 count probes ahead of the declared pools | 502 (§25) | on 147 askable in-vocabulary queries: 147 right, 0 wrong, 0 refused, 149 asks against the shipped ask's 137 right, 0 wrong, 10 refused, 151 asks; coverage 1,330 right, 0 wrong, 20 refused of 1,350; on the 1,080-query subset 122 right, 0 wrong, 122 asks against 122 right in 123 asks | **shipped** |
+| `local_rule_3x3` | fitted 3x3 local table family `CANDIDATE_FITTED` | 495 (§18) | fits 1 stored task `396d80d7` and answers 0 stored tasks right; with it added in vocabulary 1,152 right, 0 wrong, 198 refused (loses 31 answered queries) | not shipped |
+| `local_rule_ask` | unread-neighbourhood local-rule ask (`local_rule_pool`, `local_rule_ask_choice`, `local_rule_ask_loop`) | 496 (§19) | 25 right, 0 wrong, 7 refused, 54 asks over 32 candidate-unread synthetic queries; needs `local_rule_3x3`; over the 147 askable in-vocabulary queries the local stage alone gives 5 right in 10 asks | not shipped |
+| `local_rule_small` | fitted structured local-rule class `CANDIDATE_SMALL` | 498 (§21) | fits 0 stored tasks; own fits 20: 5 right, 11 wrong, 4 unread; with it added in vocabulary 1,172 right, 0 wrong, 178 refused (loses 11 answered queries) | not shipped |
+| `frame_ask` | readable frame probe (`frame_probe_pool`, `frame_ask_choice`, `frame_ask_loop`) | 499 (§22) | 7 of 7 right, 0 wrong, 29 asks on the 7 candidate-unread queries; needs `local_rule_3x3`; on the 147 askable in-vocabulary queries the frame stage gives 0 right in 0 asks | not shipped |
+| `invariant_refute` | demonstration-invariant refutation (`invariant_breaks`, `refute_by_invariant`) | 500 (§23) | with the shipped fitted set: in vocabulary 1,183 right, 0 wrong, 167 refused (unchanged); outside 0 right, 1 wrong, 449 refused (turns one refusal into a wrong answer); 9 changed queries; stored ARC 10 right, 0 wrong, 40 refused; `decision: not_shipped` | not shipped |
+| `ask_coverage` | asking continuation: local probes, then shipped ask, then frame probe | 501 (§24) | 137 right, 0 wrong, 10 still refused, 156 asks over the 147 askable in-vocabulary queries against the shipped ask alone at 137 right, 0 wrong, 10 refused, 151 asks; same 137 right in 5 more asks | not shipped |
+
+**What is changed.** In `reasoning/colour_induction.py`,
+`reasoning/colour_induction_study.py`, the evaluation live helpers and tests,
+and the records, and nothing else:
+
+1. `reasoning/colour_induction.py` ships the count-probe ordering:
+   * `ask_choice(pairs, query, reading=None, fallback=True, count_probes=True)`
+     with `count_probes=True` (the shipped default) applies `_pick_choice`
+     once over the combined pool `count_probe_pool(pairs, query, bg) +
+     candidate_pool(pairs, query, bg) + fallback_pool(pairs, query, bg)` when
+     `fallback` is true, and over `count_probe_pool + candidate_pool` when
+     `fallback` is false, returning the `ask_choice` shape or `None`. This is
+     the §25 `count_ask_choice` choice when `fallback` is true.
+   * `count_probes=False` is the explicit legacy control and reproduces the
+     Phase 484 choice exactly: `_pick_choice` over `candidate_pool`; only when
+     that gives no choice and `fallback` is true, `_pick_choice` over
+     `fallback_pool`.
+   * `ask_text(pairs, query, reading=None, count_probes=True)` and
+     `ask_loop(pairs, query, oracle, max_asks=3, fallback=True,
+     count_probes=True)` take and pass the same flag; default calls use the
+     shipped count-probe ordering, so `tool induce` and the colour question
+     use it. `count_ask_choice` and `count_ask_loop` stay exported with their
+     §25 behaviour and are controls.
+   * `read_task`, `verdict`, `solve`, `FITTED` (9 families), `operators()` (35),
+     `chain_steps()` (11), `candidate_pool`, `fallback_pool`,
+     `local_rule_pool`/`local_rule_ask_choice`/`local_rule_ask_loop`,
+     `frame_probe_pool`/`frame_ask_choice`/`frame_ask_loop`,
+     `invariant_breaks`/`refute_by_invariant`, `induce_colour_text` and
+     `induce_tool_text` are otherwise unchanged; `CANDIDATE_FITTED` and
+     `CANDIDATE_SMALL` stay out of `FITTED`; no other measured candidate is
+     shipped.
+2. `reasoning/colour_induction_study.py`:
+   * adds `shipping_decision(report=None)`, exported in `__all__` and called
+     at the end of `compute()` with the other blocks passed in, recorded in
+     the stored report under `shipping_decision`. The block holds `rule`
+     (the decision rule above), `candidates` 7, `shipped`
+     (`["count_probe_ordering"]`), `not_shipped` (the other six ids),
+     `decisions` (one row per candidate with `decision`, `why` and its
+     measured fields), `shipped_ask` (the default shipped tallies, legacy
+     control tallies, by-demonstration counts, ask histogram, the two-ask
+     rows, coverage, the 1,080-query subset control, fixed-task rows,
+     no-output, `max_asks=0` and `fallback=False` controls, and the cost
+     bounds 26 per ask and 78 per query against the legacy 23 and 69), and
+     `controls` (`FITTED` 9, `operators()` 35, `chain_steps()` 11,
+     `CANDIDATE_FITTED`/`CANDIDATE_SMALL` out of `FITTED`, stored ARC 10
+     right, 0 wrong, 40 refused, report marks 11 of 12 with only L missed).
+   * `ask_coverage()`, `count_bar_ask()`, `frame_ask()` and
+     `local_rule_ask_needs()` pass `count_probes=False` for their historical
+     shipped-ask stages and controls, so the §18–§25 stored blocks stay
+     exactly as Phase 502 recorded them; their `shipped: false` and decision
+     fields stay as the record of those rounds.
+3. evaluation live helpers and tests move to the shipped ask where they test
+   the live tool or conversation: `colour_conversation.py` updates the fixed
+   `mirror_h` 2024 dialogue to input `120/000` and reply `120021/000000` (one
+   reply), the `recolour_by_size` 2023 dialogue to input `990/000/009` and
+   reply `770/000/001`, the stack reply for that task to `770/000/001`, and
+   the live tool checks to the new inputs; its live cost bound and
+   `colour_conversation_full.py`'s live cost bound include
+   `count_probe_pool` and become 26 candidate grids per ask and 78 per query;
+   `colour_route.py`'s fixed tool checks move `mirror_h` 2024 to `120/000`
+   and `recolour_by_size` 2023 to `990/000/009`; focused tests that pinned
+   the old ask choices on those fixed tasks move to the shipped behaviour
+   where they test the live tool, and keep the old stored reports checked as
+   the record. The stored `_derived` reports (`colour_ask_report.json`,
+   `colour_ask_read_report.json`, `colour_ask_pool_report.json`,
+   `colour_conversation_report.json`, `colour_conversation_full_report.json`,
+   `colour_route_report.json`) are not retaken and stay as the records of
+   Phases 482–487.
+4. `test_colour_induction.py` gains one test (32 tests) for §26; focused tests
+   pass **107** (75 across six colour, ARC and wiring files and 32 across the
+   three ask files). Vocabulary counts, tests and docs carry dated notes.
+5. no task family, set count, label, shipped operator, fitted family, chain
+   step, calibration gate G1–G3, hold or iron catch test changes; `IN_VOCAB`
+   stays 15 families (1,350 queries) and `OUT_VOCAB` stays 5 families (450
+   queries).
+
+**Probes (disclosed).** Before this study was written I probed the planned
+shipped ask with the §25 machinery in memory. The shipped default equals
+`count_ask_loop` on the askable sets: over the 147 in-vocabulary askable
+queries it answers **147 right, 0 wrong, 0 refused, 149 asks** (at two
+demonstrations 94 right in 96 asks, at three 34 in 34, at four 19 in 19; 145
+queries in 1 ask and `count_bar` 2/8 seed 2008 and 2/27 seed 2027 in 2),
+against the legacy ask of **137 right, 0 wrong, 10 refused, 151 asks**; over
+the 1,080 queries of the 12 families of Phases 481–484 the default answers
+**122 right, 0 wrong, in 122 asks** against the legacy 122 right in 123 asks
+(`mirror_h` 2024 now right in one ask instead of two). On the fixed tasks:
+`mirror_h` 2001 keeps input `100/000` in 1 ask; `mirror_h` 2024 changes from
+two asks `100/000`, `120/000` to one ask `120/000` (reply `120021/000000`,
+answered right); `recolour_by_size` 2023 changes from `990000/000000/...`
+(`_BAR9`) to `990/000/009` (reply `770/000/001`, answered right); and
+`recolour_by_size` 2000 keeps the reading input
+`000000/090000/900000/000099/999099/000000` in 1 ask; `fallback=False` on
+`recolour_by_size` 2023 returns `990/000/009` under the shipped default and
+`None` under the legacy control. A live conversation simulation over the
+1,350 in-vocabulary queries with the shipped default gives 147 right, 0 wrong,
+0 still refused, 149 replies (145 in one reply, 2 in two: `count_bar` 2/8 and
+2/27), 149 questions (137 settle, 12 read) all matching the choice, 149
+bindings and 149 rewrites, total 1,330 right, 0 wrong, 20 refused; the live
+largest ask pool is 26 candidate grids per ask and 78 per query. On the
+50 stored ARC tasks the tally stays 10 right, 0 wrong, 40 refused, and the
+shipped solver synthetic and binary tallies are unchanged. So the expected
+outcome is that the count-probe ordering **ships**, the other six candidates
+stay measured and not shipped, the §18–§25 stored blocks stay unchanged, and
+the stored report is retaken fresh with the `shipping_decision` block.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **H1** | the decision instrument `shipping_decision()` and `compute()` in `reasoning/colour_induction_study.py` | `shipping_decision` is exported in `__all__` and recorded in the stored report under `shipping_decision`; the block holds `rule` (the decision rule above), `candidates` 7, `shipped` `["count_probe_ordering"]`, `not_shipped` the six other ids (`local_rule_3x3`, `local_rule_ask`, `local_rule_small`, `frame_ask`, `invariant_refute`, `ask_coverage`), `decisions` with one row per candidate carrying `decision`, `why` and its measured fields, `shipped_ask` with the tallies, controls and cost bounds below, and `controls`; `test_colour_induction.py` holds 32 tests |
+| **H2** | the shipped count-probe interface and its controls in `reasoning/colour_induction.py` | `ask_choice`, `ask_text` and `ask_loop` take `count_probes: bool = True`, default shipped; default `ask_choice` applies `_pick_choice` once over `count_probe_pool + candidate_pool + fallback_pool` (over `count_probe_pool + candidate_pool` when `fallback=False`) and matches `count_ask_choice`; `count_probes=False` reproduces the Phase 484 choice (candidate pool, then fallback pool only when no usable candidate); `count_ask_choice` and `count_ask_loop` stay exported with §25 behaviour; on `count_bar` 2/1 default chooses `303/000/000`, legacy chooses `10000/00303/00000/00000/00000/00000`; fixed tasks: `mirror_h` 2001 default and legacy `100/000` in 1 ask; `mirror_h` 2024 default `120/000` in 1 ask and legacy two asks `100/000`, `120/000`; `recolour_by_size` 2023 default `990/000/009` in 1 ask and legacy `_BAR9` in 1 ask; `recolour_by_size` 2000 default and legacy `000000/090000/900000/000099/999099/000000` in 1 ask; `fallback=False` on `recolour_by_size` 2023 gives `990/000/009` by default and `None` legacy; default `ask_loop` on `count_bar` 2/1 answers right in 1 ask (`303/000/000` -> `33`), `max_asks=0` stays `ambiguous` with 0 asks, a no-output oracle adds no demonstration and ends `unsolved` in 1 ask; `FITTED` 9 families, `operators()` 35, `chain_steps()` 11, `CANDIDATE_FITTED`/`CANDIDATE_SMALL` out of `FITTED` |
+| **H3** | the shipped ask tallies, fixed dialogues and live conversation controls | default `ask_loop` over the 147 askable in-vocabulary queries gives **147 right, 0 wrong, 0 refused, 149 asks** against the legacy **137 right, 0 wrong, 10 refused, 151 asks**; by demonstrations 2: 94 right in 96 asks, 3: 34 in 34, 4: 19 in 19; ask histogram `{"1": 145, "2": 2}` with two-ask rows `count_bar` 2/8 and 2/27; coverage 1,330 right, 0 wrong, 20 refused of 1,350; the 1,080-query subset default **122 right, 0 wrong, 122 asks** against legacy 122 right in 123 asks; fixed dialogue `mirror_h` 2024 right in 1 ask input `120/000` reply `120021/000000`, `recolour_by_size` 2023 right in 1 ask input `990/000/009` reply `770/000/001`, `mirror_h` 2001 and `recolour_by_size` 2000 unchanged; stored ARC 10 right, 0 wrong, 40 refused; shipped solver synthetic and binary tallies unchanged; live cost bound 26 candidate grids per ask and 78 per query (legacy 23 and 69); live conversation over 1,350: 147 right, 0 wrong, 0 still refused, 149 replies (145 one reply, 2 two-reply `count_bar` 2/8 and 2/27), 149 questions (137 settle, 12 read) all matching choice, 149 bindings and 149 rewrites, total 1,330 right, 0 wrong, 20 refused (15 `untested`, 5 `unsolved`), fixed dialogues, tool checks and stack scripts all true |
+| **H4** | the other six measured candidates stay out and the stored lower blocks stay unchanged | `FITTED` 9 families, `operators()` 35, `chain_steps()` 11; `CANDIDATE_FITTED` and `CANDIDATE_SMALL` not in `FITTED`; `read_task` and `verdict` unchanged; `refute_by_invariant` is not called by the shipped gate; the local-rule ask, frame probe, both local-rule families, invariant refutation and asking continuation remain measured helpers only; the stored §18–§25 blocks stay exactly as Phase 502: `local_rule_candidate` fits 1 stored task and in vocabulary 1,152 right, 0 wrong, 198 refused; `local_rule_ask` 1,800 queries, 32 unread, 25 right, 0 wrong, 7 refused, 54 asks; `local_rule_ask_needs` 7 of 7 right, 0 wrong, 41 asks; `local_rule_small` 0 stored fits, own 20 fits (5 right, 11 wrong, 4 unread), in vocabulary 1,172 right, 0 wrong, 178 refused; `frame_ask` 7 of 7 right, 0 wrong, 29 asks (3 frame asks); `invariant_refute` decision `not_shipped`, refined in 1,183 right, 0 wrong, 167 refused and out 0 right, 1 wrong, 449 refused; `ask_coverage` 137 right, 0 wrong, 10 refused, 156 asks, coverage 1,320 right, 30 refused; `count_bar_ask` old 137 right, 10 refused, 151 asks and new 147 right, 0 refused, 149 asks, coverage 1,330 right, 20 refused; stored ARC 10 right, 0 wrong, 40 refused; report 11 of 12 marks with only L missed |
+| **H5** | the stored report, tests, live reports and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh, with a `shipping_decision` block and all §18–§25 blocks unchanged; `test_colour_induction.py` gains one test (32 tests) and focused tests pass **107** (75 across six colour, ARC and wiring files and 32 across the three ask files); the stored `_derived` reports stay as the records of Phases 482–487 while the live evaluation helpers and tests reflect the shipped ask; §3 and §10–§25 stay as written; vocabulary counts, tests and docs carry dated notes |
+| **E1** | the hold-still checks | 0 float sites and 0 certain float divisions in the changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
 
 ## In one paragraph
 
