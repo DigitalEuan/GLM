@@ -5357,7 +5357,764 @@
   "recolour_by_exact_size"
  ],
  "queries": 30,
- "source_digest": "c50ad8373afdc8f0ab0f5cd95e9647844c8332aa26d09756694e65ddb8de03ff",
+ "shipping_decision": {
+  "candidates": 7,
+  "controls": {
+   "arc": {
+    "refused": 40,
+    "right": 10,
+    "wrong": 0
+   },
+   "candidate_fitted_out": true,
+   "candidate_small_out": true,
+   "chain_steps": 11,
+   "fitted_families": 9,
+   "marks": {
+    "met": 11,
+    "missed": [
+     "L"
+    ],
+    "taken": 12
+   },
+   "operators": 35
+  },
+  "decisions": {
+   "ask_coverage": {
+    "asks": 156,
+    "coverage": {
+     "after": {
+      "refused": 30,
+      "right": 1320,
+      "wrong": 0
+     },
+     "before": {
+      "refused": 167,
+      "right": 1183,
+      "wrong": 0
+     },
+     "of": 1350
+    },
+    "decision": "not_shipped",
+    "queries": 147,
+    "right": 137,
+    "stage_shipped": {
+     "asks": 151,
+     "max_asks": 3,
+     "refused": 10,
+     "right": 137,
+     "wrong": 0
+    },
+    "why": "answers the same 137 right queries as the shipped ask alone in 5 more asks (156 against 151), no coverage gain; superseded by the shipped count-probe ordering (147 right in 149 asks)",
+    "wrong": 0
+   },
+   "count_probe_ordering": {
+    "ask_histogram": {
+     "1": 145,
+     "2": 2
+    },
+    "asks": 149,
+    "by_demos": {
+     "2": {
+      "asks": 96,
+      "queries": 94,
+      "refused": 0,
+      "right": 94,
+      "wrong": 0
+     },
+     "3": {
+      "asks": 34,
+      "queries": 34,
+      "refused": 0,
+      "right": 34,
+      "wrong": 0
+     },
+     "4": {
+      "asks": 19,
+      "queries": 19,
+      "refused": 0,
+      "right": 19,
+      "wrong": 0
+     }
+    },
+    "controls": {
+     "default_choice_count_bar_2_1": "303/000/000",
+     "default_loop_count_bar_2_1": {
+      "asks": 1,
+      "grade": "right",
+      "input": "303/000/000",
+      "reply": "33",
+      "status": "answered"
+     },
+     "fallback_false_recolour_2023": "990/000/009",
+     "legacy_choice_count_bar_2_1": "10000/00303/00000/00000/00000/00000",
+     "legacy_fallback_false_recolour_2023": null,
+     "max_asks_zero": {
+      "asks": 0,
+      "status": "ambiguous",
+      "survivors": 99
+     },
+     "no_output": {
+      "asks": 1,
+      "demonstrations": 2,
+      "status": "unsolved"
+     }
+    },
+    "cost_bound": {
+     "candidates_per_ask_max": 26,
+     "candidates_per_query_max": 78,
+     "legacy_candidates_per_ask_max": 23,
+     "legacy_candidates_per_query_max": 69
+    },
+    "coverage": {
+     "after": {
+      "refused": 20,
+      "right": 1330,
+      "wrong": 0
+     },
+     "before": {
+      "refused": 167,
+      "right": 1183,
+      "wrong": 0
+     },
+     "of": 1350
+    },
+    "decision": "shipped",
+    "fixed": [
+     {
+      "asks": [
+       "100/000"
+      ],
+      "demos": 2,
+      "family": "mirror_h",
+      "grade": "right",
+      "input": "100/000",
+      "legacy_asks": [
+       "100/000"
+      ],
+      "legacy_grade": "right",
+      "legacy_input": "100/000",
+      "legacy_replies": [
+       "100001/000000"
+      ],
+      "legacy_separates": true,
+      "legacy_status": "answered",
+      "matches_count_ask_choice": true,
+      "query": 1,
+      "replies": [
+       "100001/000000"
+      ],
+      "seed": 2001,
+      "separates": true,
+      "status": "answered"
+     },
+     {
+      "asks": [
+       "120/000"
+      ],
+      "demos": 2,
+      "family": "mirror_h",
+      "grade": "right",
+      "input": "120/000",
+      "legacy_asks": [
+       "100/000",
+       "120/000"
+      ],
+      "legacy_grade": "right",
+      "legacy_input": "100/000",
+      "legacy_replies": [
+       "100001/000000",
+       "120021/000000"
+      ],
+      "legacy_separates": true,
+      "legacy_status": "answered",
+      "matches_count_ask_choice": true,
+      "query": 24,
+      "replies": [
+       "120021/000000"
+      ],
+      "seed": 2024,
+      "separates": true,
+      "status": "answered"
+     },
+     {
+      "asks": [
+       "990/000/009"
+      ],
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "input": "990/000/009",
+      "legacy_asks": [
+       "990000/000000/000000/000000/000000/000000/000000"
+      ],
+      "legacy_grade": "right",
+      "legacy_input": "990000/000000/000000/000000/000000/000000/000000",
+      "legacy_replies": [
+       "770000/000000/000000/000000/000000/000000/000000"
+      ],
+      "legacy_separates": true,
+      "legacy_status": "answered",
+      "matches_count_ask_choice": true,
+      "query": 23,
+      "replies": [
+       "770/000/001"
+      ],
+      "seed": 2023,
+      "separates": true,
+      "status": "answered"
+     },
+     {
+      "asks": [
+       "000000/090000/900000/000099/999099/000000"
+      ],
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "input": "000000/090000/900000/000099/999099/000000",
+      "legacy_asks": [
+       "000000/090000/900000/000099/999099/000000"
+      ],
+      "legacy_grade": "right",
+      "legacy_input": "000000/090000/900000/000099/999099/000000",
+      "legacy_replies": [
+       "000000/050000/500000/000044/111044/000000"
+      ],
+      "legacy_separates": false,
+      "legacy_status": "answered",
+      "matches_count_ask_choice": true,
+      "query": 0,
+      "replies": [
+       "000000/050000/500000/000044/111044/000000"
+      ],
+      "seed": 2000,
+      "separates": false,
+      "status": "answered"
+     }
+    ],
+    "legacy_asks": 151,
+    "legacy_refused": 10,
+    "legacy_right": 137,
+    "legacy_wrong": 0,
+    "matches_count_bar_ask_new": true,
+    "matches_count_bar_ask_old": true,
+    "refused": 0,
+    "right": 147,
+    "set_1080": {
+     "legacy": {
+      "asks": 123,
+      "refused": 0,
+      "right": 122,
+      "wrong": 0
+     },
+     "queries": 122,
+     "shipped": {
+      "asks": 122,
+      "refused": 0,
+      "right": 122,
+      "wrong": 0
+     }
+    },
+    "two_ask": [
+     {
+      "asks": 2,
+      "demos": 2,
+      "family": "count_bar",
+      "grade": "right",
+      "query": 8,
+      "seed": 2008
+     },
+     {
+      "asks": 2,
+      "demos": 2,
+      "family": "count_bar",
+      "grade": "right",
+      "query": 27,
+      "seed": 2027
+     }
+    ],
+    "why": "adds 10 right answers with 0 wrong, loses none and uses 149 asks against 151 on the 147 askable in-vocabulary queries; needs no unshipped candidate and changes no solver, ARC, family, gate or hold",
+    "wrong": 0
+   },
+   "frame_ask": {
+    "asks": 29,
+    "decision": "not_shipped",
+    "frame_asks": 3,
+    "queries": 7,
+    "right": 7,
+    "why": "needs unshipped local_rule_3x3; 0 answers on the 147 askable in-vocabulary queries (frame stage 0 right, 0 asks); its 3 frame answers of §22 rest on the unshipped candidate",
+    "wrong": 0
+   },
+   "invariant_refute": {
+    "decision": "not_shipped",
+    "prior_decision": "not_shipped",
+    "refined_in": {
+     "refused": 167,
+     "right": 1183,
+     "wrong": 0
+    },
+    "refined_out": {
+     "refused": 449,
+     "right": 0,
+     "wrong": 1
+    },
+    "why": "with the shipped fitted set it keeps in-vocabulary right unchanged (1,183) and turns 1 out-of-vocabulary refusal into 1 wrong answer; fails 0 wrong"
+   },
+   "local_rule_3x3": {
+    "arc_fits": 1,
+    "arc_refused": 40,
+    "arc_right": 10,
+    "arc_wrong": 0,
+    "decision": "not_shipped",
+    "family": "local_rule_3x3",
+    "synthetic_in": {
+     "queries": 1350,
+     "refused": 198,
+     "right": 1152,
+     "wrong": 0
+    },
+    "why": "answers 0 stored ARC tasks right (fits 1, refuses it) and loses 31 answered in-vocabulary queries (1,183 -> 1,152), gaining none"
+   },
+   "local_rule_ask": {
+    "asks": 54,
+    "decision": "not_shipped",
+    "queries": 1800,
+    "refused": 7,
+    "right": 25,
+    "stage_local": {
+     "asks": 10,
+     "right": 5
+    },
+    "unread": 32,
+    "why": "needs the unshipped local_rule_3x3 family; on the 147 askable in-vocabulary queries the local stage answers 5 right in 10 asks against the shipped ask's 137 in 151, adding no coverage",
+    "wrong": 0
+   },
+   "local_rule_small": {
+    "arc_fits": 0,
+    "decision": "not_shipped",
+    "family": "local_rule_small",
+    "own": {
+     "fits": 20,
+     "list": [
+      {
+       "demos": 2,
+       "family": "gravity_down",
+       "grade": "unread",
+       "query": 11,
+       "rules": 488,
+       "seed": 2011
+      },
+      {
+       "demos": 2,
+       "family": "complete_h",
+       "grade": "unread",
+       "query": 0,
+       "rules": 445,
+       "seed": 2000
+      },
+      {
+       "demos": 2,
+       "family": "complete_h",
+       "grade": "wrong",
+       "query": 14,
+       "rules": 1,
+       "seed": 2014
+      },
+      {
+       "demos": 2,
+       "family": "complete_h",
+       "grade": "wrong",
+       "query": 15,
+       "rules": 2,
+       "seed": 2015
+      },
+      {
+       "demos": 2,
+       "family": "complete_h",
+       "grade": "wrong",
+       "query": 25,
+       "rules": 1,
+       "seed": 2025
+      },
+      {
+       "demos": 3,
+       "family": "complete_h",
+       "grade": "wrong",
+       "query": 17,
+       "rules": 1,
+       "seed": 3017
+      },
+      {
+       "demos": 2,
+       "family": "recolour_by_size",
+       "grade": "wrong",
+       "query": 14,
+       "rules": 548,
+       "seed": 2014
+      },
+      {
+       "demos": 2,
+       "family": "enclosed_fill",
+       "grade": "wrong",
+       "query": 0,
+       "rules": 2,
+       "seed": 2000
+      },
+      {
+       "demos": 2,
+       "family": "enclosed_fill",
+       "grade": "unread",
+       "query": 4,
+       "rules": 6,
+       "seed": 2004
+      },
+      {
+       "demos": 2,
+       "family": "enclosed_fill",
+       "grade": "right",
+       "query": 17,
+       "rules": 3,
+       "seed": 2017
+      },
+      {
+       "demos": 2,
+       "family": "enclosed_fill",
+       "grade": "unread",
+       "query": 21,
+       "rules": 3,
+       "seed": 2021
+      },
+      {
+       "demos": 2,
+       "family": "enclosed_fill",
+       "grade": "right",
+       "query": 22,
+       "rules": 3,
+       "seed": 2022
+      },
+      {
+       "demos": 2,
+       "family": "enclosed_fill",
+       "grade": "right",
+       "query": 23,
+       "rules": 3,
+       "seed": 2023
+      },
+      {
+       "demos": 3,
+       "family": "enclosed_fill",
+       "grade": "right",
+       "query": 8,
+       "rules": 3,
+       "seed": 3008
+      },
+      {
+       "demos": 3,
+       "family": "enclosed_fill",
+       "grade": "wrong",
+       "query": 9,
+       "rules": 2,
+       "seed": 3009
+      },
+      {
+       "demos": 3,
+       "family": "enclosed_fill",
+       "grade": "wrong",
+       "query": 11,
+       "rules": 2,
+       "seed": 3011
+      },
+      {
+       "demos": 3,
+       "family": "enclosed_fill",
+       "grade": "wrong",
+       "query": 20,
+       "rules": 2,
+       "seed": 3020
+      },
+      {
+       "demos": 3,
+       "family": "enclosed_fill",
+       "grade": "wrong",
+       "query": 27,
+       "rules": 2,
+       "seed": 3027
+      },
+      {
+       "demos": 4,
+       "family": "enclosed_fill",
+       "grade": "wrong",
+       "query": 2,
+       "rules": 2,
+       "seed": 4002
+      },
+      {
+       "demos": 4,
+       "family": "enclosed_fill",
+       "grade": "right",
+       "query": 3,
+       "rules": 3,
+       "seed": 4003
+      }
+     ],
+     "right": 5,
+     "unread": 4,
+     "wrong": 11
+    },
+    "synthetic_in": {
+     "queries": 1350,
+     "refused": 178,
+     "right": 1172,
+     "wrong": 0
+    },
+    "why": "fits 0 stored ARC tasks, loses 11 answered in-vocabulary queries (1,183 -> 1,172), and its own fits are 5 right, 11 wrong, 4 unread"
+   }
+  },
+  "not_shipped": [
+   "local_rule_3x3",
+   "local_rule_ask",
+   "local_rule_small",
+   "frame_ask",
+   "invariant_refute",
+   "ask_coverage"
+  ],
+  "rule": "ship only if adds at least 1 right answer with 0 wrong, loses no right answer, uses no more asks on the same askable set, needs no unshipped candidate, changes no stored ARC or solver tally, family, operator, chain, gate, hold or iron catch test, and keeps the stored blocks",
+  "shipped": [
+   "count_probe_ordering"
+  ],
+  "shipped_ask": {
+   "ask_histogram": {
+    "1": 145,
+    "2": 2
+   },
+   "asks": 149,
+   "by_demos": {
+    "2": {
+     "asks": 96,
+     "queries": 94,
+     "refused": 0,
+     "right": 94,
+     "wrong": 0
+    },
+    "3": {
+     "asks": 34,
+     "queries": 34,
+     "refused": 0,
+     "right": 34,
+     "wrong": 0
+    },
+    "4": {
+     "asks": 19,
+     "queries": 19,
+     "refused": 0,
+     "right": 19,
+     "wrong": 0
+    }
+   },
+   "controls": {
+    "default_choice_count_bar_2_1": "303/000/000",
+    "default_loop_count_bar_2_1": {
+     "asks": 1,
+     "grade": "right",
+     "input": "303/000/000",
+     "reply": "33",
+     "status": "answered"
+    },
+    "fallback_false_recolour_2023": "990/000/009",
+    "legacy_choice_count_bar_2_1": "10000/00303/00000/00000/00000/00000",
+    "legacy_fallback_false_recolour_2023": null,
+    "max_asks_zero": {
+     "asks": 0,
+     "status": "ambiguous",
+     "survivors": 99
+    },
+    "no_output": {
+     "asks": 1,
+     "demonstrations": 2,
+     "status": "unsolved"
+    }
+   },
+   "cost_bound": {
+    "candidates_per_ask_max": 26,
+    "candidates_per_query_max": 78,
+    "legacy_candidates_per_ask_max": 23,
+    "legacy_candidates_per_query_max": 69
+   },
+   "coverage": {
+    "after": {
+     "refused": 20,
+     "right": 1330,
+     "wrong": 0
+    },
+    "before": {
+     "refused": 167,
+     "right": 1183,
+     "wrong": 0
+    },
+    "of": 1350
+   },
+   "fixed": [
+    {
+     "asks": [
+      "100/000"
+     ],
+     "demos": 2,
+     "family": "mirror_h",
+     "grade": "right",
+     "input": "100/000",
+     "legacy_asks": [
+      "100/000"
+     ],
+     "legacy_grade": "right",
+     "legacy_input": "100/000",
+     "legacy_replies": [
+      "100001/000000"
+     ],
+     "legacy_separates": true,
+     "legacy_status": "answered",
+     "matches_count_ask_choice": true,
+     "query": 1,
+     "replies": [
+      "100001/000000"
+     ],
+     "seed": 2001,
+     "separates": true,
+     "status": "answered"
+    },
+    {
+     "asks": [
+      "120/000"
+     ],
+     "demos": 2,
+     "family": "mirror_h",
+     "grade": "right",
+     "input": "120/000",
+     "legacy_asks": [
+      "100/000",
+      "120/000"
+     ],
+     "legacy_grade": "right",
+     "legacy_input": "100/000",
+     "legacy_replies": [
+      "100001/000000",
+      "120021/000000"
+     ],
+     "legacy_separates": true,
+     "legacy_status": "answered",
+     "matches_count_ask_choice": true,
+     "query": 24,
+     "replies": [
+      "120021/000000"
+     ],
+     "seed": 2024,
+     "separates": true,
+     "status": "answered"
+    },
+    {
+     "asks": [
+      "990/000/009"
+     ],
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "input": "990/000/009",
+     "legacy_asks": [
+      "990000/000000/000000/000000/000000/000000/000000"
+     ],
+     "legacy_grade": "right",
+     "legacy_input": "990000/000000/000000/000000/000000/000000/000000",
+     "legacy_replies": [
+      "770000/000000/000000/000000/000000/000000/000000"
+     ],
+     "legacy_separates": true,
+     "legacy_status": "answered",
+     "matches_count_ask_choice": true,
+     "query": 23,
+     "replies": [
+      "770/000/001"
+     ],
+     "seed": 2023,
+     "separates": true,
+     "status": "answered"
+    },
+    {
+     "asks": [
+      "000000/090000/900000/000099/999099/000000"
+     ],
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "input": "000000/090000/900000/000099/999099/000000",
+     "legacy_asks": [
+      "000000/090000/900000/000099/999099/000000"
+     ],
+     "legacy_grade": "right",
+     "legacy_input": "000000/090000/900000/000099/999099/000000",
+     "legacy_replies": [
+      "000000/050000/500000/000044/111044/000000"
+     ],
+     "legacy_separates": false,
+     "legacy_status": "answered",
+     "matches_count_ask_choice": true,
+     "query": 0,
+     "replies": [
+      "000000/050000/500000/000044/111044/000000"
+     ],
+     "seed": 2000,
+     "separates": false,
+     "status": "answered"
+    }
+   ],
+   "legacy": {
+    "ask_histogram": {
+     "1": 143,
+     "2": 4
+    },
+    "asks": 151,
+    "refused": 10,
+    "right": 137,
+    "wrong": 0
+   },
+   "queries": 147,
+   "refused": 0,
+   "right": 147,
+   "set_1080": {
+    "legacy": {
+     "asks": 123,
+     "refused": 0,
+     "right": 122,
+     "wrong": 0
+    },
+    "queries": 122,
+    "shipped": {
+     "asks": 122,
+     "refused": 0,
+     "right": 122,
+     "wrong": 0
+    }
+   },
+   "two_ask": [
+    {
+     "asks": 2,
+     "demos": 2,
+     "family": "count_bar",
+     "grade": "right",
+     "query": 8,
+     "seed": 2008
+    },
+    {
+     "asks": 2,
+     "demos": 2,
+     "family": "count_bar",
+     "grade": "right",
+     "query": 27,
+     "seed": 2027
+    }
+   ],
+   "wrong": 0
+  },
+  "taken": "2026-12-24"
+ },
+ "source_digest": "9b4af7a1744653111df1f623eafef651efdceb7e0fd41efab6413039ee041fea",
  "synthetic": {
   "by_demos": {
    "2": {

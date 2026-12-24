@@ -68,7 +68,14 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   1 leaves 0 survivors; `2/29` 27 survivors `no_input`) and a declared count-probe ordering (measured,
   not shipped) answers all 10 right in 10 asks and all 147 askable right in 149 asks; coverage 1,183 to
   1,330 right of 1,350 (0 wrong, refused 167 to 20); nothing shipped; stored ARC 10 right, 0 wrong, 40
-  refused; binary 200 of 200; report 11 of 12 marks (only L missed); 6 of 6 study marks met.'
+  refused; binary 200 of 200; report 11 of 12 marks (only L missed); 6 of 6 study marks met. Phase 503
+  development measurement (seen tasks): the count-probe ask ordering is shipped as the default of `ask_choice`,
+  `ask_text` and `ask_loop` (legacy with `count_probes=False`); 147 right, 0 wrong, 0 refused, 149 asks
+  over the 147 askable in-vocabulary queries (legacy 137 right, 10 refused, 151 asks); coverage 1,330
+  right, 0 wrong, 20 refused of 1,350; fixed tasks `mirror_h` 2024 `120/000` and `recolour_by_size` 2023
+  `990/000/009` right in 1 ask; the other six measured candidates stay not shipped; stored ARC 10 right,
+  0 wrong, 40 refused; binary 200 of 200; report 11 of 12 marks (only L missed); 6 of 6 study marks met;
+  focused tests 107, 32 in `test_colour_induction.py`.'
 directives:
 - D13
 evidence: []
@@ -328,5 +335,12 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   tasks measures the declared asking continuation over the 147 in-vocabulary askable refusals: 137 right,
   0 wrong, 10 still refused, in 156 asks, lifting in-vocabulary coverage from 1,183 right, 0 wrong, 167
   refused to 1,320 right, 0 wrong, 30 refused of 1,350; the shipped ask alone answers the same 137 right
-  in 151 asks and the frame probe asks 0; nothing is shipped.'
+  in 151 asks and the frame probe asks 0; nothing is shipped. A Phase 503 development measurement on the
+  seen tasks applies a fixed shipping rule to the seven measured candidates of Phases 495–502: the count-probe
+  ordering of Phase 502 ships as the default of `ask_choice`, `ask_text` and `ask_loop` (147 right, 0
+  wrong, 0 refused, 149 asks on the 147 askable in-vocabulary queries against the legacy 137 right, 0
+  wrong, 10 refused, 151 asks; coverage 1,330 right, 0 wrong, 20 refused of 1,350; cost bound 26 candidate
+  grids per ask, 78 per query), and the other six candidates stay out (both local-rule families, the local-rule
+  ask, the frame probe, invariant refutation and the asking continuation); the stored §18–§25 blocks stay
+  as the record with explicit legacy controls.'
 wobble_deps: []

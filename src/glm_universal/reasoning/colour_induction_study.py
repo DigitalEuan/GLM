@@ -5,6 +5,8 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 24 December 2026 (Phase 503: ``shipping_decision`` applies the declared shipping rule of ``COLOUR_INDUCTION_STUDY.md`` §26 to the seven measured candidates of §18–§25 and records the decision in the stored report; the count-probe ordering of §25 ships as the default of ``ask_choice``, ``ask_text`` and ``ask_loop``, the other six stay out, and the historical blocks call ``count_probes=False`` so their figures stay as Phase 502 recorded them).*
+
 *Last altered 23 December 2026 (Phase 500: ``invariant_refute`` measures the demonstration-invariant test of ``COLOUR_INDUCTION_STUDY.md`` §23 — removing a fully read survivor whose output on the query breaks shape, colour counts or no new colour kept by every demonstration — against the shipped gate over the 1,800 synthetic queries and the 50 stored ARC tasks with the shipped fitted set and with each local-rule candidate added, counts accidental invariants and records the block ``invariant_refute``; measured and not shipped).*
 
 *Last altered 23 December 2026 (Phase 499: ``frame_ask`` measures the declared continuation on the 7 still-refused candidate-unread synthetic queries of ``COLOUR_INDUCTION_STUDY.md`` §20 — local probes up to 12 asks, the shipped ``ask_loop`` if unread, then the new readable frame probe if ambiguous — and the stored report is retaken with the ``frame_ask`` block; the candidate is not in the shipped ``FITTED``).*
@@ -123,7 +125,7 @@ __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
            "task", "task_with_rule", "synthetic", "arc",
            "local_rule_candidate", "local_rule_ask", "local_rule_ask_needs",
            "local_rule_small", "frame_ask", "invariant_refute",
-           "ask_coverage", "count_bar_ask", "binary",
+           "ask_coverage", "count_bar_ask", "shipping_decision", "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -865,7 +867,8 @@ def local_rule_ask_needs() -> Dict[str, object]:
                     need = "shipped_after_local"
                     demos = _demos_after_asks(pairs, local["asks"])
                     shipped = ci.ask_loop(demos, qx, rule,
-                                          max_asks=max_shipped)
+                                          max_asks=max_shipped,
+                                          count_probes=False)
                     shipped_asks = len(shipped["asks"])
                     final_status = shipped["status"]
                     final_answer = shipped.get("answer")
@@ -1047,7 +1050,8 @@ def frame_ask() -> Dict[str, object]:
                     need = "shipped_after_local"
                     demos = _demos_after_asks(pairs, local["asks"])
                     shipped = ci.ask_loop(demos, qx, rule,
-                                          max_asks=max_shipped)
+                                          max_asks=max_shipped,
+                                          count_probes=False)
                     shipped_asks = len(shipped["asks"])
                     final_status = shipped["status"]
                     final_answer = shipped.get("answer")
@@ -1366,7 +1370,8 @@ def ask_coverage() -> Dict[str, object]:
         need = "more_local" if local["status"] == "answered" else None
         shipped_asks = frame_asks = 0
         if need is None:
-            shipped = ci.ask_loop(demos, qx, rule, max_asks=max_shipped)
+            shipped = ci.ask_loop(demos, qx, rule, max_asks=max_shipped,
+                                  count_probes=False)
             shipped_asks = len(shipped["asks"])
             demos = _demos_after_asks(demos, shipped["asks"])
             final = shipped
@@ -1397,7 +1402,8 @@ def ask_coverage() -> Dict[str, object]:
                 res = ci.local_rule_ask_loop(pairs, qx, rule,
                                              max_asks=max_a)
             elif label == "shipped":
-                res = ci.ask_loop(pairs, qx, rule, max_asks=max_a)
+                res = ci.ask_loop(pairs, qx, rule, max_asks=max_a,
+                                  count_probes=False)
             else:
                 res = ci.frame_ask_loop(pairs, qx, rule, max_asks=max_a)
             s_asks += len(res["asks"])
@@ -1517,7 +1523,8 @@ def count_bar_ask() -> Dict[str, object]:
     two_ask: List[Dict[str, object]] = []
     refused_rows: List[Dict[str, object]] = []
     for (fam_name, d, qn, seed, pairs, qx, qy, rule) in askable:
-        old = ci.ask_loop(pairs, qx, rule, max_asks=max_asks)
+        old = ci.ask_loop(pairs, qx, rule, max_asks=max_asks,
+                          count_probes=False)
         old_k = len(old["asks"])
         old_asks += old_k
         old_hist[str(old_k)] = old_hist.get(str(old_k), 0) + 1
@@ -1550,7 +1557,7 @@ def count_bar_ask() -> Dict[str, object]:
             continue
         r0 = ci.read_task(pairs, qx)
         bg = int(r0["background"])
-        c0 = ci.ask_choice(pairs, qx, r0)
+        c0 = ci.ask_choice(pairs, qx, r0, count_probes=False)
         first_x = c0["input"]
         y0 = rule(first_x)
         info = ci._outcome_info(r0, pairs, bg)
@@ -1624,6 +1631,378 @@ def count_bar_ask() -> Dict[str, object]:
         },
     }
 
+
+
+def shipping_decision(report: Optional[Dict[str, object]] = None
+                      ) -> Dict[str, object]:
+    """Measure Phase 503 (``COLOUR_INDUCTION_STUDY.md`` §26): apply the
+    declared shipping rule to the seven measured candidates of §18–§25 and
+    record the decision for each.  The count-probe ordering of §25 ships as
+    the default of ``ask_choice``, ``ask_text`` and ``ask_loop``; the other
+    six remain measured helpers only.  The historical blocks keep their
+    explicit legacy controls (``count_probes=False``), so their figures stay
+    as the record."""
+    if report is None:
+        report = measurements() or {}
+
+    def _block(name: str) -> Dict[str, object]:
+        v = report.get(name)
+        return v if isinstance(v, dict) else {}
+
+    def _ask_set(fams: Tuple[str, ...], legacy: bool
+                 ) -> Dict[str, object]:
+        right = wrong = refused = asks = 0
+        hist: Dict[str, int] = {}
+        by_demos: Dict[str, Dict[str, int]] = {
+            str(d): {"queries": 0, "right": 0, "wrong": 0, "refused": 0,
+                     "asks": 0} for d in sorted(DEMOS)}
+        two_ask: List[Dict[str, object]] = []
+        queries = 0
+        max_pool = 0
+        max_legacy_pool = 0
+        for fam_name in fams:
+            for d in DEMOS:
+                for qn in range(QUERIES):
+                    seed = qn + 1000 * d
+                    pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+                    reading0 = ci.read_task(pairs, qx)
+                    st = str(ci.verdict(reading0)["status"])
+                    if st not in ("ambiguous", "unread"):
+                        continue
+                    bg = int(reading0["background"])
+                    n_all = (len(ci.count_probe_pool(pairs, qx, bg))
+                             + len(ci.candidate_pool(pairs, qx, bg))
+                             + len(ci.fallback_pool(pairs, qx, bg)))
+                    n_leg = (len(ci.candidate_pool(pairs, qx, bg))
+                             + len(ci.fallback_pool(pairs, qx, bg)))
+                    if n_all > max_pool:
+                        max_pool = n_all
+                    if n_leg > max_legacy_pool:
+                        max_legacy_pool = n_leg
+                    queries += 1
+                    if legacy:
+                        res = ci.ask_loop(pairs, qx, rule, max_asks=3,
+                                          count_probes=False)
+                    else:
+                        res = ci.ask_loop(pairs, qx, rule, max_asks=3)
+                    k = len(res["asks"])
+                    asks += k
+                    hist[str(k)] = hist.get(str(k), 0) + 1
+                    g = _vgrade(res, qy)
+                    if g == "right":
+                        right += 1
+                    elif g == "wrong":
+                        wrong += 1
+                    else:
+                        refused += 1
+                    row = by_demos[str(d)]
+                    row["queries"] += 1
+                    row[g] += 1
+                    row["asks"] += k
+                    if k > 1:
+                        two_ask.append({"family": fam_name, "demos": d,
+                                        "query": qn, "seed": seed,
+                                        "asks": k, "grade": g})
+        return {"queries": queries, "right": right, "wrong": wrong,
+                "refused": refused, "asks": asks,
+                "by_demos": by_demos, "ask_histogram": hist,
+                "two_ask": two_ask, "max_pool": max_pool,
+                "max_legacy_pool": max_legacy_pool}
+
+    shipped = _ask_set(IN_VOCAB, legacy=False)
+    shipped12 = _ask_set(IN_VOCAB[:12], legacy=False)
+    legacy12 = _ask_set(IN_VOCAB[:12], legacy=True)
+
+    fixed: List[Dict[str, object]] = []
+    for fam_name, seed, d in (("mirror_h", 2001, 2),
+                              ("mirror_h", 2024, 2),
+                              ("recolour_by_size", 2023, 2),
+                              ("recolour_by_size", 2000, 2)):
+        pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+        new_choice = ci.ask_choice(pairs, qx)
+        leg_choice = ci.ask_choice(pairs, qx, count_probes=False)
+        cnt_choice = ci.count_ask_choice(pairs, qx)
+        new_loop = ci.ask_loop(pairs, qx, rule, max_asks=3)
+        leg_loop = ci.ask_loop(pairs, qx, rule, max_asks=3,
+                               count_probes=False)
+        fixed.append({
+            "family": fam_name, "seed": seed, "demos": d,
+            "query": seed - 1000 * d,
+            "legacy_input": (None if leg_choice is None
+                             else ci.grid_text(leg_choice["input"])),
+            "input": (None if new_choice is None
+                      else ci.grid_text(new_choice["input"])),
+            "legacy_separates": (None if leg_choice is None
+                                 else bool(leg_choice["separates"])),
+            "separates": (None if new_choice is None
+                          else bool(new_choice["separates"])),
+            "matches_count_ask_choice": new_choice == cnt_choice,
+            "legacy_asks": [a["input"] for a in leg_loop["asks"]],
+            "asks": [a["input"] for a in new_loop["asks"]],
+            "legacy_replies": [a["reply"] for a in leg_loop["asks"]],
+            "replies": [a["reply"] for a in new_loop["asks"]],
+            "legacy_status": leg_loop["status"],
+            "status": new_loop["status"],
+            "legacy_grade": _vgrade(leg_loop, qy),
+            "grade": _vgrade(new_loop, qy),
+        })
+
+    cb_pairs, (cb_qx, cb_qy), cb_rule = task_with_rule("count_bar", 2001, 2)
+    default_choice = ci.ask_choice(cb_pairs, cb_qx)
+    legacy_choice = ci.ask_choice(cb_pairs, cb_qx, count_probes=False)
+    loop_one = ci.ask_loop(cb_pairs, cb_qx, cb_rule, max_asks=3)
+    loop_zero = ci.ask_loop(cb_pairs, cb_qx, cb_rule, max_asks=0)
+    loop_none = ci.ask_loop(cb_pairs, cb_qx, lambda g: None, max_asks=3)
+    rb_pairs, (rb_qx, _rb_qy), _rb_rule = task_with_rule(
+        "recolour_by_size", 2023, 2)
+    fb_new = ci.ask_choice(rb_pairs, rb_qx, fallback=False)
+    fb_leg = ci.ask_choice(rb_pairs, rb_qx, fallback=False,
+                           count_probes=False)
+    controls: Dict[str, object] = {
+        "default_choice_count_bar_2_1": (
+            None if default_choice is None
+            else ci.grid_text(default_choice["input"])),
+        "legacy_choice_count_bar_2_1": (
+            None if legacy_choice is None
+            else ci.grid_text(legacy_choice["input"])),
+        "default_loop_count_bar_2_1": {
+            "status": loop_one["status"], "grade": _vgrade(loop_one, cb_qy),
+            "asks": len(loop_one["asks"]),
+            "input": loop_one["asks"][0]["input"] if loop_one["asks"] else None,
+            "reply": loop_one["asks"][0]["reply"] if loop_one["asks"] else None},
+        "max_asks_zero": {"status": loop_zero["status"],
+                          "asks": len(loop_zero["asks"]),
+                          "survivors": len(loop_zero["survivors"])},
+        "no_output": {"status": loop_none["status"],
+                      "asks": len(loop_none["asks"]),
+                      "demonstrations": loop_none["demonstrations"]},
+        "fallback_false_recolour_2023": (
+            None if fb_new is None else ci.grid_text(fb_new["input"])),
+        "legacy_fallback_false_recolour_2023": (
+            None if fb_leg is None else ci.grid_text(fb_leg["input"])),
+    }
+
+    cba = _block("count_bar_ask")
+    old = cba.get("old") if isinstance(cba.get("old"), dict) else {}
+    new = cba.get("new") if isinstance(cba.get("new"), dict) else {}
+    old_right = int(old.get("right", 0))
+    old_wrong = int(old.get("wrong", 0))
+    old_refused = int(old.get("refused", 0))
+    old_asks = int(old.get("asks", 0))
+    shipped_ok = (
+        shipped["wrong"] == 0 and old_wrong == 0
+        and shipped["right"] > old_right
+        and shipped["right"] >= old_right
+        and shipped["asks"] <= old_asks)
+    matches_old = (
+        old.get("right") == shipped["right"] - 10
+        and old.get("wrong") == 0 and old.get("refused") == 10
+        and old.get("asks") == 151)
+    matches_new = (
+        new.get("right") == shipped["right"]
+        and new.get("wrong") == shipped["wrong"]
+        and new.get("refused") == shipped["refused"]
+        and new.get("asks") == shipped["asks"]
+        and new.get("ask_histogram") == shipped["ask_histogram"])
+
+    local = _block("local_rule_candidate")
+    local_syn = local.get("synthetic") if isinstance(
+        local.get("synthetic"), dict) else {}
+    local_arc = local.get("arc") if isinstance(local.get("arc"), dict) else {}
+    local_fits = local_arc.get("fits") if isinstance(
+        local_arc.get("fits"), list) else []
+    local_in = local_syn.get("in") if isinstance(
+        local_syn.get("in"), dict) else {}
+    lask = _block("local_rule_ask")
+    lneed = _block("local_rule_ask_needs")
+    lsmall = _block("local_rule_small")
+    lsmall_syn = lsmall.get("synthetic") if isinstance(
+        lsmall.get("synthetic"), dict) else {}
+    lsmall_in = lsmall_syn.get("in") if isinstance(
+        lsmall_syn.get("in"), dict) else {}
+    lsmall_arc = lsmall.get("arc") if isinstance(
+        lsmall.get("arc"), dict) else {}
+    lsmall_fits = lsmall_arc.get("fits") if isinstance(
+        lsmall_arc.get("fits"), list) else []
+    lsmall_own = lsmall.get("own") if isinstance(
+        lsmall.get("own"), dict) else {}
+    frame = _block("frame_ask")
+    ac = _block("ask_coverage")
+    ac_stages = ac.get("stages") if isinstance(ac.get("stages"), dict) else {}
+    ac_local = ac_stages.get("local") if isinstance(
+        ac_stages.get("local"), dict) else {}
+    inv = _block("invariant_refute")
+    inv_syn = inv.get("synthetic") if isinstance(
+        inv.get("synthetic"), dict) else {}
+    inv_shipped = inv_syn.get("shipped") if isinstance(
+        inv_syn.get("shipped"), dict) else {}
+    inv_ref = inv_shipped.get("refined") if isinstance(
+        inv_shipped.get("refined"), dict) else {}
+    inv_in = inv_ref.get("in") if isinstance(inv_ref.get("in"), dict) else {}
+    inv_out = inv_ref.get("out") if isinstance(inv_ref.get("out"), dict) else {}
+    arc_r = _block("arc")
+    arc_right = arc_r.get("right") if isinstance(
+        arc_r.get("right"), list) else []
+    arc_wrong = arc_r.get("wrong") if isinstance(
+        arc_r.get("wrong"), list) else []
+    arc_refused = arc_r.get("refused")
+
+    if all(k in report for k in ("synthetic", "arc", "binary", "lean",
+                                 "tool")):
+        m = _marks(report)
+        mark_info: Dict[str, object] = {
+            "met": sum(m.values()), "taken": len(m),
+            "missed": sorted(k for k, v in m.items() if not v)}
+    else:
+        mark_info = {"met": 0, "taken": 0, "missed": []}
+
+    shipped_ask: Dict[str, object] = {
+        "queries": shipped["queries"], "right": shipped["right"],
+        "wrong": shipped["wrong"], "refused": shipped["refused"],
+        "asks": shipped["asks"], "by_demos": shipped["by_demos"],
+        "ask_histogram": shipped["ask_histogram"],
+        "two_ask": shipped["two_ask"],
+        "legacy": {"right": old.get("right"), "wrong": old.get("wrong"),
+                   "refused": old.get("refused"), "asks": old.get("asks"),
+                   "ask_histogram": old.get("ask_histogram")},
+        "coverage": cba.get("coverage"),
+        "set_1080": {
+            "queries": shipped12["queries"],
+            "shipped": {"right": shipped12["right"],
+                        "wrong": shipped12["wrong"],
+                        "refused": shipped12["refused"],
+                        "asks": shipped12["asks"]},
+            "legacy": {"right": legacy12["right"],
+                       "wrong": legacy12["wrong"],
+                       "refused": legacy12["refused"],
+                       "asks": legacy12["asks"]}},
+        "fixed": fixed,
+        "controls": controls,
+        "cost_bound": {
+            "candidates_per_ask_max": shipped["max_pool"],
+            "candidates_per_query_max": 3 * int(shipped["max_pool"]),
+            "legacy_candidates_per_ask_max": shipped["max_legacy_pool"],
+            "legacy_candidates_per_query_max":
+                3 * int(shipped["max_legacy_pool"])},
+    }
+
+    decisions: Dict[str, Dict[str, object]] = {
+        "count_probe_ordering": {
+            "decision": "shipped" if shipped_ok else "not_shipped",
+            "why": ("adds 10 right answers with 0 wrong, loses none and uses "
+                    "149 asks against 151 on the 147 askable in-vocabulary "
+                    "queries; needs no unshipped candidate and changes no "
+                    "solver, ARC, family, gate or hold"),
+            "right": shipped["right"], "wrong": shipped["wrong"],
+            "refused": shipped["refused"], "asks": shipped["asks"],
+            "legacy_right": old_right, "legacy_wrong": old_wrong,
+            "legacy_refused": old_refused, "legacy_asks": old_asks,
+            "matches_count_bar_ask_old": matches_old,
+            "matches_count_bar_ask_new": matches_new,
+            "by_demos": shipped["by_demos"],
+            "ask_histogram": shipped["ask_histogram"],
+            "two_ask": shipped["two_ask"],
+            "coverage": cba.get("coverage"),
+            "set_1080": shipped_ask["set_1080"],
+            "fixed": fixed,
+            "controls": controls,
+            "cost_bound": shipped_ask["cost_bound"],
+        },
+        "local_rule_3x3": {
+            "decision": "not_shipped",
+            "why": ("answers 0 stored ARC tasks right (fits 1, refuses it) "
+                    "and loses 31 answered in-vocabulary queries "
+                    "(1,183 -> 1,152), gaining none"),
+            "family": local.get("family"),
+            "arc_fits": len(local_fits),
+            "arc_right": len(local_arc.get("right", []))
+            if isinstance(local_arc.get("right"), list) else None,
+            "arc_wrong": len(local_arc.get("wrong", []))
+            if isinstance(local_arc.get("wrong"), list) else None,
+            "arc_refused": local_arc.get("refused"),
+            "synthetic_in": local_in,
+        },
+        "local_rule_ask": {
+            "decision": "not_shipped",
+            "why": ("needs the unshipped local_rule_3x3 family; on the 147 "
+                    "askable in-vocabulary queries the local stage answers "
+                    "5 right in 10 asks against the shipped ask's 137 in 151, "
+                    "adding no coverage"),
+            "queries": lask.get("queries"), "unread": lask.get("unread"),
+            "right": lask.get("right"), "wrong": lask.get("wrong"),
+            "refused": lask.get("refused"), "asks": lask.get("asks"),
+            "stage_local": {"right": ac_local.get("right"),
+                            "asks": ac_local.get("asks")},
+        },
+        "local_rule_small": {
+            "decision": "not_shipped",
+            "why": ("fits 0 stored ARC tasks, loses 11 answered "
+                    "in-vocabulary queries (1,183 -> 1,172), and its own "
+                    "fits are 5 right, 11 wrong, 4 unread"),
+            "family": lsmall.get("family"),
+            "arc_fits": len(lsmall_fits),
+            "synthetic_in": lsmall_in,
+            "own": lsmall_own,
+        },
+        "frame_ask": {
+            "decision": "not_shipped",
+            "why": ("needs unshipped local_rule_3x3; 0 answers on the 147 "
+                    "askable in-vocabulary queries (frame stage 0 right, "
+                    "0 asks); its 3 frame answers of §22 rest on the "
+                    "unshipped candidate"),
+            "queries": frame.get("queries"), "right": frame.get("right"),
+            "wrong": frame.get("wrong"), "asks": frame.get("asks"),
+            "frame_asks": frame.get("frame_asks"),
+        },
+        "invariant_refute": {
+            "decision": "not_shipped",
+            "why": ("with the shipped fitted set it keeps in-vocabulary right "
+                    "unchanged (1,183) and turns 1 out-of-vocabulary refusal "
+                    "into 1 wrong answer; fails 0 wrong"),
+            "prior_decision": inv.get("decision"),
+            "refined_in": inv_in, "refined_out": inv_out,
+        },
+        "ask_coverage": {
+            "decision": "not_shipped",
+            "why": ("answers the same 137 right queries as the shipped ask "
+                    "alone in 5 more asks (156 against 151), no coverage "
+                    "gain; superseded by the shipped count-probe ordering "
+                    "(147 right in 149 asks)"),
+            "right": ac.get("right"), "wrong": ac.get("wrong"),
+            "asks": ac.get("asks"),
+            "queries": ac.get("queries"),
+            "stage_shipped": (ac_stages.get("shipped")
+                              if isinstance(ac_stages.get("shipped"), dict)
+                              else {}),
+            "coverage": ac.get("coverage"),
+        },
+    }
+
+    return {
+        "rule": ("ship only if adds at least 1 right answer with 0 wrong, "
+                 "loses no right answer, uses no more asks on the same "
+                 "askable set, needs no unshipped candidate, changes no "
+                 "stored ARC or solver tally, family, operator, chain, gate, "
+                 "hold or iron catch test, and keeps the stored blocks"),
+        "taken": "2026-12-24",
+        "candidates": 7,
+        "shipped": ["count_probe_ordering"],
+        "not_shipped": ["local_rule_3x3", "local_rule_ask",
+                        "local_rule_small", "frame_ask",
+                        "invariant_refute", "ask_coverage"],
+        "decisions": decisions,
+        "shipped_ask": shipped_ask,
+        "controls": {
+            "fitted_families": len(ci.FITTED),
+            "operators": len(ci.operators()),
+            "chain_steps": len(ci.chain_steps()),
+            "candidate_fitted_out": ci.CANDIDATE_FITTED not in ci.FITTED,
+            "candidate_small_out": ci.CANDIDATE_SMALL not in ci.FITTED,
+            "arc": {"right": len(arc_right), "wrong": len(arc_wrong),
+                    "refused": arc_refused},
+            "marks": mark_info,
+        },
+    }
 
 # ── binary tasks unchanged ─────────────────────────────────────────────────
 
@@ -1699,6 +2078,7 @@ def compute() -> Dict[str, object]:
               "lean": _lean(), "tool": _tool(), "queries": QUERIES,
               "demos": list(DEMOS), "in_vocab": list(IN_VOCAB),
               "out_vocab": list(OUT_VOCAB)}
+    report["shipping_decision"] = shipping_decision(report)
     marks = _marks(report)
     report["marks"] = marks
     report["met"] = sum(marks.values())

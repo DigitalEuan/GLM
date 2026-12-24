@@ -3,6 +3,13 @@ conversation and reading the reply back as a demonstration (Phase 485,
 COLOUR_CONVERSATION_STUDY).
 
 Created 23 December 2026 (Phase 485).
+
+*Last altered 24 December 2026 (Phase 503: the live fixed dialogues and ask
+loop follow the shipped count-probe ask of `COLOUR_INDUCTION_STUDY.md` §26:
+`mirror_h` 2024 asks `120/000` and answers right in one reply
+`120021/000000`; `recolour_by_size` 2023 asks `990/000/009` and answers right
+in one reply `770/000/001`.  The stored Phase 485 report stays unchanged as
+the record).*
 """
 
 from __future__ import annotations
@@ -120,28 +127,25 @@ def test_reply_is_read_back_as_a_demonstration():
     assert turn.question is None and conv.open_ties() == ()
 
 
-def test_mirror_h_2024_right_in_two_replies():
+def test_mirror_h_2024_right_in_one_reply():
     pairs, qx, qy, rule = _task("mirror_h", 2024, 2)
     conv = _conv()
     sol = conv.ask("tool induce " + _arg(pairs, qx))
-    assert not sol.ok and conv.turns[0].question["input"] == "100/000"
-    sol = conv.ask("100001/000000")
-    assert not sol.ok
-    q = conv.turns[1].question
-    assert q["input"] == "120/000" and q["separates"] is True
-    assert [t.index for t in conv.open_ties()] == [1]
+    assert not sol.ok and conv.turns[0].question["input"] == "120/000"
+    assert conv.turns[0].question["separates"] is True
     sol = conv.ask("120021/000000")
     assert sol.ok and _answer(sol) == ci.grid_text(qy) == "000000/000000"
-    assert conv.turns[2].binding.antecedent_turn == 1
-    assert conv.turns[2].question is None and conv.open_ties() == ()
+    assert conv.turns[1].binding.antecedent_turn == 0
+    assert conv.turns[1].question is None and conv.open_ties() == ()
+    assert len(conv.turns) == 2
 
 
 def test_recolour_tasks_right_in_one_reply():
     pairs, qx, qy, rule = _task("recolour_by_size", 2023, 2)
     conv = _conv()
     conv.ask("tool induce " + _arg(pairs, qx))
-    assert conv.turns[0].question["input"] == _BAR9
-    sol = conv.ask("770000/000000/000000/000000/000000/000000/000000")
+    assert conv.turns[0].question["input"] == "990/000/009"
+    sol = conv.ask("770/000/001")
     assert sol.ok and _answer(sol) == ci.grid_text(qy)
     assert len(conv.turns) == 2 and conv.open_ties() == ()
 
@@ -161,7 +165,7 @@ def test_stack_scripts_and_named_reply():
     conv.ask("tool induce " + _arg(pairs_a, aq))
     conv.ask("tool induce " + _arg(pairs_b, bq))
     assert [t.index for t in conv.open_ties()] == [1, 0]
-    sol = conv.ask("770000/000000/000000/000000/000000/000000/000000")
+    sol = conv.ask("770/000/001")
     assert conv.turns[-1].binding.antecedent_turn == 1
     assert conv.turns[-1].binding.also == (0,)
     assert _answer(sol) == ci.grid_text(btruth)
@@ -192,7 +196,7 @@ def test_non_grid_and_no_conversation_controls():
     assert not sol.ok and "tie" not in dict(sol.payload)
 
 
-def test_tool_fixed_tasks_and_ask_loop_unchanged():
+def test_tool_fixed_tasks_and_shipped_ask_loop():
     tool = CC._tool_fixed()
     for key in ("ambiguous_2001", "unread_2000", "fallback_2023",
                 "residual_2024", "answered"):
@@ -200,11 +204,13 @@ def test_tool_fixed_tasks_and_ask_loop_unchanged():
     pairs, qx, qy, rule = _task("mirror_h", 2024, 2)
     res = ci.ask_loop(pairs, qx, rule)
     assert res["status"] == "answered" and res["answer"] == qy
-    assert [a["input"] for a in res["asks"]] == ["100/000", "120/000"]
+    assert [a["input"] for a in res["asks"]] == ["120/000"]
+    legacy = ci.ask_loop(pairs, qx, rule, count_probes=False)
+    assert [a["input"] for a in legacy["asks"]] == ["100/000", "120/000"]
     pairs, qx, qy, rule = _task("recolour_by_size", 2023, 2)
     res = ci.ask_loop(pairs, qx, rule)
     assert res["status"] == "answered" and len(res["asks"]) == 1
-    assert res["asks"][0]["input"] == _BAR9
+    assert res["asks"][0]["input"] == "990/000/009"
 
 
 def test_stored_report_and_marks():

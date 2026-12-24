@@ -4,6 +4,13 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 24 December 2026 (Phase 503: the count-probe ordering of
+``COLOUR_INDUCTION_STUDY.md`` §25 ships as the default of ``ask_choice``,
+``ask_text`` and ``ask_loop`` (``count_probes=True``); ``count_probes=False``
+keeps the Phase 484 legacy choice for the stored blocks and controls.  No
+other measured candidate ships; ``FITTED``, ``operators()`` and
+``chain_steps()`` are unchanged).*
+
 *Last altered 23 December 2026 (Phase 500: ``invariant_breaks`` and
 ``refute_by_invariant`` of ``COLOUR_INDUCTION_STUDY.md`` §23 -- the
 demonstration invariants (shape, colour counts, no new colour) that a fully
@@ -1760,7 +1767,8 @@ def _pick_choice(surv: List[Survivor], info, on_query: List[Optional[Grid]],
 
 def ask_choice(pairs: Pairs, query: Grid,
                reading: Optional[Dict[str, object]] = None,
-               fallback: bool = True
+               fallback: bool = True,
+               count_probes: bool = True
                ) -> Optional[Dict[str, object]]:
     """The one further input to ask about, or ``None`` when the pool has no
     separating or reading input.
@@ -1775,9 +1783,16 @@ def ask_choice(pairs: Pairs, query: Grid,
     hit, then a splitting candidate whose every reply block decides the
     query, then the fewest worst query answers and smallest worst block and
     most distinct replies (0, 0 and 0 for a non-splitting candidate), then
-    pool order (Phase 483).  When the declared pool holds no usable grid and
-    ``fallback`` is on, the two-grid :func:`fallback_pool` is tried by the
-    same rule (Phase 484)."""
+    pool order (Phase 483).
+
+    By default (``count_probes=True``, Phase 503) the declared count-probe
+    ordering of §25 is used: :func:`_pick_choice` runs once over
+    ``count_probe_pool + candidate_pool + fallback_pool`` (over
+    ``count_probe_pool + candidate_pool`` when ``fallback`` is false), which
+    equals :func:`count_ask_choice` when ``fallback`` is true.  With
+    ``count_probes=False`` the legacy Phase 484 choice is reproduced:
+    :func:`_pick_choice` over :func:`candidate_pool`, and only when that
+    gives no usable grid and ``fallback`` is on, over :func:`fallback_pool`."""
     if reading is None:
         reading = read_task(pairs, query)
     surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
@@ -1786,10 +1801,18 @@ def ask_choice(pairs: Pairs, query: Grid,
     bg = int(reading["background"])             # type: ignore[arg-type]
     info = _outcome_info(reading, pairs, bg)
     on_query = [info(s, query)[0] for s in surv]
-    best = _pick_choice(surv, info, on_query, candidate_pool(pairs, query, bg))
-    if best is None and fallback:
+    if count_probes:
+        pool = count_probe_pool(pairs, query, bg) \
+            + candidate_pool(pairs, query, bg)
+        if fallback:
+            pool = pool + fallback_pool(pairs, query, bg)
+        best = _pick_choice(surv, info, on_query, pool)
+    else:
         best = _pick_choice(surv, info, on_query,
-                            fallback_pool(pairs, query, bg))
+                            candidate_pool(pairs, query, bg))
+        if best is None and fallback:
+            best = _pick_choice(surv, info, on_query,
+                                fallback_pool(pairs, query, bg))
     if best is None:
         return None
     _key, x, chosen = best
@@ -1797,11 +1820,12 @@ def ask_choice(pairs: Pairs, query: Grid,
 
 
 def ask_text(pairs: Pairs, query: Grid,
-             reading: Optional[Dict[str, object]] = None
+             reading: Optional[Dict[str, object]] = None,
+             count_probes: bool = True
              ) -> Tuple[str, Optional[Dict[str, object]]]:
     """The sentence ``tool induce`` adds to an ambiguous or unread refusal,
     and the choice behind it (``None`` when the pool has none)."""
-    choice = ask_choice(pairs, query, reading)
+    choice = ask_choice(pairs, query, reading, count_probes=count_probes)
     if choice is None:
         return ("no grid of the declared pool separates the fitting "
                 "hypotheses or reads the parameter the query needs, so no "
@@ -1823,20 +1847,24 @@ def ask_text(pairs: Pairs, query: Grid,
 
 def ask_loop(pairs: Pairs, query: Grid,
              oracle: Callable[[Grid], Optional[Grid]],
-             max_asks: int = 3, fallback: bool = True) -> Dict[str, object]:
+             max_asks: int = 3, fallback: bool = True,
+             count_probes: bool = True) -> Dict[str, object]:
     """Solve, and while the verdict is ``ambiguous`` or ``unread`` ask the
     oracle for the chosen input's reply, up to ``max_asks`` times.
 
     A grid reply is added as a new demonstration and the task is read afresh.
     A no-output reply keeps only the survivors that also give no output on
-    the asked grid, since the true rule has none there."""
+    the asked grid, since the true rule has none there.  ``count_probes``
+    selects the shipped count-probe ordering (default) or the legacy Phase
+    484 choice (``False``, for historical controls)."""
     demos = list(pairs)
     reading = read_task(demos, query)
     r = verdict(reading)
     asks: List[Dict[str, object]] = []
     no_input = False
     while r["status"] in ("ambiguous", "unread") and len(asks) < max_asks:
-        choice = ask_choice(demos, query, reading, fallback=fallback)
+        choice = ask_choice(demos, query, reading, fallback=fallback,
+                            count_probes=count_probes)
         if choice is None:
             no_input = True
             break
@@ -1963,7 +1991,9 @@ def count_ask_loop(pairs: Pairs, query: Grid,
     :func:`ask_loop`'s: a grid reply is added as a new demonstration and the
     task is read afresh; a no-output reply keeps only the survivors that also
     give no output on the asked grid and adds no demonstration; ``no_input``
-    is set when no choice is left.  The shipped ask functions are unchanged."""
+    is set when no choice is left.  The shipped ask functions now default to
+    this count-probe ordering (Phase 503); this control keeps the Phase 502
+    count path."""
     demos = list(pairs)
     reading = read_task(demos, query)
     r = verdict(reading)

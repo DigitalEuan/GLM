@@ -2,6 +2,11 @@
 (Phase 484, COLOUR_ASK_POOL_STUDY).
 
 Created 23 December 2026 (Phase 484).
+
+*Last altered 24 December 2026 (Phase 503: the live fixed-task tests follow
+the shipped count-probe ask of `COLOUR_INDUCTION_STUDY.md` §26; the legacy
+Phase 484 choices stay tested with `count_probes=False` and the stored Phase
+484 report stays unchanged as the record).*
 """
 
 from __future__ import annotations
@@ -45,19 +50,27 @@ def test_base_pool_choice_is_used_when_it_has_a_usable_grid():
     assert (ci.ask_choice(pairs, qx)["input"]
             == ci.ask_choice(pairs, qx, fallback=False)["input"])
     pairs, qx, qy, rule = _task("recolour_by_size", 2023, 2)
-    assert ci.ask_choice(pairs, qx, fallback=False) is None
-    assert ci.ask_choice(pairs, qx) is not None
+    assert ci.grid_text(ci.ask_choice(pairs, qx, fallback=False)["input"]) \
+        == "990/000/009"
+    assert ci.ask_choice(pairs, qx, fallback=False, count_probes=False) is None
+    assert ci.ask_choice(pairs, qx, count_probes=False) is not None
 
 
-def test_mirror_h_2024_resolves_in_two_asks():
+def test_mirror_h_2024_resolves_in_one_ask_and_legacy_in_two():
     pairs, qx, qy, rule = _task("mirror_h", 2024, 2)
     assert ci.solve(pairs, qx)["status"] == "ambiguous"
     res = ci.ask_loop(pairs, qx, rule)
     assert res["status"] == "answered" and res["answer"] == qy
-    assert [a["input"] for a in res["asks"]] == ["100/000", "120/000"]
-    assert res["asks"][1]["separates"] is True
-    assert res["asks"][1]["after"] < res["asks"][1]["before"]
-    base = ci.ask_loop(pairs, qx, rule, fallback=False)
+    assert [a["input"] for a in res["asks"]] == ["120/000"]
+    assert len(res["asks"]) == 1
+    assert res["asks"][0]["separates"] is True
+    assert res["asks"][0]["before"] == 7 and res["asks"][0]["after"] == 4
+    legacy = ci.ask_loop(pairs, qx, rule, count_probes=False)
+    assert legacy["status"] == "answered" and legacy["answer"] == qy
+    assert [a["input"] for a in legacy["asks"]] == ["100/000", "120/000"]
+    assert legacy["asks"][1]["separates"] is True
+    assert legacy["asks"][1]["after"] < legacy["asks"][1]["before"]
+    base = ci.ask_loop(pairs, qx, rule, fallback=False, count_probes=False)
     assert base["status"] == "ambiguous" and len(base["asks"]) == 1
     assert base["no_input"] is True
 
@@ -67,11 +80,15 @@ def test_recolour_by_size_2023_resolves_in_one_ask():
     assert ci.solve(pairs, qx)["status"] == "ambiguous"
     res = ci.ask_loop(pairs, qx, rule)
     assert res["status"] == "answered" and res["answer"] == qy
+    assert [a["input"] for a in res["asks"]] == ["990/000/009"]
     assert len(res["asks"]) == 1
     ask = res["asks"][0]
-    assert ask["input"] == _BAR9 and ask["separates"] is True
+    assert ask["separates"] is True
     assert ask["before"] == 2 and ask["after"] == 1
-    base = ci.ask_loop(pairs, qx, rule, fallback=False)
+    legacy = ci.ask_loop(pairs, qx, rule, count_probes=False)
+    assert legacy["status"] == "answered" and legacy["answer"] == qy
+    assert [a["input"] for a in legacy["asks"]] == [_BAR9]
+    base = ci.ask_loop(pairs, qx, rule, fallback=False, count_probes=False)
     assert base["status"] == "ambiguous" and base["asks"] == []
     assert base["no_input"] is True
 
@@ -94,19 +111,19 @@ def test_phase_483_fixed_tool_tasks_are_unchanged():
     assert res["status"] == "answered" and len(res["asks"]) == 1
 
 
-def test_tool_on_residual_tasks_names_the_fallback_input():
+def test_tool_on_residual_tasks_uses_the_shipped_choice():
     pairs, qx, qy, rule = _task("recolour_by_size", 2023, 2)
     ok, text, fig = ci.induce_colour_text(pairs, qx)
     assert not ok and fig["status"] == "ambiguous"
-    assert fig["ask"] == _BAR9 and fig["ask_separates"] is True
-    assert "to settle it, give the output for " + _BAR9 in text
+    assert fig["ask"] == "990/000/009" and fig["ask_separates"] is True
+    assert "to settle it, give the output for 990/000/009" in text
     arg = (" ; ".join(f"{ci.grid_text(a)} -> {ci.grid_text(b)}"
                       for a, b in pairs) + " ? " + ci.grid_text(qx))
     t = run_tool("tool induce " + arg)
-    assert not t.ok and t.figures.get("ask") == _BAR9
+    assert not t.ok and t.figures.get("ask") == "990/000/009"
     pairs, qx, qy, rule = _task("mirror_h", 2024, 2)
     ok, text, fig = ci.induce_colour_text(pairs, qx)
-    assert not ok and fig["ask"] == "100/000"
+    assert not ok and fig["ask"] == "120/000"
     assert fig["ask_separates"] is True
 
 

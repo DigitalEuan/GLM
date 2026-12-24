@@ -4,6 +4,14 @@ demonstration (Phase 485, ``studies/COLOUR_CONVERSATION_STUDY.md``).
 
 Created 23 December 2026 (Phase 485).
 
+*Last altered 24 December 2026 (Phase 503: the live fixed dialogues, stack
+script and tool checks follow the shipped count-probe ask of
+`COLOUR_INDUCTION_STUDY.md` §26: `mirror_h` 2024 asks `120/000` and answers
+right in one reply `120021/000000`; `recolour_by_size` 2023 asks
+`990/000/009` and answers right in one reply `770/000/001`; the live cost
+bound counts the count probes and is 26 candidate grids per ask, 78 per
+query.  The stored Phase 485 report stays unchanged as the record).*
+
 *Last altered 23 December 2026 (Phase 494: ``EXPECTED_PHASE_481``'s ``arc_right`` list gains ``d43fd935`` after the line-drawing operator ``lines_to_hub`` of ``COLOUR_INDUCTION_STUDY.md`` §17; the synthetic figures and the stored Phase 485 to 487 reports stay as the records of their rounds).*
 
 *Last altered 23 December 2026 (Phase 493: ``EXPECTED_PHASE_481``'s ``arc_right`` list gains ``5521c0d9`` after the per-object operator ``lift_objects`` of ``COLOUR_INDUCTION_STUDY.md`` §16; the synthetic figures and the stored Phase 485 to 487 reports stay as the records of their rounds).*
@@ -129,9 +137,10 @@ EXPECTED_PHASE_484: Dict[str, object] = {
     "max_candidates_seen": 23,
 }
 
-#: The declared cost bound of the ask pool (Phase 482-484), unchanged.
-CANDIDATES_PER_ASK_MAX = 23
-CANDIDATES_PER_QUERY_MAX = 69
+#: The declared cost bound of the ask pool including the shipped count
+#: probes (Phase 503: 26 per ask, 78 per query; Phase 482-484 was 23/69).
+CANDIDATES_PER_ASK_MAX = 26
+CANDIDATES_PER_QUERY_MAX = 78
 
 BAR9 = "990000/000000/000000/000000/000000/000000/000000"
 
@@ -139,14 +148,13 @@ BAR9 = "990000/000000/000000/000000/000000/000000/000000"
 #: for the question input the turn before it holds.
 FIXED_DIALOGUES: Tuple[Dict[str, object], ...] = (
     {"name": "mirror_h_2024", "family": "mirror_h", "seed": 2024, "demos": 2,
-     "replies": ("100001/000000", "120021/000000"),
-     "questions": (("100/000", True, "settle"),
-                   ("120/000", True, "settle")),
+     "replies": ("120021/000000",),
+     "questions": (("120/000", True, "settle"),),
      "answer": "000000/000000"},
     {"name": "recolour_by_size_2023", "family": "recolour_by_size",
      "seed": 2023, "demos": 2,
-     "replies": ("770000/000000/000000/000000/000000/000000/000000",),
-     "questions": ((BAR9, True, "settle"),),
+     "replies": ("770/000/001",),
+     "questions": (("990/000/009", True, "settle"),),
      "answer": "002222/000000/100000/022220/000000/022000/022000"},
     {"name": "recolour_by_size_2000", "family": "recolour_by_size",
      "seed": 2000, "demos": 2,
@@ -283,7 +291,7 @@ def _stack_scripts() -> Dict[str, object]:
     a_task = "tool induce " + _task_arg(a_pairs, aq)
     b_task = "tool induce " + _task_arg(b_pairs, bq)
     a_grid = "100001/000000"
-    b_grid = "770000/000000/000000/000000/000000/000000/000000"
+    b_grid = "770/000/001"
     a_truth = ci.grid_text(atruth)
     b_truth = ci.grid_text(btruth)
     unrelated = "describe carbon"
@@ -438,14 +446,14 @@ def _tool_fixed() -> Dict[str, object]:
         "fallback_2023": (
             rows["recolour_by_size_2023"]["ok"] is False
             and rows["recolour_by_size_2023"]["status"] == "ambiguous"
-            and rows["recolour_by_size_2023"]["ask"] == BAR9
+            and rows["recolour_by_size_2023"]["ask"] == "990/000/009"
             and rows["recolour_by_size_2023"]["ask_separates"] is True
-            and "to settle it, give the output for " + BAR9
+            and "to settle it, give the output for 990/000/009"
             in str(rows["recolour_by_size_2023"]["text"])),
         "residual_2024": (
             rows["mirror_h_2024"]["ok"] is False
             and rows["mirror_h_2024"]["status"] == "ambiguous"
-            and rows["mirror_h_2024"]["ask"] == "100/000"
+            and rows["mirror_h_2024"]["ask"] == "120/000"
             and rows["mirror_h_2024"]["ask_separates"] is True),
         "answered": (
             why == "" and ok_a is True and fig_a.get("answer") == "430/050"
@@ -662,7 +670,8 @@ def measure() -> Dict[str, object]:
                     else:
                         read_q += 1
                     bg = ci.background(demos, qx)
-                    pool = len(ci.candidate_pool(demos, qx, bg)) \
+                    pool = len(ci.count_probe_pool(demos, qx, bg)) \
+                        + len(ci.candidate_pool(demos, qx, bg)) \
                         + len(ci.fallback_pool(demos, qx, bg))
                     max_pool = max(max_pool, pool)
                     reading = ci.read_task(demos, qx)

@@ -3,6 +3,8 @@
 
 *Created 23 December 2026 (Phase 486).*
 
+*Last altered 24 December 2026 (Phase 503: the live fixed tool check moves `mirror_h` 2024 to `120/000` and `recolour_by_size` 2023 to `990/000/009`, and the live ask loop over the 1,350 in-vocabulary queries moves to 147 right, 0 wrong, 149 asks after the shipped count-probe ordering of `COLOUR_INDUCTION_STUDY.md` §26; the stored Phase 486 report stays unchanged as the record).*
+
 *Last altered 23 December 2026 (Phase 494: the Phase 481 stored-report pin's `arc_right` list gains `d43fd935` after the line-drawing operator `lines_to_hub` of `COLOUR_INDUCTION_STUDY.md` §17; the synthetic figures stay 1,183 right, 0 wrong, 167 refused of 1,350 and 0 right, 0 wrong, 450 refused of 450).*
 
 *Last altered 23 December 2026 (Phase 493: the Phase 481 stored-report pin's `arc_right` list gains `5521c0d9` after the per-object operator `lift_objects` of `COLOUR_INDUCTION_STUDY.md` §16; the synthetic figures stay 1,183 right, 0 wrong, 167 refused of 1,350 and 0 right, 0 wrong, 450 refused of 450).*
@@ -215,7 +217,8 @@ def test_fixed_tool_tasks_unchanged():
     assert all(tool["checks"].values())
     assert tool["rows"]["mirror_h_2001"]["ask"] == "100/000"
     assert tool["rows"]["recolour_by_size_2000"]["status"] == "unread"
-    assert tool["rows"]["mirror_h_2024"]["ask"] == "100/000"
+    assert tool["rows"]["mirror_h_2024"]["ask"] == "120/000"
+    assert tool["rows"]["recolour_by_size_2023"]["ask"] == "990/000/009"
     pairs, query, _ = ci.parse_task(_RECOLOUR)
     ok, _text, fig = ci.induce_colour_text(pairs, query)
     assert ok and fig.get("answer") == "430/050"
@@ -224,8 +227,8 @@ def test_fixed_tool_tasks_unchanged():
 
 def test_ask_loop_with_count_bar_in_vocabulary():
     # Phase 490 moved count_bar in; Phases 491-492 widened the set to 1,350
-    # queries, all new ones answered without a question.
-    assert cr._ask_loop() == {"right": 137, "wrong": 0, "asks": 151}
+    # queries; Phase 503 ships the count-probe ask ordering.
+    assert cr._ask_loop() == {"right": 147, "wrong": 0, "asks": 149}
 
 
 def test_named_task_through_conversation_answers_without_question():

@@ -4,6 +4,11 @@ fix (Phase 487, ``studies/COLOUR_CONVERSATION_FULL_STUDY.md``).
 
 Created 23 December 2026 (Phase 487).
 
+*Last altered 24 December 2026 (Phase 503: the live cost bound includes the
+shipped count-probe pool of `COLOUR_INDUCTION_STUDY.md` §26 and is 26
+candidate grids per ask, 78 per query; the stored Phase 487 report and its
+historical 23/69 bound stay unchanged as the record).*
+
 The stored colour-induction generator's in-vocabulary set (12 families, 30
 queries each at 2, 3 and 4 demonstrations, 1,080 queries) is asked through
 :class:`glm_universal.runtime.conversation.Conversation` as the turn
@@ -55,9 +60,10 @@ TAKEN = "2026-12-23"
 NAMED = ("enclosed_fill", 3008, 3)
 _NAMED_ANSWER = "0001110/0001110/0001110/0001110/0001110/0001110"
 
-#: The declared cost bound of the ask pool (Phase 482-484), unchanged.
-CANDIDATES_PER_ASK_MAX = 23
-CANDIDATES_PER_QUERY_MAX = 69
+#: The declared cost bound of the ask pool including the shipped count
+#: probes (Phase 503: 26 per ask, 78 per query; Phase 482-484 was 23/69).
+CANDIDATES_PER_ASK_MAX = 26
+CANDIDATES_PER_QUERY_MAX = 78
 
 _BAR9 = "990000/000000/000000/000000/000000/000000/000000"
 
@@ -240,7 +246,8 @@ def measure() -> Dict[str, object]:
                     else:
                         read_q += 1
                     bg = ci.background(demos, qx)
-                    pool = len(ci.candidate_pool(demos, qx, bg)) \
+                    pool = len(ci.count_probe_pool(demos, qx, bg)) \
+                        + len(ci.candidate_pool(demos, qx, bg)) \
                         + len(ci.fallback_pool(demos, qx, bg))
                     max_pool = max(max_pool, pool)
                     reading = ci.read_task(demos, qx)

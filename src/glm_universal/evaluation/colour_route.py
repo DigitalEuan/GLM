@@ -4,6 +4,13 @@ the colour solver, the Phase 485 boundary at ``is_colour_task``
 
 Created 23 December 2026 (Phase 486).
 
+*Last altered 24 December 2026 (Phase 503: the live fixed tool checks follow
+the shipped count-probe ask of `COLOUR_INDUCTION_STUDY.md` §26:
+`recolour_by_size` 2023 asks `990/000/009` and `mirror_h` 2024 asks
+`120/000`; the stored Phase 486 report and its ask loop (`122 right, 123
+asks`) stay unchanged as the record, while the live ask loop over the 1,350
+queries reads 147 right, 149 asks).*
+
 The stored colour-induction generator's in-vocabulary set (1,080 queries) and
 out-of-vocabulary set (360 queries) are swept with the old Phase 178 routing
 rule and the new rule of :func:`glm_universal.reasoning.colour_induction.is_colour_task`
@@ -389,14 +396,14 @@ def _tool_fixed() -> Dict[str, object]:
         "fallback_2023": (
             rows["recolour_by_size_2023"]["ok"] is False
             and rows["recolour_by_size_2023"]["status"] == "ambiguous"
-            and rows["recolour_by_size_2023"]["ask"] == _BAR9
+            and rows["recolour_by_size_2023"]["ask"] == "990/000/009"
             and rows["recolour_by_size_2023"]["ask_separates"] is True
-            and "to settle it, give the output for " + _BAR9
+            and "to settle it, give the output for 990/000/009"
             in str(rows["recolour_by_size_2023"]["text"])),
         "residual_2024": (
             rows["mirror_h_2024"]["ok"] is False
             and rows["mirror_h_2024"]["status"] == "ambiguous"
-            and rows["mirror_h_2024"]["ask"] == "100/000"
+            and rows["mirror_h_2024"]["ask"] == "120/000"
             and rows["mirror_h_2024"]["ask_separates"] is True),
         "answered": (
             why == "" and ok_a is True
