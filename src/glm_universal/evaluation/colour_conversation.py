@@ -4,6 +4,12 @@ demonstration (Phase 485, ``studies/COLOUR_CONVERSATION_STUDY.md``).
 
 Created 23 December 2026 (Phase 485).
 
+*Last altered 24 December 2026 (Phase 505: the live conversation also asks
+an ``untested`` refusal through the shipped readable fitted probe of
+`COLOUR_INDUCTION_STUDY.md` §28, and ``EXPECTED_PHASE_481`` rests to the new
+shipped in-vocabulary 1,188 right, 0 wrong, 162 refused (the stored Phase 485
+report stays unchanged as the record).*
+
 *Last altered 24 December 2026 (Phase 503: the live fixed dialogues, stack
 script and tool checks follow the shipped count-probe ask of
 `COLOUR_INDUCTION_STUDY.md` §26: `mirror_h` 2024 asks `120/000` and answers
@@ -95,7 +101,7 @@ TAKEN = "2026-12-23"
 
 #: The Phase 481 stored-report figures that must stay unchanged (H8).
 EXPECTED_PHASE_481: Dict[str, object] = {
-    "in": {"queries": 1350, "right": 1183, "wrong": 0, "refused": 167},
+    "in": {"queries": 1350, "right": 1188, "wrong": 0, "refused": 162},
     "out": {"queries": 450, "right": 0, "wrong": 0, "refused": 450},
     "arc_right": ["00dbd492", "1e0a9b12", "45737921", "5521c0d9",
                   "7953d61e", "a85d4709", "ae58858e", "b91ae062",
@@ -632,7 +638,8 @@ def measure() -> Dict[str, object]:
                 arg = _task_arg(pairs, qx)
                 conv = Conversation(session=_session())
                 sol = conv.ask("tool induce " + arg)
-                if r0["status"] not in ("ambiguous", "unread"):
+                if r0["status"] not in ("ambiguous", "unread",
+                                         "untested"):
                     non_refusals += 1
                     if conv.turns[0].question is not None:
                         questions_on_non_refusals += 1

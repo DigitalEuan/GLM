@@ -16,6 +16,8 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
+*Last altered 24 December 2026 (Phase 505, `COLOUR_INDUCTION_STUDY.md` §28): `colour_question.py`'s `question_record` also accepts status `untested` beside `ambiguous` and `unread`, building the read question from `ask_text` with `separates` false and the `to read it, give the output for X -- ...` sentence, so the live conversation holds a question open on an `untested` turn for the shipped readable fitted probe; the Phase 486 routing rule and Phase 485 conversation behaviour stay unchanged).*
+
 *Last altered 23 December 2026 (Phase 486, `COLOUR_ROUTE_STUDY`): `toolbox._colour_reason` names grids of different shapes for the routing rule that sends a shape-mixed task (such as `enclosed_fill` seed 3008) to the colour solver.*
 
 *Last altered 23 December 2026 (Phase 485, `COLOUR_CONVERSATION_STUDY`): `colour_question.py` holds a refused colour-induction ask open on a conversation turn and reads a grid reply back as a demonstration; `conversation.py` binds it through the Phase 173 stack rules unchanged.*

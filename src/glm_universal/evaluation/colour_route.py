@@ -4,6 +4,11 @@ the colour solver, the Phase 485 boundary at ``is_colour_task``
 
 Created 23 December 2026 (Phase 486).
 
+*Last altered 24 December 2026 (Phase 505: the live ask loop also asks an
+``untested`` refusal through the shipped readable fitted probe of
+`COLOUR_INDUCTION_STUDY.md` §28 and reads 162 right, 0 wrong, 164 asks; the
+stored Phase 486 report stays unchanged as the record).*
+
 *Last altered 24 December 2026 (Phase 503: the live fixed tool checks follow
 the shipped count-probe ask of `COLOUR_INDUCTION_STUDY.md` §26:
 `recolour_by_size` 2023 asks `990/000/009` and `mirror_h` 2024 asks
@@ -438,7 +443,8 @@ def _ask_loop() -> Dict[str, int]:
                 seed = q + 1000 * d
                 pairs, (qx, qy), rule = cis.task_with_rule(fam, seed, d)
                 if ci.solve(pairs, qx)["status"] not in ("ambiguous",
-                                                         "unread"):
+                                                         "unread",
+                                                         "untested"):
                     continue
                 loop = ci.ask_loop(pairs, qx, rule, max_asks=3)
                 asks += len(loop["asks"])

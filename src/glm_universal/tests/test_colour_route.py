@@ -3,6 +3,8 @@
 
 *Created 23 December 2026 (Phase 486).*
 
+*Last altered 24 December 2026 (Phase 505: the live ask loop also asks an ``untested`` refusal through the shipped readable fitted probe of `COLOUR_INDUCTION_STUDY.md` §28 and reads 162 right, 0 wrong, 164 asks; the stored Phase 486 report stays unchanged).*
+
 *Last altered 24 December 2026 (Phase 503: the live fixed tool check moves `mirror_h` 2024 to `120/000` and `recolour_by_size` 2023 to `990/000/009`, and the live ask loop over the 1,350 in-vocabulary queries moves to 147 right, 0 wrong, 149 asks after the shipped count-probe ordering of `COLOUR_INDUCTION_STUDY.md` §26; the stored Phase 486 report stays unchanged as the record).*
 
 *Last altered 23 December 2026 (Phase 494: the Phase 481 stored-report pin's `arc_right` list gains `d43fd935` after the line-drawing operator `lines_to_hub` of `COLOUR_INDUCTION_STUDY.md` §17; the synthetic figures stay 1,183 right, 0 wrong, 167 refused of 1,350 and 0 right, 0 wrong, 450 refused of 450).*
@@ -186,7 +188,7 @@ def test_phase_481_report_fresh_and_unchanged():
     assert r is not None
     ins = r["synthetic"]["totals"]["shipped"]["in"]
     outs = r["synthetic"]["totals"]["shipped"]["out"]
-    assert ins == {"queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+    assert ins == {"queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
     assert outs == {"queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
                                  "5521c0d9", "7953d61e", "a85d4709",
@@ -228,7 +230,7 @@ def test_fixed_tool_tasks_unchanged():
 def test_ask_loop_with_count_bar_in_vocabulary():
     # Phase 490 moved count_bar in; Phases 491-492 widened the set to 1,350
     # queries; Phase 503 ships the count-probe ask ordering.
-    assert cr._ask_loop() == {"right": 147, "wrong": 0, "asks": 149}
+    assert cr._ask_loop() == {"right": 162, "wrong": 0, "asks": 164}
 
 
 def test_named_task_through_conversation_answers_without_question():

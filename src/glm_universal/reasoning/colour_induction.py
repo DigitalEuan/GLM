@@ -4,6 +4,8 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 24 December 2026 (Phase 505: the zero-off half family ``CANDIDATE_HALF`` (``half_logic_zero``) ships as the tenth ``FITTED`` family of ``COLOUR_INDUCTION_STUDY.md`` §28 and the readable fitted probe ships as the ``untested`` path of ``ask_choice``, ``ask_text`` and ``ask_loop`` (``governed_probes=True`` default); ``FITTED_LEGACY`` keeps the nine pre-505 families and ``governed_probes=False`` keeps the Phase 503 ask for the stored blocks and controls).*
+
 *Last altered 24 December 2026 (Phase 504: ``CANDIDATE_HALF`` (``half_logic_zero``)
 and the readable fitted probe helpers ``governed_probe_pool``,
 ``governed_ask_choice`` and ``governed_ask_loop`` of
@@ -231,8 +233,8 @@ __all__ = [
     "LEAN_FILE", "LEAN_THEOREMS", "Grid", "parse_grid", "grid_text",
     "parse_task", "is_colour_task", "background", "components",
     "operators", "CHAIN_MIN_STEPS", "CHAIN_MAX_STEPS", "CHAIN_STEP_BOUND",
-    "chain_steps", "FITTED", "CANDIDATE_FITTED", "CANDIDATE_SMALL",
-    "CANDIDATE_HALF",
+    "chain_steps", "FITTED", "FITTED_LEGACY", "CANDIDATE_FITTED",
+    "CANDIDATE_SMALL", "CANDIDATE_HALF",
     "read_invariants", "invariant_breaks", "refute_by_invariant",
     "read_task", "verdict",
     "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
@@ -1281,7 +1283,7 @@ class Family:
         self.shape_keep = shape_keep
 
 
-FITTED: Tuple[Family, ...] = (
+FITTED_LEGACY: Tuple[Family, ...] = (
     Family("colour_map", _fit_colour_map, _apply_colour_map, True),
     Family("recolour_by_size", _fit_recolour("size"), _apply_recolour("size"),
            True),
@@ -1307,10 +1309,14 @@ CANDIDATE_FITTED: Family = Family("local_rule_3x3", _fit_local_rule_3x3,
 CANDIDATE_SMALL: Family = Family("local_rule_small", _fit_local_rule_small,
                                  _apply_local_rule_small, True)
 
-#: The Phase 504 zero-off half-logic candidate: measured, not shipped, so it
-#: is not in :data:`FITTED` (``COLOUR_INDUCTION_STUDY.md`` §27).
+#: The Phase 504 zero-off half-logic family: measured and not shipped in §27,
+#: shipped as the tenth fitted family in §28 (Phase 505).
 CANDIDATE_HALF: Family = Family("half_logic_zero", _fit_half_zero,
                                 _apply_half_zero, False)
+
+#: The shipped fitted families: the nine of Phase 503 plus the Phase 505
+#: zero-off half family (10 families).
+FITTED: Tuple[Family, ...] = FITTED_LEGACY + (CANDIDATE_HALF,)
 
 
 # ── the invariant reading ──────────────────────────────────────────────────
@@ -1828,10 +1834,25 @@ def _pick_choice(surv: List[Survivor], info, on_query: List[Optional[Grid]],
     return best
 
 
+def _governed_choice(fams: Tuple[Family, ...], pairs: Pairs, query: Grid,
+                     reading: Dict[str, object]
+                     ) -> Optional[Dict[str, object]]:
+    """The governed choice of an ``untested`` reading, in the ask-choice
+    shape (Phase 505)."""
+    g = governed_ask_choice(pairs, query, reading, fitted=fams)
+    if g is None:
+        return None
+    return {"input": g["input"], "survivors": g["survivors"],
+            "reads": g["reads"], "separates": False, "splits": 0,
+            "hits": 0, "decides": False, "governed": True}
+
+
 def ask_choice(pairs: Pairs, query: Grid,
                reading: Optional[Dict[str, object]] = None,
                fallback: bool = True,
-               count_probes: bool = True
+               count_probes: bool = True,
+               governed_probes: bool = True,
+               fitted: Optional[Sequence[Family]] = None
                ) -> Optional[Dict[str, object]]:
     """The one further input to ask about, or ``None`` when the pool has no
     separating or reading input.
@@ -1855,14 +1876,23 @@ def ask_choice(pairs: Pairs, query: Grid,
     equals :func:`count_ask_choice` when ``fallback`` is true.  With
     ``count_probes=False`` the legacy Phase 484 choice is reproduced:
     :func:`_pick_choice` over :func:`candidate_pool`, and only when that
-    gives no usable grid and ``fallback`` is on, over :func:`fallback_pool`."""
+    gives no usable grid and ``fallback`` is on, over :func:`fallback_pool`.
+
+    ``fitted`` is the fitted family list (default the shipped :data:`FITTED`,
+    now 10 families).  With ``governed_probes=True`` (Phase 505 default) an
+    ``untested`` reading returns the wrapped governed choice of
+    :func:`governed_ask_choice`; ``governed_probes=False`` keeps the Phase
+    503 behaviour."""
+    fams = tuple(FITTED if fitted is None else fitted)
     if reading is None:
-        reading = read_task(pairs, query)
+        reading = read_task(pairs, query, fitted=fams)
+    if governed_probes and verdict(reading)["status"] == "untested":
+        return _governed_choice(fams, pairs, query, reading)
     surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
     if not surv:
         return None
     bg = int(reading["background"])             # type: ignore[arg-type]
-    info = _outcome_info(reading, pairs, bg)
+    info = _outcome_info(reading, pairs, bg, fitted=fams)
     on_query = [info(s, query)[0] for s in surv]
     if count_probes:
         pool = count_probe_pool(pairs, query, bg) \
@@ -1884,16 +1914,23 @@ def ask_choice(pairs: Pairs, query: Grid,
 
 def ask_text(pairs: Pairs, query: Grid,
              reading: Optional[Dict[str, object]] = None,
-             count_probes: bool = True
+             count_probes: bool = True,
+             governed_probes: bool = True,
+             fitted: Optional[Sequence[Family]] = None
              ) -> Tuple[str, Optional[Dict[str, object]]]:
-    """The sentence ``tool induce`` adds to an ambiguous or unread refusal,
-    and the choice behind it (``None`` when the pool has none)."""
-    choice = ask_choice(pairs, query, reading, count_probes=count_probes)
+    """The sentence ``tool induce`` adds to an ambiguous, unread or untested
+    refusal, and the choice behind it (``None`` when the pool has none)."""
+    choice = ask_choice(pairs, query, reading, count_probes=count_probes,
+                        governed_probes=governed_probes, fitted=fitted)
     if choice is None:
         return ("no grid of the declared pool separates the fitting "
                 "hypotheses or reads the parameter the query needs, so no "
                 "single further example is suggested"), None
     x = grid_text(choice["input"])             # type: ignore[arg-type]
+    if choice.get("governed"):
+        return (f"to read it, give the output for {x} -- the fitting "
+                "hypotheses are untested by their demonstrations and agree "
+                "there, so the reply tests the fit"), choice
     if choice["separates"]:
         if choice["decides"]:
             tail = "whatever its reply, the query is then decided"
@@ -1911,30 +1948,40 @@ def ask_text(pairs: Pairs, query: Grid,
 def ask_loop(pairs: Pairs, query: Grid,
              oracle: Callable[[Grid], Optional[Grid]],
              max_asks: int = 3, fallback: bool = True,
-             count_probes: bool = True) -> Dict[str, object]:
-    """Solve, and while the verdict is ``ambiguous`` or ``unread`` ask the
+             count_probes: bool = True,
+             governed_probes: bool = True,
+             fitted: Optional[Sequence[Family]] = None
+             ) -> Dict[str, object]:
+    """Solve, and while the verdict is ``ambiguous``, ``unread`` or (with
+    ``governed_probes=True``, the Phase 505 default) ``untested``, ask the
     oracle for the chosen input's reply, up to ``max_asks`` times.
 
     A grid reply is added as a new demonstration and the task is read afresh.
     A no-output reply keeps only the survivors that also give no output on
     the asked grid, since the true rule has none there.  ``count_probes``
     selects the shipped count-probe ordering (default) or the legacy Phase
-    484 choice (``False``, for historical controls)."""
+    484 choice (``False``, for historical controls); ``governed_probes=False``
+    keeps the Phase 503 ask, and ``fitted`` defaults to the shipped
+    :data:`FITTED`."""
+    fams = tuple(FITTED if fitted is None else fitted)
     demos = list(pairs)
-    reading = read_task(demos, query)
+    reading = read_task(demos, query, fitted=fams)
     r = verdict(reading)
     asks: List[Dict[str, object]] = []
     no_input = False
-    while r["status"] in ("ambiguous", "unread") and len(asks) < max_asks:
+    while (r["status"] in ("ambiguous", "unread")
+           or (governed_probes and r["status"] == "untested")) \
+            and len(asks) < max_asks:
         choice = ask_choice(demos, query, reading, fallback=fallback,
-                            count_probes=count_probes)
+                            count_probes=count_probes,
+                            governed_probes=governed_probes, fitted=fams)
         if choice is None:
             no_input = True
             break
         x: Grid = choice["input"]                 # type: ignore[assignment]
         bg = int(reading["background"])           # type: ignore[arg-type]
         before_surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
-        info = _outcome_info(reading, demos, bg)
+        info = _outcome_info(reading, demos, bg, fitted=fams)
         triggered: Dict[str, List[str]] = {}
         for s in before_surv:
             if not s.unread:
@@ -1946,13 +1993,13 @@ def ask_loop(pairs: Pairs, query: Grid,
         y = oracle(x)
         before = len(before_surv)
         if y is None:
-            out = _outcome_fn(reading, demos, bg)
+            out = _outcome_fn(reading, demos, bg, fitted=fams)
             keep = [s for s in before_surv if out(s, x) is None]
             reading = dict(reading, survivors=keep)
             r = verdict(reading)
         else:
             demos = demos + [(x, y)]
-            reading = read_task(demos, query)
+            reading = read_task(demos, query, fitted=fams)
             r = verdict(reading)
         after_unread = {s.name for s in reading["survivors"]   # type: ignore[union-attr]
                         if s.unread}
@@ -2281,7 +2328,7 @@ def local_rule_ask_loop(pairs: Pairs, query: Grid,
     A no-output reply keeps only the survivors that also give no output on
     the probe, as :func:`ask_loop` does.  The candidate is not in the
     shipped ``FITTED`` and this loop does not change :func:`ask_loop`."""
-    fams = FITTED + (CANDIDATE_FITTED,)
+    fams = FITTED_LEGACY + (CANDIDATE_FITTED,)
     demos = list(pairs)
     reading = read_task(demos, query, fitted=fams)
     r = verdict(reading)
@@ -2371,7 +2418,7 @@ def frame_ask_choice(pairs: Pairs, query: Grid,
     survivor's reply differs from at least one other survivor's reply, or
     ``None`` when no candidate survivor is present or no frame splits it
     that way (Phase 499, ``COLOUR_INDUCTION_STUDY.md`` §22)."""
-    fams = FITTED + (CANDIDATE_FITTED,)
+    fams = FITTED_LEGACY + (CANDIDATE_FITTED,)
     if reading is None:
         reading = read_task(pairs, query, fitted=fams)
     surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
@@ -2405,7 +2452,7 @@ def frame_ask_loop(pairs: Pairs, query: Grid,
     the probe and adds no demonstration, as :func:`ask_loop` does.  The
     candidate is not in the shipped ``FITTED`` and this loop does not change
     :func:`ask_loop`."""
-    fams = FITTED + (CANDIDATE_FITTED,)
+    fams = FITTED_LEGACY + (CANDIDATE_FITTED,)
     demos = list(pairs)
     reading = read_task(demos, query, fitted=fams)
     r = verdict(reading)
@@ -2515,13 +2562,18 @@ def induce_colour_text(pairs: Pairs, query: Grid
                        f"demonstration would decide; {ask_sentence} [{said}]"), fig
     if r["status"] == "untested":
         fig["candidate"] = grid_text(r["candidate"])
+        ask_sentence, choice = ask_text(pairs, query, reading)
+        if choice is not None:
+            fig["ask"] = grid_text(choice["input"])
+            fig["ask_separates"] = choice["separates"]
         return False, (f"induce (colour): refused -- the hypotheses that fit "
                        f"({_names(surv)}) agree on "
                        f"{grid_text(r['candidate'])}, but each is a fitted "
                        "family none of whose fits was tested on a "
                        "demonstration it was not fitted to (the span rule, "
                        "GLM.ColourInduction.untested_never_answers); one "
-                       f"more demonstration would test it [{said}]"), fig
+                       f"more demonstration would test it; {ask_sentence} "
+                       f"[{said}]"), fig
     if r["status"] == "undefined":
         return False, (f"induce (colour): refused -- the hypotheses that fit "
                        f"({_names(surv)}) give this query no output "

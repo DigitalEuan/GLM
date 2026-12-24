@@ -3,6 +3,8 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 24 December 2026 (Phase 505: one test added for the shipping decision of `COLOUR_INDUCTION_STUDY.md` §28 -- `governed_shipping` exported and stored, both `half_logic_zero` and `readable_fitted_probe` shipped (`FITTED` 10, `FITTED_LEGACY` 9), the shipped solver 1,188 right, 0 wrong, 162 refused, the full shipped ask 1,350 right, 0 wrong, 0 refused, 164 asks and outside 0 right, 0 wrong, 450 refused, 91 asks, the fixed controls, the old blocks unchanged at legacy controls, and report marks 11 of 12 with only L missed; the live shipped pins move to 10 families and 1,188 right, 162 refused).*
+
 *Last altered 24 December 2026 (Phase 504: one test added for the governed refusal measurement of `COLOUR_INDUCTION_STUDY.md` §27 -- `CANDIDATE_HALF` (`half_logic_zero`) and the readable fitted probe helpers exported, their split, fit, unread and control behaviour, the 20 governed refusals (15 `untested`, 5 `unsolved`), the candidate-only 5 right, probe-only 15 right in 15 asks and combined 20 right in 15 asks with 0 wrong, and the stored `governed_refusals` block with its controls and unchanged shipped blocks).*
 
 *Last altered 24 December 2026 (Phase 503: one test added for the shipping decision of `COLOUR_INDUCTION_STUDY.md` §26 -- `shipping_decision` exported and stored, the seven measured candidates decided (the count-probe ordering shipped, the other six not shipped), the shipped ask tallies 147 right, 0 wrong, 0 refused, 149 asks against legacy 137 right, 10 refused, 151 asks, the fixed-task controls, the 1,080-query subset 122 right in 122 asks against legacy 123 asks, cost bound 26/78, and the stored lower blocks unchanged; the old Phase 502 member test now passes `count_probes=False` for the legacy control).*
@@ -600,7 +602,7 @@ def test_local_rule_candidate_fits_one_stored_task_and_is_not_shipped():
     assert ci.CANDIDATE_FITTED.name == "local_rule_3x3"
     assert ci.CANDIDATE_FITTED.shape_keep
     assert ci.CANDIDATE_FITTED not in ci.FITTED
-    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9 and len(ci.operators()) == 35
     assert len(ci.chain_steps()) == 11
 
     def shadow(ones):
@@ -668,7 +670,7 @@ def test_local_rule_ask_reads_unread_neighbourhoods_and_respects_the_holds():
                  "local_rule_ask_loop"):
         assert name in ci.__all__
     assert ci.CANDIDATE_FITTED not in ci.FITTED
-    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9 and len(ci.operators()) == 35
     assert len(ci.chain_steps()) == 11
 
     def shadow(ones):
@@ -782,7 +784,7 @@ def test_local_rule_ask_reads_unread_neighbourhoods_and_respects_the_holds():
 def test_local_rule_ask_needs_works_out_the_seven_refused_queries():
     assert "local_rule_ask_needs" in cis.__all__
     assert ci.CANDIDATE_FITTED not in ci.FITTED
-    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9 and len(ci.operators()) == 35
     assert len(ci.chain_steps()) == 11
     fams = ci.FITTED + (ci.CANDIDATE_FITTED,)
     # complete_h 2/3: unread at 3 asks, right at 6 asks by local probes alone
@@ -870,7 +872,7 @@ def test_local_rule_small_class_has_few_parameters_and_is_not_shipped():
     assert ci.CANDIDATE_SMALL.name == "local_rule_small"
     assert ci.CANDIDATE_SMALL.shape_keep
     assert ci.CANDIDATE_SMALL not in ci.FITTED
-    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9 and len(ci.operators()) == 35
     assert len(ci.chain_steps()) == 11
 
     def shadow(ones):
@@ -949,7 +951,7 @@ def test_local_rule_small_class_has_few_parameters_and_is_not_shipped():
     assert syn["invariant"] == {"skipped": 642422, "changed": 0}
     assert syn["first_take_wrong"] == 2
     assert report["synthetic"]["totals"]["shipped"]["in"] == {
-        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
     assert report["met"] == 11 and report["taken"] == 12
     assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
 
@@ -960,7 +962,7 @@ def test_frame_probe_tests_a_wrong_fitting_hypothesis_in_one_ask():
     assert "frame_ask" in cis.__all__
     assert ci.CANDIDATE_FITTED not in ci.FITTED
     assert ci.CANDIDATE_SMALL not in ci.FITTED
-    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9 and len(ci.operators()) == 35
     assert len(ci.chain_steps()) == 11
 
     # enclosed_fill 2/4: after 4 local asks the pool holds 4 readable frames,
@@ -1066,7 +1068,7 @@ def test_frame_probe_tests_a_wrong_fitting_hypothesis_in_one_ask():
     r2014 = rows[("recolour_by_size", 2, 14)]
     assert r2014["local_asks"] == 1 and r2014["shipped_asks"] == 1
     assert report["synthetic"]["totals"]["shipped"]["in"] == {
-        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
     assert report["local_rule_small"]["own"]["fits"] == 20
     assert report["local_rule_ask_needs"]["asks"] == 41
     assert report["met"] == 11 and report["taken"] == 12
@@ -1111,7 +1113,7 @@ def test_invariant_refute_tests_a_wrong_fitting_hypothesis_without_an_ask():
     assert "invariant_refute" in cis.__all__
     assert ci.CANDIDATE_FITTED not in ci.FITTED
     assert ci.CANDIDATE_SMALL not in ci.FITTED
-    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9 and len(ci.operators()) == 35
     assert len(ci.chain_steps()) == 11
 
     # controls: demos keep shape, counts and no new colour
@@ -1234,7 +1236,7 @@ def test_invariant_refute_tests_a_wrong_fitting_hypothesis_without_an_ask():
         assert a["refined"] == {"right": 10, "wrong": 0, "refused": 40}
         assert a["refuted_queries"] == 0 and a["changed"] == 0
     assert report["synthetic"]["totals"]["shipped"]["in"] == {
-        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
     assert report["met"] == 11 and report["taken"] == 12
     assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
 
@@ -1243,7 +1245,7 @@ def test_ask_coverage_measures_the_declared_asking_continuation():
     assert "ask_coverage" in cis.__all__
     assert ci.CANDIDATE_FITTED not in ci.FITTED
     assert ci.CANDIDATE_SMALL not in ci.FITTED
-    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9 and len(ci.operators()) == 35
     assert len(ci.chain_steps()) == 11
 
     report = cis.current()
@@ -1320,7 +1322,7 @@ def test_ask_coverage_measures_the_declared_asking_continuation():
     assert len(r229["survivors"]) == 27
 
     assert report["synthetic"]["totals"]["shipped"]["in"] == {
-        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
     assert report["synthetic"]["totals"]["shipped"]["out"] == {
         "queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert report["frame_ask"]["asks"] == 29
@@ -1335,7 +1337,7 @@ def test_count_probe_ordering_diagnoses_and_settles_the_ten_count_bar_refusals()
     assert "count_bar_ask" in cis.__all__
     assert ci.CANDIDATE_FITTED not in ci.FITTED
     assert ci.CANDIDATE_SMALL not in ci.FITTED
-    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9 and len(ci.operators()) == 35
     assert len(ci.chain_steps()) == 11
 
     pairs, (qx, qy), rule = cis.task_with_rule("count_bar", 2001, 2)
@@ -1456,7 +1458,7 @@ def test_count_probe_ordering_diagnoses_and_settles_the_ten_count_bar_refusals()
     assert r229["new_survivors"] == 52
 
     assert report["synthetic"]["totals"]["shipped"]["in"] == {
-        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
     assert report["ask_coverage"]["right"] == 137
     assert report["frame_ask"]["asks"] == 29
     assert report["met"] == 11 and report["taken"] == 12
@@ -1597,7 +1599,7 @@ def test_shipping_decision_and_controls_match_phase_503_pre_registration():
 
     assert ci.CANDIDATE_FITTED not in ci.FITTED
     assert ci.CANDIDATE_SMALL not in ci.FITTED
-    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9 and len(ci.operators()) == 35
     assert len(ci.chain_steps()) == 11
     pairs, (qx, qy), rule = cis.task_with_rule("count_bar", 2001, 2)
     choice = ci.ask_choice(pairs, qx)
@@ -1641,8 +1643,8 @@ def test_governed_refusals_measure_the_20_governed_refusals_phase_504():
     assert "governed_ask_loop" in ci.__all__
     assert "governed_refusals" in cis.__all__
     assert ci.CANDIDATE_HALF.name == "half_logic_zero"
-    assert ci.CANDIDATE_HALF not in ci.FITTED
-    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert ci.CANDIDATE_HALF in ci.FITTED
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9 and len(ci.operators()) == 35
     assert len(ci.chain_steps()) == 11
 
     report = cis.current()
@@ -1779,7 +1781,7 @@ def test_governed_refusals_measure_the_20_governed_refusals_phase_504():
     assert ctrl["shipped_arc"] == {
         "right": 10, "wrong": 0, "refused": 40}
     math = ctrl["candidate_math"]
-    assert math["names"] == [f.name for f in ci.FITTED]
+    assert math["names"] == [f.name for f in ci.FITTED_LEGACY]
     assert math["keys"] == [[False, False], [False, True],
                             [True, False], [True, True]]
     assert math["even_split"] is False
@@ -1817,12 +1819,12 @@ def test_governed_refusals_measure_the_20_governed_refusals_phase_504():
     hp25, (hqx25, _hqy25), _hrule25 = cis.task_with_rule(
         "half_logic", 2025, 2)
     reading = ci.read_task(hp25, hqx25,
-                           fitted=ci.FITTED + (ci.CANDIDATE_HALF,))
+                           fitted=ci.FITTED_LEGACY + (ci.CANDIDATE_HALF,))
     assert ci.verdict(reading)["survivors"] == [
         "half_logic_lr", "half_logic_zero"]
     choice25 = ci.governed_ask_choice(
         hp25, hqx25, reading=reading,
-        fitted=ci.FITTED + (ci.CANDIDATE_HALF,))
+        fitted=ci.FITTED_LEGACY + (ci.CANDIDATE_HALF,))
     assert choice25 == {"input": ci.parse_grid(
         "0005202/0405202/0005222"), "survivors": 2, "reads": 2}
 
@@ -1831,5 +1833,194 @@ def test_governed_refusals_measure_the_20_governed_refusals_phase_504():
     assert report["count_bar_ask"]["new"]["right"] == 147
     assert report["ask_coverage"]["right"] == 137
     assert report["invariant_refute"]["decision"] == "not_shipped"
+    assert report["met"] == 11 and report["taken"] == 12
+    assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
+
+
+def test_governed_shipping_ships_both_phase_505():
+    assert "FITTED_LEGACY" in ci.__all__
+    assert "governed_shipping" in cis.__all__
+    assert ci.CANDIDATE_HALF.name == "half_logic_zero"
+    assert ci.CANDIDATE_HALF in ci.FITTED
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9
+    assert ci.CANDIDATE_FITTED not in ci.FITTED
+    assert ci.CANDIDATE_SMALL not in ci.FITTED
+    assert len(ci.operators()) == 35 and len(ci.chain_steps()) == 11
+
+    report = cis.current()
+    assert report is not None
+    d = report["governed_shipping"]
+    assert d["taken"] == "2026-12-24" and d["candidates"] == 2
+    assert d["shipped"] == ["half_logic_zero", "readable_fitted_probe"]
+    assert d["not_shipped"] == []
+    assert d["rule"]
+
+    dec = d["decisions"]
+    h = dec["half_logic_zero"]
+    assert h["decision"] == "shipped" and h["family"] == "half_logic_zero"
+    assert h["fitted_families"] == {"legacy": 9, "shipped": 10}
+    assert h["governed"] == {"unsolved_queries": 5, "unsolved_right": 5,
+                           "untested_queries": 15, "untested_right": 0,
+                           "asks": 0}
+    assert h["changed_rows"] == 5
+    assert h["in_vocab"]["legacy"] == {
+        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+    assert h["in_vocab"]["shipped"] == {
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
+    out450 = {"queries": 450, "right": 0, "wrong": 0, "refused": 450}
+    arc50 = {"queries": 50, "right": 10, "wrong": 0, "refused": 40}
+    assert h["outside"] == {"legacy": out450, "shipped": out450}
+    assert h["arc"] == {"legacy": arc50, "shipped": arc50}
+
+    p = dec["readable_fitted_probe"]
+    assert p["decision"] == "shipped"
+    assert p["needs_candidate"] == "half_logic_zero"
+    assert p["on_governed_untested"] == {
+        "queries": 15, "right": 15, "wrong": 0, "refused": 0, "asks": 15}
+    assert p["on_governed_unsolved"] == {
+        "queries": 5, "right": 5, "wrong": 0, "refused": 0, "asks": 0}
+    assert p["full_ask_in"] == {
+        "queries": 1350, "right": 1350, "wrong": 0, "refused": 0,
+        "asks": 164}
+    assert p["full_ask_out"] == {
+        "queries": 450, "right": 0, "wrong": 0, "refused": 450,
+        "asks": 91}
+
+    sr = d["shipped_read"]
+    assert (sr["fitted_families"], sr["fitted_legacy"],
+            sr["operators"], sr["chain_steps"]) == (10, 9, 35, 11)
+    assert sr["in_vocab"] == {
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
+    assert sr["outside"] == out450
+    assert sr["by_demos"] == {
+        "2": {"queries": 450, "right": 341, "wrong": 0, "refused": 109},
+        "3": {"queries": 450, "right": 416, "wrong": 0, "refused": 34},
+        "4": {"queries": 450, "right": 431, "wrong": 0, "refused": 19}}
+    assert sr["statuses"] == {"answered": 1188, "ambiguous": 124,
+                             "unread": 24, "untested": 105,
+                             "unsolved": 359}
+    assert sr["span_rule"] == {"prevented": 90, "cost": 15}
+    assert sr["invariant"] == {"skipped": 641704, "changed": 0}
+    assert sr["first_take_wrong"] == 2
+    assert sr["chain"] == {"queries": 539, "tried": 324038,
+                           "bounded": 0, "skipped": 270,
+                           "max_states": 64, "survivors": 180}
+    assert sr["no_span_rule"] == {
+        "in": {"queries": 1350, "refused": 147, "right": 1203,
+               "wrong": 0},
+        "out": {"queries": 450, "refused": 360, "right": 0,
+                "wrong": 90}}
+    assert sr["first_take"] == {
+        "in": {"queries": 1350, "refused": 153, "right": 1195,
+               "wrong": 2},
+        "out": {"queries": 450, "refused": 450, "right": 0,
+                "wrong": 0}}
+    assert sr["eager"] == {
+        "in": {"queries": 1350, "refused": 12, "right": 1319,
+               "wrong": 19},
+        "out": {"queries": 450, "refused": 359, "right": 0,
+                "wrong": 91}}
+    assert sr["full_ask_in"]["ask_histogram"] == {"1": 160, "2": 2}
+    assert sr["full_ask_out"]["ask_histogram"] == {"1": 91}
+    assert sr["askable_147"] == {
+        "queries": 147, "right": 147, "wrong": 0, "refused": 0,
+        "asks": 149}
+    assert {(r["family"], r["demos"], r["query"])
+            for r in sr["two_ask"]} == {("count_bar", 2, 8),
+                                        ("count_bar", 2, 27)}
+    assert sr["legacy_505"]["fitted_families"] == 9
+    assert sr["legacy_505"]["in_vocab"] == {
+        "right": 1183, "wrong": 0, "refused": 167}
+    assert sr["legacy_505"]["outside"] == {
+        "right": 0, "wrong": 0, "refused": 450}
+    assert sr["legacy_505"]["askable_147"] == sr["askable_147"]
+    assert sr["legacy_505"]["on_governed_20"] == {
+        "right": 0, "wrong": 0, "refused": 20, "asks": 0}
+    assert sr["arc"] == arc50
+    assert sr["old_blocks_unchanged"] is True
+    assert sr["report_marks"] == {"met": 11, "taken": 12,
+                                 "missed": ["L"]}
+
+    ctrl = d["controls"]
+    assert ctrl["colour_map_2_5"] == {
+        "status": "untested",
+        "choice": {"input": "08/07", "survivors": 1, "reads": 1},
+        "separates": False, "governed": True, "grade": "right",
+        "asks": 1, "input": "08/07", "reply": "94/98"}
+    assert ctrl["half_logic_2_7"] == {
+        "status": "answered", "tested": ["half_logic_zero"],
+        "grade": "right", "asks": 0}
+    assert ctrl["half_logic_2_25"] == {
+        "survivors": ["half_logic_lr", "half_logic_zero"],
+        "status": "untested",
+        "choice": {"input": "0005202/0405202/0005222",
+                   "survivors": 2, "reads": 2},
+        "separates": False, "governed": True, "grade": "right",
+        "asks": 1, "input": "0005202/0405202/0005222",
+        "reply": "000/010/000"}
+    assert ctrl["max_asks_0"] == {
+        "status": "untested", "asks": 0, "no_input": False}
+    assert ctrl["no_output"] == {
+        "status": "unsolved", "asks": 1, "reply": None,
+        "demonstrations": 2}
+    assert ctrl["default_solver_in"] == {
+        "right": 1188, "wrong": 0, "refused": 162}
+    assert ctrl["legacy_solver_in"] == {
+        "right": 1183, "wrong": 0, "refused": 167}
+    assert ctrl["default_solver_out"] == {
+        "right": 0, "wrong": 0, "refused": 450}
+    assert ctrl["default_arc"] == {
+        "right": 10, "wrong": 0, "refused": 40}
+    assert ctrl["candidate_half_in_fitted"] is True
+    assert ctrl["candidate_fitted_out"] is True
+    assert ctrl["candidate_small_out"] is True
+    assert ctrl["operators"] == 35 and ctrl["chain_steps"] == 11
+    assert ctrl["tool_untested"] == {
+        "family": "colour_map", "demos": 2, "query": 5,
+        "status": "untested", "ask": "08/07",
+        "ask_separates": False, "names_input": True}
+    assert ctrl["question_record_untested"] == {
+        "kind": "colour_grid", "separates": False, "input": "08/07",
+        "mode": "read"}
+
+    # live small controls on the shipped interface
+    pairs, (qx, qy), rule = cis.task_with_rule("colour_map", 2005, 2)
+    reading = ci.read_task(pairs, qx)
+    assert ci.verdict(reading)["status"] == "untested"
+    choice = ci.ask_choice(pairs, qx, reading)
+    assert choice == {
+        "input": ci.parse_grid("08/07"), "survivors": 1, "reads": 1,
+        "separates": False, "splits": 0, "hits": 0,
+        "decides": False, "governed": True}
+    sentence, same = ci.ask_text(pairs, qx, reading)
+    assert same == choice
+    assert sentence.startswith("to read it, give the output for 08/07")
+    loop = ci.ask_loop(pairs, qx, rule, max_asks=3)
+    assert loop["status"] == "answered" and loop["answer"] == qy
+    assert len(loop["asks"]) == 1
+    assert loop["asks"][0]["input"] == "08/07"
+    assert loop["asks"][0]["reply"] == "94/98"
+    assert loop["asks"][0]["separates"] is False
+    h7p, (h7q, h7y), h7r = cis.task_with_rule("half_logic", 2007, 2)
+    h7 = ci.ask_loop(h7p, h7q, h7r, max_asks=3)
+    assert h7["status"] == "answered" and h7["answer"] == h7y
+    assert h7["asks"] == []
+    h25p, (h25q, h25y), h25r = cis.task_with_rule("half_logic", 2025, 2)
+    h25 = ci.ask_loop(h25p, h25q, h25r, max_asks=3)
+    assert h25["status"] == "answered" and h25["answer"] == h25y
+    assert len(h25["asks"]) == 1
+    assert h25["asks"][0]["input"] == "0005202/0405202/0005222"
+    assert h25["asks"][0]["reply"] == "000/010/000"
+
+    # the stored §18–§27 blocks keep their legacy controls
+    assert report["shipping_decision"]["controls"]["fitted_families"] == 9
+    assert report["governed_refusals"]["fitted"] == 9
+    assert report["governed_refusals"]["shipped"] is False
+    assert report["governed_refusals"]["controls"]["default_ask_loop"] == {
+        "right": 0, "wrong": 0, "refused": 20, "asks": 0}
+    assert report["shipping_decision"]["shipped_ask"]["right"] == 147
+    assert report["count_bar_ask"]["new"]["right"] == 147
+    assert report["local_rule_candidate"]["synthetic"]["in"] == {
+        "queries": 1350, "right": 1152, "wrong": 0, "refused": 198}
     assert report["met"] == 11 and report["taken"] == 12
     assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]

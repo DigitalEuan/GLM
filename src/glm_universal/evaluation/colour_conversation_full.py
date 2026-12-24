@@ -4,6 +4,12 @@ fix (Phase 487, ``studies/COLOUR_CONVERSATION_FULL_STUDY.md``).
 
 Created 23 December 2026 (Phase 487).
 
+*Last altered 24 December 2026 (Phase 505: the live conversation also asks
+an ``untested`` refusal through the shipped readable fitted probe of
+`COLOUR_INDUCTION_STUDY.md` §28, so the live conversation covers all 1,350
+in-vocabulary queries; the stored Phase 487 report and its historical
+figures stay unchanged as the record).*
+
 *Last altered 24 December 2026 (Phase 503: the live cost bound includes the
 shipped count-probe pool of `COLOUR_INDUCTION_STUDY.md` §26 and is 26
 candidate grids per ask, 78 per query; the stored Phase 487 report and its
@@ -210,7 +216,7 @@ def measure() -> Dict[str, object]:
                 truth = ci.grid_text(qy)
                 conv = Conversation(session=_session())
                 sol = conv.ask("tool induce " + arg)
-                if status0 not in ("ambiguous", "unread"):
+                if status0 not in ("ambiguous", "unread", "untested"):
                     non_refusals += 1
                     if conv.turns[0].question is not None:
                         questions_on_non_refusals += 1

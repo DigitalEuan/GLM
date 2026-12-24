@@ -4,6 +4,8 @@ COLOUR_CONVERSATION_STUDY).
 
 Created 23 December 2026 (Phase 485).
 
+*Last altered 24 December 2026 (Phase 505: the held-question test also covers the shipped readable fitted probe of `COLOUR_INDUCTION_STUDY.md` §28 -- an ``untested`` turn now holds a read question with ``separates`` false, while an answered turn holds none; the stored Phase 485 report stays unchanged).*
+
 *Last altered 24 December 2026 (Phase 503: the live fixed dialogues and ask
 loop follow the shipped count-probe ask of `COLOUR_INDUCTION_STUDY.md` §26:
 `mirror_h` 2024 asks `120/000` and answers right in one reply
@@ -97,12 +99,24 @@ def test_colour_question_is_held_on_a_refused_turn():
     sol = conv.ask("tool induce " + _RECOLOUR)
     assert sol.ok and conv.turns[0].question is None
 
-    for fam, seed, d in (("colour_map", 2005, 2), ("half_logic", 2007, 2)):
+    # Phase 505 ships the readable fitted probe: an untested turn now holds
+    # a read question (separates false), while an answered turn holds none.
+    for fam, seed, d in (("colour_map", 2005, 2),
+                         ("half_logic", 2025, 2)):
         pairs, (qx, qy), rule = cis.task_with_rule(fam, seed, d)
-        assert ci.solve(pairs, qx)["status"] in ("untested", "unsolved")
+        assert ci.solve(pairs, qx)["status"] == "untested"
         conv = _conv()
         sol = conv.ask("tool induce " + _arg(pairs, qx))
-        assert not sol.ok and conv.turns[0].question is None
+        assert not sol.ok
+        q = conv.turns[0].question
+        assert cq.is_colour_question(dict(q))
+        assert q["separates"] is False
+        assert q["text"].startswith("to read it, give the output for ")
+    pairs, (qx, qy), rule = cis.task_with_rule("half_logic", 2007, 2)
+    assert ci.solve(pairs, qx)["status"] == "answered"
+    conv = _conv()
+    sol = conv.ask("tool induce " + _arg(pairs, qx))
+    assert sol.ok and conv.turns[0].question is None
 
 
 def test_reply_is_read_back_as_a_demonstration():

@@ -3,6 +3,8 @@
 
 *Created 23 December 2026 (Phase 487).*
 
+*Last altered 24 December 2026 (Phase 505: the live conversation also asks the 15 ``untested`` rows through the shipped readable fitted probe of `COLOUR_INDUCTION_STUDY.md` §28, so the live tallies move to 162 right, 164 questions and replies, 1,350 total right and 0 refused; the stored Phase 487 report and its 1,060 right, 20 refused record stay unchanged).*
+
 *Last altered 24 December 2026 (Phase 503: the live measurement follows the
 shipped count-probe ask of `COLOUR_INDUCTION_STUDY.md` §26: live fixed
 dialogues and tool rows move to `120/000` and `990/000/009`, the live ask
@@ -215,7 +217,7 @@ def test_phases_481_to_486_unchanged():
     r = cis.current()
     assert r is not None
     assert r["synthetic"]["totals"]["shipped"]["in"] == {
-        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
     assert r["synthetic"]["totals"]["shipped"]["out"] == {
         "queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert r["arc"]["right"] == ["00dbd492", "1e0a9b12", "45737921",
@@ -252,15 +254,15 @@ def test_live_measurement_with_count_bar_in_vocabulary():
         == "990/000/009"
     assert stored["marks"]["M1"] and stored["met"] == 9
     assert live["baseline"]["statuses"] == {
-        "answered": 1183, "ambiguous": 123, "unread": 24,
-        "untested": 15, "unsolved": 5}
-    assert live["ask_loop"] == {"right": 147, "wrong": 0, "asks": 149}
+        "answered": 1188, "ambiguous": 123, "unread": 24,
+        "untested": 15}
+    assert live["ask_loop"] == {"right": 162, "wrong": 0, "asks": 164}
     assert live["cost_bound"]["max_candidates_seen"] == 26
     assert live["cost_bound"]["candidates_per_ask_max"] == 26
     assert live["cost_bound"]["candidates_per_query_max"] == 78
     assert live["phase_481"]["fresh"] is True
     assert live["phase_481"]["in"] == {
-        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
     assert live["phase_481"]["out"] == {
         "queries": 450, "right": 0, "wrong": 0, "refused": 450}
     assert live["phase_481"]["arc_right"] == [
@@ -270,22 +272,22 @@ def test_live_measurement_with_count_bar_in_vocabulary():
     assert live["phase_481"]["met"] == 11
     assert live["marks"]["M7"] and live["marks"]["M8"]
     c = live["conversation"]
-    assert c["right"] == 147
+    assert c["right"] == 162
     assert c["wrong"] == 0
     assert c["still_refused"] == 0
-    assert c["questions"] == 149 and c["tasks_questioned"] == 147
-    assert c["settle_questions"] == 137 and c["read_questions"] == 12
-    assert c["questions_match_choice"] == 149
+    assert c["questions"] == 164 and c["tasks_questioned"] == 162
+    assert c["settle_questions"] == 137 and c["read_questions"] == 27
+    assert c["questions_match_choice"] == 164
     assert not c["question_mismatches"]
-    assert c["replies"] == 149
-    assert c["one_reply_right"] == 145 and c["two_reply_right"] == 2
+    assert c["replies"] == 164
+    assert c["one_reply_right"] == 160 and c["two_reply_right"] == 2
     assert c["two_reply_tasks"] == [["count_bar", 2008, 2],
                                      ["count_bar", 2027, 2]]
-    assert c["bindings_ok"] == 149 and c["rewrites_ok"] == 149
-    assert c["total_right"] == 1330
+    assert c["bindings_ok"] == 164 and c["rewrites_ok"] == 164
+    assert c["total_right"] == 1350
     assert c["total_wrong"] == 0
-    assert c["total_refused"] == 20
-    assert c["governed_refusals"] == {"untested": 15, "unsolved": 5}
+    assert c["total_refused"] == 0
+    assert c["governed_refusals"] == {"untested": 0}
     assert live["named"]["ok"] is True
     assert live["named"]["question"] is None
 

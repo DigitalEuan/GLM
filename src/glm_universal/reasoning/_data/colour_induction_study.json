@@ -4947,6 +4947,393 @@
   },
   "shipped": false
  },
+ "governed_shipping": {
+  "candidates": 2,
+  "controls": {
+   "candidate_fitted_out": true,
+   "candidate_half_in_fitted": true,
+   "candidate_small_out": true,
+   "chain_steps": 11,
+   "colour_map_2_5": {
+    "asks": 1,
+    "choice": {
+     "input": "08/07",
+     "reads": 1,
+     "survivors": 1
+    },
+    "governed": true,
+    "grade": "right",
+    "input": "08/07",
+    "reply": "94/98",
+    "separates": false,
+    "status": "untested"
+   },
+   "default_arc": {
+    "refused": 40,
+    "right": 10,
+    "wrong": 0
+   },
+   "default_solver_in": {
+    "refused": 162,
+    "right": 1188,
+    "wrong": 0
+   },
+   "default_solver_out": {
+    "refused": 450,
+    "right": 0,
+    "wrong": 0
+   },
+   "half_logic_2_25": {
+    "asks": 1,
+    "choice": {
+     "input": "0005202/0405202/0005222",
+     "reads": 2,
+     "survivors": 2
+    },
+    "governed": true,
+    "grade": "right",
+    "input": "0005202/0405202/0005222",
+    "reply": "000/010/000",
+    "separates": false,
+    "status": "untested",
+    "survivors": [
+     "half_logic_lr",
+     "half_logic_zero"
+    ]
+   },
+   "half_logic_2_7": {
+    "asks": 0,
+    "grade": "right",
+    "status": "answered",
+    "tested": [
+     "half_logic_zero"
+    ]
+   },
+   "legacy_solver_in": {
+    "refused": 167,
+    "right": 1183,
+    "wrong": 0
+   },
+   "max_asks_0": {
+    "asks": 0,
+    "no_input": false,
+    "status": "untested"
+   },
+   "no_output": {
+    "asks": 1,
+    "demonstrations": 2,
+    "reply": null,
+    "status": "unsolved"
+   },
+   "operators": 35,
+   "question_record_untested": {
+    "input": "08/07",
+    "kind": "colour_grid",
+    "mode": "read",
+    "separates": false
+   },
+   "tool_untested": {
+    "ask": "08/07",
+    "ask_separates": false,
+    "demos": 2,
+    "family": "colour_map",
+    "names_input": true,
+    "query": 5,
+    "status": "untested"
+   }
+  },
+  "decisions": {
+   "half_logic_zero": {
+    "arc": {
+     "legacy": {
+      "queries": 50,
+      "refused": 40,
+      "right": 10,
+      "wrong": 0
+     },
+     "shipped": {
+      "queries": 50,
+      "refused": 40,
+      "right": 10,
+      "wrong": 0
+     }
+    },
+    "changed_rows": 5,
+    "decision": "shipped",
+    "family": "half_logic_zero",
+    "fitted_families": {
+     "legacy": 9,
+     "shipped": 10
+    },
+    "governed": {
+     "asks": 0,
+     "unsolved_queries": 5,
+     "unsolved_right": 5,
+     "untested_queries": 15,
+     "untested_right": 0
+    },
+    "in_vocab": {
+     "legacy": {
+      "queries": 1350,
+      "refused": 167,
+      "right": 1183,
+      "wrong": 0
+     },
+     "shipped": {
+      "queries": 1350,
+      "refused": 162,
+      "right": 1188,
+      "wrong": 0
+     }
+    },
+    "outside": {
+     "legacy": {
+      "queries": 450,
+      "refused": 450,
+      "right": 0,
+      "wrong": 0
+     },
+     "shipped": {
+      "queries": 450,
+      "refused": 450,
+      "right": 0,
+      "wrong": 0
+     }
+    },
+    "why": "adds 5 right answers with 0 wrong, loses none and takes 0 asks (the five unsolved rows); changes no ARC answer and adds no wrong answer; changes no operator, chain step, gate or hold"
+   },
+   "readable_fitted_probe": {
+    "decision": "shipped",
+    "full_ask_in": {
+     "asks": 164,
+     "queries": 1350,
+     "refused": 0,
+     "right": 1350,
+     "wrong": 0
+    },
+    "full_ask_out": {
+     "asks": 91,
+     "queries": 450,
+     "refused": 450,
+     "right": 0,
+     "wrong": 0
+    },
+    "needs_candidate": "half_logic_zero",
+    "on_governed_unsolved": {
+     "asks": 0,
+     "queries": 5,
+     "refused": 0,
+     "right": 5,
+     "wrong": 0
+    },
+    "on_governed_untested": {
+     "asks": 15,
+     "queries": 15,
+     "refused": 0,
+     "right": 15,
+     "wrong": 0
+    },
+    "why": "adds 15 right answers with 0 wrong, loses none; on the 20 governed rows 20 right, 0 wrong, 0 refused in 15 asks; full shipped ask over 1,350 gives 1,350 right, 0 wrong, 0 refused in 164 asks, and outside 0 right, 0 wrong, 450 refused in 91 asks; needs the shipped half_logic_zero family"
+   }
+  },
+  "not_shipped": [],
+  "rule": "ship only if adds at least 1 right answer with 0 wrong, loses no right answer, needs no unshipped candidate, changes no solver-right or ARC-right answer and adds no wrong answer, changes no task family, set count, label, operator, chain step, calibration gate, hold or iron catch test, keeps the stored §18-§27 blocks with explicit legacy controls (FITTED_LEGACY, governed_probes=False), and only grows FITTED by the shipped family",
+  "shipped": [
+   "half_logic_zero",
+   "readable_fitted_probe"
+  ],
+  "shipped_read": {
+   "arc": {
+    "queries": 50,
+    "refused": 40,
+    "right": 10,
+    "wrong": 0
+   },
+   "askable_147": {
+    "asks": 149,
+    "queries": 147,
+    "refused": 0,
+    "right": 147,
+    "wrong": 0
+   },
+   "by_demos": {
+    "2": {
+     "queries": 450,
+     "refused": 109,
+     "right": 341,
+     "wrong": 0
+    },
+    "3": {
+     "queries": 450,
+     "refused": 34,
+     "right": 416,
+     "wrong": 0
+    },
+    "4": {
+     "queries": 450,
+     "refused": 19,
+     "right": 431,
+     "wrong": 0
+    }
+   },
+   "chain": {
+    "bounded": 0,
+    "max_states": 64,
+    "queries": 539,
+    "skipped": 270,
+    "survivors": 180,
+    "tried": 324038
+   },
+   "chain_steps": 11,
+   "eager": {
+    "in": {
+     "queries": 1350,
+     "refused": 12,
+     "right": 1319,
+     "wrong": 19
+    },
+    "out": {
+     "queries": 450,
+     "refused": 359,
+     "right": 0,
+     "wrong": 91
+    }
+   },
+   "first_take": {
+    "in": {
+     "queries": 1350,
+     "refused": 153,
+     "right": 1195,
+     "wrong": 2
+    },
+    "out": {
+     "queries": 450,
+     "refused": 450,
+     "right": 0,
+     "wrong": 0
+    }
+   },
+   "first_take_wrong": 2,
+   "fitted_families": 10,
+   "fitted_legacy": 9,
+   "full_ask_in": {
+    "ask_histogram": {
+     "1": 160,
+     "2": 2
+    },
+    "asks": 164,
+    "queries": 1350,
+    "refused": 0,
+    "right": 1350,
+    "wrong": 0
+   },
+   "full_ask_out": {
+    "ask_histogram": {
+     "1": 91
+    },
+    "asks": 91,
+    "queries": 450,
+    "refused": 450,
+    "right": 0,
+    "wrong": 0
+   },
+   "in_vocab": {
+    "queries": 1350,
+    "refused": 162,
+    "right": 1188,
+    "wrong": 0
+   },
+   "invariant": {
+    "changed": 0,
+    "skipped": 641704
+   },
+   "legacy_505": {
+    "askable_147": {
+     "asks": 149,
+     "queries": 147,
+     "refused": 0,
+     "right": 147,
+     "wrong": 0
+    },
+    "fitted_families": 9,
+    "in_vocab": {
+     "refused": 167,
+     "right": 1183,
+     "wrong": 0
+    },
+    "on_governed_20": {
+     "asks": 0,
+     "refused": 20,
+     "right": 0,
+     "wrong": 0
+    },
+    "outside": {
+     "refused": 450,
+     "right": 0,
+     "wrong": 0
+    }
+   },
+   "no_span_rule": {
+    "in": {
+     "queries": 1350,
+     "refused": 147,
+     "right": 1203,
+     "wrong": 0
+    },
+    "out": {
+     "queries": 450,
+     "refused": 360,
+     "right": 0,
+     "wrong": 90
+    }
+   },
+   "old_blocks_unchanged": true,
+   "operators": 35,
+   "outside": {
+    "queries": 450,
+    "refused": 450,
+    "right": 0,
+    "wrong": 0
+   },
+   "report_marks": {
+    "met": 11,
+    "missed": [
+     "L"
+    ],
+    "taken": 12
+   },
+   "span_rule": {
+    "cost": 15,
+    "prevented": 90
+   },
+   "statuses": {
+    "ambiguous": 124,
+    "answered": 1188,
+    "unread": 24,
+    "unsolved": 359,
+    "untested": 105
+   },
+   "two_ask": [
+    {
+     "asks": 2,
+     "demos": 2,
+     "family": "count_bar",
+     "grade": "right",
+     "query": 8,
+     "seed": 2008
+    },
+    {
+     "asks": 2,
+     "demos": 2,
+     "family": "count_bar",
+     "grade": "right",
+     "query": 27,
+     "seed": 2027
+    }
+   ]
+  },
+  "taken": "2026-12-24"
+ },
  "in_vocab": [
   "flip_h",
   "gravity_down",
@@ -7281,14 +7668,14 @@
   },
   "taken": "2026-12-24"
  },
- "source_digest": "2b024af8f36ca21dbe8a8c9d38cdf2abd809e44e02aae33b57ddab9579335767",
+ "source_digest": "6725041bbfea9e25f626f203d3d5400b2a1a0c54b5232ee55cfdea22a88ae4b8",
  "synthetic": {
   "by_demos": {
    "2": {
     "in": {
      "queries": 450,
-     "refused": 111,
-     "right": 339,
+     "refused": 109,
+     "right": 341,
      "wrong": 0
     },
     "out": {
@@ -7301,8 +7688,8 @@
    "3": {
     "in": {
      "queries": 450,
-     "refused": 36,
-     "right": 414,
+     "refused": 34,
+     "right": 416,
      "wrong": 0
     },
     "out": {
@@ -7315,8 +7702,8 @@
    "4": {
     "in": {
      "queries": 450,
-     "refused": 20,
-     "right": 430,
+     "refused": 19,
+     "right": 431,
      "wrong": 0
     },
     "out": {
@@ -7330,8 +7717,8 @@
   "chain": {
    "bounded": 0,
    "max_states": 64,
-   "queries": 544,
-   "skipped": 275,
+   "queries": 539,
+   "skipped": 270,
    "survivors": 180,
    "tried": 324038
   },
@@ -7651,26 +8038,26 @@
    "half_logic": {
     "eager": {
      "queries": 90,
-     "refused": 6,
-     "right": 84,
+     "refused": 1,
+     "right": 89,
      "wrong": 0
     },
     "first_take": {
      "queries": 90,
-     "refused": 7,
-     "right": 83,
+     "refused": 2,
+     "right": 88,
      "wrong": 0
     },
     "no_span_rule": {
      "queries": 90,
-     "refused": 6,
-     "right": 84,
+     "refused": 1,
+     "right": 89,
      "wrong": 0
     },
     "shipped": {
      "queries": 90,
-     "refused": 7,
-     "right": 83,
+     "refused": 2,
+     "right": 88,
      "wrong": 0
     }
    },
@@ -7864,7 +8251,7 @@
   "invariant": {
    "changed": [],
    "queries": 1800,
-   "skipped": 641709
+   "skipped": 641704
   },
   "span_rule": {
    "cost": 15,
@@ -7963,17 +8350,17 @@
   },
   "statuses": {
    "ambiguous": 124,
-   "answered": 1183,
+   "answered": 1188,
    "unread": 24,
-   "unsolved": 364,
+   "unsolved": 359,
    "untested": 105
   },
   "totals": {
    "eager": {
     "in": {
      "queries": 1350,
-     "refused": 17,
-     "right": 1314,
+     "refused": 12,
+     "right": 1319,
      "wrong": 19
     },
     "out": {
@@ -7986,8 +8373,8 @@
    "first_take": {
     "in": {
      "queries": 1350,
-     "refused": 158,
-     "right": 1190,
+     "refused": 153,
+     "right": 1195,
      "wrong": 2
     },
     "out": {
@@ -8000,8 +8387,8 @@
    "no_span_rule": {
     "in": {
      "queries": 1350,
-     "refused": 152,
-     "right": 1198,
+     "refused": 147,
+     "right": 1203,
      "wrong": 0
     },
     "out": {
@@ -8014,8 +8401,8 @@
    "shipped": {
     "in": {
      "queries": 1350,
-     "refused": 167,
-     "right": 1183,
+     "refused": 162,
+     "right": 1188,
      "wrong": 0
     },
     "out": {

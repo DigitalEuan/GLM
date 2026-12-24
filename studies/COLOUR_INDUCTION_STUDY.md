@@ -20,6 +20,8 @@
 
 *Last altered 24 December 2026 (Phase 503 measured: §26 records the measured figures, marks H1–H5 and E1 all 6 met; the declared shipping rule ships the count-probe ordering of §25 as the default of `ask_choice`, `ask_text` and `ask_loop` (`count_probes=True`; `count_probes=False` keeps Phase 484 legacy) and keeps the other six measured candidates out (`local_rule_3x3`, `local_rule_ask`, `local_rule_small`, `frame_ask`, `invariant_refute`, `ask_coverage`). Shipped ask over the 147 askable in-vocabulary queries: 147 right, 0 wrong, 0 refused, 149 asks against legacy 137 right, 0 wrong, 10 refused, 151 asks; coverage 1,330 right, 0 wrong, 20 refused of 1,350; the 1,080-query subset 122 right in 122 asks against legacy 123 asks; fixed tasks `mirror_h` 2024 `120/000` and `recolour_by_size` 2023 `990/000/009` right in 1 ask; cost bound 26/78; `shipping_decision` stored; §18–§25 blocks unchanged with legacy controls; report fresh (`source_digest 9b4af7a1…1fea`), 11 of 12 report marks (only L missed); live conversation 147 right, 0 wrong, 0 refused, 149 replies, total 1,330 right, 20 refused; live evaluation helpers/tests moved, stored `_derived` reports unchanged; focused tests 107, 32 in `test_colour_induction.py`; `FITTED` 9, operators 35, chain steps 11; iron catch test and holds unchanged).*
 
+*Last altered 24 December 2026 (Phase 505 measured: §28.1 records the measured figures, marks H1–H5 and E1 all 6 met; both §27 candidates ship — `half_logic_zero` joins `FITTED` as its 10th family (`FITTED_LEGACY` 9 exported) and the readable fitted probe becomes the `untested` path of `ask_choice`, `ask_text` and `ask_loop` (`governed_probes=True` default; `governed_probes=False` keeps Phase 503); the shipped solver reads 1,188 right, 0 wrong, 162 refused of 1,350 in vocabulary, outside 0/0/450, ARC 10/0/40 seen; the full shipped ask over 1,350 reads 1,350 right, 0 wrong, 0 refused in 164 asks and outside 0/0/450 in 91 asks; §18–§27 blocks stay unchanged with legacy controls; the report is fresh at digest 6725041b…e4b8, 11 of 12 marks with only L missed).*
+
 *Last altered 24 December 2026 (Phase 504 measured: §27.1 records the measured figures, marks H1–H5 and E1 all 6 met; the 20 governed in-vocabulary refusals left after Phase 503 are 15 `untested` (`colour_map` 2/5, 2/7, 2/20, 2/21; `recolour_by_size` 2/1, 2/5, 2/8, 2/10, 2/12, 2/15, 2/18, 2/19, 2/22, 2/24; `half_logic` 2/25) and 5 `unsolved` (`half_logic` 2/7, 2/10, 3/7, 3/22, 4/29); the candidate family `CANDIDATE_HALF` (`half_logic_zero`) answers the 5 `unsolved` right in 0 asks (5 right, 0 wrong, 15 refused on the 20; in vocabulary 1,188 right, 0 wrong, 162 refused; outside 0/0/450; ARC 10/0/40), the readable fitted probe (`governed_probe_pool`, `governed_ask_choice`, `governed_ask_loop`) with shipped `FITTED` answers the 15 `untested` right in 15 asks (15 right, 0 wrong, 5 refused; in vocabulary 1,198 right, 0 wrong, 152 refused; outside 0/0/450 with 90 asks), and together they answer all 20 right, 0 wrong, 0 refused in 15 asks (5 in 0 asks, 15 in 1 ask; in vocabulary 1,203 right, 0 wrong, 147 refused; outside 0/0/450 with 90 asks; first probe `08/07 -> 94/98`, `half_logic` 2/25 `0005202/0405202/0005222 -> 000/010/000`); nothing is shipped and the shipped tallies stay as Phase 503; stored `governed_refusals` block added; report fresh at `source_digest 2b024af8…5767`, 11 of 12 marks (only L missed), §18–§26 blocks unchanged; focused tests 108, 33 in `test_colour_induction.py`; `FITTED` 9, operators 35, chain steps 11; holds, calibration gates and iron catch test unchanged).*
 
 *Pre-registration 24 December 2026 (Phase 505: §28 fixes a shipping decision rule for the two measured candidates of §27 — the zero-off half family `half_logic_zero` (`CANDIDATE_HALF`) and the readable fitted probe (`governed_probe_pool`, `governed_ask_choice`, `governed_ask_loop`) — declares that both ship when they pass: `FITTED` grows from 9 to 10 families with `half_logic_zero`, `FITTED_LEGACY` keeps the nine-family control, and `ask_choice`, `ask_text` and `ask_loop` take `governed_probes=True` default with a `governed_probes=False` legacy control so the stored §18–§27 blocks stay unchanged; records the decision in a `governed_shipping` block; and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
@@ -3806,6 +3808,109 @@ and called by `compute()`; the stored report records it under
 | **H4** | the stored lower blocks, legacy controls, stored `_derived` reports and live helper pins stay true | all stored blocks §18–§27 (`local_rule_candidate`, `local_rule_ask`, `local_rule_ask_needs`, `local_rule_small`, `frame_ask`, `invariant_refute`, `ask_coverage`, `count_bar_ask`, `shipping_decision`, `governed_refusals`) are numerically identical to Phase 504 (their fitted lists and controls use `FITTED_LEGACY` 9, `governed_probes=False` and their existing `count_probes=False`); `shipping_decision.controls.fitted_families` 9 and `governed_refusals.fitted` 9 stay; the stored `_derived` reports stay as the records of Phases 482–487 and their tests still pass; `colour_conversation.EXPECTED_PHASE_481` rests to the new shipped in 1,188/0/162 and out 0/0/450 with 11 of 12 marks and only L missed; the earlier six candidates of §18–§25 stay out as §26 decided; ARC 10 right, 0 wrong, 40 refused |
 | **H5** | the stored report, tests and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh, with a `governed_shipping` block, the new top `synthetic` figures and all §18–§27 blocks unchanged; `test_colour_induction.py` gains one test (34 tests) and focused tests pass **109** (77 across six colour, ARC and wiring files and 32 across the three ask files); `test_colour_route.py` and `test_colour_conversation_full.py` live pins move to the shipped machine; vocabulary counts, tests and docs carry dated notes |
 | **E1** | the hold-still checks | 0 float sites and 0 certain float divisions in the changed code modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim; no held-out claim (the 50 stored ARC tasks are seen) |
+
+### 28.1 Measured (24 December 2026)
+
+*Measured 24 December 2026, after the pre-registration commit `1be55550`
+and the code edit. Marks H1–H5 and E1 are all 6 met; the stored report
+holds 11 of 12 report marks (only L missed, as before because the owner Lean
+build is absent).*
+
+**The decision: both candidates ship.** `governed_shipping()` is exported in
+`__all__` and called by `compute()`; the stored block records `taken`
+`"2026-12-24"`, `candidates` 2, `shipped` `["half_logic_zero",
+"readable_fitted_probe"]`, `not_shipped` `[]`, `decisions`, `shipped_read`
+and `controls`. The answer to the owner's question is yes: the family answers
+the five `unsolved` rows in 0 asks, the probe answers the fifteen `untested`
+rows in 15 asks, and together with the shipped count-probe ask they close the
+whole in-vocabulary set.
+
+**Candidate `half_logic_zero` (shipped, 10th `FITTED` family).**
+`CANDIDATE_HALF` joins `FITTED` (10 families) and `FITTED_LEGACY` keeps the
+9 pre-Phase-505 families; `operators()` stays 35 and `chain_steps()` 11. On
+the 20 governed rows it gives **5 right, 0 wrong, 15 refused, 0 asks**: the
+five `unsolved` rows (`half_logic` 2/7, 2/10, 3/7, 3/22, 4/29) become
+`answered` right in 0 asks tested `half_logic_zero`, and the fifteen
+`untested` rows stay refused. In vocabulary with the shipped 10 families:
+**1,188 right, 0 wrong, 162 refused of 1,350** (5 changed rows, the five
+`unsolved`; by demonstrations 2: 341 right, 3: 416, 4: 431); statuses over
+the 1,800 synthetic queries: answered 1,188, ambiguous 124, unread 24,
+untested 105, unsolved 359; outside **0 right, 0 wrong, 450 refused of 450**;
+the 50 seen stored ARC tasks (no held-out claim): **10 right, 0 wrong, 40
+refused**. Unchanged controls: span rule prevented 90 at a cost of 15;
+invariant skipped 641,704 with 0 changed; first-take wrong 2; chain 539
+queries, 324,038 tried, 0 bounded, 270 skipped, 64 max states, 180
+survivors; no-span-rule 1,203 right / 0 wrong / 147 refused inside and 0
+right / 90 wrong / 360 refused outside; first-take 1,195 right / 2 wrong /
+153 refused inside and 0/0/450 outside; eager 1,319 right / 19 wrong / 12
+refused inside and 0 right / 91 wrong / 359 refused outside.
+
+**Candidate `readable_fitted_probe` (shipped, `untested` path).**
+`ask_choice`, `ask_text` and `ask_loop` take `governed_probes=True` default
+and `fitted=None`; on an `untested` reading they use the §27 governed probe
+with the wrapped choice
+`{input, survivors, reads, separates: False, splits: 0, hits: 0, decides:
+False, governed: True}` and the sentence starting `to read it, give the
+output for X -- the fitting hypotheses are untested by their demonstrations
+and agree there, so the reply tests the fit`. `governed_probes=False` with
+`fitted=FITTED_LEGACY` reproduces Phase 503: 147 askable right in 149 asks,
+the 20 governed 0 right, 0 wrong, 20 refused, 0 asks, the full 1,350 1,330
+right, 0 wrong, 20 refused, 149 asks. With the shipped defaults: on the 20
+governed rows **20 right, 0 wrong, 0 refused, 15 asks** (5 in 0 asks, 15 in
+1 ask each); over the 147 askable rows 147 right, 0 wrong, 0 refused, 149
+asks; over the full 1,350 **1,350 right, 0 wrong, 0 refused, 164 asks**
+(histogram `{"1": 160, "2": 2}`; the two two-ask rows are `count_bar` 2/8
+seed 2008 and 2/27 seed 2027); over the 450 outside queries **0 right, 0
+wrong, 450 refused, 91 asks** (histogram `{"1": 91}`, the 90
+`recolour_by_exact_size` untested rows and one `translate_right` row).
+Fixed controls: `colour_map` 2/5 is `untested`, its governed choice is
+`08/07` (`survivors` 1, `reads` 1), reply `94/98`, answered right in 1 ask;
+`half_logic` 2/7 is `answered` right in 0 asks with `tested`
+`half_logic_zero`; `half_logic` 2/25 has both survivors `half_logic_lr` and
+`half_logic_zero`, is `untested`, and its governed choice is
+`0005202/0405202/0005222` (`survivors` 2, `reads` 2), reply `000/010/000`,
+answered right in 1 ask; `max_asks=0` on `colour_map` 2/5 stays `untested`
+with 0 asks and `no_input` false; a no-output oracle ends `unsolved` in 1
+ask with reply `None` and 2 demonstrations. `induce_colour_text` on
+`colour_map` 2/5 adds the ask sentence and `fig["ask"]` with
+`ask_separates` false and the input named; `question_record` accepts
+`untested` and reads `{kind: colour_grid, separates: False, input: 08/07,
+mode: read}`. The 50 seen stored ARC tasks stay **10 right, 0 wrong, 40
+refused** with 0 probes.
+
+**Legacy controls, stored blocks and live helpers.** All stored blocks from
+§18 to §27 (`local_rule_candidate`, `local_rule_ask`, `local_rule_ask_needs`,
+`local_rule_small`, `frame_ask`, `invariant_refute`, `ask_coverage`,
+`count_bar_ask`, `shipping_decision`, `governed_refusals`) keep their legacy
+controls (`FITTED_LEGACY`, `governed_probes=False` and the existing
+`count_probes=False`) and are numerically identical to Phase 504;
+`shipping_decision.controls.fitted_families` stays 9 and
+`governed_refusals.fitted` stays 9 with `shipped` false. The stored
+`_derived` reports of Phases 482–487 stay unchanged as the records. Live
+helpers and tests move to the shipped machine: live conversation over 1,350
+queries reads 1,350 right, 0 wrong, 0 refused in 164 replies (162 questions on
+162 tasks: 137 settle, 27 read; 160 one-reply, 2 two-reply; 164 bindings and
+rewrites clean); live `EXPECTED_PHASE_481` and Phase 481 pins rest to in
+1,188 right, 0 wrong, 162 refused, out 0/0/450, 11 of 12 marks with only L
+missed; live `_ask_loop` reads 162 right, 0 wrong, 164 asks. The stored
+report `reasoning/_data/colour_induction_study.json` is retaken by its own
+writer and fresh with digest `6725041b…e4b8` (source digest `6725041bbfea9e25f626f203d3d5400b2a1a0c54b5232ee55cfdea22a88ae4b8`);
+`test_colour_induction.py` holds 34 tests (one added for §28) and focused
+tests pass **109** (77 across six colour, ARC and wiring files and 32 across
+the three ask files). The float checks on the changed modules are zero;
+`source_material/` bytes, labels, calibration gates G1–G3, holds and the
+iron catch test (`55.84` against `55.845`, D-021) are unchanged; no held
+check was run and no Lean or held-out claim is made (the 50 stored tasks are
+seen).
+
+| mark | outcome | evidence |
+|---|---|---|
+| **H1** | met | `half_logic_zero` shipped as the 10th `FITTED` family, `FITTED_LEGACY` 9 exported; governed 5 right, 0 wrong, 15 refused, 0 asks (all 5 `unsolved` right in 0 asks); vocabulary 1,188 right, 0 wrong, 162 refused; outside 0/0/450; ARC 10/0/40; `operators()` 35, `chain_steps()` 11 |
+| **H2** | met | probe shipped as the `untested` path of `ask_choice`, `ask_text` and `ask_loop` (`governed_probes=True` default, `fitted=None`); wrapped choice shape and read sentence; governed 20 right, 0 wrong, 0 refused, 15 asks (5 in 0 asks, 15 in 1 ask); full 1,350 right, 0 wrong, 0 refused, 164 asks; outside 0/0/450 in 91 asks; ARC 10/0/40 with 0 probes; `governed_probes=False` with `FITTED_LEGACY` keeps 147 askable in 149 asks and 20 governed 0 asks |
+| **H3** | met | tool/solver interface: `colour_map` 2/5 `untested` governed choice `08/07` (`survivors` 1, `reads` 1), reply `94/98` right in 1 ask; `half_logic` 2/25 choice `0005202/0405202/0005222` (`survivors` 2, `reads` 2), reply `000/010/000` right in 1 ask; `half_logic` 2/7 right in 0 asks; `max_asks=0` and no-output controls hold; `tool induce` adds the sentence and `fig["ask"]` with `ask_separates` false; `question_record` accepts `untested` |
+| **H4** | met | all §18–§27 stored blocks numerically identical to Phase 504 with `FITTED_LEGACY` 9, `governed_probes=False`, existing `count_probes=False`; `shipping_decision.controls.fitted_families` 9 and `governed_refusals.fitted` 9 with `shipped` false; stored `_derived` reports unchanged as records; live helpers and pins rest to the shipped machine (live conversation 1,350 right, 0 wrong, 0 refused, 164 replies; live `_ask_loop` 162/0/164); earlier six candidates stay out |
+| **H5** | met | stored report retaken fresh at digest `6725041b…e4b8` with `governed_shipping`, new top `synthetic` figures and old blocks unchanged; 11 of 12 report marks with only L missed; `test_colour_induction.py` 34 tests and focused tests 109; route and conversation live pins moved; docs and tests dated |
+| **E1** | met | 0 float sites and 0 certain float divisions in changed code modules; `source_material/` bytes unchanged; no label edited; iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim; no held-out claim |
 
 ## In one paragraph
 

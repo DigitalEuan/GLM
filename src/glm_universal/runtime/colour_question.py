@@ -4,6 +4,12 @@ open on a conversation turn, and the grid reply read back as a demonstration
 
 Created 23 December 2026 (Phase 485).
 
+*Last altered 24 December 2026 (Phase 505: ``question_record`` also accepts
+``untested`` beside ``ambiguous`` and ``unread``, so the shipped readable
+fitted probe of ``COLOUR_INDUCTION_STUDY.md`` §28 holds a question open on an
+``untested`` turn with ``separates`` false and the ``to read it, ...``
+sentence).*
+
 A ``tool induce`` turn whose colour solver refuses with status ``ambiguous``
 or ``unread`` already names a further input ``X`` in words (*to settle it,
 give the output for X ...* or *to read it, give the output for X ...*).  This
@@ -61,7 +67,7 @@ def question_record(pairs, query) -> Optional[Dict[str, object]]:
     from ..reasoning import colour_induction as ci
     reading = ci.read_task(pairs, query)
     verdict = ci.verdict(reading)
-    if verdict["status"] not in ("ambiguous", "unread"):
+    if verdict["status"] not in ("ambiguous", "unread", "untested"):
         return None
     sentence, choice = ci.ask_text(pairs, query, reading)
     if choice is None:

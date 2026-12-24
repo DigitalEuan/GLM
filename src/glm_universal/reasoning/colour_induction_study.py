@@ -5,6 +5,8 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 24 December 2026 (Phase 505: ``governed_shipping`` applies the declared rule of ``COLOUR_INDUCTION_STUDY.md`` §28 to the two candidates of §27 and records that both ship — ``FITTED`` grows to 10 families with ``half_logic_zero`` and ``ask_choice``/``ask_text``/``ask_loop`` gain the ``governed_probes=True`` readable fitted probe path; the historical blocks of §18–§27 pass ``FITTED_LEGACY`` and ``governed_probes=False`` so their stored figures and all old blocks stay unchanged).*
+
 *Last altered 24 December 2026 (Phase 504: ``governed_refusals`` measures the 20 governed in-vocabulary refusals of ``COLOUR_INDUCTION_STUDY.md`` §27 — 15 ``untested`` and 5 ``unsolved`` — under the candidate family ``CANDIDATE_HALF`` (``half_logic_zero``) and the readable fitted probe loop, alone and together; measured and not shipped, so the shipped tallies and the §18–§26 blocks are unchanged).*
 
 *Last altered 24 December 2026 (Phase 503: ``shipping_decision`` applies the declared shipping rule of ``COLOUR_INDUCTION_STUDY.md`` §26 to the seven measured candidates of §18–§25 and records the decision in the stored report; the count-probe ordering of §25 ships as the default of ``ask_choice``, ``ask_text`` and ``ask_loop``, the other six stay out, and the historical blocks call ``count_probes=False`` so their figures stay as Phase 502 recorded them).*
@@ -128,7 +130,7 @@ __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
            "local_rule_candidate", "local_rule_ask", "local_rule_ask_needs",
            "local_rule_small", "frame_ask", "invariant_refute",
            "ask_coverage", "count_bar_ask", "shipping_decision",
-           "governed_refusals", "binary",
+           "governed_refusals", "governed_shipping", "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -635,7 +637,7 @@ def local_rule_candidate() -> Dict[str, object]:
     (Phase 495, ``COLOUR_INDUCTION_STUDY.md`` §18).  The candidate is not in
     the shipped ``FITTED``."""
     fam = ci.CANDIDATE_FITTED
-    fams = ci.FITTED + (fam,)
+    fams = ci.FITTED_LEGACY + (fam,)
     names = ci.arc_names()
     fits: List[str] = []
     details: Dict[str, Dict[str, object]] = {}
@@ -701,7 +703,7 @@ def local_rule_ask() -> Dict[str, object]:
     ``COLOUR_INDUCTION_STUDY.md`` §19).  The candidate is not in the
     shipped ``FITTED`` and the shipped ask loop is unchanged."""
     fam = ci.CANDIDATE_FITTED
-    fams = ci.FITTED + (fam,)
+    fams = ci.FITTED_LEGACY + (fam,)
     max_asks = 3
     queries = unread = right = wrong = refused = asks = no_input = 0
     by_demos: Dict[str, Dict[str, int]] = {
@@ -788,7 +790,7 @@ def _separating_asks(demos, query, rule, max_asks: int) -> Dict[str, object]:
     combined survivors, up to ``max_asks`` times, and read afresh after each
     grid reply (Phase 497).  The outcome information uses the fitted list
     ``FITTED + (CANDIDATE_FITTED,)`` so the candidate is a survivor too."""
-    fams = ci.FITTED + (ci.CANDIDATE_FITTED,)
+    fams = ci.FITTED_LEGACY + (ci.CANDIDATE_FITTED,)
     demos = list(demos)
     asks: List[Dict[str, object]] = []
     for _ in range(max_asks):
@@ -833,7 +835,7 @@ def local_rule_ask_needs() -> Dict[str, object]:
     survivors (need ``separating_after_local``).  No solver, pool or family
     changes; the candidate is not in the shipped ``FITTED``."""
     fam = ci.CANDIDATE_FITTED
-    fams = ci.FITTED + (fam,)
+    fams = ci.FITTED_LEGACY + (fam,)
     max_local, max_shipped, max_sep = 12, 3, 8
     records: List[Dict[str, object]] = []
     for fam_name in IN_VOCAB + OUT_VOCAB:
@@ -871,7 +873,9 @@ def local_rule_ask_needs() -> Dict[str, object]:
                     demos = _demos_after_asks(pairs, local["asks"])
                     shipped = ci.ask_loop(demos, qx, rule,
                                           max_asks=max_shipped,
-                                          count_probes=False)
+                                          count_probes=False,
+                                          governed_probes=False,
+                                          fitted=ci.FITTED_LEGACY)
                     shipped_asks = len(shipped["asks"])
                     final_status = shipped["status"]
                     final_answer = shipped.get("answer")
@@ -921,7 +925,7 @@ def local_rule_small() -> Dict[str, object]:
     its own fits and grades on the synthetic queries, and the synthetic
     reading with it added to the fitted list."""
     fam = ci.CANDIDATE_SMALL
-    fams = ci.FITTED + (fam,)
+    fams = ci.FITTED_LEGACY + (fam,)
     names = ci.arc_names()
     fits: List[str] = []
     right: List[str] = []
@@ -1008,7 +1012,7 @@ def frame_ask() -> Dict[str, object]:
     asks (``frame_after_local``).  No solver, pool or family changes; the
     candidate is not in the shipped ``FITTED``."""
     fam = ci.CANDIDATE_FITTED
-    fams = ci.FITTED + (fam,)
+    fams = ci.FITTED_LEGACY + (fam,)
     max_local, max_shipped, max_frame = 12, 3, 3
     records: List[Dict[str, object]] = []
     for fam_name in IN_VOCAB + OUT_VOCAB:
@@ -1054,7 +1058,9 @@ def frame_ask() -> Dict[str, object]:
                     demos = _demos_after_asks(pairs, local["asks"])
                     shipped = ci.ask_loop(demos, qx, rule,
                                           max_asks=max_shipped,
-                                          count_probes=False)
+                                          count_probes=False,
+                                          governed_probes=False,
+                                          fitted=ci.FITTED_LEGACY)
                     shipped_asks = len(shipped["asks"])
                     final_status = shipped["status"]
                     final_answer = shipped.get("answer")
@@ -1120,9 +1126,9 @@ def invariant_refute() -> Dict[str, object]:
         return counts
 
     sets = (
-        ("shipped", ci.FITTED),
-        ("local_rule_3x3", ci.FITTED + (ci.CANDIDATE_FITTED,)),
-        ("local_rule_small", ci.FITTED + (ci.CANDIDATE_SMALL,)),
+        ("shipped", ci.FITTED_LEGACY),
+        ("local_rule_3x3", ci.FITTED_LEGACY + (ci.CANDIDATE_FITTED,)),
+        ("local_rule_small", ci.FITTED_LEGACY + (ci.CANDIDATE_SMALL,)),
     )
     accidental: Dict[str, int] = {"shape": 0, "counts": 0,
                                    "new_colour": 0}
@@ -1348,7 +1354,8 @@ def ask_coverage() -> Dict[str, object]:
             for qn in range(QUERIES):
                 seed = qn + 1000 * d
                 pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
-                vb = ci.verdict(ci.read_task(pairs, qx))
+                vb = ci.verdict(ci.read_task(pairs, qx,
+                                             fitted=ci.FITTED_LEGACY))
                 st_name = str(vb["status"])
                 baseline[st_name] = baseline.get(st_name, 0) + 1
                 if st_name == "answered":
@@ -1374,7 +1381,9 @@ def ask_coverage() -> Dict[str, object]:
         shipped_asks = frame_asks = 0
         if need is None:
             shipped = ci.ask_loop(demos, qx, rule, max_asks=max_shipped,
-                                  count_probes=False)
+                                  count_probes=False,
+                                  governed_probes=False,
+                                  fitted=ci.FITTED_LEGACY)
             shipped_asks = len(shipped["asks"])
             demos = _demos_after_asks(demos, shipped["asks"])
             final = shipped
@@ -1406,7 +1415,9 @@ def ask_coverage() -> Dict[str, object]:
                                              max_asks=max_a)
             elif label == "shipped":
                 res = ci.ask_loop(pairs, qx, rule, max_asks=max_a,
-                                  count_probes=False)
+                                  count_probes=False,
+                                  governed_probes=False,
+                                  fitted=ci.FITTED_LEGACY)
             else:
                 res = ci.frame_ask_loop(pairs, qx, rule, max_asks=max_a)
             s_asks += len(res["asks"])
@@ -1500,7 +1511,8 @@ def count_bar_ask() -> Dict[str, object]:
             for qn in range(QUERIES):
                 seed = qn + 1000 * d
                 pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
-                vb = ci.verdict(ci.read_task(pairs, qx))
+                vb = ci.verdict(ci.read_task(pairs, qx,
+                                             fitted=ci.FITTED_LEGACY))
                 st_name = str(vb["status"])
                 baseline[st_name] = baseline.get(st_name, 0) + 1
                 if st_name == "answered":
@@ -1527,7 +1539,8 @@ def count_bar_ask() -> Dict[str, object]:
     refused_rows: List[Dict[str, object]] = []
     for (fam_name, d, qn, seed, pairs, qx, qy, rule) in askable:
         old = ci.ask_loop(pairs, qx, rule, max_asks=max_asks,
-                          count_probes=False)
+                          count_probes=False, governed_probes=False,
+                          fitted=ci.FITTED_LEGACY)
         old_k = len(old["asks"])
         old_asks += old_k
         old_hist[str(old_k)] = old_hist.get(str(old_k), 0) + 1
@@ -1558,9 +1571,10 @@ def count_bar_ask() -> Dict[str, object]:
                             "seed": seed, "asks": new_k, "grade": ng})
         if og != "refused":
             continue
-        r0 = ci.read_task(pairs, qx)
+        r0 = ci.read_task(pairs, qx, fitted=ci.FITTED_LEGACY)
         bg = int(r0["background"])
-        c0 = ci.ask_choice(pairs, qx, r0, count_probes=False)
+        c0 = ci.ask_choice(pairs, qx, r0, count_probes=False,
+                           governed_probes=False, fitted=ci.FITTED_LEGACY)
         first_x = c0["input"]
         y0 = rule(first_x)
         info = ci._outcome_info(r0, pairs, bg)
@@ -1575,7 +1589,8 @@ def count_bar_ask() -> Dict[str, object]:
             r_after = dict(r0, survivors=[
                 s for s in r0["survivors"] if out(s, first_x) is None])
         else:
-            r_after = ci.read_task(pairs + [(first_x, y0)], qx)
+            r_after = ci.read_task(pairs + [(first_x, y0)], qx,
+                                   fitted=ci.FITTED_LEGACY)
         v_after = ci.verdict(r_after)
         refused_rows.append({
             "family": fam_name, "demos": d, "query": qn, "seed": seed,
@@ -1668,7 +1683,8 @@ def shipping_decision(report: Optional[Dict[str, object]] = None
                 for qn in range(QUERIES):
                     seed = qn + 1000 * d
                     pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
-                    reading0 = ci.read_task(pairs, qx)
+                    reading0 = ci.read_task(pairs, qx,
+                                            fitted=ci.FITTED_LEGACY)
                     st = str(ci.verdict(reading0)["status"])
                     if st not in ("ambiguous", "unread"):
                         continue
@@ -1685,9 +1701,13 @@ def shipping_decision(report: Optional[Dict[str, object]] = None
                     queries += 1
                     if legacy:
                         res = ci.ask_loop(pairs, qx, rule, max_asks=3,
-                                          count_probes=False)
+                                          count_probes=False,
+                                          governed_probes=False,
+                                          fitted=ci.FITTED_LEGACY)
                     else:
-                        res = ci.ask_loop(pairs, qx, rule, max_asks=3)
+                        res = ci.ask_loop(pairs, qx, rule, max_asks=3,
+                                          governed_probes=False,
+                                          fitted=ci.FITTED_LEGACY)
                     k = len(res["asks"])
                     asks += k
                     hist[str(k)] = hist.get(str(k), 0) + 1
@@ -1722,12 +1742,18 @@ def shipping_decision(report: Optional[Dict[str, object]] = None
                               ("recolour_by_size", 2023, 2),
                               ("recolour_by_size", 2000, 2)):
         pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
-        new_choice = ci.ask_choice(pairs, qx)
-        leg_choice = ci.ask_choice(pairs, qx, count_probes=False)
+        new_choice = ci.ask_choice(pairs, qx, governed_probes=False,
+                                   fitted=ci.FITTED_LEGACY)
+        leg_choice = ci.ask_choice(pairs, qx, count_probes=False,
+                                   governed_probes=False,
+                                   fitted=ci.FITTED_LEGACY)
         cnt_choice = ci.count_ask_choice(pairs, qx)
-        new_loop = ci.ask_loop(pairs, qx, rule, max_asks=3)
+        new_loop = ci.ask_loop(pairs, qx, rule, max_asks=3,
+                               governed_probes=False,
+                               fitted=ci.FITTED_LEGACY)
         leg_loop = ci.ask_loop(pairs, qx, rule, max_asks=3,
-                               count_probes=False)
+                               count_probes=False, governed_probes=False,
+                               fitted=ci.FITTED_LEGACY)
         fixed.append({
             "family": fam_name, "seed": seed, "demos": d,
             "query": seed - 1000 * d,
@@ -1751,16 +1777,24 @@ def shipping_decision(report: Optional[Dict[str, object]] = None
         })
 
     cb_pairs, (cb_qx, cb_qy), cb_rule = task_with_rule("count_bar", 2001, 2)
-    default_choice = ci.ask_choice(cb_pairs, cb_qx)
-    legacy_choice = ci.ask_choice(cb_pairs, cb_qx, count_probes=False)
-    loop_one = ci.ask_loop(cb_pairs, cb_qx, cb_rule, max_asks=3)
-    loop_zero = ci.ask_loop(cb_pairs, cb_qx, cb_rule, max_asks=0)
-    loop_none = ci.ask_loop(cb_pairs, cb_qx, lambda g: None, max_asks=3)
+    default_choice = ci.ask_choice(cb_pairs, cb_qx, governed_probes=False,
+                                   fitted=ci.FITTED_LEGACY)
+    legacy_choice = ci.ask_choice(cb_pairs, cb_qx, count_probes=False,
+                                  governed_probes=False,
+                                  fitted=ci.FITTED_LEGACY)
+    loop_one = ci.ask_loop(cb_pairs, cb_qx, cb_rule, max_asks=3,
+                           governed_probes=False, fitted=ci.FITTED_LEGACY)
+    loop_zero = ci.ask_loop(cb_pairs, cb_qx, cb_rule, max_asks=0,
+                            governed_probes=False, fitted=ci.FITTED_LEGACY)
+    loop_none = ci.ask_loop(cb_pairs, cb_qx, lambda g: None, max_asks=3,
+                            governed_probes=False, fitted=ci.FITTED_LEGACY)
     rb_pairs, (rb_qx, _rb_qy), _rb_rule = task_with_rule(
         "recolour_by_size", 2023, 2)
-    fb_new = ci.ask_choice(rb_pairs, rb_qx, fallback=False)
+    fb_new = ci.ask_choice(rb_pairs, rb_qx, fallback=False,
+                           governed_probes=False, fitted=ci.FITTED_LEGACY)
     fb_leg = ci.ask_choice(rb_pairs, rb_qx, fallback=False,
-                           count_probes=False)
+                           count_probes=False, governed_probes=False,
+                           fitted=ci.FITTED_LEGACY)
     controls: Dict[str, object] = {
         "default_choice_count_bar_2_1": (
             None if default_choice is None
@@ -1996,11 +2030,11 @@ def shipping_decision(report: Optional[Dict[str, object]] = None
         "decisions": decisions,
         "shipped_ask": shipped_ask,
         "controls": {
-            "fitted_families": len(ci.FITTED),
+            "fitted_families": len(ci.FITTED_LEGACY),
             "operators": len(ci.operators()),
             "chain_steps": len(ci.chain_steps()),
-            "candidate_fitted_out": ci.CANDIDATE_FITTED not in ci.FITTED,
-            "candidate_small_out": ci.CANDIDATE_SMALL not in ci.FITTED,
+            "candidate_fitted_out": ci.CANDIDATE_FITTED not in ci.FITTED_LEGACY,
+            "candidate_small_out": ci.CANDIDATE_SMALL not in ci.FITTED_LEGACY,
             "arc": {"right": len(arc_right), "wrong": len(arc_wrong),
                     "refused": arc_refused},
             "marks": mark_info,
@@ -2014,7 +2048,7 @@ def governed_refusals() -> Dict[str, object]:
     (``half_logic_zero``) and the readable fitted probe loop, alone and
     together.  Nothing is shipped; the shipped tallies and stored blocks
     stay as Phase 503."""
-    fitted_half = ci.FITTED + (ci.CANDIDATE_HALF,)
+    fitted_half = ci.FITTED_LEGACY + (ci.CANDIDATE_HALF,)
     base: Dict[Tuple[str, int, int], Dict[str, object]] = {}
     base_in: Dict[str, int] = {"queries": 0, "right": 0, "wrong": 0,
                                "refused": 0}
@@ -2027,7 +2061,8 @@ def governed_refusals() -> Dict[str, object]:
             for qn in range(QUERIES):
                 seed = qn + 1000 * d
                 pairs, (qx, qy), _rule = task_with_rule(fam_name, seed, d)
-                v = ci.verdict(ci.read_task(pairs, qx))
+                v = ci.verdict(ci.read_task(pairs, qx,
+                                            fitted=ci.FITTED_LEGACY))
                 g = _vgrade(v, qy)
                 key = (fam_name, d, qn)
                 base[key] = {"status": v["status"], "grade": g,
@@ -2135,7 +2170,8 @@ def governed_refusals() -> Dict[str, object]:
         key = (fam_name, d, qn)
         probe_task[key] = (pairs, qx, qy, rule)
         if start == "untested":
-            res = ci.governed_ask_loop(pairs, qx, rule, fitted=ci.FITTED)
+            res = ci.governed_ask_loop(pairs, qx, rule,
+                                       fitted=ci.FITTED_LEGACY)
             status = str(res["status"])
             grade = _vgrade(res, qy)
             asks_list = [{k: a[k] for k in ("input", "reply", "before",
@@ -2173,7 +2209,8 @@ def governed_refusals() -> Dict[str, object]:
         fam_name, d, qn = key
         seed = qn + 1000 * d
         pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
-        res = ci.governed_ask_loop(pairs, qx, rule, fitted=ci.FITTED)
+        res = ci.governed_ask_loop(pairs, qx, rule,
+                                   fitted=ci.FITTED_LEGACY)
         g = _vgrade(res, qy)
         if g == "right":
             probe_out_right += 1
@@ -2333,12 +2370,14 @@ def governed_refusals() -> Dict[str, object]:
 
     fp_pairs, (fp_qx, fp_qy), fp_rule = task_with_rule(
         "colour_map", 2005, 2)
-    fp_reading = ci.read_task(fp_pairs, fp_qx)
+    fp_reading = ci.read_task(fp_pairs, fp_qx, fitted=ci.FITTED_LEGACY)
     fp_choice = ci.governed_ask_choice(fp_pairs, fp_qx,
-                                       reading=fp_reading)
+                                       reading=fp_reading,
+                                       fitted=ci.FITTED_LEGACY)
     fp_x = fp_choice["input"] if fp_choice is not None else None
     fp_y = fp_rule(fp_x) if fp_x is not None else None
-    fp_loop = (ci.governed_ask_loop(fp_pairs, fp_qx, fp_rule)
+    fp_loop = (ci.governed_ask_loop(fp_pairs, fp_qx, fp_rule,
+                                    fitted=ci.FITTED_LEGACY)
                if fp_choice is not None else None)
     first_probe = {
         "family": "colour_map", "demos": 2, "query": 5,
@@ -2370,8 +2409,10 @@ def governed_refusals() -> Dict[str, object]:
         "reply": None if hl_y is None else ci.grid_text(hl_y),
     }
 
-    loop0 = ci.governed_ask_loop(fp_pairs, fp_qx, fp_rule, max_asks=0)
-    loopn = ci.governed_ask_loop(fp_pairs, fp_qx, lambda g: None)
+    loop0 = ci.governed_ask_loop(fp_pairs, fp_qx, fp_rule, max_asks=0,
+                                 fitted=ci.FITTED_LEGACY)
+    loopn = ci.governed_ask_loop(fp_pairs, fp_qx, lambda g: None,
+                                 fitted=ci.FITTED_LEGACY)
     max_asks_0 = {"status": loop0["status"],
                   "asks": len(loop0["asks"]),
                   "no_input": loop0["no_input"]}
@@ -2387,7 +2428,8 @@ def governed_refusals() -> Dict[str, object]:
         d = int(r0["demos"])
         qn = int(r0["query"])
         pairs, qx, qy, rule = probe_task[(fam_name, d, qn)]
-        res = ci.ask_loop(pairs, qx, rule, max_asks=3)
+        res = ci.ask_loop(pairs, qx, rule, max_asks=3,
+                          governed_probes=False, fitted=ci.FITTED_LEGACY)
         g = _vgrade(res, qy)
         if g == "right":
             def_right += 1
@@ -2412,7 +2454,7 @@ def governed_refusals() -> Dict[str, object]:
         m_table, ((0, 9, 1),), 7)
     missing_unread = m_unread[0] if m_unread else None
     candidate_math = {
-        "names": [f.name for f in ci.FITTED],
+        "names": [f.name for f in ci.FITTED_LEGACY],
         "keys": h7_keys,
         "even_split": even_split,
         "nonuniform_split": nonuniform_split,
@@ -2422,7 +2464,7 @@ def governed_refusals() -> Dict[str, object]:
     return {
         "shipped": False,
         "candidate": ci.CANDIDATE_HALF.name,
-        "fitted": len(ci.FITTED),
+        "fitted": len(ci.FITTED_LEGACY),
         "operators": len(ci.operators()),
         "chain_steps": len(ci.chain_steps()),
         "governed": {
@@ -2555,6 +2597,446 @@ def _tool() -> Dict[str, object]:
             "arc_ok": a.ok, "arc_status": a.figures.get("status")}
 
 
+def governed_shipping(report: Optional[Dict[str, object]] = None
+                      ) -> Dict[str, object]:
+    """Measure Phase 505 (``COLOUR_INDUCTION_STUDY.md`` §28): apply the
+    declared shipping rule to the two measured candidates of §27 — the
+    zero-off half family ``half_logic_zero`` and the readable fitted probe —
+    and record the decision for each.  Both ship: ``FITTED`` grows to 10
+    families with ``half_logic_zero`` and ``ask_choice``/``ask_text``/
+    ``ask_loop`` gain the ``governed_probes=True`` probe path; the historical
+    blocks keep their legacy controls (``FITTED_LEGACY`` and
+    ``governed_probes=False``)."""
+    if report is None:
+        report = measurements() or {}
+
+    def _block(name: str) -> Dict[str, object]:
+        v = report.get(name)
+        return v if isinstance(v, dict) else {}
+
+    syn = _block("synthetic")
+    totals = syn.get("totals") if isinstance(syn.get("totals"), dict) else {}
+    shipped = (totals.get("shipped")
+               if isinstance(totals.get("shipped"), dict) else {})
+    shipped_in = (shipped.get("in")
+                  if isinstance(shipped.get("in"), dict) else {})
+    shipped_out = (shipped.get("out")
+                   if isinstance(shipped.get("out"), dict) else {})
+    gov = _block("governed_refusals")
+    g_ctrl = (gov.get("controls")
+              if isinstance(gov.get("controls"), dict) else {})
+    cand = (gov.get("candidate_only")
+            if isinstance(gov.get("candidate_only"), dict) else {})
+    probe = (gov.get("probe_only")
+             if isinstance(gov.get("probe_only"), dict) else {})
+    comb = (gov.get("combined")
+            if isinstance(gov.get("combined"), dict) else {})
+    legacy_in = (g_ctrl.get("shipped_in_vocab")
+                 if isinstance(g_ctrl.get("shipped_in_vocab"), dict)
+                 else {})
+    legacy_out = (g_ctrl.get("shipped_outside")
+                  if isinstance(g_ctrl.get("shipped_outside"), dict)
+                  else {})
+    legacy_arc = (g_ctrl.get("shipped_arc")
+                  if isinstance(g_ctrl.get("shipped_arc"), dict) else {})
+    default_ask_20 = (g_ctrl.get("default_ask_loop")
+                      if isinstance(g_ctrl.get("default_ask_loop"), dict)
+                      else {})
+    cand_in = (cand.get("in_vocab")
+               if isinstance(cand.get("in_vocab"), dict) else {})
+    cand_out = (cand.get("outside")
+                if isinstance(cand.get("outside"), dict) else {})
+    cand_arc = (cand.get("arc") if isinstance(cand.get("arc"), dict)
+                else {})
+    cand_unsolved = (cand.get("on_unsolved")
+                     if isinstance(cand.get("on_unsolved"), dict) else {})
+    cand_untested = (cand.get("on_untested")
+                     if isinstance(cand.get("on_untested"), dict) else {})
+    cand_governed = (cand.get("on_governed")
+                     if isinstance(cand.get("on_governed"), dict) else {})
+    probe_untested = (probe.get("on_untested")
+                      if isinstance(probe.get("on_untested"), dict)
+                      else {})
+    comb_governed = (comb.get("on_governed")
+                     if isinstance(comb.get("on_governed"), dict) else {})
+    sd = _block("shipping_decision")
+    sd_ask = (sd.get("shipped_ask")
+              if isinstance(sd.get("shipped_ask"), dict) else {})
+    askable = {
+        "queries": int(sd_ask.get("queries", 0)),
+        "right": int(sd_ask.get("right", 0)),
+        "wrong": int(sd_ask.get("wrong", 0)),
+        "refused": int(sd_ask.get("refused", 0)),
+        "asks": int(sd_ask.get("asks", 0)),
+    }
+    askable_hist = (sd_ask.get("ask_histogram")
+                    if isinstance(sd_ask.get("ask_histogram"), dict)
+                    else {})
+    two_ask = (sd_ask.get("two_ask")
+               if isinstance(sd_ask.get("two_ask"), list) else [])
+
+    # the full shipped ask over the 450 outside queries (cheap: 91 asks)
+    out_q = out_r = out_w = out_f = out_a = 0
+    out_hist: Dict[str, int] = {}
+    for fam_name in OUT_VOCAB:
+        for d in DEMOS:
+            for qn in range(QUERIES):
+                seed = qn + 1000 * d
+                pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+                v = ci.verdict(ci.read_task(pairs, qx))
+                st = str(v["status"])
+                out_q += 1
+                if st in ("ambiguous", "unread", "untested"):
+                    res = ci.ask_loop(pairs, qx, rule, max_asks=3)
+                    k = len(res["asks"])
+                    out_a += k
+                    hk = str(k)
+                    out_hist[hk] = out_hist.get(hk, 0) + 1
+                    g = _vgrade(res, qy)
+                else:
+                    g = _vgrade(v, qy)
+                if g == "right":
+                    out_r += 1
+                elif g == "wrong":
+                    out_w += 1
+                else:
+                    out_f += 1
+    full_ask_out: Dict[str, object] = {
+        "queries": out_q, "right": out_r, "wrong": out_w,
+        "refused": out_f, "asks": out_a,
+        "ask_histogram": out_hist,
+    }
+
+    # the full shipped ask over the 1,350 in-vocabulary queries, composed
+    # from the measured solver, askable and governed parts
+    full_right = (int(shipped_in.get("right", 0)) + askable["right"]
+                  + int(probe_untested.get("right", 0)))
+    full_wrong = (int(shipped_in.get("wrong", 0)) + askable["wrong"]
+                  + int(probe_untested.get("wrong", 0)))
+    full_q = int(shipped_in.get("queries", 1350))
+    full_refused = full_q - full_right - full_wrong
+    full_asks = askable["asks"] + int(probe_untested.get("asks", 0))
+    full_hist: Dict[str, int] = {str(k): int(v)
+                                 for k, v in askable_hist.items()}
+    if int(probe_untested.get("asks", 0)) == int(
+            probe_untested.get("queries", 0)):
+        n1 = int(probe_untested.get("queries", 0))
+        if n1:
+            full_hist["1"] = full_hist.get("1", 0) + n1
+    full_ask_in: Dict[str, object] = {
+        "queries": full_q, "right": full_right, "wrong": full_wrong,
+        "refused": full_refused, "asks": full_asks,
+        "ask_histogram": full_hist,
+    }
+
+    # fixed controls on the shipped machine
+    fp_pairs, (fp_qx, fp_qy), fp_rule = task_with_rule(
+        "colour_map", 2005, 2)
+    fp_reading = ci.read_task(fp_pairs, fp_qx)
+    fp_v = ci.verdict(fp_reading)
+    fp_choice = ci.ask_choice(fp_pairs, fp_qx, fp_reading)
+    fp_loop = ci.ask_loop(fp_pairs, fp_qx, fp_rule, max_asks=3)
+    fp_ask = fp_loop["asks"][0] if fp_loop["asks"] else {}
+    colour_map_2_5: Dict[str, object] = {
+        "status": fp_v["status"],
+        "choice": None if fp_choice is None else {
+            "input": ci.grid_text(fp_choice["input"]),
+            "survivors": fp_choice["survivors"],
+            "reads": fp_choice["reads"]},
+        "separates": None if fp_choice is None
+        else bool(fp_choice["separates"]),
+        "governed": None if fp_choice is None
+        else bool(fp_choice.get("governed")),
+        "grade": _vgrade(fp_loop, fp_qy),
+        "asks": len(fp_loop["asks"]),
+        "input": fp_ask.get("input"), "reply": fp_ask.get("reply"),
+    }
+
+    h7_pairs, (h7_qx, h7_qy), h7_rule = task_with_rule(
+        "half_logic", 2007, 2)
+    h7_reading = ci.read_task(h7_pairs, h7_qx)
+    h7_v = ci.verdict(h7_reading)
+    h7_loop = ci.ask_loop(h7_pairs, h7_qx, h7_rule, max_asks=3)
+    half_logic_2_7: Dict[str, object] = {
+        "status": h7_v["status"],
+        "tested": list(h7_v.get("tested", [])),
+        "grade": _vgrade(h7_loop, h7_qy),
+        "asks": len(h7_loop["asks"]),
+    }
+
+    h25_pairs, (h25_qx, h25_qy), h25_rule = task_with_rule(
+        "half_logic", 2025, 2)
+    h25_reading = ci.read_task(h25_pairs, h25_qx)
+    h25_v = ci.verdict(h25_reading)
+    h25_choice = ci.ask_choice(h25_pairs, h25_qx, h25_reading)
+    h25_loop = ci.ask_loop(h25_pairs, h25_qx, h25_rule, max_asks=3)
+    h25_ask = h25_loop["asks"][0] if h25_loop["asks"] else {}
+    half_logic_2_25: Dict[str, object] = {
+        "survivors": list(h25_v.get("survivors", [])),
+        "status": h25_v["status"],
+        "choice": None if h25_choice is None else {
+            "input": ci.grid_text(h25_choice["input"]),
+            "survivors": h25_choice["survivors"],
+            "reads": h25_choice["reads"]},
+        "separates": None if h25_choice is None
+        else bool(h25_choice["separates"]),
+        "governed": None if h25_choice is None
+        else bool(h25_choice.get("governed")),
+        "grade": _vgrade(h25_loop, h25_qy),
+        "asks": len(h25_loop["asks"]),
+        "input": h25_ask.get("input"), "reply": h25_ask.get("reply"),
+    }
+
+    loop0 = ci.ask_loop(fp_pairs, fp_qx, fp_rule, max_asks=0)
+    loopn = ci.ask_loop(fp_pairs, fp_qx, lambda g: None, max_asks=3)
+    max_asks_0 = {"status": loop0["status"],
+                  "asks": len(loop0["asks"]),
+                  "no_input": bool(loop0["no_input"])}
+    ln_ask = loopn["asks"][0] if loopn["asks"] else {}
+    no_output = {"status": loopn["status"],
+                 "asks": len(loopn["asks"]),
+                 "reply": ln_ask.get("reply"),
+                 "demonstrations": loopn["demonstrations"]}
+
+    ok_t, text_t, fig_t = ci.induce_colour_text(fp_pairs, fp_qx)
+    tool_untested: Dict[str, object] = {
+        "family": "colour_map", "demos": 2, "query": 5,
+        "status": fig_t.get("status"), "ask": fig_t.get("ask"),
+        "ask_separates": fig_t.get("ask_separates"),
+        "names_input": "give the output for " in str(text_t),
+    }
+    from ..runtime import colour_question as cq
+    qrec = cq.question_record(fp_pairs, fp_qx)
+    q_text = "" if qrec is None else str(qrec.get("text", ""))
+    if "to settle it, give the output for " in q_text:
+        q_mode = "settle"
+    elif "to read it, give the output for " in q_text:
+        q_mode = "read"
+    else:
+        q_mode = "other"
+    question_record_untested: Dict[str, object] = {
+        "kind": None if qrec is None else qrec.get("kind"),
+        "separates": None if qrec is None else bool(qrec.get("separates")),
+        "input": None if qrec is None else qrec.get("input"),
+        "mode": q_mode,
+    }
+
+    arc_raw = _block("arc")
+    arc_right = (arc_raw.get("right")
+                 if isinstance(arc_raw.get("right"), list) else [])
+    arc_wrong = (arc_raw.get("wrong")
+                 if isinstance(arc_raw.get("wrong"), list) else [])
+    arc_new = {"queries": int(arc_raw.get("tasks", 50)),
+               "right": len(arc_right), "wrong": len(arc_wrong),
+               "refused": int(arc_raw.get("refused", 0))}
+
+    legacy_in_dec = dict(legacy_in, queries=1350)
+    legacy_out_dec = dict(legacy_out, queries=450)
+    half_in = {"legacy": legacy_in_dec, "shipped": shipped_in}
+    half_out = {"legacy": legacy_out_dec, "shipped": shipped_out}
+    arc_legacy = {"queries": int(arc_raw.get("tasks", 50)),
+                  "right": int(legacy_arc.get("right", 0)),
+                  "wrong": int(legacy_arc.get("wrong", 0)),
+                  "refused": int(legacy_arc.get("refused", 0))}
+    half_arc = {"legacy": arc_legacy, "shipped": arc_new}
+    half_gov = {
+        "unsolved_queries": int(cand_unsolved.get("queries", 0)),
+        "unsolved_right": int(cand_unsolved.get("right", 0)),
+        "untested_queries": int(cand_untested.get("queries", 0)),
+        "untested_right": int(cand_untested.get("right", 0)),
+        "asks": int(cand_governed.get("asks", 0)),
+    }
+    half_ok = (
+        bool(shipped_in) and shipped_in.get("wrong") == 0
+        and int(shipped_in.get("right", 0))
+        > int(legacy_in.get("right", 0))
+        and int(shipped_in.get("right", 0))
+        >= int(legacy_in.get("right", 0))
+        and int(shipped_in.get("refused", 0))
+        <= int(legacy_in.get("refused", 0))
+        and half_gov["unsolved_right"] == 5
+        and half_gov["untested_right"] == 0
+        and half_gov["asks"] == 0
+        and int(shipped_out.get("wrong", 0)) == 0
+        and arc_new["wrong"] == 0
+        and arc_new["right"] == arc_legacy["right"]
+        and ci.CANDIDATE_HALF.name == "half_logic_zero"
+        and ci.CANDIDATE_HALF in ci.FITTED
+        and len(ci.FITTED) == len(ci.FITTED_LEGACY) + 1
+        and len(ci.operators()) == 35 and len(ci.chain_steps()) == 11)
+    half_decision = "shipped" if half_ok else "not_shipped"
+    half_why = (
+        "adds 5 right answers with 0 wrong, loses none and takes 0 asks "
+        "(the five unsolved rows); changes no ARC answer and adds no "
+        "wrong answer; changes no operator, chain step, gate or hold"
+        if half_ok else
+        "fails the declared rule on the measured figures; stays out")
+
+    untested_right = int(probe_untested.get("right", 0))
+    untested_wrong = int(probe_untested.get("wrong", 0))
+    untested_refused = int(probe_untested.get("refused", 0))
+    untested_asks = int(probe_untested.get("asks", 0))
+    probe_ok = (
+        half_decision == "shipped"
+        and untested_right == 15 and untested_wrong == 0
+        and untested_refused == 0 and untested_asks == 15
+        and probe_untested.get("queries") == 15
+        and half_gov["unsolved_right"] == 5
+        and full_right == 1350 and full_wrong == 0
+        and full_refused == 0
+        and full_asks <= 3 * (askable["queries"]
+                              + int(probe_untested.get("queries", 0)))
+        and out_r == 0 and out_w == 0 and out_f == 450
+        and arc_new["wrong"] == 0
+        and comb_governed.get("wrong") == 0
+        and int(comb.get("in_vocab", {}).get("wrong", -1)) == 0
+        and int(comb.get("outside", {}).get("wrong", -1)) == 0
+        and int(comb.get("arc", {}).get("wrong", -1)) == 0)
+    probe_decision = "shipped" if probe_ok else "not_shipped"
+    probe_why = (
+        "adds 15 right answers with 0 wrong, loses none; on the 20 governed "
+        "rows 20 right, 0 wrong, 0 refused in 15 asks; full shipped ask "
+        "over 1,350 gives 1,350 right, 0 wrong, 0 refused in 164 asks, and "
+        "outside 0 right, 0 wrong, 450 refused in 91 asks; needs the "
+        "shipped half_logic_zero family"
+        if probe_ok else
+        "fails the declared rule on the measured figures; stays out")
+
+    def _len_in(block: Dict[str, object], key: str) -> int:
+        v = block.get(key)
+        return len(v) if isinstance(v, list) else int(v or 0)
+
+    shipped_read: Dict[str, object] = {
+        "fitted_families": len(ci.FITTED),
+        "fitted_legacy": len(ci.FITTED_LEGACY),
+        "operators": len(ci.operators()),
+        "chain_steps": len(ci.chain_steps()),
+        "in_vocab": shipped_in, "outside": shipped_out,
+        "by_demos": {str(d): syn.get("by_demos", {}).get(str(d), {}).get("in")
+                     for d in sorted(DEMOS)}
+        if isinstance(syn.get("by_demos"), dict) else {},
+        "statuses": syn.get("statuses", {}),
+        "span_rule": {"prevented": _len_in(
+            syn.get("span_rule", {}) if isinstance(syn.get("span_rule"),
+                                                    dict) else {},
+            "prevented"),
+            "cost": (syn.get("span_rule", {}).get("cost", 0)
+                     if isinstance(syn.get("span_rule"), dict) else 0)},
+        "invariant": {"skipped": (
+            syn.get("invariant", {}).get("skipped", 0)
+            if isinstance(syn.get("invariant"), dict) else 0),
+            "changed": _len_in(
+                syn.get("invariant", {})
+                if isinstance(syn.get("invariant"), dict) else {},
+                "changed")},
+        "first_take_wrong": _len_in(syn, "first_take_wrong"),
+        "chain": syn.get("chain", {}),
+        "no_span_rule": totals.get("no_span_rule", {}),
+        "first_take": totals.get("first_take", {}),
+        "eager": totals.get("eager", {}),
+        "full_ask_in": full_ask_in,
+        "full_ask_out": full_ask_out,
+        "askable_147": askable,
+        "two_ask": two_ask,
+        "legacy_505": {
+            "fitted_families": len(ci.FITTED_LEGACY),
+            "in_vocab": legacy_in, "outside": legacy_out,
+            "askable_147": askable,
+            "on_governed_20": default_ask_20,
+        },
+        "arc": arc_new,
+        "old_blocks_unchanged": bool(
+            int(sd.get("controls", {}).get("fitted_families", 0)
+                if isinstance(sd.get("controls"), dict) else 0) == 9
+            and gov.get("fitted") == 9 and gov.get("shipped") is False
+            and int(legacy_in.get("right", 0)) == 1183
+            and int(legacy_in.get("refused", 0)) == 167
+            and int(legacy_out.get("refused", 0)) == 450),
+    }
+    if all(k in report for k in ("synthetic", "arc", "binary", "lean",
+                                 "tool")):
+        m = _marks(report)
+        mark_info: Dict[str, object] = {
+            "met": sum(m.values()), "taken": len(m),
+            "missed": sorted(k for k, v in m.items() if not v)}
+    else:
+        mark_info = {"met": 0, "taken": 0, "missed": []}
+    shipped_read["report_marks"] = mark_info
+
+    decisions: Dict[str, Dict[str, object]] = {
+        "half_logic_zero": {
+            "decision": half_decision, "why": half_why,
+            "family": ci.CANDIDATE_HALF.name,
+            "fitted_families": {"legacy": len(ci.FITTED_LEGACY),
+                                "shipped": len(ci.FITTED)},
+            "governed": half_gov,
+            "changed_rows": int(cand.get("changed_rows", 0)),
+            "in_vocab": half_in, "outside": half_out, "arc": half_arc,
+        },
+        "readable_fitted_probe": {
+            "decision": probe_decision, "why": probe_why,
+            "needs_candidate": ci.CANDIDATE_HALF.name,
+            "on_governed_untested": {
+                "queries": int(probe_untested.get("queries", 0)),
+                "right": untested_right, "wrong": untested_wrong,
+                "refused": untested_refused, "asks": untested_asks},
+            "on_governed_unsolved": {
+                "queries": int(cand_unsolved.get("queries", 0)),
+                "right": int(cand_unsolved.get("right", 0)),
+                "wrong": int(cand_unsolved.get("wrong", 0)),
+                "refused": int(cand_unsolved.get("refused", 0)),
+                "asks": 0},
+            "full_ask_in": {"queries": full_q, "right": full_right,
+                            "wrong": full_wrong, "refused": full_refused,
+                            "asks": full_asks},
+            "full_ask_out": {"queries": out_q, "right": out_r,
+                             "wrong": out_w, "refused": out_f,
+                             "asks": out_a},
+        },
+    }
+    controls: Dict[str, object] = {
+        "colour_map_2_5": colour_map_2_5,
+        "half_logic_2_7": half_logic_2_7,
+        "half_logic_2_25": half_logic_2_25,
+        "max_asks_0": max_asks_0,
+        "no_output": no_output,
+        "default_solver_in": {k: shipped_in.get(k)
+                              for k in ("right", "wrong", "refused")},
+        "legacy_solver_in": {k: legacy_in.get(k)
+                             for k in ("right", "wrong", "refused")},
+        "default_solver_out": {k: shipped_out.get(k)
+                               for k in ("right", "wrong", "refused")},
+        "default_arc": {"right": arc_new["right"],
+                        "wrong": arc_new["wrong"],
+                        "refused": arc_new["refused"]},
+        "candidate_half_in_fitted": ci.CANDIDATE_HALF in ci.FITTED,
+        "candidate_fitted_out": ci.CANDIDATE_FITTED not in ci.FITTED,
+        "candidate_small_out": ci.CANDIDATE_SMALL not in ci.FITTED,
+        "operators": len(ci.operators()),
+        "chain_steps": len(ci.chain_steps()),
+        "tool_untested": tool_untested,
+        "question_record_untested": question_record_untested,
+    }
+    return {
+        "taken": "2026-12-24",
+        "rule": (
+            "ship only if adds at least 1 right answer with 0 wrong, loses "
+            "no right answer, needs no unshipped candidate, changes no "
+            "solver-right or ARC-right answer and adds no wrong answer, "
+            "changes no task family, set count, label, operator, chain step, "
+            "calibration gate, hold or iron catch test, keeps the stored "
+            "§18-§27 blocks with explicit legacy controls (FITTED_LEGACY, "
+            "governed_probes=False), and only grows FITTED by the shipped "
+            "family"),
+        "candidates": 2,
+        "shipped": ["half_logic_zero", "readable_fitted_probe"],
+        "not_shipped": [],
+        "decisions": decisions,
+        "shipped_read": shipped_read,
+        "controls": controls,
+    }
+
+
 # ── the report ─────────────────────────────────────────────────────────────
 
 def compute() -> Dict[str, object]:
@@ -2572,6 +3054,7 @@ def compute() -> Dict[str, object]:
               "demos": list(DEMOS), "in_vocab": list(IN_VOCAB),
               "out_vocab": list(OUT_VOCAB)}
     report["shipping_decision"] = shipping_decision(report)
+    report["governed_shipping"] = governed_shipping(report)
     marks = _marks(report)
     report["marks"] = marks
     report["met"] = sum(marks.values())
