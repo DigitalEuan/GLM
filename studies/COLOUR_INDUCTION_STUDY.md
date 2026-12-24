@@ -16,6 +16,8 @@
 
 *Last altered 24 December 2026 (Phase 501 measured: §24 records the measured figures, marks H1–H5 and E1 all 6 met; the declared asking continuation (local probes, shipped ask, readable frame probe) over the 147 in-vocabulary askable refusals — 24 unread and 123 ambiguous; the request's 148 is 24 unread plus 124 ambiguous over both sets, the extra ambiguous out of vocabulary — answers 137 right, 0 wrong, 10 still refused in 156 asks (10 local, 146 shipped, 0 frame), lifting in-vocabulary coverage from 1,183 right, 0 wrong, 167 refused to 1,320 right, 0 wrong, 30 refused of 1,350; the 10 still refused are all `count_bar` ambiguous (9 `unsolved`, 1 `ambiguous` with 27 survivors); the shipped ask alone answers the same 137 right in 151 asks, local probes alone 5 right in 10 asks and the frame probe alone 0 right in 0 asks; nothing is shipped and the shipped tallies stay as Phase 500; report fresh (`source_digest 3a021771…5751`), 11 of 12 report marks with only L missed).*
 
+*Pre-registration 24 December 2026 (Phase 502: §25 works out why a true reply still leaves the 10 `count_bar` in-vocabulary refusals `unsolved` or `ambiguous` in §24, declares a single-colour 3x3 count-probe pool put ahead of the existing declared pools with the Phase 483 choice rule, measures the diagnosis and the new probe and ask ordering on the 10 and the 147 askable queries, ships nothing, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
+
 *Pre-registration 24 December 2026 (Phase 501: §24 takes the asking question left by §19–§22 — how far the declared asking continuation (local probes, the shipped ask and the readable frame probe) lifts coverage over the refused in-vocabulary synthetic queries, and at what ask cost — measures the fixed chain on every in-vocabulary askable refusal (147 measured: 24 unread and 123 ambiguous; the request's 148 counts the 1 out-of-vocabulary ambiguous query with the 24 unread), measures each stage alone as a control, ships nothing, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
 
 *Pre-registration 23 December 2026 (Phase 500: §23 takes the first fresh idea at rank 2 of the Phase 499 brainstorm — test a wrong-but-fitting hypothesis with the invariants every demonstration keeps, shape, colour counts and no new colour, so a candidate can be refused without asking anyone — and declares `invariant_breaks` and `refute_by_invariant` on the survivors of a reading, measures the refined gate against the shipped gate over the 1,800 synthetic queries and the 50 stored ARC tasks with the shipped fitted set and with each local-rule candidate added, counts accidental invariants, ships only under a declared decision rule, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
@@ -2758,6 +2760,146 @@ report is fresh with digest
 and `arc_relation_graph.py` G6 stay 10 right, 0 wrong, 40 refused; the stored
 Phase 486 `colour_route` and Phase 487 `colour_conversation_full` reports are
 not retaken and stay as the records of their rounds.
+
+## 25. Rule induction: why a true reply still leaves the 10 `count_bar` refusals, and a count-probe ordering that settles them (Phase 502)
+
+*Added 24 December 2026 (Phase 502). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the open question left by §24: why a true
+reply still leaves the 10 `count_bar` in-vocabulary refusals `unsolved` or
+`ambiguous`, and whether another declared probe or ask ordering can settle
+them. No fresh held-out ARC set is in the tree. The 50 stored tasks were seen
+in Phase 178 and again in Phases 312 and 480–501, so every figure here is a
+**development measurement on seen tasks**, not a held-out result, and no
+held-out claim is made.
+
+**What the round tests.** The round first diagnoses the 10 refusals of §24
+with the shipped machinery: the chosen probe from `candidate_pool` or
+`fallback_pool`, its colours, the true reply, how many survivors predict that
+reply, and the verdict after it. It then declares one new probe pool and one
+new ask ordering and measures them with the task's own true rule as oracle on
+the 10, with the 147 askable in-vocabulary queries as control. It ships
+nothing: `ask_choice`, `ask_loop`, `ask_text`, `candidate_pool`,
+`fallback_pool` and `FITTED` stay as Phase 501, the new probe and loop are a
+candidate measured in the study, and every shipped tally is unchanged.
+
+**The declared probe and ordering, fixed now.** In
+`reasoning/colour_induction.py`:
+
+1. `count_probe_pool(pairs, query, bg=None)` returns the declared count
+   probes in fixed order. Let `c` be the first non-background colour of the
+   query in reading order; when the query has no non-background cell the pool
+   is `[]`. The grids are 3x3 of the background with cells of colour `c` at
+   three fixed position sets, in this order:
+   1. `(0,0), (0,1), (2,2)` — 2 objects, 3 cells (one adjacent pair and one
+      separate cell);
+   2. `(0,0), (0,2), (2,2)` — 3 objects, 3 cells (pairwise non-adjacent);
+   3. `(0,0), (0,2)` — 2 objects, 2 cells (non-adjacent).
+   The query, a demonstration input and a repeat grid are skipped.
+2. `count_ask_choice(pairs, query, reading=None, bg=None)` reads with the
+   shipped `read_task(pairs, query)` when `reading` is `None`, and applies the
+   Phase 483 choice rule `_pick_choice` to the declared candidate list
+   **`count_probe_pool(pairs, query, bg) + candidate_pool(pairs, query, bg) +
+   fallback_pool(pairs, query, bg)`**: the new count probes come first in the
+   pool order, the existing pools follow, and the existing ranking key of
+   `_pick_choice` picks the grid (pool order breaks ties). It returns
+   `dict(chosen, input=x, survivors=len(surv))` or `None`, the shape
+   `ask_choice` returns.
+3. `count_ask_loop(pairs, query, oracle, max_asks=3)` follows the rules of
+   `ask_loop` while the verdict is `ambiguous` or `unread`: it asks
+   `count_ask_choice`, adds a grid reply as a new demonstration and reads
+   afresh; a no-output reply keeps only the survivors that also give no
+   output on the probe and adds no demonstration; when no choice is left it
+   sets `no_input` and stops; up to `max_asks` asks. It returns `status`,
+   `answer`, `asks`, `no_input`, `survivors` and `demonstrations`.
+
+In `reasoning/colour_induction_study.py`:
+
+4. `count_bar_ask()` measures the diagnosis and the new candidate and
+   `compute()` records it in the stored report under `count_bar_ask`:
+   * it reads all 1,350 in-vocabulary queries with the shipped `read_task`
+     and tallies the baseline statuses; for each query whose baseline status
+     is `ambiguous` or `unread` (147) it runs the shipped
+     `ci.ask_loop(pairs, qx, rule, max_asks=3)` and tallies the old result;
+     the queries not answered by the shipped ask are the refused set;
+   * for each refused query it records `family`, `demos`, `query`, `seed`,
+     `old_status`, `old_asks` (each `input`, `reply`, `before`, `after`,
+     `status`), `old_survivors`, `old_no_input`, the first shipped choice
+     (`first_pool`, `first_input`, `first_reply`, `first_probe_colours`,
+     `query_colours`, `first_predicting` = how many survivors predict the
+     first true reply on the first probe, `first_after` = verdict status
+     after the first shipped ask, `first_after_survivors`), and the new
+     candidate's asks, status, grade and survivors;
+   * the block holds `queries` (1,350), `baseline`, `askable` (147),
+     `refused` (the refused set, its count and its per-query rows), `old`
+     (the shipped ask over the 147 and its refused set), `new` (the
+     `count_ask_loop` over the 147: `right`, `wrong`, `refused`, `asks`,
+     `by_demos`, `ask_histogram`, the two-ask rows, and over the refused set
+     its `right`, `wrong`, `refused`, `asks`), `coverage` (`of`, `before`
+     and `after`, each `right`, `wrong`, `refused` over the 1,350
+     in-vocabulary queries), `family` and `shipped: false`;
+   * `count_bar_ask` is exported in `colour_induction_study.py`'s `__all__`.
+5. no shipped ask function, pool, solver rule, task family, set count, label
+   or operator changes; `IN_VOCAB` stays 15 families (1,350 queries) and
+   `OUT_VOCAB` stays 5 families (450 queries).
+
+**Probes (disclosed).** Before this study was written I probed the diagnosis
+and the new probe with the declared machinery. The refused set is exactly the
+10 of §24: `count_bar` 2/1 (seed 2001), 2/5 (2005), 2/13 (2013), 2/19
+(2019), 2/23 (2023), 2/26 (2026), 2/29 (2029), 3/19 (3019), 4/20 (4020) and
+4/28 (4028). The shipped `ask_loop` over the 147 askable queries gives **137
+right, 0 wrong, 10 refused, 151 asks**; over the 10 it gives **0 right, 0
+wrong, 10 refused, 11 asks**, ending 9 `unsolved` with 0 survivors and 1
+(`count_bar` 2/29) `ambiguous` with 27 survivors and `no_input` true. On 8 of
+the 9 `unsolved` queries the first chosen probe holds colour 1 (the
+blank-grid mark), alone or with the query colour: 2/1 (`10000/00303/...`,
+colours `[1, 3]`, reply `333`), 2/13 (`10000/...`, colours `[1]`, reply
+`6`), 2/19 (`1000/...`, colours `[1]`, reply `3`), 2/23 (`100000/.../000900`,
+colours `[1, 9]`, reply `99`), 2/26 (`1000/...`, colours `[1]`, reply `2`),
+3/19 (`1000/...`, colours `[1]`, reply `2`), 4/20 (`10000/.../30003`,
+colours `[1, 3]`, reply `333`) and 4/28 (`10030/.../00030/...`, colours
+`[1, 3]`, reply `333`); **0 survivors predict the true reply on that probe**,
+so after adding the reply 0 survivors fit and the verdict is `unsolved`. On
+`count_bar` 2/5 the first probe is the query with one cell removed
+(`00000/00000/55000/...`, colours `[5]`, reply `5`), which leaves 26
+survivors `ambiguous`; the second probe is the blank-grid mark
+(`10000/...`, colours `[1]`, reply `5`), which 0 survivors predict, leaving
+0 survivors `unsolved`. On `count_bar` 2/29 the first probe is fallback F1
+(`880000/...`, colours `[8]`, reply `8`), which 27 survivors predict; it
+leaves 27 survivors `ambiguous` and no choice left (`no_input` true).
+
+The declared count-probe pool on `count_bar` 2/1 is `330/000/003`,
+`303/000/003`, `303/000/000`; it is `[]` for an all-background query, and a
+query equal to the first probe skips it (pool `303/000/003`, `303/000/000`).
+With the count probes ahead of the existing pools and the Phase 483 choice
+rule, the new `count_ask_loop` answers **all 10 right, 0 wrong, 0 refused, in
+10 asks (1 ask each)**: 2/1 `303/000/000` reply `33` (56 survivors); 2/5
+fallback F1 `55000/00000/...` reply `5` (25); 2/13 `606/000/006` reply `666`
+(52); 2/19 fallback F1 `3300/0000/...` reply `3` (29); 2/23 `909/000/000`
+reply `99` (27); 2/26 `202/000/002` reply `222` (52); 2/29 `808/000/008`
+reply `888` (52); 3/19 `220/000/002` reply `22` (25); 4/20 `303/000/000`
+reply `33` (56); 4/28 `303/000/003` reply `333` (52). On the 147 askable
+in-vocabulary queries the new loop gives **147 right, 0 wrong, 0 refused, in
+149 asks**: at two demonstrations 94 right in 96 asks, at three 34 right in
+34 asks, at four 19 right in 19 asks; 145 queries take 1 ask and 2 take 2
+asks (`count_bar` 2/8 and 2/27). The in-vocabulary coverage rises from 1,183
+right, 0 wrong, 167 refused to **1,330 right, 0 wrong, 20 refused** of 1,350
+(only the 20 governed refusals, 15 `untested` and 5 `unsolved`, remain). So
+the expected outcome is that the diagnosis and the new probe are measured
+and **not shipped**, and the shipped tallies stay as Phase 501.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **H1** | the probe, the choice and the loop in `reasoning/colour_induction.py` | `count_probe_pool`, `count_ask_choice` and `count_ask_loop` are in `__all__`; `count_probe_pool(pairs, query, bg=None)` uses the first non-background colour in reading order and gives 3x3 background grids with cells at `(0,0),(0,1),(2,2)` then `(0,0),(0,2),(2,2)` then `(0,0),(0,2)`, skipping the query, demonstration inputs and repeats, and `[]` when the query has no non-background cell; `count_ask_choice(pairs, query, reading=None, bg=None)` applies `_pick_choice` to `count_probe_pool + candidate_pool + fallback_pool` and returns the `ask_choice` shape or `None`; `count_ask_loop(pairs, query, oracle, max_asks=3)` follows `ask_loop`'s rules with `count_ask_choice`; `ask_choice`, `ask_loop`, `ask_text`, `candidate_pool`, `fallback_pool`, `FITTED` (9 families), `operators()` (35) and `chain_steps()` (11) are unchanged and `CANDIDATE_FITTED`/`CANDIDATE_SMALL` stay out of `FITTED`; `test_colour_induction.py` holds 31 tests |
+| **H2** | the controls for the new probe and loop | `count_probe_pool` on `count_bar` 2/1 (seed 2001) gives `330/000/003`, `303/000/003`, `303/000/000`; an all-background query gives `[]`; a query equal to the first probe skips it (pool `303/000/003`, `303/000/000`); `count_ask_choice` returns the choice dict with `input` and `survivors` and `None` when no survivor is present; `count_ask_loop` on `count_bar` 2/1 answers right in 1 ask with input `303/000/000`, reply `33` and 56 survivors; at `max_asks=0` it stays `ambiguous` with 0 asks; a no-output oracle on the first probe adds no demonstration and keeps only survivors with no output; when the count probes do not decide, the choice falls back to the existing pools (`count_bar` 2/5 and 2/19 use fallback F1 in 1 ask); the shipped `ask_loop` on `count_bar` 2/1 still ends `unsolved` in 1 ask |
+| **H3** | the diagnosis of the 10 refused queries | the refused set is exactly the 10 `count_bar` queries `2/1`, `2/5`, `2/13`, `2/19`, `2/23`, `2/26`, `2/29`, `3/19`, `4/20`, `4/28` (seeds 2001, 2005, 2013, 2019, 2023, 2026, 2029, 3019, 4020, 4028); the shipped `ask_loop` over the 10 gives 0 right, 0 wrong, 10 refused, 11 asks, ending 9 `unsolved` with 0 survivors and `count_bar` 2/29 `ambiguous` with 27 survivors and `no_input` true; 8 of the 9 `unsolved` queries end `unsolved` on the first ask, the chosen probe holds colour 1 not in the query alone or with the query colour, and 0 survivors predict the true reply on it (per-query rows in the block); `count_bar` 2/5 takes 2 asks: the first probe (colours `[5]`, reply `5`) leaves 26 survivors `ambiguous` and the second (colour `[1]`, reply `5`) leaves 0 survivors `unsolved`; `count_bar` 2/29 takes 1 ask from fallback F1 (colours `[8]`, reply `8`) and leaves 27 survivors `ambiguous` with `no_input` true |
+| **H4** | the new probe and ask ordering, and the shipped no-regression | on the 10 the new `count_ask_loop` answers **10 right, 0 wrong, 0 refused, in 10 asks** (1 ask each), with the inputs, replies and survivors listed in the probe paragraph; on the 147 askable in-vocabulary queries it gives **147 right, 0 wrong, 0 refused, in 149 asks**: at two 94 right in 96 asks, at three 34 right in 34 asks, at four 19 right in 19 asks; 145 queries take 1 ask and 2 take 2 asks (`count_bar` 2/8 and 2/27); in-vocabulary coverage rises from 1,183 right, 0 wrong, 167 refused to **1,330 right, 0 wrong, 20 refused** of 1,350 (the 15 `untested` and 5 `unsolved` remain); the shipped ask over the 147 stays 137 right, 0 wrong, 10 refused, 151 asks; nothing is shipped (`shipped: false`); the shipped figures stay exactly as Phase 501: stored ARC 10 right, 0 wrong, 40 refused; in vocabulary 1,183 right, 0 wrong, 167 refused of 1,350 (414 of 450 at three demonstrations, 92.00 %); outside 450 queries 0 right, 0 wrong, 450 refused; binary 200 of 200 both; span 90 prevented and 15 cost; first take 2 wrong; eager 19 wrong inside and 91 outside; invariant skipped 641,709 with 0 verdicts changed; chain 544 queries, 324,038 tried, 0 bounded, 64 states at most, 180 survivors; live ask loop 137 right, 0 wrong, 151 asks; live Phase 487 conversation 1,320 right, 0 wrong, 30 refused; report 11 of 12 marks with only L missed; the §19–§24 blocks unchanged |
+| **H5** | the stored report, test, records and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh, with a `count_bar_ask` block carrying the figures above; §3 and §10–§24 stay as written; the ARC G6 tally stays 10 right, 0 wrong, 40 refused and `colour_conversation.py`'s `EXPECTED_PHASE_481` and the test pins need no restatement; `test_colour_induction.py` gains one test (31 tests) and focused tests pass **106** (74 across six colour, ARC and wiring files and 32 across the three ask files); vocabulary counts, tests and docs carry dated notes |
+| **E1** | the hold-still checks | 0 float sites and 0 certain float divisions in the changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
 
 ## In one paragraph
 

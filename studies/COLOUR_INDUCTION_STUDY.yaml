@@ -230,6 +230,9 @@ sections:
 - anchor: 24-rule-induction-how-far-the-declared-asking-continuation-lifts-coverage-over-the-refused-in-vocabulary-queries-phase-501
   heading: '24. Rule induction: how far the declared asking continuation lifts coverage over the refused
     in-vocabulary queries (Phase 501)'
+- anchor: 25-rule-induction-why-a-true-reply-still-leaves-the-10-countbar-refusals-and-a-count-probe-ordering-that-settles-them-phase-502
+  heading: '25. Rule induction: why a true reply still leaves the 10 `count_bar` refusals, and a count-probe
+    ordering that settles them (Phase 502)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed
