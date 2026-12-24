@@ -2094,11 +2094,11 @@
    "same_answer": true
   },
   {
-   "answer": "report blueprint: 26 of the blueprint's 39 testable claims are reproduced exactly by the package; 9 are false as written and the ledger records what holds instead; 4 are not shown by the measurement they name; 0 describe a subsystem the package does not have.",
+   "answer": "report blueprint: 25 of the blueprint's 39 testable claims are reproduced exactly by the package; 10 are false as written and the ledger records what holds instead; 4 are not shown by the measurement they name; 0 describe a subsystem the package does not have.",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report blueprint: 26 of the blueprint's 39 testable claims are reproduced exactly by the package; 9 are false as written and the ledger records what holds instead; 4 are not shown by the measurement they name; 0 describe a subsystem the package does not have.",
+   "direct_answer": "report blueprint: 25 of the blueprint's 39 testable claims are reproduced exactly by the package; 10 are false as written and the ledger records what holds instead; 4 are not shown by the measurement they name; 0 describe a subsystem the package does not have.",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2154,11 +2154,11 @@
    "same_answer": true
   },
   {
-   "answer": "report lean: 9845 declarations of the Lean development carry a deterministic Leech address, read back exactly 9845/9845 times with 0 coordinate errors; 8005 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2290 times against 40 for a SHA-256 control and a chance rate of 104253/24228545",
+   "answer": "report lean: 9859 declarations of the Lean development carry a deterministic Leech address, read back exactly 9859/9859 times with 0 coordinate errors; 8016 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2285 times against 40 for a SHA-256 control and a chance rate of 69527/16198337",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report lean: 9845 declarations of the Lean development carry a deterministic Leech address, read back exactly 9845/9845 times with 0 coordinate errors; 8005 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2290 times against 40 for a SHA-256 control and a chance rate of 104253/24228545",
+   "direct_answer": "report lean: 9859 declarations of the Lean development carry a deterministic Leech address, read back exactly 9859/9859 times with 0 coordinate errors; 8016 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2285 times against 40 for a SHA-256 control and a chance rate of 69527/16198337",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2259,11 +2259,11 @@
    "same_answer": true
   },
   {
-   "answer": "report retrieval: the address book used as an index over 9845 Lean declarations, scored on 201 queries against every control.  The address finds a relative in its top 5 for 81 of them -- 1821/100 times the closed-form chance of 11/500 -- and beats the digest (5/201), the seeded reshuffle (2/67), a random ranking (11/201) and name search (38/201).  It is beaten decisively by a plain lexical search over the statement text (56/67), ranking the raw feature vectors without any lattice scores 83/201, and an address book built from the identifiers rather than the syntax reaches 113/201 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 502044 pairs with 0 violations, so a radius search prunes the corpus to 224/9845 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
+   "answer": "report retrieval: the address book used as an index over 9859 Lean declarations, scored on 202 queries against every control.  The address finds a relative in its top 5 for 93 of them -- 2157/100 times the closed-form chance of 21/1000 -- and beats the digest (7/202), the seeded reshuffle (2/101), a random ranking (3/202) and name search (15/101).  It is beaten decisively by a plain lexical search over the statement text (165/202), ranking the raw feature vectors without any lattice scores 93/202, and an address book built from the identifiers rather than the syntax reaches 55/101 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 502758 pairs with 0 violations, so a radius search prunes the corpus to 452/29577 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report retrieval: the address book used as an index over 9845 Lean declarations, scored on 201 queries against every control.  The address finds a relative in its top 5 for 81 of them -- 1821/100 times the closed-form chance of 11/500 -- and beats the digest (5/201), the seeded reshuffle (2/67), a random ranking (11/201) and name search (38/201).  It is beaten decisively by a plain lexical search over the statement text (56/67), ranking the raw feature vectors without any lattice scores 83/201, and an address book built from the identifiers rather than the syntax reaches 113/201 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 502044 pairs with 0 violations, so a radius search prunes the corpus to 224/9845 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
+   "direct_answer": "report retrieval: the address book used as an index over 9859 Lean declarations, scored on 202 queries against every control.  The address finds a relative in its top 5 for 93 of them -- 2157/100 times the closed-form chance of 21/1000 -- and beats the digest (7/202), the seeded reshuffle (2/101), a random ranking (3/202) and name search (15/101).  It is beaten decisively by a plain lexical search over the statement text (165/202), ranking the raw feature vectors without any lattice scores 93/202, and an address book built from the identifiers rather than the syntax reaches 55/101 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 502758 pairs with 0 violations, so a radius search prunes the corpus to 452/29577 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2274,11 +2274,11 @@
    "same_answer": true
   },
   {
-   "answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 17444746/17464511 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
+   "answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 17464338/17484103 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 17444746/17464511 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
+   "direct_answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 17464338/17484103 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2514,11 +2514,11 @@
    "same_answer": true
   },
   {
-   "answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 335 -> 338 of 411 (ahead), a disjoint held-out stride 333 -> 336 of 410 (ahead) and bare goal queries 668 -> 671 of 821 (ahead), carrying 9 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 0, so the gain is the substrate's rather than the list padding's, and the gate fires on only 36 of 1642 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
+   "answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 338 -> 341 of 411 (ahead), a disjoint held-out stride 342 -> 348 of 411 (ahead) and bare goal queries 680 -> 681 of 822 (ahead), carrying 10 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 2, so the gain is the substrate's rather than the list padding's, and the gate fires on only 38 of 1644 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 335 -> 338 of 411 (ahead), a disjoint held-out stride 333 -> 336 of 410 (ahead) and bare goal queries 668 -> 671 of 821 (ahead), carrying 9 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 0, so the gain is the substrate's rather than the list padding's, and the gate fires on only 36 of 1642 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
+   "direct_answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 338 -> 341 of 411 (ahead), a disjoint held-out stride 342 -> 348 of 411 (ahead) and bare goal queries 680 -> 681 of 822 (ahead), carrying 10 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 2, so the gain is the substrate's rather than the list padding's, and the gate fires on only 38 of 1644 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2529,11 +2529,11 @@
    "same_answer": true
   },
   {
-   "answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 821 queries the text search falls 668 -> 39 of 821 and the identifier address book 301 -> 23 of 821, against the 17 hits chance gives, while the structural address holds 112 -> 112 of 821 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (821 of 821 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 501 of 821 and lifts the leader 39 -> 69.  The carry set is a class, not a residue.  Standing, read off the measurement: 1 of its 12 checks fails (text_is_within_twice_chance)",
+   "answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 822 queries the text search falls 680 -> 36 of 822 and the identifier address book 294 -> 25 of 822, against the 18 hits chance gives, while the structural address holds 112 -> 112 of 822 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (822 of 822 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 508 of 822 and lifts the leader 36 -> 70.  The carry set is a class, not a residue.  Standing, read off the measurement: every one of its checks holds",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 821 queries the text search falls 668 -> 39 of 821 and the identifier address book 301 -> 23 of 821, against the 17 hits chance gives, while the structural address holds 112 -> 112 of 821 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (821 of 821 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 501 of 821 and lifts the leader 39 -> 69.  The carry set is a class, not a residue.  Standing, read off the measurement: 1 of its 12 checks fails (text_is_within_twice_chance)",
+   "direct_answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 822 queries the text search falls 680 -> 36 of 822 and the identifier address book 294 -> 25 of 822, against the 18 hits chance gives, while the structural address holds 112 -> 112 of 822 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (822 of 822 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 508 of 822 and lifts the leader 36 -> 70.  The carry set is a class, not a residue.  Standing, read off the measurement: every one of its checks holds",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2709,11 +2709,11 @@
    "same_answer": true
   },
   {
-   "answer": "Yes: cold in stellar_surface is hotter than hot in tea is true -- cold in stellar_surface is 8000/1 K and hot in tea is 363/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it",
+   "answer": "Yes: cold in stellar_surface is hotter than hot in tea is true -- cold in stellar_surface is 8000/1 K and hot in tea is 363/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it; compared on the temperature scale in K",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "Yes: cold in stellar_surface is hotter than hot in tea is true -- cold in stellar_surface is 8000/1 K and hot in tea is 363/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it",
+   "direct_answer": "Yes: cold in stellar_surface is hotter than hot in tea is true -- cold in stellar_surface is 8000/1 K and hot in tea is 363/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it; compared on the temperature scale in K",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2724,11 +2724,11 @@
    "same_answer": true
   },
   {
-   "answer": "Yes: hot in tea is hotter than cold in tea is true -- hot in tea is 363/1 K and cold in tea is 303/1 K; the scale order of the two words agrees with the magnitudes here",
+   "answer": "Yes: hot in tea is hotter than cold in tea is true -- hot in tea is 363/1 K and cold in tea is 303/1 K; the scale order of the two words agrees with the magnitudes here; compared on the temperature scale in K",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "Yes: hot in tea is hotter than cold in tea is true -- hot in tea is 363/1 K and cold in tea is 303/1 K; the scale order of the two words agrees with the magnitudes here",
+   "direct_answer": "Yes: hot in tea is hotter than cold in tea is true -- hot in tea is 363/1 K and cold in tea is 303/1 K; the scale order of the two words agrees with the magnitudes here; compared on the temperature scale in K",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2739,11 +2739,11 @@
    "same_answer": true
   },
   {
-   "answer": "No: cold in tea is hotter than hot in tea is false -- cold in tea is 303/1 K and hot in tea is 363/1 K; the scale order of the two words agrees with the magnitudes here",
+   "answer": "No: cold in tea is hotter than hot in tea is false -- cold in tea is 303/1 K and hot in tea is 363/1 K; the scale order of the two words agrees with the magnitudes here; compared on the temperature scale in K",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "No: cold in tea is hotter than hot in tea is false -- cold in tea is 303/1 K and hot in tea is 363/1 K; the scale order of the two words agrees with the magnitudes here",
+   "direct_answer": "No: cold in tea is hotter than hot in tea is false -- cold in tea is 303/1 K and hot in tea is 363/1 K; the scale order of the two words agrees with the magnitudes here; compared on the temperature scale in K",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2754,11 +2754,11 @@
    "same_answer": true
   },
   {
-   "answer": "No: warm in tea is as hot as cold in stellar_surface is false -- warm in tea is 343/1 K and cold in stellar_surface is 8000/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it",
+   "answer": "No: warm in tea is as hot as cold in stellar_surface is false -- warm in tea is 343/1 K and cold in stellar_surface is 8000/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it; compared on the temperature scale in K",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "No: warm in tea is as hot as cold in stellar_surface is false -- warm in tea is 343/1 K and cold in stellar_surface is 8000/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it",
+   "direct_answer": "No: warm in tea is as hot as cold in stellar_surface is false -- warm in tea is 343/1 K and cold in stellar_surface is 8000/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it; compared on the temperature scale in K",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3009,11 +3009,11 @@
    "same_answer": true
   },
   {
-   "answer": "atomic_weight_u of C = 12011/1000 (= 12.011) is below atomic_weight_u of O = 15999/1000 (= 15.999), by an exact 997/250, both read on the element:atomic_weight_u scale",
+   "answer": "atomic_weight_u of carbon (C) = 12011/1000 (= 12.011) is below atomic_weight_u of oxygen (O) = 15999/1000 (= 15.999), by an exact 997/250, both read on the mass scale in u on the element:atomic_weight_u scale",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "atomic_weight_u of C = 12011/1000 (= 12.011) is below atomic_weight_u of O = 15999/1000 (= 15.999), by an exact 997/250, both read on the element:atomic_weight_u scale",
+   "direct_answer": "atomic_weight_u of carbon (C) = 12011/1000 (= 12.011) is below atomic_weight_u of oxygen (O) = 15999/1000 (= 15.999), by an exact 997/250, both read on the mass scale in u on the element:atomic_weight_u scale",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3024,11 +3024,11 @@
    "same_answer": true
   },
   {
-   "answer": "molar_mass_u of water = 3603/200 (= 18.015) is below molar_mass_u of ethanol = 46069/1000 (= 46.069), by an exact 14027/500, both read on the molecule:molar_mass_u scale",
+   "answer": "molar_mass_u of water = 3603/200 (= 18.015) is below molar_mass_u of ethanol = 46069/1000 (= 46.069), by an exact 14027/500, both read on the mass scale in u on the molecule:molar_mass_u scale",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "molar_mass_u of water = 3603/200 (= 18.015) is below molar_mass_u of ethanol = 46069/1000 (= 46.069), by an exact 14027/500, both read on the molecule:molar_mass_u scale",
+   "direct_answer": "molar_mass_u of water = 3603/200 (= 18.015) is below molar_mass_u of ethanol = 46069/1000 (= 46.069), by an exact 14027/500, both read on the mass scale in u on the molecule:molar_mass_u scale",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3084,11 +3084,11 @@
    "same_answer": true
   },
   {
-   "answer": "unsolved: ordering (unreadable): the row 'water' is held by molecule, carrier:lexicon, carrier:molecules and has no field 'atomic_weight_u'; it answers to: arity, atom_count, charge, composition, contains, counts, distinct_elements, electron_count, elements, essential_for, form_of, formula, heteroatom_count, hill_formula, is_a, kind, missing_fields, molar_mass_u, n_primitives_set, name, physical_dims, pos, primitives, triples, valence_electron_total",
+   "answer": "unsolved: ordering (unreadable): the row 'water' is held by molecule, substance_point, carrier:lexicon, carrier:molecules and has no field 'atomic_weight_u'; it answers to: arity, atom_count, boiling_point_K, charge, composition, contains, counts, distinct_elements, electron_count, elements, essential_for, form_of, formula, heteroatom_count, hill_formula, is_a, kind, missing_fields, molar_mass_u, n_primitives_set, name, physical_dims, pos, pressure_kPa, primitives, source, state, triples, valence_electron_total",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "unsolved: ordering (unreadable): the row 'water' is held by molecule, carrier:lexicon, carrier:molecules and has no field 'atomic_weight_u'; it answers to: arity, atom_count, charge, composition, contains, counts, distinct_elements, electron_count, elements, essential_for, form_of, formula, heteroatom_count, hill_formula, is_a, kind, missing_fields, molar_mass_u, n_primitives_set, name, physical_dims, pos, primitives, triples, valence_electron_total",
+   "direct_answer": "unsolved: ordering (unreadable): the row 'water' is held by molecule, substance_point, carrier:lexicon, carrier:molecules and has no field 'atomic_weight_u'; it answers to: arity, atom_count, boiling_point_K, charge, composition, contains, counts, distinct_elements, electron_count, elements, essential_for, form_of, formula, heteroatom_count, hill_formula, is_a, kind, missing_fields, molar_mass_u, n_primitives_set, name, physical_dims, pos, pressure_kPa, primitives, source, state, triples, valence_electron_total",
    "direct_ok": false,
    "escalated": false,
    "expect": "refusal",
@@ -3099,11 +3099,11 @@
    "same_answer": true
   },
   {
-   "answer": "the largest atomic_weight_u over the 118 rows of element is 36902/125 (= 295.216), attained by Og, ahead of the next distinct value by an exact 201/200, every row read on the element:atomic_weight_u scale",
+   "answer": "the largest atomic_weight_u over the 118 rows of element is 36902/125 (= 295.216), attained by Og (Oganesson), ahead of the next distinct value by an exact 201/200, every row read on the element:atomic_weight_u scale",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "the largest atomic_weight_u over the 118 rows of element is 36902/125 (= 295.216), attained by Og, ahead of the next distinct value by an exact 201/200, every row read on the element:atomic_weight_u scale",
+   "direct_answer": "the largest atomic_weight_u over the 118 rows of element is 36902/125 (= 295.216), attained by Og (Oganesson), ahead of the next distinct value by an exact 201/200, every row read on the element:atomic_weight_u scale",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3114,11 +3114,11 @@
    "same_answer": true
   },
   {
-   "answer": "the smallest atomic_weight_u over the 118 rows of element is 126/125 (= 1.008), attained by H, ahead of the next distinct value by an exact 14973/5000, every row read on the element:atomic_weight_u scale",
+   "answer": "the smallest atomic_weight_u over the 118 rows of element is 126/125 (= 1.008), attained by H (Hydrogen), ahead of the next distinct value by an exact 14973/5000, every row read on the element:atomic_weight_u scale",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "the smallest atomic_weight_u over the 118 rows of element is 126/125 (= 1.008), attained by H, ahead of the next distinct value by an exact 14973/5000, every row read on the element:atomic_weight_u scale",
+   "direct_answer": "the smallest atomic_weight_u over the 118 rows of element is 126/125 (= 1.008), attained by H (Hydrogen), ahead of the next distinct value by an exact 14973/5000, every row read on the element:atomic_weight_u scale",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3639,11 +3639,11 @@
    "same_answer": true
   },
   {
-   "answer": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 codewords. [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] Also: (data file, copula:is) The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 c [src/glm_universal/reasoning/_data/evidence_model_study.json#p0.s0] (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1]",
+   "answer": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 codewords. [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] Also: (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1] (state document, copula:is) The Golay code is the first case and the Lean address book the second, which is why one is regenerated from twelve rows and the other is stored beside its digest. [MASTER_PLAN.md#p1505.s3]",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 codewords. [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] Also: (data file, copula:is) The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 c [src/glm_universal/reasoning/_data/evidence_model_study.json#p0.s0] (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1]",
+   "direct_answer": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 codewords. [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] Also: (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1] (state document, copula:is) The Golay code is the first case and the Lean address book the second, which is why one is regenerated from twelve rows and the other is stored beside its digest. [MASTER_PLAN.md#p1505.s3]",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3654,11 +3654,11 @@
    "same_answer": true
   },
   {
-   "answer": "a digest addresses … integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (25/37, AGENTS.md#p25.s10); never (18/27, AGENTS.md#p25.s10); meaning (21/21, AGENTS.md#p25.s10); d3 (13/31, AGENTS.md#p25.s10); the (7/19, src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0)",
+   "answer": "a digest addresses … integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (25/37, AGENTS.md#p26.s10); never (18/27, AGENTS.md#p26.s10); meaning (21/21, AGENTS.md#p26.s10); d3 (13/31, AGENTS.md#p26.s10); the (7/19, src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0)",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "a digest addresses … integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (25/37, AGENTS.md#p25.s10); never (18/27, AGENTS.md#p25.s10); meaning (21/21, AGENTS.md#p25.s10); d3 (13/31, AGENTS.md#p25.s10); the (7/19, src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0)",
+   "direct_answer": "a digest addresses … integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (25/37, AGENTS.md#p26.s10); never (18/27, AGENTS.md#p26.s10); meaning (21/21, AGENTS.md#p26.s10); d3 (13/31, AGENTS.md#p26.s10); the (7/19, src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0)",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3669,11 +3669,11 @@
    "same_answer": true
   },
   {
-   "answer": "unsolved: corpus (define): the corpus mentions 'zyxwv' in 14 sentences of 11 documents but no sentence defines it by a declared pattern",
+   "answer": "unsolved: corpus (define): the corpus mentions 'zyxwv' in 13 sentences of 10 documents but no sentence defines it by a declared pattern",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "unsolved: corpus (define): the corpus mentions 'zyxwv' in 14 sentences of 11 documents but no sentence defines it by a declared pattern",
+   "direct_answer": "unsolved: corpus (define): the corpus mentions 'zyxwv' in 13 sentences of 10 documents but no sentence defines it by a declared pattern",
    "direct_ok": false,
    "escalated": false,
    "expect": "refusal",
@@ -3684,11 +3684,11 @@
    "same_answer": true
   },
   {
-   "answer": "'seven' sits at the Leech point (72, 44, 26, 54, 18, 62, 0, 0, 44, 44, 72, 46, 18, 26, 28, 36, 0, 64, 0, 0, 44, 26, 28, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'is _' 3, 'and _' 6, '1 _' 2, 'of _' 7, 'in _' 5, 'by _' 5, 'to _' 8, 'for _' 5, '_ the' 2, '_ a' 3, '_ is' 3, '_ and' 4, '_ of' 7, '_ in' 5, '_ by' 3, '_ to' 3. Its nearest words on the lattice (squared distance): three (3008), ten (3600), four (3744), two (4096), six (5120), five (5488), twelve (5776), nine (5984), symmetry (7104), tool (7232). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 312 from that middle squared, with 4 coordinates raised and 19 lowered (highest 'the _' at 8, 'to _' at 8, '_ of' at 7); the nearest word 'three' lies 3008 away on the lattice, reached along '_ for' +27, '2 _' +17, '_ a' -17; the end of the list: nothing else stands at the last distance. The nearest list is certified tie-complete: 611 of 10258 addresses were measured and no unmeasured one can be as near as the last word (bound 7236).",
+   "answer": "'seven' sits at the Leech point (72, 44, 54, 28, 18, 62, 0, 0, 54, 46, 72, 28, 18, 26, 34, 18, 0, 62, 0, 0, 46, 26, 36, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, 'to _' 8, '3 _' 3, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ to' 4. Its nearest words on the lattice (squared distance): four (2928), three (3152), five (3184), ten (3424), two (3968), six (4624), one (5568), nine (5664), work (6224), data (6864). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 321 from that middle squared, with 4 coordinates raised and 18 lowered (highest 'the _' at 8, 'to _' at 8, '_ of' at 7); the nearest word 'four' lies 2928 away on the lattice, reached along '_ 0' +28, '2 _' +26, '_ is' +18; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 697 of 10201 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6864).",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "'seven' sits at the Leech point (72, 44, 26, 54, 18, 62, 0, 0, 44, 44, 72, 46, 18, 26, 28, 36, 0, 64, 0, 0, 44, 26, 28, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'is _' 3, 'and _' 6, '1 _' 2, 'of _' 7, 'in _' 5, 'by _' 5, 'to _' 8, 'for _' 5, '_ the' 2, '_ a' 3, '_ is' 3, '_ and' 4, '_ of' 7, '_ in' 5, '_ by' 3, '_ to' 3. Its nearest words on the lattice (squared distance): three (3008), ten (3600), four (3744), two (4096), six (5120), five (5488), twelve (5776), nine (5984), symmetry (7104), tool (7232). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 312 from that middle squared, with 4 coordinates raised and 19 lowered (highest 'the _' at 8, 'to _' at 8, '_ of' at 7); the nearest word 'three' lies 3008 away on the lattice, reached along '_ for' +27, '2 _' +17, '_ a' -17; the end of the list: nothing else stands at the last distance. The nearest list is certified tie-complete: 611 of 10258 addresses were measured and no unmeasured one can be as near as the last word (bound 7236).",
+   "direct_answer": "'seven' sits at the Leech point (72, 44, 54, 28, 18, 62, 0, 0, 54, 46, 72, 28, 18, 26, 34, 18, 0, 62, 0, 0, 46, 26, 36, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, 'to _' 8, '3 _' 3, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ to' 4. Its nearest words on the lattice (squared distance): four (2928), three (3152), five (3184), ten (3424), two (3968), six (4624), one (5568), nine (5664), work (6224), data (6864). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 321 from that middle squared, with 4 coordinates raised and 18 lowered (highest 'the _' at 8, 'to _' at 8, '_ of' at 7); the nearest word 'four' lies 2928 away on the lattice, reached along '_ 0' +28, '2 _' +26, '_ is' +18; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 697 of 10201 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6864).",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -4074,11 +4074,11 @@
    "same_answer": true
   },
   {
-   "answer": "atomic_weight_u of C = 12011/1000 (= 12.011) is below molar_mass_u of water = 3603/200 (= 18.015), by an exact 1501/250, compared in u by the declared conversions element:atomic_weight_u x1 and molecule:molar_mass_u x1",
+   "answer": "atomic_weight_u of carbon (C) = 12011/1000 (= 12.011) is below molar_mass_u of water = 3603/200 (= 18.015), by an exact 1501/250, compared on the mass scale in u by the declared conversions element:atomic_weight_u x1 and molecule:molar_mass_u x1",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "atomic_weight_u of C = 12011/1000 (= 12.011) is below molar_mass_u of water = 3603/200 (= 18.015), by an exact 1501/250, compared in u by the declared conversions element:atomic_weight_u x1 and molecule:molar_mass_u x1",
+   "direct_answer": "atomic_weight_u of carbon (C) = 12011/1000 (= 12.011) is below molar_mass_u of water = 3603/200 (= 18.015), by an exact 1501/250, compared on the mass scale in u by the declared conversions element:atomic_weight_u x1 and molecule:molar_mass_u x1",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -4089,11 +4089,11 @@
    "same_answer": true
   },
   {
-   "answer": "ionization_energy_eV of H = 6799/500 (= 13.598) is above homonuclear_bde_kJ_per_mol of H = 436/1 (= 436), by an exact 547504716382981018877/625000000000000000, compared in kJ/mol by the declared conversions element:ionization_energy_eV x120606665154137523/1250000000000000 and element:homonuclear_bde_kJ_per_mol x1",
+   "answer": "ionization_energy_eV of hydrogen (H) = 6799/500 (= 13.598) is above homonuclear_bde_kJ_per_mol of hydrogen (H) = 436/1 (= 436), by an exact 547504716382981018877/625000000000000000, compared on the molar energy scale in kJ/mol by the declared conversions element:ionization_energy_eV x120606665154137523/1250000000000000 and element:homonuclear_bde_kJ_per_mol x1",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "ionization_energy_eV of H = 6799/500 (= 13.598) is above homonuclear_bde_kJ_per_mol of H = 436/1 (= 436), by an exact 547504716382981018877/625000000000000000, compared in kJ/mol by the declared conversions element:ionization_energy_eV x120606665154137523/1250000000000000 and element:homonuclear_bde_kJ_per_mol x1",
+   "direct_answer": "ionization_energy_eV of hydrogen (H) = 6799/500 (= 13.598) is above homonuclear_bde_kJ_per_mol of hydrogen (H) = 436/1 (= 436), by an exact 547504716382981018877/625000000000000000, compared on the molar energy scale in kJ/mol by the declared conversions element:ionization_energy_eV x120606665154137523/1250000000000000 and element:homonuclear_bde_kJ_per_mol x1",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -4801,7 +4801,7 @@
   "holds": true,
   "principled_refusals_converted": []
  },
- "source_digest": "bb8d23b3da7df27263ce5d45c2a2ed786fa7e069e1f0764ff77498775d8e1a8a",
+ "source_digest": "d1644908d2ef38a628b086fc4d175606edd8cb927f6af9359ec55716ed794257",
  "tallest_ladder": 3,
  "utility": {
   "answered": 8,
