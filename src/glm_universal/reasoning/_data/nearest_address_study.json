@@ -73,10 +73,10 @@
   "N1": true,
   "N2": true,
   "N3": true,
-  "Q1": true,
+  "Q1": false,
   "W1": true
  },
- "met": 6,
+ "met": 5,
  "questions": {
   "answered": 8,
   "as_declared": 8,
@@ -85,7 +85,7 @@
   "mutants_rejected": 16,
   "questions": 13,
   "reads": 5,
-  "reads_sound": 5,
+  "reads_sound": 0,
   "rows": [
    {
     "address": true,
@@ -149,7 +149,7 @@
    },
    {
     "address": true,
-    "answer": "nearest to chemistry:C moved on 8 coordinates by 1/2 (codeword 29) among the 142 carriers of the address table: chemistry:C (|q-c|^2 = 2/1), chemistry:N (|q-c|^2 = 7470319818358298590009/25000000000000), chemistry:B (|q-c|^2 = 1270245803483/4000), chemistry:Be (|q-c|^2 = 363935741038513399489/1000000000000), chemistry:O (|q-c|^2 = 364117217710452956041/1000000000000); the guarded read certifies the head at rung 2A: no other carrier lies within 17280.447 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the head is the carrier the point came from, chemistry:C (GLM.NearestAddress.ranking_head_origin)",
+    "answer": "nearest to chemistry:C moved on 8 coordinates by 1/2 (codeword 29) among the 142 carriers of the address table: chemistry:C (|q-c|^2 = 2/1), chemistry:N (|q-c|^2 = 7470319818358298590009/25000000000000), chemistry:B (|q-c|^2 = 1270245803483/4000), chemistry:Be (|q-c|^2 = 363935741038513399489/1000000000000), chemistry:O (|q-c|^2 = 364117217710452956041/1000000000000); the guarded read certifies the head at rung 2A: no other carrier lies within 17280.447 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the head is the carrier the point came from, chemistry:C (GLM.NearestAddress.ranking_head_origin); the ranking is complete: 5 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 386259554901121/1000000)",
     "as_declared": true,
     "certified": true,
     "head": "chemistry:C",
@@ -160,11 +160,11 @@
     "ok": true,
     "question": "nearest to C moved 8 by 1/2",
     "reason": "",
-    "script": true
+    "script": false
    },
    {
     "address": true,
-    "answer": "nearest to the given point among the 142 carriers of the address table: mathematics:golay_codeword_1 (|q-c|^2 = 0/1), mathematics:rational_root_thirds (|q-c|^2 = 20/3), mathematics:golay_codeword_2 (|q-c|^2 = 8/1), mathematics:hexacode_word_2 (|q-c|^2 = 10/1), physics:angle (|q-c|^2 = 11/1); the guarded read certifies the head at rung A/2: no other carrier lies within 2.581 of the point (GLM.NearestAddress.ranking_tail_outside)",
+    "answer": "nearest to the given point among the 142 carriers of the address table: mathematics:golay_codeword_1 (|q-c|^2 = 0/1), mathematics:rational_root_thirds (|q-c|^2 = 20/3), mathematics:golay_codeword_2 (|q-c|^2 = 8/1), mathematics:hexacode_word_2 (|q-c|^2 = 10/1), physics:angle (|q-c|^2 = 11/1); the guarded read certifies the head at rung A/2: no other carrier lies within 2.581 of the point (GLM.NearestAddress.ranking_tail_outside); the ranking is complete: 35 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 16/1)",
     "as_declared": true,
     "certified": true,
     "head": "mathematics:golay_codeword_1",
@@ -175,11 +175,11 @@
     "ok": true,
     "question": "nearest to 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0",
     "reason": "",
-    "script": true
+    "script": false
    },
    {
     "address": true,
-    "answer": "nearest to harmonics:perfect_fifth moved on 2 coordinates by 2 (codeword 102) among the 142 carriers of the address table: harmonics:perfect_fifth (|q-c|^2 = 8/1), harmonics:octave (|q-c|^2 = 24189306976481/274877906944), harmonics:perfect_fourth (|q-c|^2 = 8151589211050108069361089/77633639847061371224064); the guarded read refuses (no rung certifies the point), so the head, harmonics:perfect_fifth, is the strict nearest by scan but no margin is certified",
+    "answer": "nearest to harmonics:perfect_fifth moved on 2 coordinates by 2 (codeword 102) among the 142 carriers of the address table: harmonics:perfect_fifth (|q-c|^2 = 8/1), harmonics:octave (|q-c|^2 = 24189306976481/274877906944), harmonics:perfect_fourth (|q-c|^2 = 8151589211050108069361089/77633639847061371224064); the guarded read refuses (no rung certifies the point), so the head, harmonics:perfect_fifth, is the strict nearest by scan but no margin is certified; the ranking is complete: 53 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 134/1)",
     "as_declared": true,
     "certified": false,
     "head": "harmonics:perfect_fifth",
@@ -190,11 +190,11 @@
     "ok": true,
     "question": "nearest 3 to harmonics:perfect_fifth moved 2 by 2",
     "reason": "",
-    "script": true
+    "script": false
    },
    {
     "address": true,
-    "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); to separate them, the GLM asks: Does its description mention 'absorbed'? (yes: physics:absorptance; no: physics:albedo) -- reply as the next turn, or ask `nearest to albedo moved 4 by 1/4 given word:absorbed is <reply>`",
+    "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); the ranking is complete: 36 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 481/16); to separate them, the GLM asks: Does its description mention 'absorbed'? (yes: physics:absorptance; no: physics:albedo) -- reply as the next turn, or ask `nearest to albedo moved 4 by 1/4 given word:absorbed is <reply>`",
     "as_declared": null,
     "certified": true,
     "head": "physics:absorptance",
@@ -205,11 +205,11 @@
     "ok": true,
     "question": "nearest to albedo moved 4 by 1/4",
     "reason": "",
-    "script": true
+    "script": false
    },
    {
     "address": true,
-    "answer": "nearest to lexicon:energy moved on 24 coordinates by 1/4 (codeword 118) among the 142 carriers of the address table: lexicon:energy (|q-c|^2 = 3/2), physics:air_density (|q-c|^2 = 12107/16), physics:action_potential_amplitude (|q-c|^2 = 13187/16), physics:abbe_dispersion_number (|q-c|^2 = 14739/16), physics:alfven_speed (|q-c|^2 = 15667/16); the guarded read certifies the head at rung C: no other carrier lies within 23.035 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the head is the carrier the point came from, lexicon:energy (GLM.NearestAddress.ranking_head_origin)",
+    "answer": "nearest to lexicon:energy moved on 24 coordinates by 1/4 (codeword 118) among the 142 carriers of the address table: lexicon:energy (|q-c|^2 = 3/2), physics:air_density (|q-c|^2 = 12107/16), physics:action_potential_amplitude (|q-c|^2 = 13187/16), physics:abbe_dispersion_number (|q-c|^2 = 14739/16), physics:alfven_speed (|q-c|^2 = 15667/16); the guarded read certifies the head at rung C: no other carrier lies within 23.035 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the head is the carrier the point came from, lexicon:energy (GLM.NearestAddress.ranking_head_origin); the ranking is complete: 60 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 4343/4)",
     "as_declared": null,
     "certified": true,
     "head": "lexicon:energy",
@@ -220,11 +220,11 @@
     "ok": true,
     "question": "nearest to energy moved 24 by 1/4",
     "reason": "",
-    "script": true
+    "script": false
    },
    {
     "address": true,
-    "answer": "nearest to mathematics:golay_codeword_1 moved on 4 coordinates by 3/2 (codeword 87) among the 142 carriers of the address table: mathematics:golay_codeword_1 (|q-c|^2 = 9/1), mathematics:rational_root_thirds (|q-c|^2 = 47/3); the guarded read refuses (no rung certifies the point), so the head, mathematics:golay_codeword_1, is the strict nearest by scan but no margin is certified",
+    "answer": "nearest to mathematics:golay_codeword_1 moved on 4 coordinates by 3/2 (codeword 87) among the 142 carriers of the address table: mathematics:golay_codeword_1 (|q-c|^2 = 9/1), mathematics:rational_root_thirds (|q-c|^2 = 47/3); the guarded read refuses (no rung certifies the point), so the head, mathematics:golay_codeword_1, is the strict nearest by scan but no margin is certified; the ranking is complete: 35 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 16/1)",
     "as_declared": null,
     "certified": false,
     "head": "mathematics:golay_codeword_1",
@@ -235,11 +235,11 @@
     "ok": true,
     "question": "nearest 2 to golay_codeword_1 moved 4 by 3/2",
     "reason": "",
-    "script": true
+    "script": false
    },
    {
     "address": true,
-    "answer": "nearest to the given point among the 142 carriers of the address table: mathematics:golay_codeword_0 (|q-c|^2 = 0/1), mathematics:hexacode_word_0 (|q-c|^2 = 0/1), mathematics:high_denominator_2x3 (|q-c|^2 = 142942917478/940839860961), mathematics:axis_root_e0 (|q-c|^2 = 1/1), physics:angle (|q-c|^2 = 1/1); the guarded read refuses (no rung certifies the point), so the first 2 are at one distance (mathematics:golay_codeword_0, mathematics:hexacode_word_0) but no margin is certified; to separate them, the GLM asks: What is its field order? (2: mathematics:golay_codeword_0; 4: mathematics:hexacode_word_0) -- reply as the next turn, or ask `nearest to 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 given attr:field_order is <reply>`",
+    "answer": "nearest to the given point among the 142 carriers of the address table: mathematics:golay_codeword_0 (|q-c|^2 = 0/1), mathematics:hexacode_word_0 (|q-c|^2 = 0/1), mathematics:high_denominator_2x3 (|q-c|^2 = 142942917478/940839860961), mathematics:axis_root_e0 (|q-c|^2 = 1/1), physics:angle (|q-c|^2 = 1/1); the guarded read refuses (no rung certifies the point), so the first 2 are at one distance (mathematics:golay_codeword_0, mathematics:hexacode_word_0) but no margin is certified; the ranking is complete: 35 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 16/1); to separate them, the GLM asks: What is its field order? (2: mathematics:golay_codeword_0; 4: mathematics:hexacode_word_0) -- reply as the next turn, or ask `nearest to 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 given attr:field_order is <reply>`",
     "as_declared": null,
     "certified": false,
     "head": "mathematics:golay_codeword_0",
@@ -250,11 +250,11 @@
     "ok": true,
     "question": "nearest to 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0",
     "reason": "",
-    "script": true
+    "script": false
    },
    {
     "address": true,
-    "answer": "nearest to physics:acceleration moved on 8 coordinates by 1/4 (codeword 7) among the 142 carriers of the address table: physics:acceleration (|q-c|^2 = 1/2), physics:angular_acceleration (|q-c|^2 = 5/1), physics:angular_frequency (|q-c|^2 = 17/2), mathematics:axis_root_e0 (|q-c|^2 = 27/2), mathematics:identity_4x4 (|q-c|^2 = 14/1); the guarded read certifies the head at rung Z: no other carrier lies within 1.292 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the head is the carrier the point came from, physics:acceleration (GLM.NearestAddress.ranking_head_origin)",
+    "answer": "nearest to physics:acceleration moved on 8 coordinates by 1/4 (codeword 7) among the 142 carriers of the address table: physics:acceleration (|q-c|^2 = 1/2), physics:angular_acceleration (|q-c|^2 = 5/1), physics:angular_frequency (|q-c|^2 = 17/2), mathematics:axis_root_e0 (|q-c|^2 = 27/2), mathematics:identity_4x4 (|q-c|^2 = 14/1); the guarded read certifies the head at rung Z: no other carrier lies within 1.292 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the head is the carrier the point came from, physics:acceleration (GLM.NearestAddress.ranking_head_origin); the ranking is complete: 35 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 16/1)",
     "as_declared": null,
     "certified": true,
     "head": "physics:acceleration",
@@ -265,10 +265,10 @@
     "ok": true,
     "question": "nearest to physics:acceleration moved 8 by 1/4 word 7",
     "reason": "",
-    "script": true
+    "script": false
    }
   ],
-  "scripts": 8
+  "scripts": 0
  },
  "sets": {
   "sets": {
@@ -365,7 +365,7 @@
    "refused_head_tied": 128
   }
  },
- "source_digest": "ae60c288ac4f90517a00587ae2d350a511b92f7bcc3ae73355616294f64fc605",
+ "source_digest": "29761651339a819d0e5749f61eea8197f9b67238111435e7f44f42516deb13c5",
  "taken": 7,
  "wiring": {
   "census": {
@@ -383,27 +383,46 @@
     "coordinate_junction_study",
     "corpus_resample",
     "counter_lasso",
+    "derive_dashboard",
+    "derive_facade",
+    "derive_tasks",
+    "dialogue_rest",
+    "dialogue_rest_tasks",
     "document_tree",
+    "dynamic_plan",
     "evidence_in_use_study",
     "evidence_model_study",
     "exact_arithmetic_study",
+    "fabrication_plan",
     "fold_machine_study",
+    "formula_wheel_ranking",
     "frame_operator_study",
     "frame_plane_study",
     "generate_not_store",
+    "hidden_memory_words",
     "hole_reports_l5_study",
     "improper_frame_study",
     "improper_units_study",
     "inert_counter",
     "intake_capability_study",
+    "intake_census",
+    "item_depth",
     "l5_first_budget",
+    "lattice_shortcut",
+    "leech_class_map",
     "lorentzian_evidence_study",
     "lorentzian_lift_study",
     "lorentzian_majority_study",
+    "machine_composition",
+    "machine_dynamics",
     "machine_reading_frozen",
+    "method_discovery",
     "nearest_address_study",
     "nearest_question_study",
+    "noisecore_engine",
+    "noisecore_primality",
     "operations",
+    "physical_plan",
     "pi_machine_study",
     "pipeline_ask_study",
     "pipeline_kit_crosscheck",
@@ -412,18 +431,24 @@
     "probe_budget",
     "quadratic_lasso",
     "quoted_measurements_study",
+    "read_perspective",
+    "residue_anchor",
     "resumed_dialogue_study",
     "reversibility",
-    "spatial_arithmetic",
+    "route_assembly",
     "stacked_dialogue_study",
     "stray_blind",
     "ties_ladder_frozen",
     "tool_machine_study",
+    "totient_cycles",
     "trajectory_licensing",
-    "wobble_registry"
+    "wobble_registry",
+    "word_certificate_study",
+    "yaml_tag_tasks",
+    "yaml_tags"
    ],
-   "reached": 201,
-   "reasoning": 252,
+   "reached": 309,
+   "reasoning": 385,
    "stale_declarations": [],
    "undeclared": []
   },
