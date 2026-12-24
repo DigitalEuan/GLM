@@ -4,6 +4,12 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 500: ``invariant_breaks`` and
+``refute_by_invariant`` of ``COLOUR_INDUCTION_STUDY.md`` §23 -- the
+demonstration invariants (shape, colour counts, no new colour) that a fully
+read survivor's output on the query breaks; measured and not shipped, so
+``read_task``, ``verdict`` and the shipped vocabulary are unchanged).*
+
 *Last altered 23 December 2026 (Phase 499: the readable frame probe of
 ``COLOUR_INDUCTION_STUDY.md`` §22 -- ``frame_probe_pool`` builds small
 frame grids the local-rule candidate ``local_rule_3x3`` can fully read,
@@ -213,7 +219,7 @@ __all__ = [
     "parse_task", "is_colour_task", "background", "components",
     "operators", "CHAIN_MIN_STEPS", "CHAIN_MAX_STEPS", "CHAIN_STEP_BOUND",
     "chain_steps", "FITTED", "CANDIDATE_FITTED", "CANDIDATE_SMALL",
-    "read_invariants",
+    "read_invariants", "invariant_breaks", "refute_by_invariant",
     "read_task", "verdict",
     "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
     "local_rule_pool", "local_rule_ask_choice", "local_rule_ask_loop",
@@ -1257,6 +1263,54 @@ def _skip_op(inv: Dict[str, bool], count_keep: bool, shape_keep: bool) -> bool:
     if shape_keep and not inv["shape_kept"]:
         return True
     return False
+
+
+def invariant_breaks(pairs: Pairs, query: Grid,
+                     output: Optional[Grid]) -> Tuple[str, ...]:
+    """The demonstration invariants an output breaks on the query (Phase
+    500): labels in fixed order ``shape``, ``counts``, ``new_colour`` for
+    each of shape, colour counts and no new colour that every demonstration
+    keeps (:func:`read_invariants`) and ``output`` breaks against ``query``;
+    ``()`` when ``output`` is ``None``."""
+    if output is None:
+        return ()
+    inv = read_invariants(pairs)
+    breaks: List[str] = []
+    if inv["shape_kept"] and _shape(output) != _shape(query):
+        breaks.append("shape")
+    if inv["counts_kept"] and _colours(output) != _colours(query):
+        breaks.append("counts")
+    if inv["no_new_colour"] and not (set(_colours(output))
+                                     <= set(_colours(query))):
+        breaks.append("new_colour")
+    return tuple(breaks)
+
+
+def refute_by_invariant(pairs: Pairs, query: Grid,
+                        reading: Dict[str, object]) -> Dict[str, object]:
+    """The reading with every fully read survivor removed whose output
+    breaks a demonstration invariant on the query (Phase 500).  A survivor
+    with an unread label, a survivor with no output and a survivor with no
+    break are kept; ``refuted`` lists the removed survivors in survivor
+    order as ``{name, kind, breaks}``.  ``read_task`` and ``verdict`` are
+    unchanged."""
+    surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
+    kept: List[Survivor] = []
+    refuted: List[Dict[str, object]] = []
+    for s in surv:
+        if s.unread or s.output is None:
+            kept.append(s)
+            continue
+        breaks = invariant_breaks(pairs, query, s.output)
+        if breaks:
+            refuted.append({"name": s.name, "kind": s.kind,
+                            "breaks": list(breaks)})
+        else:
+            kept.append(s)
+    out = dict(reading)
+    out["survivors"] = kept
+    out["refuted"] = refuted
+    return out
 
 
 # ── reading a task ─────────────────────────────────────────────────────────

@@ -5,6 +5,8 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 23 December 2026 (Phase 500: ``invariant_refute`` measures the demonstration-invariant test of ``COLOUR_INDUCTION_STUDY.md`` §23 — removing a fully read survivor whose output on the query breaks shape, colour counts or no new colour kept by every demonstration — against the shipped gate over the 1,800 synthetic queries and the 50 stored ARC tasks with the shipped fitted set and with each local-rule candidate added, counts accidental invariants and records the block ``invariant_refute``; measured and not shipped).*
+
 *Last altered 23 December 2026 (Phase 499: ``frame_ask`` measures the declared continuation on the 7 still-refused candidate-unread synthetic queries of ``COLOUR_INDUCTION_STUDY.md`` §20 — local probes up to 12 asks, the shipped ``ask_loop`` if unread, then the new readable frame probe if ambiguous — and the stored report is retaken with the ``frame_ask`` block; the candidate is not in the shipped ``FITTED``).*
 
 *Last altered 23 December 2026 (Phase 498: ``local_rule_small`` measures the structured local-rule class ``CANDIDATE_SMALL`` of ``COLOUR_INDUCTION_STUDY.md`` §21 on the seen 50 stored ARC tasks and the 1,800 synthetic queries — its own fits and grades, and the synthetic reading with it added to the fitted list — and the stored report is retaken with the ``local_rule_small`` block; the candidate is not in the shipped ``FITTED``).*
@@ -120,7 +122,7 @@ from . import pipeline_kit as pk
 __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
            "task", "task_with_rule", "synthetic", "arc",
            "local_rule_candidate", "local_rule_ask", "local_rule_ask_needs",
-           "local_rule_small", "frame_ask", "binary",
+           "local_rule_small", "frame_ask", "invariant_refute", "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -1085,6 +1087,239 @@ def frame_ask() -> Dict[str, object]:
     }
 
 
+def _vgrade(v: Dict[str, object], truth: Optional[Grid]) -> str:
+    if v["status"] != "answered":
+        return "refused"
+    return "right" if v.get("answer") == truth else "wrong"
+
+
+def invariant_refute() -> Dict[str, object]:
+    """Measure Phase 500 (``COLOUR_INDUCTION_STUDY.md`` §23): compare the
+    shipped gate with the gate refined by ``ci.refute_by_invariant`` on the
+    1,800 synthetic queries and the 50 stored ARC tasks, with the shipped
+    ``FITTED``, with ``CANDIDATE_FITTED`` added and with ``CANDIDATE_SMALL``
+    added; count accidental invariants; measure the candidates' own wrong
+    fits and the 7 still-refused queries of §20; and apply the declared
+    decision rule.  No solver, family or operator changes."""
+    def _gshape(g: Grid) -> Tuple[int, int]:
+        return (len(g), len(g[0]))
+
+    def _gcounts(g: Grid) -> Dict[int, int]:
+        counts: Dict[int, int] = {}
+        for row in g:
+            for colour in row:
+                counts[colour] = counts.get(colour, 0) + 1
+        return counts
+
+    sets = (
+        ("shipped", ci.FITTED),
+        ("local_rule_3x3", ci.FITTED + (ci.CANDIDATE_FITTED,)),
+        ("local_rule_small", ci.FITTED + (ci.CANDIDATE_SMALL,)),
+    )
+    accidental: Dict[str, int] = {"shape": 0, "counts": 0,
+                                   "new_colour": 0}
+    accidental_list: List[Dict[str, object]] = []
+    for fam_name in IN_VOCAB + OUT_VOCAB:
+        for d in DEMOS:
+            for qn in range(QUERIES):
+                seed = qn + 1000 * d
+                pairs, (qx, qy) = task(fam_name, seed, d)
+                inv = ci.read_invariants(pairs)
+                if inv["shape_kept"] and _gshape(qy) != _gshape(qx):
+                    accidental["shape"] += 1
+                    accidental_list.append({
+                        "family": fam_name, "demos": d, "query": qn,
+                        "invariant": "shape"})
+                if inv["counts_kept"] and _gcounts(qy) != _gcounts(qx):
+                    accidental["counts"] += 1
+                    accidental_list.append({
+                        "family": fam_name, "demos": d, "query": qn,
+                        "invariant": "counts"})
+                if inv["no_new_colour"] and not (
+                        set(_gcounts(qy)) <= set(_gcounts(qx))):
+                    accidental["new_colour"] += 1
+                    accidental_list.append({
+                        "family": fam_name, "demos": d, "query": qn,
+                        "invariant": "new_colour"})
+
+    synthetic: Dict[str, object] = {}
+    candidate_fits: Dict[str, object] = {}
+    refused_seven: Dict[str, object] = {"queries": 0, "refuted": 0,
+                                        "list": []}
+    arc: Dict[str, object] = {}
+    names = ci.arc_names()
+    for label, fitted in sets:
+        base = {"in": {"right": 0, "wrong": 0, "refused": 0},
+                "out": {"right": 0, "wrong": 0, "refused": 0}}
+        refined = {"in": {"right": 0, "wrong": 0, "refused": 0},
+                   "out": {"right": 0, "wrong": 0, "refused": 0}}
+        statuses: Dict[str, int] = {}
+        ref_q = ref_s = ref_wrong = ref_right = 0
+        changed: List[Dict[str, object]] = []
+        cand = {ci.CANDIDATE_FITTED.name: ci.CANDIDATE_FITTED,
+                ci.CANDIDATE_SMALL.name: ci.CANDIDATE_SMALL}.get(label)
+        cf: Dict[str, object] = {"fits": 0, "right": 0, "wrong": 0,
+                                 "unread": 0, "wrong_refuted": 0,
+                                 "list": []}
+        for fam_name in IN_VOCAB + OUT_VOCAB:
+            side = "in" if fam_name in IN_VOCAB else "out"
+            for d in DEMOS:
+                for qn in range(QUERIES):
+                    seed = qn + 1000 * d
+                    pairs, (qx, qy), rule = task_with_rule(fam_name, seed,
+                                                           d)
+                    reading = ci.read_task(pairs, qx, fitted=fitted)
+                    vb = ci.verdict(reading)
+                    r2 = ci.refute_by_invariant(pairs, qx, reading)
+                    vn = ci.verdict(r2)
+                    ref = r2["refuted"]
+                    if ref:
+                        ref_q += 1
+                        ref_s += len(ref)
+                        wrong_names = {s.name
+                                       for s in reading["survivors"]
+                                       if not s.unread
+                                       and s.output is not None
+                                       and s.output != qy}
+                        for item in ref:
+                            if item["name"] in wrong_names:
+                                ref_wrong += 1
+                            else:
+                                ref_right += 1
+                    gb = _vgrade(vb, qy)
+                    gn = _vgrade(vn, qy)
+                    base[side][gb] += 1
+                    refined[side][gn] += 1
+                    st = str(vn["status"])
+                    statuses[st] = statuses.get(st, 0) + 1
+                    if (vb["status"], vb.get("answer")) != (
+                            vn["status"], vn.get("answer")):
+                        changed.append({
+                            "family": fam_name, "demos": d, "query": qn,
+                            "seed": seed, "from_status": vb["status"],
+                            "to_status": vn["status"], "from_grade": gb,
+                            "to_grade": gn,
+                            "refuted": [{"name": it["name"],
+                                         "kind": it["kind"],
+                                         "breaks": list(it["breaks"])}
+                                        for it in ref]})
+                    if cand is not None:
+                        bg = ci.background(pairs, qx)
+                        p = cand.fit(pairs, bg)
+                        if p is not None:
+                            cf["fits"] += 1
+                            out, un = cand.apply(p, qx, bg)
+                            if un:
+                                cf["unread"] += 1
+                            elif out == qy:
+                                cf["right"] += 1
+                            else:
+                                cf["wrong"] += 1
+                                b = ci.invariant_breaks(pairs, qx, out)
+                                if b:
+                                    cf["wrong_refuted"] += 1
+                                    cf["list"].append({
+                                        "family": fam_name, "demos": d,
+                                        "query": qn, "seed": seed,
+                                        "breaks": list(b)})
+                    if label == "local_rule_3x3":
+                        loc = [s for s in reading["survivors"]
+                               if s.name == ci.CANDIDATE_FITTED.name
+                               and s.unread]
+                        if loc:
+                            loop = ci.local_rule_ask_loop(
+                                pairs, qx, rule, max_asks=3)
+                            if loop["status"] != "answered":
+                                s = [x for x in reading["survivors"]
+                                     if x.name == ci.CANDIDATE_FITTED.name][0]
+                                b = ci.invariant_breaks(pairs, qx, s.output)
+                                refused_seven["list"].append({
+                                    "family": fam_name, "demos": d,
+                                    "query": qn, "seed": seed,
+                                    "breaks": list(b)})
+                                if b:
+                                    refused_seven["refuted"] += 1
+        refused_seven["queries"] = len(refused_seven["list"])
+        synthetic[label] = {
+            "base": base, "refined": refined,
+            "statuses_refined": statuses,
+            "refuted_queries": ref_q, "refuted_survivors": ref_s,
+            "refuted_wrong": ref_wrong, "refuted_right": ref_right,
+            "changed": len(changed), "list": changed}
+        if cand is not None:
+            candidate_fits[label] = cf
+
+        arc_base = {"right": 0, "wrong": 0, "refused": 0}
+        arc_refined = {"right": 0, "wrong": 0, "refused": 0}
+        arc_rows: List[Dict[str, object]] = []
+        arc_ref_q = arc_ref_s = 0
+        for name in names:
+            t = ci.arc_task(name)
+            pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+                     for p in t["train"]]
+            first = t["test"][0]
+            q = ci._g(first["input"])
+            want = (ci._g(first["output"]) if "output" in first
+                    else None)
+            reading = ci.read_task(pairs, q, fitted=fitted)
+            vb = ci.verdict(reading)
+            r2 = ci.refute_by_invariant(pairs, q, reading)
+            vn = ci.verdict(r2)
+            ref = r2["refuted"]
+            if ref:
+                arc_ref_q += 1
+                arc_ref_s += len(ref)
+            gb = _vgrade(vb, want)
+            gn = _vgrade(vn, want)
+            arc_base[gb] += 1
+            arc_refined[gn] += 1
+            if (vb["status"], vb.get("answer")) != (
+                    vn["status"], vn.get("answer")):
+                arc_rows.append({
+                    "task": name, "from_status": vb["status"],
+                    "to_status": vn["status"], "from_grade": gb,
+                    "to_grade": gn,
+                    "refuted": [{"name": it["name"], "kind": it["kind"],
+                                 "breaks": list(it["breaks"])}
+                                for it in ref]})
+        arc[label] = {
+            "tasks": len(names), "base": arc_base, "refined": arc_refined,
+            "refuted_queries": arc_ref_q,
+            "refuted_survivors": arc_ref_s,
+            "changed": len(arc_rows), "list": arc_rows}
+
+    def _tot(block: Dict[str, object]) -> Tuple[int, int]:
+        return (int(block["in"]["right"]) + int(block["out"]["right"]),
+                int(block["in"]["wrong"]) + int(block["out"]["wrong"]))
+
+    ok = True
+    br, _bw = _tot(synthetic["shipped"]["base"])
+    rr, rw = _tot(synthetic["shipped"]["refined"])
+    if not (rr >= br and rw == 0):
+        ok = False
+    for label in ("local_rule_3x3", "local_rule_small"):
+        br, _bw = _tot(synthetic[label]["base"])
+        rr, rw = _tot(synthetic[label]["refined"])
+        if not (rr > br and rw == 0):
+            ok = False
+    for label in ("shipped", "local_rule_3x3", "local_rule_small"):
+        ab = arc[label]["base"]
+        ar = arc[label]["refined"]
+        if not (ar["right"] >= ab["right"] + 1 and ar["wrong"] == 0):
+            ok = False
+    return {
+        "shipped": ok,
+        "decision": "shipped" if ok else "not_shipped",
+        "labels": [label for label, _ in sets],
+        "synthetic": synthetic,
+        "accidental": accidental,
+        "accidental_list": accidental_list,
+        "candidate_fits": candidate_fits,
+        "refused_seven": refused_seven,
+        "arc": arc,
+    }
+
+
 # ── binary tasks unchanged ─────────────────────────────────────────────────
 
 def _binary_arg(name: str, q: int) -> str:
@@ -1153,6 +1388,7 @@ def compute() -> Dict[str, object]:
               "local_rule_ask_needs": local_rule_ask_needs(),
               "local_rule_small": local_rule_small(),
               "frame_ask": frame_ask(),
+              "invariant_refute": invariant_refute(),
               "lean": _lean(), "tool": _tool(), "queries": QUERIES,
               "demos": list(DEMOS), "in_vocab": list(IN_VOCAB),
               "out_vocab": list(OUT_VOCAB)}

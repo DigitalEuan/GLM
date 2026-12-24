@@ -3,6 +3,16 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 23 December 2026 (Phase 500: one test added for the
+ demonstration-invariant refutation of `COLOUR_INDUCTION_STUDY.md` §23 --
+ `invariant_breaks` and `refute_by_invariant` in `__all__`, the shape,
+ counts, new-colour and untested-invariant controls, the `complete_h` 3/17
+ `local_rule_small` refutation without an ask, the `enclosed_fill` 2/4
+ no-break control, and the stored `invariant_refute` block: not shipped,
+ 11 queries and 17 survivors refuted, in-vocabulary tally unchanged at
+ 1,183 right, 0 wrong, 167 refused, 1 wrong outside, 9 changed, 10
+ accidental-invariant rows, ARC 10 right of 50).*
+
 *Last altered 23 December 2026 (Phase 499: one test added for the readable
  frame probe of `COLOUR_INDUCTION_STUDY.md` §22 -- the readable frame pool,
  the choice and the loop, the three `enclosed_fill` controls answered right in
@@ -1087,3 +1097,137 @@ def test_stored_measurement_when_current():
     assert r["synthetic"]["totals"]["shipped"]["in"]["wrong"] == 0
     assert r["arc"]["wrong"] == []
     assert r["binary"]["same_router"] == r["binary"]["queries"]
+
+
+def test_invariant_refute_tests_a_wrong_fitting_hypothesis_without_an_ask():
+    for name in ("invariant_breaks", "refute_by_invariant"):
+        assert name in ci.__all__
+    assert "invariant_refute" in cis.__all__
+    assert ci.CANDIDATE_FITTED not in ci.FITTED
+    assert ci.CANDIDATE_SMALL not in ci.FITTED
+    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.chain_steps()) == 11
+
+    # controls: demos keep shape, counts and no new colour
+    x = ci._g([[1, 0], [0, 0]])
+    y = ci._g([[0, 1], [0, 0]])
+    q = ci._g([[1, 0], [0, 0]])
+    assert ci.invariant_breaks([(x, y)], q, None) == ()
+    assert ci.invariant_breaks([(x, y)], q, ci._g([[1, 0, 0, 0]])) == \
+        ("shape",)
+    assert ci.invariant_breaks([(x, y)], q, ci._g([[1, 1], [0, 0]])) == \
+        ("counts",)
+    assert ci.invariant_breaks([(x, y)], q, ci._g([[1], [0]])) == \
+        ("shape", "counts")
+    y2 = ci._g([[1, 1], [0, 0]])
+    assert ci.invariant_breaks([(x, y2)], q, ci._g([[1, 2], [0, 0]])) == \
+        ("new_colour",)
+    y3 = ci._g([[1, 0, 0, 0]])
+    assert "shape" not in ci.invariant_breaks([(x, y3)], q,
+                                             ci._g([[1], [0]]))
+
+    # unread, no-output and no-break survivors are kept; the reading is copied
+    s_shape = ci.Survivor("bad_shape", "fitted", ci._g([[1, 0, 0, 0]]),
+                          [], True)
+    s_counts = ci.Survivor("bad_counts", "fitted", ci._g([[1, 1], [0, 0]]),
+                           [], True)
+    s_ok = ci.Survivor("good", "operator", y, [], True)
+    s_none = ci.Survivor("none", "steps", None, [], True)
+    s_unread = ci.Survivor("unread", "fitted", ci._g([[1, 0, 0, 0]]),
+                           ["key"], True)
+    reading = {"background": 0, "invariants": ci.read_invariants([(x, y)]),
+               "survivors": [s_ok, s_shape, s_counts, s_none, s_unread],
+               "skipped_by_invariant": 0, "tried": 1,
+               "demonstrations": 1, "chain": {"ran": False}}
+    r2 = ci.refute_by_invariant([(x, y)], q, reading)
+    assert [s.name for s in r2["survivors"]] == ["good", "none", "unread"]
+    assert r2["refuted"] == [
+        {"name": "bad_shape", "kind": "fitted", "breaks": ["shape"]},
+        {"name": "bad_counts", "kind": "fitted", "breaks": ["counts"]}]
+    assert r2["background"] == 0 and len(reading["survivors"]) == 5
+
+    # complete_h 3/17: local_rule_small is refuted by new_colour without an ask
+    pairs, (qx, qy), _rule = cis.task_with_rule("complete_h", 3017, 3)
+    rd = ci.read_task(pairs, qx, fitted=ci.FITTED + (ci.CANDIDATE_SMALL,))
+    assert ci.verdict(rd)["status"] == "ambiguous"
+    rr = ci.refute_by_invariant(pairs, qx, rd)
+    assert {"name": "local_rule_small", "kind": "fitted",
+            "breaks": ["new_colour"]} in rr["refuted"]
+    assert ci.verdict(rr)["status"] == "answered"
+    assert ci.verdict(rr)["answer"] == qy
+
+    # enclosed_fill 2/4: the local table breaks no demonstration invariant
+    pairs, (qx, qy), rule = cis.task_with_rule("enclosed_fill", 2004, 2)
+    local = ci.local_rule_ask_loop(pairs, qx, rule, max_asks=12)
+    demos = cis._demos_after_asks(pairs, local["asks"])
+    bg = ci.background(demos, qx)
+    p = ci.CANDIDATE_FITTED.fit(demos, bg)
+    out, _un = ci.CANDIDATE_FITTED.apply(p, qx, bg)
+    assert out is not None
+    assert ci.invariant_breaks(demos, qx, out) == ()
+
+    # the stored report records the block and the shipped tallies stay
+    report = cis.current()
+    assert report is not None
+    ir = report["invariant_refute"]
+    assert ir["shipped"] is False and ir["decision"] == "not_shipped"
+    assert ir["labels"] == ["shipped", "local_rule_3x3", "local_rule_small"]
+    sh = ir["synthetic"]["shipped"]
+    assert sh["base"]["in"] == {"right": 1183, "wrong": 0, "refused": 167}
+    assert sh["base"]["out"] == {"right": 0, "wrong": 0, "refused": 450}
+    assert sh["refined"]["in"] == {"right": 1183, "wrong": 0,
+                                   "refused": 167}
+    assert sh["refined"]["out"] == {"right": 0, "wrong": 1,
+                                    "refused": 449}
+    assert sh["refuted_queries"] == 11
+    assert sh["refuted_survivors"] == 17
+    assert sh["refuted_wrong"] == 9 and sh["refuted_right"] == 8
+    assert sh["changed"] == 9 and len(sh["list"]) == 9
+    rows = {(r["family"], r["demos"], r["query"]): r for r in sh["list"]}
+    r34 = rows[("complete_h", 3, 4)]
+    assert r34["from_status"] == "ambiguous"
+    assert r34["to_status"] == "answered" and r34["to_grade"] == "right"
+    r218 = rows[("chain4", 2, 18)]
+    assert r218["from_status"] == "answered"
+    assert r218["from_grade"] == "right" and r218["to_status"] == "unsolved"
+    assert r218["to_grade"] == "refused"
+    r27 = rows[("translate_right", 2, 7)]
+    assert r27["from_status"] == "ambiguous"
+    assert r27["to_status"] == "answered" and r27["to_grade"] == "wrong"
+    assert ir["accidental"] == {"shape": 4, "counts": 2, "new_colour": 4}
+    assert len(ir["accidental_list"]) == 10
+    c3 = ir["synthetic"]["local_rule_3x3"]
+    assert c3["refined"]["in"] == {"right": 1151, "wrong": 0,
+                                   "refused": 199}
+    assert c3["refined"]["out"] == {"right": 0, "wrong": 1,
+                                    "refused": 449}
+    assert c3["refuted_queries"] == 11 and c3["refuted_survivors"] == 17
+    csm = ir["synthetic"]["local_rule_small"]
+    assert csm["refined"]["in"] == {"right": 1173, "wrong": 0,
+                                    "refused": 177}
+    assert csm["refined"]["out"] == {"right": 0, "wrong": 1,
+                                     "refused": 449}
+    assert csm["refuted_queries"] == 12
+    assert csm["refuted_survivors"] == 18
+    cf3 = ir["candidate_fits"]["local_rule_3x3"]
+    assert cf3["fits"] == 41 and cf3["wrong"] == 6
+    assert cf3["unread"] == 32 and cf3["wrong_refuted"] == 0
+    cfs = ir["candidate_fits"]["local_rule_small"]
+    assert cfs["fits"] == 20 and cfs["wrong"] == 11
+    assert cfs["unread"] == 4 and cfs["wrong_refuted"] == 1
+    assert cfs["list"] == [{"family": "complete_h", "demos": 3,
+                            "query": 17, "seed": 3017,
+                            "breaks": ["new_colour"]}]
+    assert ir["refused_seven"]["queries"] == 7
+    assert ir["refused_seven"]["refuted"] == 0
+    assert all(r["breaks"] == [] for r in ir["refused_seven"]["list"])
+    for label in ("shipped", "local_rule_3x3", "local_rule_small"):
+        a = ir["arc"][label]
+        assert a["tasks"] == 50
+        assert a["base"] == {"right": 10, "wrong": 0, "refused": 40}
+        assert a["refined"] == {"right": 10, "wrong": 0, "refused": 40}
+        assert a["refuted_queries"] == 0 and a["changed"] == 0
+    assert report["synthetic"]["totals"]["shipped"]["in"] == {
+        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+    assert report["met"] == 11 and report["taken"] == 12
+    assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]

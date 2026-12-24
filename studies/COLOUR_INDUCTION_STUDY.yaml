@@ -53,7 +53,12 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   each of the 3 `enclosed_fill` queries (5 separating asks each in §20), so all 7 still-refused queries
   are answered right, 0 wrong, in 29 asks (25 local, 1 shipped, 3 frame); nothing is shipped; 11 of 12
   marks (only L missed); 6 of 6 study marks met. Part B 8 of 8 marks at the second take: 536 right, 0
-  wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60.'
+  wrong of 1,080 inside the families, 0 wrong of 360 outside; Thomas–Wigner 60 of 60. Phase 500 development
+  measurement (seen tasks): demonstration-invariant refutation measured and not shipped; 11 queries and
+  17 survivors refuted (9 wrong, 8 right); in vocabulary 1,183 right, 0 wrong, 167 refused (unchanged:
+  4 gained and 4 lost); outside 0 right, 1 wrong, 449 refused; 9 changed queries; 10 accidental-invariant
+  rows; stored ARC 10 right, 0 wrong, 40 refused; binary 200 of 200; report 11 of 12 marks (only L missed);
+  5 of 6 study marks met (H3 missed).'
 directives:
 - D13
 evidence: []
@@ -295,5 +300,10 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   the seen tasks (no held-out claim) adds a readable frame probe for the wrong-but-fitting local table
   `local_rule_3x3`: on the 3 `enclosed_fill` queries that needed 5 separating asks each in §20, one readable
   frame contradicts the candidate by output in 1 ask each, so all 7 still-refused queries are answered
-  right, 0 wrong, in 29 asks (12 fewer); nothing is shipped and the shipped tallies stay as Phase 498.'
+  right, 0 wrong, in 29 asks (12 fewer); nothing is shipped and the shipped tallies stay as Phase 498.
+  A Phase 500 development measurement on the seen tasks tests a demonstration-invariant refutation of
+  wrong-but-fitting survivors: 11 queries and 17 survivors are refuted (9 wrong on the query, 8 right),
+  4 `complete_h` right answers are gained, 4 `chain4` right answers are lost and 1 wrong `translate_right`
+  answer appears outside, so it is measured and not shipped (marks H1, H2, H4, H5 and E1 met, H3 missed
+  on an arithmetic slip; 10 accidental-invariant rows).'
 wobble_deps: []

@@ -219,6 +219,915 @@
   "chain3",
   "chain4"
  ],
+ "invariant_refute": {
+  "accidental": {
+   "counts": 2,
+   "new_colour": 4,
+   "shape": 4
+  },
+  "accidental_list": [
+   {
+    "demos": 2,
+    "family": "complete_h",
+    "invariant": "counts",
+    "query": 0
+   },
+   {
+    "demos": 2,
+    "family": "recolour_by_size",
+    "invariant": "counts",
+    "query": 14
+   },
+   {
+    "demos": 2,
+    "family": "recolour_by_size",
+    "invariant": "new_colour",
+    "query": 14
+   },
+   {
+    "demos": 2,
+    "family": "chain4",
+    "invariant": "shape",
+    "query": 18
+   },
+   {
+    "demos": 2,
+    "family": "chain4",
+    "invariant": "shape",
+    "query": 25
+   },
+   {
+    "demos": 3,
+    "family": "chain4",
+    "invariant": "shape",
+    "query": 23
+   },
+   {
+    "demos": 4,
+    "family": "chain4",
+    "invariant": "shape",
+    "query": 15
+   },
+   {
+    "demos": 3,
+    "family": "hollow",
+    "invariant": "new_colour",
+    "query": 0
+   },
+   {
+    "demos": 3,
+    "family": "hollow",
+    "invariant": "new_colour",
+    "query": 11
+   },
+   {
+    "demos": 4,
+    "family": "hollow",
+    "invariant": "new_colour",
+    "query": 7
+   }
+  ],
+  "arc": {
+   "local_rule_3x3": {
+    "base": {
+     "refused": 40,
+     "right": 10,
+     "wrong": 0
+    },
+    "changed": 0,
+    "list": [],
+    "refined": {
+     "refused": 40,
+     "right": 10,
+     "wrong": 0
+    },
+    "refuted_queries": 0,
+    "refuted_survivors": 0,
+    "tasks": 50
+   },
+   "local_rule_small": {
+    "base": {
+     "refused": 40,
+     "right": 10,
+     "wrong": 0
+    },
+    "changed": 0,
+    "list": [],
+    "refined": {
+     "refused": 40,
+     "right": 10,
+     "wrong": 0
+    },
+    "refuted_queries": 0,
+    "refuted_survivors": 0,
+    "tasks": 50
+   },
+   "shipped": {
+    "base": {
+     "refused": 40,
+     "right": 10,
+     "wrong": 0
+    },
+    "changed": 0,
+    "list": [],
+    "refined": {
+     "refused": 40,
+     "right": 10,
+     "wrong": 0
+    },
+    "refuted_queries": 0,
+    "refuted_survivors": 0,
+    "tasks": 50
+   }
+  },
+  "candidate_fits": {
+   "local_rule_3x3": {
+    "fits": 41,
+    "list": [],
+    "right": 3,
+    "unread": 32,
+    "wrong": 6,
+    "wrong_refuted": 0
+   },
+   "local_rule_small": {
+    "fits": 20,
+    "list": [
+     {
+      "breaks": [
+       "new_colour"
+      ],
+      "demos": 3,
+      "family": "complete_h",
+      "query": 17,
+      "seed": 3017
+     }
+    ],
+    "right": 5,
+    "unread": 4,
+    "wrong": 11,
+    "wrong_refuted": 1
+   }
+  },
+  "decision": "not_shipped",
+  "labels": [
+   "shipped",
+   "local_rule_3x3",
+   "local_rule_small"
+  ],
+  "refused_seven": {
+   "list": [
+    {
+     "breaks": [],
+     "demos": 2,
+     "family": "complete_h",
+     "query": 3,
+     "seed": 2003
+    },
+    {
+     "breaks": [],
+     "demos": 4,
+     "family": "complete_h",
+     "query": 2,
+     "seed": 4002
+    },
+    {
+     "breaks": [],
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 14,
+     "seed": 2014
+    },
+    {
+     "breaks": [],
+     "demos": 2,
+     "family": "enclosed_fill",
+     "query": 4,
+     "seed": 2004
+    },
+    {
+     "breaks": [],
+     "demos": 2,
+     "family": "enclosed_fill",
+     "query": 17,
+     "seed": 2017
+    },
+    {
+     "breaks": [],
+     "demos": 2,
+     "family": "enclosed_fill",
+     "query": 21,
+     "seed": 2021
+    },
+    {
+     "breaks": [],
+     "demos": 3,
+     "family": "enclosed_fill",
+     "query": 27,
+     "seed": 3027
+    }
+   ],
+   "queries": 7,
+   "refuted": 0
+  },
+  "shipped": false,
+  "synthetic": {
+   "local_rule_3x3": {
+    "base": {
+     "in": {
+      "refused": 198,
+      "right": 1152,
+      "wrong": 0
+     },
+     "out": {
+      "refused": 450,
+      "right": 0,
+      "wrong": 0
+     }
+    },
+    "changed": 8,
+    "list": [
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 7,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "crop then complete_h"
+       },
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3007,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 12,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3012,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 27,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3027,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 2,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 18,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 2018,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 2,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 25,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 2025,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 3,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 23,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 3023,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 4,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 15,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 4015,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 2,
+      "family": "translate_right",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 7,
+      "refuted": [
+       {
+        "breaks": [
+         "shape",
+         "counts"
+        ],
+        "kind": "steps",
+        "name": "gravity_right then scale_by_distinct"
+       },
+       {
+        "breaks": [
+         "shape",
+         "counts"
+        ],
+        "kind": "steps",
+        "name": "scale_by_distinct then gravity_right"
+       }
+      ],
+      "seed": 2007,
+      "to_grade": "wrong",
+      "to_status": "answered"
+     }
+    ],
+    "refined": {
+     "in": {
+      "refused": 199,
+      "right": 1151,
+      "wrong": 0
+     },
+     "out": {
+      "refused": 449,
+      "right": 0,
+      "wrong": 1
+     }
+    },
+    "refuted_queries": 11,
+    "refuted_right": 8,
+    "refuted_survivors": 17,
+    "refuted_wrong": 9,
+    "statuses_refined": {
+     "ambiguous": 122,
+     "answered": 1152,
+     "unread": 53,
+     "unsolved": 367,
+     "untested": 106
+    }
+   },
+   "local_rule_small": {
+    "base": {
+     "in": {
+      "refused": 178,
+      "right": 1172,
+      "wrong": 0
+     },
+     "out": {
+      "refused": 450,
+      "right": 0,
+      "wrong": 0
+     }
+    },
+    "changed": 10,
+    "list": [
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 4,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "crop then complete_h"
+       },
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3004,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 7,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "crop then complete_h"
+       },
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3007,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 12,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3012,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 17,
+      "refuted": [
+       {
+        "breaks": [
+         "new_colour"
+        ],
+        "kind": "fitted",
+        "name": "local_rule_small"
+       }
+      ],
+      "seed": 3017,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 27,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3027,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 2,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 18,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 2018,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 2,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 25,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 2025,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 3,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 23,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 3023,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 4,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 15,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 4015,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 2,
+      "family": "translate_right",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 7,
+      "refuted": [
+       {
+        "breaks": [
+         "shape",
+         "counts"
+        ],
+        "kind": "steps",
+        "name": "gravity_right then scale_by_distinct"
+       },
+       {
+        "breaks": [
+         "shape",
+         "counts"
+        ],
+        "kind": "steps",
+        "name": "scale_by_distinct then gravity_right"
+       }
+      ],
+      "seed": 2007,
+      "to_grade": "wrong",
+      "to_status": "answered"
+     }
+    ],
+    "refined": {
+     "in": {
+      "refused": 177,
+      "right": 1173,
+      "wrong": 0
+     },
+     "out": {
+      "refused": 449,
+      "right": 0,
+      "wrong": 1
+     }
+    },
+    "refuted_queries": 12,
+    "refuted_right": 8,
+    "refuted_survivors": 18,
+    "refuted_wrong": 10,
+    "statuses_refined": {
+     "ambiguous": 127,
+     "answered": 1174,
+     "unread": 26,
+     "unsolved": 368,
+     "untested": 105
+    }
+   },
+   "shipped": {
+    "base": {
+     "in": {
+      "refused": 167,
+      "right": 1183,
+      "wrong": 0
+     },
+     "out": {
+      "refused": 450,
+      "right": 0,
+      "wrong": 0
+     }
+    },
+    "changed": 9,
+    "list": [
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 4,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "crop then complete_h"
+       },
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3004,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 7,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "crop then complete_h"
+       },
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3007,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 12,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3012,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 3,
+      "family": "complete_h",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 27,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "steps",
+        "name": "complete_h then crop"
+       }
+      ],
+      "seed": 3027,
+      "to_grade": "right",
+      "to_status": "answered"
+     },
+     {
+      "demos": 2,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 18,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 2018,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 2,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 25,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 2025,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 3,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 23,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 3023,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 4,
+      "family": "chain4",
+      "from_grade": "right",
+      "from_status": "answered",
+      "query": 15,
+      "refuted": [
+       {
+        "breaks": [
+         "shape"
+        ],
+        "kind": "chain",
+        "name": "rotate270 then gravity_down then gravity_right"
+       }
+      ],
+      "seed": 4015,
+      "to_grade": "refused",
+      "to_status": "unsolved"
+     },
+     {
+      "demos": 2,
+      "family": "translate_right",
+      "from_grade": "refused",
+      "from_status": "ambiguous",
+      "query": 7,
+      "refuted": [
+       {
+        "breaks": [
+         "shape",
+         "counts"
+        ],
+        "kind": "steps",
+        "name": "gravity_right then scale_by_distinct"
+       },
+       {
+        "breaks": [
+         "shape",
+         "counts"
+        ],
+        "kind": "steps",
+        "name": "scale_by_distinct then gravity_right"
+       }
+      ],
+      "seed": 2007,
+      "to_grade": "wrong",
+      "to_status": "answered"
+     }
+    ],
+    "refined": {
+     "in": {
+      "refused": 167,
+      "right": 1183,
+      "wrong": 0
+     },
+     "out": {
+      "refused": 449,
+      "right": 0,
+      "wrong": 1
+     }
+    },
+    "refuted_queries": 11,
+    "refuted_right": 8,
+    "refuted_survivors": 17,
+    "refuted_wrong": 9,
+    "statuses_refined": {
+     "ambiguous": 119,
+     "answered": 1184,
+     "unread": 24,
+     "unsolved": 368,
+     "untested": 105
+    }
+   }
+  }
+ },
  "lean": {
   "declared": 5,
   "file": "RequestProject/GLM/ColourInduction.lean",
@@ -870,7 +1779,7 @@
   "recolour_by_exact_size"
  ],
  "queries": 30,
- "source_digest": "cb60823579316b42c077b4ec6f3d5f0deaf070d2c307d640fd1776519f417df9",
+ "source_digest": "7017dc6521c28bdabdcf4c9438717f94259c08bd6fc0b212eafdd896bc8f5ce5",
  "synthetic": {
   "by_demos": {
    "2": {
