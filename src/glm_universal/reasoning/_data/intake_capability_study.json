@@ -2,11 +2,19 @@
  "arc": {
   "colour": {
    "grids": 53,
-   "refused": 51,
-   "right": 2,
+   "refused": 43,
+   "right": 10,
    "tasks_right": [
+    "00dbd492",
     "1e0a9b12",
-    "ae58858e"
+    "45737921",
+    "5521c0d9",
+    "7953d61e",
+    "a85d4709",
+    "ae58858e",
+    "b91ae062",
+    "d43fd935",
+    "d631b094"
    ],
    "tasks_wrong": [],
    "wrong": 0
@@ -14,17 +22,21 @@
   "colour_answers_unchanged": true,
   "combined": {
    "grids": 53,
-   "refused": 44,
-   "right": 9,
+   "refused": 40,
+   "right": 13,
    "tasks_right": [
+    "00dbd492",
     "1e0a9b12",
     "45737921",
     "484b58aa",
+    "5521c0d9",
     "662c240a",
     "7953d61e",
+    "a85d4709",
     "ae58858e",
     "b91ae062",
     "bc4146bd",
+    "d43fd935",
     "d631b094"
    ],
    "tasks_wrong": [],
@@ -85,14 +97,14 @@
   "by_domain": {
    "arc": {
     "with": {
-     "refused": 5,
-     "right": 1,
+     "refused": 4,
+     "right": 2,
      "unread": 0,
      "wrong": 0
     },
     "without": {
-     "refused": 5,
-     "right": 1,
+     "refused": 4,
+     "right": 2,
      "unread": 0,
      "wrong": 0
     }
@@ -328,8 +340,8 @@
     "domain": "arc",
     "id": "X25",
     "question": "solve the arc task 00dbd492",
-    "with": "refused",
-    "without": "refused"
+    "with": "right",
+    "without": "right"
    },
    {
     "domain": "arc",
@@ -368,14 +380,14 @@
    }
   ],
   "with": {
-   "refused": 7,
-   "right": 23,
+   "refused": 6,
+   "right": 24,
    "unread": 0,
    "wrong": 0
   },
   "without": {
-   "refused": 26,
-   "right": 4,
+   "refused": 25,
+   "right": 5,
    "unread": 0,
    "wrong": 0
   }
@@ -671,6 +683,6 @@
    "wrong": 0
   }
  },
- "source_digest": "4bc00ed3466064d8c3fc7862734e8237ca0877642bab851ad0aa7168a5f4227f",
+ "source_digest": "a31dc371be9453489f29490a937d2df02bfeb6b0c2a6aeb6b8c440ae2333a811",
  "taken": 14
 }

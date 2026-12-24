@@ -4,7 +4,6 @@
   "texts": 270
  },
  "evaluation": {
-  "F1": false,
   "F2": false,
   "asked": 0,
   "baseline": "absent",
@@ -69,6 +68,6 @@
   "P5": true
  },
  "met": 5,
- "source_digest": "0c46107ef84c820684505c128ea520e9493fd9a5b27c79466c53f2bbcbe111db",
+ "source_digest": "b5b31a767c1f7ba7967f10049de1dfd3f1ee934377fccd3db2de2f1cae649574",
  "taken": 7
 }
