@@ -114,8 +114,8 @@ The package holds **<!--figure:registers-->8 registers<!--/figure-->** beside a 
 **<!--figure:query-kinds-->32 query kinds<!--/figure-->** one of which
 dispatches **<!--figure:report-subjects-->68 report subjects<!--/figure-->**, and 3 tasks. The Lean development is
 addressed declaration by declaration: `reasoning/lean_address.py` gives each of
-the <!--figure:lean-declarations-->9,848<!--/figure--> declarations a deterministic Leech address computed from 24 structural
-counts of its statement. Read back exactly <!--figure:lean-declarations-->9,848<!--/figure-->/<!--figure:lean-declarations-->9,848<!--/figure--> with 0 coordinate errors
+the <!--figure:lean-declarations-->9,859<!--/figure--> declarations a deterministic Leech address computed from 24 structural
+counts of its statement. Read back exactly <!--figure:lean-declarations-->9,859<!--/figure-->/<!--figure:lean-declarations-->9,859<!--/figure--> with 0 coordinate errors
 (`report lean`). The other forty-odd instruments, each with its command and its
 current figure, are the table in [`SYSTEM.md`](SYSTEM.md) §1.
 
@@ -172,7 +172,7 @@ to end and repaired. What that left:
   set has <!--figure:evaluation-case-count-->245<!--/figure--> cases. The
   manifests are synchronised with their studies, every relative link in the
   written documents resolves, the Lean address book holds
-  <!--figure:lean-declarations-->9,848<!--/figure--> declarations, and building
+  <!--figure:lean-declarations-->9,859<!--/figure--> declarations, and building
   a session no longer imports the walk of the whole Lean development (the
   sign-off ledger's closure test).
 * **The intake.** `source_material/ToDo/` (not yet taken through) and

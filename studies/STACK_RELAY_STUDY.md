@@ -125,14 +125,14 @@ occurrence of each name.
 <!-- generated: stack-sets -->
 | query set | who answers | queries | hit@1 | hit@3 | hit@5 | hit@10 | precision@5 |
 |---|---|---|---|---|---|---|---|
-| goal — both strides again, asked as bare goals | text alone | 821 | 535 (65.2 %) | 638 (77.7 %) | 668 (81.4 %) | 701 (85.4 %) | 50.2 % |
-| goal — both strides again, asked as bare goals | **the relay** | 821 | **535 (65.2 %)** | **639 (77.8 %)** | **671 (81.7 %)** | **704 (85.7 %)** | 50.3 % |
-| holdout — a disjoint stride, never looked at while choosing | text alone | 410 | 268 (65.4 %) | 316 (77.1 %) | 333 (81.2 %) | 346 (84.4 %) | 48.9 % |
-| holdout — a disjoint stride, never looked at while choosing | **the relay** | 410 | **268 (65.4 %)** | **317 (77.3 %)** | **336 (82.0 %)** | **349 (85.1 %)** | 49.1 % |
-| tuning — the stride the gate was chosen on | text alone | 411 | 267 (65.0 %) | 322 (78.3 %) | 335 (81.5 %) | 355 (86.4 %) | 51.6 % |
-| tuning — the stride the gate was chosen on | **the relay** | 411 | **267 (65.0 %)** | **323 (78.6 %)** | **338 (82.2 %)** | **358 (87.1 %)** | 51.8 % |
+| goal — both strides again, asked as bare goals | text alone | 822 | 551 (67.0 %) | 651 (79.2 %) | 680 (82.7 %) | 710 (86.4 %) | 51.3 % |
+| goal — both strides again, asked as bare goals | **the relay** | 822 | **551 (67.0 %)** | **652 (79.3 %)** | **681 (82.8 %)** | **711 (86.5 %)** | 51.4 % |
+| holdout — a disjoint stride, never looked at while choosing | text alone | 411 | 279 (67.9 %) | 325 (79.1 %) | 342 (83.2 %) | 353 (85.9 %) | 51.5 % |
+| holdout — a disjoint stride, never looked at while choosing | **the relay** | 411 | **279 (67.9 %)** | **329 (80.0 %)** | **348 (84.7 %)** | **359 (87.3 %)** | 51.9 % |
+| tuning — the stride the gate was chosen on | text alone | 411 | 272 (66.2 %) | 326 (79.3 %) | 338 (82.2 %) | 357 (86.9 %) | 51.1 % |
+| tuning — the stride the gate was chosen on | **the relay** | 411 | **272 (66.2 %)** | **327 (79.6 %)** | **341 (83.0 %)** | **360 (87.6 %)** | 51.3 % |
 
-The gate is 1/10 and fires on 36 of 1642 queries.  Across the three sets the geometry carries **9** queries the text control misses at k = 5 and loses **0**.  The relay beats the text control on every set: yes; it is never below the text control at any k: yes.
+The gate is 1/10 and fires on 38 of 1644 queries.  Across the three sets the geometry carries **10** queries the text control misses at k = 5 and loses **0**.  The relay beats the text control on every set: yes; it is never below the text control at any k: yes.
 <!-- end generated -->
 
 Three readings, in the order of how much they matter.
@@ -172,9 +172,9 @@ of "another part takes the hit", stated as a theorem rather than hoped for.
 <!-- generated: stack-carried -->
 | query set | gate fired | carried by the geometry | lost |
 |---|---|---|---|
-| goal — both strides again, asked as bare goals | 18 | `GLM.Admission.ledger_vocabulary`, `GLM.Harmony.pythagorean_comma_eq`, `GLM.SporadicOrders.order_J1` | none |
-| holdout — a disjoint stride, never looked at while choosing | 9 | `GLM.Admission.ledger_vocabulary`, `GLM.IntakeChecks.SporadicOrderCheck.order_Fi24'`, `GLM.SporadicOrders.order_J1` | none |
-| tuning — the stride the gate was chosen on | 9 | `GLM.HypothesisEngine.WheelChecks.y19521`, `GLM.IntakeChecks.SporadicOrderCheck.order_Ru`, `GLM.KappaAnchor.brBde` | none |
+| goal — both strides again, asked as bare goals | 19 | `GLM.Admission.ledger_vocabulary` | none |
+| holdout — a disjoint stride, never looked at while choosing | 12 | `GLM.Admission.ledger_vocabulary`, `GLM.Gen3.pairwise_counts`, `GLM.IntakeChecks.SporadicOrderCheck.order_McL`, `GLM.KappaAnchor.br2D0`, `GLM.NonShannon.ingRHS`, `GLM.SporadicOrders.order_Ru` | none |
+| tuning — the stride the gate was chosen on | 7 | `GLM.Gen3.octad_censuses`, `GLM.IntakeChecks.SporadicOrderCheck.order_Co1`, `GLM.SporadicOrders.order_M23` | none |
 
 A *carried* query is one the text control misses at k = 5 and the relay hits; a *lost* query is the reverse, which is the column the gate exists to keep empty.
 <!-- end generated -->
@@ -195,9 +195,9 @@ it asks the geometry only there.
 <!-- generated: stack-controls -->
 | query set | carried by the two address books | carried by digest + reshuffle | carried by name search |
 |---|---|---|---|
-| goal — both strides again, asked as bare goals | 3 | 0 | 0 |
-| holdout — a disjoint stride, never looked at while choosing | 3 | 0 | 0 |
-| tuning — the stride the gate was chosen on | 3 | 0 | 0 |
+| goal — both strides again, asked as bare goals | 1 | 0 | 0 |
+| holdout — a disjoint stride, never looked at while choosing | 6 | 1 | 0 |
+| tuning — the stride the gate was chosen on | 3 | 1 | 0 |
 
 Over the three sets the geometry carries more than the digest-and-reshuffle control: yes; it never carries fewer on a set: yes; it carries more than the name search: yes.
 <!-- end generated -->
@@ -219,13 +219,13 @@ nothing mostly matches nothing in a name either.
 <!-- generated: stack-sweep -->
 | gate | queries it fires on | hit@5 | precision@5 | carried | lost |
 |---|---|---|---|---|---|
-| 0 | 0 | 81.5 % | 51.6 % | 0 | 0 |
-| 1/20 | 9 | 82.2 % | 51.8 % | 3 | 0 |
-| 1/10 | 9 | 82.2 % | 51.8 % | 3 | 0 |
-| 3/20 | 10 | 82.5 % | 51.8 % | 4 | 0 |
-| 1/5 | 16 | 82.5 % | 51.7 % | 4 | 0 |
-| 1/4 | 25 | 82.5 % | 51.2 % | 4 | 0 |
-| 1/2 | 166 | 83.5 % | 47.9 % | 16 | 8 |
+| 0 | 0 | 82.2 % | 51.1 % | 0 | 0 |
+| 1/20 | 7 | 83.0 % | 51.3 % | 3 | 0 |
+| 1/10 | 7 | 83.0 % | 51.3 % | 3 | 0 |
+| 3/20 | 10 | 83.0 % | 51.3 % | 3 | 0 |
+| 1/5 | 13 | 83.0 % | 51.1 % | 3 | 0 |
+| 1/4 | 25 | 82.7 % | 50.7 % | 3 | 1 |
+| 1/2 | 153 | 82.7 % | 47.1 % | 9 | 7 |
 
 On the tuning set.  The gain is strict on 5 of the thresholds from 1/20 to 1/4, up to and including 1/4; across the whole of that band the relay is never below the text control: yes.
 <!-- end generated -->
@@ -250,12 +250,12 @@ is drawn.
 <!-- generated: stack-tiebreak -->
 | query set | tie-break | hit@1 | hit@3 | hit@5 | hit@10 | precision@5 |
 |---|---|---|---|---|---|---|
-| holdout | address | 270 (65.9 %) | 318 (77.6 %) | 339 (82.7 %) | 350 (85.4 %) | 49.5 % |
-| holdout | lexical | 267 (65.1 %) | 318 (77.6 %) | 332 (81.0 %) | 350 (85.4 %) | 48.8 % |
-| holdout | name | 268 (65.4 %) | 316 (77.1 %) | 333 (81.2 %) | 346 (84.4 %) | 48.9 % |
-| tuning | address | 276 (67.2 %) | 331 (80.5 %) | 345 (83.9 %) | 362 (88.1 %) | 52.7 % |
-| tuning | lexical | 278 (67.6 %) | 325 (79.1 %) | 339 (82.5 %) | 357 (86.9 %) | 52.7 % |
-| tuning | name | 267 (65.0 %) | 322 (78.3 %) | 335 (81.5 %) | 355 (86.4 %) | 51.6 % |
+| holdout | address | 291 (70.8 %) | 336 (81.8 %) | 349 (84.9 %) | 357 (86.9 %) | 53.4 % |
+| holdout | lexical | 279 (67.9 %) | 326 (79.3 %) | 346 (84.2 %) | 355 (86.4 %) | 52.6 % |
+| holdout | name | 279 (67.9 %) | 325 (79.1 %) | 342 (83.2 %) | 353 (85.9 %) | 51.5 % |
+| tuning | address | 278 (67.6 %) | 327 (79.6 %) | 345 (83.9 %) | 361 (87.8 %) | 51.7 % |
+| tuning | lexical | 277 (67.4 %) | 324 (78.8 %) | 338 (82.2 %) | 360 (87.6 %) | 51.6 % |
+| tuning | name | 272 (66.2 %) | 326 (79.3 %) | 338 (82.2 %) | 357 (86.9 %) | 51.1 % |
 
 Ranking by text overlap and breaking the many exact ties by address distance instead of by name.  It beats the shipped name tie-break on hits: yes; on precision: yes.
 <!-- end generated -->

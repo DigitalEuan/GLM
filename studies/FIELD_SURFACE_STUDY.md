@@ -51,6 +51,7 @@ fields of water                      -- the field names that row answers to
 | `element` | `source` | 118 | 20 | the 118 element rows the chemistry register is built from |
 | `molecule` | `source` | 51 | 10 | the 51 molecule rows, with the register's declared derived properties beside the two fields it stores |
 | `fixed_point` | `source` | 14 | 4 | the 14 ITS-90 defining fixed points, each temperature held in degrees Celsius |
+| `substance_point` | `source` | 1 | 6 | the sourced normal boiling point of water, with its pressure and source written on the row (Phase 456, REACH_GAPS_STUDY) |
 | `carrier:chemistry` | `carrier` | 118 | 7 | the attributes every carrier of the chemistry register keeps |
 | `carrier:economics` | `carrier` | 21 | 6 | the attributes every carrier of the economics register keeps |
 | `carrier:harmonics` | `carrier` | 28 | 9 | the attributes every carrier of the harmonics register keeps |
@@ -60,10 +61,10 @@ fields of water                      -- the field names that row answers to
 | `carrier:physics` | `carrier` | 726 | 7 | the attributes every carrier of the physics register keeps |
 | `carrier:spatial` | `carrier` | 28 | 7 | the attributes every carrier of the spatial register keeps |
 | `lean` | `address` | 9,845 | 5 | the Lean address book: one row per declaration of the development |
-| `python` | `code` | 9,893 | 6 | the package's own top-level functions and classes, read by an AST walk |
+| `python` | `code` | 12,444 | 6 | the package's own top-level functions and classes, read by an AST walk |
 | `function` | `function` | 3 | 26 | the declared zero-argument functions whose returned mapping is addressable by key |
 
-14 tables, 21,067 rows and 119,980 addressable (row, field) pairs over 197 distinct field names.
+15 tables, 23,619 rows and 135,292 addressable (row, field) pairs over 199 distinct field names.
 <!-- end generated -->
 
 Four things about that list are deliberate.
@@ -147,7 +148,7 @@ them in, the questions it called *held and unreachable* fall from
 <!--figure:fieldsurface-surface-before-->10<!--/figure--> to
 <!--figure:fieldsurface-surface-after-->1<!--/figure-->, and the surface
 reaches them by reading
-<!--figure:fieldsurface-fields-->197<!--/figure--> distinct field names across
+<!--figure:fieldsurface-fields-->199<!--/figure--> distinct field names across
 the tables above — the width of the instrument, and the reason a tenth
 question it cannot answer is a question about an operation rather than a
 missing field.

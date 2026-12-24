@@ -58,7 +58,7 @@ recompute itself.
 
 Everything below is reachable from the package's public API and from the query
 runtime — **<!--figure:query-kinds-->32 query kinds<!--/figure-->**, **<!--figure:report-subjects-->68 report subjects<!--/figure-->** and **<!--figure:registers-->8 registers<!--/figure-->** — is
-covered by the test suite (<!--figure:test-files-->344 test files<!--/figure-->),
+covered by the test suite (<!--figure:test-files-->480 test files<!--/figure-->),
 and — where it is a report or a task — has a generated column-3 script that
 recomputes the claim in a **fresh interpreter** and fails if anything differs.
 
@@ -3069,7 +3069,7 @@ measurement.
   study manifests synchronised with their studies (204); every relative link
   of the written documents repointed to where its file now lives (2,500
   links, 0 broken); the Lean address book rebuilt
-  (<!--figure:lean-declarations-->9,848<!--/figure--> declarations).
+  (<!--figure:lean-declarations-->9,859<!--/figure--> declarations).
 * **The intake and the wheels.** `source_material/ToDo/` and `done/`, the
   ledger `source_material/INTAKE.yaml` and the gates of `python3 -m
   glm_universal.intake` (`register`, `scaffold`, `advance`, `retest`,
@@ -10738,11 +10738,11 @@ leave standing, and three columns. All
 **<!--figure:scales-answered-->7<!--/figure-->** answered and
 **<!--figure:scales-refused-->5<!--/figure-->** refused. The honest
 denominator is the whole surface: of the
-**<!--figure:scales-pairs-->7,875<!--/figure-->** pairs of the
-**<!--figure:scales-numeric-->126<!--/figure-->** numeric scales the field
+**<!--figure:scales-pairs-->8,128<!--/figure-->** pairs of the
+**<!--figure:scales-numeric-->128<!--/figure-->** numeric scales the field
 surface holds, the table relates
 **<!--figure:scales-bridged-->8<!--/figure-->** and leaves
-**<!--figure:scales-still-refused-->7,867<!--/figure-->** refused — which is
+**<!--figure:scales-still-refused-->8,120<!--/figure-->** refused — which is
 the point rather than a disappointment, since a table that reached more would
 be a table that had guessed. The conservativity measurement matters more:
 the ordering round's seven declared comparisons and the extremum round's eight
@@ -11873,7 +11873,7 @@ its own declared mark**. Each blocker carries the measurement that demonstrates
 it and the smallest experiment that would remove it, and the faculty ledger
 separates table lookup from lookup with geometric addressing from derivation
 the system performs itself, with
-**<!--figure:probe-derived-->10<!--/figure-->** results in the last column.
+**<!--figure:probe-derived-->95<!--/figure-->** results in the last column.
 
 Write-ups: [`studies/NORM_FAMILY_STUDY.md`](studies/NORM_FAMILY_STUDY.md),
 [`studies/OPERATION_ESCALATION_STUDY.md`](studies/OPERATION_ESCALATION_STUDY.md),

@@ -1,16 +1,16 @@
 {
- "input_digest": "dff462d1c182afbed0a70fb4b0b193ffcd8bcc4474cdc8dc6e9662652af965b6",
+ "input_digest": "fbcd4c85657bcce9c5711f678753b5a4a7fb7960a78f931cd2689bdec3c94f1c",
  "name": "lean_separation_report",
  "payload": {
   "feature": {
    "injectivity": {
-    "collision_classes": 826,
-    "declarations": 9845,
-    "declarations_conflated": 2666,
-    "distinct_addresses": 8005,
-    "distinct_feature_vectors": 8005,
+    "collision_classes": 824,
+    "declarations": 9859,
+    "declarations_conflated": 2667,
+    "distinct_addresses": 8016,
+    "distinct_feature_vectors": 8016,
     "distinct_rate": {
-     "__fraction__": "1601/1969"
+     "__fraction__": "8016/9859"
     },
     "injective": false,
     "largest_class": [
@@ -55,46 +55,46 @@
     "quantisation_adds_no_conflation": true
    },
    "neighbours": {
-    "declarations": 9845,
+    "declarations": 9859,
     "linked_chance": {
-     "__fraction__": "23323/48457090"
+     "__fraction__": "23350/48595011"
     },
-    "linked_nearest": 338,
+    "linked_nearest": 336,
     "linked_rate": {
-     "__fraction__": "338/9845"
+     "__fraction__": "336/9859"
     },
     "mean_tie_size": {
-     "__fraction__": "28206/9845"
+     "__fraction__": "28275/9859"
     },
     "same_file_chance": {
-     "__fraction__": "104253/24228545"
+     "__fraction__": "69527/16198337"
     },
-    "same_file_nearest": 2290,
+    "same_file_nearest": 2285,
     "same_file_rate": {
-     "__fraction__": "458/1969"
+     "__fraction__": "2285/9859"
     }
    },
    "pairs": {
     "cross_file_mean_squared_distance": {
-     "__fraction__": "46847674368/6031073"
+     "__fraction__": "62598715744/8064405"
     },
-    "cross_file_pairs": 48248584,
+    "cross_file_pairs": 48386430,
     "ratio": {
-     "__fraction__": "431412621053669/610501324485888"
+     "__fraction__": "192495059747115/272018806845818"
     },
     "same_file_mean_squared_distance": {
-     "__fraction__": "572253224/104253"
+     "__fraction__": "1145746384/208581"
     },
-    "same_file_pairs": 208506
+    "same_file_pairs": 208581
    }
   },
   "hash_control": {
    "injectivity": {
     "collision_classes": 0,
-    "declarations": 9845,
+    "declarations": 9859,
     "declarations_conflated": 0,
-    "distinct_addresses": 9845,
-    "distinct_feature_vectors": 8005,
+    "distinct_addresses": 9859,
+    "distinct_feature_vectors": 8016,
     "distinct_rate": {
      "__fraction__": "1/1"
     },
@@ -106,123 +106,123 @@
     "quantisation_adds_no_conflation": false
    },
    "neighbours": {
-    "declarations": 9845,
+    "declarations": 9859,
     "linked_chance": {
-     "__fraction__": "23323/48457090"
+     "__fraction__": "23350/48595011"
     },
     "linked_nearest": 5,
     "linked_rate": {
-     "__fraction__": "1/1969"
+     "__fraction__": "5/9859"
     },
     "mean_tie_size": {
-     "__fraction__": "9892/9845"
+     "__fraction__": "9906/9859"
     },
     "same_file_chance": {
-     "__fraction__": "104253/24228545"
+     "__fraction__": "69527/16198337"
     },
     "same_file_nearest": 40,
     "same_file_rate": {
-     "__fraction__": "8/1969"
+     "__fraction__": "40/9859"
     }
    },
    "pairs": {
     "cross_file_mean_squared_distance": {
-     "__fraction__": "325650727690/6031073"
+     "__fraction__": "1306312832008/24193215"
     },
-    "cross_file_pairs": 48248584,
+    "cross_file_pairs": 48386430,
     "ratio": {
-     "__fraction__": "5663317516142184/5658344218977595"
+     "__fraction__": "11362859546670000/11353001533877527"
     },
     "same_file_mean_squared_distance": {
-     "__fraction__": "1878046416/34751"
+     "__fraction__": "11272112000/208581"
     },
-    "same_file_pairs": 208506
+    "same_file_pairs": 208581
    }
   },
   "shuffled": {
    "injectivity": {
-    "collision_classes": 826,
-    "declarations": 9845,
-    "declarations_conflated": 2666,
-    "distinct_addresses": 8005,
-    "distinct_feature_vectors": 8005,
+    "collision_classes": 824,
+    "declarations": 9859,
+    "declarations_conflated": 2667,
+    "distinct_addresses": 8016,
+    "distinct_feature_vectors": 8016,
     "distinct_rate": {
-     "__fraction__": "1601/1969"
+     "__fraction__": "8016/9859"
     },
     "injective": false,
     "largest_class": [
-     "GLM.ConnectedMachine.route_nil",
-     "GLM.Conversation.decideSide",
-     "GLM.GolayHex.mul4",
-     "GLM.Info.dsState_zero",
-     "GLM.Golay24.sum_ball",
-     "GLM.DiscourseState.decideSet",
-     "GLM.DomainWheels.naiveW13W14",
-     "GLM.ExplanationAnchors.mpc_clipped_worse",
-     "GLM.Gen3.eigGrade",
-     "GLM.GhostCensus.evenMasks",
-     "GLM.HoleBounds.kth_fill_below",
-     "GLM.HypothesisEngine.Tax.card_symmDiff_add_two_inter",
-     "GLM.IntakeChecks.RuleThirtyBits.evolve",
-     "GLM.LorentzUnits.scaled_plane_partner",
-     "GLM.Info.measureLayer",
-     "GLM.OscillatorJunction.reference_circle_identity",
-     "GLM.PipelineAsk.consistentIn_cons",
-     "GLM.Info.not_tendsto_avg_of_separating",
-     "GLM.Golay24.bestNext",
-     "GLM.Rule30.anfCoeff_topMonomial_eq_count",
-     "GLM.Rule30.chemB5",
-     "GLM.Rule30.tuneExcessLog_iff",
-     "GLM.Rule30.blacks",
-     "GLM.Rule30.Mathieu.Census.weight_bytes",
-     "GLM.Rule30.Mathieu.Census.censusRoots",
-     "GLM.Rule30.Mathieu.MOG.cellsIn",
-     "GLM.Rule30.centerCol86_eq",
-     "GLM.Rule30.problem1_of_centreNotTwoAutomatic",
-     "GLM.Rule30.halfLineLinear_six_upTo_19",
-     "GLM.Rule30.halfLineDies_one_sideways",
-     "GLM.SecondReading.strict_blocks_unless_second_repeats",
-     "GLM.Golay24.through_insert",
-     "GLM.TieBreak.card_odd_subsets",
-     "GLM.TimedQuestion.optimal",
-     "GLM.CentWheels.W23.ax",
-     "GLM.CentWheels.W41.q_W41_01"
+     "GLM.Anonymous.idents",
+     "GLM.Golay24.exists_large_fibre",
+     "GLM.CopyLemma.fib_congr",
+     "GLM.Feedback.quarterIn",
+     "GLM.Foundations.Dim",
+     "GLM.Foundations.colLabel_table",
+     "GLM.FrobeniusRadicals.card_complex_roots",
+     "GLM.Gen2.Meaning.pseudoscalar",
+     "GLM.Golay24.abs_lam_le_one",
+     "GLM.Golay24.dist_ge_four_of_cosetHasTetrad",
+     "GLM.Info.sqrt_two_sub_one_mem",
+     "GLM.LatticeCompletion.keyUnion",
+     "GLM.LawAbsorption.total_prob",
+     "GLM.LorentzianLift.scriptW_eq",
+     "GLM.MeasurandRegister.naive_identity_wrong",
+     "GLM.ModeAlgebra.card_dominance",
+     "GLM.Niemeier.toMultiset_multVector",
+     "GLM.NonShannon.ingA",
+     "GLM.Golay.weight_permute",
+     "GLM.QuestionNested.DegreeOperator",
+     "GLM.QuestionNested.OpAvoids",
+     "GLM.Rule30.anfCoeff_evolve_shift",
+     "GLM.Rule30.halfLineLinear_upTo_of_diagCheck",
+     "GLM.Rule30.step_map",
+     "GLM.Rule30.Mathieu.MOG.trioB",
+     "GLM.Rule30.Mathieu.tau0",
+     "GLM.Rule30.ldiag_succ",
+     "GLM.Rule30.runBound_periods_sharp",
+     "GLM.Rule30.ecaEvolve_180_seed",
+     "GLM.Rule30.ecaEvolve_225_white",
+     "GLM.LatticeShortcut.legacy_even_quantisation",
+     "GLM.Info.integer_not_congruent_on_univ",
+     "GLM.StepwisePlanner.eval_eq_model",
+     "GLM.ThirdSort.lower_upper_of_upper",
+     "GLM.CentWheels.W18.q_W18_01",
+     "GLM.Landscape.ball_card"
     ],
     "largest_class_size": 36,
     "quantisation_adds_no_conflation": true
    },
    "neighbours": {
-    "declarations": 9845,
+    "declarations": 9859,
     "linked_chance": {
-     "__fraction__": "23323/48457090"
+     "__fraction__": "23350/48595011"
     },
-    "linked_nearest": 1,
+    "linked_nearest": 2,
     "linked_rate": {
-     "__fraction__": "1/9845"
+     "__fraction__": "2/9859"
     },
     "mean_tie_size": {
-     "__fraction__": "28206/9845"
+     "__fraction__": "28275/9859"
     },
     "same_file_chance": {
-     "__fraction__": "104253/24228545"
+     "__fraction__": "69527/16198337"
     },
-    "same_file_nearest": 29,
+    "same_file_nearest": 26,
     "same_file_rate": {
-     "__fraction__": "29/9845"
+     "__fraction__": "26/9859"
     }
    },
    "pairs": {
     "cross_file_mean_squared_distance": {
-     "__fraction__": "46788240968/6031073"
+     "__fraction__": "37510615616/4838643"
     },
-    "cross_file_pairs": 48248584,
+    "cross_file_pairs": 48386430,
     "ratio": {
-     "__fraction__": "203545402690923/203242270234871"
+     "__fraction__": "164502237966633/163000035745852"
     },
     "same_file_mean_squared_distance": {
-     "__fraction__": "269995608/34751"
+     "__fraction__": "1631884688/208581"
     },
-    "same_file_pairs": 208506
+    "same_file_pairs": 208581
    }
   },
   "verdict": {

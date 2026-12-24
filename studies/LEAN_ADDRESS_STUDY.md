@@ -101,22 +101,22 @@ not written down here; it is emitted:
 | kind | count |
 |---|---|
 | abbrev | 79 |
-| def | 2,418 |
+| def | 2,420 |
 | example | 27 |
 | inductive | 65 |
 | instance | 57 |
 | lemma | 292 |
 | structure | 80 |
-| theorem | 6,827 |
-| **total** | **9,845** |
+| theorem | 6,839 |
+| **total** | **9,859** |
 
-9,845 declarations across 427 files, the largest being `Wheels/CentWheels.lean` with 330.
+9,859 declarations across 429 files, the largest being `Wheels/CentWheels.lean` with 330.
 <!-- end generated -->
 
 Written into a sentence, so that a reader who stops here has the size of what
 follows: the reader addresses
-<!--figure:lean-declarations-->9,848<!--/figure--> declarations over
-<!--figure:lean-declaration-files-->427<!--/figure--> files, which is every
+<!--figure:lean-declarations-->9,859<!--/figure--> declarations over
+<!--figure:lean-declaration-files-->429<!--/figure--> files, which is every
 file of <!--figure:lean-files-->435 Lean files<!--/figure--> the development
 holds — no Lean file of this repository is outside the corpus this study
 measures.
@@ -251,11 +251,11 @@ below half a scale unit in every coordinate.
 <!-- generated: lean-readback -->
 |  | measured |
 |---|---|
-| declarations checked | 9,845 |
-| read back exactly | **9,845 / 9,845** (rate 1) |
-| coordinates checked | 236,280 |
+| declarations checked | 9,859 |
+| read back exactly | **9,859 / 9,859** (rate 1) |
+| coordinates checked | 236,616 |
 | coordinate errors | **0** |
-| moved by the decoder | 9,845 / 9,845 |
+| moved by the decoder | 9,859 / 9,859 |
 | worst observed residual | **3**, at `GLM.AffineOutput.const_ratio_closed_form` |
 | half a scale step | `9/2` |
 | covering radius | 4 |
@@ -278,9 +278,9 @@ declaration" is, at this point, a statement about the feature map alone.
 <!-- generated: lean-injectivity -->
 | scheme | distinct addresses | distinct feature vectors | classes | declarations conflated | quantisation adds conflation? |
 |---|---|---|---|---|---|
-| `feature` | 8,005 / 9,845 | 8,005 | 826 | 2,666 | no |
-| `hash_control` | **9,845 / 9,845** | 8,005 | 0 | 0 | — |
-| `shuffled` | 8,005 / 9,845 | 8,005 | 826 | 2,666 | no |
+| `feature` | 8,016 / 9,859 | 8,016 | 824 | 2,667 | no |
+| `hash_control` | **9,859 / 9,859** | 8,016 | 0 | 0 | — |
+| `shuffled` | 8,016 / 9,859 | 8,016 | 824 | 2,667 | no |
 <!-- end generated -->
 
 Two things to read off this table.
@@ -304,7 +304,7 @@ the sense that a reader shown only the 24 counts would also fail to tell the
 members apart:
 
 <!-- generated: lean-classes -->
-826 classes: 540 pairs, 119 triples, 68 classes of 4, 28 classes of 5, 18 classes of 6, 10 classes of 7, 9 classes of 8, 8 classes of 9, 3 classes of 10, 4 classes of 12, 2 classes of 13, 2 classes of 14, 1 class of 15, 1 class of 16, 3 classes of 17, 2 classes of 19, 1 class of 25, 2 classes of 29, 3 classes of 30, 1 class of 34, 1 class of 36.
+824 classes: 534 pairs, 122 triples, 71 classes of 4, 27 classes of 5, 14 classes of 6, 13 classes of 7, 8 classes of 8, 8 classes of 9, 3 classes of 10, 2 classes of 11, 4 classes of 12, 2 classes of 13, 1 class of 14, 1 class of 15, 1 class of 16, 3 classes of 17, 2 classes of 19, 1 class of 25, 2 classes of 29, 3 classes of 30, 1 class of 34, 1 class of 36.
 
 The widest, written out, because the point they make can only be read from the names:
 
@@ -484,27 +484,27 @@ The third table is on *all* pairs, not just nearest ones.
 <!-- generated: lean-neighbours -->
 | scheme | nearest shares a file | rate | mean tie size |
 |---|---|---|---|
-| `feature` | **2,290 / 9,845** | ≈ **23.26 %** | 2.87 |
-| `hash_control` | 40 / 9,845 | ≈ 0.41 % | 1.00 |
-| `shuffled` | 29 / 9,845 | ≈ 0.29 % | 2.87 |
+| `feature` | **2,285 / 9,859** | ≈ **23.18 %** | 2.87 |
+| `hash_control` | 40 / 9,859 | ≈ 0.41 % | 1.00 |
+| `shuffled` | 26 / 9,859 | ≈ 0.26 % | 2.87 |
 | *chance* | — | ≈ 0.43 % | — |
 
 | scheme | nearest is cited, either way | rate |
 |---|---|---|
-| `feature` | **335 / 9,845** | ≈ **3.40 %** |
-| `hash_control` | 5 / 9,845 | ≈ 0.05 % |
-| `shuffled` | 1 / 9,845 | ≈ 0.01 % |
+| `feature` | **336 / 9,859** | ≈ **3.41 %** |
+| `hash_control` | 5 / 9,859 | ≈ 0.05 % |
+| `shuffled` | 2 / 9,859 | ≈ 0.02 % |
 | *chance* | — | ≈ 0.05 % |
 
 | scheme | mean d² within a file | mean d² across files | ratio |
 |---|---|---|---|
-| `feature` | 5,489.1 | 7,767.7 | **0.707** |
-| `hash_control` | 54,042.9 | 53,995.5 | 1.001 |
-| `shuffled` | 7,769.4 | 7,757.9 | 1.001 |
+| `feature` | 5,493.1 | 7,762.3 | **0.708** |
+| `hash_control` | 54,041.9 | 53,995.0 | 1.001 |
+| `shuffled` | 7,823.7 | 7,752.3 | 1.009 |
 
-Against closed-form chance the feature encoding runs 54.1× on the file test and 71.2× on the citation test, from an encoding that is never shown a file name.
+Against closed-form chance the feature encoding runs 54.0× on the file test and 70.9× on the citation test, from an encoding that is never shown a file name.
 
-Over 208,506 same-file pairs and 48,248,584 cross-file pairs.  The feature encoding beats the hash control: yes; beats the seeded reshuffle: yes; beats closed-form chance: yes.
+Over 208,581 same-file pairs and 48,386,430 cross-file pairs.  The feature encoding beats the hash control: yes; beats the seeded reshuffle: yes; beats closed-form chance: yes.
 <!-- end generated -->
 
 The two controls do exactly what they are there for.

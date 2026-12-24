@@ -84,14 +84,14 @@ window it is scored at are all the relay study's.
 <!-- generated: anonymous-faculties -->
 | faculty | hit@5, names kept | hit@5, names replaced |
 |---|---|---|
-| text — exact overlap of the identifiers | 668 (81.4 %) | 39 (4.8 %) |
-| lexical — the identifier address book | 301 (36.7 %) | 23 (2.8 %) |
+| text — exact overlap of the identifiers | 680 (82.7 %) | 36 (4.4 %) |
+| lexical — the identifier address book | 294 (35.8 %) | 25 (3.0 %) |
 | **address — the structural address book** | 112 (13.6 %) | 112 (13.6 %) |
-| name — substring search over the names | 142 (17.3 %) | 7 (0.9 %) |
-| digest — a control that knows nothing | 22 (2.7 %) | 26 (3.2 %) |
-| random — a seeded permutation | 37 (4.5 %) | 37 (4.5 %) |
+| name — substring search over the names | 146 (17.8 %) | 12 (1.5 %) |
+| digest — a control that knows nothing | 13 (1.6 %) | 17 (2.1 %) |
+| random — a seeded permutation | 11 (1.3 %) | 11 (1.3 %) |
 
-821 queries over a corpus of 9845 declarations; chance at k = 5 is 2.2 %.  The text search collapses: yes; the identifier address book collapses with it: yes; the structural address holds: yes; and it leads every other faculty in this register: yes.
+822 queries over a corpus of 9859 declarations; chance at k = 5 is 2.2 %.  The text search collapses: yes; the identifier address book collapses with it: yes; the structural address holds: yes; and it leads every other faculty in this register: yes.
 <!-- end generated -->
 
 In numbers, and as a sentence rather than a table: take the names away and the
@@ -139,7 +139,7 @@ query.
 <!-- generated: anonymous-invariance -->
 | reading | queries | what it means |
 |---|---|---|
-| queries whose syntax coordinates are untouched | 821 | 100.0 % of 821 |
+| queries whose syntax coordinates are untouched | 822 | 100.0 % of 822 |
 | queries where a type-word coordinate moves | 0 | the declaration's own name spells `Nat`, `Int`, `Rat`, `Set` or `Decidable`, and the shipped map counts those words wherever they occur |
 | queries where any other syntax coordinate moves | 0 | none, which is `GLM.Anonymous.features_anonymise` holding of the code |
 
@@ -169,8 +169,8 @@ told that this register exists.
 <!-- generated: anonymous-relay -->
 | reading | queries | gate fires on | text alone, hit@5 | the relay, hit@5 |
 |---|---|---|---|---|
-| names kept | 821 | 18 | 668 (81.4 %) | **671 (81.7 %)** |
-| names replaced | 821 | 501 | 39 (4.8 %) | **69 (8.4 %)** |
+| names kept | 822 | 19 | 680 (82.7 %) | **681 (82.8 %)** |
+| names replaced | 822 | 508 | 36 (4.4 %) | **70 (8.5 %)** |
 
 The gate is 1/10, the one the relay study already carries, not re-tuned for this register.  It hands over on most of the register: yes; and the relay beats the text leader here: yes.
 <!-- end generated -->
@@ -200,7 +200,7 @@ it.
 | `placeholders_are_fresh` | holds |
 | `relay_beats_text_in_the_register` | holds |
 | `text_collapses_without_the_names` | holds |
-| `text_is_within_twice_chance` | **fails** |
+| `text_is_within_twice_chance` | holds |
 | `text_leads_when_the_names_are_there` | holds |
 <!-- end generated -->
 

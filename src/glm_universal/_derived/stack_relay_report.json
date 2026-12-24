@@ -1,202 +1,138 @@
 {
- "input_digest": "2093b91bbd0969c0f0b83f4b6c6509b563d3a20cbc577c171acf3dc42a50907e",
+ "input_digest": "f515be28765854e13a94f3ac1241035b7a0ae67283efebc5c841d67aa8f3e5a8",
  "name": "stack_relay_report",
  "payload": {
   "cache": {
-   "fresh": false,
-   "live_digest": "dff462d1c182afbed0a70fb4b0b193ffcd8bcc4474cdc8dc6e9662652af965b6",
+   "fresh": true,
+   "live_digest": "fbcd4c85657bcce9c5711f678753b5a4a7fb7960a78f931cd2689bdec3c94f1c",
    "present": true,
-   "stored_digest": "c969214b9892c7a9037640d8dfcb76cb75c4ad1861ad364647d96af2686ab3b9",
-   "verdict": "stale"
+   "stored_digest": "fbcd4c85657bcce9c5711f678753b5a4a7fb7960a78f931cd2689bdec3c94f1c",
+   "verdict": "fresh"
   },
   "controls": {
    "digest_random": {
     "goal": {
      "carried": [],
-     "fired": 18,
+     "fired": 19,
      "fired_names": [
       "GLM.Completion.ledger_coverage",
-      "GLM.FitCapacity.wobble",
-      "GLM.Gen3.even_part_dimension",
-      "GLM.Gen3.dimensionless_counts",
-      "GLM.HypothesisEngine.WheelChecks.y19521",
-      "GLM.IntakeChecks.SporadicOrderCheck.order_Ru",
-      "GLM.KappaAnchor.brBde",
-      "GLM.Spin.quaternion_spins_noncommute",
-      "GLM.SporadicOrders.order_ON",
+      "GLM.Gen3.octad_censuses",
+      "GLM.IntakeChecks.NextTerm.Wheel",
+      "GLM.IntakeChecks.SporadicOrderCheck.order_Co1",
+      "GLM.Rule30.RuleSpace",
+      "GLM.SporadicOrders.order_M23",
+      "GLM.ZeroStorage.dyadic_value_not_strictMono",
       "GLM.Admission.ledger_vocabulary",
       "GLM.Golay24.three_pow_bounds",
       "GLM.ThreeCube.Cube",
-      "GLM.Foundations.mathieu_order_arithmetic",
-      "GLM.Harmony.pythagorean_comma_eq",
-      "GLM.IntakeChecks.SporadicOrderCheck.order_Fi24'",
-      "GLM.Lightspeed.kappaBr",
-      "GLM.Rule30.Config",
-      "GLM.SporadicOrders.order_J1"
+      "GLM.Escalation.eight_dvd_144",
+      "GLM.FitCapacity.eSeed",
+      "GLM.Gen3.theta_divisions",
+      "GLM.Gen3.pairwise_counts",
+      "GLM.IntakeChecks.SporadicOrderCheck.order_McL",
+      "GLM.KappaAnchor.br2D0",
+      "GLM.LawRegister.Yq",
+      "GLM.NonShannon.ingRHS",
+      "GLM.SporadicOrders.order_Ru"
      ],
      "leader": {
       "hit_rate": {
        "1": {
-        "__fraction__": "536/821"
-       },
-       "10": {
-        "__fraction__": "701/821"
-       },
-       "3": {
-        "__fraction__": "638/821"
-       },
-       "5": {
-        "__fraction__": "668/821"
-       }
-      },
-      "hits": {
-       "1": 536,
-       "10": 701,
-       "3": 638,
-       "5": 668
-      },
-      "precision_at_5": {
-       "__fraction__": "2063/4105"
-      },
-      "queries": 821
-     },
-     "lost": [],
-     "queries": 821,
-     "relay": {
-      "hit_rate": {
-       "1": {
-        "__fraction__": "536/821"
-       },
-       "10": {
-        "__fraction__": "701/821"
-       },
-       "3": {
-        "__fraction__": "638/821"
-       },
-       "5": {
-        "__fraction__": "668/821"
-       }
-      },
-      "hits": {
-       "1": 536,
-       "10": 701,
-       "3": 638,
-       "5": 668
-      },
-      "precision_at_5": {
-       "__fraction__": "2063/4105"
-      },
-      "queries": 821
-     },
-     "relay_beats_leader": false
-    },
-    "holdout": {
-     "carried": [],
-     "fired": 9,
-     "fired_names": [
-      "GLM.Admission.ledger_vocabulary",
-      "GLM.Golay24.three_pow_bounds",
-      "GLM.ThreeCube.Cube",
-      "GLM.Foundations.mathieu_order_arithmetic",
-      "GLM.Harmony.pythagorean_comma_eq",
-      "GLM.IntakeChecks.SporadicOrderCheck.order_Fi24'",
-      "GLM.Lightspeed.kappaBr",
-      "GLM.Rule30.Config",
-      "GLM.SporadicOrders.order_J1"
-     ],
-     "leader": {
-      "hit_rate": {
-       "1": {
-        "__fraction__": "134/205"
-       },
-       "10": {
-        "__fraction__": "173/205"
-       },
-       "3": {
-        "__fraction__": "158/205"
-       },
-       "5": {
-        "__fraction__": "333/410"
-       }
-      },
-      "hits": {
-       "1": 268,
-       "10": 346,
-       "3": 316,
-       "5": 333
-      },
-      "precision_at_5": {
-       "__fraction__": "501/1025"
-      },
-      "queries": 410
-     },
-     "lost": [],
-     "queries": 410,
-     "relay": {
-      "hit_rate": {
-       "1": {
-        "__fraction__": "134/205"
-       },
-       "10": {
-        "__fraction__": "173/205"
-       },
-       "3": {
-        "__fraction__": "158/205"
-       },
-       "5": {
-        "__fraction__": "333/410"
-       }
-      },
-      "hits": {
-       "1": 268,
-       "10": 346,
-       "3": 316,
-       "5": 333
-      },
-      "precision_at_5": {
-       "__fraction__": "501/1025"
-      },
-      "queries": 410
-     },
-     "relay_beats_leader": false
-    },
-    "tuning": {
-     "carried": [],
-     "fired": 9,
-     "fired_names": [
-      "GLM.Completion.ledger_coverage",
-      "GLM.FitCapacity.wobble",
-      "GLM.Gen3.even_part_dimension",
-      "GLM.Gen3.dimensionless_counts",
-      "GLM.HypothesisEngine.WheelChecks.y19521",
-      "GLM.IntakeChecks.SporadicOrderCheck.order_Ru",
-      "GLM.KappaAnchor.brBde",
-      "GLM.Spin.quaternion_spins_noncommute",
-      "GLM.SporadicOrders.order_ON"
-     ],
-     "leader": {
-      "hit_rate": {
-       "1": {
-        "__fraction__": "268/411"
+        "__fraction__": "551/822"
        },
        "10": {
         "__fraction__": "355/411"
        },
        "3": {
-        "__fraction__": "322/411"
+        "__fraction__": "217/274"
        },
        "5": {
-        "__fraction__": "335/411"
+        "__fraction__": "340/411"
        }
       },
       "hits": {
-       "1": 268,
-       "10": 355,
-       "3": 322,
-       "5": 335
+       "1": 551,
+       "10": 710,
+       "3": 651,
+       "5": 680
       },
       "precision_at_5": {
-       "__fraction__": "1061/2055"
+       "__fraction__": "211/411"
+      },
+      "queries": 822
+     },
+     "lost": [],
+     "queries": 822,
+     "relay": {
+      "hit_rate": {
+       "1": {
+        "__fraction__": "551/822"
+       },
+       "10": {
+        "__fraction__": "355/411"
+       },
+       "3": {
+        "__fraction__": "217/274"
+       },
+       "5": {
+        "__fraction__": "340/411"
+       }
+      },
+      "hits": {
+       "1": 551,
+       "10": 710,
+       "3": 651,
+       "5": 680
+      },
+      "precision_at_5": {
+       "__fraction__": "211/411"
+      },
+      "queries": 822
+     },
+     "relay_beats_leader": false
+    },
+    "holdout": {
+     "carried": [
+      "GLM.IntakeChecks.SporadicOrderCheck.order_McL"
+     ],
+     "fired": 12,
+     "fired_names": [
+      "GLM.Admission.ledger_vocabulary",
+      "GLM.Golay24.three_pow_bounds",
+      "GLM.ThreeCube.Cube",
+      "GLM.Escalation.eight_dvd_144",
+      "GLM.FitCapacity.eSeed",
+      "GLM.Gen3.theta_divisions",
+      "GLM.Gen3.pairwise_counts",
+      "GLM.IntakeChecks.SporadicOrderCheck.order_McL",
+      "GLM.KappaAnchor.br2D0",
+      "GLM.LawRegister.Yq",
+      "GLM.NonShannon.ingRHS",
+      "GLM.SporadicOrders.order_Ru"
+     ],
+     "leader": {
+      "hit_rate": {
+       "1": {
+        "__fraction__": "93/137"
+       },
+       "10": {
+        "__fraction__": "353/411"
+       },
+       "3": {
+        "__fraction__": "325/411"
+       },
+       "5": {
+        "__fraction__": "114/137"
+       }
+      },
+      "hits": {
+       "1": 279,
+       "10": 353,
+       "3": 325,
+       "5": 342
+      },
+      "precision_at_5": {
+       "__fraction__": "353/685"
       },
       "queries": 411
      },
@@ -205,219 +141,223 @@
      "relay": {
       "hit_rate": {
        "1": {
-        "__fraction__": "268/411"
+        "__fraction__": "93/137"
        },
        "10": {
-        "__fraction__": "355/411"
+        "__fraction__": "118/137"
        },
        "3": {
-        "__fraction__": "322/411"
+        "__fraction__": "326/411"
        },
        "5": {
-        "__fraction__": "335/411"
+        "__fraction__": "343/411"
        }
       },
       "hits": {
-       "1": 268,
-       "10": 355,
-       "3": 322,
-       "5": 335
+       "1": 279,
+       "10": 354,
+       "3": 326,
+       "5": 343
       },
       "precision_at_5": {
-       "__fraction__": "1061/2055"
+       "__fraction__": "212/411"
       },
       "queries": 411
      },
-     "relay_beats_leader": false
+     "relay_beats_leader": true
+    },
+    "tuning": {
+     "carried": [
+      "GLM.IntakeChecks.SporadicOrderCheck.order_Co1"
+     ],
+     "fired": 7,
+     "fired_names": [
+      "GLM.Completion.ledger_coverage",
+      "GLM.Gen3.octad_censuses",
+      "GLM.IntakeChecks.NextTerm.Wheel",
+      "GLM.IntakeChecks.SporadicOrderCheck.order_Co1",
+      "GLM.Rule30.RuleSpace",
+      "GLM.SporadicOrders.order_M23",
+      "GLM.ZeroStorage.dyadic_value_not_strictMono"
+     ],
+     "leader": {
+      "hit_rate": {
+       "1": {
+        "__fraction__": "272/411"
+       },
+       "10": {
+        "__fraction__": "119/137"
+       },
+       "3": {
+        "__fraction__": "326/411"
+       },
+       "5": {
+        "__fraction__": "338/411"
+       }
+      },
+      "hits": {
+       "1": 272,
+       "10": 357,
+       "3": 326,
+       "5": 338
+      },
+      "precision_at_5": {
+       "__fraction__": "1051/2055"
+      },
+      "queries": 411
+     },
+     "lost": [],
+     "queries": 411,
+     "relay": {
+      "hit_rate": {
+       "1": {
+        "__fraction__": "272/411"
+       },
+       "10": {
+        "__fraction__": "358/411"
+       },
+       "3": {
+        "__fraction__": "109/137"
+       },
+       "5": {
+        "__fraction__": "113/137"
+       }
+      },
+      "hits": {
+       "1": 272,
+       "10": 358,
+       "3": 327,
+       "5": 339
+      },
+      "precision_at_5": {
+       "__fraction__": "1052/2055"
+      },
+      "queries": 411
+     },
+     "relay_beats_leader": true
     }
    },
    "name": {
     "goal": {
      "carried": [],
-     "fired": 18,
+     "fired": 19,
      "fired_names": [
       "GLM.Completion.ledger_coverage",
-      "GLM.FitCapacity.wobble",
-      "GLM.Gen3.even_part_dimension",
-      "GLM.Gen3.dimensionless_counts",
-      "GLM.HypothesisEngine.WheelChecks.y19521",
-      "GLM.IntakeChecks.SporadicOrderCheck.order_Ru",
-      "GLM.KappaAnchor.brBde",
-      "GLM.Spin.quaternion_spins_noncommute",
-      "GLM.SporadicOrders.order_ON",
+      "GLM.Gen3.octad_censuses",
+      "GLM.IntakeChecks.NextTerm.Wheel",
+      "GLM.IntakeChecks.SporadicOrderCheck.order_Co1",
+      "GLM.Rule30.RuleSpace",
+      "GLM.SporadicOrders.order_M23",
+      "GLM.ZeroStorage.dyadic_value_not_strictMono",
       "GLM.Admission.ledger_vocabulary",
       "GLM.Golay24.three_pow_bounds",
       "GLM.ThreeCube.Cube",
-      "GLM.Foundations.mathieu_order_arithmetic",
-      "GLM.Harmony.pythagorean_comma_eq",
-      "GLM.IntakeChecks.SporadicOrderCheck.order_Fi24'",
-      "GLM.Lightspeed.kappaBr",
-      "GLM.Rule30.Config",
-      "GLM.SporadicOrders.order_J1"
+      "GLM.Escalation.eight_dvd_144",
+      "GLM.FitCapacity.eSeed",
+      "GLM.Gen3.theta_divisions",
+      "GLM.Gen3.pairwise_counts",
+      "GLM.IntakeChecks.SporadicOrderCheck.order_McL",
+      "GLM.KappaAnchor.br2D0",
+      "GLM.LawRegister.Yq",
+      "GLM.NonShannon.ingRHS",
+      "GLM.SporadicOrders.order_Ru"
      ],
      "leader": {
       "hit_rate": {
        "1": {
-        "__fraction__": "536/821"
-       },
-       "10": {
-        "__fraction__": "701/821"
-       },
-       "3": {
-        "__fraction__": "638/821"
-       },
-       "5": {
-        "__fraction__": "668/821"
-       }
-      },
-      "hits": {
-       "1": 536,
-       "10": 701,
-       "3": 638,
-       "5": 668
-      },
-      "precision_at_5": {
-       "__fraction__": "2063/4105"
-      },
-      "queries": 821
-     },
-     "lost": [],
-     "queries": 821,
-     "relay": {
-      "hit_rate": {
-       "1": {
-        "__fraction__": "536/821"
-       },
-       "10": {
-        "__fraction__": "701/821"
-       },
-       "3": {
-        "__fraction__": "638/821"
-       },
-       "5": {
-        "__fraction__": "668/821"
-       }
-      },
-      "hits": {
-       "1": 536,
-       "10": 701,
-       "3": 638,
-       "5": 668
-      },
-      "precision_at_5": {
-       "__fraction__": "2063/4105"
-      },
-      "queries": 821
-     },
-     "relay_beats_leader": false
-    },
-    "holdout": {
-     "carried": [],
-     "fired": 9,
-     "fired_names": [
-      "GLM.Admission.ledger_vocabulary",
-      "GLM.Golay24.three_pow_bounds",
-      "GLM.ThreeCube.Cube",
-      "GLM.Foundations.mathieu_order_arithmetic",
-      "GLM.Harmony.pythagorean_comma_eq",
-      "GLM.IntakeChecks.SporadicOrderCheck.order_Fi24'",
-      "GLM.Lightspeed.kappaBr",
-      "GLM.Rule30.Config",
-      "GLM.SporadicOrders.order_J1"
-     ],
-     "leader": {
-      "hit_rate": {
-       "1": {
-        "__fraction__": "134/205"
-       },
-       "10": {
-        "__fraction__": "173/205"
-       },
-       "3": {
-        "__fraction__": "158/205"
-       },
-       "5": {
-        "__fraction__": "333/410"
-       }
-      },
-      "hits": {
-       "1": 268,
-       "10": 346,
-       "3": 316,
-       "5": 333
-      },
-      "precision_at_5": {
-       "__fraction__": "501/1025"
-      },
-      "queries": 410
-     },
-     "lost": [],
-     "queries": 410,
-     "relay": {
-      "hit_rate": {
-       "1": {
-        "__fraction__": "134/205"
-       },
-       "10": {
-        "__fraction__": "173/205"
-       },
-       "3": {
-        "__fraction__": "158/205"
-       },
-       "5": {
-        "__fraction__": "333/410"
-       }
-      },
-      "hits": {
-       "1": 268,
-       "10": 346,
-       "3": 316,
-       "5": 333
-      },
-      "precision_at_5": {
-       "__fraction__": "501/1025"
-      },
-      "queries": 410
-     },
-     "relay_beats_leader": false
-    },
-    "tuning": {
-     "carried": [],
-     "fired": 9,
-     "fired_names": [
-      "GLM.Completion.ledger_coverage",
-      "GLM.FitCapacity.wobble",
-      "GLM.Gen3.even_part_dimension",
-      "GLM.Gen3.dimensionless_counts",
-      "GLM.HypothesisEngine.WheelChecks.y19521",
-      "GLM.IntakeChecks.SporadicOrderCheck.order_Ru",
-      "GLM.KappaAnchor.brBde",
-      "GLM.Spin.quaternion_spins_noncommute",
-      "GLM.SporadicOrders.order_ON"
-     ],
-     "leader": {
-      "hit_rate": {
-       "1": {
-        "__fraction__": "268/411"
+        "__fraction__": "551/822"
        },
        "10": {
         "__fraction__": "355/411"
        },
        "3": {
-        "__fraction__": "322/411"
+        "__fraction__": "217/274"
        },
        "5": {
-        "__fraction__": "335/411"
+        "__fraction__": "340/411"
        }
       },
       "hits": {
-       "1": 268,
-       "10": 355,
-       "3": 322,
-       "5": 335
+       "1": 551,
+       "10": 710,
+       "3": 651,
+       "5": 680
       },
       "precision_at_5": {
-       "__fraction__": "1061/2055"
+       "__fraction__": "211/411"
+      },
+      "queries": 822
+     },
+     "lost": [],
+     "queries": 822,
+     "relay": {
+      "hit_rate": {
+       "1": {
+        "__fraction__": "551/822"
+       },
+       "10": {
+        "__fraction__": "355/411"
+       },
+       "3": {
+        "__fraction__": "217/274"
+       },
+       "5": {
+        "__fraction__": "340/411"
+       }
+      },
+      "hits": {
+       "1": 551,
+       "10": 710,
+       "3": 651,
+       "5": 680
+      },
+      "precision_at_5": {
+       "__fraction__": "211/411"
+      },
+      "queries": 822
+     },
+     "relay_beats_leader": false
+    },
+    "holdout": {
+     "carried": [],
+     "fired": 12,
+     "fired_names": [
+      "GLM.Admission.ledger_vocabulary",
+      "GLM.Golay24.three_pow_bounds",
+      "GLM.ThreeCube.Cube",
+      "GLM.Escalation.eight_dvd_144",
+      "GLM.FitCapacity.eSeed",
+      "GLM.Gen3.theta_divisions",
+      "GLM.Gen3.pairwise_counts",
+      "GLM.IntakeChecks.SporadicOrderCheck.order_McL",
+      "GLM.KappaAnchor.br2D0",
+      "GLM.LawRegister.Yq",
+      "GLM.NonShannon.ingRHS",
+      "GLM.SporadicOrders.order_Ru"
+     ],
+     "leader": {
+      "hit_rate": {
+       "1": {
+        "__fraction__": "93/137"
+       },
+       "10": {
+        "__fraction__": "353/411"
+       },
+       "3": {
+        "__fraction__": "325/411"
+       },
+       "5": {
+        "__fraction__": "114/137"
+       }
+      },
+      "hits": {
+       "1": 279,
+       "10": 353,
+       "3": 325,
+       "5": 342
+      },
+      "precision_at_5": {
+       "__fraction__": "353/685"
       },
       "queries": 411
      },
@@ -426,26 +366,94 @@
      "relay": {
       "hit_rate": {
        "1": {
-        "__fraction__": "268/411"
+        "__fraction__": "93/137"
        },
        "10": {
-        "__fraction__": "355/411"
+        "__fraction__": "353/411"
        },
        "3": {
-        "__fraction__": "322/411"
+        "__fraction__": "325/411"
        },
        "5": {
-        "__fraction__": "335/411"
+        "__fraction__": "114/137"
        }
       },
       "hits": {
-       "1": 268,
-       "10": 355,
-       "3": 322,
-       "5": 335
+       "1": 279,
+       "10": 353,
+       "3": 325,
+       "5": 342
       },
       "precision_at_5": {
-       "__fraction__": "1061/2055"
+       "__fraction__": "353/685"
+      },
+      "queries": 411
+     },
+     "relay_beats_leader": false
+    },
+    "tuning": {
+     "carried": [],
+     "fired": 7,
+     "fired_names": [
+      "GLM.Completion.ledger_coverage",
+      "GLM.Gen3.octad_censuses",
+      "GLM.IntakeChecks.NextTerm.Wheel",
+      "GLM.IntakeChecks.SporadicOrderCheck.order_Co1",
+      "GLM.Rule30.RuleSpace",
+      "GLM.SporadicOrders.order_M23",
+      "GLM.ZeroStorage.dyadic_value_not_strictMono"
+     ],
+     "leader": {
+      "hit_rate": {
+       "1": {
+        "__fraction__": "272/411"
+       },
+       "10": {
+        "__fraction__": "119/137"
+       },
+       "3": {
+        "__fraction__": "326/411"
+       },
+       "5": {
+        "__fraction__": "338/411"
+       }
+      },
+      "hits": {
+       "1": 272,
+       "10": 357,
+       "3": 326,
+       "5": 338
+      },
+      "precision_at_5": {
+       "__fraction__": "1051/2055"
+      },
+      "queries": 411
+     },
+     "lost": [],
+     "queries": 411,
+     "relay": {
+      "hit_rate": {
+       "1": {
+        "__fraction__": "272/411"
+       },
+       "10": {
+        "__fraction__": "119/137"
+       },
+       "3": {
+        "__fraction__": "326/411"
+       },
+       "5": {
+        "__fraction__": "338/411"
+       }
+      },
+      "hits": {
+       "1": 272,
+       "10": 357,
+       "3": 326,
+       "5": 338
+      },
+      "precision_at_5": {
+       "__fraction__": "1051/2055"
       },
       "queries": 411
      },
@@ -453,7 +461,7 @@
     }
    }
   },
-  "corpus": 9845,
+  "corpus": 9859,
   "depth": 10,
   "gate": {
    "__fraction__": "1/10"
@@ -482,202 +490,133 @@
   "sets": {
    "goal": {
     "carried": [
-     "GLM.Admission.ledger_vocabulary",
-     "GLM.Harmony.pythagorean_comma_eq",
-     "GLM.SporadicOrders.order_J1"
+     "GLM.Admission.ledger_vocabulary"
     ],
-    "fired": 18,
+    "fired": 19,
     "fired_names": [
      "GLM.Completion.ledger_coverage",
-     "GLM.FitCapacity.wobble",
-     "GLM.Gen3.even_part_dimension",
-     "GLM.Gen3.dimensionless_counts",
-     "GLM.HypothesisEngine.WheelChecks.y19521",
-     "GLM.IntakeChecks.SporadicOrderCheck.order_Ru",
-     "GLM.KappaAnchor.brBde",
-     "GLM.Spin.quaternion_spins_noncommute",
-     "GLM.SporadicOrders.order_ON",
+     "GLM.Gen3.octad_censuses",
+     "GLM.IntakeChecks.NextTerm.Wheel",
+     "GLM.IntakeChecks.SporadicOrderCheck.order_Co1",
+     "GLM.Rule30.RuleSpace",
+     "GLM.SporadicOrders.order_M23",
+     "GLM.ZeroStorage.dyadic_value_not_strictMono",
      "GLM.Admission.ledger_vocabulary",
      "GLM.Golay24.three_pow_bounds",
      "GLM.ThreeCube.Cube",
-     "GLM.Foundations.mathieu_order_arithmetic",
-     "GLM.Harmony.pythagorean_comma_eq",
-     "GLM.IntakeChecks.SporadicOrderCheck.order_Fi24'",
-     "GLM.Lightspeed.kappaBr",
-     "GLM.Rule30.Config",
-     "GLM.SporadicOrders.order_J1"
+     "GLM.Escalation.eight_dvd_144",
+     "GLM.FitCapacity.eSeed",
+     "GLM.Gen3.theta_divisions",
+     "GLM.Gen3.pairwise_counts",
+     "GLM.IntakeChecks.SporadicOrderCheck.order_McL",
+     "GLM.KappaAnchor.br2D0",
+     "GLM.LawRegister.Yq",
+     "GLM.NonShannon.ingRHS",
+     "GLM.SporadicOrders.order_Ru"
     ],
     "leader": {
      "hit_rate": {
       "1": {
-       "__fraction__": "536/821"
+       "__fraction__": "551/822"
       },
       "10": {
-       "__fraction__": "701/821"
+       "__fraction__": "355/411"
       },
       "3": {
-       "__fraction__": "638/821"
+       "__fraction__": "217/274"
       },
       "5": {
-       "__fraction__": "668/821"
+       "__fraction__": "340/411"
       }
      },
      "hits": {
-      "1": 536,
-      "10": 701,
-      "3": 638,
-      "5": 668
+      "1": 551,
+      "10": 710,
+      "3": 651,
+      "5": 680
      },
      "precision_at_5": {
-      "__fraction__": "2063/4105"
+      "__fraction__": "211/411"
      },
-     "queries": 821
+     "queries": 822
     },
     "lost": [],
-    "queries": 821,
+    "queries": 822,
     "relay": {
      "hit_rate": {
       "1": {
-       "__fraction__": "536/821"
+       "__fraction__": "551/822"
       },
       "10": {
-       "__fraction__": "704/821"
+       "__fraction__": "237/274"
       },
       "3": {
-       "__fraction__": "639/821"
+       "__fraction__": "326/411"
       },
       "5": {
-       "__fraction__": "671/821"
+       "__fraction__": "227/274"
       }
      },
      "hits": {
-      "1": 536,
-      "10": 704,
-      "3": 639,
-      "5": 671
+      "1": 551,
+      "10": 711,
+      "3": 652,
+      "5": 681
      },
      "precision_at_5": {
-      "__fraction__": "2067/4105"
+      "__fraction__": "352/685"
      },
-     "queries": 821
+     "queries": 822
     },
     "relay_beats_leader": true
    },
    "holdout": {
     "carried": [
      "GLM.Admission.ledger_vocabulary",
-     "GLM.IntakeChecks.SporadicOrderCheck.order_Fi24'",
-     "GLM.SporadicOrders.order_J1"
+     "GLM.Gen3.pairwise_counts",
+     "GLM.IntakeChecks.SporadicOrderCheck.order_McL",
+     "GLM.KappaAnchor.br2D0",
+     "GLM.NonShannon.ingRHS",
+     "GLM.SporadicOrders.order_Ru"
     ],
-    "fired": 9,
+    "fired": 12,
     "fired_names": [
      "GLM.Admission.ledger_vocabulary",
      "GLM.Golay24.three_pow_bounds",
      "GLM.ThreeCube.Cube",
-     "GLM.Foundations.mathieu_order_arithmetic",
-     "GLM.Harmony.pythagorean_comma_eq",
-     "GLM.IntakeChecks.SporadicOrderCheck.order_Fi24'",
-     "GLM.Lightspeed.kappaBr",
-     "GLM.Rule30.Config",
-     "GLM.SporadicOrders.order_J1"
+     "GLM.Escalation.eight_dvd_144",
+     "GLM.FitCapacity.eSeed",
+     "GLM.Gen3.theta_divisions",
+     "GLM.Gen3.pairwise_counts",
+     "GLM.IntakeChecks.SporadicOrderCheck.order_McL",
+     "GLM.KappaAnchor.br2D0",
+     "GLM.LawRegister.Yq",
+     "GLM.NonShannon.ingRHS",
+     "GLM.SporadicOrders.order_Ru"
     ],
     "leader": {
      "hit_rate": {
       "1": {
-       "__fraction__": "134/205"
+       "__fraction__": "93/137"
       },
       "10": {
-       "__fraction__": "173/205"
+       "__fraction__": "353/411"
       },
       "3": {
-       "__fraction__": "158/205"
+       "__fraction__": "325/411"
       },
       "5": {
-       "__fraction__": "333/410"
+       "__fraction__": "114/137"
       }
      },
      "hits": {
-      "1": 268,
-      "10": 346,
-      "3": 316,
-      "5": 333
+      "1": 279,
+      "10": 353,
+      "3": 325,
+      "5": 342
      },
      "precision_at_5": {
-      "__fraction__": "501/1025"
-     },
-     "queries": 410
-    },
-    "lost": [],
-    "queries": 410,
-    "relay": {
-     "hit_rate": {
-      "1": {
-       "__fraction__": "134/205"
-      },
-      "10": {
-       "__fraction__": "349/410"
-      },
-      "3": {
-       "__fraction__": "317/410"
-      },
-      "5": {
-       "__fraction__": "168/205"
-      }
-     },
-     "hits": {
-      "1": 268,
-      "10": 349,
-      "3": 317,
-      "5": 336
-     },
-     "precision_at_5": {
-      "__fraction__": "503/1025"
-     },
-     "queries": 410
-    },
-    "relay_beats_leader": true
-   },
-   "tuning": {
-    "carried": [
-     "GLM.HypothesisEngine.WheelChecks.y19521",
-     "GLM.IntakeChecks.SporadicOrderCheck.order_Ru",
-     "GLM.KappaAnchor.brBde"
-    ],
-    "fired": 9,
-    "fired_names": [
-     "GLM.Completion.ledger_coverage",
-     "GLM.FitCapacity.wobble",
-     "GLM.Gen3.even_part_dimension",
-     "GLM.Gen3.dimensionless_counts",
-     "GLM.HypothesisEngine.WheelChecks.y19521",
-     "GLM.IntakeChecks.SporadicOrderCheck.order_Ru",
-     "GLM.KappaAnchor.brBde",
-     "GLM.Spin.quaternion_spins_noncommute",
-     "GLM.SporadicOrders.order_ON"
-    ],
-    "leader": {
-     "hit_rate": {
-      "1": {
-       "__fraction__": "268/411"
-      },
-      "10": {
-       "__fraction__": "355/411"
-      },
-      "3": {
-       "__fraction__": "322/411"
-      },
-      "5": {
-       "__fraction__": "335/411"
-      }
-     },
-     "hits": {
-      "1": 268,
-      "10": 355,
-      "3": 322,
-      "5": 335
-     },
-     "precision_at_5": {
-      "__fraction__": "1061/2055"
+      "__fraction__": "353/685"
      },
      "queries": 411
     },
@@ -686,26 +625,98 @@
     "relay": {
      "hit_rate": {
       "1": {
-       "__fraction__": "268/411"
+       "__fraction__": "93/137"
       },
       "10": {
-       "__fraction__": "358/411"
+       "__fraction__": "359/411"
       },
       "3": {
-       "__fraction__": "323/411"
+       "__fraction__": "329/411"
+      },
+      "5": {
+       "__fraction__": "116/137"
+      }
+     },
+     "hits": {
+      "1": 279,
+      "10": 359,
+      "3": 329,
+      "5": 348
+     },
+     "precision_at_5": {
+      "__fraction__": "1067/2055"
+     },
+     "queries": 411
+    },
+    "relay_beats_leader": true
+   },
+   "tuning": {
+    "carried": [
+     "GLM.Gen3.octad_censuses",
+     "GLM.IntakeChecks.SporadicOrderCheck.order_Co1",
+     "GLM.SporadicOrders.order_M23"
+    ],
+    "fired": 7,
+    "fired_names": [
+     "GLM.Completion.ledger_coverage",
+     "GLM.Gen3.octad_censuses",
+     "GLM.IntakeChecks.NextTerm.Wheel",
+     "GLM.IntakeChecks.SporadicOrderCheck.order_Co1",
+     "GLM.Rule30.RuleSpace",
+     "GLM.SporadicOrders.order_M23",
+     "GLM.ZeroStorage.dyadic_value_not_strictMono"
+    ],
+    "leader": {
+     "hit_rate": {
+      "1": {
+       "__fraction__": "272/411"
+      },
+      "10": {
+       "__fraction__": "119/137"
+      },
+      "3": {
+       "__fraction__": "326/411"
       },
       "5": {
        "__fraction__": "338/411"
       }
      },
      "hits": {
-      "1": 268,
-      "10": 358,
-      "3": 323,
+      "1": 272,
+      "10": 357,
+      "3": 326,
       "5": 338
      },
      "precision_at_5": {
-      "__fraction__": "71/137"
+      "__fraction__": "1051/2055"
+     },
+     "queries": 411
+    },
+    "lost": [],
+    "queries": 411,
+    "relay": {
+     "hit_rate": {
+      "1": {
+       "__fraction__": "272/411"
+      },
+      "10": {
+       "__fraction__": "120/137"
+      },
+      "3": {
+       "__fraction__": "109/137"
+      },
+      "5": {
+       "__fraction__": "341/411"
+      }
+     },
+     "hits": {
+      "1": 272,
+      "10": 360,
+      "3": 327,
+      "5": 341
+     },
+     "precision_at_5": {
+      "__fraction__": "1054/2055"
      },
      "queries": 411
     },
@@ -721,77 +732,21 @@
      "__fraction__": "0/1"
     },
     "hit_at_5": {
-     "__fraction__": "335/411"
+     "__fraction__": "338/411"
     },
     "lost": 0,
     "precision_at_5": {
-     "__fraction__": "1061/2055"
+     "__fraction__": "1051/2055"
     }
    },
    {
     "carried": 3,
-    "fired": 9,
+    "fired": 7,
     "gate": {
      "__fraction__": "1/20"
     },
     "hit_at_5": {
-     "__fraction__": "338/411"
-    },
-    "lost": 0,
-    "precision_at_5": {
-     "__fraction__": "71/137"
-    }
-   },
-   {
-    "carried": 3,
-    "fired": 9,
-    "gate": {
-     "__fraction__": "1/10"
-    },
-    "hit_at_5": {
-     "__fraction__": "338/411"
-    },
-    "lost": 0,
-    "precision_at_5": {
-     "__fraction__": "71/137"
-    }
-   },
-   {
-    "carried": 4,
-    "fired": 10,
-    "gate": {
-     "__fraction__": "3/20"
-    },
-    "hit_at_5": {
-     "__fraction__": "113/137"
-    },
-    "lost": 0,
-    "precision_at_5": {
-     "__fraction__": "1066/2055"
-    }
-   },
-   {
-    "carried": 4,
-    "fired": 16,
-    "gate": {
-     "__fraction__": "1/5"
-    },
-    "hit_at_5": {
-     "__fraction__": "113/137"
-    },
-    "lost": 0,
-    "precision_at_5": {
-     "__fraction__": "1063/2055"
-    }
-   },
-   {
-    "carried": 4,
-    "fired": 25,
-    "gate": {
-     "__fraction__": "1/4"
-    },
-    "hit_at_5": {
-     "__fraction__": "113/137"
+     "__fraction__": "341/411"
     },
     "lost": 0,
     "precision_at_5": {
@@ -799,17 +754,73 @@
     }
    },
    {
-    "carried": 16,
-    "fired": 166,
+    "carried": 3,
+    "fired": 7,
+    "gate": {
+     "__fraction__": "1/10"
+    },
+    "hit_at_5": {
+     "__fraction__": "341/411"
+    },
+    "lost": 0,
+    "precision_at_5": {
+     "__fraction__": "1054/2055"
+    }
+   },
+   {
+    "carried": 3,
+    "fired": 10,
+    "gate": {
+     "__fraction__": "3/20"
+    },
+    "hit_at_5": {
+     "__fraction__": "341/411"
+    },
+    "lost": 0,
+    "precision_at_5": {
+     "__fraction__": "1054/2055"
+    }
+   },
+   {
+    "carried": 3,
+    "fired": 13,
+    "gate": {
+     "__fraction__": "1/5"
+    },
+    "hit_at_5": {
+     "__fraction__": "341/411"
+    },
+    "lost": 0,
+    "precision_at_5": {
+     "__fraction__": "1051/2055"
+    }
+   },
+   {
+    "carried": 3,
+    "fired": 25,
+    "gate": {
+     "__fraction__": "1/4"
+    },
+    "hit_at_5": {
+     "__fraction__": "340/411"
+    },
+    "lost": 1,
+    "precision_at_5": {
+     "__fraction__": "347/685"
+    }
+   },
+   {
+    "carried": 9,
+    "fired": 153,
     "gate": {
      "__fraction__": "1/2"
     },
     "hit_at_5": {
-     "__fraction__": "343/411"
+     "__fraction__": "340/411"
     },
-    "lost": 8,
+    "lost": 7,
     "precision_at_5": {
-     "__fraction__": "986/2055"
+     "__fraction__": "967/2055"
     }
    }
   ],
@@ -821,95 +832,95 @@
      "__fraction__": "0/1"
     },
     "hit_at_5": {
-     "__fraction__": "333/410"
+     "__fraction__": "114/137"
     },
     "lost": 0,
     "precision_at_5": {
-     "__fraction__": "501/1025"
+     "__fraction__": "353/685"
     }
    },
    {
-    "carried": 3,
-    "fired": 9,
+    "carried": 6,
+    "fired": 12,
     "gate": {
      "__fraction__": "1/20"
     },
     "hit_at_5": {
-     "__fraction__": "168/205"
+     "__fraction__": "116/137"
     },
     "lost": 0,
     "precision_at_5": {
-     "__fraction__": "503/1025"
+     "__fraction__": "1067/2055"
     }
    },
    {
-    "carried": 3,
-    "fired": 9,
+    "carried": 6,
+    "fired": 12,
     "gate": {
      "__fraction__": "1/10"
     },
     "hit_at_5": {
-     "__fraction__": "168/205"
+     "__fraction__": "116/137"
     },
     "lost": 0,
     "precision_at_5": {
-     "__fraction__": "503/1025"
+     "__fraction__": "1067/2055"
     }
    },
    {
-    "carried": 3,
-    "fired": 9,
+    "carried": 6,
+    "fired": 12,
     "gate": {
      "__fraction__": "3/20"
     },
     "hit_at_5": {
-     "__fraction__": "168/205"
+     "__fraction__": "116/137"
     },
     "lost": 0,
     "precision_at_5": {
-     "__fraction__": "503/1025"
+     "__fraction__": "1067/2055"
     }
    },
    {
-    "carried": 3,
-    "fired": 10,
+    "carried": 6,
+    "fired": 14,
     "gate": {
      "__fraction__": "1/5"
     },
     "hit_at_5": {
-     "__fraction__": "168/205"
+     "__fraction__": "116/137"
     },
     "lost": 0,
     "precision_at_5": {
-     "__fraction__": "503/1025"
+     "__fraction__": "1067/2055"
     }
    },
    {
-    "carried": 3,
-    "fired": 18,
+    "carried": 7,
+    "fired": 23,
     "gate": {
      "__fraction__": "1/4"
     },
     "hit_at_5": {
-     "__fraction__": "168/205"
+     "__fraction__": "349/411"
     },
     "lost": 0,
     "precision_at_5": {
-     "__fraction__": "502/1025"
+     "__fraction__": "212/411"
     }
    },
    {
-    "carried": 8,
-    "fired": 155,
+    "carried": 13,
+    "fired": 164,
     "gate": {
      "__fraction__": "1/2"
     },
     "hit_at_5": {
-     "__fraction__": "333/410"
+     "__fraction__": "114/137"
     },
-    "lost": 8,
+    "lost": 13,
     "precision_at_5": {
-     "__fraction__": "941/2050"
+     "__fraction__": "977/2055"
     }
    }
   ],

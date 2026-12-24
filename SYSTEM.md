@@ -274,9 +274,9 @@ runs locally, and their logs in `scripts/logs/` are read by the next round.
 | second reading | `python3 -m glm_universal.tools second-reading` | **<!--figure:secondread-adopted-->1<!--/figure-->** of **<!--figure:secondread-configurations-->6<!--/figure-->** declared guard configurations is adopted — `<!--figure:secondread-shipped-->strict+margin<!--/figure-->` takes the program-text operation to **<!--figure:secondread-program-correct-->422<!--/figure-->** correct and **<!--figure:secondread-program-wrong-->0<!--/figure-->** wrong, giving up **<!--figure:secondread-given-up-->105<!--/figure-->** answers where matched refusal removes **<!--figure:secondread-matched-removes-->3<!--/figure-->** of the thirteen |
 | field surface | `python3 -m glm_universal.tools fieldsurface` | the surface answers **<!--figure:fieldsurface-moved-->9<!--/figure-->** of the **<!--figure:fieldsurface-held-->10<!--/figure-->** questions the oracle found held and unreachable — exactly the **<!--figure:fieldsurface-predicted-->9<!--/figure-->** declared reachable before the run — taking the probe from **<!--figure:fieldsurface-parsed-before-->6<!--/figure-->** parsed to **<!--figure:fieldsurface-parsed-after-->15<!--/figure-->**; it is `table`, not reasoning |
 | ordering operation | `python3 -m glm_universal.tools ordering` | the operation answers **<!--figure:ordering-answered-->4<!--/figure-->** of the **<!--figure:ordering-declared-count-->7<!--/figure-->** comparisons declared before the run and refuses **<!--figure:ordering-refused-->3<!--/figure-->** under **<!--figure:ordering-reasons-->3<!--/figure-->** named reasons — **<!--figure:ordering-as-declared-->7<!--/figure-->** of **<!--figure:ordering-declared-count-->7<!--/figure-->** as declared — and closes the last held-and-unreachable probe question, taking it to **<!--figure:ordering-parsed-after-->16<!--/figure-->** parsed |
-| typed planner | `python3 -m glm_universal.tools plans` | the frozen probe through the planner scores **<!--figure:plans-probe-correct-->26<!--/figure-->** correct, **<!--figure:plans-probe-wrong-->0<!--/figure-->** wrong, **<!--figure:plans-probe-refused-->8<!--/figure-->** refused; **<!--figure:plans-held-correct-->86<!--/figure-->** correct and **<!--figure:plans-held-correct-refusal-->22<!--/figure-->** correct refusals of **<!--figure:plans-held-total-->110<!--/figure-->** held-out questions with **<!--figure:plans-held-wrong-->1<!--/figure-->** wrong; the hostile stress set **<!--figure:plans-stress-wrong-->0<!--/figure-->** wrong |
+| typed planner | `python3 -m glm_universal.tools plans` | the frozen probe through the planner scores **<!--figure:plans-probe-correct-->26<!--/figure-->** correct, **<!--figure:plans-probe-wrong-->0<!--/figure-->** wrong, **<!--figure:plans-probe-refused-->8<!--/figure-->** refused; **<!--figure:plans-held-correct-->87<!--/figure-->** correct and **<!--figure:plans-held-correct-refusal-->22<!--/figure-->** correct refusals of **<!--figure:plans-held-total-->110<!--/figure-->** held-out questions with **<!--figure:plans-held-wrong-->1<!--/figure-->** wrong; the hostile stress set **<!--figure:plans-stress-wrong-->0<!--/figure-->** wrong |
 | extremum operation | `python3 -m glm_universal.tools extremum` | the operation folds **<!--figure:extremum-answered-->4<!--/figure-->** of the **<!--figure:extremum-declared-count-->8<!--/figure-->** columns declared before the run and refuses **<!--figure:extremum-refused-->4<!--/figure-->** under all **<!--figure:extremum-reasons-->4<!--/figure-->** of its named reasons — **<!--figure:extremum-as-declared-->8<!--/figure-->** of **<!--figure:extremum-declared-count-->8<!--/figure-->** as declared — and reports **<!--figure:extremum-ties-->1<!--/figure-->** tie as a tie rather than resolving it |
-| scale conversions | `python3 -m glm_universal.tools scales` | the declared table of **<!--figure:scales-rows-->10<!--/figure-->** scales over **<!--figure:scales-quantities-->4<!--/figure-->** quantities answers **<!--figure:scales-answered-->7<!--/figure-->** of the **<!--figure:scales-declared-->12<!--/figure-->** questions declared before the run and refuses **<!--figure:scales-refused-->5<!--/figure-->** — **<!--figure:scales-as-declared-->12<!--/figure-->** of **<!--figure:scales-declared-->12<!--/figure-->** as declared — and relates **<!--figure:scales-bridged-->8<!--/figure-->** of the **<!--figure:scales-pairs-->7,875<!--/figure-->** pairs of the **<!--figure:scales-numeric-->126<!--/figure-->** numeric scales, leaving every other pair refused |
+| scale conversions | `python3 -m glm_universal.tools scales` | the declared table of **<!--figure:scales-rows-->10<!--/figure-->** scales over **<!--figure:scales-quantities-->4<!--/figure-->** quantities answers **<!--figure:scales-answered-->7<!--/figure-->** of the **<!--figure:scales-declared-->12<!--/figure-->** questions declared before the run and refuses **<!--figure:scales-refused-->5<!--/figure-->** — **<!--figure:scales-as-declared-->12<!--/figure-->** of **<!--figure:scales-declared-->12<!--/figure-->** as declared — and relates **<!--figure:scales-bridged-->8<!--/figure-->** of the **<!--figure:scales-pairs-->8,128<!--/figure-->** pairs of the **<!--figure:scales-numeric-->128<!--/figure-->** numeric scales, leaving every other pair refused |
 | corpus resample | `python3 -m glm_universal.tools corpus-resample` | every sub-corpus that drops one Lean file (**171**) and every stride offset (**22** and **45**), read off one census of **4,572** declaration and **4,572** goal queries under ten rankings: **1** effect among **18** reading-and-set pairs (`native2` ≥ `features` on the declarations, **99.4 %** / **95.5 %**); W2, W4, W6, N1, N2 and the three post-hoc readings draws; the control `native2` = `features2` holds in **88.3 %** / **77.3 %**; **6 / 7** marks met; the citation index reads one-letter bound variables as citations (**3,231** of **15,012** edges) |
 | document tree | `python3 -m glm_universal.tools document-tree` | the document rankings on a frozen snapshot of the corpus (**1,506** units, **136** documents), every unit a query: the place word in the third layer **324** / **413** (hit@5 / relatives in the top five) against the raw lexical vector **323** / **414**, identical to the two-book ranking on every query; ties at the top-five boundary **30**; the oracle third layer **325** / **414**; the path word first **1,506** hits at 1 (the leak control); **3 / 6** marks met |
 | AST index | `python3 -m glm_universal.tools ast-index` | the statement-level expressions of the live code (**3,438**) and the archive (**8,231**) in a frozen index of **4,818** buckets and **4,864** structural classes (**307** shared by both); under rename-and-commute, hit@1 on **467** query sites: structural key **467**, Phase 64 address **456**, its carrier **412**, token overlap **343**; bucket key unmoved **467 / 467**; matcher and reference agree on **8,398 / 8,398** calls; **0** failures in **3,350** integer evaluations; **12 / 12** questions and **5 / 5** refusals; **5 / 7** marks met |
@@ -1672,8 +1672,8 @@ so a confident wrong answer is worse than a refusal). Write-up:
 [`CAPABILITY_ASSESSMENT.md`](CAPABILITY_ASSESSMENT.md).
 
 **The Lean development, addressed.** `reasoning/lean_address.py` gives each of
-the <!--figure:lean-declarations-->9,848<!--/figure--> declarations a deterministic Leech address computed from 24 structural
-counts of its statement. Read back exactly <!--figure:lean-declarations-->9,848<!--/figure-->/<!--figure:lean-declarations-->9,848<!--/figure--> with 0 coordinate errors;
+the <!--figure:lean-declarations-->9,859<!--/figure--> declarations a deterministic Leech address computed from 24 structural
+counts of its statement. Read back exactly <!--figure:lean-declarations-->9,859<!--/figure-->/<!--figure:lean-declarations-->9,859<!--/figure--> with 0 coordinate errors;
 3989 distinct addresses, and the quantiser adds no conflation of its own;
 nearest-by-address shares a file 817 times against 35 for a SHA-256 control and
 29 for a seeded reshuffle, with chance at ≈ 0.80 %. `report lean`.
@@ -1717,9 +1717,9 @@ twenty questions rather than three samples. `tools oracle`. Write-up:
 
 **The field surface, and what it was worth.** `runtime/fields.py` answers one
 named field of one named row — `field atomic_weight_u of carbon` — over
-<!--figure:fieldsurface-tables-->14<!--/figure--> declared tables holding
-<!--figure:fieldsurface-rows-->21,996<!--/figure--> rows and
-<!--figure:fieldsurface-pairs-->125,554<!--/figure--> addressable `(row,
+<!--figure:fieldsurface-tables-->15<!--/figure--> declared tables holding
+<!--figure:fieldsurface-rows-->23,619<!--/figure--> rows and
+<!--figure:fieldsurface-pairs-->135,292<!--/figure--> addressable `(row,
 field)` pairs: the element and molecule source rows, one table per register's
 carrier attributes, the Lean address book, the package's own top-level
 definitions, and a registry of declared zero-argument functions whose returned
@@ -1827,14 +1827,14 @@ it answers <!--figure:scales-answered-->7<!--/figure--> and refuses
 <!--figure:scales-refused-->5<!--/figure-->, every one as declared, and across
 the whole field surface it relates
 <!--figure:scales-bridged-->8<!--/figure--> of
-<!--figure:scales-pairs-->7,875<!--/figure--> pairs of
-<!--figure:scales-numeric-->126<!--/figure--> numeric scales — the rest stay
+<!--figure:scales-pairs-->8,128<!--/figure--> pairs of
+<!--figure:scales-numeric-->128<!--/figure--> numeric scales — the rest stay
 refused, which is what *declared* costs. `tools scales`. Write-up:
 [`SCALE_CONVERSION_STUDY.md`](studies/SCALE_CONVERSION_STUDY.md).
 
 **Typed question plans.** `runtime/semantic_plan.py` is the bridge from an
 English question to the operations the session already has:
-**<!--figure:plans-frames-->26<!--/figure-->** frames, each of which reads one
+**<!--figure:plans-frames-->29<!--/figure-->** frames, each of which reads one
 shape of question into a plan whose slots are grounded against the field
 surface and the row's own fields, run, and accepted only when every licensed
 plan agrees; with none licensed the answer is the grammar's own. Two frames
@@ -1936,7 +1936,7 @@ units reach `PROJECT_DIRECTIVES.md` (120 before Phase 78; see
 [`studies/ITERATION_COST_STUDY.md`](studies/ITERATION_COST_STUDY.md) §5g).
 
 The seven instruments in the ledger beside the
-<!--figure:test-files-->343 test files<!--/figure--> are `lean-build`,
+<!--figure:test-files-->480 test files<!--/figure--> are `lean-build`,
 `lean-sorry-free`, `capabilities`, `benchmarks`, `evaluation`, `replay` and
 `figures`. `replay` (Phase 174) is the evaluation's replay gate of Phase 171,
 column 3 run for every case expected answered, so the close runs it when what

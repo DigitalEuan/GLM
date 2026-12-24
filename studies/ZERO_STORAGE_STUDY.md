@@ -52,8 +52,8 @@ traces are required to be byte‑identical between runs, so every quantity in
 the table is one a second run reproduces exactly.
 
 **The same question, asked of this repository.** Of the
-**<!--figure:repo-stored-bytes-->17,464,511<!--/figure--> bytes** the overlay
-keeps on disk, **<!--figure:repo-cache-bytes-->17,444,746<!--/figure-->** are
+**<!--figure:repo-stored-bytes-->17,484,103<!--/figure--> bytes** the overlay
+keeps on disk, **<!--figure:repo-cache-bytes-->17,464,338<!--/figure-->** are
 caches of things it can recompute — the two Lean address books from the Lean
 tree, the controller addresses from the register, the 98,280‑class type‑2
 table from the lattice — each stored beside the digest of the inputs it came
@@ -277,9 +277,9 @@ it can recompute, and the substrate tables it does *not* keep would be
 9,449,445 bytes against the 24,648 that regenerate them. The keeping side is
 [`ITERATION_COST_STUDY.md`](ITERATION_COST_STUDY.md), which prices exactly the
 obligations listed above: rebuilding both address books from nothing decodes
-<!--figure:rebuild-decodes-from-nothing-->24,270<!--/figure--> vectors, and
+<!--figure:rebuild-decodes-from-nothing-->26,565<!--/figure--> vectors, and
 against the stored books it decodes
-<!--figure:rebuild-decodes-now-->2,927<!--/figure-->, because each answer is keyed
+<!--figure:rebuild-decodes-now-->0<!--/figure-->, because each answer is keyed
 on the feature vector it came from rather than on the whole tree; and the
 planner's report, which five generated blocks quote, is now taken once per
 change rather than <!--figure:planner-reports-per-check-->5<!--/figure--> times
