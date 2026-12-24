@@ -40,14 +40,23 @@
    "GLM.TimedQuestion.contradicted_not_truthful",
    "GLM.TimedQuestion.resolved_eq_truth"
   ],
-  "declarations": 9845,
+  "declarations": 9859,
   "undeclared": []
  },
  "R6": {
   "answered": 194,
-  "failed": [],
+  "failed": [
+   "corpus-define",
+   "nearest-address-moved",
+   "nearest-address-point",
+   "nearest-address-uncertified",
+   "nearest-address-junction",
+   "nearest-tie-question",
+   "nearest-tie-reply",
+   "nearest-tie-confirmed"
+  ],
   "replayable": 181,
-  "verified": 181
+  "verified": 173
  },
  "R7": {
   "history_ok": 8,
@@ -62,8 +71,8 @@
     "answer": "The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 c",
     "boundary": "corpus:strong",
     "budget": {
-     "documents": 495,
-     "mentions": 1120
+     "documents": 529,
+     "mentions": 1255
     },
     "candidates": [],
     "evidence": [
@@ -83,7 +92,7 @@
      "pattern=copula:is",
      "strength=2",
      "source=archive or supplied",
-     "support=4"
+     "support=5"
     ]
    },
    {
@@ -91,8 +100,8 @@
     "answer": "The Leech lattice is a set of points in Z^24 with a rigid legality condition, and the repository already uses it that way: the extended Golay code C (24 bits, 4096 words, minimum distance 8) generates the lattice, and `src/lean/RequestProje",
     "boundary": "corpus:strong",
     "budget": {
-     "documents": 460,
-     "mentions": 1213
+     "documents": 481,
+     "mentions": 1273
     },
     "candidates": [],
     "evidence": [
@@ -108,7 +117,7 @@
     "theorems": [],
     "theorems_declared": [],
     "witness": [
-     "source_material/ToDo/squares_in_squares/scripts/leech_address.py#p0.s2",
+     "source_material/done/squares_in_squares/scripts/leech_address.py#p0.s2",
      "pattern=copula:is",
      "strength=2",
      "source=archive or supplied",
@@ -117,11 +126,11 @@
    },
    {
     "ambiguity": [],
-    "answer": "*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and glm_universal.corpus.checks.tier_report fails if they stop being.*",
+    "answer": "*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*",
     "boundary": "corpus:strong",
     "budget": {
-     "documents": 307,
-     "mentions": 528
+     "documents": 452,
+     "mentions": 712
     },
     "candidates": [],
     "evidence": [
@@ -137,20 +146,20 @@
     "theorems": [],
     "theorems_declared": [],
     "witness": [
-     "src/glm_universal/reasoning/_data/evidence_model_study.json#p2.s0",
+     "archive/DEVELOPMENT_NOTES_ARCHIVE.md#p223.s0",
      "pattern=copula:is",
      "strength=1",
-     "source=data file",
+     "source=archive or supplied",
      "support=6"
     ]
    },
    {
     "ambiguity": [],
-    "answer": "* the register is *derived* -- every class names a quantity the physics register already holds, and the dimension, unit and EXT10 exponents in a class carrier are read from there rather than typed a second time; * the carrier round trips, s",
+    "answer": "The register is step 3 of ``studies/RELATIVE_MEASURE_PROPOSAL.md``: a *hot* cup of tea and a *hot* stellar surface are the same word against two different brackets, and the bracket is the datum the machine did not hold.",
     "boundary": "corpus:strong",
     "budget": {
-     "documents": 712,
-     "mentions": 4128
+     "documents": 859,
+     "mentions": 4909
     },
     "candidates": [],
     "evidence": [
@@ -166,11 +175,11 @@
     "theorems": [],
     "theorems_declared": [],
     "witness": [
-     "src/glm_universal/reasoning/_data/evidence_model_study.json#p3.s0",
+     "src/glm_universal/tests/test_comparison_classes.py#p0.s1",
      "pattern=copula:is",
      "strength=2",
-     "source=data file",
-     "support=5"
+     "source=docstring",
+     "support=3"
     ]
    },
    {
@@ -197,7 +206,7 @@
   "turns": [
    {
     "ambiguity": [],
-    "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); to separate them, the GLM asks: Does its description mention 'absorbed'? (yes: physics:absorptance; no: physics:albedo) -- reply as the next turn, or ask `nearest to albedo moved 4 by 1/4 given word:absorbed is <reply>`",
+    "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); the ranking is complete: 36 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 481/16); to separate them, the GLM asks: Does its description mention 'absorbed'? (yes: physics:absorptance; no: physics:albedo) -- reply as the next turn, or ask `nearest to albedo moved 4 by 1/4 given word:absorbed is <reply>`",
     "boundary": "uncertified",
     "budget": {
      "turn": 0
@@ -237,7 +246,7 @@
      "yes",
      "no"
     ],
-    "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); the replies given (Does its description mention 'absorbed'? no) leave 1 of the 2 carriers of the head: physics:albedo -- a reply never moves the answer off the scan's head (GLM.NearestQuestion.after_least); if the replies are true of the carrier meant, it is physics:albedo (GLM.NearestQuestion.resolved_is_meant); to confirm, the GLM asks: Is it exactly physics:albedo? (yes: physics:albedo; no: no member (a contradiction)) -- a carrier meant outside the head is never confirmed (GLM.NearestQuestion.outside_never_confirmed); reply as the next turn, or ask `nearest to albedo moved 4 by 1/4 given word:absorbed is no; confirm:physics:albedo is <reply>`",
+    "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); the ranking is complete: 36 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 481/16); the replies given (Does its description mention 'absorbed'? no) leave 1 of the 2 carriers of the head: physics:albedo -- a reply never moves the answer off the scan's head (GLM.NearestQuestion.after_least); if the replies are true of the carrier meant, it is physics:albedo (GLM.NearestQuestion.resolved_is_meant); to confirm, the GLM asks: Is it exactly physics:albedo? (yes: physics:albedo; no: no member (a contradiction)) -- a carrier meant outside the head is never confirmed (GLM.NearestQuestion.outside_never_confirmed); reply as the next turn, or ask `nearest to albedo moved 4 by 1/4 given word:absorbed is no; confirm:physics:albedo is <reply>`",
     "boundary": "uncertified",
     "budget": {
      "turn": 1
@@ -276,16 +285,16 @@
  "cases": 245,
  "census": {
   "by_boundary": {
-   "certified": 181,
+   "certified": 173,
    "checkable": 5,
    "refused": 51,
-   "uncertified": 8
+   "uncertified": 16
   },
   "by_evidence": {
-   "computation": 37,
+   "computation": 38,
    "corpus": 7,
    "lattice": 44,
-   "register": 79,
+   "register": 78,
    "self-report": 70,
    "tool": 8
   },
@@ -299,7 +308,7 @@
    "planner": 237,
    "toolbox": 8
   },
-  "steps": 887,
+  "steps": 894,
   "with_candidates": 23,
   "with_theorems": 26,
   "with_witness": 186
@@ -311,12 +320,12 @@
   "R3": true,
   "R4": true,
   "R5": true,
-  "R6": true,
+  "R6": false,
   "R7": true,
   "R8": true,
   "R9": true
  },
- "met": 9,
+ "met": 8,
  "quoted": [
   "corpus/_data/document_addresses.json",
   "corpus/_data/lean_measurements.json",
@@ -327,7 +336,16 @@
   "data_objects/_data/world_ame2020.json",
   "data_objects/_data/world_ciaaw_2024.json",
   "data_objects/_data/world_nist_ie.json",
+  "engineering/_data/context_frames_study.json",
+  "knowledge/_data/confidence_curve.json",
+  "knowledge/_data/contact_basin.json",
+  "knowledge/_data/corpus_definitions.json",
+  "knowledge/_data/definition_grade.json",
+  "knowledge/_data/friction.json",
+  "knowledge/_data/friction_four.json",
+  "knowledge/_data/friction_two.json",
   "knowledge/_data/source_tiers.json",
+  "knowledge/_data/thermo_friction.json",
   "reasoning/_data/address_read_study.json",
   "reasoning/_data/address_table.json",
   "reasoning/_data/adversarial_dialogue_study.json",
@@ -352,6 +370,7 @@
   "reasoning/_data/deep_hole_classifier.json",
   "reasoning/_data/deep_hole_escalation.json",
   "reasoning/_data/deep_hole_failures.json",
+  "reasoning/_data/dialogue_rest_study.json",
   "reasoning/_data/document_tree.json",
   "reasoning/_data/document_tree_frozen.json",
   "reasoning/_data/empty_rungs.json",
@@ -363,10 +382,12 @@
   "reasoning/_data/imperative_baseline.json",
   "reasoning/_data/improper_frame_study.json",
   "reasoning/_data/improper_units_study.json",
+  "reasoning/_data/indefinite_integrals_study.json",
   "reasoning/_data/intake_capability_study.json",
   "reasoning/_data/junction_table.json",
   "reasoning/_data/l5_first_budget.json",
   "reasoning/_data/ladder_escalation.json",
+  "reasoning/_data/language_sources_study.json",
   "reasoning/_data/lattice_frozen_baseline.json",
   "reasoning/_data/lattice_frozen_path.json",
   "reasoning/_data/law_register_65.csv",
@@ -381,6 +402,7 @@
   "reasoning/_data/native_words.json",
   "reasoning/_data/nearest_address_study.json",
   "reasoning/_data/nearest_question_study.json",
+  "reasoning/_data/nl_composition_study.json",
   "reasoning/_data/norm256_hex.json",
   "reasoning/_data/norm_escalation.json",
   "reasoning/_data/operation_escalation.json",
@@ -391,10 +413,18 @@
   "reasoning/_data/placement_guard.json",
   "reasoning/_data/planner_ladder_study.json",
   "reasoning/_data/probe_budget.json",
+  "reasoning/_data/prose_codeblocks_study.json",
+  "reasoning/_data/prose_definitions_study.json",
+  "reasoning/_data/prose_paragraphs_study.json",
+  "reasoning/_data/prose_shapes_study.json",
   "reasoning/_data/query_escalation.json",
+  "reasoning/_data/read_perspective.json",
   "reasoning/_data/resumed_dialogue_study.json",
+  "reasoning/_data/rgb_space.json",
+  "reasoning/_data/school_phrases_study.json",
   "reasoning/_data/second_reading.json",
   "reasoning/_data/share_ensemble.json",
+  "reasoning/_data/spatial_read.json",
   "reasoning/_data/stacked_dialogue_study.json",
   "reasoning/_data/stray_blind.json",
   "reasoning/_data/ties_ladder_frozen.json",
@@ -402,7 +432,13 @@
   "reasoning/_data/typed_plans.json",
   "reasoning/_data/unpacking_baseline.json",
   "reasoning/_data/unresolved_laws_106.json",
+  "reasoning/_data/vision_grid_study.json",
   "reasoning/_data/wobble_landscape.json",
+  "reasoning/_data/word_certificate.json",
+  "reasoning/_data/yaml_aliases_study.json",
+  "reasoning/_data/yaml_grammar_study.json",
+  "reasoning/_data/yaml_nodes_study.json",
+  "reasoning/_data/yaml_tags_study.json",
   "runtime/_data/register_lexicon.json",
   "runtime/_data/respell_table.json",
   "wheels/_data/provisional.json"
@@ -1108,19 +1144,19 @@
   },
   {
    "ambiguity": [],
-   "answer": "energy (physics): depth 4, plane-0 mask 0x400802, |v|^2 = 47/8",
+   "answer": "energy: energy: quantity; symbol E; unit J; dimension L^2 M T^-2; domain mechanics; concept (noun); dimension L^2 M T^-2; relations: converts_to power, measured_in joule, form_of work, related_to force; harvested: registers.physics:energy, registers.lexicon:energy",
    "boundary": "checkable",
    "budget": {
-    "steps": 2
+    "steps": 0
    },
    "candidates": [],
    "evidence": [
-    "register"
+    "computation"
    ],
    "expect": "answer",
    "history": [],
    "id": "describe-energy",
-   "kind": "describe",
+   "kind": "definition",
    "ok_flag": true,
    "question": "what is energy",
    "refusal": "",
@@ -1130,22 +1166,8 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "depth=4",
-    "domain=physics",
-    "faculty=table",
-    "griess_norm2=47/8",
-    "is_golay_codeword=False",
-    "lattice_distance2=15/8",
-    "lattice_is_2a_axis=False",
-    "lattice_norm2=48/1",
-    "name=energy",
-    "offset=8",
-    "plan=describe energy",
-    "plan_kind=query",
-    "plane0_mask=0x400802",
-    "plane0_weight=3",
-    "round_trip_ok=True",
-    "value=describe=energy"
+    "plan=definition",
+    "term=energy"
    ]
   },
   {
@@ -2233,7 +2255,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "number of vectors of norm 12 in the leech lattice is 34417656000, selected (entry, shell_counts, 48) from `tool llvq`: llvq: 6 Leech shells counted from the Golay census (norm 0: 1; norm 16: 196560; norm 24: 16773120; norm 32: 398034000; norm 40: 4629381120; norm 48: 34417656000); kissing number 196560 [read as `tool llvq` with selector entry, shell_counts, 48]",
+   "answer": "number of vectors of norm 12 in the leech lattice is 34417656000, selected (entry, shell_counts, 48) from `tool llvq`: llvq: 6 Leech shells counted from the Golay census (norm 0: 1; norm 16: 196560; norm 24: 16773120; norm 32: 398034000; norm 40: 4629381120; norm 48: 34417656000); kissing number 196560; and the counting is proved -- RequestProject/GLM/LeechShellCount.lean's `shellArr_correct` says that for every t the count is the lattice's own, and `leech_shell_sizes` states these counts as theorems, so the table is not only computed [read as `tool llvq` with selector entry, shell_counts, 48]",
    "boundary": "uncertified",
    "budget": {
     "steps": 1
@@ -4428,7 +4450,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report blueprint: 26 of the blueprint's 39 testable claims are reproduced exactly by the package; 9 are false as written and the ledger records what holds instead; 4 are not shown by the measurement they name; 0 describe a subsystem the package does not have.",
+   "answer": "report blueprint: 25 of the blueprint's 39 testable claims are reproduced exactly by the package; 10 are false as written and the ledger records what holds instead; 4 are not shown by the measurement they name; 0 describe a subsystem the package does not have.",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -4452,14 +4474,14 @@
    "witness": [
     "all_within_one_over_n=True",
     "claim_count=39",
-    "confirmed=26",
-    "core_clean=True",
-    "core_modules=403",
+    "confirmed=25",
+    "core_clean=False",
+    "core_modules=532",
     "not_implemented=0",
     "not_reproduced=4",
-    "outside_core_violations=26",
+    "outside_core_violations=35",
     "rate_rows=20",
-    "refuted=9",
+    "refuted=10",
     "section_0=1",
     "section_1=1",
     "section_10=3.1",
@@ -4500,7 +4522,7 @@
     "section_8=2.3",
     "section_9=2.3",
     "sections=1,2.1,2.2,2.3,3.1,4.1,4.2,5.1,5.2,5.3,6,6.2,7,7.1,7.2,7.3",
-    "verdict_0=confirmed",
+    "verdict_0=refuted",
     "verdict_1=refuted",
     "verdict_10=confirmed",
     "verdict_11=not reproduced",
@@ -4697,7 +4719,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report lean: 9845 declarations of the Lean development carry a deterministic Leech address, read back exactly 9845/9845 times with 0 coordinate errors; 8005 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2290 times against 40 for a SHA-256 control and a chance rate of 104253/24228545",
+   "answer": "report lean: 9859 declarations of the Lean development carry a deterministic Leech address, read back exactly 9859/9859 times with 0 coordinate errors; 8016 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2285 times against 40 for a SHA-256 control and a chance rate of 69527/16198337",
    "boundary": "certified",
    "budget": {
     "steps": 6
@@ -4720,34 +4742,34 @@
    "theorems_declared": [],
    "witness": [
     "cache_verdict=fresh",
-    "collision_classes=826",
+    "collision_classes=824",
     "control_same_file=40",
     "coordinate_errors=0",
     "covering_radius=4",
-    "declarations=9845",
-    "distinct_addresses=8005",
-    "distinct_features=8005",
+    "declarations=9859",
+    "distinct_addresses=8016",
+    "distinct_features=8016",
     "feature_beats_control=True",
-    "feature_linked=335",
-    "feature_same_file=2290",
-    "files=427",
+    "feature_linked=336",
+    "feature_same_file=2285",
+    "files=429",
     "hash_is_chance_like=True",
     "largest_class=36",
-    "linked_chance=4633/9691418",
-    "moved=9845",
-    "read_back_exact=9845",
-    "same_file_chance=104253/24228545",
+    "linked_chance=23350/48595011",
+    "moved=9859",
+    "read_back_exact=9859",
+    "same_file_chance=69527/16198337",
     "scale=9",
-    "shuffled_same_file=29",
+    "shuffled_same_file=26",
     "worst_residual=3"
    ]
   },
   {
    "ambiguity": [],
-   "answer": "report directives: 22 standing rules, 22 of them with every named instrument present in the tree, 0 defects",
+   "answer": "report directives: 24 standing rules, 24 of them with every named instrument present in the tree, 0 defects",
    "boundary": "certified",
    "budget": {
-    "steps": 24
+    "steps": 26
    },
    "candidates": [],
    "evidence": [
@@ -4766,12 +4788,12 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "count=22",
+    "count=24",
     "defects=0",
-    "instrumented=22",
-    "keys=D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D15,D16,D17,D18,D19,D20,D21,D22",
+    "instrumented=24",
+    "keys=D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D15,D16,D17,D18,D19,D20,D21,D22,D23,D24",
     "sound=True",
-    "words=3188"
+    "words=4844"
    ]
   },
   {
@@ -5023,7 +5045,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report retrieval: the address book used as an index over 9845 Lean declarations, scored on 201 queries against every control.  The address finds a relative in its top 5 for 81 of them -- 911/50 times the closed-form chance of 11/500 -- and beats the digest (5/201), the seeded reshuffle (2/67), a random ranking (11/201) and name search (38/201).  It is beaten decisively by a plain lexical search over the statement text (56/67), ranking the raw feature vectors without any lattice scores 83/201, and an address book built from the identifiers rather than the syntax reaches 113/201 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 502044 pairs with 0 violations, so a radius search prunes the corpus to 224/9845 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
+   "answer": "report retrieval: the address book used as an index over 9859 Lean declarations, scored on 202 queries against every control.  The address finds a relative in its top 5 for 93 of them -- 2157/100 times the closed-form chance of 21/1000 -- and beats the digest (7/202), the seeded reshuffle (2/101), a random ranking (3/202) and name search (15/101).  It is beaten decisively by a plain lexical search over the statement text (165/202), ranking the raw feature vectors without any lattice scores 93/202, and an address book built from the identifiers rather than the syntax reaches 55/101 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 502758 pairs with 0 violations, so a radius search prunes the corpus to 452/29577 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
    "boundary": "certified",
    "budget": {
     "steps": 6
@@ -5045,26 +5067,26 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "address_hit_rate=27/67",
-    "chance=3421953433821507019/154679084321314211568",
-    "corpus=9845",
-    "digest_hit_rate=5/201",
-    "features_hit_rate=83/201",
+    "address_hit_rate=93/202",
+    "chance=3341348202850565945/156557390954554541952",
+    "corpus=9859",
+    "digest_hit_rate=7/202",
+    "features_hit_rate=93/202",
     "goal_features_reproduced=0",
     "goal_queries=101",
     "hybrid_beats_text=False",
     "k=5",
     "lean_file=RequestProject/GLM/Retrieval.lean",
-    "lexical_hit_rate=113/201",
-    "mean_shortlist=224/1",
-    "name_hit_rate=38/201",
-    "pairs_checked=502044",
-    "queries=201",
-    "random_hit_rate=11/201",
-    "shuffled_hit_rate=2/67",
-    "text_hit_rate=56/67",
-    "times_chance=62333362338440055408/3421953433821507019",
-    "times_chance_rounded=911/50",
+    "lexical_hit_rate=55/101",
+    "mean_shortlist=452/3",
+    "name_hit_rate=15/101",
+    "pairs_checked=502758",
+    "queries=202",
+    "random_hit_rate=3/202",
+    "shuffled_hit_rate=2/101",
+    "text_hit_rate=165/202",
+    "times_chance=72078402766205803968/3341348202850565945",
+    "times_chance_rounded=2157/100",
     "verdict_address_beats_chance=True",
     "verdict_address_beats_digest=True",
     "verdict_address_beats_name=True",
@@ -5073,7 +5095,7 @@
     "verdict_address_beats_text=False",
     "verdict_guarantee_holds=True",
     "verdict_hybrid_beats_text=False",
-    "verdict_lattice_matches_raw_features=False",
+    "verdict_lattice_matches_raw_features=True",
     "verdict_lexical_beats_structural=True",
     "verdict_lexical_beats_text=False",
     "verdict_text_beats_address=True",
@@ -5082,7 +5104,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 17444746/17464511 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
+   "answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 17464338/17484103 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
    "boundary": "certified",
    "budget": {
     "steps": 7
@@ -5113,8 +5135,8 @@
     "fix_checked=196656",
     "fix_exact=True",
     "minimal_vectors=196560",
-    "repo_generated_bytes=17444746",
-    "repo_generated_fraction=17444746/17464511",
+    "repo_generated_bytes=17464338",
+    "repo_generated_fraction=17464338/17484103",
     "repo_primary_bytes=19765",
     "sextet_confirmed=200",
     "sextet_distinct_outputs=1",
@@ -5198,7 +5220,7 @@
     "stage_wobble-landscape=6",
     "stage_zero-storage=6",
     "stages=studied,implemented,wired,tested,formalised,verified",
-    "total_tests=3328"
+    "total_tests=3376"
    ]
   },
   {
@@ -5857,7 +5879,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 335 -> 338 of 411 (ahead), a disjoint held-out stride 333 -> 336 of 410 (ahead) and bare goal queries 668 -> 671 of 821 (ahead), carrying 9 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 0, so the gain is the substrate's rather than the list padding's, and the gate fires on only 36 of 1642 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
+   "answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 338 -> 341 of 411 (ahead), a disjoint held-out stride 342 -> 348 of 411 (ahead) and bare goal queries 680 -> 681 of 822 (ahead), carrying 10 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 2, so the gain is the substrate's rather than the list padding's, and the gate fires on only 38 of 1644 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -5879,23 +5901,23 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "carried=9",
-    "corpus=9845",
+    "carried=10",
+    "corpus=9859",
     "gate=1/10",
-    "goal_fired=18",
-    "goal_leader_hits=668",
-    "goal_queries=821",
-    "goal_relay_hits=671",
-    "holdout_fired=9",
-    "holdout_leader_hits=333",
-    "holdout_queries=410",
-    "holdout_relay_hits=336",
+    "goal_fired=19",
+    "goal_leader_hits=680",
+    "goal_queries=822",
+    "goal_relay_hits=681",
+    "holdout_fired=12",
+    "holdout_leader_hits=342",
+    "holdout_queries=411",
+    "holdout_relay_hits=348",
     "lean_file=RequestProject/GLM/Relay.lean",
     "lost=0",
-    "tuning_fired=9",
-    "tuning_leader_hits=335",
+    "tuning_fired=7",
+    "tuning_leader_hits=338",
     "tuning_queries=411",
-    "tuning_relay_hits=338",
+    "tuning_relay_hits=341",
     "verdict_carried_outnumber_lost=True",
     "verdict_gain_holds_across_the_gate=True",
     "verdict_gain_never_below_across_the_gate=True",
@@ -5915,7 +5937,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 821 queries the text search falls 668 -> 39 of 821 and the identifier address book 301 -> 23 of 821, against the 17 hits chance gives, while the structural address holds 112 -> 112 of 821 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (821 of 821 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 501 of 821 and lifts the leader 39 -> 69.  The carry set is a class, not a residue.  Standing, read off the measurement: 1 of its 12 checks fails (text_is_within_twice_chance)",
+   "answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 822 queries the text search falls 680 -> 36 of 822 and the identifier address book 294 -> 25 of 822, against the 18 hits chance gives, while the structural address holds 112 -> 112 of 822 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (822 of 822 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 508 of 822 and lifts the leader 36 -> 70.  The carry set is a class, not a residue.  Standing, read off the measurement: every one of its checks holds",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -5938,25 +5960,25 @@
    "theorems_declared": [],
    "witness": [
     "anonymous_address_hits=112",
-    "anonymous_digest_hits=26",
-    "anonymous_lexical_hits=23",
-    "anonymous_name_hits=7",
-    "anonymous_random_hits=37",
-    "anonymous_text_hits=39",
-    "chance_at_5=4578222972666191539/210599549299832450576",
-    "corpus=9845",
-    "fired=501",
-    "invariant_queries=821",
-    "leader_hits=39",
+    "anonymous_digest_hits=17",
+    "anonymous_lexical_hits=25",
+    "anonymous_name_hits=12",
+    "anonymous_random_hits=11",
+    "anonymous_text_hits=36",
+    "chance_at_5=3487976827053306157/159270019015648308768",
+    "corpus=9859",
+    "fired=508",
+    "invariant_queries=822",
+    "leader_hits=36",
     "lean_file=RequestProject/GLM/Anonymous.lean",
     "plain_address_hits=112",
-    "plain_digest_hits=22",
-    "plain_lexical_hits=301",
-    "plain_name_hits=142",
-    "plain_random_hits=37",
-    "plain_text_hits=668",
-    "queries=821",
-    "relay_hits=69",
+    "plain_digest_hits=13",
+    "plain_lexical_hits=294",
+    "plain_name_hits=146",
+    "plain_random_hits=11",
+    "plain_text_hits=680",
+    "queries=822",
+    "relay_hits=70",
     "verdict_address_holds=True",
     "verdict_address_is_above_twice_chance=True",
     "verdict_address_is_the_clear_leader=True",
@@ -5967,7 +5989,7 @@
     "verdict_placeholders_are_fresh=True",
     "verdict_relay_beats_text_in_the_register=True",
     "verdict_text_collapses_without_the_names=True",
-    "verdict_text_is_within_twice_chance=False",
+    "verdict_text_is_within_twice_chance=True",
     "verdict_text_leads_when_the_names_are_there=True"
    ]
   },
@@ -6337,7 +6359,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "Yes: cold in stellar_surface is hotter than hot in tea is true -- cold in stellar_surface is 8000/1 K and hot in tea is 363/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it",
+   "answer": "Yes: cold in stellar_surface is hotter than hot in tea is true -- cold in stellar_surface is 8000/1 K and hot in tea is 363/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it; compared on the temperature scale in K",
    "boundary": "certified",
    "budget": {
     "steps": 5
@@ -6378,7 +6400,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "Yes: hot in tea is hotter than cold in tea is true -- hot in tea is 363/1 K and cold in tea is 303/1 K; the scale order of the two words agrees with the magnitudes here",
+   "answer": "Yes: hot in tea is hotter than cold in tea is true -- hot in tea is 363/1 K and cold in tea is 303/1 K; the scale order of the two words agrees with the magnitudes here; compared on the temperature scale in K",
    "boundary": "certified",
    "budget": {
     "steps": 5
@@ -6419,7 +6441,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "No: cold in tea is hotter than hot in tea is false -- cold in tea is 303/1 K and hot in tea is 363/1 K; the scale order of the two words agrees with the magnitudes here",
+   "answer": "No: cold in tea is hotter than hot in tea is false -- cold in tea is 303/1 K and hot in tea is 363/1 K; the scale order of the two words agrees with the magnitudes here; compared on the temperature scale in K",
    "boundary": "certified",
    "budget": {
     "steps": 5
@@ -6460,7 +6482,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "No: warm in tea is as hot as cold in stellar_surface is false -- warm in tea is 343/1 K and cold in stellar_surface is 8000/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it",
+   "answer": "No: warm in tea is as hot as cold in stellar_surface is false -- warm in tea is 343/1 K and cold in stellar_surface is 8000/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it; compared on the temperature scale in K",
    "boundary": "certified",
    "budget": {
     "steps": 5
@@ -6969,7 +6991,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "atomic_weight_u of C = 12011/1000 (= 12.011) is below atomic_weight_u of O = 15999/1000 (= 15.999), by an exact 997/250, both read on the element:atomic_weight_u scale",
+   "answer": "atomic_weight_u of carbon (C) = 12011/1000 (= 12.011) is below atomic_weight_u of oxygen (O) = 15999/1000 (= 15.999), by an exact 997/250, both read on the mass scale in u on the element:atomic_weight_u scale",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -7001,7 +7023,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "molar_mass_u of water = 3603/200 (= 18.015) is below molar_mass_u of ethanol = 46069/1000 (= 46.069), by an exact 14027/500, both read on the molecule:molar_mass_u scale",
+   "answer": "molar_mass_u of water = 3603/200 (= 18.015) is below molar_mass_u of ethanol = 46069/1000 (= 46.069), by an exact 14027/500, both read on the mass scale in u on the molecule:molar_mass_u scale",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -7134,7 +7156,7 @@
    "kind": "ordering",
    "ok_flag": false,
    "question": "order atomic_weight_u of carbon and water",
-   "refusal": "ordering (unreadable): the row 'water' is held by molecule, carrier:lexicon, carrier:molecules and has no field 'atomic_weight_u'; it answers to: arity, atom_count, charge, composition, contains, counts, distinct_elements, electron_count, elements, essential_for, form_of, formula, heteroatom_count, hill_formula, is_a, kind, missing_fields, molar_mass_u, n_primitives_set, name, physical_dims, pos, primitives, triples, valence_electron_total",
+   "refusal": "ordering (unreadable): the row 'water' is held by molecule, substance_point, carrier:lexicon, carrier:molecules and has no field 'atomic_weight_u'; it answers to: arity, atom_count, boiling_point_K, charge, composition, contains, counts, distinct_elements, electron_count, elements, essential_for, form_of, formula, heteroatom_count, hill_formula, is_a, kind, missing_fields, molar_mass_u, n_primitives_set, name, physical_dims, pos, pressure_kPa, primitives, source, state, triples, valence_electron_total",
    "replayed": null,
    "status": "refused",
    "surface": "planner",
@@ -7144,7 +7166,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "the largest atomic_weight_u over the 118 rows of element is 36902/125 (= 295.216), attained by Og, ahead of the next distinct value by an exact 201/200, every row read on the element:atomic_weight_u scale",
+   "answer": "the largest atomic_weight_u over the 118 rows of element is 36902/125 (= 295.216), attained by Og (Oganesson), ahead of the next distinct value by an exact 201/200, every row read on the element:atomic_weight_u scale",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -7176,7 +7198,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "the smallest atomic_weight_u over the 118 rows of element is 126/125 (= 1.008), attained by H, ahead of the next distinct value by an exact 14973/5000, every row read on the element:atomic_weight_u scale",
+   "answer": "the smallest atomic_weight_u over the 118 rows of element is 126/125 (= 1.008), attained by H (Hydrogen), ahead of the next distinct value by an exact 14973/5000, every row read on the element:atomic_weight_u scale",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -8335,8 +8357,8 @@
   },
   {
    "ambiguity": [],
-   "answer": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 codewords. [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] Also: (data file, copula:is) The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 c [src/glm_universal/reasoning/_data/evidence_model_study.json#p0.s0] (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1]",
-   "boundary": "certified",
+   "answer": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 codewords. [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] Also: (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1] (state document, copula:is) The Golay code is the first case and the Lean address book the second, which is why one is regenerated from twelve rows and the other is stored beside its digest. [MASTER_PLAN.md#p1505.s3]",
+   "boundary": "uncertified",
    "budget": {
     "steps": 1
    },
@@ -8351,27 +8373,27 @@
    "ok_flag": true,
    "question": "corpus define golay code",
    "refusal": "",
-   "replayed": true,
+   "replayed": false,
    "status": "answered",
    "surface": "planner",
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "context=24,12,binary,extended,weight,lattice,leech,lean,substrate,codeword,parity,bit",
-    "documents=495",
+    "context=24,12,extended,binary,weight,lattice,leech,lean,bit,substrate,one,codewords",
+    "documents=529",
     "head=source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1",
-    "mentions=1120",
+    "mentions=1255",
     "pattern=copula:is",
-    "ranking=source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1 | src/glm_universal/reasoning/_data/evidence_model_study.json#p0.s0 | source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1",
+    "ranking=source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1 | source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1 | MASTER_PLAN.md#p1505.s3",
     "reading=define",
     "strength=2",
-    "support=4",
+    "support=5",
     "term=golay code"
    ]
   },
   {
    "ambiguity": [],
-   "answer": "a digest addresses … integrity never meaning d3 (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (23/33, AGENTS.md#p20.s9); never (16/25, AGENTS.md#p20.s9); meaning (18/18, AGENTS.md#p20.s9); d3 (11/28, AGENTS.md#p20.s9)",
+   "answer": "a digest addresses … integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (25/37, AGENTS.md#p26.s10); never (18/27, AGENTS.md#p26.s10); meaning (21/21, AGENTS.md#p26.s10); d3 (13/31, AGENTS.md#p26.s10); the (7/19, src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0)",
    "boundary": "certified",
    "budget": {
     "steps": 1
@@ -8393,12 +8415,12 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "continuation=integrity never meaning d3",
-    "counts=23/33,16/25,18/18,11/28",
+    "continuation=integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way",
+    "counts=25/37,18/27,21/21,13/31,7/19,6/27,37/104,13/38,13/14,19/89,8/19,8/8,8/8,145/303,512/26908,221/8422",
     "prefix=a digest addresses",
     "reading=continue",
     "stop=end",
-    "witnesses=AGENTS.md#p20.s9 | AGENTS.md#p20.s9 | AGENTS.md#p20.s9 | AGENTS.md#p20.s9"
+    "witnesses=AGENTS.md#p26.s10 | AGENTS.md#p26.s10 | AGENTS.md#p26.s10 | AGENTS.md#p26.s10 | src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0 | src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0 | GLM_REPOSITORY_MAP.md#p23.s1 | src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0 | src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0 | MASTER_PLAN.md#p607.s0 | src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0 | src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0 | src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0 | .venv/lib/python3.12/site-packages/_pytest/_io/terminalwriter.py#p20.s0 | .venv/lib/python3.12/site-packages/_pytest/_code/source.py#p2.s1 | .venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py#p85.s0"
    ]
   },
   {
@@ -8418,7 +8440,7 @@
    "kind": "corpus",
    "ok_flag": false,
    "question": "corpus define zyxwv",
-   "refusal": "corpus (define): the corpus mentions 'zyxwv' in 7 sentences of 6 documents but no sentence defines it by a declared pattern",
+   "refusal": "corpus (define): the corpus mentions 'zyxwv' in 13 sentences of 10 documents but no sentence defines it by a declared pattern",
    "replayed": null,
    "status": "refused",
    "surface": "planner",
@@ -8428,7 +8450,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "'seven' sits at the Leech point (72, 54, 26, 20, 54, 0, 62, 0, 54, 36, 72, 0, 18, 28, 28, -2, 36, 0, 64, 0, 36, 46, 0, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 6, 'is _' 3, '1 _' 2, 'and _' 6, 'of _' 7, 'by _' 6, 'in _' 4, 'to _' 8, '_ the' 2, '_ a' 3, '_ is' 3, '_ and' 4, '_ of' 7, '_ by' 4, '_ in' 5. Its nearest words on the lattice (squared distance): three (4448), ten (4544), four (5216), twelve (5664), working (6304), five (6736), nine (7600), two (7648), six (7744), token (7888).",
+   "answer": "'seven' sits at the Leech point (72, 44, 54, 28, 18, 62, 0, 0, 54, 46, 72, 28, 18, 26, 34, 18, 0, 62, 0, 0, 46, 26, 36, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, 'to _' 8, '3 _' 3, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ to' 4. Its nearest words on the lattice (squared distance): four (2928), three (3152), five (3184), ten (3424), two (3968), six (4624), one (5568), nine (5664), work (6224), data (6864). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 321 from that middle squared, with 4 coordinates raised and 18 lowered (highest 'the _' at 8, 'to _' at 8, '_ of' at 7); the nearest word 'four' lies 2928 away on the lattice, reached along '_ 0' +28, '2 _' +26, '_ is' +18; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 698 of 10201 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6864).",
    "boundary": "certified",
    "budget": {
     "steps": 1
@@ -8450,11 +8472,16 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "address=72,54,26,20,54,0,62,0,54,36,72,0,18,28,28,-2,36,0,64,0,36,46,0,0",
-    "anchors=the,a,is,1,and,0,of,2,by,in,to,n",
-    "coordinates=8,6,3,2,6,0,7,0,6,4,8,0,2,3,3,0,4,0,7,0,4,5,0,0",
+    "address=72,44,54,28,18,62,0,0,54,46,72,28,18,26,34,18,0,62,0,0,46,26,36,0",
+    "anchors=the,a,and,is,1,of,0,2,in,by,to,3",
+    "bound=6864",
+    "certificate=certified_complete",
+    "compared=698",
+    "coordinates=8,5,6,3,2,7,0,0,6,5,8,3,2,3,4,2,0,7,0,0,5,3,4,0",
+    "points=1",
     "readback=True",
     "reading=address",
+    "tie=no_tie",
     "word=seven"
    ]
   },
@@ -8830,7 +8857,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "arc d631b094: RIGHT from 4 training pairs; the colour solver of tool induce refused 1 of 1 test input(s), which went to the hypothesis engine's plan search (an answer only when every consistent program of least depth agrees); test 1: 44444 -- RIGHT by the plan search (count_to_row; depth 1: 1 consistent program(s) agree) (each answer graded against the stored output) [absorbed ahead of the build: absorbed by the owner's decision of 1 November 2026 (intake item Rule30_GLM_Study) on its measurements and a standalone Lean check; the owner's build (scripts/rebuild_lean.sh) has still to confirm its Lean (Escalation, HypothesisEngine, HypothesisEngine/NeedsWheel, HypothesisEngine/Wheel, IntakeChecks/RuleThirtyBits, Rule30, Rule30/DriveWheel, Rule30/LeftDiagonalPeriods)] [read as `tool arc d631b094`]",
+   "answer": "arc d631b094: RIGHT from 4 training pairs by the colour solver of tool induce; test 1: 44444 -- RIGHT (each answer graded against the stored output) [read as `tool arc d631b094`]",
    "boundary": "uncertified",
    "budget": {
     "steps": 1
@@ -8855,10 +8882,10 @@
   },
   {
    "ambiguity": [],
-   "answer": "nearest to chemistry:C moved on 8 coordinates by 1/2 (codeword 29) among the 142 carriers of the address table: chemistry:C (|q-c|^2 = 2/1), chemistry:N (|q-c|^2 = 7470319818358298590009/25000000000000), chemistry:B (|q-c|^2 = 1270245803483/4000), chemistry:Be (|q-c|^2 = 363935741038513399489/1000000000000), chemistry:O (|q-c|^2 = 364117217710452956041/1000000000000); the guarded read certifies the head at rung 2A: no other carrier lies within 17280.447 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the head is the carrier the point came from, chemistry:C (GLM.NearestAddress.ranking_head_origin)",
-   "boundary": "certified",
+   "answer": "nearest to chemistry:C moved on 8 coordinates by 1/2 (codeword 29) among the 142 carriers of the address table: chemistry:C (|q-c|^2 = 2/1), chemistry:N (|q-c|^2 = 7470319818358298590009/25000000000000), chemistry:B (|q-c|^2 = 1270245803483/4000), chemistry:Be (|q-c|^2 = 363935741038513399489/1000000000000), chemistry:O (|q-c|^2 = 364117217710452956041/1000000000000); the guarded read certifies the head at rung 2A: no other carrier lies within 17280.447 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the head is the carrier the point came from, chemistry:C (GLM.NearestAddress.ranking_head_origin); the ranking is complete: 5 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 386259554901121/1000000)",
+   "boundary": "uncertified",
    "budget": {
-    "steps": 3
+    "steps": 4
    },
    "candidates": [],
    "evidence": [
@@ -8872,7 +8899,7 @@
    "ok_flag": true,
    "question": "nearest to C moved 8 by 1/2",
    "refusal": "",
-   "replayed": true,
+   "replayed": false,
    "status": "answered",
    "surface": "planner",
    "theorems": [
@@ -8885,6 +8912,7 @@
    ],
    "witness": [
     "certified=True",
+    "completeness=certified_tie_complete",
     "head=chemistry:C",
     "margin=17280447/1000",
     "top_distances2=['2/1', '7470319818358298590009/25000000000000', '1270245803483/4000', '363935741038513399489/1000000000000', '364117217710452956041/1000000000000']",
@@ -8893,10 +8921,10 @@
   },
   {
    "ambiguity": [],
-   "answer": "nearest to the given point among the 142 carriers of the address table: mathematics:golay_codeword_1 (|q-c|^2 = 0/1), mathematics:rational_root_thirds (|q-c|^2 = 20/3), mathematics:golay_codeword_2 (|q-c|^2 = 8/1), mathematics:hexacode_word_2 (|q-c|^2 = 10/1), physics:angle (|q-c|^2 = 11/1); the guarded read certifies the head at rung A/2: no other carrier lies within 2.581 of the point (GLM.NearestAddress.ranking_tail_outside)",
-   "boundary": "certified",
+   "answer": "nearest to the given point among the 142 carriers of the address table: mathematics:golay_codeword_1 (|q-c|^2 = 0/1), mathematics:rational_root_thirds (|q-c|^2 = 20/3), mathematics:golay_codeword_2 (|q-c|^2 = 8/1), mathematics:hexacode_word_2 (|q-c|^2 = 10/1), physics:angle (|q-c|^2 = 11/1); the guarded read certifies the head at rung A/2: no other carrier lies within 2.581 of the point (GLM.NearestAddress.ranking_tail_outside); the ranking is complete: 35 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 16/1)",
+   "boundary": "uncertified",
    "budget": {
-    "steps": 3
+    "steps": 4
    },
    "candidates": [],
    "evidence": [
@@ -8910,7 +8938,7 @@
    "ok_flag": true,
    "question": "nearest to 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0",
    "refusal": "",
-   "replayed": true,
+   "replayed": false,
    "status": "answered",
    "surface": "planner",
    "theorems": [
@@ -8921,6 +8949,7 @@
    ],
    "witness": [
     "certified=True",
+    "completeness=certified_tie_complete",
     "head=mathematics:golay_codeword_1",
     "margin=2581/1000",
     "top_distances2=['0/1', '20/3', '8/1', '10/1', '11/1']",
@@ -8929,10 +8958,10 @@
   },
   {
    "ambiguity": [],
-   "answer": "nearest to harmonics:perfect_fifth moved on 2 coordinates by 2 (codeword 102) among the 142 carriers of the address table: harmonics:perfect_fifth (|q-c|^2 = 8/1), harmonics:octave (|q-c|^2 = 24189306976481/274877906944), harmonics:perfect_fourth (|q-c|^2 = 8151589211050108069361089/77633639847061371224064); the guarded read refuses (no rung certifies the point), so the head, harmonics:perfect_fifth, is the strict nearest by scan but no margin is certified",
-   "boundary": "certified",
+   "answer": "nearest to harmonics:perfect_fifth moved on 2 coordinates by 2 (codeword 102) among the 142 carriers of the address table: harmonics:perfect_fifth (|q-c|^2 = 8/1), harmonics:octave (|q-c|^2 = 24189306976481/274877906944), harmonics:perfect_fourth (|q-c|^2 = 8151589211050108069361089/77633639847061371224064); the guarded read refuses (no rung certifies the point), so the head, harmonics:perfect_fifth, is the strict nearest by scan but no margin is certified; the ranking is complete: 53 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 134/1)",
+   "boundary": "uncertified",
    "budget": {
-    "steps": 3
+    "steps": 4
    },
    "candidates": [],
    "evidence": [
@@ -8945,13 +8974,14 @@
    "ok_flag": true,
    "question": "nearest 3 to harmonics:perfect_fifth moved 2 by 2",
    "refusal": "",
-   "replayed": true,
+   "replayed": false,
    "status": "answered",
    "surface": "planner",
    "theorems": [],
    "theorems_declared": [],
    "witness": [
     "certified=False",
+    "completeness=certified_tie_complete",
     "head=harmonics:perfect_fifth",
     "top_distances2=['8/1', '24189306976481/274877906944', '8151589211050108069361089/77633639847061371224064']",
     "top_names=['harmonics:perfect_fifth', 'harmonics:octave', 'harmonics:perfect_fourth']"
@@ -8962,10 +8992,10 @@
     "physics:absorptance",
     "physics:albedo"
    ],
-   "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); to separate them, the GLM asks: Does its description mention 'absorbed'? (yes: physics:absorptance; no: physics:albedo) -- reply as the next turn, or ask `nearest to albedo moved 4 by 1/4 given word:absorbed is <reply>`",
-   "boundary": "certified",
+   "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); the ranking is complete: 36 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 481/16); to separate them, the GLM asks: Does its description mention 'absorbed'? (yes: physics:absorptance; no: physics:albedo) -- reply as the next turn, or ask `nearest to albedo moved 4 by 1/4 given word:absorbed is <reply>`",
+   "boundary": "uncertified",
    "budget": {
-    "steps": 4
+    "steps": 5
    },
    "candidates": [
     "physics:absorptance",
@@ -8982,7 +9012,7 @@
    "ok_flag": true,
    "question": "nearest to albedo moved 4 by 1/4",
    "refusal": "",
-   "replayed": true,
+   "replayed": false,
    "status": "open",
    "surface": "planner",
    "theorems": [
@@ -8996,6 +9026,7 @@
    "witness": [
     "asks=word:absorbed -> physics:absorptance / physics:albedo",
     "certified=True",
+    "completeness=certified_tie_complete",
     "head=physics:absorptance",
     "margin=621/200",
     "top_distances2=['1/4', '1/4', '53/4', '63/4', '65/4']",
@@ -9032,10 +9063,10 @@
     "mathematics:golay_codeword_0",
     "mathematics:hexacode_word_0"
    ],
-   "answer": "nearest to the given point among the 142 carriers of the address table: mathematics:golay_codeword_0 (|q-c|^2 = 0/1), mathematics:hexacode_word_0 (|q-c|^2 = 0/1), mathematics:high_denominator_2x3 (|q-c|^2 = 142942917478/940839860961), mathematics:axis_root_e0 (|q-c|^2 = 1/1), physics:angle (|q-c|^2 = 1/1); the guarded read refuses (no rung certifies the point), so the first 2 are at one distance (mathematics:golay_codeword_0, mathematics:hexacode_word_0) but no margin is certified; to separate them, the GLM asks: What is its field order? (2: mathematics:golay_codeword_0; 4: mathematics:hexacode_word_0) -- reply as the next turn, or ask `nearest to 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 given attr:field_order is <reply>`",
-   "boundary": "certified",
+   "answer": "nearest to the given point among the 142 carriers of the address table: mathematics:golay_codeword_0 (|q-c|^2 = 0/1), mathematics:hexacode_word_0 (|q-c|^2 = 0/1), mathematics:high_denominator_2x3 (|q-c|^2 = 142942917478/940839860961), mathematics:axis_root_e0 (|q-c|^2 = 1/1), physics:angle (|q-c|^2 = 1/1); the guarded read refuses (no rung certifies the point), so the first 2 are at one distance (mathematics:golay_codeword_0, mathematics:hexacode_word_0) but no margin is certified; the ranking is complete: 35 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 16/1); to separate them, the GLM asks: What is its field order? (2: mathematics:golay_codeword_0; 4: mathematics:hexacode_word_0) -- reply as the next turn, or ask `nearest to 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 given attr:field_order is <reply>`",
+   "boundary": "uncertified",
    "budget": {
-    "steps": 4
+    "steps": 5
    },
    "candidates": [
     "mathematics:golay_codeword_0",
@@ -9051,7 +9082,7 @@
    "ok_flag": true,
    "question": "nearest to 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0",
    "refusal": "",
-   "replayed": true,
+   "replayed": false,
    "status": "open",
    "surface": "planner",
    "theorems": [],
@@ -9059,6 +9090,7 @@
    "witness": [
     "asks=attr:field_order -> mathematics:golay_codeword_0 / mathematics:hexacode_word_0",
     "certified=False",
+    "completeness=certified_tie_complete",
     "head=mathematics:golay_codeword_0",
     "top_distances2=['0/1', '0/1', '142942917478/940839860961', '1/1', '1/1']",
     "top_names=['mathematics:golay_codeword_0', 'mathematics:hexacode_word_0', 'mathematics:high_denominator_2x3', 'mathematics:axis_root_e0', 'physics:angle']"
@@ -9066,10 +9098,10 @@
   },
   {
    "ambiguity": [],
-   "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); the replies given (Does its description mention 'absorbed'? no) leave 1 of the 2 carriers of the head: physics:albedo -- a reply never moves the answer off the scan's head (GLM.NearestQuestion.after_least); if the replies are true of the carrier meant, it is physics:albedo (GLM.NearestQuestion.resolved_is_meant); to confirm, the GLM asks: Is it exactly physics:albedo? (yes: physics:albedo; no: no member (a contradiction)) -- a carrier meant outside the head is never confirmed (GLM.NearestQuestion.outside_never_confirmed); reply as the next turn, or ask `nearest to albedo moved 4 by 1/4 given word:absorbed is no; confirm:physics:albedo is <reply>`",
-   "boundary": "certified",
+   "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); the ranking is complete: 36 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 481/16); the replies given (Does its description mention 'absorbed'? no) leave 1 of the 2 carriers of the head: physics:albedo -- a reply never moves the answer off the scan's head (GLM.NearestQuestion.after_least); if the replies are true of the carrier meant, it is physics:albedo (GLM.NearestQuestion.resolved_is_meant); to confirm, the GLM asks: Is it exactly physics:albedo? (yes: physics:albedo; no: no member (a contradiction)) -- a carrier meant outside the head is never confirmed (GLM.NearestQuestion.outside_never_confirmed); reply as the next turn, or ask `nearest to albedo moved 4 by 1/4 given word:absorbed is no; confirm:physics:albedo is <reply>`",
+   "boundary": "uncertified",
    "budget": {
-    "steps": 4
+    "steps": 5
    },
    "candidates": [
     "physics:albedo"
@@ -9091,7 +9123,7 @@
    "ok_flag": true,
    "question": "nearest to albedo moved 4 by 1/4 given word:absorbed is no",
    "refusal": "",
-   "replayed": true,
+   "replayed": false,
    "status": "answered",
    "surface": "planner",
    "theorems": [
@@ -9110,6 +9142,7 @@
    ],
    "witness": [
     "certified=True",
+    "completeness=certified_tie_complete",
     "head=physics:absorptance",
     "live=physics:albedo",
     "margin=621/200",
@@ -9119,10 +9152,10 @@
   },
   {
    "ambiguity": [],
-   "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); the replies given (Does its description mention 'absorbed'? no; Is it exactly physics:albedo? yes) leave 1 of the 2 carriers of the head: physics:albedo -- a reply never moves the answer off the scan's head (GLM.NearestQuestion.after_least); if the replies are true of the carrier meant, it is physics:albedo (GLM.NearestQuestion.resolved_is_meant), and the confirming reply agrees",
-   "boundary": "certified",
+   "answer": "nearest to physics:albedo moved on 4 coordinates by 1/4 (codeword 16) among the 142 carriers of the address table: physics:absorptance (|q-c|^2 = 1/4), physics:albedo (|q-c|^2 = 1/4), physics:alfven_speed (|q-c|^2 = 53/4), physics:adhesion_energy (|q-c|^2 = 63/4), physics:abbe_dispersion_number (|q-c|^2 = 65/4); the guarded read certifies the head at rung C: no other carrier lies within 3.105 of the point (GLM.NearestAddress.ranking_tail_outside); the stated move is inside the margin, so the carrier the point came from is a member of the junction (GLM.CoordinateJunction.jread_origin); the ranking is complete: 36 of the 142 carriers were measured and no unmeasured one can be as near as the last listed (bound 481/16); the replies given (Does its description mention 'absorbed'? no; Is it exactly physics:albedo? yes) leave 1 of the 2 carriers of the head: physics:albedo -- a reply never moves the answer off the scan's head (GLM.NearestQuestion.after_least); if the replies are true of the carrier meant, it is physics:albedo (GLM.NearestQuestion.resolved_is_meant), and the confirming reply agrees",
+   "boundary": "uncertified",
    "budget": {
-    "steps": 4
+    "steps": 5
    },
    "candidates": [
     "physics:albedo"
@@ -9148,7 +9181,7 @@
    "ok_flag": true,
    "question": "nearest to albedo moved 4 by 1/4 given word:absorbed is no; confirm:physics:albedo is yes",
    "refusal": "",
-   "replayed": true,
+   "replayed": false,
    "status": "answered",
    "surface": "planner",
    "theorems": [
@@ -9165,6 +9198,7 @@
    ],
    "witness": [
     "certified=True",
+    "completeness=certified_tie_complete",
     "head=physics:absorptance",
     "live=physics:albedo",
     "margin=621/200",
@@ -9248,7 +9282,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "atomic_weight_u of C = 12011/1000 (= 12.011) is below molar_mass_u of water = 3603/200 (= 18.015), by an exact 1501/250, compared in u by the declared conversions element:atomic_weight_u x1 and molecule:molar_mass_u x1",
+   "answer": "atomic_weight_u of carbon (C) = 12011/1000 (= 12.011) is below molar_mass_u of water = 3603/200 (= 18.015), by an exact 1501/250, compared on the mass scale in u by the declared conversions element:atomic_weight_u x1 and molecule:molar_mass_u x1",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -9280,7 +9314,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "ionization_energy_eV of H = 6799/500 (= 13.598) is above homonuclear_bde_kJ_per_mol of H = 436/1 (= 436), by an exact 547504716382981018877/625000000000000000, compared in kJ/mol by the declared conversions element:ionization_energy_eV x120606665154137523/1250000000000000 and element:homonuclear_bde_kJ_per_mol x1",
+   "answer": "ionization_energy_eV of hydrogen (H) = 6799/500 (= 13.598) is above homonuclear_bde_kJ_per_mol of hydrogen (H) = 436/1 (= 436), by an exact 547504716382981018877/625000000000000000, compared on the molar energy scale in kJ/mol by the declared conversions element:ionization_energy_eV x120606665154137523/1250000000000000 and element:homonuclear_bde_kJ_per_mol x1",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -9558,6 +9592,6 @@
    "witness": []
   }
  ],
- "source_digest": "b249721121780163332db494e0413b8297e37d1f10b2f696f8ea967d15cf04a9",
+ "source_digest": "54a3413d2291a9b409a872d1f048899cdc34aa30badf8cf1dcdeeead855e05b6",
  "taken": 9
 }
