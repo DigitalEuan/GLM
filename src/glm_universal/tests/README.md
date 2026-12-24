@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 24 December 2026 (repository tidy-up: the header count and the `test-files` inline marker now state the current 480 test files, and the sixteen test files that had no row were added to the table).*
+
 *Last altered 24 December 2026 (Phase 505, `COLOUR_INDUCTION_STUDY.md` §28): updated the `test_colour_induction.py` row from 33 to 34 tests (one test added: `governed_shipping` in `__all__` and the stored block, both `half_logic_zero` and `readable_fitted_probe` shipped with `FITTED` 10 and `FITTED_LEGACY` 9, the shipped solver 1,188 right, 0 wrong, 162 refused, the full shipped ask 1,350 right, 0 wrong, 0 refused in 164 asks, outside 0/0/450 in 91 asks, the fixed controls and the old §18–§27 blocks at legacy controls); live pins in `test_colour_induction.py`, `test_colour_route.py` (live `_ask_loop` 162/0/164), `test_colour_conversation_full.py` (live conversation 1,350 right, 0 wrong, 0 refused, 164 replies) and `test_colour_conversation.py` (untested read question) move to the shipped machine while the stored reports stay; focused tests 109 (77 across six colour, ARC and wiring files, 34 in `test_colour_induction.py`; 32 across the three ask files).*
 
 *Last altered 24 December 2026 (Phase 504, `COLOUR_INDUCTION_STUDY.md` §27): updated the `test_colour_induction.py` row from 32 to 33 tests (one test added: `CANDIDATE_HALF` (`half_logic_zero`) and `governed_probe_pool`/`governed_ask_choice`/`governed_ask_loop` in `__all__`, the split/fit/unread controls, the 20 governed refusals, candidate-only 5 right, probe-only 15 right in 15 asks, combined 20 right in 15 asks with 0 wrong, and the stored `governed_refusals` block with its controls); focused tests 108 (76 across six colour, ARC and wiring files, 33 in `test_colour_induction.py`; 32 across the three ask files).*
@@ -338,7 +340,7 @@ reached, 76 declared, 0 undeclared and 0 stale.*
 
 *Last altered 18 December 2026 (Phase 355): added the row for `test_tier_readers.py` (5 tests) -- the other corpus readers read by tier: the declared control corpus, each reader changing as declared when supplied documents are added, the slice reading with marks R1-R5, and no float site.*
 
-*Last altered 18 December 2026 (Phase 354): added the row for `test_leech_lean_parts.py` (6 tests) -- the supplied `leechlean` part lexer and codebook: 438 of 438 Lean files round-trip byte-exact, 39,992 parts at distinct Leech addresses, the corpus coverage with 4,980 new parts named, the permuted control losing the rank agreement, marks P1-P5 and no float site.*
+*Last altered 18 December 2026 (Phase 354): added the row for `test_leech_lean_parts.py` (6 tests) -- the supplied `leechlean` part lexer and codebook: the 438-file Lean tree round-trips byte-exact, 39,992 parts at distinct Leech addresses, the corpus coverage with 4,980 new parts named, the permuted control losing the rank agreement, marks P1-P5 and no float site.*
 
 *Last altered 18 December 2026 (Phase 353): added the row for `test_define_data_rank.py` (5 tests) -- a stored measurement is not a definition source in `define`, the three small controls, old answers kept, stored measurements untouched, marks D1-D5 and no float site.*
 
@@ -850,7 +852,7 @@ if this README drifts from them.
 | `test_intake_census.py` | 17 | Tests for the intake census and the triage gain gate | — |
 | `test_layout.py` | 10 | The repository's faces, and the moves the map declares | — |
 | `test_leech_lean.py` | 8 | Tests for the `leechlean` item's six Lean files, as they stand in the tree | — |
-| `test_leech_lean_parts.py` | 6 | Tests for the Phase 354 `leechlean` part lexer and address book: 438 of 438 Lean files round-trip byte-exact, 39,992 codebook parts at distinct Leech addresses with exact energy, 29,386 of 34,366 corpus token parts held and 4,980 named, the permuted control losing the rank agreement, marks P1-P5, no float site and `tool lean parts` | 18 December 2026 |
+| `test_leech_lean_parts.py` | 6 | Tests for the Phase 354 `leechlean` part lexer and address book: the 438-file Lean tree round-trips byte-exact, 39,992 codebook parts at distinct Leech addresses with exact energy, 29,386 of 34,366 corpus token parts held and 4,980 named, the permuted control losing the rank agreement, marks P1-P5, no float site and `tool lean parts` | 18 December 2026 |
 | `test_macwilliams.py` | 10 | Tests for the Phase 404 MacWilliams fixed points: both weight enumerators, the binary Golay and GF(4) hexacode fixed points coefficient-wise, the item's failed binary call on the hexacode, the [3,1] repetition dual and perturbed-Golay controls, all 4,096 hexacode shadows, the weight scaling on 937 codewords with MOG columns of weight 0 or 2 and its 2,529 failures, marks M1-M5, no float site and `tool macwilliams` with its English route | 20 December 2026 |
 | `test_guard_units.py` | 4 | Tests for the Phase 356 guard read in the units of its decision: the declared six-context control corpus and its eight readings, the reference policies matching the stored policy machine, the report's marks and shape, and no float site | 18 December 2026 |
 | `test_tier_readers.py` | 5 | Tests for the Phase 355 other corpus readers read by tier (`similar`, the word address, context sets and the respeller's vocabulary): the declared control corpus and its slice tiers, each reader changing as declared when supplied documents are added, the slice reading with the 14 probe words and marks R1-R5, and no float site | 18 December 2026 |
@@ -965,7 +967,22 @@ if this README drifts from them.
 | `test_dynamics_templates.py` | 13 | Tests for the reusable exact dynamics templates (`reasoning/dynamics_templates`): the declared 10-case benchmark, refusals, the Hénon fate refusal, perturbation, exactness, and the query kind reading through the templates | 15 December 2026 |
 
 | `test_wiring_round.py` | 8 | Phase 479, `WIRING_ROUND_STUDY`: the VNA reader (three supplied `.s1p` traces exact and hash-checked, short and passive checks), the RGB audio/puzzle inputs reader (MPEG-1 Layer III headers, 59,904 samples, 1,000 puzzle rows against both Step 41 views), the `inputs` topic of `rgb working`, the clean wiring census (385 modules, 309 reached, 76 declared, 0 undeclared, 0 stale) and the availability census (`tool wiring availability`) | 23 December 2026 |
-
+| `test_dimensions_consolidated_audit.py` | 8 | Tests for the consolidated dimensions package audit (Phase 431) | 21 December 2026 |
+| `test_formula_wheel_adapter.py` | 5 | Tests for the `formula_wheel` split (D-008): four exact layers, the envelope schema, the read-only supplied folder, and marks L1-L4 (`FORMULA_WHEEL_LAYERS_STUDY`) | 17 December 2026 |
+| `test_indefinite_integrals.py` | 12 | Tests for the Phase 310 indefinite-integral school form: marks I1-I6, the routed answers, refusal and old controls, exactness and the stored measurement (`INDEFINITE_INTEGRAL_STUDY`) | 16 December 2026 |
+| `test_language_sources.py` | 12 | Tests for the Phase 304 language-source harvest: marks L1-L6, bullet-prose, YAML and witness records, live source check, refusals and the stored measurement (`LANGUAGE_SOURCES_STUDY`) | 16 December 2026 |
+| `test_leech_ablation.py` | 8 | Tests for the pre-registered leechlean representation diagnostic (Phase 434) | 21 December 2026 |
+| `test_leech_demo_audit.py` | 8 | Tests for the leechlean demo folder audit (Phase 433) | 21 December 2026 |
+| `test_leech_engine_audit.py` | 8 | Tests for the leechlean engine folder audit (Phase 432) | 21 December 2026 |
+| `test_prose_codeblocks.py` | 15 | Tests for the Phase 306 code-block prose harvest: marks C1-C6, notation-block lines and fenced equation blocks, live source check, refusals and the stored measurement (`PROSE_CODEBLOCKS_STUDY`) | 16 December 2026 |
+| `test_prose_definitions.py` | 10 | Tests for the Phase 303 prose definition harvest: marks P1-P6, six prose records, live source check, the unchanged structured answers and the stored measurement (`PROSE_DEFINITIONS_STUDY`) | 16 December 2026 |
+| `test_prose_paragraphs.py` | 16 | Tests for the Phase 307 later-paragraph prose harvest: marks Q1-Q6, blockquoted definitions and continued paragraphs, live source check, refusals and the stored measurement (`PROSE_PARAGRAPHS_STUDY`) | 16 December 2026 |
+| `test_prose_shapes.py` | 15 | Tests for the Phase 305 prose-shape harvest: marks S1-S6, definition-table rows and plain-term bullets, live source check, refusals and the stored measurement (`PROSE_SHAPES_STUDY`) | 16 December 2026 |
+| `test_rgb_scripts.py` | 10 | Tests for the supplied `rgb_study/scripts` folder audit: marks F1-F8, the 32-file snapshot, exact RGB geometry, the oracle and certificate states, six finite defects and the refused claims (`RGB_SCRIPTS_STUDY`) | 21 December 2026 |
+| `test_rgb_working.py` | 14 | Tests for the supplied `rgb_study/working` folder stored-record audit: marks W1-W8, the 116-file snapshot, 112 JSON artifacts, the portable rewire and the refused claims (`RGB_WORKING_STUDY`) | 21 December 2026 |
+| `test_rotated_frame.py` | 9 | Tests for the exact float-free frame of the 555 rotated rows: marks F1-F6, spinor bounds, quadratic checks, containment and separation controls, and the tool and phrase routes (`ROTATED_FRAME_STUDY`) | 16 December 2026 |
+| `test_school_phrases.py` | 11 | Tests for the Phase 309 spoken power phrases in the school forms: marks E1-E6, the eight routed answers, refusal controls, exactness and the stored measurement (`SCHOOL_PHRASES_STUDY`) | 16 December 2026 |
+| `test_yaml_grammar.py` | 15 | Tests for the Phase 308 general YAML grammar harvest: marks Y1-Y6, scalar-path records, the grammar shape, live source check, refusals and the stored measurement (`YAML_GRAMMAR_STUDY`) | 16 December 2026 |
 
 ## Substantive vs structural tests
 
@@ -1016,7 +1033,7 @@ agrees with `glm_universal/__init__.py`.
 
 The headline row — how many test files, how many tests, how many subtests —
 is measured by running the suite over all
-<!--figure:test-file-count-->346<!--/figure--> files of this directory — <!--figure:test-files-->346 test files<!--/figure--> — and the suite contains `test_figures.py`,
+<!--figure:test-file-count-->480<!--/figure--> files of this directory — <!--figure:test-files-->480 test files<!--/figure--> — and the suite contains `test_figures.py`,
 which checks the documents that quote that row. While the row counted that
 file, the figure counted a test file whose own size depended on what the
 documents said, so two different things got called drift and only one of them
