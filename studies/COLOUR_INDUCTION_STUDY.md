@@ -14,6 +14,8 @@
 
 ---
 
+*Pre-registration 23 December 2026 (Phase 500: §23 takes the first fresh idea at rank 2 of the Phase 499 brainstorm — test a wrong-but-fitting hypothesis with the invariants every demonstration keeps, shape, colour counts and no new colour, so a candidate can be refused without asking anyone — and declares `invariant_breaks` and `refute_by_invariant` on the survivors of a reading, measures the refined gate against the shipped gate over the 1,800 synthetic queries and the 50 stored ARC tasks with the shipped fitted set and with each local-rule candidate added, counts accidental invariants, ships only under a declared decision rule, and fixes marks H1–H5 and E1 before any code edit or wider solver run).*
+
 *Last altered 23 December 2026 (Phase 499 measured: §22 records the measured figures, marks H1–H5 and E1 all 6 met; the readable frame probe (`frame_probe_pool`, `frame_ask_choice`, `frame_ask_loop`) tests the wrong-but-fitting local table `local_rule_3x3` in 1 ask on each of the 3 `enclosed_fill` queries that needed 5 separating asks each in §20 (`2/4` in 1 ask after 4 local asks, `2/21` in 1 ask after 4, `3/27` in 1 ask after 2), so all 7 still-refused queries of §20 are answered right, 0 wrong, in 29 asks (25 local, 1 shipped, 3 frame, 12 fewer than §20); nothing is shipped and the shipped tallies stay as Phase 498, report 11 of 12 marks with only L missed).*
 
 *Pre-registration 23 December 2026 (Phase 499: §22 takes the open item named at the end of §20 and §21 — a way to test a wrong-but-fitting hypothesis sooner than the Phase 497 five separating asks — and declares a readable frame probe for the local-rule candidate `local_rule_3x3`: frames of height and width 3 to 5 whose one-cell border is one colour and whose interior is background, kept only when the candidate can fully read them, and asked only when its reply differs from another survivor's reply, with marks H1–H5 and E1 fixed before any code edit or wider solver run).*
@@ -2325,6 +2327,140 @@ stored report is fresh with digest
 0 wrong, 40 refused; the stored Phase 486 `colour_route` and Phase 487
 `colour_conversation_full` reports are not retaken and stay as the records
 of their rounds.
+
+## 23. Rule induction: refusing wrong-but-fitting hypotheses with the invariants every demonstration keeps (Phase 500)
+
+*Added 23 December 2026 (Phase 500). Written before any code edit and before
+any wider solver run.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). This round takes the first fresh idea at rank 2 of the Phase 499
+brainstorm: test a wrong-but-fitting hypothesis with the invariants every
+demonstration keeps — shape, colour counts, no new colour — so a candidate
+can be refused without asking anyone. The asks of Phases 482–499 all use the
+task's true rule as the answer source (the oracle), which real use does not
+have. No fresh held-out ARC set is in the tree. The 50 stored tasks were seen
+in Phase 178 and again in Phases 312 and 480–499, so every figure here is a
+**development measurement on seen tasks**, not a held-out result, and no
+held-out claim is made.
+
+**What the round tests.** The round adds a read-only test on the survivors of
+a reading: take the invariants every demonstration keeps with the existing
+`read_invariants` (`counts_kept`, `no_new_colour`, `shape_kept`), and remove a
+survivor whose fully read output on the query breaks one of them. A survivor
+with an unread label or no output is kept, because it makes no complete
+claim. The round measures the refined gate against the shipped gate on the
+1,800 synthetic queries (`IN_VOCAB` 15 families, `OUT_VOCAB` 5 families) and
+the 50 stored ARC tasks, with the shipped `FITTED`, with `CANDIDATE_FITTED`
+(`local_rule_3x3`) added and with `CANDIDATE_SMALL` (`local_rule_small`)
+added. It also counts **accidental invariants**: queries where every
+demonstration keeps an invariant but the true output on the query breaks it.
+The round ships the refutation into the gate only under the declared decision
+rule below; the expected outcome is that it is measured and **not shipped**.
+
+**What is changed.** In `reasoning/colour_induction.py`,
+`reasoning/colour_induction_study.py` and the records, and nothing else:
+
+1. `reasoning/colour_induction.py` gains two exact functions (integers,
+tuples and strings only), both in `__all__`:
+   * `invariant_breaks(pairs, query, output)` returns a tuple of labels in the
+     fixed order `shape`, `counts`, `new_colour`, naming each invariant of
+     the demonstrations that the output breaks against the query input. It
+     returns `()` when `output` is `None`. A label is used only when every
+     demonstration keeps that invariant (`shape_kept`, `counts_kept`,
+     `no_new_colour` from `read_invariants(pairs)`): `shape` when the output
+     shape differs from the query shape, `counts` when the output colour
+     counts differ from the query counts, `new_colour` when the output holds
+     a colour the query lacks.
+   * `refute_by_invariant(pairs, query, reading)` returns a dict copy of the
+     reading with `survivors` filtered: a survivor with an unread label, a
+     survivor with no output, and a survivor with no break are kept; a fully
+     read survivor with a break is removed. It adds `refuted`, the removed
+     survivors in survivor order as `{name, kind, breaks}`. `read_task`,
+     `verdict`, every family and every operator stay unchanged.
+2. `colour_induction_study.invariant_refute()` measures the declared
+   comparison and `compute()` records it in the stored report under
+   `invariant_refute`:
+   * for the three fitted sets (`shipped`: `FITTED`; `local_rule_3x3`:
+     `FITTED + (CANDIDATE_FITTED,)`; `local_rule_small`:
+     `FITTED + (CANDIDATE_SMALL,)`) it reads each of the 1,800 synthetic
+     queries once and takes the base verdict and the refined verdict of
+     `refute_by_invariant`; each block holds `base` and `refined` (each side
+     `in` and `out` with `right`, `wrong`, `refused`), `statuses_refined`,
+     `refuted_queries`, `refuted_survivors`, `refuted_wrong` (removed
+     survivors whose output on the query is wrong against the truth),
+     `refuted_right`, `changed` and `list` (one row per changed query with
+     `family`, `demos`, `query`, `seed`, `from_status`, `to_status`,
+     `from_grade`, `to_grade`, `refuted`);
+   * it counts accidental invariants over the 1,800 queries in `accidental`
+     (`shape`, `counts`, `new_colour`) and lists them in `accidental_list`
+     (`family`, `demos`, `query`, `invariant`);
+   * for each of the three fitted sets it measures the 50 stored ARC tasks in
+     `arc`: `tasks`, `base`, `refined` (`right`, `wrong`, `refused`),
+     `refuted_queries`, `refuted_survivors`, `changed` and `list`;
+   * the block holds `shipped` and `decision` (`shipped` or `not_shipped` by
+     the decision rule below), and `invariant_refute` is exported in
+     `colour_induction_study.py`'s `__all__`;
+   * the report's other blocks, `_marks`, `synthetic`, `arc`, `binary`,
+     `local_rule_candidate`, `local_rule_ask`, `local_rule_ask_needs`,
+     `local_rule_small` and `frame_ask` stay as Phase 499.
+3. no new solver rule, no new shipped ask, no task family, no set count, no
+   label, no shipped operator and no fitted family is changed; `IN_VOCAB`
+   stays 15 families (1,350 queries) and `OUT_VOCAB` stays 5 families (450
+   queries); nothing is shipped unless the decision rule is met.
+
+**Probes (disclosed).** Before this study was written I probed the planned
+test with the declared machinery on the 1,800 synthetic queries and the 50
+stored tasks. With the shipped fitted set the base gate reads 1,183 right, 0
+wrong, 167 refused in vocabulary and 0 right, 0 wrong, 450 refused outside;
+the refined gate reads 1,187 right, 0 wrong, 163 refused inside and 0 right, 1
+wrong, 449 refused outside. 11 queries have at least one survivor refuted (17
+survivors, 9 of them wrong on the query): 4 `complete_h` queries of the 3
+demonstrations set (`3/4`, `3/7`, `3/12`, `3/27`) turn from ambiguous to
+answered right; 4 `chain4` queries (`2/18`, `2/25`, `3/23`, `4/15`) turn from
+answered right to refused (their shape-keeping demos hide that the true rule
+changes a non-square shape on the query); `translate_right` `2/7` turns from
+ambiguous to answered wrong. There are 10 accidental-invariant rows: `shape`
+4 (`chain4` 2/18, 2/25, 3/23, 4/15), `counts` 2 (`complete_h` 2/0,
+`recolour_by_size` 2/14) and `new_colour` 4 (`recolour_by_size` 2/14, `hollow`
+3/0, 3/11, 4/7). With `local_rule_3x3` added the base gate reads 1,152 right,
+0 wrong, 198 refused inside; the refined gate reads 1,151 right, 0 wrong, 199
+refused inside and 0 right, 1 wrong, 449 refused outside, with 11 queries,
+17 survivors (9 wrong) refuted and 8 changed; the candidate's own fits are 41
+(6 wrong, 32 unread) and none of the 6 wrong fits is refuted. With
+`local_rule_small` added the base gate reads 1,172 right, 0 wrong, 178 refused
+inside; the refined gate reads 1,173 right, 0 wrong, 177 refused inside and 0
+right, 1 wrong, 449 refused outside, with 12 queries, 18 survivors (10 wrong)
+refuted and 10 changed including `complete_h` 3/17 refuted by `new_colour`;
+the candidate's own fits are 20 (11 wrong, 4 unread) and 1 of the 11 wrong
+fits is refuted (`complete_h` 3/17, `new_colour`). On the 7 still-refused
+queries of §20 no output of the local table breaks a demonstration invariant,
+so the invariant test cannot replace those asks. On the 50 stored ARC tasks
+all three fitted sets read 10 right, 0 wrong, 40 refused before and after,
+with 0 survivors refuted. So the expected outcome is that the refutation is
+measured and **not shipped**, and the shipped tallies stay as Phase 499.
+
+**The decision rule, fixed now.** Ship the refutation into the shipped gate
+only if all of these hold: (a) with the shipped fitted set on the 1,800
+synthetic queries, the refined gate answers at least as many right, answers 0
+wrong and loses no right answer; (b) with each candidate fitted set added,
+the refined gate answers more right, answers 0 wrong and loses no right
+answer; (c) on the 50 stored ARC tasks, the refined gate answers at least 1
+more task right, answers 0 wrong and loses no right task; (d) no stored test
+pin changes except a new test. Otherwise nothing is shipped: `read_task`,
+`verdict`, `FITTED`, `operators()`, `chain_steps()` and every shipped tally
+stay as Phase 499, and the record states the finding.
+
+**The marks, fixed now.**
+
+| mark | what is measured | met when |
+|---|---|---|
+| **H1** | the two functions in `reasoning/colour_induction.py` | `invariant_breaks` and `refute_by_invariant` are in `__all__`; `invariant_breaks(pairs, query, output)` returns `()` for `output` `None` and otherwise the labels in fixed order `shape`, `counts`, `new_colour`, only for invariants every demonstration keeps, checking the output against the query input; `refute_by_invariant(pairs, query, reading)` keeps unread survivors, no-output survivors and survivors with no break, removes fully read survivors with a break, returns the reading's other fields unchanged plus `refuted` as `{name, kind, breaks}` in survivor order; `read_task`, `verdict`, `FITTED` (9 families), `operators()` (35), `chain_steps()` (11) are unchanged and `CANDIDATE_FITTED` and `CANDIDATE_SMALL` stay out of `FITTED`; `test_colour_induction.py` holds 29 tests and the focused tests pass **104** |
+| **H2** | the controls | a survivor whose output breaks shape when demos keep shape is refuted `("shape",)`, one whose output changes colour counts when demos keep counts is refuted `("counts",)`, one adding a colour the query lacks when demos add none is refuted `("new_colour",)`, and a survivor breaking two invariants lists both in order; a survivor whose output is `None` or has an unread label is kept; an invariant the demos do not keep is not tested (shape changes on the query give no `shape` break when demos change shape); on `complete_h` 3/17 with `local_rule_small` added the candidate is refuted `("new_colour",)` and the query turns from ambiguous to answered right; on `enclosed_fill` 2/4 the local-rule table outputs no break; `ask_choice`, `ask_loop`, `ask_text`, `local_rule_pool`, `local_rule_ask_choice`, `local_rule_ask_loop`, `frame_probe_pool`, `frame_ask_choice` and `frame_ask_loop` are unchanged |
+| **H3** | the shipped fitted-set measurement and accidental invariants | over the 1,800 synthetic queries with `FITTED`: base in vocabulary 1,183 right, 0 wrong, 167 refused and outside 0 right, 0 wrong, 450 refused; refined in vocabulary **1,187** right, 0 wrong, **163** refused and outside 0 right, **1** wrong, **449** refused; 11 queries with at least one survivor refuted, 17 survivors refuted, 9 of them wrong on the query, 0 right; the changed `list` holds 9 queries: `complete_h` 3/4, 3/7, 3/12, 3/27 (`ambiguous` to `answered` right), `chain4` 2/18, 2/25, 3/23, 4/15 (`answered` right to `unsolved` refused), `translate_right` 2/7 (`ambiguous` to `answered` wrong); `accidental` holds shape 4, counts 2, new_colour 4 and `accidental_list` the 10 rows named in the probe paragraph |
+| **H4** | the candidate fitted sets, their wrong fits, the 7 refused queries and the stored ARC tasks | with `local_rule_3x3` added: base 1,152 right, 0 wrong, 198 refused inside; refined **1,151** right, 0 wrong, **199** refused inside and 0 right, **1** wrong, **449** refused outside; 11 queries, 17 survivors (9 wrong) refuted; 8 changed; its 41 own fits (6 wrong, 32 unread) refute 0 wrong fits. With `local_rule_small` added: base 1,172 right, 0 wrong, 178 refused inside; refined **1,173** right, 0 wrong, **177** refused inside and 0 right, **1** wrong, **449** refused outside; 12 queries, 18 survivors (10 wrong) refuted; 10 changed including `complete_h` 3/17 refuted as `("new_colour",)`; its 20 own fits (11 wrong, 4 unread) refute **1** wrong fit (`complete_h` 3/17). On the 7 still-refused queries of §20 every local-table output breaks no invariant. On the 50 stored ARC tasks all three fitted sets read **10 right, 0 wrong, 40 refused** before and after, with 0 survivors refuted and `changed` 0. The decision rule gives `not_shipped` and `shipped: false`; every shipped figure stays exactly as Phase 499 |
+| **H5** | the stored report, test, records and docs | `reasoning/_data/colour_induction_study.json` is retaken by its own writer (`python3 -m glm_universal.tools colour-induction --write`) and fresh, with an `invariant_refute` block carrying the figures above; §3 and §10–§22 stay as written; the ARC G6 tally stays 10 right, 0 wrong, 40 refused and `colour_conversation.py`'s `EXPECTED_PHASE_481` and the test pins need no restatement; `test_colour_induction.py` gains one test (29 tests) and focused tests pass **104** (72 across six colour, ARC and wiring files and 32 across the three ask files); vocabulary counts, tests and docs carry dated notes |
+| **E1** | the hold-still checks | 0 float sites and 0 certain float divisions in the changed modules; `source_material/` bytes unchanged; no label edited; the iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim |
 
 ## In one paragraph
 
