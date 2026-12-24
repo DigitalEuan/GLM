@@ -1,0 +1,662 @@
+{
+ "corpus": {
+  "corpus": {
+   "digest": "a24deba6bded8414f041bcba7459529816d562b34be558b3caeeaa2e315216da",
+   "documents": 6663,
+   "sentences": 422304
+  },
+  "noise": {
+   "folders": 501,
+   "read": 1000,
+   "readers": {
+    "frictionless": {
+     "final_correct": 257,
+     "into_truth": 236,
+     "returns": 15,
+     "switches": 730
+    },
+    "noise r/16": {
+     "final_correct": 238,
+     "into_truth": 204,
+     "returns": 6,
+     "switches": 634
+    },
+    "noise r/4": {
+     "final_correct": 188,
+     "into_truth": 138,
+     "returns": 2,
+     "switches": 409
+    },
+    "noise r/8": {
+     "final_correct": 215,
+     "into_truth": 172,
+     "returns": 3,
+     "switches": 533
+    },
+    "stick 1/4": {
+     "final_correct": 208,
+     "into_truth": 164,
+     "returns": 4,
+     "switches": 478
+    }
+   },
+   "scale": "directory",
+   "violations": 0
+  },
+  "respell": {
+   "questions": 219,
+   "tally": {
+    "first_mismatched": {
+     "different": 15,
+     "different_examples": [
+      [
+       "dreive span_ratio of tea",
+       "drive span_ratio of tea",
+       "derive span_ratio of tea"
+      ],
+      [
+       "field file of GLM.NromFamily.family_tower",
+       "field file of GLM.Normfamily.family_tower",
+       "field file of GLM.NormFamily.family_tower"
+      ],
+      [
+       "order line of GLM.NromFamily.family_tower and rung_audit",
+       "order line of GLM.Normfamily.family_tower and rung_audit",
+       "order line of GLM.NormFamily.family_tower and rung_audit"
+      ],
+      [
+       "crarier 0x8ad5a3",
+       "carrier x8ad5a3",
+       "carrier 0x8ad5a3"
+      ],
+      [
+       "crarier 0x88d5ab",
+       "carrier x88d5ab",
+       "carrier 0x88d5ab"
+      ],
+      [
+       "crarier 0xca97a1",
+       "carrier xca97a1",
+       "carrier 0xca97a1"
+      ],
+      [
+       "crarier 0xca97a1 tag 0x54",
+       "carrier xca97a1 tag x54",
+       "carrier 0xca97a1 tag 0x54"
+      ],
+      [
+       "carrier 0xca97a1 portected tag 0x1256",
+       "carrier xca97a1 protected tag x1256",
+       "carrier 0xca97a1 protected tag 0x1256"
+      ],
+      [
+       "crarier 0xca9781 tag 0x54",
+       "carrier xca9781 tag x54",
+       "carrier 0xca9781 tag 0x54"
+      ],
+      [
+       "crarier 0x1000000",
+       "carrier x1000000",
+       "carrier 0x1000000"
+      ],
+      [
+       "crarier 0xca97a1 tag 0x154",
+       "carrier xca97a1 tag x154",
+       "carrier 0xca97a1 tag 0x154"
+      ],
+      [
+       "study LEECH_SEHLLS_STUDY",
+       "study Leech_shells_study",
+       "study LEECH_SHELLS_STUDY"
+      ],
+      [
+       "slove the arc task d631b094",
+       "slope the arc task d631b094",
+       "solve the arc task d631b094"
+      ],
+      [
+       "order ionization_energy_eV of hydrogen and hmoonuclear_bde_kJ_per_mol of hydrogen",
+       "order ionization_energy_eV of hydrogen and homonuclear_bde_kj_per_mol of hydrogen",
+       "order ionization_energy_eV of hydrogen and homonuclear_bde_kJ_per_mol of hydrogen"
+      ],
+      [
+       "order atomic_weight_u of carbon and mleting_point_K of iron",
+       "order atomic_weight_u of carbon and melting_point_k of iron",
+       "order atomic_weight_u of carbon and melting_point_K of iron"
+      ]
+     ],
+     "restored": 201,
+     "unchanged": 3
+    },
+    "first_spelling": {
+     "different": 13,
+     "different_examples": [
+      [
+       "field file of GLM.NromFamily.family_tower",
+       "field file of GLM.Normfamily.family_tower",
+       "field file of GLM.NormFamily.family_tower"
+      ],
+      [
+       "order line of GLM.NromFamily.family_tower and rung_audit",
+       "order line of GLM.Normfamily.family_tower and rung_audit",
+       "order line of GLM.NormFamily.family_tower and rung_audit"
+      ],
+      [
+       "crarier 0x8ad5a3",
+       "carrier x8ad5a3",
+       "carrier 0x8ad5a3"
+      ],
+      [
+       "crarier 0x88d5ab",
+       "carrier x88d5ab",
+       "carrier 0x88d5ab"
+      ],
+      [
+       "crarier 0xca97a1",
+       "carrier xca97a1",
+       "carrier 0xca97a1"
+      ],
+      [
+       "crarier 0xca97a1 tag 0x54",
+       "carrier xca97a1 tag x54",
+       "carrier 0xca97a1 tag 0x54"
+      ],
+      [
+       "carrier 0xca97a1 portected tag 0x1256",
+       "carrier xca97a1 protected tag x1256",
+       "carrier 0xca97a1 protected tag 0x1256"
+      ],
+      [
+       "crarier 0xca9781 tag 0x54",
+       "carrier xca9781 tag x54",
+       "carrier 0xca9781 tag 0x54"
+      ],
+      [
+       "crarier 0x1000000",
+       "carrier x1000000",
+       "carrier 0x1000000"
+      ],
+      [
+       "crarier 0xca97a1 tag 0x154",
+       "carrier xca97a1 tag x154",
+       "carrier 0xca97a1 tag 0x154"
+      ],
+      [
+       "study LEECH_SEHLLS_STUDY",
+       "study Leech_shells_study",
+       "study LEECH_SHELLS_STUDY"
+      ],
+      [
+       "order ionization_energy_eV of hydrogen and hmoonuclear_bde_kJ_per_mol of hydrogen",
+       "order ionization_energy_eV of hydrogen and homonuclear_bde_kj_per_mol of hydrogen",
+       "order ionization_energy_eV of hydrogen and homonuclear_bde_kJ_per_mol of hydrogen"
+      ],
+      [
+       "order atomic_weight_u of carbon and mleting_point_K of iron",
+       "order atomic_weight_u of carbon and melting_point_k of iron",
+       "order atomic_weight_u of carbon and melting_point_K of iron"
+      ]
+     ],
+     "restored": 203,
+     "unchanged": 3
+    },
+    "first_use": {
+     "different": 14,
+     "different_examples": [
+      [
+       "field file of GLM.NromFamily.family_tower",
+       "field file of GLM.Normfamily.family_tower",
+       "field file of GLM.NormFamily.family_tower"
+      ],
+      [
+       "order line of GLM.NromFamily.family_tower and rung_audit",
+       "order line of GLM.Normfamily.family_tower and rung_audit",
+       "order line of GLM.NormFamily.family_tower and rung_audit"
+      ],
+      [
+       "crarier 0x8ad5a3",
+       "carrier x8ad5a3",
+       "carrier 0x8ad5a3"
+      ],
+      [
+       "crarier 0x88d5ab",
+       "carrier x88d5ab",
+       "carrier 0x88d5ab"
+      ],
+      [
+       "crarier 0xca97a1",
+       "carrier xca97a1",
+       "carrier 0xca97a1"
+      ],
+      [
+       "crarier 0xca97a1 tag 0x54",
+       "carrier xca97a1 tag x54",
+       "carrier 0xca97a1 tag 0x54"
+      ],
+      [
+       "carrier 0xca97a1 portected tag 0x1256",
+       "carrier xca97a1 protected tag x1256",
+       "carrier 0xca97a1 protected tag 0x1256"
+      ],
+      [
+       "crarier 0xca9781 tag 0x54",
+       "carrier xca9781 tag x54",
+       "carrier 0xca9781 tag 0x54"
+      ],
+      [
+       "crarier 0x1000000",
+       "carrier x1000000",
+       "carrier 0x1000000"
+      ],
+      [
+       "crarier 0xca97a1 tag 0x154",
+       "carrier xca97a1 tag x154",
+       "carrier 0xca97a1 tag 0x154"
+      ],
+      [
+       "study LEECH_SEHLLS_STUDY",
+       "study Leech_shells_study",
+       "study LEECH_SHELLS_STUDY"
+      ],
+      [
+       "slove the arc task d631b094",
+       "slope the arc task d631b094",
+       "solve the arc task d631b094"
+      ],
+      [
+       "order ionization_energy_eV of hydrogen and hmoonuclear_bde_kJ_per_mol of hydrogen",
+       "order ionization_energy_eV of hydrogen and homonuclear_bde_kj_per_mol of hydrogen",
+       "order ionization_energy_eV of hydrogen and homonuclear_bde_kJ_per_mol of hydrogen"
+      ],
+      [
+       "order atomic_weight_u of carbon and mleting_point_K of iron",
+       "order atomic_weight_u of carbon and melting_point_k of iron",
+       "order atomic_weight_u of carbon and melting_point_K of iron"
+      ]
+     ],
+     "restored": 202,
+     "unchanged": 3
+    },
+    "loaded": {
+     "different": 0,
+     "different_examples": [],
+     "restored": 215,
+     "unchanged": 4
+    },
+    "mismatched": {
+     "different": 2,
+     "different_examples": [
+      [
+       "dreive span_ratio of tea",
+       "drive span_ratio of tea",
+       "derive span_ratio of tea"
+      ],
+      [
+       "slove the arc task d631b094",
+       "slope the arc task d631b094",
+       "solve the arc task d631b094"
+      ]
+     ],
+     "restored": 213,
+     "unchanged": 4
+    },
+    "spelling": {
+     "different": 0,
+     "different_examples": [],
+     "restored": 215,
+     "unchanged": 4
+    },
+    "use": {
+     "different": 1,
+     "different_examples": [
+      [
+       "slove the arc task d631b094",
+       "slope the arc task d631b094",
+       "solve the arc task d631b094"
+      ]
+     ],
+     "restored": 214,
+     "unchanged": 4
+    }
+   }
+  },
+  "short_words": {
+   "ambiguous": 98,
+   "moved": 454,
+   "tally": {
+    "loaded": {
+     "different": 5,
+     "different_examples": [
+      [
+       "the number of vectors of nrom 12 in the leech lattice",
+       "the number of vectors of from 12 in the leech lattice",
+       "the number of vectors of norm 12 in the leech lattice"
+      ],
+      [
+       "is pi lses than 355/113",
+       "is pi uses than 355/113",
+       "is pi less than 355/113"
+      ],
+      [
+       "is 2^pi lses than 9",
+       "is 2^pi uses than 9",
+       "is 2^pi less than 9"
+      ],
+      [
+       "measure drak in indoor_lighting",
+       "measure draw in indoor_lighting",
+       "measure dark in indoor_lighting"
+      ],
+      [
+       "is wram in tea as hot as cold in stellar_surface",
+       "is gram in tea as hot as cold in stellar_surface",
+       "is warm in tea as hot as cold in stellar_surface"
+      ]
+     ],
+     "restored": 438,
+     "unchanged": 11
+    },
+    "mismatched": {
+     "different": 23,
+     "different_examples": [
+      [
+       "hot : cold :: fsat : ?",
+       "hot : cold :: flat : ?",
+       "hot : cold :: fast : ?"
+      ],
+      [
+       "haet : temperature :: acceleration : ?",
+       "halt : temperature :: acceleration : ?",
+       "heat : temperature :: acceleration : ?"
+      ],
+      [
+       "waht is energy divided by time",
+       "want is energy divided by time",
+       "what is energy divided by time"
+      ],
+      [
+       "the number of vectors of nrom 12 in the leech lattice",
+       "the number of vectors of from 12 in the leech lattice",
+       "the number of vectors of norm 12 in the leech lattice"
+      ],
+      [
+       "is pi lses than 355/113",
+       "is pi uses than 355/113",
+       "is pi less than 355/113"
+      ],
+      [
+       "is pi less tahn 355/113",
+       "is pi less tanh 355/113",
+       "is pi less than 355/113"
+      ],
+      [
+       "is 2^pi lses than 9",
+       "is 2^pi uses than 9",
+       "is 2^pi less than 9"
+      ],
+      [
+       "report ruotes",
+       "report quotes",
+       "report routes"
+      ],
+      [
+       "measure drak in indoor_lighting",
+       "measure draw in indoor_lighting",
+       "measure dark in indoor_lighting"
+      ],
+      [
+       "is wram in tea as hot as cold in stellar_surface",
+       "is gram in tea as hot as cold in stellar_surface",
+       "is warm in tea as hot as cold in stellar_surface"
+      ],
+      [
+       "dreive span_ratio of tea",
+       "drive span_ratio of tea",
+       "derive span_ratio of tea"
+      ],
+      [
+       "dreive numerator of perfect_fifth",
+       "drive numerator of perfect_fifth",
+       "derive numerator of perfect_fifth"
+      ],
+      [
+       "dreive euler_gradus of perfect_fifth",
+       "drive euler_gradus of perfect_fifth",
+       "derive euler_gradus of perfect_fifth"
+      ],
+      [
+       "dreive cents of perfect_fifth",
+       "drive cents of perfect_fifth",
+       "derive cents of perfect_fifth"
+      ],
+      [
+       "field flie of GLM.NormFamily.family_tower",
+       "field flip of GLM.NormFamily.family_tower",
+       "field file of GLM.NormFamily.family_tower"
+      ],
+      [
+       "hloe walk 1",
+       "hlow walk 1",
+       "hole walk 1"
+      ],
+      [
+       "hloe walk 3006",
+       "hlow walk 3006",
+       "hole walk 3006"
+      ],
+      [
+       "hloe walk x",
+       "hlow walk x",
+       "hole walk x"
+      ],
+      [
+       "waht sequence is 9, 17, 4, 1000, 3",
+       "want sequence is 9, 17, 4, 1000, 3",
+       "what sequence is 9, 17, 4, 1000, 3"
+      ],
+      [
+       "waht are the first 20 cells of rule 30's centre column",
+       "want are the first 20 cells of rule 30's centre column",
+       "what are the first 20 cells of rule 30's centre column"
+      ]
+     ],
+     "restored": 420,
+     "unchanged": 11
+    },
+    "spelling": {
+     "different": 5,
+     "different_examples": [
+      [
+       "the number of vectors of nrom 12 in the leech lattice",
+       "the number of vectors of from 12 in the leech lattice",
+       "the number of vectors of norm 12 in the leech lattice"
+      ],
+      [
+       "is pi lses than 355/113",
+       "is pi uses than 355/113",
+       "is pi less than 355/113"
+      ],
+      [
+       "is 2^pi lses than 9",
+       "is 2^pi uses than 9",
+       "is 2^pi less than 9"
+      ],
+      [
+       "measure drak in indoor_lighting",
+       "measure draw in indoor_lighting",
+       "measure dark in indoor_lighting"
+      ],
+      [
+       "is wram in tea as hot as cold in stellar_surface",
+       "is gram in tea as hot as cold in stellar_surface",
+       "is warm in tea as hot as cold in stellar_surface"
+      ]
+     ],
+     "restored": 438,
+     "unchanged": 11
+    },
+    "use": {
+     "different": 15,
+     "different_examples": [
+      [
+       "haet : temperature :: force : ?",
+       "halt : temperature :: force : ?",
+       "heat : temperature :: force : ?"
+      ],
+      [
+       "waht is energy divided by time",
+       "want is energy divided by time",
+       "what is energy divided by time"
+      ],
+      [
+       "is pi lses than 355/113",
+       "is pi uses than 355/113",
+       "is pi less than 355/113"
+      ],
+      [
+       "is 2^pi lses than 9",
+       "is 2^pi uses than 9",
+       "is 2^pi less than 9"
+      ],
+      [
+       "report ruotes",
+       "report quotes",
+       "report routes"
+      ],
+      [
+       "measure drak in indoor_lighting",
+       "measure draw in indoor_lighting",
+       "measure dark in indoor_lighting"
+      ],
+      [
+       "is wram in tea as hot as cold in stellar_surface",
+       "is gram in tea as hot as cold in stellar_surface",
+       "is warm in tea as hot as cold in stellar_surface"
+      ],
+      [
+       "carrier sfot 13/16, 7/16, 1/16, 0, 3/16, 7/8, 1/16, 1, 13/16, 9/16, 15/16, 0, 13/16, 1/8, 13/32, 1, 3/16, 7/8, 1/16, 1, 3/16, 1/8, 19/32, 1",
+       "carrier slot 13/16, 7/16, 1/16, 0, 3/16, 7/8, 1/16, 1, 13/16, 9/16, 15/16, 0, 13/16, 1/8, 13/32, 1, 3/16, 7/8, 1/16, 1, 3/16, 1/8, 19/32, 1",
+       "carrier soft 13/16, 7/16, 1/16, 0, 3/16, 7/8, 1/16, 1, 13/16, 9/16, 15/16, 0, 13/16, 1/8, 13/32, 1, 3/16, 7/8, 1/16, 1, 3/16, 1/8, 19/32, 1"
+      ],
+      [
+       "waht are the first 20 cells of rule 30's centre column",
+       "want are the first 20 cells of rule 30's centre column",
+       "what are the first 20 cells of rule 30's centre column"
+      ],
+      [
+       "waht comes next in 1, 1, 2, 5, 14, 42",
+       "want comes next in 1, 1, 2, 5, 14, 42",
+       "what comes next in 1, 1, 2, 5, 14, 42"
+      ],
+      [
+       "waht comes next in 1, 2",
+       "want comes next in 1, 2",
+       "what comes next in 1, 2"
+      ],
+      [
+       "slove the arc task d631b094",
+       "slope the arc task d631b094",
+       "solve the arc task d631b094"
+      ],
+      [
+       "deos the logistic orbit from 0.25 at rate 4 carry a non-periodicity certificate inside the denominator window?",
+       "demos the logistic orbit from 0.25 at rate 4 carry a non-periodicity certificate inside the denominator window?",
+       "does the logistic orbit from 0.25 at rate 4 carry a non-periodicity certificate inside the denominator window?"
+      ],
+      [
+       "deos the two-strategy replicator with payoff matrix [[2,1],[1,2]] from 0.00001 have an absorbing state?",
+       "demos the two-strategy replicator with payoff matrix [[2,1],[1,2]] from 0.00001 have an absorbing state?",
+       "does the two-strategy replicator with payoff matrix [[2,1],[1,2]] from 0.00001 have an absorbing state?"
+      ],
+      [
+       "does the two-strategy replicator with payoff matrix [[2,1],[1,2]] from 0.00001 hvae an absorbing state?",
+       "does the two-strategy replicator with payoff matrix [[2,1],[1,2]] from 0.00001 hval an absorbing state?",
+       "does the two-strategy replicator with payoff matrix [[2,1],[1,2]] from 0.00001 have an absorbing state?"
+      ]
+     ],
+     "restored": 428,
+     "unchanged": 11
+    }
+   }
+  },
+  "table": {
+   "present": true,
+   "words": 15245
+  },
+  "wear": {
+   "distinct": {
+    "contact": 698,
+    "loaded": 615,
+    "loaded_worn": 613,
+    "patch": 539,
+    "worn": 687
+   },
+   "most_frequent": {
+    "contact": [
+     "same way",
+     11
+    ],
+    "loaded": [
+     "the same way",
+     32
+    ],
+    "loaded_worn": [
+     "the same way",
+     32
+    ],
+    "patch": [
+     "the same way",
+     47
+    ],
+    "worn": [
+     "the two diagonals outside it exactly when the",
+     17
+    ]
+   },
+   "overlap": {
+    "contact": 725,
+    "loaded": 806,
+    "loaded_worn": 804,
+    "patch": 735,
+    "worn": 755
+   },
+   "stops": {
+    "contact": {
+     "cycle": 56,
+     "end": 355,
+     "limit": 246,
+     "refusal": 343
+    },
+    "loaded": {
+     "cycle": 136,
+     "end": 507,
+     "limit": 162,
+     "refusal": 195
+    },
+    "loaded_worn": {
+     "cycle": 139,
+     "end": 511,
+     "limit": 147,
+     "refusal": 203
+    },
+    "patch": {
+     "cycle": 73,
+     "end": 549,
+     "limit": 80,
+     "refusal": 298
+    },
+    "worn": {
+     "cycle": 74,
+     "end": 361,
+     "limit": 211,
+     "refusal": 354
+    }
+   },
+   "touches_spent": {
+    "loaded_worn": 5723,
+    "worn": 7838
+   }
+  }
+ },
+ "source_digest": "aa6238720aa866195fd8a64997becdff4dc200a3c73a4386dd7c94f0d1f452f4"
+}

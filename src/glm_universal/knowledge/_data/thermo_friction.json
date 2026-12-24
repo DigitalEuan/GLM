@@ -1,0 +1,480 @@
+{
+ "corpus": {
+  "anchor": {
+   "agree_hot": 0,
+   "cold_off_leader": 0,
+   "folders": 501,
+   "hot_sentences": 388,
+   "hot_steps": 3996,
+   "last_hot": {
+    "generated": 54,
+    "leader": 77,
+    "prompt": 15,
+    "sentences": 188
+   },
+   "read": 1000,
+   "readers": {
+    "anchor": {
+     "final_correct": 255,
+     "hot_final_correct": 163,
+     "into_truth": 233,
+     "returns": 14,
+     "switches": 755
+    },
+    "frictionless": {
+     "final_correct": 256,
+     "hot_final_correct": 164,
+     "into_truth": 237,
+     "returns": 15,
+     "switches": 765
+    },
+    "mismatched anchor": {
+     "final_correct": 260,
+     "hot_final_correct": 168,
+     "into_truth": 278,
+     "returns": 97,
+     "switches": 884
+    },
+    "noise r/8": {
+     "final_correct": 221,
+     "hot_final_correct": 155,
+     "into_truth": 175,
+     "returns": 2,
+     "switches": 561
+    },
+    "other-directory anchor": {
+     "final_correct": 239,
+     "hot_final_correct": 147,
+     "into_truth": 242,
+     "returns": 97,
+     "switches": 886
+    },
+    "stick 1/4": {
+     "final_correct": 213,
+     "hot_final_correct": 160,
+     "into_truth": 166,
+     "returns": 3,
+     "switches": 503
+    }
+   },
+   "same_directory_next": 772,
+   "scale": "directory",
+   "sentences": 1000,
+   "steps": 27156
+  },
+  "corpus": {
+   "digest": "0671cd372f9fe9fe571d71c47882535819b3b848d205dfe95ccfae09d0dfdd5d",
+   "documents": 6664,
+   "sentences": 422443
+  },
+  "governor": {
+   "changed": {
+    "governor_overlap": 18,
+    "patch_overlap": 11,
+    "sentences": 13
+   },
+   "distinct": {
+    "contact": 704,
+    "contact_governor": 704,
+    "governor": 540,
+    "patch": 540,
+    "static": 540
+   },
+   "most_frequent": {
+    "contact": [
+     "the two diagonals outside it exactly when white d 1 odd parity",
+     10
+    ],
+    "contact_governor": [
+     "the two diagonals outside it exactly when white d 1 odd parity",
+     10
+    ],
+    "governor": [
+     "the same way",
+     44
+    ],
+    "patch": [
+     "the same way",
+     44
+    ],
+    "static": [
+     "the same way",
+     44
+    ]
+   },
+   "overlap": {
+    "contact": 694,
+    "contact_governor": 698,
+    "governor": 741,
+    "patch": 734,
+    "static": 742
+   },
+   "position": {
+    "contact": {
+     "answered": 24178,
+     "correct": 5864,
+     "positions": 25782
+    },
+    "contact_governor": {
+     "answered": 24180,
+     "correct": 5825,
+     "positions": 25782
+    },
+    "governor": {
+     "answered": 22739,
+     "correct": 6226,
+     "positions": 25782
+    },
+    "patch": {
+     "answered": 22739,
+     "correct": 6266,
+     "positions": 25782
+    },
+    "static": {
+     "answered": 22753,
+     "correct": 6233,
+     "positions": 25782
+    }
+   },
+   "positions": 25782,
+   "rows": {
+    "cold": 3011,
+    "cold_disagree": 0,
+    "cold_repeating": 153,
+    "hot": 2060,
+    "hot_repeating": 37,
+    "moved": 17
+   },
+   "stops": {
+    "contact": {
+     "cycle": 51,
+     "end": 340,
+     "limit": 265,
+     "refusal": 344
+    },
+    "contact_governor": {
+     "cycle": 43,
+     "end": 340,
+     "limit": 273,
+     "refusal": 344
+    },
+    "governor": {
+     "cycle": 61,
+     "end": 517,
+     "limit": 104,
+     "refusal": 318
+    },
+    "patch": {
+     "cycle": 72,
+     "end": 514,
+     "limit": 97,
+     "refusal": 317
+    },
+    "static": {
+     "cycle": 23,
+     "end": 516,
+     "limit": 142,
+     "refusal": 319
+    }
+   },
+   "undeclared_stops": 0
+  },
+  "sinter": {
+   "lexicon": 1393,
+   "lexicon_changed": {
+    "loaded": 50,
+    "sintered": 0
+   },
+   "lexicon_examples": {
+    "loaded": [
+     [
+      "abbe",
+      "able"
+     ],
+     [
+      "areal",
+      "real"
+     ],
+     [
+      "audio",
+      "audit"
+     ],
+     [
+      "bejan",
+      "began"
+     ],
+     [
+      "biot",
+      "bit"
+     ],
+     [
+      "bohm",
+      "ohm"
+     ],
+     [
+      "bone",
+      "one"
+     ],
+     [
+      "boron",
+      "born"
+     ],
+     [
+      "candle",
+      "handle"
+     ],
+     [
+      "centimetre",
+      "centimetres"
+     ],
+     [
+      "crest",
+      "rest"
+     ],
+     [
+      "dean",
+      "lean"
+     ],
+     [
+      "dose",
+      "does"
+     ],
+     [
+      "drug",
+      "drag"
+     ],
+     [
+      "grip",
+      "grid"
+     ],
+     [
+      "hardness",
+      "harness"
+     ],
+     [
+      "hill",
+      "will"
+     ],
+     [
+      "ionic",
+      "monic"
+     ],
+     [
+      "kilogram",
+      "kilograms"
+     ],
+     [
+      "kilojoule",
+      "kilojoules"
+     ]
+    ],
+    "sintered": []
+   },
+   "protected": {
+    "differ": 0,
+    "perturbed": 8,
+    "tokens": 294
+   },
+   "recovery": {
+    "loaded": {
+     "different": 10,
+     "different_examples": [
+      [
+       "aeral",
+       "aeval",
+       "areal"
+      ],
+      [
+       "burnt",
+       "burst",
+       "brunt"
+      ],
+      [
+       "colud",
+       "could",
+       "cloud"
+      ],
+      [
+       "cerst",
+       "cert",
+       "crest"
+      ],
+      [
+       "eorsion",
+       "torsion",
+       "erosion"
+      ],
+      [
+       "mroton",
+       "proton",
+       "morton"
+      ],
+      [
+       "parter",
+       "parser",
+       "prater"
+      ],
+      [
+       "trhust",
+       "trust",
+       "thrust"
+      ],
+      [
+       "tdial",
+       "trial",
+       "tidal"
+      ],
+      [
+       "tnone",
+       "none",
+       "tonne"
+      ]
+     ],
+     "restored": 0,
+     "unchanged": 869
+    },
+    "sintered": {
+     "different": 10,
+     "different_examples": [
+      [
+       "aeral",
+       "aeval",
+       "areal"
+      ],
+      [
+       "burnt",
+       "burst",
+       "brunt"
+      ],
+      [
+       "colud",
+       "could",
+       "cloud"
+      ],
+      [
+       "cerst",
+       "cert",
+       "crest"
+      ],
+      [
+       "eorsion",
+       "torsion",
+       "erosion"
+      ],
+      [
+       "mroton",
+       "proton",
+       "morton"
+      ],
+      [
+       "parter",
+       "parser",
+       "prater"
+      ],
+      [
+       "trhust",
+       "trust",
+       "thrust"
+      ],
+      [
+       "tdial",
+       "trial",
+       "tidal"
+      ],
+      [
+       "tnone",
+       "none",
+       "tonne"
+      ]
+     ],
+     "restored": 867,
+     "unchanged": 2
+    }
+   },
+   "recovery_set": 879,
+   "short_moved": 454,
+   "short_words": {
+    "loaded": {
+     "different": 5,
+     "different_examples": [
+      [
+       "the number of vectors of nrom 12 in the leech lattice",
+       "the number of vectors of from 12 in the leech lattice",
+       "the number of vectors of norm 12 in the leech lattice"
+      ],
+      [
+       "is pi lses than 355/113",
+       "is pi uses than 355/113",
+       "is pi less than 355/113"
+      ],
+      [
+       "is 2^pi lses than 9",
+       "is 2^pi uses than 9",
+       "is 2^pi less than 9"
+      ],
+      [
+       "measure drak in indoor_lighting",
+       "measure draw in indoor_lighting",
+       "measure dark in indoor_lighting"
+      ],
+      [
+       "is wram in tea as hot as cold in stellar_surface",
+       "is gram in tea as hot as cold in stellar_surface",
+       "is warm in tea as hot as cold in stellar_surface"
+      ]
+     ],
+     "restored": 438,
+     "unchanged": 11
+    },
+    "sintered": {
+     "different": 5,
+     "different_examples": [
+      [
+       "the number of vectors of nrom 12 in the leech lattice",
+       "the number of vectors of from 12 in the leech lattice",
+       "the number of vectors of norm 12 in the leech lattice"
+      ],
+      [
+       "is pi lses than 355/113",
+       "is pi uses than 355/113",
+       "is pi less than 355/113"
+      ],
+      [
+       "is 2^pi lses than 9",
+       "is 2^pi uses than 9",
+       "is 2^pi less than 9"
+      ],
+      [
+       "measure drak in indoor_lighting",
+       "measure draw in indoor_lighting",
+       "measure dark in indoor_lighting"
+      ],
+      [
+       "is wram in tea as hot as cold in stellar_surface",
+       "is gram in tea as hot as cold in stellar_surface",
+       "is warm in tea as hot as cold in stellar_surface"
+      ]
+     ],
+     "restored": 438,
+     "unchanged": 11
+    }
+   },
+   "typo": {
+    "loaded": {
+     "different": 0,
+     "different_examples": [],
+     "restored": 215,
+     "unchanged": 4
+    },
+    "sintered": {
+     "different": 0,
+     "different_examples": [],
+     "restored": 215,
+     "unchanged": 4
+    }
+   },
+   "typo_questions": 219
+  }
+ },
+ "source_digest": "cf3a850dc8f78ee0e78b5c1f21d41ef66fd60633bb5c8339e80ef337b34e2a9d"
+}
