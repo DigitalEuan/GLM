@@ -62,7 +62,13 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   continuation on 147 in-vocabulary askable refusals answers 137 right, 0 wrong, 10 still refused, 156
   asks; coverage 1,183 to 1,320 right of 1,350 (0 wrong, refused 167 to 30); the shipped ask alone 137
   right, 151 asks; frame probe 0 asks; nothing shipped; stored ARC 10 right, 0 wrong, 40 refused; binary
-  200 of 200; report 11 of 12 marks (only L missed); 6 of 6 study marks met.'
+  200 of 200; report 11 of 12 marks (only L missed); 6 of 6 study marks met. Phase 502 development measurement
+  (seen tasks): the 10 `count_bar` in-vocabulary refusals diagnosed (8 of the 9 `unsolved` end on a first
+  probe holding colour 1 not in the query with 0 survivors predicting the reply; `2/5` second probe colour
+  1 leaves 0 survivors; `2/29` 27 survivors `no_input`) and a declared count-probe ordering (measured,
+  not shipped) answers all 10 right in 10 asks and all 147 askable right in 149 asks; coverage 1,183 to
+  1,330 right of 1,350 (0 wrong, refused 167 to 20); nothing shipped; stored ARC 10 right, 0 wrong, 40
+  refused; binary 200 of 200; report 11 of 12 marks (only L missed); 6 of 6 study marks met.'
 directives:
 - D13
 evidence: []

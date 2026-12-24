@@ -3078,6 +3078,533 @@
   "same_router": 200,
   "same_tool": 200
  },
+ "count_bar_ask": {
+  "askable": 147,
+  "baseline": {
+   "ambiguous": 123,
+   "answered": 1183,
+   "unread": 24,
+   "unsolved": 5,
+   "untested": 15
+  },
+  "coverage": {
+   "after": {
+    "refused": 20,
+    "right": 1330,
+    "wrong": 0
+   },
+   "before": {
+    "refused": 167,
+    "right": 1183,
+    "wrong": 0
+   },
+   "of": 1350
+  },
+  "max_asks": 3,
+  "new": {
+   "ask_histogram": {
+    "1": 145,
+    "2": 2
+   },
+   "asks": 149,
+   "by_demos": {
+    "2": {
+     "asks": 96,
+     "queries": 94,
+     "refused": 0,
+     "right": 94,
+     "wrong": 0
+    },
+    "3": {
+     "asks": 34,
+     "queries": 34,
+     "refused": 0,
+     "right": 34,
+     "wrong": 0
+    },
+    "4": {
+     "asks": 19,
+     "queries": 19,
+     "refused": 0,
+     "right": 19,
+     "wrong": 0
+    }
+   },
+   "refused": 0,
+   "right": 147,
+   "two_ask": [
+    {
+     "asks": 2,
+     "demos": 2,
+     "family": "count_bar",
+     "grade": "right",
+     "query": 8,
+     "seed": 2008
+    },
+    {
+     "asks": 2,
+     "demos": 2,
+     "family": "count_bar",
+     "grade": "right",
+     "query": 27,
+     "seed": 2027
+    }
+   ],
+   "wrong": 0
+  },
+  "old": {
+   "ask_histogram": {
+    "1": 143,
+    "2": 4
+   },
+   "asks": 151,
+   "refused": 10,
+   "right": 137,
+   "wrong": 0
+  },
+  "queries": 1350,
+  "refused": {
+   "asks": 10,
+   "list": [
+    {
+     "demos": 2,
+     "family": "count_bar",
+     "first_after": "unsolved",
+     "first_after_survivors": 0,
+     "first_input": "10000/00303/00000/00000/00000/00000",
+     "first_pool": "candidate",
+     "first_predicting": 0,
+     "first_probe_colours": [
+      1,
+      3
+     ],
+     "first_reply": "333",
+     "new_asks": [
+      {
+       "after": 56,
+       "before": 99,
+       "input": "303/000/000",
+       "reply": "33",
+       "status": "answered"
+      }
+     ],
+     "new_grade": "right",
+     "new_status": "answered",
+     "new_survivors": 56,
+     "old_asks": [
+      {
+       "after": 0,
+       "before": 99,
+       "input": "10000/00303/00000/00000/00000/00000",
+       "reply": "333",
+       "status": "unsolved"
+      }
+     ],
+     "old_no_input": false,
+     "old_status": "unsolved",
+     "old_survivors": 0,
+     "query": 1,
+     "query_colours": [
+      3
+     ],
+     "seed": 2001
+    },
+    {
+     "demos": 2,
+     "family": "count_bar",
+     "first_after": "ambiguous",
+     "first_after_survivors": 26,
+     "first_input": "00000/00000/55000/00000/00000",
+     "first_pool": "candidate",
+     "first_predicting": 26,
+     "first_probe_colours": [
+      5
+     ],
+     "first_reply": "5",
+     "new_asks": [
+      {
+       "after": 25,
+       "before": 53,
+       "input": "55000/00000/00000/00000/00000",
+       "reply": "5",
+       "status": "answered"
+      }
+     ],
+     "new_grade": "right",
+     "new_status": "answered",
+     "new_survivors": 25,
+     "old_asks": [
+      {
+       "after": 26,
+       "before": 53,
+       "input": "00000/00000/55000/00000/00000",
+       "reply": "5",
+       "status": "ambiguous"
+      },
+      {
+       "after": 0,
+       "before": 26,
+       "input": "10000/00000/00000/00000/00000",
+       "reply": "5",
+       "status": "unsolved"
+      }
+     ],
+     "old_no_input": false,
+     "old_status": "unsolved",
+     "old_survivors": 0,
+     "query": 5,
+     "query_colours": [
+      5
+     ],
+     "seed": 2005
+    },
+    {
+     "demos": 2,
+     "family": "count_bar",
+     "first_after": "unsolved",
+     "first_after_survivors": 0,
+     "first_input": "10000/00000/00000/00000",
+     "first_pool": "candidate",
+     "first_predicting": 0,
+     "first_probe_colours": [
+      1
+     ],
+     "first_reply": "6",
+     "new_asks": [
+      {
+       "after": 52,
+       "before": 99,
+       "input": "606/000/006",
+       "reply": "666",
+       "status": "answered"
+      }
+     ],
+     "new_grade": "right",
+     "new_status": "answered",
+     "new_survivors": 52,
+     "old_asks": [
+      {
+       "after": 0,
+       "before": 99,
+       "input": "10000/00000/00000/00000",
+       "reply": "6",
+       "status": "unsolved"
+      }
+     ],
+     "old_no_input": false,
+     "old_status": "unsolved",
+     "old_survivors": 0,
+     "query": 13,
+     "query_colours": [
+      6
+     ],
+     "seed": 2013
+    },
+    {
+     "demos": 2,
+     "family": "count_bar",
+     "first_after": "unsolved",
+     "first_after_survivors": 0,
+     "first_input": "1000/0000/0000/0000",
+     "first_pool": "candidate",
+     "first_predicting": 0,
+     "first_probe_colours": [
+      1
+     ],
+     "first_reply": "3",
+     "new_asks": [
+      {
+       "after": 29,
+       "before": 58,
+       "input": "3300/0000/0000/0000",
+       "reply": "3",
+       "status": "answered"
+      }
+     ],
+     "new_grade": "right",
+     "new_status": "answered",
+     "new_survivors": 29,
+     "old_asks": [
+      {
+       "after": 0,
+       "before": 58,
+       "input": "1000/0000/0000/0000",
+       "reply": "3",
+       "status": "unsolved"
+      }
+     ],
+     "old_no_input": false,
+     "old_status": "unsolved",
+     "old_survivors": 0,
+     "query": 19,
+     "query_colours": [
+      3
+     ],
+     "seed": 2019
+    },
+    {
+     "demos": 2,
+     "family": "count_bar",
+     "first_after": "unsolved",
+     "first_after_survivors": 0,
+     "first_input": "100000/000000/000000/000000/000000/000900",
+     "first_pool": "candidate",
+     "first_predicting": 0,
+     "first_probe_colours": [
+      1,
+      9
+     ],
+     "first_reply": "99",
+     "new_asks": [
+      {
+       "after": 27,
+       "before": 30,
+       "input": "909/000/000",
+       "reply": "99",
+       "status": "answered"
+      }
+     ],
+     "new_grade": "right",
+     "new_status": "answered",
+     "new_survivors": 27,
+     "old_asks": [
+      {
+       "after": 0,
+       "before": 30,
+       "input": "100000/000000/000000/000000/000000/000900",
+       "reply": "99",
+       "status": "unsolved"
+      }
+     ],
+     "old_no_input": false,
+     "old_status": "unsolved",
+     "old_survivors": 0,
+     "query": 23,
+     "query_colours": [
+      9
+     ],
+     "seed": 2023
+    },
+    {
+     "demos": 2,
+     "family": "count_bar",
+     "first_after": "unsolved",
+     "first_after_survivors": 0,
+     "first_input": "1000/0000/0000/0000/0000",
+     "first_pool": "candidate",
+     "first_predicting": 0,
+     "first_probe_colours": [
+      1
+     ],
+     "first_reply": "2",
+     "new_asks": [
+      {
+       "after": 52,
+       "before": 96,
+       "input": "202/000/002",
+       "reply": "222",
+       "status": "answered"
+      }
+     ],
+     "new_grade": "right",
+     "new_status": "answered",
+     "new_survivors": 52,
+     "old_asks": [
+      {
+       "after": 0,
+       "before": 96,
+       "input": "1000/0000/0000/0000/0000",
+       "reply": "2",
+       "status": "unsolved"
+      }
+     ],
+     "old_no_input": false,
+     "old_status": "unsolved",
+     "old_survivors": 0,
+     "query": 26,
+     "query_colours": [
+      2
+     ],
+     "seed": 2026
+    },
+    {
+     "demos": 2,
+     "family": "count_bar",
+     "first_after": "ambiguous",
+     "first_after_survivors": 27,
+     "first_input": "880000/000000/000000/000000/000000",
+     "first_pool": "fallback",
+     "first_predicting": 27,
+     "first_probe_colours": [
+      8
+     ],
+     "first_reply": "8",
+     "new_asks": [
+      {
+       "after": 52,
+       "before": 54,
+       "input": "808/000/008",
+       "reply": "888",
+       "status": "answered"
+      }
+     ],
+     "new_grade": "right",
+     "new_status": "answered",
+     "new_survivors": 52,
+     "old_asks": [
+      {
+       "after": 27,
+       "before": 54,
+       "input": "880000/000000/000000/000000/000000",
+       "reply": "8",
+       "status": "ambiguous"
+      }
+     ],
+     "old_no_input": true,
+     "old_status": "ambiguous",
+     "old_survivors": 27,
+     "query": 29,
+     "query_colours": [
+      8
+     ],
+     "seed": 2029
+    },
+    {
+     "demos": 3,
+     "family": "count_bar",
+     "first_after": "unsolved",
+     "first_after_survivors": 0,
+     "first_input": "1000/0000/0000/0000",
+     "first_pool": "candidate",
+     "first_predicting": 0,
+     "first_probe_colours": [
+      1
+     ],
+     "first_reply": "2",
+     "new_asks": [
+      {
+       "after": 25,
+       "before": 26,
+       "input": "220/000/002",
+       "reply": "22",
+       "status": "answered"
+      }
+     ],
+     "new_grade": "right",
+     "new_status": "answered",
+     "new_survivors": 25,
+     "old_asks": [
+      {
+       "after": 0,
+       "before": 26,
+       "input": "1000/0000/0000/0000",
+       "reply": "2",
+       "status": "unsolved"
+      }
+     ],
+     "old_no_input": false,
+     "old_status": "unsolved",
+     "old_survivors": 0,
+     "query": 19,
+     "query_colours": [
+      2
+     ],
+     "seed": 3019
+    },
+    {
+     "demos": 4,
+     "family": "count_bar",
+     "first_after": "unsolved",
+     "first_after_survivors": 0,
+     "first_input": "10000/00000/00000/00000/00000/30003",
+     "first_pool": "candidate",
+     "first_predicting": 0,
+     "first_probe_colours": [
+      1,
+      3
+     ],
+     "first_reply": "333",
+     "new_asks": [
+      {
+       "after": 56,
+       "before": 95,
+       "input": "303/000/000",
+       "reply": "33",
+       "status": "answered"
+      }
+     ],
+     "new_grade": "right",
+     "new_status": "answered",
+     "new_survivors": 56,
+     "old_asks": [
+      {
+       "after": 0,
+       "before": 95,
+       "input": "10000/00000/00000/00000/00000/30003",
+       "reply": "333",
+       "status": "unsolved"
+      }
+     ],
+     "old_no_input": false,
+     "old_status": "unsolved",
+     "old_survivors": 0,
+     "query": 20,
+     "query_colours": [
+      3
+     ],
+     "seed": 4020
+    },
+    {
+     "demos": 4,
+     "family": "count_bar",
+     "first_after": "unsolved",
+     "first_after_survivors": 0,
+     "first_input": "10030/00000/00000/00030/00000/00000",
+     "first_pool": "candidate",
+     "first_predicting": 0,
+     "first_probe_colours": [
+      1,
+      3
+     ],
+     "first_reply": "333",
+     "new_asks": [
+      {
+       "after": 52,
+       "before": 54,
+       "input": "303/000/003",
+       "reply": "333",
+       "status": "answered"
+      }
+     ],
+     "new_grade": "right",
+     "new_status": "answered",
+     "new_survivors": 52,
+     "old_asks": [
+      {
+       "after": 0,
+       "before": 54,
+       "input": "10030/00000/00000/00030/00000/00000",
+       "reply": "333",
+       "status": "unsolved"
+      }
+     ],
+     "old_no_input": false,
+     "old_status": "unsolved",
+     "old_survivors": 0,
+     "query": 28,
+     "query_colours": [
+      3
+     ],
+     "seed": 4028
+    }
+   ],
+   "queries": 10,
+   "refused": 0,
+   "right": 10,
+   "wrong": 0
+  },
+  "shipped": false
+ },
  "demos": [
   2,
   3,
@@ -4830,7 +5357,7 @@
   "recolour_by_exact_size"
  ],
  "queries": 30,
- "source_digest": "3a0217711da9ce25ac896f6a572dea038c6b5ee436a519c6527bc37f05875751",
+ "source_digest": "c50ad8373afdc8f0ab0f5cd95e9647844c8332aa26d09756694e65ddb8de03ff",
  "synthetic": {
   "by_demos": {
    "2": {

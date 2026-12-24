@@ -123,7 +123,7 @@ __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
            "task", "task_with_rule", "synthetic", "arc",
            "local_rule_candidate", "local_rule_ask", "local_rule_ask_needs",
            "local_rule_small", "frame_ask", "invariant_refute",
-           "ask_coverage", "binary",
+           "ask_coverage", "count_bar_ask", "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -1475,6 +1475,156 @@ def ask_coverage() -> Dict[str, object]:
     }
 
 
+def count_bar_ask() -> Dict[str, object]:
+    """Measure Phase 502 (``COLOUR_INDUCTION_STUDY.md`` §25): diagnose why
+    the 10 ``count_bar`` in-vocabulary refusals of :func:`ask_coverage` stay
+    ``unsolved`` or ``ambiguous`` under the shipped ask, and measure the
+    declared count-probe ordering (``ci.count_ask_loop``) on them and on all
+    147 askable in-vocabulary queries.  No shipped ask, pool, family or
+    solver rule changes."""
+    max_asks = 3
+    baseline: Dict[str, int] = {}
+    base_right = base_wrong = 0
+    askable: List[Tuple] = []
+    for fam_name in IN_VOCAB:
+        for d in DEMOS:
+            for qn in range(QUERIES):
+                seed = qn + 1000 * d
+                pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+                vb = ci.verdict(ci.read_task(pairs, qx))
+                st_name = str(vb["status"])
+                baseline[st_name] = baseline.get(st_name, 0) + 1
+                if st_name == "answered":
+                    if vb.get("answer") == qy:
+                        base_right += 1
+                    else:
+                        base_wrong += 1
+                    continue
+                if st_name not in ("ambiguous", "unread"):
+                    continue
+                askable.append((fam_name, d, qn, seed, pairs, qx, qy, rule))
+
+    def _colours(g: Grid, bg: int) -> List[int]:
+        return sorted({v for row in g for v in row if v != bg})
+
+    old_right = old_wrong = old_refused = old_asks = 0
+    new_right = new_wrong = new_refused = new_asks = 0
+    old_hist: Dict[str, int] = {}
+    new_hist: Dict[str, int] = {}
+    by_demos: Dict[str, Dict[str, int]] = {
+        str(d): {"queries": 0, "right": 0, "wrong": 0, "refused": 0,
+                 "asks": 0} for d in sorted(DEMOS)}
+    two_ask: List[Dict[str, object]] = []
+    refused_rows: List[Dict[str, object]] = []
+    for (fam_name, d, qn, seed, pairs, qx, qy, rule) in askable:
+        old = ci.ask_loop(pairs, qx, rule, max_asks=max_asks)
+        old_k = len(old["asks"])
+        old_asks += old_k
+        old_hist[str(old_k)] = old_hist.get(str(old_k), 0) + 1
+        og = _vgrade(old, qy)
+        if og == "right":
+            old_right += 1
+        elif og == "wrong":
+            old_wrong += 1
+        else:
+            old_refused += 1
+        new = ci.count_ask_loop(pairs, qx, rule, max_asks=max_asks)
+        new_k = len(new["asks"])
+        new_asks += new_k
+        new_hist[str(new_k)] = new_hist.get(str(new_k), 0) + 1
+        ng = _vgrade(new, qy)
+        if ng == "right":
+            new_right += 1
+        elif ng == "wrong":
+            new_wrong += 1
+        else:
+            new_refused += 1
+        row = by_demos[str(d)]
+        row["queries"] += 1
+        row["asks"] += new_k
+        row[ng] += 1
+        if new_k > 1:
+            two_ask.append({"family": fam_name, "demos": d, "query": qn,
+                            "seed": seed, "asks": new_k, "grade": ng})
+        if og != "refused":
+            continue
+        r0 = ci.read_task(pairs, qx)
+        bg = int(r0["background"])
+        c0 = ci.ask_choice(pairs, qx, r0)
+        first_x = c0["input"]
+        y0 = rule(first_x)
+        info = ci._outcome_info(r0, pairs, bg)
+        n_pred = sum(1 for s in r0["survivors"]
+                     if info(s, first_x)[0] == y0)
+        first_pool = (
+            "count" if first_x in ci.count_probe_pool(pairs, qx, bg) else
+            "candidate" if first_x in ci.candidate_pool(pairs, qx, bg)
+            else "fallback")
+        if y0 is None:
+            out = ci._outcome_fn(r0, pairs, bg)
+            r_after = dict(r0, survivors=[
+                s for s in r0["survivors"] if out(s, first_x) is None])
+        else:
+            r_after = ci.read_task(pairs + [(first_x, y0)], qx)
+        v_after = ci.verdict(r_after)
+        refused_rows.append({
+            "family": fam_name, "demos": d, "query": qn, "seed": seed,
+            "old_status": old["status"],
+            "old_asks": [{k: a[k] for k in ("input", "reply", "before",
+                                             "after", "status")}
+                         for a in old["asks"]],
+            "old_survivors": len(old["survivors"]),
+            "old_no_input": old["no_input"],
+            "first_pool": first_pool,
+            "first_input": ci.grid_text(first_x),
+            "first_reply": None if y0 is None else ci.grid_text(y0),
+            "first_probe_colours": _colours(first_x, bg),
+            "query_colours": _colours(qx, bg),
+            "first_predicting": n_pred,
+            "first_after": v_after["status"],
+            "first_after_survivors": len(r_after["survivors"]),
+            "new_status": new["status"], "new_grade": ng,
+            "new_asks": [{k: a[k] for k in ("input", "reply", "before",
+                                             "after", "status")}
+                         for a in new["asks"]],
+            "new_survivors": len(new["survivors"]),
+        })
+    total = sum(baseline.values())
+    after_right = base_right + new_right
+    after_wrong = base_wrong + new_wrong
+    after_refused = total - after_right - after_wrong
+    return {
+        "shipped": False, "max_asks": max_asks,
+        "queries": total, "baseline": baseline, "askable": len(askable),
+        "refused": {
+            "queries": len(refused_rows),
+            "right": sum(1 for r in refused_rows
+                         if r["new_grade"] == "right"),
+            "wrong": sum(1 for r in refused_rows
+                         if r["new_grade"] == "wrong"),
+            "refused": sum(1 for r in refused_rows
+                           if r["new_grade"] == "refused"),
+            "asks": sum(len(r["new_asks"])     # type: ignore[arg-type]
+                        for r in refused_rows),
+            "list": refused_rows,
+        },
+        "old": {"right": old_right, "wrong": old_wrong,
+                "refused": old_refused, "asks": old_asks,
+                "ask_histogram": old_hist},
+        "new": {"right": new_right, "wrong": new_wrong,
+                "refused": new_refused, "asks": new_asks,
+                "by_demos": by_demos, "ask_histogram": new_hist,
+                "two_ask": two_ask},
+        "coverage": {
+            "of": total,
+            "before": {"right": base_right, "wrong": base_wrong,
+                       "refused": total - base_right - base_wrong},
+            "after": {"right": after_right, "wrong": after_wrong,
+                      "refused": after_refused},
+        },
+    }
+
+
 # ── binary tasks unchanged ─────────────────────────────────────────────────
 
 def _binary_arg(name: str, q: int) -> str:
@@ -1545,6 +1695,7 @@ def compute() -> Dict[str, object]:
               "frame_ask": frame_ask(),
               "invariant_refute": invariant_refute(),
               "ask_coverage": ask_coverage(),
+              "count_bar_ask": count_bar_ask(),
               "lean": _lean(), "tool": _tool(), "queries": QUERIES,
               "demos": list(DEMOS), "in_vocab": list(IN_VOCAB),
               "out_vocab": list(OUT_VOCAB)}

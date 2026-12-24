@@ -222,6 +222,7 @@ __all__ = [
     "read_invariants", "invariant_breaks", "refute_by_invariant",
     "read_task", "verdict",
     "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
+    "count_probe_pool", "count_ask_choice", "count_ask_loop",
     "local_rule_pool", "local_rule_ask_choice", "local_rule_ask_loop",
     "frame_probe_pool", "frame_ask_choice", "frame_ask_loop",
     "induce_colour_text", "induce_tool_text", "arc_names",
@@ -1836,6 +1837,140 @@ def ask_loop(pairs: Pairs, query: Grid,
     no_input = False
     while r["status"] in ("ambiguous", "unread") and len(asks) < max_asks:
         choice = ask_choice(demos, query, reading, fallback=fallback)
+        if choice is None:
+            no_input = True
+            break
+        x: Grid = choice["input"]                 # type: ignore[assignment]
+        bg = int(reading["background"])           # type: ignore[arg-type]
+        before_surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
+        info = _outcome_info(reading, demos, bg)
+        triggered: Dict[str, List[str]] = {}
+        for s in before_surv:
+            if not s.unread:
+                continue
+            _reply, missing = info(s, x)
+            hit = sorted(set(missing) & set(s.unread))
+            if hit:
+                triggered[s.name] = hit
+        y = oracle(x)
+        before = len(before_surv)
+        if y is None:
+            out = _outcome_fn(reading, demos, bg)
+            keep = [s for s in before_surv if out(s, x) is None]
+            reading = dict(reading, survivors=keep)
+            r = verdict(reading)
+        else:
+            demos = demos + [(x, y)]
+            reading = read_task(demos, query)
+            r = verdict(reading)
+        after_unread = {s.name for s in reading["survivors"]   # type: ignore[union-attr]
+                        if s.unread}
+        resolved = (sorted(name for name in triggered
+                           if name not in after_unread)
+                    if y is not None else [])
+        asks.append({
+            "input": grid_text(x),
+            "reply": None if y is None else grid_text(y),
+            "separates": choice["separates"],
+            "splits": choice["splits"],
+            "reads": choice["reads"],
+            "hits": choice["hits"],
+            "triggered": triggered,
+            "resolved": resolved,
+            "before": before,
+            "after": len(reading["survivors"]),   # type: ignore[arg-type]
+            "status": r["status"],
+        })
+    return {"status": r["status"], "answer": r.get("answer"),
+            "asks": asks, "no_input": no_input,
+            "survivors": [s.name for s in reading["survivors"]],
+            "demonstrations": len(demos)}
+
+
+def count_probe_pool(pairs: Pairs, query: Grid,
+                     bg: Optional[int] = None) -> List[Grid]:
+    """The declared single-colour count probes (Phase 502,
+    ``COLOUR_INDUCTION_STUDY.md`` §25).
+
+    Let ``c`` be the first non-background colour of the query in reading
+    order; an all-background query gives an empty pool.  The grids are 3x3
+    of the background with cells of colour ``c`` at three fixed position
+    sets, in this order: ``(0,0), (0,1), (2,2)`` (2 objects, 3 cells),
+    ``(0,0), (0,2), (2,2)`` (3 objects, 3 cells) and ``(0,0), (0,2)`` (2
+    objects, 2 cells).  The query, a demonstration input and a repeat grid
+    are skipped."""
+    bg = background(pairs, query) if bg is None else bg
+    c = None
+    for row in query:
+        for v in row:
+            if v != bg:
+                c = v
+                break
+        if c is not None:
+            break
+    if c is None:
+        return []
+    shapes = (
+        ((0, 0), (0, 1), (2, 2)),
+        ((0, 0), (0, 2), (2, 2)),
+        ((0, 0), (0, 2)),
+    )
+    seen = {query} | {x for x, _ in pairs}
+    out: List[Grid] = []
+    for pos in shapes:
+        g = [[bg] * 3 for _ in range(3)]
+        for r, cc in pos:
+            g[r][cc] = c
+        grid = tuple(tuple(row) for row in g)
+        if grid not in seen and grid not in out:
+            out.append(grid)
+    return out
+
+
+def count_ask_choice(pairs: Pairs, query: Grid,
+                     reading: Optional[Dict[str, object]] = None,
+                     bg: Optional[int] = None
+                     ) -> Optional[Dict[str, object]]:
+    """The Phase 502 declared choice: the Phase 483 :func:`_pick_choice`
+    over the declared candidate list with the count probes ahead of the
+    existing pools -- ``count_probe_pool + candidate_pool + fallback_pool``
+    -- returning the :func:`ask_choice` shape or ``None``."""
+    if reading is None:
+        reading = read_task(pairs, query)
+    surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
+    if not surv:
+        return None
+    bg = int(reading["background"]) if bg is None else bg  # type: ignore[arg-type]
+    info = _outcome_info(reading, pairs, bg)
+    on_query = [info(s, query)[0] for s in surv]
+    best = _pick_choice(
+        surv, info, on_query,
+        count_probe_pool(pairs, query, bg)
+        + candidate_pool(pairs, query, bg)
+        + fallback_pool(pairs, query, bg))
+    if best is None:
+        return None
+    _key, x, chosen = best
+    return dict(chosen, input=x, survivors=len(surv))
+
+
+def count_ask_loop(pairs: Pairs, query: Grid,
+                   oracle: Callable[[Grid], Optional[Grid]],
+                   max_asks: int = 3) -> Dict[str, object]:
+    """Solve, and while the verdict is ``ambiguous`` or ``unread`` ask the
+    oracle for the grid of :func:`count_ask_choice`, up to ``max_asks``
+    times (Phase 502, ``COLOUR_INDUCTION_STUDY.md`` §25).  The rules are
+    :func:`ask_loop`'s: a grid reply is added as a new demonstration and the
+    task is read afresh; a no-output reply keeps only the survivors that also
+    give no output on the asked grid and adds no demonstration; ``no_input``
+    is set when no choice is left.  The shipped ask functions are unchanged."""
+    demos = list(pairs)
+    reading = read_task(demos, query)
+    r = verdict(reading)
+    asks: List[Dict[str, object]] = []
+    no_input = False
+    while r["status"] in ("ambiguous", "unread") and len(asks) < max_asks:
+        choice = count_ask_choice(demos, query, reading)
         if choice is None:
             no_input = True
             break

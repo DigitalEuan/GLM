@@ -1321,3 +1321,135 @@ def test_ask_coverage_measures_the_declared_asking_continuation():
     assert report["invariant_refute"]["decision"] == "not_shipped"
     assert report["met"] == 11 and report["taken"] == 12
     assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
+
+
+def test_count_probe_ordering_diagnoses_and_settles_the_ten_count_bar_refusals():
+    for name in ("count_probe_pool", "count_ask_choice", "count_ask_loop"):
+        assert name in ci.__all__
+    assert "count_bar_ask" in cis.__all__
+    assert ci.CANDIDATE_FITTED not in ci.FITTED
+    assert ci.CANDIDATE_SMALL not in ci.FITTED
+    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.chain_steps()) == 11
+
+    pairs, (qx, qy), rule = cis.task_with_rule("count_bar", 2001, 2)
+    bg = ci.background(pairs, qx)
+    pool = ci.count_probe_pool(pairs, qx, bg)
+    assert [ci.grid_text(g) for g in pool] == [
+        "330/000/003", "303/000/003", "303/000/000"]
+    assert ci.count_probe_pool([], ((0, 0), (0, 0)), 0) == []
+    assert [ci.grid_text(g) for g in
+            ci.count_probe_pool([], ci.parse_grid("330/000/003"), 0)] == [
+        "303/000/003", "303/000/000"]
+
+    r0 = ci.read_task(pairs, qx)
+    choice = ci.count_ask_choice(pairs, qx, r0)
+    assert choice is not None
+    assert ci.grid_text(choice["input"]) == "303/000/000"
+    assert choice["survivors"] == 99 and choice["separates"] is True
+    assert choice["splits"] == 8 and choice["worst_answers"] == 1
+    assert choice["worst_survivors"] == 56 and choice["decides"] is True
+    assert ci.count_ask_choice(
+        pairs, qx, {"survivors": [], "background": 0}) is None
+
+    loop = ci.count_ask_loop(pairs, qx, rule, max_asks=3)
+    assert loop["status"] == "answered" and loop["answer"] == qy
+    assert len(loop["asks"]) == 1 and loop["no_input"] is False
+    assert loop["asks"][0]["input"] == "303/000/000"
+    assert loop["asks"][0]["reply"] == "33"
+    assert loop["asks"][0]["after"] == 56
+    assert len(loop["survivors"]) == 56 and loop["demonstrations"] == 3
+    loop0 = ci.count_ask_loop(pairs, qx, rule, max_asks=0)
+    assert loop0["status"] == "ambiguous" and loop0["asks"] == []
+    assert len(loop0["survivors"]) == 99
+    loopn = ci.count_ask_loop(pairs, qx, lambda g: None, max_asks=3)
+    assert loopn["status"] == "unsolved" and len(loopn["asks"]) == 1
+    assert loopn["demonstrations"] == 2 and loopn["survivors"] == []
+    old = ci.ask_loop(pairs, qx, rule, max_asks=3)
+    assert old["status"] == "unsolved" and len(old["asks"]) == 1
+
+    report = cis.current()
+    assert report is not None
+    b = report["count_bar_ask"]
+    assert b["shipped"] is False and b["max_asks"] == 3
+    assert b["queries"] == 1350 and b["askable"] == 147
+    assert b["baseline"] == {"answered": 1183, "unread": 24,
+                             "ambiguous": 123, "untested": 15,
+                             "unsolved": 5}
+    assert b["old"] == {"right": 137, "wrong": 0, "refused": 10,
+                        "asks": 151, "ask_histogram": {"1": 143, "2": 4}}
+    assert b["new"]["right"] == 147 and b["new"]["wrong"] == 0
+    assert b["new"]["refused"] == 0 and b["new"]["asks"] == 149
+    assert b["new"]["ask_histogram"] == {"1": 145, "2": 2}
+    assert b["new"]["by_demos"]["2"] == {
+        "queries": 94, "right": 94, "wrong": 0, "refused": 0, "asks": 96}
+    assert b["new"]["by_demos"]["3"] == {
+        "queries": 34, "right": 34, "wrong": 0, "refused": 0, "asks": 34}
+    assert b["new"]["by_demos"]["4"] == {
+        "queries": 19, "right": 19, "wrong": 0, "refused": 0, "asks": 19}
+    assert [(r["family"], r["demos"], r["query"], r["asks"], r["grade"])
+            for r in b["new"]["two_ask"]] == [
+        ("count_bar", 2, 8, 2, "right"), ("count_bar", 2, 27, 2, "right")]
+    assert b["coverage"] == {
+        "of": 1350,
+        "before": {"right": 1183, "wrong": 0, "refused": 167},
+        "after": {"right": 1330, "wrong": 0, "refused": 20}}
+    ref = b["refused"]
+    assert ref["queries"] == 10 and ref["right"] == 10
+    assert ref["wrong"] == 0 and ref["refused"] == 0 and ref["asks"] == 10
+    rows = {(r["demos"], r["query"]): r for r in ref["list"]}
+    assert set(rows) == {(2, 1), (2, 5), (2, 13), (2, 19), (2, 23),
+                         (2, 26), (2, 29), (3, 19), (4, 20), (4, 28)}
+    assert all(r["new_status"] == "answered" and r["new_grade"] == "right"
+               for r in rows.values())
+    assert sum(1 for r in rows.values()
+               if r["old_status"] == "unsolved") == 9
+    assert sum(1 for r in rows.values()
+               if r["first_predicting"] == 0) == 8
+    assert all(1 in r["first_probe_colours"] for r in rows.values()
+               if r["first_predicting"] == 0)
+
+    r21 = rows[(2, 1)]
+    assert r21["first_pool"] == "candidate"
+    assert r21["first_input"] == "10000/00303/00000/00000/00000/00000"
+    assert r21["first_reply"] == "333"
+    assert r21["first_probe_colours"] == [1, 3]
+    assert r21["query_colours"] == [3]
+    assert r21["first_after"] == "unsolved"
+    assert r21["first_after_survivors"] == 0
+    assert r21["old_survivors"] == 0 and r21["old_no_input"] is False
+    assert r21["new_asks"][0]["input"] == "303/000/000"
+    assert r21["new_asks"][0]["reply"] == "33"
+    assert r21["new_survivors"] == 56
+
+    r25 = rows[(2, 5)]
+    assert len(r25["old_asks"]) == 2 and r25["old_status"] == "unsolved"
+    assert r25["first_probe_colours"] == [5]
+    assert r25["first_predicting"] == 26
+    assert r25["first_after"] == "ambiguous"
+    assert r25["first_after_survivors"] == 26
+    assert r25["old_asks"][1]["input"] == "10000/00000/00000/00000/00000"
+    assert r25["old_asks"][1]["reply"] == "5"
+    assert r25["old_asks"][1]["after"] == 0
+    assert r25["new_asks"][0]["input"] == "55000/00000/00000/00000/00000"
+    assert r25["new_asks"][0]["reply"] == "5"
+    assert r25["new_survivors"] == 25
+
+    r229 = rows[(2, 29)]
+    assert r229["old_status"] == "ambiguous"
+    assert r229["old_survivors"] == 27 and r229["old_no_input"] is True
+    assert r229["first_pool"] == "fallback"
+    assert r229["first_input"] == "880000/000000/000000/000000/000000"
+    assert r229["first_reply"] == "8" and r229["first_predicting"] == 27
+    assert r229["first_after"] == "ambiguous"
+    assert r229["first_after_survivors"] == 27
+    assert r229["new_asks"][0]["input"] == "808/000/008"
+    assert r229["new_asks"][0]["reply"] == "888"
+    assert r229["new_survivors"] == 52
+
+    assert report["synthetic"]["totals"]["shipped"]["in"] == {
+        "queries": 1350, "right": 1183, "wrong": 0, "refused": 167}
+    assert report["ask_coverage"]["right"] == 137
+    assert report["frame_ask"]["asks"] == 29
+    assert report["met"] == 11 and report["taken"] == 12
+    assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
