@@ -15,7 +15,7 @@
      "attr:field_order"
     ],
     "id": "B1",
-    "script": true
+    "script": false
    },
    {
     "as_declared": true,
@@ -28,7 +28,7 @@
      "mathematics:golay_codeword_0"
     ],
     "id": "B2",
-    "script": true
+    "script": false
    },
    {
     "as_declared": true,
@@ -41,7 +41,7 @@
      "mathematics:hexacode_word_0"
     ],
     "id": "B3",
-    "script": true
+    "script": false
    },
    {
     "as_declared": true,
@@ -67,7 +67,7 @@
      "word:absorbed"
     ],
     "id": "B5",
-    "script": true
+    "script": false
    },
    {
     "as_declared": true,
@@ -80,7 +80,7 @@
      "physics:albedo"
     ],
     "id": "B6",
-    "script": true
+    "script": false
    },
    {
     "as_declared": true,
@@ -130,10 +130,10 @@
      "no question"
     ],
     "id": "B10",
-    "script": true
+    "script": false
    }
   ],
-  "scripts": 6
+  "scripts": 0
  },
  "census": {
   "by_size": {
@@ -166,7 +166,7 @@
   ],
   "tampered": 156,
   "turns": 150,
-  "verified": 150,
+  "verified": 0,
   "wrong": 0
  },
  "dialogues": {
@@ -195,7 +195,7 @@
   "reason": "ties_ladder_baseline.json: baseline lost in the October 2026 reorganisation; a new baseline needs a frozen-path comparison before the answering path moves again",
   "same_status": 0,
   "same_text": 0,
-  "source_digest": "c50fd2d33baef7aa8ea9b2e4ef2fdfc52d2a276c23ce1b5301442e3b9e7ccad1",
+  "source_digest": "efe879f97fd7333827b7f161037f6c69c143850171b2083d6df1a39094b264bf",
   "undeclared": []
  },
  "lean": {
@@ -207,16 +207,16 @@
   "theorems": 6
  },
  "marks": {
-  "C1": true,
+  "C1": false,
   "D1": true,
   "D2": true,
   "D3": true,
   "E1": true,
   "F1": false,
-  "Q1": true,
+  "Q1": false,
   "R1": true
  },
- "met": 7,
+ "met": 5,
  "new_cases": {
   "cases": 5,
   "passed": 5,
@@ -257,6 +257,6 @@
   ],
   "refused": 5
  },
- "source_digest": "3fd0a53c8dba260e9907db2f78886ac1476ebd37a7e88e7997744aa56965cbd7",
+ "source_digest": "3be5a00704e858836fb6db92afbdc9723aee760ecde5fb3c70ce4233f93f9cc4",
  "taken": 8
 }
