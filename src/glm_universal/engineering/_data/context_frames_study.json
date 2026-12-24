@@ -1,0 +1,615 @@
+{
+ "measurement": {
+  "amended": [
+   "X5′"
+  ],
+  "battery": "not available (evaluation/domain_cases.py (the battery of DOMAIN_WHEELS_STUDY.md §2.4) is not present)",
+  "battery_moved": null,
+  "battery_rotating": "not available (evaluation/domain_cases.py (the battery of DOMAIN_WHEELS_STUDY.md §2.4) is not present)",
+  "census": {
+   "changed": [],
+   "changed_count": 0,
+   "per_context": {
+    "energy-delivered": {
+     "ambiguous → answered": 12,
+     "answered → refused": 24,
+     "answered → same answer": 2,
+     "refused → refused": 3205
+    },
+    "energy-stored-capacitor": {
+     "ambiguous → answered": 12,
+     "answered → refused": 24,
+     "answered → same answer": 2,
+     "refused → refused": 3205
+    },
+    "energy-stored-inductor": {
+     "ambiguous → refused": 12,
+     "answered → refused": 21,
+     "answered → same answer": 5,
+     "refused → refused": 3205
+    },
+    "oscillator-lc": {
+     "answered → refused": 9,
+     "answered → same answer": 11,
+     "refused → refused": 3223
+    },
+    "oscillator-spring": {
+     "answered → refused": 9,
+     "answered → same answer": 11,
+     "refused → refused": 3223
+    }
+   },
+   "questions": 16215,
+   "resolved": [
+    {
+     "answers": {
+      "energy-delivered": "capacitance = charge^2 / energy",
+      "energy-stored-capacitor": "capacitance = 1/2 * charge^2 / energy"
+     },
+     "inputs": [
+      "charge",
+      "energy"
+     ],
+     "t": "capacitance"
+    },
+    {
+     "answers": {
+      "energy-delivered": "capacitance = energy / voltage^2",
+      "energy-stored-capacitor": "capacitance = 2 * energy / voltage^2"
+     },
+     "inputs": [
+      "energy",
+      "voltage"
+     ],
+     "t": "capacitance"
+    },
+    {
+     "answers": {
+      "energy-delivered": "charge = (capacitance * energy)^(1/2)",
+      "energy-stored-capacitor": "charge = (2 * capacitance * energy)^(1/2)"
+     },
+     "inputs": [
+      "capacitance",
+      "energy"
+     ],
+     "t": "charge"
+    },
+    {
+     "answers": {
+      "energy-delivered": "charge = energy / voltage",
+      "energy-stored-capacitor": "charge = 2 * energy / voltage"
+     },
+     "inputs": [
+      "energy",
+      "voltage"
+     ],
+     "t": "charge"
+    },
+    {
+     "answers": {
+      "energy-delivered": "energy = charge^2 / capacitance",
+      "energy-stored-capacitor": "energy = 1/2 * charge^2 / capacitance"
+     },
+     "inputs": [
+      "capacitance",
+      "charge"
+     ],
+     "t": "energy"
+    },
+    {
+     "answers": {
+      "energy-delivered": "energy = capacitance * voltage^2",
+      "energy-stored-capacitor": "energy = 1/2 * capacitance * voltage^2"
+     },
+     "inputs": [
+      "capacitance",
+      "voltage"
+     ],
+     "t": "energy"
+    },
+    {
+     "answers": {
+      "energy-delivered": "energy = charge * voltage",
+      "energy-stored-capacitor": "energy = 1/2 * charge * voltage"
+     },
+     "inputs": [
+      "charge",
+      "voltage"
+     ],
+     "t": "energy"
+    },
+    {
+     "answers": {
+      "energy-delivered": "energy = power * time",
+      "energy-stored-capacitor": "energy = 1/2 * power * time"
+     },
+     "inputs": [
+      "power",
+      "time"
+     ],
+     "t": "energy"
+    },
+    {
+     "answers": {
+      "energy-delivered": "power = energy / time",
+      "energy-stored-capacitor": "power = 2 * energy / time"
+     },
+     "inputs": [
+      "energy",
+      "time"
+     ],
+     "t": "power"
+    },
+    {
+     "answers": {
+      "energy-delivered": "time = energy / power",
+      "energy-stored-capacitor": "time = 2 * energy / power"
+     },
+     "inputs": [
+      "energy",
+      "power"
+     ],
+     "t": "time"
+    },
+    {
+     "answers": {
+      "energy-delivered": "voltage = (energy / capacitance)^(1/2)",
+      "energy-stored-capacitor": "voltage = (2 * energy / capacitance)^(1/2)"
+     },
+     "inputs": [
+      "capacitance",
+      "energy"
+     ],
+     "t": "voltage"
+    },
+    {
+     "answers": {
+      "energy-delivered": "voltage = energy / charge",
+      "energy-stored-capacitor": "voltage = 2 * energy / charge"
+     },
+     "inputs": [
+      "charge",
+      "energy"
+     ],
+     "t": "voltage"
+    }
+   ]
+  },
+  "declared": [
+   "X1",
+   "X2",
+   "X3",
+   "X4",
+   "X5",
+   "X6",
+   "X7",
+   "X8"
+  ],
+  "lean": {
+   "declared": 10,
+   "file": "ContextFrames.lean",
+   "missing": [
+    "pin_never_changes",
+    "pin_answer_mem",
+    "pin_same_answer",
+    "delivered_energy",
+    "stored_energy_half",
+    "energyWitness_vanishes",
+    "stored_energy_not_full",
+    "reference_circle_joined",
+    "circleWitness_vanishes",
+    "reference_circle_split"
+   ],
+   "present": false,
+   "sorry": null,
+   "theorems": 0
+  },
+  "marks": {
+   "X1": false,
+   "X2": false,
+   "X3": true,
+   "X4": true,
+   "X5": false,
+   "X5′": true,
+   "X6": true,
+   "X7": false,
+   "X8": true
+  },
+  "met": 5,
+  "probes": [
+   {
+    "expect": [
+     "law",
+     "energy = power * time"
+    ],
+    "grade": "correct",
+    "key": "x3a",
+    "passed": true,
+    "question": "derive energy from power and time across domains where the energy is delivered over a time",
+    "text": "energy = power * time  [in the frame 'the energy is delivered over a time' (energy pinned to W15); derived across domains: W15 Charge and energy over time; certificate: 1 x [energy = power * time]]",
+    "wheels": [
+     "W15"
+    ]
+   },
+   {
+    "expect": [
+     "law",
+     "power = energy / time"
+    ],
+    "grade": "correct",
+    "key": "x3b",
+    "passed": true,
+    "question": "derive power from energy and time across domains where the energy is delivered over a time",
+    "text": "power = energy / time  [in the frame 'the energy is delivered over a time' (energy pinned to W15); derived across domains: W15 Charge and energy over time; certificate: -1 x [energy = power * time]]",
+    "wheels": [
+     "W15"
+    ]
+   },
+   {
+    "expect": [
+     "differs",
+     "x3a",
+     "W3"
+    ],
+    "grade": "correct",
+    "key": "x4a",
+    "passed": true,
+    "question": "derive energy from power and time across domains where the energy is stored in a capacitor",
+    "text": "energy = 1/2 * power * time  [in the frame 'the energy is stored in a capacitor' (energy pinned to W3; reading: the energy after a steady current has charged the capacitor, with power taken at the final voltage); derived across domains: W1 DC Ohm and power, W3 Electrostatics and capacitors, W15 Charge and energy over time, joined at voltage (W1=W3), current (W1=W15), power (W1=W15), charge (W3=W15); certificate: -1 x [power = voltage * current] + -1 x [charge = capacitance * voltage] + 1 x [energy = 1/2 * capacitance * voltage^2] + 1 x [charge = current * time]]",
+    "wheels": [
+     "W1",
+     "W3",
+     "W15"
+    ]
+   },
+   {
+    "expect": [
+     "differs",
+     "x3b",
+     "W3"
+    ],
+    "grade": "correct",
+    "key": "x4b",
+    "passed": true,
+    "question": "derive power from energy and time across domains where the energy is stored in a capacitor",
+    "text": "power = 2 * energy / time  [in the frame 'the energy is stored in a capacitor' (energy pinned to W3; reading: the energy after a steady current has charged the capacitor, with power taken at the final voltage); derived across domains: W1 DC Ohm and power, W3 Electrostatics and capacitors, W15 Charge and energy over time, joined at voltage (W1=W3), current (W1=W15), power (W1=W15), charge (W3=W15); certificate: 1 x [power = voltage * current] + 1 x [charge = capacitance * voltage] + -1 x [energy = 1/2 * capacitance * voltage^2] + -1 x [charge = current * time]]",
+    "wheels": [
+     "W1",
+     "W3",
+     "W15"
+    ]
+   },
+   {
+    "expect": [
+     "refuse",
+     "None"
+    ],
+    "grade": "correct refusal",
+    "key": "x4c",
+    "passed": true,
+    "question": "derive energy from power and time across domains where the energy is stored in an inductor",
+    "text": "refused: in the frame 'the energy is stored in an inductor' (energy pinned to W14); no derivation remains in this frame: no union of the declared wheels derives energy from power and time with energy pinned to W14",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "law",
+     "angular_frequency = angular_velocity"
+    ],
+    "grade": "correct",
+    "key": "x5a",
+    "passed": true,
+    "question": "derive angular frequency from angular velocity across domains where a rotating body drives the wave",
+    "text": "angular_frequency = angular_velocity  [in the frame 'a rotating body drives the wave' (angle joined across W9/W13 for this question); derived across domains: W9 Wave kinematics, W13 Period and the mass-spring oscillator, joined at frequency (W9=W13), angle (W9=W13); certificate: -1 x [angular_velocity = angle * frequency] + 1 x [angular_frequency = angle * frequency]]",
+    "wheels": [
+     "W9",
+     "W13"
+    ]
+   },
+   {
+    "expect": [
+     "law",
+     "angular_frequency = angular_velocity"
+    ],
+    "grade": "wrong",
+    "key": "x5b",
+    "passed": false,
+    "question": "derive angular velocity from angular frequency across domains where a rotating body drives the wave",
+    "text": "angular_velocity = angular_frequency  [in the frame 'a rotating body drives the wave' (angle joined across W9/W13 for this question); derived across domains: W9 Wave kinematics, W13 Period and the mass-spring oscillator, joined at frequency (W9=W13), angle (W9=W13); certificate: 1 x [angular_velocity = angle * frequency] + -1 x [angular_frequency = angle * frequency]]",
+    "wheels": [
+     "W9",
+     "W13"
+    ]
+   },
+   {
+    "expect": [
+     "law",
+     "angular_frequency = power / torque"
+    ],
+    "grade": "correct",
+    "key": "x5c",
+    "passed": true,
+    "question": "derive angular frequency from power and torque across domains where a rotating body drives the wave",
+    "text": "angular_frequency = power / torque  [in the frame 'a rotating body drives the wave' (angle joined across W9/W13 for this question); derived across domains: W4 Rotational mechanics, W9 Wave kinematics, W13 Period and the mass-spring oscillator, joined at angular_velocity (W4=W9), frequency (W9=W13), angle (W9=W13); certificate: -1 x [power = torque * angular_velocity] + -1 x [angular_velocity = angle * frequency] + 1 x [angular_frequency = angle * frequency]]",
+    "wheels": [
+     "W4",
+     "W9",
+     "W13"
+    ]
+   },
+   {
+    "expect": [
+     "refuse",
+     "None"
+    ],
+    "grade": "correct refusal",
+    "key": "x5d",
+    "passed": true,
+    "question": "derive angular frequency from angular velocity across domains",
+    "text": "refused: no union of the declared wheels derives angular_frequency from angular_velocity alone",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "refuse",
+     "None"
+    ],
+    "grade": "correct refusal",
+    "key": "x5e",
+    "passed": true,
+    "question": "derive angular frequency from power and torque across domains",
+    "text": "refused: no union of the declared wheels derives angular_frequency from power and torque alone",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "refuse",
+     "is not declared"
+    ],
+    "grade": "correct refusal",
+    "key": "x8a",
+    "passed": true,
+    "question": "derive energy from power and time across domains where the energy is warm",
+    "text": "refused: the context 'the energy is warm' is not declared (declared: a generator drives the lc circuit; a rotating body drives the wave; a wave drives the oscillator; the energy is delivered over a time; the energy is stored in a capacitor; the energy is stored in an inductor; the oscillator is a mass on a spring; the oscillator is an lc circuit)",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "refuse",
+     "does not ask about"
+    ],
+    "grade": "correct refusal",
+    "key": "x8b",
+    "passed": true,
+    "question": "derive density from mass and volume across domains where the energy is delivered over a time",
+    "text": "refused: the context 'the energy is delivered over a time' is about energy, which the question does not ask about",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "refuse",
+     "say different things"
+    ],
+    "grade": "correct refusal",
+    "key": "x8c",
+    "passed": true,
+    "question": "derive energy from power and time across domains where the energy is delivered over a time and the energy is stored in a capacitor",
+    "text": "refused: the contexts 'the energy is delivered over a time' and 'the energy is stored in a capacitor' say different things about energy",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "refuse",
+     "no derivation remains"
+    ],
+    "grade": "correct refusal",
+    "key": "x8d",
+    "passed": true,
+    "question": "derive spring constant from mass and angular frequency across domains where the oscillator is an lc circuit",
+    "text": "refused: in the frame 'the oscillator is an lc circuit' (angular_frequency pinned to W14); no derivation remains in this frame: no union of the declared wheels derives spring_constant from mass and angular_frequency with angular_frequency pinned to W14",
+    "wheels": []
+   }
+  ],
+  "probes_amended": [
+   {
+    "expect": [
+     "law",
+     "energy = power * time"
+    ],
+    "grade": "correct",
+    "key": "x3a",
+    "passed": true,
+    "question": "derive energy from power and time across domains where the energy is delivered over a time",
+    "text": "energy = power * time  [in the frame 'the energy is delivered over a time' (energy pinned to W15); derived across domains: W15 Charge and energy over time; certificate: 1 x [energy = power * time]]",
+    "wheels": [
+     "W15"
+    ]
+   },
+   {
+    "expect": [
+     "law",
+     "power = energy / time"
+    ],
+    "grade": "correct",
+    "key": "x3b",
+    "passed": true,
+    "question": "derive power from energy and time across domains where the energy is delivered over a time",
+    "text": "power = energy / time  [in the frame 'the energy is delivered over a time' (energy pinned to W15); derived across domains: W15 Charge and energy over time; certificate: -1 x [energy = power * time]]",
+    "wheels": [
+     "W15"
+    ]
+   },
+   {
+    "expect": [
+     "differs",
+     "x3a",
+     "W3"
+    ],
+    "grade": "correct",
+    "key": "x4a",
+    "passed": true,
+    "question": "derive energy from power and time across domains where the energy is stored in a capacitor",
+    "text": "energy = 1/2 * power * time  [in the frame 'the energy is stored in a capacitor' (energy pinned to W3; reading: the energy after a steady current has charged the capacitor, with power taken at the final voltage); derived across domains: W1 DC Ohm and power, W3 Electrostatics and capacitors, W15 Charge and energy over time, joined at voltage (W1=W3), current (W1=W15), power (W1=W15), charge (W3=W15); certificate: -1 x [power = voltage * current] + -1 x [charge = capacitance * voltage] + 1 x [energy = 1/2 * capacitance * voltage^2] + 1 x [charge = current * time]]",
+    "wheels": [
+     "W1",
+     "W3",
+     "W15"
+    ]
+   },
+   {
+    "expect": [
+     "differs",
+     "x3b",
+     "W3"
+    ],
+    "grade": "correct",
+    "key": "x4b",
+    "passed": true,
+    "question": "derive power from energy and time across domains where the energy is stored in a capacitor",
+    "text": "power = 2 * energy / time  [in the frame 'the energy is stored in a capacitor' (energy pinned to W3; reading: the energy after a steady current has charged the capacitor, with power taken at the final voltage); derived across domains: W1 DC Ohm and power, W3 Electrostatics and capacitors, W15 Charge and energy over time, joined at voltage (W1=W3), current (W1=W15), power (W1=W15), charge (W3=W15); certificate: 1 x [power = voltage * current] + 1 x [charge = capacitance * voltage] + -1 x [energy = 1/2 * capacitance * voltage^2] + -1 x [charge = current * time]]",
+    "wheels": [
+     "W1",
+     "W3",
+     "W15"
+    ]
+   },
+   {
+    "expect": [
+     "refuse",
+     "None"
+    ],
+    "grade": "correct refusal",
+    "key": "x4c",
+    "passed": true,
+    "question": "derive energy from power and time across domains where the energy is stored in an inductor",
+    "text": "refused: in the frame 'the energy is stored in an inductor' (energy pinned to W14); no derivation remains in this frame: no union of the declared wheels derives energy from power and time with energy pinned to W14",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "law",
+     "angular_frequency = angular_velocity"
+    ],
+    "grade": "correct",
+    "key": "x5a",
+    "passed": true,
+    "question": "derive angular frequency from angular velocity across domains where a rotating body drives the wave",
+    "text": "angular_frequency = angular_velocity  [in the frame 'a rotating body drives the wave' (angle joined across W9/W13 for this question); derived across domains: W9 Wave kinematics, W13 Period and the mass-spring oscillator, joined at frequency (W9=W13), angle (W9=W13); certificate: -1 x [angular_velocity = angle * frequency] + 1 x [angular_frequency = angle * frequency]]",
+    "wheels": [
+     "W9",
+     "W13"
+    ]
+   },
+   {
+    "expect": [
+     "law",
+     "angular_velocity = angular_frequency"
+    ],
+    "grade": "correct",
+    "key": "x5b",
+    "passed": true,
+    "question": "derive angular velocity from angular frequency across domains where a rotating body drives the wave",
+    "text": "angular_velocity = angular_frequency  [in the frame 'a rotating body drives the wave' (angle joined across W9/W13 for this question); derived across domains: W9 Wave kinematics, W13 Period and the mass-spring oscillator, joined at frequency (W9=W13), angle (W9=W13); certificate: 1 x [angular_velocity = angle * frequency] + -1 x [angular_frequency = angle * frequency]]",
+    "wheels": [
+     "W9",
+     "W13"
+    ]
+   },
+   {
+    "expect": [
+     "law",
+     "angular_frequency = power / torque"
+    ],
+    "grade": "correct",
+    "key": "x5c",
+    "passed": true,
+    "question": "derive angular frequency from power and torque across domains where a rotating body drives the wave",
+    "text": "angular_frequency = power / torque  [in the frame 'a rotating body drives the wave' (angle joined across W9/W13 for this question); derived across domains: W4 Rotational mechanics, W9 Wave kinematics, W13 Period and the mass-spring oscillator, joined at angular_velocity (W4=W9), frequency (W9=W13), angle (W9=W13); certificate: -1 x [power = torque * angular_velocity] + -1 x [angular_velocity = angle * frequency] + 1 x [angular_frequency = angle * frequency]]",
+    "wheels": [
+     "W4",
+     "W9",
+     "W13"
+    ]
+   },
+   {
+    "expect": [
+     "refuse",
+     "None"
+    ],
+    "grade": "correct refusal",
+    "key": "x5d",
+    "passed": true,
+    "question": "derive angular frequency from angular velocity across domains",
+    "text": "refused: no union of the declared wheels derives angular_frequency from angular_velocity alone",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "refuse",
+     "None"
+    ],
+    "grade": "correct refusal",
+    "key": "x5e",
+    "passed": true,
+    "question": "derive angular frequency from power and torque across domains",
+    "text": "refused: no union of the declared wheels derives angular_frequency from power and torque alone",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "refuse",
+     "is not declared"
+    ],
+    "grade": "correct refusal",
+    "key": "x8a",
+    "passed": true,
+    "question": "derive energy from power and time across domains where the energy is warm",
+    "text": "refused: the context 'the energy is warm' is not declared (declared: a generator drives the lc circuit; a rotating body drives the wave; a wave drives the oscillator; the energy is delivered over a time; the energy is stored in a capacitor; the energy is stored in an inductor; the oscillator is a mass on a spring; the oscillator is an lc circuit)",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "refuse",
+     "does not ask about"
+    ],
+    "grade": "correct refusal",
+    "key": "x8b",
+    "passed": true,
+    "question": "derive density from mass and volume across domains where the energy is delivered over a time",
+    "text": "refused: the context 'the energy is delivered over a time' is about energy, which the question does not ask about",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "refuse",
+     "say different things"
+    ],
+    "grade": "correct refusal",
+    "key": "x8c",
+    "passed": true,
+    "question": "derive energy from power and time across domains where the energy is delivered over a time and the energy is stored in a capacitor",
+    "text": "refused: the contexts 'the energy is delivered over a time' and 'the energy is stored in a capacitor' say different things about energy",
+    "wheels": []
+   },
+   {
+    "expect": [
+     "refuse",
+     "no derivation remains"
+    ],
+    "grade": "correct refusal",
+    "key": "x8d",
+    "passed": true,
+    "question": "derive spring constant from mass and angular frequency across domains where the oscillator is an lc circuit",
+    "text": "refused: in the frame 'the oscillator is an lc circuit' (angular_frequency pinned to W14); no derivation remains in this frame: no union of the declared wheels derives spring_constant from mass and angular_frequency with angular_frequency pinned to W14",
+    "wheels": []
+   }
+  ],
+  "taken": 9,
+  "unmeasured": [
+   "X1: ContextFrames.lean is not present",
+   "X2, X7: evaluation/domain_cases.py (the battery of DOMAIN_WHEELS_STUDY.md §2.4) is not present",
+   "X2: the end-to-end evaluation is not taken here"
+  ]
+ },
+ "source_digest": "ef8eb0b3eff3a3c7cffae3738dfd073eb686739c2c98fdc81da66cadb4fe6b54"
+}
