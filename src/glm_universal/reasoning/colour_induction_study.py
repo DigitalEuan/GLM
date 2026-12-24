@@ -5,6 +5,8 @@ tasks.
 
 *Created 22 October 2026.*
 
+*Last altered 24 December 2026 (Phase 504: ``governed_refusals`` measures the 20 governed in-vocabulary refusals of ``COLOUR_INDUCTION_STUDY.md`` §27 — 15 ``untested`` and 5 ``unsolved`` — under the candidate family ``CANDIDATE_HALF`` (``half_logic_zero``) and the readable fitted probe loop, alone and together; measured and not shipped, so the shipped tallies and the §18–§26 blocks are unchanged).*
+
 *Last altered 24 December 2026 (Phase 503: ``shipping_decision`` applies the declared shipping rule of ``COLOUR_INDUCTION_STUDY.md`` §26 to the seven measured candidates of §18–§25 and records the decision in the stored report; the count-probe ordering of §25 ships as the default of ``ask_choice``, ``ask_text`` and ``ask_loop``, the other six stay out, and the historical blocks call ``count_probes=False`` so their figures stay as Phase 502 recorded them).*
 
 *Last altered 23 December 2026 (Phase 500: ``invariant_refute`` measures the demonstration-invariant test of ``COLOUR_INDUCTION_STUDY.md`` §23 — removing a fully read survivor whose output on the query breaks shape, colour counts or no new colour kept by every demonstration — against the shipped gate over the 1,800 synthetic queries and the 50 stored ARC tasks with the shipped fitted set and with each local-rule candidate added, counts accidental invariants and records the block ``invariant_refute``; measured and not shipped).*
@@ -125,7 +127,8 @@ __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
            "task", "task_with_rule", "synthetic", "arc",
            "local_rule_candidate", "local_rule_ask", "local_rule_ask_needs",
            "local_rule_small", "frame_ask", "invariant_refute",
-           "ask_coverage", "count_bar_ask", "shipping_decision", "binary",
+           "ask_coverage", "count_bar_ask", "shipping_decision",
+           "governed_refusals", "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -2004,6 +2007,495 @@ def shipping_decision(report: Optional[Dict[str, object]] = None
         },
     }
 
+def governed_refusals() -> Dict[str, object]:
+    """Measure Phase 504 (``COLOUR_INDUCTION_STUDY.md`` §27): the 20
+    governed in-vocabulary refusals left after Phase 503 — 15 ``untested``
+    and 5 ``unsolved`` — under the candidate family ``CANDIDATE_HALF``
+    (``half_logic_zero``) and the readable fitted probe loop, alone and
+    together.  Nothing is shipped; the shipped tallies and stored blocks
+    stay as Phase 503."""
+    fitted_half = ci.FITTED + (ci.CANDIDATE_HALF,)
+    base: Dict[Tuple[str, int, int], Dict[str, object]] = {}
+    base_in: Dict[str, int] = {"queries": 0, "right": 0, "wrong": 0,
+                               "refused": 0}
+    base_out: Dict[str, int] = {"queries": 0, "right": 0, "wrong": 0,
+                                "refused": 0}
+    governed_raw: List[Dict[str, object]] = []
+    for fam_name in IN_VOCAB + OUT_VOCAB:
+        side = "in" if fam_name in IN_VOCAB else "out"
+        for d in DEMOS:
+            for qn in range(QUERIES):
+                seed = qn + 1000 * d
+                pairs, (qx, qy), _rule = task_with_rule(fam_name, seed, d)
+                v = ci.verdict(ci.read_task(pairs, qx))
+                g = _vgrade(v, qy)
+                key = (fam_name, d, qn)
+                base[key] = {"status": v["status"], "grade": g,
+                             "side": side, "seed": seed}
+                tally = base_in if side == "in" else base_out
+                tally["queries"] += 1
+                tally[g] += 1
+                if side == "in" and v["status"] in ("untested",
+                                                     "unsolved"):
+                    governed_raw.append({
+                        "family": fam_name, "demos": d, "query": qn,
+                        "seed": seed, "status": v["status"],
+                        "survivors": list(v.get("survivors", [])),
+                    })
+
+    cand: Dict[Tuple[str, int, int], Dict[str, object]] = {}
+    cand_in: Dict[str, int] = {"queries": 0, "right": 0, "wrong": 0,
+                               "refused": 0}
+    cand_out: Dict[str, int] = {"queries": 0, "right": 0, "wrong": 0,
+                                "refused": 0}
+    changed_rows = 0
+    for fam_name in IN_VOCAB + OUT_VOCAB:
+        side = "in" if fam_name in IN_VOCAB else "out"
+        for d in DEMOS:
+            for qn in range(QUERIES):
+                seed = qn + 1000 * d
+                pairs, (qx, qy), _rule = task_with_rule(fam_name, seed, d)
+                v = ci.verdict(ci.read_task(pairs, qx,
+                                            fitted=fitted_half))
+                g = _vgrade(v, qy)
+                key = (fam_name, d, qn)
+                cand[key] = {
+                    "status": v["status"], "grade": g,
+                    "survivors": list(v.get("survivors", [])),
+                    "tested": list(v.get("tested", [])),
+                    "answer": v.get("answer"),
+                }
+                tally = cand_in if side == "in" else cand_out
+                tally["queries"] += 1
+                tally[g] += 1
+                b = base[key]
+                if (v["status"], g) != (b["status"], b["grade"]):
+                    changed_rows += 1
+
+    arc_cand: Dict[str, int] = {"queries": 0, "right": 0, "wrong": 0,
+                                "refused": 0}
+    for name in ci.arc_names():
+        task = ci.arc_task(name)
+        if task is None:
+            continue
+        pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+                 for p in task["train"]]
+        grades: List[str] = []
+        for t in task["test"]:
+            q = ci._g(t["input"])
+            want = ci._g(t["output"]) if "output" in t else None
+            v = ci.verdict(ci.read_task(pairs, q, fitted=fitted_half))
+            if v["status"] != "answered":
+                grades.append("refused")
+            elif v.get("answer") == want:
+                grades.append("right")
+            else:
+                grades.append("wrong")
+        st = ("wrong" if "wrong" in grades else
+              "right" if grades and all(gr == "right" for gr in grades)
+              else "refused")
+        arc_cand["queries"] += 1
+        arc_cand[st] += 1
+
+    shipped_arc: Dict[str, int] = {"right": 0, "wrong": 0, "refused": 0}
+    for name in ci.arc_names():
+        task = ci.arc_task(name)
+        if task is None:
+            continue
+        st = ci.arc_solve(task)["status"]
+        shipped_arc[st] += 1
+
+    def _tally(rows: List[Dict[str, object]]) -> Dict[str, int]:
+        return {
+            "queries": len(rows),
+            "right": sum(1 for r in rows if r["grade"] == "right"),
+            "wrong": sum(1 for r in rows if r["grade"] == "wrong"),
+            "refused": sum(1 for r in rows if r["grade"] == "refused"),
+            "asks": sum(int(r["asks"]) for r in rows),
+        }
+
+    governed_rows: List[Dict[str, object]] = []
+    by_family: Dict[str, Dict[str, int]] = {}
+    for r in governed_raw:
+        governed_rows.append({k: r[k] for k in (
+            "family", "demos", "query", "seed", "status", "survivors")})
+        bf = by_family.setdefault(str(r["family"]),
+                                  {"untested": 0, "unsolved": 0})
+        bf[str(r["status"])] += 1
+
+    probe_task: Dict[Tuple[str, int, int], Tuple] = {}
+    probe_rows: List[Dict[str, object]] = []
+    for r0 in governed_raw:
+        fam_name = str(r0["family"])
+        d = int(r0["demos"])
+        qn = int(r0["query"])
+        seed = int(r0["seed"])
+        start = str(r0["status"])
+        pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+        key = (fam_name, d, qn)
+        probe_task[key] = (pairs, qx, qy, rule)
+        if start == "untested":
+            res = ci.governed_ask_loop(pairs, qx, rule, fitted=ci.FITTED)
+            status = str(res["status"])
+            grade = _vgrade(res, qy)
+            asks_list = [{k: a[k] for k in ("input", "reply", "before",
+                                             "after", "status")}
+                         for a in res["asks"]]
+        else:
+            status = start
+            grade = "refused"
+            asks_list = []
+        probe_rows.append({
+            "family": fam_name, "demos": d, "query": qn, "seed": seed,
+            "start_status": start, "status": status, "grade": grade,
+            "asks": len(asks_list), "probes": asks_list,
+        })
+    probe_governed = _tally(probe_rows)
+    probe_untested = _tally([r for r in probe_rows
+                             if r["start_status"] == "untested"])
+    probe_unsolved = _tally([r for r in probe_rows
+                             if r["start_status"] == "unsolved"])
+    pin_right = base_in["right"] + probe_untested["right"]
+    pin_wrong = base_in["wrong"] + probe_untested["wrong"]
+    probe_in = {
+        "queries": base_in["queries"], "right": pin_right,
+        "wrong": pin_wrong,
+        "refused": base_in["queries"] - pin_right - pin_wrong,
+        "asks": probe_untested["asks"],
+    }
+
+    out_untested = [k for k, info in base.items()
+                    if info["side"] == "out"
+                    and info["status"] == "untested"]
+    probe_out_right = probe_out_wrong = probe_out_asks = 0
+    out_loop_base_right = out_loop_base_wrong = 0
+    for key in out_untested:
+        fam_name, d, qn = key
+        seed = qn + 1000 * d
+        pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+        res = ci.governed_ask_loop(pairs, qx, rule, fitted=ci.FITTED)
+        g = _vgrade(res, qy)
+        if g == "right":
+            probe_out_right += 1
+        elif g == "wrong":
+            probe_out_wrong += 1
+        probe_out_asks += len(res["asks"])
+        if base[key]["grade"] == "right":
+            out_loop_base_right += 1
+        elif base[key]["grade"] == "wrong":
+            out_loop_base_wrong += 1
+    pout_right = base_out["right"] - out_loop_base_right + probe_out_right
+    pout_wrong = base_out["wrong"] - out_loop_base_wrong + probe_out_wrong
+    probe_out = {
+        "queries": base_out["queries"], "right": pout_right,
+        "wrong": pout_wrong,
+        "refused": base_out["queries"] - pout_right - pout_wrong,
+        "asks": probe_out_asks,
+    }
+
+    cand_untested_in = [k for k, info in base.items()
+                        if info["side"] == "in"
+                        and cand[k]["status"] == "untested"]
+    comb_in_res: Dict[Tuple[str, int, int], Dict[str, object]] = {}
+    comb_loop_right = comb_loop_wrong = comb_loop_asks = 0
+    comb_base_right = comb_base_wrong = 0
+    for key in cand_untested_in:
+        fam_name, d, qn = key
+        seed = qn + 1000 * d
+        pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+        res = ci.governed_ask_loop(pairs, qx, rule, fitted=fitted_half)
+        comb_in_res[key] = res
+        g = _vgrade(res, qy)
+        if g == "right":
+            comb_loop_right += 1
+        elif g == "wrong":
+            comb_loop_wrong += 1
+        comb_loop_asks += len(res["asks"])
+        if cand[key]["grade"] == "right":
+            comb_base_right += 1
+        elif cand[key]["grade"] == "wrong":
+            comb_base_wrong += 1
+    comb_in_right = cand_in["right"] - comb_base_right + comb_loop_right
+    comb_in_wrong = cand_in["wrong"] - comb_base_wrong + comb_loop_wrong
+    combined_in = {
+        "queries": cand_in["queries"], "right": comb_in_right,
+        "wrong": comb_in_wrong,
+        "refused": cand_in["queries"] - comb_in_right - comb_in_wrong,
+        "asks": comb_loop_asks,
+    }
+
+    cand_untested_out = [k for k, info in base.items()
+                         if info["side"] == "out"
+                         and cand[k]["status"] == "untested"]
+    cout_right = cout_wrong = cout_asks = 0
+    out_comb_base_right = out_comb_base_wrong = 0
+    for key in cand_untested_out:
+        fam_name, d, qn = key
+        seed = qn + 1000 * d
+        pairs, (qx, qy), rule = task_with_rule(fam_name, seed, d)
+        res = ci.governed_ask_loop(pairs, qx, rule, fitted=fitted_half)
+        g = _vgrade(res, qy)
+        if g == "right":
+            cout_right += 1
+        elif g == "wrong":
+            cout_wrong += 1
+        cout_asks += len(res["asks"])
+        if cand[key]["grade"] == "right":
+            out_comb_base_right += 1
+        elif cand[key]["grade"] == "wrong":
+            out_comb_base_wrong += 1
+    combined_out_right = (cand_out["right"] - out_comb_base_right
+                          + cout_right)
+    combined_out_wrong = (cand_out["wrong"] - out_comb_base_wrong
+                          + cout_wrong)
+    combined_out = {
+        "queries": cand_out["queries"], "right": combined_out_right,
+        "wrong": combined_out_wrong,
+        "refused": cand_out["queries"] - combined_out_right
+        - combined_out_wrong,
+        "asks": cout_asks,
+    }
+
+    combined_rows: List[Dict[str, object]] = []
+    for r0 in governed_raw:
+        fam_name = str(r0["family"])
+        d = int(r0["demos"])
+        qn = int(r0["query"])
+        seed = int(r0["seed"])
+        start = str(r0["status"])
+        key = (fam_name, d, qn)
+        pairs, qx, qy, rule = probe_task[key]
+        cinfo = cand[key]
+        if cinfo["status"] == "untested":
+            res = comb_in_res.get(key)
+            if res is None:
+                res = ci.governed_ask_loop(pairs, qx, rule,
+                                           fitted=fitted_half)
+            status = str(res["status"])
+            grade = _vgrade(res, qy)
+            asks_list = [{k: a[k] for k in ("input", "reply", "before",
+                                             "after", "status")}
+                         for a in res["asks"]]
+        elif cinfo["status"] == "answered":
+            status = "answered"
+            grade = str(cinfo["grade"])
+            asks_list = []
+        else:
+            status = str(cinfo["status"])
+            grade = "refused"
+            asks_list = []
+        combined_rows.append({
+            "family": fam_name, "demos": d, "query": qn, "seed": seed,
+            "start_status": start, "status": status, "grade": grade,
+            "asks": len(asks_list), "probes": asks_list,
+        })
+    combined_governed = dict(_tally(combined_rows))
+    combined_governed["rows"] = combined_rows
+
+    cand_governed_rows: List[Dict[str, object]] = []
+    for r0 in governed_raw:
+        fam_name = str(r0["family"])
+        d = int(r0["demos"])
+        qn = int(r0["query"])
+        seed = int(r0["seed"])
+        cinfo = cand[(fam_name, d, qn)]
+        cand_governed_rows.append({
+            "family": fam_name, "demos": d, "query": qn, "seed": seed,
+            "start_status": r0["status"], "status": cinfo["status"],
+            "grade": cinfo["grade"], "asks": 0,
+        })
+    cand_governed = {
+        "queries": len(cand_governed_rows),
+        "right": sum(1 for r in cand_governed_rows
+                     if r["grade"] == "right"),
+        "wrong": sum(1 for r in cand_governed_rows
+                     if r["grade"] == "wrong"),
+        "refused": sum(1 for r in cand_governed_rows
+                       if r["grade"] == "refused"),
+        "asks": 0,
+    }
+    cand_untested_rows = [r for r in cand_governed_rows
+                          if r["start_status"] == "untested"]
+    cand_unsolved_rows = [r for r in cand_governed_rows
+                          if r["start_status"] == "unsolved"]
+    cand_unsolved_out: List[Dict[str, object]] = []
+    for r0 in cand_unsolved_rows:
+        fam_name = str(r0["family"])
+        d = int(r0["demos"])
+        qn = int(r0["query"])
+        seed = int(r0["seed"])
+        cinfo = cand[(fam_name, d, qn)]
+        cand_unsolved_out.append({
+            "family": fam_name, "demos": d, "query": qn, "seed": seed,
+            "survivors": cinfo["survivors"],
+            "tested": cinfo["tested"],
+        })
+
+    fp_pairs, (fp_qx, fp_qy), fp_rule = task_with_rule(
+        "colour_map", 2005, 2)
+    fp_reading = ci.read_task(fp_pairs, fp_qx)
+    fp_choice = ci.governed_ask_choice(fp_pairs, fp_qx,
+                                       reading=fp_reading)
+    fp_x = fp_choice["input"] if fp_choice is not None else None
+    fp_y = fp_rule(fp_x) if fp_x is not None else None
+    fp_loop = (ci.governed_ask_loop(fp_pairs, fp_qx, fp_rule)
+               if fp_choice is not None else None)
+    first_probe = {
+        "family": "colour_map", "demos": 2, "query": 5,
+        "choice": None if fp_choice is None else {
+            "input": ci.grid_text(fp_x),
+            "survivors": fp_choice["survivors"],
+            "reads": fp_choice["reads"]},
+        "input": ci.grid_text(fp_x),
+        "reply": None if fp_y is None else ci.grid_text(fp_y),
+        "status": None if fp_loop is None else fp_loop["status"],
+        "asks": 0 if fp_loop is None else len(fp_loop["asks"]),
+    }
+
+    hl_pairs, (hl_qx, hl_qy), hl_rule = task_with_rule(
+        "half_logic", 2025, 2)
+    hl_reading = ci.read_task(hl_pairs, hl_qx, fitted=fitted_half)
+    hl_v = ci.verdict(hl_reading)
+    hl_choice = ci.governed_ask_choice(hl_pairs, hl_qx, hl_reading,
+                                       fitted=fitted_half)
+    hl_x = hl_choice["input"] if hl_choice is not None else None
+    hl_y = hl_rule(hl_x) if hl_x is not None else None
+    half_2_25 = {
+        "survivors": list(hl_v.get("survivors", [])),
+        "start_status": hl_v["status"],
+        "choice": None if hl_choice is None else {
+            "input": ci.grid_text(hl_x),
+            "survivors": hl_choice["survivors"],
+            "reads": hl_choice["reads"]},
+        "reply": None if hl_y is None else ci.grid_text(hl_y),
+    }
+
+    loop0 = ci.governed_ask_loop(fp_pairs, fp_qx, fp_rule, max_asks=0)
+    loopn = ci.governed_ask_loop(fp_pairs, fp_qx, lambda g: None)
+    max_asks_0 = {"status": loop0["status"],
+                  "asks": len(loop0["asks"]),
+                  "no_input": loop0["no_input"]}
+    no_output = {
+        "status": loopn["status"], "asks": len(loopn["asks"]),
+        "reply": loopn["asks"][0]["reply"] if loopn["asks"] else None,
+        "demonstrations": loopn["demonstrations"],
+    }
+
+    def_right = def_wrong = def_refused = def_asks = 0
+    for r0 in governed_raw:
+        fam_name = str(r0["family"])
+        d = int(r0["demos"])
+        qn = int(r0["query"])
+        pairs, qx, qy, rule = probe_task[(fam_name, d, qn)]
+        res = ci.ask_loop(pairs, qx, rule, max_asks=3)
+        g = _vgrade(res, qy)
+        if g == "right":
+            def_right += 1
+        elif g == "wrong":
+            def_wrong += 1
+        else:
+            def_refused += 1
+        def_asks += len(res["asks"])
+    default_ask_loop = {"right": def_right, "wrong": def_wrong,
+                        "refused": def_refused, "asks": def_asks}
+
+    h7_pairs, (h7_qx, _h7_qy), _h7_rule = task_with_rule(
+        "half_logic", 2007, 2)
+    h7_bg = ci.background(h7_pairs, h7_qx)
+    h7_table = ci.CANDIDATE_HALF.fit(h7_pairs, h7_bg)
+    h7_keys = ([] if not isinstance(h7_table, dict) else
+               [list(k) for k in sorted(h7_table)])
+    even_split = ci._split_zero(((1, 0), (0, 1))) is not None
+    nonuniform_split = ci._split_zero(((1, 0, 2), (0, 1, 2))) is not None
+    m_table = ci.CANDIDATE_HALF.fit([(((0, 9, 0),), ((0,),))], 7)
+    m_out, m_unread = ci.CANDIDATE_HALF.apply(
+        m_table, ((0, 9, 1),), 7)
+    missing_unread = m_unread[0] if m_unread else None
+    candidate_math = {
+        "names": [f.name for f in ci.FITTED],
+        "keys": h7_keys,
+        "even_split": even_split,
+        "nonuniform_split": nonuniform_split,
+        "missing_unread": missing_unread,
+    }
+
+    return {
+        "shipped": False,
+        "candidate": ci.CANDIDATE_HALF.name,
+        "fitted": len(ci.FITTED),
+        "operators": len(ci.operators()),
+        "chain_steps": len(ci.chain_steps()),
+        "governed": {
+            "queries": len(governed_rows),
+            "untested": sum(1 for r in governed_rows
+                            if r["status"] == "untested"),
+            "unsolved": sum(1 for r in governed_rows
+                            if r["status"] == "unsolved"),
+            "by_family": by_family,
+            "rows": governed_rows,
+        },
+        "candidate_only": {
+            "on_governed": cand_governed,
+            "on_unsolved": {
+                "queries": len(cand_unsolved_out),
+                "right": sum(1 for r in cand_unsolved_rows
+                             if r["grade"] == "right"),
+                "wrong": sum(1 for r in cand_unsolved_rows
+                             if r["grade"] == "wrong"),
+                "refused": sum(1 for r in cand_unsolved_rows
+                               if r["grade"] == "refused"),
+                "rows": cand_unsolved_out,
+            },
+            "on_untested": {
+                "queries": len(cand_untested_rows),
+                "right": sum(1 for r in cand_untested_rows
+                             if r["grade"] == "right"),
+                "wrong": sum(1 for r in cand_untested_rows
+                             if r["grade"] == "wrong"),
+                "refused": sum(1 for r in cand_untested_rows
+                               if r["grade"] == "refused"),
+                "asks": 0,
+            },
+            "in_vocab": cand_in,
+            "outside": cand_out,
+            "arc": arc_cand,
+            "changed_rows": changed_rows,
+        },
+        "probe_only": {
+            "on_governed": probe_governed,
+            "on_untested": probe_untested,
+            "on_unsolved": probe_unsolved,
+            "in_vocab": probe_in,
+            "outside": probe_out,
+            "rows": probe_rows,
+        },
+        "combined": {
+            "on_governed": combined_governed,
+            "in_vocab": combined_in,
+            "outside": combined_out,
+            "arc": {"queries": arc_cand["queries"],
+                    "right": arc_cand["right"],
+                    "wrong": arc_cand["wrong"],
+                    "refused": arc_cand["refused"], "probes": 0},
+        },
+        "controls": {
+            "first_probe": first_probe,
+            "half_logic_2_25": half_2_25,
+            "max_asks_0": max_asks_0,
+            "no_output": no_output,
+            "default_ask_loop": default_ask_loop,
+            "shipped_in_vocab": {"right": base_in["right"],
+                                  "wrong": base_in["wrong"],
+                                  "refused": base_in["refused"]},
+            "shipped_outside": {"right": base_out["right"],
+                                 "wrong": base_out["wrong"],
+                                 "refused": base_out["refused"]},
+            "shipped_arc": shipped_arc,
+            "candidate_math": candidate_math,
+        },
+    }
+
+
 # ── binary tasks unchanged ─────────────────────────────────────────────────
 
 def _binary_arg(name: str, q: int) -> str:
@@ -2075,6 +2567,7 @@ def compute() -> Dict[str, object]:
               "invariant_refute": invariant_refute(),
               "ask_coverage": ask_coverage(),
               "count_bar_ask": count_bar_ask(),
+              "governed_refusals": governed_refusals(),
               "lean": _lean(), "tool": _tool(), "queries": QUERIES,
               "demos": list(DEMOS), "in_vocab": list(IN_VOCAB),
               "out_vocab": list(OUT_VOCAB)}

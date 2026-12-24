@@ -4,6 +4,12 @@ tasks (Phase 178, part A).
 
 *Created 22 October 2026.*
 
+*Last altered 24 December 2026 (Phase 504: ``CANDIDATE_HALF`` (``half_logic_zero``)
+and the readable fitted probe helpers ``governed_probe_pool``,
+``governed_ask_choice`` and ``governed_ask_loop`` of
+``COLOUR_INDUCTION_STUDY.md`` §27 are added; measured and not shipped, so
+``FITTED``, the shipped ask and all stored blocks are unchanged).*
+
 *Last altered 24 December 2026 (Phase 503: the count-probe ordering of
 ``COLOUR_INDUCTION_STUDY.md`` §25 ships as the default of ``ask_choice``,
 ``ask_text`` and ``ask_loop`` (``count_probes=True``); ``count_probes=False``
@@ -226,10 +232,12 @@ __all__ = [
     "parse_task", "is_colour_task", "background", "components",
     "operators", "CHAIN_MIN_STEPS", "CHAIN_MAX_STEPS", "CHAIN_STEP_BOUND",
     "chain_steps", "FITTED", "CANDIDATE_FITTED", "CANDIDATE_SMALL",
+    "CANDIDATE_HALF",
     "read_invariants", "invariant_breaks", "refute_by_invariant",
     "read_task", "verdict",
     "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
     "count_probe_pool", "count_ask_choice", "count_ask_loop",
+    "governed_probe_pool", "governed_ask_choice", "governed_ask_loop",
     "local_rule_pool", "local_rule_ask_choice", "local_rule_ask_loop",
     "frame_probe_pool", "frame_ask_choice", "frame_ask_loop",
     "induce_colour_text", "induce_tool_text", "arc_names",
@@ -904,6 +912,56 @@ def _apply_halves(orient: str):
     return apply
 
 
+def _split_zero(g: Grid) -> Optional[Tuple[Grid, Grid]]:
+    """The two halves for the Phase 504 candidate ``half_logic_zero``: an
+    odd width of at least 3 with a middle column of one colour (any colour,
+    including the background), giving two non-empty equal-width halves."""
+    h, w = _shape(g)
+    if w < 3 or w % 2 == 0:
+        return None
+    d = w // 2
+    col = {g[r][d] for r in range(h)}
+    if len(col) != 1:
+        return None
+    left = tuple(tuple(row[:d]) for row in g)
+    right = tuple(tuple(row[d + 1:]) for row in g)
+    if not left or not left[0] or len(left[0]) != len(right[0]):
+        return None
+    return left, right
+
+
+def _fit_half_zero(pairs: Pairs, bg: int):
+    table: Dict[Tuple[bool, bool], int] = {}
+    for x, y in pairs:
+        s = _split_zero(x)
+        if s is None:
+            return None
+        a, b = s
+        if _shape(a) != _shape(y) or _shape(b) != _shape(y):
+            return None
+        for ra, rb, ry in zip(a, b, y):
+            for va, vb, vy in zip(ra, rb, ry):
+                key = (va != 0, vb != 0)
+                if table.setdefault(key, vy) != vy:
+                    return None
+    return table
+
+
+def _apply_half_zero(table, g: Grid, bg: int):
+    s = _split_zero(g)
+    if s is None:
+        return None, ["a divider or two equal halves"]
+    a, b = s
+    keys = {(va != 0, vb != 0) for ra, rb in zip(a, b)
+            for va, vb in zip(ra, rb)}
+    missing = sorted(k for k in keys if k not in table)
+    if missing:
+        return None, [f"half cells {k}" for k in missing]
+    return tuple(tuple(table[(va != 0, vb != 0)]
+                       for va, vb in zip(ra, rb))
+                 for ra, rb in zip(a, b)), []
+
+
 def _enclosed_regions(g: Grid, bg: int) -> List[Tuple[Tuple[int, int], ...]]:
     """The 4-connected regions of enclosed background cells."""
     inside = set(_enclosed(g, bg))
@@ -1248,6 +1306,11 @@ CANDIDATE_FITTED: Family = Family("local_rule_3x3", _fit_local_rule_3x3,
 #: is not in :data:`FITTED` (``COLOUR_INDUCTION_STUDY.md`` §21).
 CANDIDATE_SMALL: Family = Family("local_rule_small", _fit_local_rule_small,
                                  _apply_local_rule_small, True)
+
+#: The Phase 504 zero-off half-logic candidate: measured, not shipped, so it
+#: is not in :data:`FITTED` (``COLOUR_INDUCTION_STUDY.md`` §27).
+CANDIDATE_HALF: Family = Family("half_logic_zero", _fit_half_zero,
+                                _apply_half_zero, False)
 
 
 # ── the invariant reading ──────────────────────────────────────────────────
@@ -2048,6 +2111,114 @@ def count_ask_loop(pairs: Pairs, query: Grid,
     return {"status": r["status"], "answer": r.get("answer"),
             "asks": asks, "no_input": no_input,
             "survivors": [s.name for s in reading["survivors"]],
+            "demonstrations": len(demos)}
+
+
+def governed_probe_pool(pairs: Pairs, query: Grid,
+                        bg: Optional[int] = None) -> List[Grid]:
+    """The Phase 504 ordered probe pool for an ``untested`` reading:
+    :func:`candidate_pool` then :func:`fallback_pool` then
+    :func:`count_probe_pool`, in that fixed order, duplicates removed."""
+    bg = background(pairs, query) if bg is None else bg
+    out: List[Grid] = []
+    seen = set()
+    for g in (candidate_pool(pairs, query, bg)
+              + fallback_pool(pairs, query, bg)
+              + count_probe_pool(pairs, query, bg)):
+        if g not in seen:
+            seen.add(g)
+            out.append(g)
+    return out
+
+
+def governed_ask_choice(pairs: Pairs, query: Grid,
+                        reading: Optional[Dict[str, object]] = None,
+                        fitted: Optional[Sequence[Family]] = None
+                        ) -> Optional[Dict[str, object]]:
+    """The Phase 504 readable fitted probe: for an ``untested`` reading, the
+    first grid of :func:`governed_probe_pool` where every live fitted
+    survivor is fully read and all predicted outputs agree.  Returns
+    ``{"input", "survivors", "reads"}`` or ``None``; the shipped ask is not
+    changed."""
+    fams = tuple(FITTED if fitted is None else fitted)
+    if reading is None:
+        reading = read_task(pairs, query, fitted=fams)
+    if verdict(reading)["status"] != "untested":
+        return None
+    surv: List[Survivor] = reading["survivors"]   # type: ignore[assignment]
+    if not surv:
+        return None
+    live = [s for s in surv if not s.unread]
+    if not live or any(s.output is None for s in live):
+        return None
+    fmap = {f.name: f for f in fams}
+    if any(s.name not in fmap for s in surv):
+        return None
+    bg = int(reading["background"])             # type: ignore[arg-type]
+    for x in governed_probe_pool(pairs, query, bg):
+        outs = []
+        ok = True
+        for s in live:
+            fam = fmap[s.name]
+            p = fam.fit(pairs, bg)
+            if p is None:
+                ok = False
+                break
+            out, unread = fam.apply(p, x, bg)
+            if out is None or unread:
+                ok = False
+                break
+            outs.append(out)
+        if ok and len(set(outs)) == 1:
+            return {"input": x, "survivors": len(surv), "reads": len(live)}
+    return None
+
+
+def governed_ask_loop(pairs: Pairs, query: Grid,
+                      oracle: Callable[[Grid], Optional[Grid]],
+                      max_asks: int = 3,
+                      fitted: Optional[Sequence[Family]] = None
+                      ) -> Dict[str, object]:
+    """The Phase 504 probe loop: while the verdict is ``untested``, ask the
+    oracle for the grid of :func:`governed_ask_choice`, add a grid reply as
+    a demonstration and read afresh, up to ``max_asks`` times.  A no-output
+    reply removes every survivor (all are fully read and predicted an
+    output) and ends ``unsolved`` without a new demonstration.  The shipped
+    ask is unchanged."""
+    fams = tuple(FITTED if fitted is None else fitted)
+    demos = list(pairs)
+    reading = read_task(demos, query, fitted=fams)
+    r = verdict(reading)
+    start_status = r["status"]
+    asks: List[Dict[str, object]] = []
+    no_input = False
+    while r["status"] == "untested" and len(asks) < max_asks:
+        choice = governed_ask_choice(demos, query, reading, fitted=fams)
+        if choice is None:
+            no_input = True
+            break
+        x: Grid = choice["input"]                 # type: ignore[assignment]
+        before = len(reading["survivors"])        # type: ignore[arg-type]
+        y = oracle(x)
+        if y is None:
+            asks.append({"input": grid_text(x), "reply": None,
+                         "before": before, "after": 0,
+                         "status": "no_output"})
+            reading = dict(reading, survivors=[])
+            r = verdict(reading)
+            break
+        demos = demos + [(x, y)]
+        reading = read_task(demos, query, fitted=fams)
+        r = verdict(reading)
+        asks.append({"input": grid_text(x), "reply": grid_text(y),
+                     "before": before,
+                     "after": len(reading["survivors"]),  # type: ignore[arg-type]
+                     "status": r["status"]})
+    return {"status": r["status"], "answer": r.get("answer"),
+            "start_status": start_status, "asks": asks,
+            "no_input": no_input,
+            "survivors": [s.name for s in reading["survivors"]],
+            "tested": r.get("tested", []),
             "demonstrations": len(demos)}
 
 

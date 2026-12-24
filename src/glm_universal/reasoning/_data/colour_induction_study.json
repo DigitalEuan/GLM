@@ -3780,6 +3780,1173 @@
   "shipped_asks": 1,
   "wrong": 0
  },
+ "governed_refusals": {
+  "candidate": "half_logic_zero",
+  "candidate_only": {
+   "arc": {
+    "queries": 50,
+    "refused": 40,
+    "right": 10,
+    "wrong": 0
+   },
+   "changed_rows": 5,
+   "in_vocab": {
+    "queries": 1350,
+    "refused": 162,
+    "right": 1188,
+    "wrong": 0
+   },
+   "on_governed": {
+    "asks": 0,
+    "queries": 20,
+    "refused": 15,
+    "right": 5,
+    "wrong": 0
+   },
+   "on_unsolved": {
+    "queries": 5,
+    "refused": 0,
+    "right": 5,
+    "rows": [
+     {
+      "demos": 2,
+      "family": "half_logic",
+      "query": 7,
+      "seed": 2007,
+      "survivors": [
+       "half_logic_zero"
+      ],
+      "tested": [
+       "half_logic_zero"
+      ]
+     },
+     {
+      "demos": 2,
+      "family": "half_logic",
+      "query": 10,
+      "seed": 2010,
+      "survivors": [
+       "half_logic_zero"
+      ],
+      "tested": [
+       "half_logic_zero"
+      ]
+     },
+     {
+      "demos": 3,
+      "family": "half_logic",
+      "query": 7,
+      "seed": 3007,
+      "survivors": [
+       "half_logic_zero"
+      ],
+      "tested": [
+       "half_logic_zero"
+      ]
+     },
+     {
+      "demos": 3,
+      "family": "half_logic",
+      "query": 22,
+      "seed": 3022,
+      "survivors": [
+       "half_logic_zero"
+      ],
+      "tested": [
+       "half_logic_zero"
+      ]
+     },
+     {
+      "demos": 4,
+      "family": "half_logic",
+      "query": 29,
+      "seed": 4029,
+      "survivors": [
+       "half_logic_zero"
+      ],
+      "tested": [
+       "half_logic_zero"
+      ]
+     }
+    ],
+    "wrong": 0
+   },
+   "on_untested": {
+    "asks": 0,
+    "queries": 15,
+    "refused": 15,
+    "right": 0,
+    "wrong": 0
+   },
+   "outside": {
+    "queries": 450,
+    "refused": 450,
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "chain_steps": 11,
+  "combined": {
+   "arc": {
+    "probes": 0,
+    "queries": 50,
+    "refused": 40,
+    "right": 10,
+    "wrong": 0
+   },
+   "in_vocab": {
+    "asks": 15,
+    "queries": 1350,
+    "refused": 147,
+    "right": 1203,
+    "wrong": 0
+   },
+   "on_governed": {
+    "asks": 15,
+    "queries": 20,
+    "refused": 0,
+    "right": 20,
+    "rows": [
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "colour_map",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "08/07",
+        "reply": "94/98",
+        "status": "answered"
+       }
+      ],
+      "query": 5,
+      "seed": 2005,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "colour_map",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "99/09",
+        "reply": "66/06",
+        "status": "answered"
+       }
+      ],
+      "query": 7,
+      "seed": 2007,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "colour_map",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "0020/8820/0080/8026",
+        "reply": "1181/3381/1131/3184",
+        "status": "answered"
+       }
+      ],
+      "query": 20,
+      "seed": 2020,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "colour_map",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "4249/9204/2294/4474",
+        "reply": "0407/7420/4470/0040",
+        "status": "answered"
+       }
+      ],
+      "query": 21,
+      "seed": 2021,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "0000000/0000000/0000000/0000020/0000000/0220220/0220220",
+        "reply": "0000000/0000000/0000000/0000080/0000000/0440440/0440440",
+        "status": "answered"
+       }
+      ],
+      "query": 1,
+      "seed": 2001,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "0000000/0040000/0044400/0000000/0000000/0000040/0000044",
+        "reply": "0000000/0090000/0099900/0000000/0000000/0000060/0000066",
+        "status": "answered"
+       }
+      ],
+      "query": 5,
+      "seed": 2005,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "0000222/0000000/0000000/0000000/0000200/0000200",
+        "reply": "0000666/0000000/0000000/0000000/0000600/0000600",
+        "status": "answered"
+       }
+      ],
+      "query": 8,
+      "seed": 2008,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "0000000/0000007/0070000/7070000/0077700/0000000",
+        "reply": "0000000/0000004/0050000/4050000/0055500/0000000",
+        "status": "answered"
+       }
+      ],
+      "query": 10,
+      "seed": 2010,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "000000/000200/022000/000000/000000/000000/000000",
+        "reply": "000000/000600/011000/000000/000000/000000/000000",
+        "status": "answered"
+       }
+      ],
+      "query": 12,
+      "seed": 2012,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "000000/000000/099000/000000/000090/990099/000000",
+        "reply": "000000/000000/022000/000000/000020/220022/000000",
+        "status": "answered"
+       }
+      ],
+      "query": 15,
+      "seed": 2015,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "0000000/0000555/0000000/5000000/5000500/5550500/0000000",
+        "reply": "0000000/0000444/0000000/3000000/3000400/3330400/0000000",
+        "status": "answered"
+       }
+      ],
+      "query": 18,
+      "seed": 2018,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "100000/000000/000000/000000/000000/000000/000000",
+        "reply": "900000/000000/000000/000000/000000/000000/000000",
+        "status": "answered"
+       }
+      ],
+      "query": 19,
+      "seed": 2019,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "0000000/0000000/0007000/0077070/7000000/0000000/0000000",
+        "reply": "0000000/0000000/0002000/0022030/3000000/0000000/0000000",
+        "status": "answered"
+       }
+      ],
+      "query": 22,
+      "seed": 2022,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "recolour_by_size",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 1,
+        "before": 1,
+        "input": "0000000/0000000/0000000/0000000/0070770/0770000",
+        "reply": "0000000/0000000/0000000/0000000/0010110/0110000",
+        "status": "answered"
+       }
+      ],
+      "query": 24,
+      "seed": 2024,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 0,
+      "demos": 2,
+      "family": "half_logic",
+      "grade": "right",
+      "probes": [],
+      "query": 7,
+      "seed": 2007,
+      "start_status": "unsolved",
+      "status": "answered"
+     },
+     {
+      "asks": 0,
+      "demos": 2,
+      "family": "half_logic",
+      "grade": "right",
+      "probes": [],
+      "query": 10,
+      "seed": 2010,
+      "start_status": "unsolved",
+      "status": "answered"
+     },
+     {
+      "asks": 1,
+      "demos": 2,
+      "family": "half_logic",
+      "grade": "right",
+      "probes": [
+       {
+        "after": 2,
+        "before": 2,
+        "input": "0005202/0405202/0005222",
+        "reply": "000/010/000",
+        "status": "answered"
+       }
+      ],
+      "query": 25,
+      "seed": 2025,
+      "start_status": "untested",
+      "status": "answered"
+     },
+     {
+      "asks": 0,
+      "demos": 3,
+      "family": "half_logic",
+      "grade": "right",
+      "probes": [],
+      "query": 7,
+      "seed": 3007,
+      "start_status": "unsolved",
+      "status": "answered"
+     },
+     {
+      "asks": 0,
+      "demos": 3,
+      "family": "half_logic",
+      "grade": "right",
+      "probes": [],
+      "query": 22,
+      "seed": 3022,
+      "start_status": "unsolved",
+      "status": "answered"
+     },
+     {
+      "asks": 0,
+      "demos": 4,
+      "family": "half_logic",
+      "grade": "right",
+      "probes": [],
+      "query": 29,
+      "seed": 4029,
+      "start_status": "unsolved",
+      "status": "answered"
+     }
+    ],
+    "wrong": 0
+   },
+   "outside": {
+    "asks": 90,
+    "queries": 450,
+    "refused": 450,
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "controls": {
+   "candidate_math": {
+    "even_split": false,
+    "keys": [
+     [
+      false,
+      false
+     ],
+     [
+      false,
+      true
+     ],
+     [
+      true,
+      false
+     ],
+     [
+      true,
+      true
+     ]
+    ],
+    "missing_unread": "half cells (False, True)",
+    "names": [
+     "colour_map",
+     "recolour_by_size",
+     "recolour_by_rank",
+     "recolour_by_border",
+     "enclosed_fill",
+     "enclosed_fill_by_size",
+     "half_logic_lr",
+     "half_logic_tb",
+     "row_marker_colour"
+    ],
+    "nonuniform_split": false
+   },
+   "default_ask_loop": {
+    "asks": 0,
+    "refused": 20,
+    "right": 0,
+    "wrong": 0
+   },
+   "first_probe": {
+    "asks": 1,
+    "choice": {
+     "input": "08/07",
+     "reads": 1,
+     "survivors": 1
+    },
+    "demos": 2,
+    "family": "colour_map",
+    "input": "08/07",
+    "query": 5,
+    "reply": "94/98",
+    "status": "answered"
+   },
+   "half_logic_2_25": {
+    "choice": {
+     "input": "0005202/0405202/0005222",
+     "reads": 2,
+     "survivors": 2
+    },
+    "reply": "000/010/000",
+    "start_status": "untested",
+    "survivors": [
+     "half_logic_lr",
+     "half_logic_zero"
+    ]
+   },
+   "max_asks_0": {
+    "asks": 0,
+    "no_input": false,
+    "status": "untested"
+   },
+   "no_output": {
+    "asks": 1,
+    "demonstrations": 2,
+    "reply": null,
+    "status": "unsolved"
+   },
+   "shipped_arc": {
+    "refused": 40,
+    "right": 10,
+    "wrong": 0
+   },
+   "shipped_in_vocab": {
+    "refused": 167,
+    "right": 1183,
+    "wrong": 0
+   },
+   "shipped_outside": {
+    "refused": 450,
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "fitted": 9,
+  "governed": {
+   "by_family": {
+    "colour_map": {
+     "unsolved": 0,
+     "untested": 4
+    },
+    "half_logic": {
+     "unsolved": 5,
+     "untested": 1
+    },
+    "recolour_by_size": {
+     "unsolved": 0,
+     "untested": 10
+    }
+   },
+   "queries": 20,
+   "rows": [
+    {
+     "demos": 2,
+     "family": "colour_map",
+     "query": 5,
+     "seed": 2005,
+     "status": "untested",
+     "survivors": [
+      "colour_map"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "colour_map",
+     "query": 7,
+     "seed": 2007,
+     "status": "untested",
+     "survivors": [
+      "colour_map"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "colour_map",
+     "query": 20,
+     "seed": 2020,
+     "status": "untested",
+     "survivors": [
+      "colour_map"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "colour_map",
+     "query": 21,
+     "seed": 2021,
+     "status": "untested",
+     "survivors": [
+      "colour_map"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 1,
+     "seed": 2001,
+     "status": "untested",
+     "survivors": [
+      "recolour_by_size"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 5,
+     "seed": 2005,
+     "status": "untested",
+     "survivors": [
+      "recolour_by_size"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 8,
+     "seed": 2008,
+     "status": "untested",
+     "survivors": [
+      "recolour_by_size"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 10,
+     "seed": 2010,
+     "status": "untested",
+     "survivors": [
+      "recolour_by_size"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 12,
+     "seed": 2012,
+     "status": "untested",
+     "survivors": [
+      "recolour_by_size"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 15,
+     "seed": 2015,
+     "status": "untested",
+     "survivors": [
+      "recolour_by_size"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 18,
+     "seed": 2018,
+     "status": "untested",
+     "survivors": [
+      "recolour_by_size"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 19,
+     "seed": 2019,
+     "status": "untested",
+     "survivors": [
+      "recolour_by_size"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 22,
+     "seed": 2022,
+     "status": "untested",
+     "survivors": [
+      "recolour_by_size"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "recolour_by_size",
+     "query": 24,
+     "seed": 2024,
+     "status": "untested",
+     "survivors": [
+      "recolour_by_size"
+     ]
+    },
+    {
+     "demos": 2,
+     "family": "half_logic",
+     "query": 7,
+     "seed": 2007,
+     "status": "unsolved",
+     "survivors": []
+    },
+    {
+     "demos": 2,
+     "family": "half_logic",
+     "query": 10,
+     "seed": 2010,
+     "status": "unsolved",
+     "survivors": []
+    },
+    {
+     "demos": 2,
+     "family": "half_logic",
+     "query": 25,
+     "seed": 2025,
+     "status": "untested",
+     "survivors": [
+      "half_logic_lr"
+     ]
+    },
+    {
+     "demos": 3,
+     "family": "half_logic",
+     "query": 7,
+     "seed": 3007,
+     "status": "unsolved",
+     "survivors": []
+    },
+    {
+     "demos": 3,
+     "family": "half_logic",
+     "query": 22,
+     "seed": 3022,
+     "status": "unsolved",
+     "survivors": []
+    },
+    {
+     "demos": 4,
+     "family": "half_logic",
+     "query": 29,
+     "seed": 4029,
+     "status": "unsolved",
+     "survivors": []
+    }
+   ],
+   "unsolved": 5,
+   "untested": 15
+  },
+  "operators": 35,
+  "probe_only": {
+   "in_vocab": {
+    "asks": 15,
+    "queries": 1350,
+    "refused": 152,
+    "right": 1198,
+    "wrong": 0
+   },
+   "on_governed": {
+    "asks": 15,
+    "queries": 20,
+    "refused": 5,
+    "right": 15,
+    "wrong": 0
+   },
+   "on_unsolved": {
+    "asks": 0,
+    "queries": 5,
+    "refused": 5,
+    "right": 0,
+    "wrong": 0
+   },
+   "on_untested": {
+    "asks": 15,
+    "queries": 15,
+    "refused": 0,
+    "right": 15,
+    "wrong": 0
+   },
+   "outside": {
+    "asks": 90,
+    "queries": 450,
+    "refused": 450,
+    "right": 0,
+    "wrong": 0
+   },
+   "rows": [
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "colour_map",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "08/07",
+       "reply": "94/98",
+       "status": "answered"
+      }
+     ],
+     "query": 5,
+     "seed": 2005,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "colour_map",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "99/09",
+       "reply": "66/06",
+       "status": "answered"
+      }
+     ],
+     "query": 7,
+     "seed": 2007,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "colour_map",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "0020/8820/0080/8026",
+       "reply": "1181/3381/1131/3184",
+       "status": "answered"
+      }
+     ],
+     "query": 20,
+     "seed": 2020,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "colour_map",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "4249/9204/2294/4474",
+       "reply": "0407/7420/4470/0040",
+       "status": "answered"
+      }
+     ],
+     "query": 21,
+     "seed": 2021,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "0000000/0000000/0000000/0000020/0000000/0220220/0220220",
+       "reply": "0000000/0000000/0000000/0000080/0000000/0440440/0440440",
+       "status": "answered"
+      }
+     ],
+     "query": 1,
+     "seed": 2001,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "0000000/0040000/0044400/0000000/0000000/0000040/0000044",
+       "reply": "0000000/0090000/0099900/0000000/0000000/0000060/0000066",
+       "status": "answered"
+      }
+     ],
+     "query": 5,
+     "seed": 2005,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "0000222/0000000/0000000/0000000/0000200/0000200",
+       "reply": "0000666/0000000/0000000/0000000/0000600/0000600",
+       "status": "answered"
+      }
+     ],
+     "query": 8,
+     "seed": 2008,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "0000000/0000007/0070000/7070000/0077700/0000000",
+       "reply": "0000000/0000004/0050000/4050000/0055500/0000000",
+       "status": "answered"
+      }
+     ],
+     "query": 10,
+     "seed": 2010,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "000000/000200/022000/000000/000000/000000/000000",
+       "reply": "000000/000600/011000/000000/000000/000000/000000",
+       "status": "answered"
+      }
+     ],
+     "query": 12,
+     "seed": 2012,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "000000/000000/099000/000000/000090/990099/000000",
+       "reply": "000000/000000/022000/000000/000020/220022/000000",
+       "status": "answered"
+      }
+     ],
+     "query": 15,
+     "seed": 2015,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "0000000/0000555/0000000/5000000/5000500/5550500/0000000",
+       "reply": "0000000/0000444/0000000/3000000/3000400/3330400/0000000",
+       "status": "answered"
+      }
+     ],
+     "query": 18,
+     "seed": 2018,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "100000/000000/000000/000000/000000/000000/000000",
+       "reply": "900000/000000/000000/000000/000000/000000/000000",
+       "status": "answered"
+      }
+     ],
+     "query": 19,
+     "seed": 2019,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "0000000/0000000/0007000/0077070/7000000/0000000/0000000",
+       "reply": "0000000/0000000/0002000/0022030/3000000/0000000/0000000",
+       "status": "answered"
+      }
+     ],
+     "query": 22,
+     "seed": 2022,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "recolour_by_size",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "0000000/0000000/0000000/0000000/0070770/0770000",
+       "reply": "0000000/0000000/0000000/0000000/0010110/0110000",
+       "status": "answered"
+      }
+     ],
+     "query": 24,
+     "seed": 2024,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 0,
+     "demos": 2,
+     "family": "half_logic",
+     "grade": "refused",
+     "probes": [],
+     "query": 7,
+     "seed": 2007,
+     "start_status": "unsolved",
+     "status": "unsolved"
+    },
+    {
+     "asks": 0,
+     "demos": 2,
+     "family": "half_logic",
+     "grade": "refused",
+     "probes": [],
+     "query": 10,
+     "seed": 2010,
+     "start_status": "unsolved",
+     "status": "unsolved"
+    },
+    {
+     "asks": 1,
+     "demos": 2,
+     "family": "half_logic",
+     "grade": "right",
+     "probes": [
+      {
+       "after": 1,
+       "before": 1,
+       "input": "0005202/0405202/0005222",
+       "reply": "000/010/000",
+       "status": "answered"
+      }
+     ],
+     "query": 25,
+     "seed": 2025,
+     "start_status": "untested",
+     "status": "answered"
+    },
+    {
+     "asks": 0,
+     "demos": 3,
+     "family": "half_logic",
+     "grade": "refused",
+     "probes": [],
+     "query": 7,
+     "seed": 3007,
+     "start_status": "unsolved",
+     "status": "unsolved"
+    },
+    {
+     "asks": 0,
+     "demos": 3,
+     "family": "half_logic",
+     "grade": "refused",
+     "probes": [],
+     "query": 22,
+     "seed": 3022,
+     "start_status": "unsolved",
+     "status": "unsolved"
+    },
+    {
+     "asks": 0,
+     "demos": 4,
+     "family": "half_logic",
+     "grade": "refused",
+     "probes": [],
+     "query": 29,
+     "seed": 4029,
+     "start_status": "unsolved",
+     "status": "unsolved"
+    }
+   ]
+  },
+  "shipped": false
+ },
  "in_vocab": [
   "flip_h",
   "gravity_down",
@@ -6114,7 +7281,7 @@
   },
   "taken": "2026-12-24"
  },
- "source_digest": "9b4af7a1744653111df1f623eafef651efdceb7e0fd41efab6413039ee041fea",
+ "source_digest": "2b024af8f36ca21dbe8a8c9d38cdf2abd809e44e02aae33b57ddab9579335767",
  "synthetic": {
   "by_demos": {
    "2": {

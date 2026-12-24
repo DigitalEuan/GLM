@@ -75,7 +75,12 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   right, 0 wrong, 20 refused of 1,350; fixed tasks `mirror_h` 2024 `120/000` and `recolour_by_size` 2023
   `990/000/009` right in 1 ask; the other six measured candidates stay not shipped; stored ARC 10 right,
   0 wrong, 40 refused; binary 200 of 200; report 11 of 12 marks (only L missed); 6 of 6 study marks met;
-  focused tests 107, 32 in `test_colour_induction.py`.'
+  focused tests 107, 32 in `test_colour_induction.py`. Phase 504 development measurement (seen tasks):
+  the 20 governed refusals (15 `untested`, 5 `unsolved`); `half_logic_zero` alone 5 right in 0 asks, probe
+  alone 15 right in 15 asks, together 20 right, 0 wrong, 15 asks (5 in 0 asks); combined in vocabulary
+  1,203 right, 0 wrong, 147 refused of 1,350; outside combined 0 right, 0 wrong, 450 refused with 90 asks;
+  candidate-only ARC 10 right, 0 wrong, 40 refused; nothing shipped; report 11 of 12 marks (only L missed);
+  6 of 6 study marks met; focused tests 108, 33 in `test_colour_induction.py`.'
 directives:
 - D13
 evidence: []
@@ -345,5 +350,12 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   wrong, 10 refused, 151 asks; coverage 1,330 right, 0 wrong, 20 refused of 1,350; cost bound 26 candidate
   grids per ask, 78 per query), and the other six candidates stay out (both local-rule families, the local-rule
   ask, the frame probe, invariant refutation and the asking continuation); the stored §18–§25 blocks stay
-  as the record with explicit legacy controls.'
+  as the record with explicit legacy controls. A Phase 504 development measurement on the seen tasks diagnoses
+  and measures the 20 governed in-vocabulary refusals left after Phase 503 (15 `untested`, 5 `unsolved`):
+  the candidate family `half_logic_zero` answers the 5 `unsolved` right in 0 asks and a readable fitted
+  probe answers the 15 `untested` right in 15 asks; alone 5 right or 15 right, together 20 right, 0 wrong,
+  0 refused in 15 asks (5 in 0 asks); nothing is shipped (shipped solver 1,183 right, 0 wrong, 167 refused;
+  shipped ask coverage 1,330 right, 20 refused; report 11 of 12 marks with only L missed; marks H1–H5
+  and E1 all 6 met; combined in vocabulary 1,203 right, 0 wrong, 147 refused; outside combined 0 right,
+  0 wrong, 450 refused with 90 asks; candidate-only ARC 10 right, 0 wrong, 40 refused; focused tests 108).'
 wobble_deps: []

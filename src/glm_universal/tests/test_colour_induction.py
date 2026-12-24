@@ -3,6 +3,8 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 24 December 2026 (Phase 504: one test added for the governed refusal measurement of `COLOUR_INDUCTION_STUDY.md` §27 -- `CANDIDATE_HALF` (`half_logic_zero`) and the readable fitted probe helpers exported, their split, fit, unread and control behaviour, the 20 governed refusals (15 `untested`, 5 `unsolved`), the candidate-only 5 right, probe-only 15 right in 15 asks and combined 20 right in 15 asks with 0 wrong, and the stored `governed_refusals` block with its controls and unchanged shipped blocks).*
+
 *Last altered 24 December 2026 (Phase 503: one test added for the shipping decision of `COLOUR_INDUCTION_STUDY.md` §26 -- `shipping_decision` exported and stored, the seven measured candidates decided (the count-probe ordering shipped, the other six not shipped), the shipped ask tallies 147 right, 0 wrong, 0 refused, 149 asks against legacy 137 right, 10 refused, 151 asks, the fixed-task controls, the 1,080-query subset 122 right in 122 asks against legacy 123 asks, cost bound 26/78, and the stored lower blocks unchanged; the old Phase 502 member test now passes `count_probes=False` for the legacy control).*
 
 *Last altered 23 December 2026 (Phase 500: one test added for the
@@ -1627,6 +1629,207 @@ def test_shipping_decision_and_controls_match_phase_503_pre_registration():
     assert report["local_rule_small"]["synthetic"]["in"] == {
         "queries": 1350, "right": 1172, "wrong": 0, "refused": 178}
     assert report["frame_ask"]["asks"] == 29
+    assert report["invariant_refute"]["decision"] == "not_shipped"
+    assert report["met"] == 11 and report["taken"] == 12
+    assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
+
+
+def test_governed_refusals_measure_the_20_governed_refusals_phase_504():
+    assert "CANDIDATE_HALF" in ci.__all__
+    assert "governed_probe_pool" in ci.__all__
+    assert "governed_ask_choice" in ci.__all__
+    assert "governed_ask_loop" in ci.__all__
+    assert "governed_refusals" in cis.__all__
+    assert ci.CANDIDATE_HALF.name == "half_logic_zero"
+    assert ci.CANDIDATE_HALF not in ci.FITTED
+    assert len(ci.FITTED) == 9 and len(ci.operators()) == 35
+    assert len(ci.chain_steps()) == 11
+
+    report = cis.current()
+    assert report is not None
+    d = report["governed_refusals"]
+    assert d["shipped"] is False
+    assert (d["candidate"], d["fitted"], d["operators"],
+            d["chain_steps"]) == ("half_logic_zero", 9, 35, 11)
+    g = d["governed"]
+    assert (g["queries"], g["untested"], g["unsolved"]) == (20, 15, 5)
+    assert g["by_family"] == {
+        "colour_map": {"untested": 4, "unsolved": 0},
+        "recolour_by_size": {"untested": 10, "unsolved": 0},
+        "half_logic": {"untested": 1, "unsolved": 5}}
+    expected_rows = {
+        ("colour_map", 2, 5), ("colour_map", 2, 7),
+        ("colour_map", 2, 20), ("colour_map", 2, 21),
+        ("recolour_by_size", 2, 1), ("recolour_by_size", 2, 5),
+        ("recolour_by_size", 2, 8), ("recolour_by_size", 2, 10),
+        ("recolour_by_size", 2, 12), ("recolour_by_size", 2, 15),
+        ("recolour_by_size", 2, 18), ("recolour_by_size", 2, 19),
+        ("recolour_by_size", 2, 22), ("recolour_by_size", 2, 24),
+        ("half_logic", 2, 25),
+        ("half_logic", 2, 7), ("half_logic", 2, 10),
+        ("half_logic", 3, 7), ("half_logic", 3, 22),
+        ("half_logic", 4, 29)}
+    grew = {(r["family"], r["demos"], r["query"]): r
+            for r in g["rows"]}
+    assert set(grew) == expected_rows
+    assert all(len(r["survivors"]) >= 1 for r in grew.values()
+               if r["status"] == "untested")
+
+    c = d["candidate_only"]
+    assert c["on_governed"] == {
+        "queries": 20, "right": 5, "wrong": 0, "refused": 15, "asks": 0}
+    assert c["on_untested"] == {
+        "queries": 15, "right": 0, "wrong": 0, "refused": 15, "asks": 0}
+    assert (c["on_unsolved"]["queries"], c["on_unsolved"]["right"],
+            c["on_unsolved"]["wrong"], c["on_unsolved"]["refused"]) == (
+        5, 5, 0, 0)
+    assert all(r["survivors"] == ["half_logic_zero"]
+               and r["tested"] == ["half_logic_zero"]
+               for r in c["on_unsolved"]["rows"])
+    assert c["in_vocab"] == {
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
+    assert c["outside"] == {
+        "queries": 450, "right": 0, "wrong": 0, "refused": 450}
+    assert c["arc"] == {
+        "queries": 50, "right": 10, "wrong": 0, "refused": 40}
+    assert c["changed_rows"] == 5
+
+    p = d["probe_only"]
+    assert p["on_governed"] == {
+        "queries": 20, "right": 15, "wrong": 0, "refused": 5, "asks": 15}
+    assert p["on_untested"] == {
+        "queries": 15, "right": 15, "wrong": 0, "refused": 0, "asks": 15}
+    assert p["on_unsolved"] == {
+        "queries": 5, "right": 0, "wrong": 0, "refused": 5, "asks": 0}
+    assert p["in_vocab"] == {
+        "queries": 1350, "right": 1198, "wrong": 0, "refused": 152,
+        "asks": 15}
+    assert p["outside"] == {
+        "queries": 450, "right": 0, "wrong": 0, "refused": 450,
+        "asks": 90}
+    assert len(p["rows"]) == 20
+    prow = {(r["family"], r["demos"], r["query"]): r
+            for r in p["rows"]}
+    assert prow[("colour_map", 2, 5)]["probes"] == [{
+        "input": "08/07", "reply": "94/98", "before": 1, "after": 1,
+        "status": "answered"}]
+    assert all(len(r["probes"]) == 1 for r in prow.values()
+               if r["start_status"] == "untested")
+    assert all(r["status"] == "unsolved" and r["grade"] == "refused"
+               and r["probes"] == []
+               for r in prow.values()
+               if r["start_status"] == "unsolved")
+
+    comb = d["combined"]
+    og = comb["on_governed"]
+    assert {k: og[k] for k in ("queries", "right", "wrong", "refused",
+                               "asks")} == {
+        "queries": 20, "right": 20, "wrong": 0, "refused": 0,
+        "asks": 15}
+    assert len(og["rows"]) == 20
+    hist = {}
+    for r in og["rows"]:
+        hist[str(r["asks"])] = hist.get(str(r["asks"]), 0) + 1
+    assert hist == {"0": 5, "1": 15}
+    crow = {(r["family"], r["demos"], r["query"]): r
+            for r in og["rows"]}
+    assert crow[("colour_map", 2, 5)]["probes"][0]["input"] == "08/07"
+    assert crow[("colour_map", 2, 5)]["probes"][0]["reply"] == "94/98"
+    assert crow[("half_logic", 2, 7)]["start_status"] == "unsolved"
+    assert crow[("half_logic", 2, 7)]["asks"] == 0
+    assert crow[("half_logic", 2, 7)]["grade"] == "right"
+    assert crow[("half_logic", 2, 25)]["probes"][0]["input"] == (
+        "0005202/0405202/0005222")
+    assert crow[("half_logic", 2, 25)]["probes"][0]["reply"] == (
+        "000/010/000")
+    assert all(r["grade"] == "right" for r in og["rows"])
+    assert comb["in_vocab"] == {
+        "queries": 1350, "right": 1203, "wrong": 0, "refused": 147,
+        "asks": 15}
+    assert comb["outside"] == {
+        "queries": 450, "right": 0, "wrong": 0, "refused": 450,
+        "asks": 90}
+    assert comb["arc"] == {
+        "queries": 50, "right": 10, "wrong": 0, "refused": 40,
+        "probes": 0}
+
+    ctrl = d["controls"]
+    assert ctrl["first_probe"] == {
+        "family": "colour_map", "demos": 2, "query": 5,
+        "choice": {"input": "08/07", "survivors": 1, "reads": 1},
+        "input": "08/07", "reply": "94/98", "status": "answered",
+        "asks": 1}
+    assert ctrl["half_logic_2_25"] == {
+        "survivors": ["half_logic_lr", "half_logic_zero"],
+        "start_status": "untested",
+        "choice": {"input": "0005202/0405202/0005222",
+                   "survivors": 2, "reads": 2},
+        "reply": "000/010/000"}
+    assert ctrl["max_asks_0"] == {
+        "status": "untested", "asks": 0, "no_input": False}
+    assert ctrl["no_output"] == {
+        "status": "unsolved", "asks": 1, "reply": None,
+        "demonstrations": 2}
+    assert ctrl["default_ask_loop"] == {
+        "right": 0, "wrong": 0, "refused": 20, "asks": 0}
+    assert ctrl["shipped_in_vocab"] == {
+        "right": 1183, "wrong": 0, "refused": 167}
+    assert ctrl["shipped_outside"] == {
+        "right": 0, "wrong": 0, "refused": 450}
+    assert ctrl["shipped_arc"] == {
+        "right": 10, "wrong": 0, "refused": 40}
+    math = ctrl["candidate_math"]
+    assert math["names"] == [f.name for f in ci.FITTED]
+    assert math["keys"] == [[False, False], [False, True],
+                            [True, False], [True, True]]
+    assert math["even_split"] is False
+    assert math["nonuniform_split"] is False
+    assert math["missing_unread"] == "half cells (False, True)"
+
+    pairs, (qx, qy), rule = cis.task_with_rule("colour_map", 2005, 2)
+    choice = ci.governed_ask_choice(pairs, qx)
+    assert choice == {"input": ci.parse_grid("08/07"), "survivors": 1,
+                      "reads": 1}
+    assert choice["input"] in ci.governed_probe_pool(pairs, qx)
+    loop = ci.governed_ask_loop(pairs, qx, rule)
+    assert loop["status"] == "answered" and loop["answer"] == qy
+    assert loop["tested"] == ["colour_map"]
+    assert len(loop["asks"]) == 1 and loop["demonstrations"] == 3
+    loop0 = ci.governed_ask_loop(pairs, qx, rule, max_asks=0)
+    assert loop0["status"] == "untested" and loop0["asks"] == []
+    assert loop0["no_input"] is False
+    loopn = ci.governed_ask_loop(pairs, qx, lambda g: None)
+    assert loopn["status"] == "unsolved" and len(loopn["asks"]) == 1
+    assert loopn["asks"][0]["reply"] is None
+    assert loopn["demonstrations"] == 2
+
+    hp, (hqx, hqy), hrule = cis.task_with_rule("half_logic", 2007, 2)
+    table = ci.CANDIDATE_HALF.fit(hp, ci.background(hp, hqx))
+    assert table is not None and len(table) == 4
+    out, unread = ci.CANDIDATE_HALF.apply(table, hqx,
+                                          ci.background(hp, hqx))
+    assert out == hqy and unread == []
+    assert ci.CANDIDATE_HALF.fit(
+        [(((1, 0), (0, 1)), ((1, 0), (0, 1)))], 0) is None
+    assert ci.CANDIDATE_HALF.fit(
+        [(((1, 0, 2), (0, 1, 2)), ((1, 2), (0, 2)))], 0) is None
+    assert ci.CANDIDATE_HALF.fit([(((1, 0, 2),), ((1, 0),))], 0) is None
+    hp25, (hqx25, _hqy25), _hrule25 = cis.task_with_rule(
+        "half_logic", 2025, 2)
+    reading = ci.read_task(hp25, hqx25,
+                           fitted=ci.FITTED + (ci.CANDIDATE_HALF,))
+    assert ci.verdict(reading)["survivors"] == [
+        "half_logic_lr", "half_logic_zero"]
+    choice25 = ci.governed_ask_choice(
+        hp25, hqx25, reading=reading,
+        fitted=ci.FITTED + (ci.CANDIDATE_HALF,))
+    assert choice25 == {"input": ci.parse_grid(
+        "0005202/0405202/0005222"), "survivors": 2, "reads": 2}
+
+    assert report["shipping_decision"]["shipped"] == [
+        "count_probe_ordering"]
+    assert report["count_bar_ask"]["new"]["right"] == 147
+    assert report["ask_coverage"]["right"] == 137
     assert report["invariant_refute"]["decision"] == "not_shipped"
     assert report["met"] == 11 and report["taken"] == 12
     assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
