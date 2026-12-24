@@ -2,8 +2,8 @@
  "answered": 22,
  "bands": {
   "low": {
-   "agree": 7,
-   "rate": "7/13",
+   "agree": 6,
+   "rate": "6/13",
    "terms": 13
   },
   "middle": {
@@ -19,8 +19,8 @@
  },
  "control": {
   "low": {
-   "agree": 3,
-   "rate": "3/7",
+   "agree": 4,
+   "rate": "4/7",
    "terms": 7
   },
   "middle": {
@@ -29,8 +29,8 @@
    "terms": 7
   },
   "top": {
-   "agree": 4,
-   "rate": "1/2",
+   "agree": 2,
+   "rate": "1/4",
    "terms": 8
   }
  },
@@ -45,29 +45,29 @@
  "met": 2,
  "refused": [
   {
-   "refusal": "the corpus mentions 'TGIC' in 153 sentences of 65 documents but no sentence defines it by a declared pattern",
+   "refusal": "the corpus mentions 'TGIC' in 155 sentences of 67 documents but no sentence defines it by a declared pattern",
    "term": "TGIC"
   },
   {
-   "refusal": "the corpus mentions 'Construction A/B/C' in 33 sentences of 20 documents but no sentence defines it by a declared pattern",
+   "refusal": "the corpus mentions 'Construction A/B/C' in 34 sentences of 21 documents but no sentence defines it by a declared pattern",
    "term": "Construction A/B/C"
   },
   {
-   "refusal": "the corpus mentions 'Hull certificate' in 40 sentences of 15 documents but no sentence defines it by a declared pattern",
+   "refusal": "the corpus mentions 'Hull certificate' in 42 sentences of 17 documents but no sentence defines it by a declared pattern",
    "term": "Hull certificate"
   },
   {
-   "refusal": "the corpus mentions 'Query kind' in 314 sentences of 114 documents but no sentence defines it by a declared pattern",
+   "refusal": "the corpus mentions 'Query kind' in 360 sentences of 138 documents but no sentence defines it by a declared pattern",
    "term": "Query kind"
   },
   {
-   "refusal": "the corpus mentions 'Licensing' in 148 sentences of 61 documents but no sentence defines it by a declared pattern",
+   "refusal": "the corpus mentions 'Licensing' in 154 sentences of 67 documents but no sentence defines it by a declared pattern",
    "term": "Licensing"
   }
  ],
  "rows": [
   {
-   "address": "src/glm_universal/reasoning/information_loss.py#p22.s0",
+   "address": "archive/MASTER_PLAN_ARCHIVE.md#p60.s1",
    "agrees": true,
    "band": "low",
    "grade": 3,
@@ -78,7 +78,7 @@
     "written": false
    },
    "score": 1,
-   "source": "docstring",
+   "source": "archive or supplied",
    "strength": 2,
    "support": 3,
    "term": "Carrier"
@@ -169,7 +169,7 @@
    "term": "UBP"
   },
   {
-   "address": "studies/GLM_ACADEMIC_PAPER.md#p754.s0",
+   "address": "studies/GLM_ACADEMIC_PAPER.md#p812.s0",
    "agrees": true,
    "band": "middle",
    "grade": 3,
@@ -182,7 +182,7 @@
    "score": 2,
    "source": "state document",
    "strength": 2,
-   "support": 2,
+   "support": 3,
    "term": "GLM"
   },
   {
@@ -216,11 +216,11 @@
    "score": 1,
    "source": "archive or supplied",
    "strength": 2,
-   "support": 4,
+   "support": 5,
    "term": "Golay code"
   },
   {
-   "address": "source_material/ToDo/squares_in_squares/scripts/leech_address.py#p0.s2",
+   "address": "source_material/done/squares_in_squares/scripts/leech_address.py#p0.s2",
    "agrees": false,
    "band": "low",
    "grade": 1,
@@ -288,20 +288,20 @@
    "term": "Escalation"
   },
   {
-   "address": "src/lean/RequestProject/GLM/Escalation/MASTER_VIEW.md#p17.s0",
+   "address": "src/lean/RequestProject/GLM/Stack.lean#p0.s7",
    "agrees": false,
    "band": "middle",
    "grade": 1,
    "parts": {
     "half": false,
-    "strongest": false,
+    "strongest": true,
     "two": true,
-    "written": true
+    "written": false
    },
    "score": 2,
-   "source": "state document",
-   "strength": 1,
-   "support": 2,
+   "source": "Lean doc comment",
+   "strength": 0,
+   "support": 3,
    "term": "Refinement"
   },
   {
@@ -322,10 +322,10 @@
    "term": "Deep hole"
   },
   {
-   "address": "src/glm_universal/reasoning/_data/evidence_model_study.json#p3.s0",
-   "agrees": true,
+   "address": "src/glm_universal/tests/test_comparison_classes.py#p0.s1",
+   "agrees": false,
    "band": "low",
-   "grade": 2,
+   "grade": 0,
    "parts": {
     "half": false,
     "strongest": false,
@@ -333,9 +333,9 @@
     "written": false
    },
    "score": 1,
-   "source": "data file",
+   "source": "docstring",
    "strength": 2,
-   "support": 5,
+   "support": 3,
    "term": "Register"
   },
   {
@@ -373,7 +373,7 @@
    "term": "Faculty"
   },
   {
-   "address": "src/glm_universal/reasoning/_data/evidence_model_study.json#p2.s0",
+   "address": "archive/DEVELOPMENT_NOTES_ARCHIVE.md#p223.s0",
    "agrees": true,
    "band": "middle",
    "grade": 3,
@@ -384,7 +384,7 @@
     "written": false
    },
    "score": 2,
-   "source": "data file",
+   "source": "archive or supplied",
    "strength": 1,
    "support": 6,
    "term": "Tier 0"
@@ -441,13 +441,13 @@
    "term": "Sandbox"
   }
  ],
- "source_digest": "6f9da5b1f5d0c1cd7e17a980beadfcc089402dede48d58065a4afba69c1547a1",
+ "source_digest": "4ca7d53cce59ac308c0fca445f6ba1a4db62cb88a4533ab84b407c246b08af48",
  "taken": 5,
  "terms": 27,
  "two_way": {
   "strong": {
-   "agree": 11,
-   "rate": "11/18",
+   "agree": 10,
+   "rate": "5/9",
    "terms": 18
   },
   "weak": {
