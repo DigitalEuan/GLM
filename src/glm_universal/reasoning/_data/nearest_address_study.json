@@ -12,6 +12,14 @@
     "id": "unknown-nonsense"
    },
    {
+    "cause": "9 December 2026: three vision probes were ported (commit 936953a4), so the census reads 36 probes where the baseline reads 33",
+    "id": "report-capabilities"
+   },
+   {
+    "cause": "undeclared",
+    "id": "report-blueprint"
+   },
+   {
     "cause": "the tree: the Lean declaration count, measured live",
     "id": "report-lean"
    },
@@ -58,13 +66,69 @@
    {
     "cause": "the tree: the anonymous register's queries are the relay's strides",
     "id": "report-anonymous"
+   },
+   {
+    "cause": "undeclared",
+    "id": "comparative-cold-star-hotter-than-hot-tea"
+   },
+   {
+    "cause": "undeclared",
+    "id": "comparative-hot-tea-hotter-than-cold-tea"
+   },
+   {
+    "cause": "undeclared",
+    "id": "comparative-false-claim"
+   },
+   {
+    "cause": "undeclared",
+    "id": "comparative-equative"
+   },
+   {
+    "cause": "undeclared",
+    "id": "ordering-atomic-weight"
+   },
+   {
+    "cause": "undeclared",
+    "id": "ordering-derived-coordinate"
+   },
+   {
+    "cause": "undeclared",
+    "id": "ordering-unreadable"
+   },
+   {
+    "cause": "undeclared",
+    "id": "extremum-heaviest"
+   },
+   {
+    "cause": "undeclared",
+    "id": "extremum-lightest"
+   },
+   {
+    "cause": "undeclared",
+    "id": "scales-mass-across-tables"
+   },
+   {
+    "cause": "undeclared",
+    "id": "scales-energy-across-units"
    }
   ],
   "present": 202,
   "same_status": 202,
-  "same_text": 189,
+  "same_text": 176,
   "undeclared": [
-   "report-unknown-subject"
+   "report-blueprint",
+   "report-unknown-subject",
+   "comparative-cold-star-hotter-than-hot-tea",
+   "comparative-hot-tea-hotter-than-cold-tea",
+   "comparative-false-claim",
+   "comparative-equative",
+   "ordering-atomic-weight",
+   "ordering-derived-coordinate",
+   "ordering-unreadable",
+   "extremum-heaviest",
+   "extremum-lightest",
+   "scales-mass-across-tables",
+   "scales-energy-across-units"
   ]
  },
  "marks": {
@@ -365,7 +429,7 @@
    "refused_head_tied": 128
   }
  },
- "source_digest": "29761651339a819d0e5749f61eea8197f9b67238111435e7f44f42516deb13c5",
+ "source_digest": "579e979bd7e3cc0cd78a924d0965d8e3e1468d1f0458506c78ce4604bfdee53d",
  "taken": 7,
  "wiring": {
   "census": {
