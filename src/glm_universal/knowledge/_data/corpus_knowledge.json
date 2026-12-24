@@ -1,0 +1,1479 @@
+{
+ "additivity": {
+  "documents": 5328,
+  "reverse_order_equal": true,
+  "signature": "735306e8a0c66b7963ef12af3d53a055f08e9dddf3e1ba06a81201b693322ea9",
+  "sum_of_halves_equal": true
+ },
+ "amended": {
+  "K3'": false,
+  "K8'": false
+ },
+ "amended_met": 0,
+ "corpus": {
+  "digest": "c12304fb11c92339ab7f3c4035da9605c1c45a58acd13c6fe95118a909597aae",
+  "documents": 6666,
+  "sentences": 360433,
+  "tokens": 7044742,
+  "vocabulary": 87075
+ },
+ "define": {
+  "answered": 55,
+  "nonsense_refused": 80,
+  "rows": [
+   {
+    "address": "source_material/ToDo/exact_arithmetic_study/exact_arithmetic_study/PREREGISTRATION.md#p10.s0",
+    "answered": true,
+    "backwards": "tcaxe",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "exact"
+   },
+   {
+    "address": "src/glm_universal/reasoning/now_receipt.py#p35.s0",
+    "answered": true,
+    "backwards": "yltcaxe",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "exactly"
+   },
+   {
+    "address": "studies/MACHINE_READING_STUDY.md#p8.s1",
+    "answered": true,
+    "backwards": "tsrif",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "first"
+   },
+   {
+    "address": "src/glm_universal/runtime/symbolic_frames.py#p3.s1",
+    "answered": true,
+    "backwards": "daer",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "read"
+   },
+   {
+    "address": "src/lean/RequestProject/GLM/Golay/Sextet.lean#p2.s20",
+    "answered": true,
+    "backwards": "edoc",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "code"
+   },
+   {
+    "address": "src/glm_universal/corpus/README.md#p17.s0",
+    "answered": true,
+    "backwards": "kcehc",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "check"
+   },
+   {
+    "address": "studies/COLOUR_INDUCTION_STUDY.md#p257.s3",
+    "answered": true,
+    "backwards": "eerht",
+    "backwards_refused": true,
+    "pattern": "copula:are",
+    "term": "three"
+   },
+   {
+    "address": "studies/ENGINEERING_LANGUAGE_STUDY.md#p67.s2",
+    "answered": true,
+    "backwards": "esahp",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "phase"
+   },
+   {
+    "address": "studies/STEPWISE_TWO_STUDY.md#p13.s12",
+    "answered": true,
+    "backwards": "eulav",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "value"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "reven",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "never"
+   },
+   {
+    "address": "src/glm_universal/evaluation/primality_certificate_cases.py#p0.s3",
+    "answered": true,
+    "backwards": "enon",
+    "backwards_refused": true,
+    "pattern": "copula:means",
+    "term": "none"
+   },
+   {
+    "address": "src/glm_universal/migration/store.py#p0.s2",
+    "answered": true,
+    "backwards": "ssalc",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "class"
+   },
+   {
+    "address": "source_material/done/squares_in_squares/111-CALIBRATED-RELAXATION-SOLVER.md#p26.s0",
+    "answered": true,
+    "backwards": "rebmun",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "number"
+   },
+   {
+    "address": "studies/ORDERING_STUDY.md#p18.s1",
+    "answered": true,
+    "backwards": "eurt",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "true"
+   },
+   {
+    "address": "studies/HELD_PRECISION_STUDY.md#p15.s1",
+    "answered": true,
+    "backwards": "deralced",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "declared"
+   },
+   {
+    "address": "studies/LEAN_ADDRESS_STUDY.md#p73.s0",
+    "answered": true,
+    "backwards": "tset",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "test"
+   },
+   {
+    "address": "studies/ANSWER_DASHBOARD_STUDY.md#p21.s0",
+    "answered": true,
+    "backwards": "redro",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "order"
+   },
+   {
+    "address": "src/glm_universal/reasoning/carrier_read.py#p6.s1",
+    "answered": true,
+    "backwards": "gnihton",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "nothing"
+   },
+   {
+    "address": "source_material/done/squares_in_squares/72-SYNTHESIS-AND-NEXT.md#p11.s8",
+    "answered": true,
+    "backwards": "elbat",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "table"
+   },
+   {
+    "address": "MASTER_PLAN.md#p518.s0",
+    "answered": true,
+    "backwards": "nael",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "lean"
+   },
+   {
+    "address": "src/glm_universal/reasoning/held_precision.py#p8.s0",
+    "answered": true,
+    "backwards": "regetni",
+    "backwards_refused": true,
+    "pattern": "gloss:,",
+    "term": "integer"
+   },
+   {
+    "address": "studies/PROSE_DEFINITIONS_STUDY.md#p26.s0",
+    "answered": true,
+    "backwards": "elif",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "file"
+   },
+   {
+    "address": "src/glm_universal/runtime/semantic_plan.py#p0.s18",
+    "answered": true,
+    "backwards": "rewsna",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "answer"
+   },
+   {
+    "address": "source_material/done/squares_in_squares/61-BLOCK45.md#p5.s0",
+    "answered": true,
+    "backwards": "tnuoc",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "count"
+   },
+   {
+    "address": "src/glm_universal/lean_check.py#p3.s4",
+    "answered": true,
+    "backwards": "eludom",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "module"
+   },
+   {
+    "address": "src/glm_universal/evaluation/third_sort_cases.py#p0.s9",
+    "answered": true,
+    "backwards": "atad",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "data"
+   },
+   {
+    "address": "studies/ADVERSARIAL_SET_STUDY.md#p16.s2",
+    "answered": true,
+    "backwards": "tsil",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "list"
+   },
+   {
+    "address": "archive/MASTER_PLAN_ARCHIVE.md#p627.s1",
+    "answered": true,
+    "backwards": "dnuor",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "round"
+   },
+   {
+    "address": "MASTER_PLAN.md#p526.s5",
+    "answered": true,
+    "backwards": "derusaem",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "measured"
+   },
+   {
+    "address": "source_material/done/squares_in_squares/23-SEED-WHEELS.md#p13.s0",
+    "answered": true,
+    "backwards": "ruof",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "four"
+   },
+   {
+    "address": "src/glm_universal/reasoning/reach_program.py#p11.s2",
+    "answered": true,
+    "backwards": "etats",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "state"
+   },
+   {
+    "address": "src/glm_universal/tests/test_tool_machine.py#p4.s0",
+    "answered": true,
+    "backwards": "pets",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "step"
+   },
+   {
+    "address": "src/glm_universal/runtime/toolbox.py#p65.s0",
+    "answered": true,
+    "backwards": "eman",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "name"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "tonnac",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "cannot"
+   },
+   {
+    "address": "studies/GLM_ACADEMIC_PAPER.md#p511.s6",
+    "answered": true,
+    "backwards": "elur",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "rule"
+   },
+   {
+    "address": "src/glm_universal/reasoning/dimension_layers.py#p13.s1",
+    "answered": true,
+    "backwards": "orez",
+    "backwards_refused": true,
+    "pattern": "copula:means",
+    "term": "zero"
+   },
+   {
+    "address": "studies/MACHINE_READING_STUDY.md#p38.s2",
+    "answered": true,
+    "backwards": "stset",
+    "backwards_refused": true,
+    "pattern": "copula:are",
+    "term": "tests"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "sdloh",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "holds"
+   },
+   {
+    "address": "source_material/ToDo/spatial_arithmetic_study/aristotle/01/Main.lean#p25.s0",
+    "answered": true,
+    "backwards": "meroeht",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "theorem"
+   },
+   {
+    "address": "archive/MASTER_PLAN_ARCHIVE.md#p515.s2",
+    "answered": true,
+    "backwards": "ecittal",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "lattice"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "tcartbus stnenopxe",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "exponents subtract"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "dda stnenopxe",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "exponents add"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "kcolb puorg",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "group block"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "edoc kcolb",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "block code"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "deretla tsal",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "last altered"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "mlg tcejorptseuqer",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "requestproject glm"
+   },
+   {
+    "address": "source_material/ToDo/cent_compiler_v12/cent_compiler/program.py#p19.s0",
+    "answered": true,
+    "backwards": "lanoitar tcaxe",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "exact rational"
+   },
+   {
+    "address": "src/lean/RequestProject/GLM/Rule30/Frontier.lean#p0.s1",
+    "answered": true,
+    "backwards": "nmuloc ertnec",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "centre column"
+   },
+   {
+    "address": "source_material/done/squares_in_squares/scripts/leech_address.py#p0.s2",
+    "answered": true,
+    "backwards": "ecittal hceel",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "leech lattice"
+   },
+   {
+    "address": "source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1",
+    "answered": true,
+    "backwards": "edoc yalog",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "golay code"
+   },
+   {
+    "address": ".venv/lib/python3.12/site-packages/pip/_internal/utils/misc.py#p49.s0",
+    "answered": true,
+    "backwards": "erongi epyt",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "type ignore"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "seiduts dm",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "md studies"
+   },
+   {
+    "address": "src/glm_universal/reasoning/planner_ladder_study.py#p3.s0",
+    "answered": true,
+    "backwards": "elif nael",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "lean file"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "nib rsu",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "usr bin"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "vne nib",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "bin env"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "kcehc dleh",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "held check"
+   },
+   {
+    "address": "source_material/ToDo/cent_compiler_v12/README.md#p4.s0",
+    "answered": true,
+    "backwards": "amgis atled",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "delta sigma"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "noitacifirev nael",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "lean verification"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "reterpretni hserf",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "fresh interpreter"
+   },
+   {
+    "address": "source_material/done/squares_in_squares/STATUS.md#p0.s0",
+    "answered": true,
+    "backwards": "dm sutats",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "status md"
+   },
+   {
+    "address": "source_material/done/HISTORY_RECORDED_NOW_V3_STUDY.md#p85.s0",
+    "answered": true,
+    "backwards": "eloh peed",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "deep hole"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "dneppa yrots",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "story append"
+   },
+   {
+    "address": "source_material/ToDo/spatial_arithmetic_study/aristotle/05/DIMENSION_MAP.md#p27.s0",
+    "answered": true,
+    "backwards": "suidar gnirevoc",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "covering radius"
+   },
+   {
+    "address": "src/lean/RequestProject/GLM/Rule30/HYPOTHESIS_ENGINE.md#p24.s16",
+    "answered": true,
+    "backwards": "lanogaid tfel",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "left diagonal"
+   },
+   {
+    "address": "src/lean/RequestProject/GLM/Rule30/HISTORY.md#p412.s2",
+    "answered": true,
+    "backwards": "dm emdaer",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "readme md"
+   },
+   {
+    "address": "STATUS.md#p52.s3",
+    "answered": true,
+    "backwards": "tnemerusaem derots",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "stored measurement"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "hpargarap dneppa",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "append paragraph"
+   },
+   {
+    "address": "MASTER_PLAN.md#p453.s21",
+    "answered": true,
+    "backwards": "nekat er",
+    "backwards_refused": true,
+    "pattern": "gloss:,",
+    "term": "re taken"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "ssap stset",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "tests pass"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "detciderp ledom",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "model predicted"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "gnorw detciderp",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "predicted wrong"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "ledom nosaer",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "reason model"
+   },
+   {
+    "address": "source_material/done/squares_in_squares/scripts/shared_box.py#p63.s1",
+    "answered": true,
+    "backwards": "mrof desolc",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "closed form"
+   },
+   {
+    "address": "src/glm_universal/evaluation/hidden_memory_heldout.py#p3.s0",
+    "answered": true,
+    "backwards": "snoitseuq deralced",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "declared questions"
+   },
+   {
+    "address": "MASTER_PLAN.md#p632.s2",
+    "answered": true,
+    "backwards": "yp mlg",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "glm py"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "nar kcehc",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "check ran"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "eno yltcaxe",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "exactly one"
+   },
+   {
+    "address": "STATUS.md#p92.s4",
+    "answered": true,
+    "backwards": "tab mlg",
+    "backwards_refused": true,
+    "pattern": "gloss:,",
+    "term": "glm bat"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "deretsiger erp",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "pre registered"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "nuf retlif",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "filter fun"
+   }
+  ],
+  "terms": 80
+ },
+ "define_bold": {
+  "answered": 52,
+  "nonsense_refused": 57,
+  "rows": [
+   {
+    "address": "studies/DOCUMENT_TREE_STUDY.md#p21.s6",
+    "answered": true,
+    "backwards": "tem",
+    "backwards_refused": true,
+    "pattern": "gloss:,",
+    "term": "met"
+   },
+   {
+    "address": "studies/DIMENSIONS_EXPLORATIONS_STUDY.md#p31.s2",
+    "answered": true,
+    "backwards": "tcidrev",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "verdict"
+   },
+   {
+    "address": "studies/RESUMED_DIALOGUE_STUDY.md#p3.s2",
+    "answered": true,
+    "backwards": "noitseuq",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "question"
+   },
+   {
+    "address": "studies/INTEGER_WHEEL_STUDY.md#p45.s0",
+    "answered": true,
+    "backwards": "erugif gnidiced",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "deciding figure"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "yb detupmocer",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "recomputed by"
+   },
+   {
+    "address": "src/lean/RequestProject/GLM/PythonSpeech.lean#p11.s0",
+    "answered": true,
+    "backwards": "ton",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "not"
+   },
+   {
+    "address": "MASTER_PLAN.md#p1291.s0",
+    "answered": true,
+    "backwards": "tliub saw tahw",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "what was built"
+   },
+   {
+    "address": "MASTER_PLAN.md#p526.s5",
+    "answered": true,
+    "backwards": "derusaem",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "measured"
+   },
+   {
+    "address": "studies/BLOCKERS_STUDY.md#p55.s0",
+    "answered": true,
+    "backwards": "demialc ton",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "not claimed"
+   },
+   {
+    "address": "MASTER_PLAN.md#p518.s0",
+    "answered": true,
+    "backwards": "nael",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "lean"
+   },
+   {
+    "address": "MASTER_PLAN.md#p530.s9",
+    "answered": true,
+    "backwards": "tfel",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "left"
+   },
+   {
+    "address": "MASTER_PLAN.md#p1359.s1",
+    "answered": true,
+    "backwards": "lasufer",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "refusal"
+   },
+   {
+    "address": "studies/GLM_UNIFICATION_BLUEPRINT_AUDIT.md#p34.s1",
+    "answered": true,
+    "backwards": "detufer",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "refuted"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "yreve",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "every"
+   },
+   {
+    "address": "studies/GLM_UNIFICATION_BLUEPRINT_AUDIT.md#p30.s4",
+    "answered": true,
+    "backwards": "demrifnoc",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "confirmed"
+   },
+   {
+    "address": "source_material/done/Rule30_GLM_Study/rounds/rule30_round13/r13_glm_vocabulary_output.txt#p2.s2",
+    "answered": true,
+    "backwards": "on",
+    "backwards_refused": false,
+    "pattern": "gloss::",
+    "term": "no"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "dnuor punaelc",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "cleanup round"
+   },
+   {
+    "address": "MASTER_PLAN.md#p868.s1",
+    "answered": true,
+    "backwards": "dessim",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "missed"
+   },
+   {
+    "address": "studies/CONSTRUCTION_LADDER_STUDY.md#p35.s1",
+    "answered": true,
+    "backwards": "derusaem ti tahw",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "what it measured"
+   },
+   {
+    "address": "studies/RGB_WORKING_STUDY.md#p34.s1",
+    "answered": true,
+    "backwards": "desufer",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "refused"
+   },
+   {
+    "address": "studies/GLM_Complete_Number_Theory_Evidence.md#p236.s1",
+    "answered": true,
+    "backwards": "devorp",
+    "backwards_refused": true,
+    "pattern": "copula:means",
+    "term": "proved"
+   },
+   {
+    "address": "studies/CONTEXT_FRAMES_STUDY.md#p29.s0",
+    "answered": true,
+    "backwards": "noitavired",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "derivation"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "epahs niahc eht",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "the chain shape"
+   },
+   {
+    "address": "studies/BEZOUT_REACH_STUDY.md#p50.s5",
+    "answered": true,
+    "backwards": "smeti renwo dekrap",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "parked owner items"
+   },
+   {
+    "address": "studies/GLM_ACADEMIC_PAPER.md#p808.s49",
+    "answered": true,
+    "backwards": "nepo",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "open"
+   },
+   {
+    "address": "studies/AIM_CLAIMS_REVIEW.md#p10.s4",
+    "answered": true,
+    "backwards": "enigne sisehtopyh",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "hypothesis engine"
+   },
+   {
+    "address": "src/glm_universal/tests/test_exact_arithmetic.py#p7.s1",
+    "answered": true,
+    "backwards": "dnik",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "kind"
+   },
+   {
+    "address": "studies/PYTHON_SPEECH_STUDY.md#p19.s2",
+    "answered": true,
+    "backwards": "dna",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "and"
+   },
+   {
+    "address": "src/glm_universal/runtime/semantic_plan.py#p0.s18",
+    "answered": true,
+    "backwards": "rewsna",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "answer"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "tem ton",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "not met"
+   },
+   {
+    "address": "source_material/done/squares_in_squares/04-RUN-LOG.md#p152.s3",
+    "answered": true,
+    "backwards": "slortnoc",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "controls"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "ward",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "draw"
+   },
+   {
+    "address": "src/lean/RequestProject/GLM/Golay/Sextet.lean#p2.s20",
+    "answered": true,
+    "backwards": "edoc",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "code"
+   },
+   {
+    "address": "src/lean/RequestProject/GLM/Rule30/RunCountLaw.lean#p0.s15",
+    "answered": true,
+    "backwards": "eslaf",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "false"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "smialc elbaifislaf",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "falsifiable claims"
+   },
+   {
+    "address": "studies/TYPED_OPERATORS_STUDY.md#p22.s1",
+    "answered": true,
+    "backwards": "sey",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "yes"
+   },
+   {
+    "address": "studies/CORPUS_DEFINITIONS_STUDY.md#p48.s0",
+    "answered": true,
+    "backwards": "sserdda",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "address"
+   },
+   {
+    "address": "studies/RETRIEVED_LEAN_STUDY.md#p8.s1",
+    "answered": true,
+    "backwards": "yb dekcehc",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "checked by"
+   },
+   {
+    "address": "studies/EXACT_BOUND_STUDY.md#p25.s3",
+    "answered": true,
+    "backwards": "evig ton seod",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "does not give"
+   },
+   {
+    "address": "studies/RGB_STUDY.md#p155.s1",
+    "answered": true,
+    "backwards": "elur eht",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "the rule"
+   },
+   {
+    "address": "src/glm_universal/tests/test_pocklington_certificate.py#p7.s0",
+    "answered": true,
+    "backwards": "p",
+    "backwards_refused": false,
+    "pattern": "gloss:-",
+    "term": "p"
+   },
+   {
+    "address": "studies/INTAKE_PIPELINE_STUDY.md#p30.s0",
+    "answered": true,
+    "backwards": "slasufer",
+    "backwards_refused": true,
+    "pattern": "copula:are",
+    "term": "refusals"
+   },
+   {
+    "address": "MASTER_PLAN.md#p723.s0",
+    "answered": true,
+    "backwards": "sutats",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "status"
+   },
+   {
+    "address": "src/glm_universal/substrate/construction_ladder.py#p0.s23",
+    "answered": true,
+    "backwards": "b",
+    "backwards_refused": false,
+    "pattern": "copula:is",
+    "term": "b"
+   },
+   {
+    "address": "",
+    "answered": false,
+    "backwards": "ytilibavired leehw",
+    "backwards_refused": true,
+    "pattern": "",
+    "term": "wheel derivability"
+   },
+   {
+    "address": "studies/DERIVED_COUNT_EIGHT_STUDY.md#p11.s0",
+    "answered": true,
+    "backwards": "rennalp niahc esiwpets",
+    "backwards_refused": true,
+    "pattern": "gloss:—",
+    "term": "stepwise chain planner"
+   },
+   {
+    "address": "archive/WHITEBOARD_ARCHIVE.md#p340.s4",
+    "answered": true,
+    "backwards": "meti deilppus",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "supplied item"
+   },
+   {
+    "address": "src/glm_universal/tests/test_supplied_sandbox.py#p6.s0",
+    "answered": true,
+    "backwards": "enil eht",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "the line"
+   },
+   {
+    "address": "archive/STATUS_ROUNDS_ARCHIVE.md#p50.s2",
+    "answered": true,
+    "backwards": "rennalp depyt",
+    "backwards_refused": true,
+    "pattern": "copula:is",
+    "term": "typed planner"
+   },
+   {
+    "address": "src/glm_universal/reasoning/now_receipt.py#p35.s0",
+    "answered": true,
+    "backwards": "yltcaxe",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "exactly"
+   },
+   {
+    "address": "studies/ANSWER_DASHBOARD_STUDY.md#p37.s0",
+    "answered": true,
+    "backwards": "sevig",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "gives"
+   },
+   {
+    "address": "studies/PIRG_LATTICE_STUDY.md#p25.s1",
+    "answered": true,
+    "backwards": "sehcaer",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "reaches"
+   },
+   {
+    "address": "source_material/ToDo/cent_compiler_v12/docs/DEVELOPMENT_AUDIT.md#p1.s1",
+    "answered": true,
+    "backwards": "epocs",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "scope"
+   },
+   {
+    "address": "studies/ANSWER_DASHBOARD_STUDY.md#p37.s2",
+    "answered": true,
+    "backwards": "swohs",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "shows"
+   },
+   {
+    "address": "studies/RGB_WORKING_USE_STUDY.md#p20.s2",
+    "answered": true,
+    "backwards": "lortnoc taolf",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "float control"
+   },
+   {
+    "address": "studies/GLM_UNIFICATION_BLUEPRINT_AUDIT.md#p26.s8",
+    "answered": true,
+    "backwards": "decudorper ton",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "not reproduced"
+   },
+   {
+    "address": "source_material/done/squares_in_squares/STATUS.md#p7.s0",
+    "answered": true,
+    "backwards": "tnerap",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "parent"
+   },
+   {
+    "address": "MASTER_PLAN.md#p1170.s2",
+    "answered": true,
+    "backwards": "gniriw",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "wiring"
+   },
+   {
+    "address": "studies/GLM_ACADEMIC_PAPER.md#p57.s5",
+    "answered": true,
+    "backwards": "gnisserdda",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "addressing"
+   },
+   {
+    "address": "src/glm_universal/evaluation/primitive_radical_cases.py#p0.s7",
+    "answered": true,
+    "backwards": "skram",
+    "backwards_refused": true,
+    "pattern": "gloss::",
+    "term": "marks"
+   }
+  ],
+  "terms": 60
+ },
+ "marks": {
+  "K1": true,
+  "K2": true,
+  "K3": false,
+  "K4": true,
+  "K5": true,
+  "K6": true,
+  "K7": true,
+  "K8": false,
+  "K9": true
+ },
+ "met": 7,
+ "number_words": {
+  "chance": "11/20824",
+  "hits": 71,
+  "mean_share": "71/120",
+  "neighbours": 120,
+  "rows": [
+   {
+    "neighbours": [
+     "every",
+     "its",
+     "each",
+     "a",
+     "no",
+     "the",
+     "any",
+     "two",
+     "an",
+     "single"
+    ],
+    "number_words": 1,
+    "word": "one"
+   },
+   {
+    "neighbours": [
+     "three",
+     "four",
+     "both",
+     "its",
+     "their",
+     "five",
+     "six",
+     "those",
+     "one",
+     "these"
+    ],
+    "number_words": 5,
+    "word": "two"
+   },
+   {
+    "neighbours": [
+     "two",
+     "four",
+     "five",
+     "six",
+     "both",
+     "those",
+     "their",
+     "its",
+     "eight",
+     "seven"
+    ],
+    "number_words": 6,
+    "word": "three"
+   },
+   {
+    "neighbours": [
+     "three",
+     "five",
+     "two",
+     "six",
+     "eight",
+     "seven",
+     "both",
+     "their",
+     "those",
+     "nine"
+    ],
+    "number_words": 7,
+    "word": "four"
+   },
+   {
+    "neighbours": [
+     "four",
+     "three",
+     "six",
+     "eight",
+     "nine",
+     "ten",
+     "two",
+     "seven",
+     "those",
+     "both"
+    ],
+    "number_words": 8,
+    "word": "five"
+   },
+   {
+    "neighbours": [
+     "five",
+     "four",
+     "three",
+     "seven",
+     "nine",
+     "eight",
+     "two",
+     "ten",
+     "many",
+     "those"
+    ],
+    "number_words": 8,
+    "word": "six"
+   },
+   {
+    "neighbours": [
+     "eight",
+     "nine",
+     "ten",
+     "four",
+     "six",
+     "five",
+     "three",
+     "those",
+     "two",
+     "twelve"
+    ],
+    "number_words": 9,
+    "word": "seven"
+   },
+   {
+    "neighbours": [
+     "five",
+     "seven",
+     "four",
+     "ten",
+     "six",
+     "nine",
+     "three",
+     "two",
+     "those",
+     "eleven"
+    ],
+    "number_words": 9,
+    "word": "eight"
+   },
+   {
+    "neighbours": [
+     "ten",
+     "seven",
+     "six",
+     "five",
+     "eight",
+     "four",
+     "sixteen",
+     "fourteen",
+     "twenty",
+     "twelve"
+    ],
+    "number_words": 7,
+    "word": "nine"
+   },
+   {
+    "neighbours": [
+     "nine",
+     "eight",
+     "seven",
+     "five",
+     "fifteen",
+     "four",
+     "six",
+     "fourteen",
+     "three",
+     "twenty"
+    ],
+    "number_words": 7,
+    "word": "ten"
+   },
+   {
+    "neighbours": [
+     "eighteen",
+     "fifteen",
+     "introduction",
+     "descriptive",
+     "dy6",
+     "canonicalized",
+     "immutable",
+     "scheduled",
+     "intended",
+     "fourteen"
+    ],
+    "number_words": 0,
+    "word": "eleven"
+   },
+   {
+    "neighbours": [
+     "twenty",
+     "sixteen",
+     "seventeen",
+     "nine",
+     "seven",
+     "ten",
+     "fourteen",
+     "eighteen",
+     "six",
+     "fifteen"
+    ],
+    "number_words": 4,
+    "word": "twelve"
+   }
+  ]
+ },
+ "plural": {
+  "examples": [
+   {
+    "plural": "absences",
+    "word": "absence"
+   },
+   {
+    "plural": "accelerates",
+    "word": "accelerate"
+   },
+   {
+    "plural": "accepts",
+    "word": "accept"
+   },
+   {
+    "plural": "achieves",
+    "word": "achieve"
+   },
+   {
+    "plural": "actions",
+    "word": "action"
+   },
+   {
+    "plural": "adapters",
+    "word": "adapter"
+   },
+   {
+    "plural": "adds",
+    "word": "add"
+   },
+   {
+    "plural": "adjectives",
+    "word": "adjective"
+   },
+   {
+    "plural": "amperes",
+    "word": "ampere"
+   },
+   {
+    "plural": "angles",
+    "word": "angle"
+   },
+   {
+    "plural": "answers",
+    "word": "answer"
+   },
+   {
+    "plural": "appears",
+    "word": "appear"
+   }
+  ],
+  "pairs": 1704,
+  "related_chance": "10/20603",
+  "related_hits": 369,
+  "related_rate": "123/568",
+  "similar_chance": "2/4165",
+  "similar_hits": 288,
+  "similar_rate": "12/71"
+ },
+ "prediction": {
+  "control": {
+   "accuracy": "23742/990277",
+   "right": 23742
+  },
+  "curve": [
+   {
+    "accuracy": "150795/990277",
+    "documents": 1332,
+    "quarter": 1,
+    "right": 150795
+   },
+   {
+    "accuracy": "172465/990277",
+    "documents": 2664,
+    "quarter": 2,
+    "right": 172465
+   },
+   {
+    "accuracy": "185983/990277",
+    "documents": 3996,
+    "quarter": 3,
+    "right": 185983
+   },
+   {
+    "accuracy": "206008/990277",
+    "documents": 5328,
+    "quarter": 4,
+    "right": 206008
+   }
+  ],
+  "held_documents": 1338,
+  "held_sentences": 66718,
+  "model": {
+   "accuracy": "206008/990277",
+   "baseline_accuracy": "57748/990277",
+   "baseline_right": 57748,
+   "baseline_token": "the",
+   "guarded_answered": 670520,
+   "guarded_coverage": "670520/990277",
+   "guarded_precision": "15553/67052",
+   "guarded_right": 155530,
+   "majority_answered": 119819,
+   "majority_coverage": "119819/990277",
+   "majority_precision": "65024/119819",
+   "majority_right": 65024,
+   "right": 206008
+  },
+  "novel_sentences": 45709,
+  "positions": 990277,
+  "training_documents": 5328
+ },
+ "source_digest": "9985e6ccd317f7f76af06aa5438f6155604951dc92319e729f9cbee4b9bc149c",
+ "taken": 9
+}
