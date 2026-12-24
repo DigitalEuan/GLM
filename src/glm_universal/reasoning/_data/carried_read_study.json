@@ -45,17 +45,18 @@
   "texts": 270
  },
  "fields": {
-  "admitted": 7716,
-  "answered": 8408,
+  "admitted": 7720,
+  "answered": 8414,
   "answered_by_other_table": {
    "carrier:chemistry -> element": 590,
-   "carrier:molecules -> molecule": 102
+   "carrier:molecules -> molecule": 102,
+   "substance_point -> molecule": 2
   },
-  "asked": 8408,
+  "asked": 8414,
   "failures": [],
-  "lies": 7716,
-  "read": 7716,
-  "refused": 7716
+  "lies": 7720,
+  "read": 7720,
+  "refused": 7720
  },
  "frozen": {
   "baseline": false,
@@ -90,15 +91,15 @@
   "R2": true,
   "S1": true,
   "S2": true,
-  "T1": true,
+  "T1": false,
   "T2": true
  },
- "met": 11,
+ "met": 10,
  "registers": {
   "duplicated": 0,
-  "entries": 8408,
-  "holding": 10,
-  "left_out": 2438,
+  "entries": 10168,
+  "holding": 11,
+  "left_out": 2187,
   "snapshot": {
    "agree": 1965,
    "differ": [],
@@ -119,9 +120,9 @@
     "all_found": true,
     "altered_exit": 0,
     "duplicated": 0,
-    "entries": 459,
+    "entries": 591,
     "found_exit": 0,
-    "left_out": 51,
+    "left_out": 0,
     "path": "reg/molecule.txt",
     "table": "molecule"
    },
@@ -134,6 +135,16 @@
     "left_out": 0,
     "path": "reg/fixed_point.txt",
     "table": "fixed_point"
+   },
+   {
+    "all_found": true,
+    "altered_exit": 0,
+    "duplicated": 0,
+    "entries": 6,
+    "found_exit": 0,
+    "left_out": 0,
+    "path": "reg/substance_point.txt",
+    "table": "substance_point"
    },
    {
     "all_found": true,
@@ -169,9 +180,9 @@
     "all_found": true,
     "altered_exit": 0,
     "duplicated": 0,
-    "entries": 596,
+    "entries": 2086,
     "found_exit": 0,
-    "left_out": 897,
+    "left_out": 748,
     "path": "reg/carrier_lexicon.txt",
     "table": "carrier:lexicon"
    },
@@ -189,9 +200,9 @@
     "all_found": true,
     "altered_exit": 0,
     "duplicated": 0,
-    "entries": 153,
+    "entries": 285,
     "found_exit": 0,
-    "left_out": 153,
+    "left_out": 102,
     "path": "reg/carrier_molecules.txt",
     "table": "carrier:molecules"
    },
@@ -217,24 +228,29 @@
    }
   ]
  },
- "source_digest": "ef85c3d10fcc03bb56e9c43bd01183254335015fc3cfc08c3f37d100851f1818",
+ "source_digest": "12a4ede32e678c0d3510382fc6dcf0d81f309ed6a21b937dcd0f84ba598090cc",
  "switches": "fold_machine.ON and tool_machine.ON off",
  "taken": 12,
  "typed": {
-  "admitted": 41,
-  "answered": 155,
+  "admitted": 54,
+  "answered": 178,
   "by_kind": {
    "arith": 9,
    "convert": 13,
+   "extremum": 2,
    "gcd": 7,
-   "lcm": 1,
+   "lcm": 2,
+   "ordering": 12,
    "prime": 11
   },
-  "carried_last": 0,
-  "failures": [],
-  "lies": 41,
-  "refused": 41,
-  "said": 41,
-  "texts": 197
+  "carried_last": 2,
+  "failures": [
+   "which element has the largest atomic weight?",
+   "which element has the smallest atomic weight?"
+  ],
+  "lies": 54,
+  "refused": 54,
+  "said": 56,
+  "texts": 225
  }
 }

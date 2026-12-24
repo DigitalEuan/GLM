@@ -117,6 +117,14 @@
     "id": "unknown-nonsense"
    },
    {
+    "cause": "9 December 2026: three vision probes were ported (commit 936953a4), so the census reads 36 probes where the baseline reads 33",
+    "id": "report-capabilities"
+   },
+   {
+    "cause": "undeclared",
+    "id": "report-blueprint"
+   },
+   {
     "cause": "the tree: the Lean declaration count, measured live",
     "id": "report-lean"
    },
@@ -163,13 +171,69 @@
    {
     "cause": "the tree: the anonymous register's queries are the relay's strides",
     "id": "report-anonymous"
+   },
+   {
+    "cause": "undeclared",
+    "id": "comparative-cold-star-hotter-than-hot-tea"
+   },
+   {
+    "cause": "undeclared",
+    "id": "comparative-hot-tea-hotter-than-cold-tea"
+   },
+   {
+    "cause": "undeclared",
+    "id": "comparative-false-claim"
+   },
+   {
+    "cause": "undeclared",
+    "id": "comparative-equative"
+   },
+   {
+    "cause": "undeclared",
+    "id": "ordering-atomic-weight"
+   },
+   {
+    "cause": "undeclared",
+    "id": "ordering-derived-coordinate"
+   },
+   {
+    "cause": "undeclared",
+    "id": "ordering-unreadable"
+   },
+   {
+    "cause": "undeclared",
+    "id": "extremum-heaviest"
+   },
+   {
+    "cause": "undeclared",
+    "id": "extremum-lightest"
+   },
+   {
+    "cause": "undeclared",
+    "id": "scales-mass-across-tables"
+   },
+   {
+    "cause": "undeclared",
+    "id": "scales-energy-across-units"
    }
   ],
   "present": 202,
   "same_status": 202,
-  "same_text": 189,
+  "same_text": 176,
   "undeclared": [
-   "report-unknown-subject"
+   "report-blueprint",
+   "report-unknown-subject",
+   "comparative-cold-star-hotter-than-hot-tea",
+   "comparative-hot-tea-hotter-than-cold-tea",
+   "comparative-false-claim",
+   "comparative-equative",
+   "ordering-atomic-weight",
+   "ordering-derived-coordinate",
+   "ordering-unreadable",
+   "extremum-heaviest",
+   "extremum-lightest",
+   "scales-mass-across-tables",
+   "scales-energy-across-units"
   ]
  },
  "heldout": {
@@ -380,9 +444,9 @@
   "H4": true,
   "Q1": true,
   "R1": true,
-  "W1": false
+  "W1": true
  },
- "met": 6,
+ "met": 7,
  "questions": {
   "answered": 8,
   "as_declared": 11,
@@ -5416,7 +5480,7 @@
    "seed": 23440960
   }
  ],
- "source_digest": "5dc81c69baccde66edb9eeeca3016d0474dd3812180f19ed37cf41d1da0b4e4a",
+ "source_digest": "038c896dd57380e111e90a4606d123e2dbd6ec52de5d00299d3047eb9c7fb32e",
  "taken": 8,
  "wiring": {
   "census": {
@@ -5434,27 +5498,46 @@
     "coordinate_junction_study",
     "corpus_resample",
     "counter_lasso",
+    "derive_dashboard",
+    "derive_facade",
+    "derive_tasks",
+    "dialogue_rest",
+    "dialogue_rest_tasks",
     "document_tree",
+    "dynamic_plan",
     "evidence_in_use_study",
     "evidence_model_study",
     "exact_arithmetic_study",
+    "fabrication_plan",
     "fold_machine_study",
+    "formula_wheel_ranking",
     "frame_operator_study",
     "frame_plane_study",
     "generate_not_store",
+    "hidden_memory_words",
     "hole_reports_l5_study",
     "improper_frame_study",
     "improper_units_study",
     "inert_counter",
     "intake_capability_study",
+    "intake_census",
+    "item_depth",
     "l5_first_budget",
+    "lattice_shortcut",
+    "leech_class_map",
     "lorentzian_evidence_study",
     "lorentzian_lift_study",
     "lorentzian_majority_study",
+    "machine_composition",
+    "machine_dynamics",
     "machine_reading_frozen",
+    "method_discovery",
     "nearest_address_study",
     "nearest_question_study",
+    "noisecore_engine",
+    "noisecore_primality",
     "operations",
+    "physical_plan",
     "pi_machine_study",
     "pipeline_ask_study",
     "pipeline_kit_crosscheck",
@@ -5463,29 +5546,26 @@
     "probe_budget",
     "quadratic_lasso",
     "quoted_measurements_study",
+    "read_perspective",
+    "residue_anchor",
     "resumed_dialogue_study",
     "reversibility",
-    "spatial_arithmetic",
+    "route_assembly",
     "stacked_dialogue_study",
     "stray_blind",
     "ties_ladder_frozen",
     "tool_machine_study",
+    "totient_cycles",
     "trajectory_licensing",
-    "wobble_registry"
+    "wobble_registry",
+    "word_certificate_study",
+    "yaml_tag_tasks",
+    "yaml_tags"
    ],
-   "reached": 202,
-   "reasoning": 261,
+   "reached": 309,
+   "reasoning": 385,
    "stale_declarations": [],
-   "undeclared": [
-    "derivation_tasks",
-    "formula_wheel_ranking",
-    "hidden_memory",
-    "noisecore_engine",
-    "noisecore_primality",
-    "nowmoment_ladder",
-    "substrate_inspection",
-    "ubp_lexicon"
-   ]
+   "undeclared": []
   },
   "diverted": [],
   "earlier_cases": 240,
