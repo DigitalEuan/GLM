@@ -1,29 +1,29 @@
 {
  "calibration": {
-  "positions": 937456,
-  "unguarded": "185079/937456",
-  "unguarded_right": 185079
+  "positions": 1163159,
+  "unguarded": "252308/1163159",
+  "unguarded_right": 252308
  },
  "candidate": {
   "calibration": {
-   "coverage": "115781/117182",
-   "hit_rate": "290725/926248"
+   "coverage": "1151807/1163159",
+   "hit_rate": "387983/1151807"
   },
   "held": {
-   "coverage": "840862/855959",
-   "hit_rate": "127689/420431"
+   "coverage": "974593/989813",
+   "hit_rate": "314856/974593"
   }
  },
  "control": {
-  "positions": 855959,
-  "unguarded": "22041/855959"
+  "positions": 989813,
+  "unguarded": "23746/989813"
  },
  "definitions": {
   "answered": 22,
   "described": 22,
   "rows": [
    {
-    "address": "src/glm_universal/reasoning/information_loss.py#p22.s0",
+    "address": "archive/MASTER_PLAN_ARCHIVE.md#p60.s1",
     "agrees": true,
     "grade": "strong",
     "pattern": "copula:is",
@@ -59,7 +59,7 @@
     "term": "TAX"
    },
    {
-    "refusal": "the corpus mentions 'TGIC' in 153 sentences of 65 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'TGIC' in 155 sentences of 67 documents but no sentence defines it by a declared pattern",
     "term": "TGIC"
    },
    {
@@ -81,12 +81,12 @@
     "term": "UBP"
    },
    {
-    "address": "studies/GLM_ACADEMIC_PAPER.md#p754.s0",
+    "address": "studies/GLM_ACADEMIC_PAPER.md#p812.s0",
     "agrees": true,
     "grade": "strong",
     "pattern": "copula:is",
     "strength": 2,
-    "support": 2,
+    "support": 3,
     "term": "GLM"
    },
    {
@@ -104,11 +104,11 @@
     "grade": "strong",
     "pattern": "copula:is",
     "strength": 2,
-    "support": 4,
+    "support": 5,
     "term": "Golay code"
    },
    {
-    "address": "source_material/ToDo/squares_in_squares/scripts/leech_address.py#p0.s2",
+    "address": "source_material/done/squares_in_squares/scripts/leech_address.py#p0.s2",
     "agrees": false,
     "grade": "strong",
     "pattern": "copula:is",
@@ -126,11 +126,11 @@
     "term": "Griess algebra"
    },
    {
-    "refusal": "the corpus mentions 'Construction A/B/C' in 33 sentences of 20 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Construction A/B/C' in 34 sentences of 21 documents but no sentence defines it by a declared pattern",
     "term": "Construction A/B/C"
    },
    {
-    "refusal": "the corpus mentions 'Hull certificate' in 40 sentences of 15 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Hull certificate' in 42 sentences of 17 documents but no sentence defines it by a declared pattern",
     "term": "Hull certificate"
    },
    {
@@ -152,12 +152,12 @@
     "term": "Escalation"
    },
    {
-    "address": "src/lean/RequestProject/GLM/Escalation/MASTER_VIEW.md#p17.s0",
+    "address": "src/lean/RequestProject/GLM/Stack.lean#p0.s7",
     "agrees": false,
     "grade": "strong",
-    "pattern": "copula:is",
-    "strength": 1,
-    "support": 2,
+    "pattern": "gloss::",
+    "strength": 0,
+    "support": 3,
     "term": "Refinement"
    },
    {
@@ -170,20 +170,20 @@
     "term": "Deep hole"
    },
    {
-    "address": "src/glm_universal/reasoning/_data/evidence_model_study.json#p3.s0",
-    "agrees": true,
+    "address": "src/glm_universal/tests/test_comparison_classes.py#p0.s1",
+    "agrees": false,
     "grade": "strong",
     "pattern": "copula:is",
     "strength": 2,
-    "support": 5,
+    "support": 3,
     "term": "Register"
    },
    {
-    "refusal": "the corpus mentions 'Query kind' in 314 sentences of 114 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Query kind' in 360 sentences of 138 documents but no sentence defines it by a declared pattern",
     "term": "Query kind"
    },
    {
-    "refusal": "the corpus mentions 'Licensing' in 148 sentences of 61 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Licensing' in 154 sentences of 67 documents but no sentence defines it by a declared pattern",
     "term": "Licensing"
    },
    {
@@ -205,7 +205,7 @@
     "term": "Faculty"
    },
    {
-    "address": "src/glm_universal/reasoning/_data/evidence_model_study.json#p2.s0",
+    "address": "archive/DEVELOPMENT_NOTES_ARCHIVE.md#p223.s0",
     "agrees": true,
     "grade": "strong",
     "pattern": "copula:is",
@@ -242,28 +242,28 @@
    }
   ],
   "strong": 18,
-  "strong_agree": 11,
+  "strong_agree": 10,
   "terms": 27,
   "weak": 4,
   "weak_agree": 0
  },
  "folds": {
-  "documents": 6031,
+  "documents": 6661,
   "sizes": [
-   1169,
-   1212,
-   1221,
-   1204,
-   1225
+   1289,
+   1372,
+   1333,
+   1330,
+   1337
   ]
  },
  "held": {
-  "positions": 855959,
-  "unguarded": "164954/855959",
-  "unguarded_right": 164954
+  "positions": 989813,
+  "unguarded": "205861/989813",
+  "unguarded_right": 205861
  },
  "marks": {
-  "C1": false,
+  "C1": true,
   "C2": true,
   "C3": true,
   "C4": true,
@@ -272,65 +272,65 @@
   "D1": true,
   "D2": true
  },
- "met": 7,
+ "met": 8,
  "modes": {
   "balanced": {
-   "bar": "555237/1874912",
+   "bar": "378462/1163159",
    "calibration": {
-    "answered": 352061,
-    "coverage": "352061/937456",
-    "precision": "5151/15307",
-    "right": 118473
+    "answered": 487281,
+    "coverage": "487281/1163159",
+    "precision": "177487/487281",
+    "right": 177487
    },
    "chosen": true,
    "control": {
-    "answered": 164371,
-    "coverage": "164371/855959",
-    "precision": "6816/164371",
-    "right": 6816
+    "answered": 189209,
+    "coverage": "189209/989813",
+    "precision": "7647/189209",
+    "right": 7647
    },
    "guard": [
     1,
     "1/5"
    ],
    "held": {
-    "answered": 347117,
-    "coverage": "347117/855959",
-    "precision": "111850/347117",
-    "right": 111850
+    "answered": 425533,
+    "coverage": "425533/989813",
+    "precision": "146470/425533",
+    "right": 146470
    }
   },
   "sure": {
-   "bar": "555237/937456",
+   "bar": "756924/1163159",
    "calibration": {
-    "answered": 59027,
-    "coverage": "59027/937456",
-    "precision": "38039/59027",
-    "right": 38039
+    "answered": 93375,
+    "coverage": "93375/1163159",
+    "precision": "12829/18675",
+    "right": 64145
    },
    "chosen": true,
    "control": {
-    "answered": 32108,
-    "coverage": "32108/855959",
-    "precision": "2813/32108",
-    "right": 2813
+    "answered": 37288,
+    "coverage": "37288/989813",
+    "precision": "2997/37288",
+    "right": 2997
    },
    "guard": [
     2,
     "2/3"
    ],
    "held": {
-    "answered": 60184,
-    "coverage": "60184/855959",
-    "precision": "35707/60184",
-    "right": 35707
+    "answered": 82234,
+    "coverage": "82234/989813",
+    "precision": "53417/82234",
+    "right": 53417
    }
   }
  },
  "path": {
   "continue": {
    "balanced": {
-    "answered": 62,
+    "answered": 64,
     "labelled": 200,
     "outcomes": 200
    },
@@ -340,7 +340,7 @@
     "outcomes": 200
    },
    "sure": {
-    "answered": 9,
+    "answered": 8,
     "labelled": 200,
     "outcomes": 200
    }
@@ -350,14 +350,14 @@
     {
      "now": "answer",
      "question": "corpus address of seven",
-     "text_now": "'seven' sits at the Leech point (72, 44, 28, 18, 54, 64, 0, 0, 44, 54, 72, 0, 18, 26, 26, 0, 36, 62, 0, 0, 28, 44, 0, -2) (read back exactly: True), from its po",
+     "text_now": "'seven' sits at the Leech point (72, 44, 54, 28, 18, 62, 0, 0, 54, 46, 72, 28, 18, 26, 34, 18, 0, 62, 0, 0, 46, 26, 36, 0) (read back exactly: True), from its p",
      "text_was": "'seven' sits at the Leech point (70, 44, 26, 18, 54, 0, 62, 0, 44, 54, 72, 0, 18, 28, 28, 0, 36, 0, 62, 0, 28, 44, 0, 0) (read back exactly: True), from its pos",
      "was": "answer"
     },
     {
      "now": "answer",
      "question": "corpus context of gears",
-     "text_now": "The words over-represented around 'gears' at sentence scale (18 of 382224 sentences mention it): 24 (7), baryons (7), 29 (6), base (6), leptons (5), occupy (5),",
+     "text_now": "The words over-represented around 'gears' at sentence scale (17 of 422201 sentences mention it): 24 (7), baryons (7), 29 (6), base (6), leptons (6), occupy (6),",
      "text_was": "The words over-represented around 'gears' at sentence scale (13 of 382066 sentences mention it): 24 (5), 29 (4), base (4), 65 (3), baryons (3), circuits (3), co",
      "was": "answer"
     },
@@ -369,37 +369,44 @@
      "was": "answer"
     },
     {
+     "now": "answer",
+     "question": "corpus define golay code",
+     "text_now": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 25",
+     "text_was": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 25",
+     "was": "answer"
+    },
+    {
      "now": "refusal",
      "question": "corpus define zyxwv",
-     "text_now": "the corpus mentions 'zyxwv' in 10 sentences of 8 documents but no sentence defines it by a declared pattern",
+     "text_now": "the corpus mentions 'zyxwv' in 13 sentences of 10 documents but no sentence defines it by a declared pattern",
      "text_was": "the corpus mentions 'zyxwv' in 7 sentences of 6 documents but no sentence defines it by a declared pattern",
      "was": "refusal"
     },
     {
      "now": "answer",
      "question": "corpus predict a digest",
-     "text_now": "After 'a digest' the corpus's unique most frequent next word is 'of' (60 of 238).",
+     "text_now": "After 'a digest' the corpus's unique most frequent next word is 'of' (59 of 248).",
      "text_was": "After 'a digest' the corpus's unique most frequent next word is 'of' (60 of 228).",
      "was": "answer"
     },
     {
      "now": "answer",
      "question": "corpus related to gears",
-     "text_now": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 30 features): y¹, ec, leptons, baryons, occupy, isometric, wo",
+     "text_now": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 30 features): y¹, ec, isometric, baryons, leptons, occupy, wo",
      "text_was": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 22 features): baryons, leptons, ec, occupy, y¹, isometric, pr",
      "was": "answer"
     },
     {
      "now": "answer",
      "question": "corpus spread of widget frame",
-     "text_now": "'widget frame' stands 7 times in 7 sentences, 7 paragraphs and 3 documents, across 2 top-level folders (src, studies); by source: state document 2, docstring 1,",
+     "text_now": "'widget frame' stands 5 times in 5 sentences, 5 paragraphs and 3 documents, across 2 top-level folders (src, studies); by source: state document 1, docstring 1,",
      "text_was": "'widget frame' stands 1 times in 1 sentences, 1 paragraphs and 1 documents, across 1 top-level folders (src); by source: docstring 1. First: src/glm_universal/t",
      "was": "answer"
     },
     {
      "now": "answer",
      "question": "corpus words like seven",
-     "text_now": "The words used like 'seven' (the squared cosine of their positional company, 206 features): ten, eight, six, five, four, nine, three, twelve, twenty, fifteen.",
+     "text_now": "The words used like 'seven' (the squared cosine of their positional company, 274 features): eight, nine, ten, four, six, five, three, those, two, twelve.",
      "text_was": "The words used like 'seven' (the squared cosine of their positional company, 205 features): ten, eight, five, six, four, nine, three, twelve, twenty, fifteen.",
      "was": "answer"
     }
@@ -407,60 +414,60 @@
    "present": true,
    "questions": 11,
    "same_status": 11,
-   "same_text": 3
+   "same_text": 2
   },
   "modes": {
    "balanced": {
-    "answered": 12553,
-    "coverage": "12553/29193",
-    "labelled": 29193,
-    "labelled_of": 29193,
-    "outcomes": 29193,
-    "precision": "4046/12553",
-    "refusals": 16640,
-    "right": 4046
+    "answered": 15562,
+    "coverage": "7781/17064",
+    "labelled": 34128,
+    "labelled_of": 34128,
+    "outcomes": 34128,
+    "precision": "2689/7781",
+    "refusals": 18566,
+    "right": 5378
    },
    "plain": {
-    "answered": 25218,
-    "coverage": "8406/9731",
+    "answered": 29749,
+    "coverage": "29749/34128",
     "labelled": 0,
-    "labelled_of": 29193,
-    "outcomes": 29193,
-    "precision": "11/54",
-    "refusals": 3975,
-    "right": 5137
+    "labelled_of": 34128,
+    "outcomes": 34128,
+    "precision": "6642/29749",
+    "refusals": 4379,
+    "right": 6642
    },
    "sure": {
-    "answered": 2200,
-    "coverage": "2200/29193",
-    "labelled": 29193,
-    "labelled_of": 29193,
-    "outcomes": 29193,
-    "precision": "1313/2200",
-    "refusals": 26993,
-    "right": 1313
+    "answered": 3161,
+    "coverage": "3161/34128",
+    "labelled": 34128,
+    "labelled_of": 34128,
+    "outcomes": 34128,
+    "precision": "2046/3161",
+    "refusals": 30967,
+    "right": 2046
    }
   },
-  "positions": 29193,
+  "positions": 34128,
   "stride": 25,
   "table": {
    "balanced": {
-    "answered": 12553,
-    "coverage": "12553/29193",
-    "precision": "4046/12553",
-    "right": 4046
+    "answered": 15562,
+    "coverage": "7781/17064",
+    "precision": "2689/7781",
+    "right": 5378
    },
    "plain": {
-    "answered": 20094,
-    "coverage": "6698/9731",
-    "precision": "1533/6698",
-    "right": 4599
+    "answered": 24345,
+    "coverage": "2705/3792",
+    "precision": "6068/24345",
+    "right": 6068
    },
    "sure": {
-    "answered": 2200,
-    "coverage": "2200/29193",
-    "precision": "1313/2200",
-    "right": 1313
+    "answered": 3161,
+    "coverage": "3161/34128",
+    "precision": "2046/3161",
+    "right": 2046
    }
   }
  },
@@ -476,18 +483,18 @@
  "path_taken": 6,
  "phase154_guards": {
   "(2, 0)": {
-   "answered": 553955,
-   "coverage": "553955/855959",
-   "precision": "23555/110791",
-   "right": 117775
+   "answered": 670260,
+   "coverage": "670260/989813",
+   "precision": "38861/167565",
+   "right": 155444
   },
   "(3, 1/2)": {
-   "answered": 88127,
-   "coverage": "6779/65843",
-   "precision": "43595/88127",
-   "right": 43595
+   "answered": 119727,
+   "coverage": "119727/989813",
+   "precision": "21653/39909",
+   "right": 64959
   }
  },
- "source_digest": "3ef9e404d07771b681266b8ec82fd9203bcf29bad0d6d2fbd283226afb167324",
+ "source_digest": "f8b45e02fbcd2d9da650159429830ce746149e534028181e0df5ae5648920978",
  "taken": 8
 }
