@@ -4,13 +4,15 @@
 
 **Question.** What does the supplied elf calculator give the GLM as a *method*, rather than as a score table — and can the machine use it on its own numbers?
 
-**Verdict.** It gives a costed derivation. From a declared set of given values, a small exact machine writes the shortest instruction program it can find for a target, replays that program under the item's own rule, and states the instruction count as the cost — or refuses by name where the declared instruction budget, the declared layer cap or the value limit stops the search. All seven of the GLM's landmark counts are now priced from the given `1, 2, 3`: 24 in 3, 48 in 3, 240 in 4, 759 in 5, 4096 in 4, and the two past the layer cap by the wider goal-directed search, 196560 in 6 and 196883 in 8 exact instructions, with 0 refused. The earlier layer-cap refusals stand as the record of §2–§4; §8 declares and measures the two new prices.
+**Verdict.** It gives a costed derivation. From a declared set of given values, a small exact machine writes the shortest instruction program it can find for a target, replays that program under the item's own rule, and states the instruction count as the cost — or refuses by name where the declared instruction budget, the declared layer cap or the value limit stops the search. All seven of the GLM's landmark counts are now priced from the given `1, 2, 3`: 24 in 3, 48 in 3, 240 in 4, 759 in 5, 4096 in 4, and the two past the layer cap by the wider goal-directed search, 196560 in 6 and 196883 in 8 exact instructions, with 0 refused. The earlier layer-cap refusals hold as the record of §2–§4; §8 declares and measures the two new prices.
 
 **Deciding figure.** 8 of 8 marks; seven landmark counts priced at 3, 3, 4, 5, 4, 6 and 8 instructions, 0 refused by layer or wider search, 22 tests, and the wider report about 25 seconds.
 
 **Recomputed by.** `glm_universal.reasoning.reach_program.wide_reach_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 **Code:** [`reach_program.py`](../src/glm_universal/reasoning/reach_program.py)
 **Supplied item:** `source_material/done/hiding_in_floats/elf` (byte as supplied)

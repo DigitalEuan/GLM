@@ -4,13 +4,15 @@
 
 **Question.** What must a session — a person or a coding agent — know before it changes this repository, and what must it leave true when it stops?
 
-**Verdict.** Run `brief` first, take one line of the work register, do the line's work, write it down and commit it. The standing checks are held (the owner's decision, 12 December 2026): a session runs no corpus check, no cache census, no pinned take and no sign-off gate, and it asks the owner first when it judges that one is needed.
+**Verdict.** Run `brief` first, take one line of the work register, do the line's work, write it down and commit it. The standing checks are held (the owner's decision, 12 December 2026): a session runs no corpus check, no cache census, no pinned take and no sign-off gate, and it asks the owner first when it believes one is needed.
 
 **Deciding figure.** The hold is one file, `.glm_corpus_gate_lock.json`; `corpus --lock` writes it and `corpus --unlock` releases it, and while it stands every held command prints `held:` and ends `deferred`.
 
-**Recomputed by.** `glm_universal.corpus.gate`
+**Recomputed by.** `glm_universal.corpus.gate.locked`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: the tier-0 verdict now uses the body's wording for asking the owner, and the recomputed name is the gate's lock reader).*
 
 ---
 

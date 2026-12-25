@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 17 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 24 of 24 directives present; question path 33 correct, 0 wrong and 1 refusal of 34 with
@@ -36,7 +36,7 @@ follow_ups: []
 hand_fields: []
 id: GLM_PATCH_REVIEW
 junctions: []
-last_altered: 17 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -77,10 +77,10 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The `glm_patch` folder — a review before adoption
-verdict: 'Yes, with five repairs and one gate change. The patch names the gap correctly: the round ledger
-  counted 2 derived results while a tested derivation stack already existed. The five repairs are placed
-  and tested, together with D24, the three aim documents, `reasoning/derive_dashboard.py`, `reasoning/derive_rule.py`,
-  `reasoning/derive_tasks.py` and `reasoning/derive_facade.py`. The dashboard now names the meaning composition
-  reader added in Phase 302 apart from the typed planner and the grammar. The owner''s decision of 17
-  December 2026 absorbs the item.'
+verdict: 'Good for here, with the five repairs and one gate change. The patch names the gap correctly:
+  the round ledger counted 2 derived results while a tested derivation stack already exists. The five
+  repairs are placed and tested: D24, the three aim documents, `reasoning/derive_dashboard.py`, `reasoning/derive_rule.py`,
+  `reasoning/derive_tasks.py` and `reasoning/derive_facade.py`. The dashboard prints 33 correct, 0 wrong
+  and 1 refusal of 34, with reader attribution typed planner 23, nl composition 3, frames 7 and grammar
+  1 refusal. The owner''s decision of 17 December 2026 absorbs the item.'
 wobble_deps: []

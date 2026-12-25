@@ -8,7 +8,7 @@
 
 **Deciding figure.** 6 of 6 cases as declared in reference and refusal (5 answered, 1 named refusal), 0 confident-wrong; 5 of 5 answered chains pass the chain check and their ladder gate; full gap probe 12/12 correct, 0 gaps, 0 confident-wrong, passed yes; 7 of 8 marks met and 1 missed (R3, pre-registered C2/C3 branch-step name).
 
-**Recomputed by.** `glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report` and `test_stepwise_condition_repair.py`.
+**Recomputed by.** `glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
@@ -17,6 +17,8 @@
 *Created 22 December 2026 by the development round of Phase 476 (directives D7 and D13; owner direction D-021, D-022 and D024): the repair for the A4 gap found in Phase 475 is pre-registered here before any runtime code change and before the gap probe is re-run.*
 
 *Measured 22 December 2026 (Phase 476): pre-registration commit `2dbb82c8`; runtime repair in `runtime/stepwise.py`, focused test added, gap probe re-run and stored; marks R1-R8: 7 met, 1 missed (R3 declaration shape for C2/C3).*
+
+*Last altered 25 December 2026 (repository check: the tier-0 verdict is grounded in the body and names one recomputing function).*
 
 ## 0. What this document is
 
@@ -89,6 +91,8 @@ Measured 22 December 2026 in fresh sessions (repair cases) and fresh interpreter
 | C6 | correct: `29` | `29` | 3 steps: `planned, lookup, choose`; `gates` x1 | `then`; old verdict path unchanged | pass; 0 drift; gated program non-empty |
 
 All six cases met their reference or named refusal with 0 confident-wrong. The pre-registered C2 and C3 step tables said `lookup` for the branch, but their questions state the literal branch values `29` and `26`; the engine correctly built a `literal` step. That shape difference is recorded as mark R3 missed; it is a declaration error, not a wrong answer, and the step count, tools, branch and reference all hold.
+
+All six declared repair and regression cases reached their exact reference answer or named refusal, with 0 confident-wrong. A condition comparing two computed tool values builds one exact tool step for each side and an exact `compare` step with symbol `=`, then chooses the branch from that exact verdict. One pre-registration clause is missed: C2 and C3 branches are literal `29`/`26`, so their branch step is `literal` rather than the pre-registered `lookup`. The references, step count, tools and branches are exact, so R3 is recorded as missed, as a declaration error rather than a repair failure.
 
 **Full gap probe re-run.** The same 12 declared questions ran again in fresh interpreters; the stored report `_derived/stepwise_gap_probe_report.json` dated 2026-12-22 reads **12/12 correct, 0 gaps, 0 confident-wrong, chains gated yes, controls `{'single_question_unread': True}`, passed yes**. A4 now answers `26` in 5 steps `planned, planned, compare, lookup, choose` with tools `gates` x1 and `convergent` x1, branch `otherwise`, chain check pass, ladder gated lines 250 and 0 drift. A1–A3, L1–L4 and U1–U4 keep their previous references, named refusals and shapes. The stored report replaces the Phase 475 measurement in place; `STEPWISE_GAP_PROBE.md` keeps its Phase 475 result and carries a note that the post-repair re-run is recorded here.
 

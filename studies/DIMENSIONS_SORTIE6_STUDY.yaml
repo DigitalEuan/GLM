@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 20 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'All eight marks H1–H8 met: 36 files (472,358 bytes), 13 of 14 checksums match and the
@@ -38,7 +38,7 @@ follow_ups: []
 hand_fields: []
 id: DIMENSIONS_SORTIE6_STUDY
 junctions: []
-last_altered: 20 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -106,20 +106,20 @@ superseded_by: ''
 supersedes: []
 title: The sortie-6 package — Gate M, four exact certificates, and the quadratic-field gap
 verdict: 'Gate M, the four stored certificates and the twin-root demonstration stand as exact checks;
-  the quadratic-field certifier does not stand as stated. Gate M rebuilds in exact integers to order 30:
-  Delta is integral and equal to the Euler product, tau(n) = sigma_11(n) mod 691, theta_Leech = E6^2 +
-  1008 Delta has norm-4 = 196560 and norm-6 = 16773120 and matches all twelve stored shells at norms 4..26,
-  196560 = 1104 + 759*128 + 98304 with 759 octads counted on the tree''s own G24, and theta_E8 = E4 matches
-  the four enumerated shells. All four stored sortie-6 rational certificates pass every exact condition;
-  the stored six-decimal bounds are truncations of the exact square roots, so two (0.444677 and 0.300170)
-  are one below the nearest rounding and never overstate. The 10-row flight ledger and run log agree:
-  four certified rows and six named walls. In the quadratic-field ledger (15 rows), Q0 is 3/3 ok, ten
-  Q1 rows fail with `Ubar(T_p) > 0`, and two d=2 Q1 rows are accepted at delta=1/64; but the stated gcd
-  root reduction is false for irrational roots (counterexample `t - sqrt(2)`) and the source skips the
-  root count when B = 0, so the two accepted Q1 rows are left open, not claimed proved or disproved. The
-  report''s `delta = 1/32` statement has no ledger row. The twin-pair demonstration holds: two roots 2^-20
-  apart, Sturm count 2, two disjoint rational isolating intervals each holding one root, and a 1100-rung
-  sign ladder sees zero sign changes. The simplex flight, the VAS and Bareiss runtimes, the missing study
-  PDF, an independent Leech construction and the "no floats anywhere" wording (ledger metadata uses floats)
-  are not taken.'
+  the quadratic-field certifier does not stand as stated. Gate M is rebuilt in exact integers to order
+  30: Delta is integral and equal to the Euler product, tau(n) = sigma_11(n) mod 691, theta_Leech = E6^2
+  + 1008 Delta has norm-4 = 196560 and norm-6 = 16773120 and matches all twelve stored shells at norms
+  4..26, 196560 = 1104 + 759*128 + 98304 with 759 octads counted on the tree''s own G24, and theta_E8
+  = E4 matches the four E8 shells by enumeration. All four stored sortie-6 rational certificates pass
+  every exact condition; the stored six-decimal bounds are a truncation of the exact square roots, so
+  two (0.444677 and 0.300170) are one below the nearest rounding and never overstate. The 10-row flight
+  ledger and run log agree: four certified rows and six named walls. In the quadratic-field ledger (15
+  rows), Q0 is 3/3 ok, ten Q1 rows fail with `Ubar(T_p) > 0`, and two d=2 Q1 rows are accepted at delta=1/64;
+  but the stated gcd root reduction is false for irrational roots (counterexample `t - sqrt(2)`) and the
+  source skips the root count when B = 0, so the two accepted Q1 rows are left open, not claimed proved
+  or disproved. The report''s `delta = 1/32` statement has no ledger row. The twin pair demonstration
+  holds: two roots 2^-20 apart, Sturm count 2, two disjoint rational isolating intervals each hold one
+  root, and a 1100-rung sign ladder sees zero sign changes. The simplex flight, the VAS and Bareiss runtimes,
+  the missing study PDF, an independent Leech construction and the "no floats anywhere" wording (ledger
+  metadata uses floats) are not taken.'
 wobble_deps: []

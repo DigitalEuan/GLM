@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 20 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'All eight marks H1–H8 met, audit marks M1–M6 met 6/6 in 2.09 s: 44 files (2,556,707
@@ -37,7 +37,7 @@ follow_ups: []
 hand_fields: []
 id: DIMENSIONS_SORTIE5_STUDY
 junctions: []
-last_altered: 20 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -112,7 +112,7 @@ verdict: 'The exact engine claims stand, the folder''s wall is real, and the pub
   returns `[0, 1]`), fast condition rows equal the original rows on `m = 9` and `m = 11`, and the Bareiss
   affine basis and active vertex equal exact rational elimination. The published six-contact construction
   reads exactly as 14 even Laguerre coefficients against 14 double-zero conditions at the seven printed
-  contacts: the 14x14 determinant is non-zero modulo 1000003 (so non-zero over Q), meaning the two-decimal
+  contacts: the 14x14 determinant is non-zero modulo 1000003 (so non-zero over Q), so the two-decimal
   contacts break the vanishing-determinant degeneracy. The `m = 33` even-sector system has 31 rows in
   32 unknowns with rank 31 and one free parameter; it fails because the even sector gives `U = V`, so
   the contact at `T_p` forces `U(T_p) = 0` against the strict primal sign `U(T_p) < 0`. The parity law

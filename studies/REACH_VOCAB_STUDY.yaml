@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 22 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: the new reach-vocabulary set 12/12 correct, 0 wrong, 0 refused, 3/3 paraphrase groups
@@ -32,7 +32,7 @@ follow_ups: []
 hand_fields: []
 id: REACH_VOCAB_STUDY
 junctions: []
-last_altered: 22 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -105,9 +105,9 @@ verdict: 'The answer is yes. Three existing exact rules and register rows answer
   carbon dioxide". The round widens the three readers and the synonym table, then runs 12 questions in
   three classes with paraphrases. The stored report of 22 December 2026 should read 12 of 12 correct,
   0 wrong, 0 refused, 3 of 3 paraphrase groups stable (the declared split derive 8 / table 4 is corrected
-  in the result to the measured derive 9 / table 3 because the symbol question''s trace lists its refused
-  science-fact plan before its licensed field table plan), and the 12 refused answers become 12 correct
-  answers. The reach probe stays 33 of 34 with 0 wrong and 1 refused (34 of 34 paraphrases kept), the
-  stored scored sets stay as taken on 22 December 2026, and the iron catch test, every label and the holds
-  are untouched.'
+  in the result to the measured derive 9 / table 3 because the symbol question is counted as derive: the
+  refused science-fact plan comes first in its trace, before the licensed field table plan), and the 12
+  refused answers become 12 correct answers. The reach probe stays 33 of 34 with 0 wrong and 1 refused
+  (34 of 34 paraphrases kept), the stored scored sets stay as taken on 22 December 2026, and the iron
+  catch test, every label and the holds are untouched.'
 wobble_deps: []

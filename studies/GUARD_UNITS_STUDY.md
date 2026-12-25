@@ -4,7 +4,7 @@
 
 **Question.** Can a down-weighting of the supplied tier keep precision on the written test when the K3′ guard is read in the units of its decision — the units of the row the decision is made from — rather than in weighted counts or in whole-corpus units?
 
-**Verdict.** Yes, for the three declared readings. On the live written test every one of the three readings — the observation guard with a weighted answer, the winner-support guard, and the weight-scaled support guard — has precision at least the whole-corpus policy's and coverage at least half of it. The winner-support reading (`units_winner`) is the strongest: 55.53% precision at 9.98% coverage, 1.065 times the whole corpus's 52.13% at 10.76%, beside the confirmed reading's 55.65% at 9.90%. The plain down-weighting still loses (51.58% at 12.82%). On today's corpus the five reference policies do not give the order the Phase 162 record did, because the corpus has grown to 6,400 documents and the folds are dealt by path digest. No stored measurement is written, no reader or policy module is changed, and no held check or Lean claim is made.
+**Verdict.** All three declared readings hold. On the live written test every one of the three readings — `units_observe`, `units_winner` and `units_scaled` — has precision at least the whole-corpus policy's and coverage at least half of it. The winner-support reading (`units_winner`) is the best of the three: 55.53% precision at 9.98% coverage, 1.065 times the whole corpus's 52.13% at 10.76%, level with the confirmed reading (55.65% at 9.90%). The plain down-weighting still loses (51.58% at 12.82%). On today's corpus the five reference policies do not give the order the Phase 162 record did, because the corpus has grown to 6,400 documents and the held-out rule now deals folds by path digest. No stored measurement is written, no stored measurement or generated file is touched, and no held check or Lean claim is made.
 
 **Deciding figure.** 5 of 5 marks G1-G5 met; control corpus 13 written and 20 supplied documents, 6 contexts, 8 readings (4 of 4 control checks hold, R1); live written test 24,394 sentences, 529,046 positions: `whole` 52.13% precision at 10.76% coverage, `excluded` 53.81% at 10.60%, `downweighted` 51.58% at 12.82%, `downweighted_unweighted` 52.70% at 11.14%, `confirmed` 55.65% at 9.90%, `units_observe` 52.79% at 10.62%, `units_winner` 55.53% at 9.98%, `units_scaled` 54.20% at 10.38%; 0 float sites; 4 tests pass in `test_guard_units.py`.
 
@@ -84,5 +84,7 @@ On today's corpus the reference order differs from the recorded table of `SOURCE
 * This study: `studies/GUARD_UNITS_STUDY.md` and `studies/GUARD_UNITS_STUDY.yaml`.
 
 Focused checks: `pytest src/glm_universal/tests/test_guard_units.py src/glm_universal/tests/test_tier_readers.py src/glm_universal/tests/test_source_tiers.py src/glm_universal/tests/test_heldout_folds.py src/glm_universal/tests/test_define_data_rank.py src/glm_universal/tests/test_corpus_knowledge.py -q`, `study_manifest --check`, `brief --check`, `tools dates`, `git diff --check`. The held checks did not run: the owner's hold stands.
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Last altered 18 December 2026 (Phase 356).*

@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 18 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '5 of 5 marks G1-G5 met; control corpus 13 written and 20 supplied documents, 6 contexts,
@@ -40,7 +40,7 @@ follow_ups: []
 hand_fields: []
 id: GUARD_UNITS_STUDY
 junctions: []
-last_altered: 18 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -88,13 +88,12 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: A guard read in the units of its decision
-verdict: 'Yes, for the three declared readings. On the live written test every one of the three readings
-  — the observation guard with a weighted answer, the winner-support guard, and the weight-scaled support
-  guard — has precision at least the whole-corpus policy''s and coverage at least half of it. The winner-support
-  reading (`units_winner`) is the strongest: 55.53% precision at 9.98% coverage, 1.065 times the whole
-  corpus''s 52.13% at 10.76%, beside the confirmed reading''s 55.65% at 9.90%. The plain down-weighting
-  still loses (51.58% at 12.82%). On today''s corpus the five reference policies do not give the order
-  the Phase 162 record did, because the corpus has grown to 6,400 documents and the folds are dealt by
-  path digest. No stored measurement is written, no reader or policy module is changed, and no held check
-  or Lean claim is made.'
+verdict: 'All three declared readings hold. On the live written test every one of the three readings —
+  `units_observe`, `units_winner` and `units_scaled` — has precision at least the whole-corpus policy''s
+  and coverage at least half of it. The winner-support reading (`units_winner`) is the best of the three:
+  55.53% precision at 9.98% coverage, 1.065 times the whole corpus''s 52.13% at 10.76%, level with the
+  confirmed reading (55.65% at 9.90%). The plain down-weighting still loses (51.58% at 12.82%). On today''s
+  corpus the five reference policies do not give the order the Phase 162 record did, because the corpus
+  has grown to 6,400 documents and the held-out rule now deals folds by path digest. No stored measurement
+  is written, no stored measurement or generated file is touched, and no held check or Lean claim is made.'
 wobble_deps: []

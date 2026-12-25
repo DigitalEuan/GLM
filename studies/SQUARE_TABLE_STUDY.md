@@ -4,7 +4,7 @@
 
 **Question.** The intake item `squares_in_squares` offers 1,000 packings of `n` unit squares with a side `L` each, scored as the sum of `L/sqrt(n) - 1`. Its own instruments score that sum in binary64, so the published number is rounded and no row's order against the grid is a fact. What does the table give the machine when it is read exactly, and can the machine be asked?
 
-**Verdict.** It gives an exact read and the authoritative score as a rational interval with its bound: 1,000 rows and 500,500 squares, 445 rows verified exactly (0 overlaps, 0 outside the box, 65,832,167 pairs decided), the other 555 refused by name because they carry a rotated square, 555 rows beating the grid decided in integers, and the exact score of `submission.csv`, `22.2084843954324771046923660249729295109987` within `1.767e-37`. All five of the five declared marks hold: S3 checks the exact rational interval of the supplied rows, and the stale metadata record `score_true = 22.217428576459...` is noted separately. The owner's decision of 16 December 2026 settles the reading: `submission.csv`'s exact score is authoritative, and the stale record had not been updated when the table was regenerated.
+**Verdict.** It gives an exact read and the authoritative score as a rational interval with its bound: 1,000 rows and 500,500 squares, 445 rows verified exactly (0 overlaps, 0 outside the box, 65,832,167 pairs decided), the other 555 refused by name because they carry a rotated square, 555 rows beating the grid decided in integers, and the exact score of `submission.csv`, `22.2084843954324771046923660249729295109987` within `1.767e-37`. All five of the five declared marks hold: S3 checks the exact rational interval of the supplied rows, and the stale metadata record `score_true = 22.217428576459...` is noted separately. The owner's decision of 16 December 2026 settles the reading: the exact score of `submission.csv` is authoritative, and the stale record had not been updated when the table was regenerated.
 
 **Deciding figure.** 1,000 rows, 500,500 submission rows in 1,000 puzzles, 445 rows verified, 555 refused as rotated, 0 overlaps, 65,832,167 pairs decided, 555 rows beating the grid, the authoritative score `22.2084843954324771046923660249729295109987` within `1.767e-37`, 5 of 5 marks, 21 tests, and 23.8 seconds for the whole report.
 
@@ -14,6 +14,8 @@
 
 **Code:** [`square_table.py`](../src/glm_universal/reasoning/square_table.py); the round adds the `tool squares` entry for it
 **Supplied item:** `source_material/done/squares_in_squares` (byte as supplied)
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 **Created 11 December 2026.**
 **Last altered 17 December 2026** (Phase 324: the item is absorbed and filed in
 `source_material/done/squares_in_squares`; the criterion and result are stated

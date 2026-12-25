@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 21 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 8/8 marks B1-B8 met; 438 files (73 held-out, 365 train); 1,273,250 training transitions;
@@ -33,7 +33,7 @@ follow_ups: []
 hand_fields: []
 id: LEECH_ABLATION_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -98,10 +98,10 @@ superseded_by: ''
 supersedes: []
 title: The leechlean representation diagnostic — a held-out next-part ablation
 verdict: 'Plain text has the most hits: 93,743 of 228,075 held-out transitions (41.1 %). Raw 24-integer
-  features reach 77,656 (34.0 %), the current Leech codebook 77,147 (33.8 %), current class words 71,392
+  features score 77,656 (34.0 %), the current Leech codebook 77,147 (33.8 %), current class words 71,392
   (31.3 %), the unique class assignment 71,392 (31.3 %), and the random-class control 74,869 (32.8 %).
-  The codebook sits 509 hits behind the raw features and 16,596 behind plain text. Class collisions are
-  minor: the unique repair changes 602 of 39,992 parts (7 in the context set) and no hit count. The random
-  permutation has 3,477 more hits than the current class words. All eight marks B1-B8 are met; no application
-  gain is claimed.'
+  The current codebook is 509 hits behind the raw features and 16,596 behind plain text. The class collisions
+  are few: the unique repair changes 602 of 39,992 parts (7 in the context set) and no hit count. The
+  random permutation has 3,477 more hits than the current class words. All eight marks B1-B8 are met;
+  no application gain is claimed.'
 wobble_deps: []

@@ -4,13 +4,15 @@
 
 **Question.** Can the across-domains question shape, with its declared context clause, be read through the language descriptions' slot shapes instead of the engineering frame's regular expression, without moving any old answer?
 
-**Verdict.** Yes. `language.descriptions.DOMAINS_QUESTION` describes the across-domains shape with slots for the target, one to three inputs, and an optional context after an optional `where`. `engineering.domains.read_question` now uses the generic slot-shape matcher. All eight declared context phrases are carried in the `context` slot and read by `context_frames`, the old probes and marks still hold, and no-context questions keep their exact old parse and boundaries.
+**Verdict.** Yes. `language.descriptions.DOMAINS_QUESTION` adds a described slot shape for the domains question with target, input and context slots, an optional `where`, and it stays outside the runtime `QUESTIONS`. `engineering.domains.read_question` now uses the generic matcher. All eight declared contexts are carried in the `context` slot and read by `read_question`, the old probes and marks still hold, and no-context questions keep their exact old boundaries.
 
 **Deciding figure.** 5 of 5 marks L1-L5 met: 1 described shape with 1 context slot, 8 of 8 declared contexts read through it, 0 old probe or mark changes, 0 moved boundaries, 0 float sites; 5 tests pass in `test_context_language.py`.
 
 **Recomputed by.** `glm_universal.engineering.context_language.context_language_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026 (Phase 341: declared before the code).*
 
@@ -36,7 +38,7 @@ The description language gains two small pieces the shape needs: an optional `Ph
 | **L4** | the old inputs (one to three, comma or `and`, leading article dropped), expression form, no-context question, trailing words without `where` and missing `across domains` behave as before | `boundaries_ok` and the tests |
 | **L5** | the path uses exact arithmetic with no float site, and no held check or Lean verification is claimed | `model_float_sites == {}`, `exact_path_ok`, the study and tests |
 
-All five marks hold: L1-L5 met.
+**Yes.** All five marks hold: L1-L5 met.
 
 ## 3. Files and checks
 

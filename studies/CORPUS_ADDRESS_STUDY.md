@@ -68,14 +68,14 @@ and `--check` fails if one of them has drifted.
 | documents | 421 |
 | current-state documents | 414 |
 | archive documents | 7 |
-| lines, whole corpus | 163,973 |
-| lines, current state | 143,090 |
+| lines, whole corpus | 164,252 |
+| lines, current state | 143,369 |
 | lines, archive | 20,883 |
-| addressable sections | 4,693 |
-| documents carrying a tier 0 | 409 |
-| words in all tier-0 blocks together | 93,886 |
+| addressable sections | 4,698 |
+| documents carrying a tier 0 | 414 |
+| words in all tier-0 blocks together | 78,028 |
 
-Reading every current-state document costs 1,774,166 words; reading all 409 tier-0 blocks instead costs 93,886 — 5.3 % of it, with a stated bound on what the coarse read may omit.  The archive rule takes 12.7 % of the corpus out of what a session must load, without deleting a line of it.
+Reading every current-state document costs 1,761,150 words; reading all 414 tier-0 blocks instead costs 78,028 — 4.4 % of it, with a stated bound on what the coarse read may omit.  The archive rule takes 12.7 % of the corpus out of what a session must load, without deleting a line of it.
 <!-- end generated -->
 
 The three numbers that matter are the three resolutions a reader can stop at:
@@ -88,7 +88,7 @@ In one sentence, and generated rather than typed: the corpus is
 <!--figure:corpus-documents-->421<!--/figure--> written documents —
 <!--figure:corpus-state-documents-->414<!--/figure--> of current state and
 <!--figure:corpus-archive-documents-->7<!--/figure--> of archive — carrying
-<!--figure:corpus-sections-->4,695<!--/figure--> addressable sections. All
+<!--figure:corpus-sections-->4,699<!--/figure--> addressable sections. All
 four are counted over what was *written*: a generated document is an output of
 the corpus rather than a part of it, which is the same rule the digest keeps,
 and it is why the three documents this machine emits are outside every count
@@ -99,7 +99,7 @@ The documents that cost the most to read:
 <!-- generated: corpus-largest -->
 | document | lines |
 |---|---|
-| `MASTER_PLAN.md` | 13,762 |
+| `MASTER_PLAN.md` | 13,759 |
 | `archive/WHITEBOARD_ARCHIVE.md` | 7,932 |
 | `studies/CARRIED_READ_STUDY.md` | 5,430 |
 | `studies/GLM_ACADEMIC_PAPER.md` | 5,027 |
@@ -119,137 +119,13 @@ recomputing the figure must resolve to something importable.
 | check | documents |
 |---|---|
 | state documents | 414 |
-| carrying a tier-0 block | 409 |
-| verdict found verbatim below tier 0 | 151 |
-| verdict grounded below tier 0 (verbatim or refinement) | 317 |
-| deciding figure's numbers found below tier 0 | 391 |
-| naming a function that recomputes the figure | 363 |
-| named functions that resolve | 356 |
-| documents failing the contract | 122 |
-
-Failing:
-* `AGENTS.md` — the tier-0 verdict says what the document does not: judges
-* `AIM.md` — no tier-0 block
-* `BUILD_ORDER.md` — no tier-0 block
-* `CAPABILITY_MAP.md` — no tier-0 block
-* `GLM_REPOSITORY_MAP.md` — the tier-0 verdict says what the document does not: belongs, hand, puts
-* `ITERATE.md` — the tier-0 verdict says what the document does not: committing, line's, writing
-* `MASTER_PLAN.md` — the tier-0 verdict says what the document does not: aa1, aa4, ab1, ab5, ac1, ac5
-* `WHITEBOARD.md` — no tier-0 block
-* `studies/AIM_CLAIMS_REVIEW.md` — no tier-0 block
-* `studies/ARC_AGI_STUDY.md` — the tier-0 verdict says what the document does not: capability, covers, depends, present
-* `studies/CATENARY_FOLDER_ONE_STUDY.md` — the deciding figure quotes 262016, 2048, 260096 and the document does not
-* `studies/CATENARY_HODGE_STUDY.md` — the tier-0 verdict says what the document does not: convention-dependent, false
-* `studies/CENT_SCALE_ROUTE_STUDY.md` — the tier-0 verdict says what the document does not: limits, marked, results
-* `studies/CENT_SQRT_ROUTE_STUDY.md` — the tier-0 verdict says what the document does not: yet
-* `studies/COLOUR_ASK_POOL_STUDY.md` — the tier-0 verdict says what the document does not: finds, reproducing
-* `studies/COMPARISON_REFERENCE_STUDY.md` — the tier-0 verdict says what the document does not: cases, fall, kelvins, rules, scales
-* `studies/CONFIDENCE_CURVE_STUDY.md` — the tier-0 verdict says what the document does not: original, re-taken, way
-* `studies/CONFIDENCE_CURVE_STUDY.md` — the deciding figure quotes 12,553, 2,200 and the document does not
-* `studies/CONTEXT_COUPLINGS_STUDY.md` — the tier-0 verdict says what the document does not: answers, declares, plus, questions, result, yes
-* `studies/CONTEXT_LANGUAGE_STUDY.md` — the tier-0 verdict says what the document does not: across-domains, describes, parse, phrases, slot-shape, yes
-* `studies/CONTEXT_OFFER_STUDY.md` — the tier-0 verdict says what the document does not: appends, finds, gives, joins, stays, yes
-* `studies/CONTEXT_READING_STUDY.md` — the tier-0 verdict says what the document does not: context's, seven, still, yes
-* `studies/CONTEXT_SURFACES_STUDY.md` — the tier-0 verdict says what the document does not: energy, gives, meant, refusal, yes
-* `studies/CONTEXT_SURFACES_STUDY.md` — the deciding figure quotes 15, 10, 30 and the document does not
-* `studies/DEFINE_DATA_RANK_STUDY.md` — the tier-0 verdict says what the document does not: data-file-only, higher-support, loses, stays, untouched
-* `studies/DEFINITION_GRADE_STUDY.md` — the tier-0 verdict says what the document does not: inverted
-* `studies/DERIVED_COUNT_STUDY.md` — the tier-0 verdict says what the document does not: interpreters, rises, yes
-* `studies/DERIVED_COUNT_TWO_STUDY.md` — the tier-0 verdict says what the document does not: path's, rises, valued, yes
-* `studies/DESIGN_TRACK_STUDY.md` — the tier-0 verdict says what the document does not: body's
-* `studies/DIALOGUE_REST_STUDY.md` — the tier-0 verdict says what the document does not: binding, taken, wrong
-* `studies/DIMENSIONS_CERTIFICATE_STUDY.md` — the tier-0 verdict says what the document does not: clears, re-checked, yes
-* `studies/DIMENSIONS_CONSOLIDATED_STUDY.md` — the tier-0 verdict says what the document does not: carries, formats, pins, reproduces, swept
-* `studies/DIMENSIONS_EXPLORATIONS_STUDY.md` — the tier-0 verdict says what the document does not: equals, rebuilds, yes
-* `studies/DIMENSIONS_LATTICE_STUDIES_STUDY.md` — the tier-0 verdict says what the document does not: byte-identical, coherent, showing
-* `studies/DIMENSIONS_REQUEST_STUDY.md` — the tier-0 verdict says what the document does not: alone, yes
-* `studies/DIMENSIONS_SORTIE3_STUDY.md` — the tier-0 verdict says what the document does not: overstate, partly, reveals, solving
-* `studies/DIMENSIONS_SORTIE4_STUDY.md` — the tier-0 verdict says what the document does not: details, division-by-zero, quotes, several
-* `studies/DIMENSIONS_SORTIE5_STUDY.md` — the tier-0 verdict says what the document does not: clarified, meaning, outruns, places, real
-* `studies/DIMENSIONS_SORTIE6_STUDY.md` — the tier-0 verdict says what the document does not: enumerated, holding, rebuilds, truncations, twin-pair
-* `studies/DOMAIN_CENSUS_STUDY.md` — the tier-0 verdict says what the document does not: changes, leaves, matches, moves, pin, yes
-* `studies/DOMAIN_CONTROL_STUDY.md` — the tier-0 verdict says what the document does not: differs, hydraulic-power, yes
-* `studies/DOMAIN_CONTROL_STUDY.md` — the deciding figure quotes 42,594, 72, 80, 12 and the document does not
-* `studies/ELF_METHOD_STUDY.md` — the tier-0 verdict says what the document does not: stand
-* `studies/ERDOS_LANE_A_STUDY.md` — the tier-0 verdict says what the document does not: arithmetic-progression, bounded, centred-hexagonal, classical, classifies, engine
-* `studies/EXACT_COMPARE_STUDY.md` — ``glm_universal.reasoning.exact_compare.compare_report` and `glm_universal.reasoning.exact_input.input_report`` does not resolve
-* `studies/EXACT_SIMPLEX_STUDY.md` — the tier-0 verdict says what the document does not: phases
-* `studies/EXACT_VISIBILITY_STUDY.md` — the tier-0 verdict says what the document does not: document-overclaim, label, rounds, simplify
-* `studies/FORMULA_WHEEL_LAYERS_STUDY.md` — the tier-0 verdict says what the document does not: carriers, eleven-field, extra, hiding, include, instead
-* `studies/FRICTION_FOUR_STUDY.md` — the tier-0 verdict says what the document does not: mixed, sixty-four
-* `studies/FRICTION_FOUR_STUDY.md` — ``glm_universal.knowledge.friction_four.measure` (§3-§5); `glm_universal.knowledge.contact_basin.measure` (§9)` does not resolve
-* `studies/GLM_PATCH_REVIEW.md` — the tier-0 verdict says what the document does not: added, apart, existed, together, yes
-* `studies/GUARD_UNITS_STUDY.md` — the tier-0 verdict says what the document does not: beside, dealt, module, reading's, strongest, weight-scaled
-* `studies/HARVEST_COUNT_DRIFT_STUDY.md` — the tier-0 verdict says what the document does not: code, separate, structured
-* `studies/HARVEST_COUNT_DRIFT_STUDY.md` — ``glm_universal.reasoning.nl_composition.nl_composition_report`.` does not resolve
-* `studies/HELDOUT_FOLDS_STUDY.md` — the tier-0 verdict says what the document does not: assigns, lists, neither, yes
-* `studies/HIDDEN_MEMORY_LONGER_STUDY.md` — the tier-0 verdict says what the document does not: beaten, gives, mechanism
-* `studies/IDLE_PARTS_STUDY.md` — the tier-0 verdict says what the document does not: intake's, joining, new, nowhere, pinned, zero
-* `studies/IDLE_PARTS_STUDY.md` — the deciding figure quotes 611, 55, 35, 55 and the document does not
-* `studies/INDEFINITE_INTEGRAL_STUDY.md` — the tier-0 verdict says what the document does not: benchmark, plus, showed, unchanged, yes
-* `studies/INDEFINITE_INTEGRAL_STUDY.md` — the deciding figure quotes 40 and the document does not
-* `studies/LANGUAGE_PIN_LEVEL_STUDY.md` — the tier-0 verdict says what the document does not: including, matches
-* `studies/LANGUAGE_SOURCES_STUDY.md` — the tier-0 verdict says what the document does not: close, gap, longer, provenance, yes
-* `studies/LEECHLEAN_STUDY.md` — the tier-0 verdict says what the document does not: half's, losing, through
-* `studies/LEECH_ABLATION_STUDY.md` — the tier-0 verdict says what the document does not: minor, reach, sits
-* `studies/LEECH_BRIDGE_STUDY.md` — the tier-0 verdict says what the document does not: full, lies, old-snapshot, wholly
-* `studies/LEECH_DEMO_STUDY.md` — the tier-0 verdict says what the document does not: finite, full, sha-256
-* `studies/LEECH_DEMO_STUDY.md` — the deciding figure quotes 256 and the document does not
-* `studies/LEECH_ENGINE_STUDY.md` — the tier-0 verdict says what the document does not: assumed, condition's, finite, itself, statically
-* `studies/LEECH_ENGINE_STUDY.md` — the deciding figure quotes 256 and the document does not
-* `studies/LEECH_LEAN_PARTS_STUDY.md` — the tier-0 verdict says what the document does not: control's, many, mostly, reached, yes
-* `studies/LEECH_ROUND_STUDY.md` — the deciding figure quotes 2...784 and the document does not
-* `studies/MOG_CUBE_LANGUAGE_STUDY.md` — the tier-0 verdict says what the document does not: chooses, delivery's, home, measurable, single, surviving
-* `studies/NL_COMPOSITION_STUDY.md` — the tier-0 verdict says what the document does not: deterministic, meanings, provenance, yes
-* `studies/NOWMOMENT_ESCALATION_STUDY.md` — the tier-0 verdict says what the document does not: admits, either, matches, misidentified
-* `studies/NOWMOMENT_ESCALATION_STUDY.md` — the deciding figure quotes 48,24,12, 48,24,15 and the document does not
-* `studies/NOWMOMENT_QUERY_STUDY.md` — the tier-0 verdict says what the document does not: identically
-* `studies/NOWMOMENT_V4_PARTS_STUDY.md` — the tier-0 verdict says what the document does not: audits, boundaries, identify, increases, records, recovers
-* `studies/PROSE_CODEBLOCKS_STUDY.md` — the tier-0 verdict says what the document does not: benchmark, canonical, including, packing, plus, provenance
-* `studies/PROSE_DEFINITIONS_STUDY.md` — the tier-0 verdict says what the document does not: close, compose, gives, plus, stays, those
-* `studies/PROSE_PARAGRAPHS_STUDY.md` — the tier-0 verdict says what the document does not: benchmark, continued, packing, plus, provenance, unchanged
-* `studies/PROSE_SHAPES_STUDY.md` — the tier-0 verdict says what the document does not: benchmark, gap, ones, packing, phases, plus
-* `studies/REACH_CUES_STUDY.md` — the tier-0 verdict says what the document does not: accepts
-* `studies/REACH_GAPS_STUDY.md` — the tier-0 verdict says what the document does not: measurements, subject
-* `studies/REACH_MORE_STUDY.md` — the tier-0 verdict says what the document does not: extends, fifth, measurements, measures, subject
-* `studies/REACH_TAIL_STUDY.md` — the tier-0 verdict says what the document does not: became
-* `studies/REACH_VOCAB_STUDY.md` — the tier-0 verdict says what the document does not: question's
-* `studies/REACH_WAYS_STUDY.md` — the tier-0 verdict says what the document does not: became
-* `studies/REACH_WORDS_STUDY.md` — the tier-0 verdict says what the document does not: became
-* `studies/RGB_SCRIPTS_STUDY.md` — the tier-0 verdict says what the document does not: bounded-query
-* `studies/RGB_STUDY.md` — the tier-0 verdict says what the document does not: certifies, finished, replays, semantic-distance, structureless
-* `studies/RGB_STUDY.md` — the deciding figure quotes 9,654, 82.3, 6.9 and the document does not
-* `studies/RGB_WORKING_STUDY.md` — the tier-0 verdict says what the document does not: eight
-* `studies/RGB_WORKING_USE_STUDY.md` — the tier-0 verdict says what the document does not: builds, directly, final-checkpoint, portable, six
-* `studies/ROTATED_FRAME_STUDY.md` — the tier-0 verdict says what the document does not: already, enclosed, yes
-* `studies/ROTATED_FRAME_STUDY.md` — the deciding figure quotes 1.03380674903494631 and the document does not
-* `studies/SCALE_CALIBRATION_STUDY.md` — the tier-0 verdict says what the document does not: invented, separates
-* `studies/SCALE_CALIBRATION_STUDY.md` — ``glm_universal.reasoning.kappa_anchor.kappa_report` for the current anchor figures; no new evaluation module is written in this pre-registration round.` does not resolve
-* `studies/SCHOOL_FACTS_STUDY.md` — the tier-0 verdict says what the document does not: raise, school-form
-* `studies/SCHOOL_FORTY_STUDY.md` — the tier-0 verdict says what the document does not: collecting
-* `studies/SCHOOL_PHRASES_STUDY.md` — the tier-0 verdict says what the document does not: benchmark, malformed, non-polynomial, refused, showed, those
-* `studies/SCHOOL_PHRASES_STUDY.md` — the deciding figure quotes 40 and the document does not
-* `studies/SPARSE_CHEMISTRY_P7_STUDY.md` — the tier-0 verdict says what the document does not: leaves, remain
-* `studies/SQUARE_TABLE_STUDY.md` — the tier-0 verdict says what the document does not: csv's
-* `studies/STEPWISE_CONDITION_REPAIR_STUDY.md` — the tier-0 verdict says what the document does not: branches, chooses, clause, comparing, rather, reached
-* `studies/STEPWISE_CONDITION_REPAIR_STUDY.md` — ``glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report` and `test_stepwise_condition_repair.py`.` does not resolve
-* `studies/STEPWISE_GAP_PROBE.md` — the tier-0 verdict says what the document does not: computing, required-refusal
-* `studies/STEPWISE_GAP_PROBE.md` — ``glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report` in the later run; not written in this pre-registration round.` does not resolve
-* `studies/STEPWISE_HEALTH_STUDY.md` — the tier-0 verdict says what the document does not: cases, deferral, machinery, place, tool-use
-* `studies/TIER_READERS_STUDY.md` — the tier-0 verdict says what the document does not: another, different, loses, way
-* `studies/TIE_FORWARD_STUDY.md` — the tier-0 verdict says what the document does not: member, row's, set-operations-off
-* `studies/VISION_INSPECTION_STUDY.md` — the tier-0 verdict says what the document does not: solves
-* `studies/VISION_INSPECTION_STUDY.md` — the deciding figure quotes 11, 11 and the document does not
-* `studies/VISION_INSPECTION_STUDY.md` — ``glm_universal.reasoning.substrate_inspection.inspection_report` and `glm_universal.reasoning.vision_grid.vision_grid_report`` does not resolve
-* `studies/WIRING_ROUND_STUDY.md` — the tier-0 verdict says what the document does not: kept, measured-rf, repairs, yes
-* `studies/YAML_ALIASES_STUDY.md` — the tier-0 verdict says what the document does not: benchmark, packing, provenance, study's, unchanged, yes
-* `studies/YAML_ALIASES_STUDY.md` — the deciding figure quotes 304, 305, 306, 309 and the document does not
-* `studies/YAML_GRAMMAR_STUDY.md` — the tier-0 verdict says what the document does not: benchmark, including, provenance, study's, unchanged, yes
-* `studies/YAML_GRAMMAR_STUDY.md` — the deciding figure quotes 305, 306 and the document does not
-* `studies/YAML_NODES_STUDY.md` — the tier-0 verdict says what the document does not: anchors-and-aliases, benchmark, packing, provenance, study's, unchanged
-* `studies/YAML_NODES_STUDY.md` — the deciding figure quotes 304, 305, 306, 309 and the document does not
-* `studies/YAML_TAGS_STUDY.md` — the tier-0 verdict says what the document does not: failure, finds, including, measured, study's
-* `studies/YAML_TAGS_STUDY.md` — the deciding figure quotes 304, 305, 306, 309 and the document does not
+| carrying a tier-0 block | 414 |
+| verdict found verbatim below tier 0 | 152 |
+| verdict grounded below tier 0 (verbatim or refinement) | 414 |
+| deciding figure's numbers found below tier 0 | 414 |
+| naming a function that recomputes the figure | 364 |
+| named functions that resolve | 364 |
+| documents failing the contract | 0 |
 <!-- end generated -->
 
 The refinement case is worth stating plainly, because it is the honest half.
@@ -275,9 +151,7 @@ record of a round.** That is testable in both directions, and it is what turns
 | unreachable | 0 |
 | archive documents | 7 |
 | archive documents listed in the entry document | 7 |
-| links to documents that do not exist | 1 |
-
-Broken links: `DIGEST.md` → `HIDDEN_MEMORY_LONGER_STUDY.md`
+| links to documents that do not exist | 0 |
 <!-- end generated -->
 
 Reachability is taken through state documents only. A state document may link
@@ -338,14 +212,14 @@ exact decoder the physical carriers use.
 <!-- generated: corpus-address -->
 | figure | value |
 |---|---|
-| addressable units (sections) | 4,695 |
+| addressable units (sections) | 4,699 |
 | written documents they come from | 421 |
-| distinct addresses | 4,457 |
+| distinct addresses | 4,461 |
 | collision classes | 187 |
 | units sharing an address with another | 425 |
 | quantisation adds no conflation of its own | yes |
-| feature vectors read back exactly from the address | 4,695 / 4,695 |
-| coordinate errors | 0 of 112,680 |
+| feature vectors read back exactly from the address | 4,699 / 4,699 |
+| coordinate errors | 0 of 112,776 |
 | cache | fresh |
 <!-- end generated -->
 
@@ -360,15 +234,15 @@ and the strong control, a plain lexical overlap with no geometry at all?
 <!-- generated: corpus-retrieval -->
 | scheme | hit@5 | precision@5 | queries with a hit |
 |---|---|---|---|
-| `lexical` | 18.3 % | 6.7 % | 11 / 60 |
-| `lexical_raw` | 20.0 % | 7.0 % | 12 / 60 |
-| `structural` | 26.7 % | 12.7 % | 16 / 60 |
-| `text` | 68.3 % | 37.3 % | 41 / 60 |
-| `digest` | 0.0 % | 0.0 % | 0 / 60 |
+| `lexical` | 15.0 % | 5.0 % | 9 / 60 |
+| `lexical_raw` | 18.3 % | 5.7 % | 11 / 60 |
+| `structural` | 25.0 % | 12.7 % | 15 / 60 |
+| `text` | 56.7 % | 26.0 % | 34 / 60 |
+| `digest` | 3.3 % | 0.7 % | 2 / 60 |
 | `shuffled` | 5.0 % | 1.0 % | 3 / 60 |
 | chance (closed form) | 4.4 % | — | — |
 
-60 queries over 4,695 sections.  A retrieved section counts as relevant when it shares a document with the query, or lies in a document linked to it — neither relation is in the feature map, so this is a prediction the scheme can fail.  The lexical address beats chance by 207/50×; plain text overlap still beats it, which is the same division of labour the Lean retrieval study measured.
+60 queries over 4,699 sections.  A retrieved section counts as relevant when it shares a document with the query, or lies in a document linked to it — neither relation is in the feature map, so this is a prediction the scheme can fail.  The lexical address beats chance by 169/50×; plain text overlap still beats it, which is the same division of labour the Lean retrieval study measured.
 <!-- end generated -->
 
 The answer is the same answer, and it is worth having reached it twice on two
@@ -392,13 +266,13 @@ one is a proof that nothing in the corpus is that close.
 | figure | value |
 |---|---|
 | queries | 40 |
-| pairs checked | 187,760 |
+| pairs checked | 187,920 |
 | violations of the bound | 0 |
 | bound holds | yes |
 | feature radius | 2 |
 | certified address ball (squared) | 676 |
-| mean certified shortlist | 17/40 |
-| mean shortlist as a fraction of the corpus | 0.0 % |
+| mean certified shortlist | 137/40 |
+| mean shortlist as a fraction of the corpus | 0.1 % |
 | covering radius ρ | 4 |
 | scale | 9 |
 | proved in | `RequestProject/GLM/Retrieval.lean` |

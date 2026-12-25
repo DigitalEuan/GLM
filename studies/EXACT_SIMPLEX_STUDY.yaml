@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 17 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 8 of 8 marks; four declared programs at 7, 4, 7 and 9; Beale's cycling program at 1;
@@ -31,7 +31,7 @@ follow_ups: []
 hand_fields: []
 id: EXACT_SIMPLEX_STUDY
 junctions: []
-last_altered: 17 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -99,7 +99,7 @@ supersedes: []
 title: An exact rational two-phase simplex — an optimum in `Fraction`, or a named refusal
 verdict: 'It gives an exact rational linear-program solver: the maximum of a written objective over non-negative
   variables, with `<=`, `>=` and `=` constraints, Phase I for the constraints that need artificial variables,
-  and Bland''s rule in both phases. It returns the optimum and one optimal point in `Fraction`, or refuses
+  and Bland''s rule in each phase. It returns the optimum and one optimal point in `Fraction`, or refuses
   an infeasible or unbounded program by name. That is now `tool simplex`, and it holds all eight declared
   marks: four declared programs at 7, 4, 7 and 9, each certified by brute-force vertex enumeration; the
   named refusals; Beale''s cycling program at 1; the zero-sum game at value 0 with strategies 1/6, 1/2

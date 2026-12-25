@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 18 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 5 of 5 marks N1-N5 met; 105 pairs, 42,594 two-input questions, 90 naive cross-wheel derivations
@@ -32,7 +32,7 @@ follow_ups: []
 hand_fields: []
 id: DOMAIN_CONTROL_STUDY
 junctions: []
-last_altered: 18 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -78,11 +78,11 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The naive control over the domain wheels, wheel pair by wheel pair
-verdict: 'Yes: over all 105 unordered pairs of the fifteen wheels, the naive pair union makes 90 two-input
+verdict: 'Over all 105 unordered pairs of the fifteen wheels, the naive pair union makes 90 two-input
   derivations whose certificate uses both wheels, on 11 pairs, after 267 one-wheel answers are set aside.
   The licensed pair union refuses 72 of the 90 (80%), answers 18 with the same formula, and every cross-wheel
   answer among the 18 crosses a declared junction of the pair (12 answers); the other 6 are one-wheel
-  answers. No licensed answer differs from the naive formula. Over the ten engineering wheels alone, 4
-  pairs make 43 such naive derivations: 34 refused by the licensed union, 3 hydraulic-power answers across
-  W5/W6, and 6 one-wheel answers from W1/W2.'
+  answers. No licensed answer is a different formula. Over the ten engineering wheels alone, 4 pairs make
+  43 such naive derivations: 34 refused by the licensed union, 3 hydraulic-power answers across W5/W6,
+  and 6 one-wheel answers from W1/W2.'
 wobble_deps: []

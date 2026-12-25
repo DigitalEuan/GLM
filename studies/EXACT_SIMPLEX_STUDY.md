@@ -6,13 +6,15 @@ Created 15 December 2026 (Phase 299).
 
 **Question.** The supplied item `hiding_in_floats/model_sketch/study4_exact_lp_engine.py` carries an exact two-phase simplex over `Fraction`. The tree holds a phase-one feasibility check in `info_inequality`, but no optimizing linear-program solver and no tool that answers a linear program a caller writes. What does the supplied engine give the machine as a tool, and can the machine be asked?
 
-**Verdict.** It gives an exact rational linear-program solver: the maximum of a written objective over non-negative variables, with `<=`, `>=` and `=` constraints, Phase I for the constraints that need artificial variables, and Bland's rule in both phases. It returns the optimum and one optimal point in `Fraction`, or refuses an infeasible or unbounded program by name. That is now `tool simplex`, and it holds all eight declared marks: four declared programs at 7, 4, 7 and 9, each certified by brute-force vertex enumeration; the named refusals; Beale's cycling program at 1; the zero-sum game at value 0 with strategies 1/6, 1/2 and 1/3; the coupled packing step at alpha 1 on both grids, whose final coordinates the tool answers exactly; the tool and its English routes; and no float on the path.
+**Verdict.** It gives an exact rational linear-program solver: the maximum of a written objective over non-negative variables, with `<=`, `>=` and `=` constraints, Phase I for the constraints that need artificial variables, and Bland's rule in each phase. It returns the optimum and one optimal point in `Fraction`, or refuses an infeasible or unbounded program by name. That is now `tool simplex`, and it holds all eight declared marks: four declared programs at 7, 4, 7 and 9, each certified by brute-force vertex enumeration; the named refusals; Beale's cycling program at 1; the zero-sum game at value 0 with strategies 1/6, 1/2 and 1/3; the coupled packing step at alpha 1 on both grids, whose final coordinates the tool answers exactly; the tool and its English routes; and no float on the path.
 
 **Deciding figure.** 8 of 8 marks; four declared programs at 7, 4, 7 and 9; Beale's cycling program at 1; the game at value 0 with strategies 1/6, 1/2 and 1/3; alpha 1 on both packing grids with every final coordinate exact and answered; 21 tests.
 
 **Recomputed by.** `glm_universal.reasoning.exact_simplex.simplex_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 **Code:** [`exact_simplex.py`](../src/glm_universal/reasoning/exact_simplex.py), reached as `tool simplex`
 **Supplied item:** `source_material/done/hiding_in_floats` (byte as supplied)

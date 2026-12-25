@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 17 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 6 of 6 marks met; 50 supplied YAML files read (2 ToDo, 47 done, 1 ledger; at least 78,890
@@ -35,7 +35,7 @@ follow_ups: []
 hand_fields: []
 id: YAML_TAGS_STUDY
 junctions: []
-last_altered: 17 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -97,7 +97,7 @@ verdict: 'No supplied document carries an explicit tag. All 50 files (2 under `T
   tag events and 0 parse errors; the scanner finds the declared tags on all 7 positive controls and none
   on all 5 negative controls, so the zero is measured and not a scanner failure. The round adds no tag
   record and no `yaml:tag` pattern record: the harvest holds 1,704 records (1,214 structured, 45 prose
-  and 445 YAML: 266 study manifests including this study''s own, 1 witness, 61 scalar paths, 75 slice
-  scalars, 2 slice aliases and 40 non-scalar nodes). All 6 of 6 marks hold; the four old answers and the
-  marks of Phases 302 to 310, 316 and 318 still hold; and `Q-004` is answered.'
+  and 445 YAML: 266 studies, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases and 40 non-scalar
+  nodes). All 6 of 6 marks hold; the four old answers and the marks of Phases 302 to 310, 316 and 318
+  still hold; and `Q-004` is answered.'
 wobble_deps: []

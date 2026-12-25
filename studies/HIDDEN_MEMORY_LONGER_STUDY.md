@@ -4,7 +4,7 @@
 
 **Question.** Does a longer walk (`WALK = 5` or `WALK = 6`) or a second-order register (the last two transitions, 14 bits) clear the declared floor `MIN_GAIN = 1/100` on the hidden-memory benchmark, with the same build/held-out split, exact tables, Markov control and oracle?
 
-**Verdict.** **The longer walk clears the floor at `WALK = 6`, while `WALK = 5` and the 14-bit second-order register at `WALK = 4` do not.** At `WALK = 6` the 7-bit register gains `10637/589824` = 0.01803 against the declared floor `1/100`, with control gain 0, oracle 1 and the history baseline beaten (`42749/147456` against `15947/73728`); the bar is met. At `WALK = 5` the gain is `691/122880` = 0.00562, under the floor. The 14-bit second-order register at `WALK = 4` loses `383/49152` = 0.00779. The `WALK = 4` baseline reproduces the published figures exactly. The item now helps: a longer walk gives the memory register a real advantage on this benchmark, and a second-order register is not the mechanism.
+**Verdict.** **The longer walk clears the floor at `WALK = 6`, while `WALK = 5` and the 14-bit second-order register at `WALK = 4` do not.** At `WALK = 6` the 7-bit register gains `10637/589824` = 0.01803 against the declared floor `1/100`, with control gain 0, oracle 1 and it beats the history buffer (`42749/147456` against `15947/73728`); the bar is met. At `WALK = 5` the gain is `691/122880` = 0.00562, under the floor. The 14-bit second-order register at `WALK = 4` loses `383/49152` = 0.00779. The `WALK = 4` baseline reproduces the published figures exactly. The item now helps: a longer walk is a real memory advantage on this benchmark, and a second-order register does not clear the floor.
 
 **Deciding figure.** At `WALK = 6` the 7-bit register gains `10637/589824` against the floor `1/100`, control gain 0, oracle 1 and history `15947/73728` beaten by `42749/147456`; `WALK = 5` gains `691/122880` under the floor; the 14-bit second-order register at `WALK = 4` gains `-383/49152`; the `WALK = 4` baseline matches all 7 published figures.
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 20 December 2026 by the intake round of Phase 414 (directives D13 and D22): the pre-registration of the open benchmark question left by `hidden_memory` in `HIDDEN_MEMORY_STUDY.md` §8 and §9, written before any module of this round exists.*
 

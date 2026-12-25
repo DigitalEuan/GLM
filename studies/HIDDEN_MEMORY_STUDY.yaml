@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 20 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'The memory-minus-no-memory difference in exact next-state accuracy on the 96 held-out
@@ -38,7 +38,7 @@ follow_ups: []
 hand_fields: []
 id: HIDDEN_MEMORY_STUDY
 junctions: []
-last_altered: 20 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -61,8 +61,7 @@ question: Does a binary memory register, updated after every transition, let the
   observation better than the same GLM without one — but only where a hidden state really drives the transitions,
   and not where the visible state alone is enough?
 recomputed_by: '`glm_universal.reasoning.hidden_memory.report`'
-related:
-- HIDDEN_MEMORY_LONGER_STUDY
+related: []
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1
@@ -105,7 +104,7 @@ verdict: 'Measured, and **H1 is unsupported on this benchmark**: a memory regist
   paired on the visible state), the four systems of the comparison, and the bar the answer is held to.
   The round takes the note''s benchmark and its own verification step, and does not take the goal-completion
   environments or any energy, heat or work reading, which the note itself forbids. The later follow-up
-  [`HIDDEN_MEMORY_LONGER_STUDY.md`](HIDDEN_MEMORY_LONGER_STUDY.md) measured the open longer-walk question:
-  at `WALK = 6` the 7-bit register gains `10637/589824` and clears the floor `1/100`, while `WALK = 5`
-  and the 14-bit second-order register at `WALK = 4` do not; ask `tool hidden memory longer`.'
+  `HIDDEN_MEMORY_LONGER_STUDY.md` measured the open longer-walk question: at `WALK = 6` the 7-bit register
+  gains `10637/589824` and clears the floor `1/100`, while `WALK = 5` and the 14-bit second-order register
+  at `WALK = 4` do not; ask `tool hidden memory longer`.'
 wobble_deps: []

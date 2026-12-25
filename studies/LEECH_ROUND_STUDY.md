@@ -6,13 +6,15 @@
 
 **Verdict.** No — the supplied round folder does not stand as a closed round: marks R1, R3, R5 and R8 are met and R2, R4, R6 and R7 miss (4 of 8). Its claimed port is not in the tree, its compile claim contradicts its own logs (`EXIT 137` and `ABORT`), its 15 of 15 help cannot be reached (all 15 questions and 6 controls are refused), and its gate did not close (stage `tested`, 3 gaps, 53 errors). What stands is its six Lean files, five byte-identical and the codec with the repaired import, and the stored report's consistent integer arithmetic.
 
-**Deciding figure.** 4 of 8 marks R1–R8 met (R1, R3, R5, R8; R2, R4, R6, R7 missed): 25 files and 646,404 bytes at digest `ff8f24f2...784b`; 0 of 8 claimed port paths same in the tree (2 different, 6 absent); 6 of 6 Lean files in the tree and in `AxiomAuditAll.lean` with 98 declarations and 0 code `sorry`, `admit`, custom `axiom` or `native_decide`; 0 of 15 questions answered and 6 of 6 controls refused on the current surface; stored report 15/15 right, 0 wrong, baseline 0/15 and 6 controls, with 42.5% and 51.6% and a margin of 91 per-mille consistent.
+**Deciding figure.** 4 of 8 marks R1–R8 met (R1, R3, R5, R8; R2, R4, R6, R7 missed): 25 files and 646,404 bytes at digest `ff8f24f2…784b`; 0 of 8 claimed port paths same in the tree (2 different, 6 absent); 6 of 6 Lean files in the tree and in `AxiomAuditAll.lean` with 98 declarations and 0 code `sorry`, `admit`, custom `axiom` or `native_decide`; 0 of 15 questions answered and 6 of 6 controls refused on the current surface; stored report 15/15 right, 0 wrong, baseline 0/15 and 6 controls, with 42.5% and 51.6% and a margin of 91 per-mille consistent.
 
 **Recomputed by.** `glm_universal.reasoning.leech_round.report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: the digest in the deciding figure uses the same ellipsis as the body).*
 
 *Created 21 December 2026 by the intake round of Phase 436 (directives D7, D13 and D23): the pre-registration of the D23 folder read of `leechlean/2_LEECHLEAN_STUDY/`, written before the module of the round exists.*
 

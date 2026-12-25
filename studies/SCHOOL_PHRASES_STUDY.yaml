@@ -4,12 +4,12 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 16 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 6 of 6 marks met; 8 of 8 spoken-power questions answered with their exact values, 2 of
-  2 refusals named, 4 of 4 old answers kept, 40 supplied cases still 25 as supplied and 26 as read with
-  0 wrong, no float site on the path, and the language harvest holds 1,583 records after this round's
+  2 refusals named, 4 of 4 old answers kept, forty supplied cases still 25 as supplied and 26 as read
+  with 0 wrong, no float site on the path, and the language harvest holds 1,583 records after this round's
   manifest joins it.
 directives: []
 evidence: []
@@ -31,7 +31,7 @@ follow_ups: []
 hand_fields: []
 id: SCHOOL_PHRASES_STUDY
 junctions: []
-last_altered: 16 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -87,11 +87,11 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: Spoken powers in the school forms — ordinary English phrases read as powers
-verdict: Yes on the declared benchmark. Random questions put to the GLM showed that `what is the derivative
-  of x cubed?` and `what is the integral from 0 to 2 of x squared dx?` refused although the same questions
-  with `x^3` and `x^2` answered. The shared expression reader in `reasoning/school_forms.py` now turns
-  those declared power phrases into caret powers before the existing derivative, definite-integral, like-terms
-  and quadratic-roots forms read the expression. Eight declared questions answer through the ordinary
-  routed path with their exact values; two malformed or non-polynomial controls keep refusing by name;
-  four old controls and the forty supplied school questions are unchanged.
+verdict: The random probe found that the school forms only read caret powers such as `x^2` and `x^3`,
+  while ordinary English questions say `x squared`, `x cubed` or `x to the fourth power`. The shared expression
+  reader in `reasoning/school_forms.py` now normalises the declared spoken power phrases to caret notation
+  before the existing derivative, definite-integral, like-terms and quadratic-roots forms read the expression.
+  Eight declared questions answer through the ordinary routed path with their exact values; two refusal
+  controls keep refusing `not a polynomial`; four old controls and the forty supplied school questions
+  are unchanged.
 wobble_deps: []

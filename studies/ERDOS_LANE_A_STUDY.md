@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 17 December 2026 (Phase 330) after the owner's Lane A direction D-006. §3 was written before the module, tool route and tests existed.*
 
 ## 1. What the item supplies, and what Lane A takes
@@ -91,7 +93,7 @@ No Lean obligation is added this round. The four surveyed targets are not formal
 | `Erdos723` | trap | Bruck–Ryser excludes order 6, not order 10; treating non-prime-power or not-a-sum-of-two-squares as an exclusion is a wrong reason for order 10 |
 | all | wrong result | none: 0 wrong results on the real run; every failed finite check becomes a `wrong_result` event (tested by the injected-violation control) |
 
-**Usefulness.** Yes, with a boundary. Lane A gives the GLM a reproducible exact finite instrument over all four surveyed candidates and a testable answering route (`tool erdos lane`, phrase routes), and it separates what exact arithmetic settles from what must be refused: it finds no perfect power in 556 AP products, matches 12 lattice cases, excludes only order 6 by Bruck–Ryser, and names the order-10 stall instead of inventing an answer. The boundary is equally part of the result: no Erdős statement on this shelf involves the Golay code or Leech lattice, no universal proof or Lean verification is produced, three candidates are already solved upstream and the fourth is blocked at order 10, so the value is useful shown work and an honest refusal log, not progress on an open Erdős target.
+**Usefulness.** Yes, with a boundary. Lane A gives the GLM a reproducible exact finite instrument over all four surveyed candidates and a testable answering route (`tool erdos lane`, phrase routes), and it separates what exact arithmetic settles from what must be refused: it finds no perfect power in 556 AP products, matches 12 lattice cases, excludes only order 6 by Bruck–Ryser, and names the order-10 stall instead of inventing an answer. The boundary is equally part of the result: no Erdős statement on this shelf involves the Golay code or Leech lattice, no universal proof or Lean verification is produced, three candidates are already solved upstream and the fourth is blocked at order 10, so the value is useful shown work and an honest refusal log, not progress on an open Erdős target. The workbench is bounded and exact, not a proof engine: it checks the 556 arithmetic-progression products, the classical Singer sets, the centred-hexagonal lattice cases with matching counts, and classifies orders 2..11; the four-candidate reading is reported with the three solved candidates quoted from upstream.
 
 ## The folders, one at a time
 

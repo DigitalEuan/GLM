@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 20 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'All eight marks H1–H8 met: the five exact certificates have degrees `m = 17, 13, 11,
@@ -37,7 +37,7 @@ follow_ups: []
 hand_fields: []
 id: DIMENSIONS_CERTIFICATE_STUDY
 junctions: []
-last_altered: 20 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -102,13 +102,13 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The phantom-hunt certificate folder — exact rational Cohn–Elkies certificates and the E8 shells
-verdict: 'Yes, as an exact verifier. All five stored rational certificates (`d = 1, 2, 3, 4, 8`) satisfy
-  every condition exactly when re-checked in `Fraction`: the Laguerre identity, `U(0) = 1`, the exact
-  double root at `T_p` with `G > 0` beyond it, the exact double zeros at the `omegas` with `W > 0` beyond
-  `0`, the bound square `beta^d / V(0)^2`, the 40-digit decimal within half a unit in the last place,
-  and the parity law with odd degree. The E8 shell counts by direct enumeration match `240 sigma_3(n)`
+verdict: 'The folder gives an exact verifier. All five stored rational certificates (`d = 1, 2, 3, 4,
+  8`) satisfy every condition exactly when checked in `Fraction`: the Laguerre identity, `U(0) = 1`, the
+  exact double root at `T_p` with `G > 0` beyond it, the exact double zeros at the `omegas` with `W >
+  0` beyond `0`, the bound square `beta^d / V(0)^2`, the 40-digit decimal within half a unit in the last
+  place, and the parity law with odd degree. The E8 shell counts by direct enumeration match `240 sigma_3(n)`
   and the stored log. Four perturbations of a certificate are refused, the folder''s own unused opposite-sign
-  dual helper refuses all five, and every exact bound square clears the achieved density. The float LP
-  search, the 40-digit Poisson check, the d=23 smoke certificate and the d=24 no-cert row are refused
+  dual helper refuses all five, and every exact bound square does clear the achieved density. The float
+  LP search, the 40-digit Poisson check, the d=23 smoke certificate and the d=24 no-cert row are refused
   or left open.'
 wobble_deps: []

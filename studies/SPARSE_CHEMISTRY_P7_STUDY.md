@@ -4,13 +4,15 @@
 
 **Question.** Under owner direction D-010, which exact 210 (element, property) cells of the element register stay unresolved, and how is P7 split off as a deferred, low-priority data task that does not block absorption of `GLM_IMPROVEMENT_ROADMAP`?
 
-**Verdict.** The exact 210 pairs are listed first in §1; all 210 remain empty in the element register and unresolved in the live completion view. P7 is recorded as a deferred, low-priority data task that waits on sources for those cells and does not block absorption of the roadmap document. The live view after the Phase 93 nested gate fills 1,344 of 1,652 cells (1,257 measured + 87 estimated) and leaves 308 empty: the same 210 plus 98 nested-gate demotions (75 `covalent_radius_pm`, 23 `electron_affinity_eV`), all explicit; none is filled silently.
+**Verdict.** The exact 210 pairs are listed first in §1; all 210 are still empty in the element register and unresolved in the live completion view. P7 is recorded as a deferred, low-priority data task that waits on sources for those cells and does not block absorption of the roadmap document. The live view after the Phase 93 nested gate fills 1,344 of 1,652 cells (1,257 measured + 87 estimated), with 308 cells empty: the same 210 plus 98 nested-gate demotions (75 `covalent_radius_pm`, 23 `electron_affinity_eV`), all explicit; none is filled silently.
 
 **Deciding figure.** 6 of 6 marks P1-P6 met: the exact 210 (element, property) pairs come first and split 100 inputs absent, 97 no admitted rule and 13 not derivable; all 210 are empty in the register and unresolved now; the live view reconciles 1,257 measured + 87 estimated = 1,344 filled and 308 empty = 210 + 98; P7 is deferred, low priority and non-blocking; `tool chemistry p7` answers; 6 tests pass.
 
 **Recomputed by.** `glm_universal.reasoning.sparse_chemistry_p7.p7_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026 (Phase 336, owner direction D-010). Last altered 18 December 2026 (Phase 337 review): the default tool answer lists the 210 pairs before the summary, P1 checks `pairs_first_ok`, and P5/P6 read the real `tool_wired` and `exact_path_ok` checks.*
 

@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 22 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 7 of 7 answerable multi-step questions as declared and 4 of 4 named refusals, 0 wrong;
@@ -31,7 +31,7 @@ follow_ups: []
 hand_fields: []
 id: STEPWISE_HEALTH_STUDY
 junctions: []
-last_altered: 22 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -93,9 +93,8 @@ superseded_by: ''
 supersedes: []
 title: 'Stepwise Planner health check: easy, medium and complex multi-step questions'
 verdict: 'The declared checks should all pass: six Stepwise questions and one Python-dialect loop question
-  answer their declared verdicts and values, each chain takes the declared number of steps, each tool-use
-  case uses exactly its declared tools, the deferral narrative recovers its deferred step, the branch
-  cases build only the branch they take, and four refusal cases refuse by name without a guess. The check
-  is a health check, not a new rule: it should show the multi-step machinery in order, or name the first
-  place it is not.'
+  answer their declared verdicts and values, each chain takes the declared number of steps, each answerable
+  question uses exactly its declared tools, the narrative recovers its deferred step, a branch not taken
+  is not built, and four refusals refuse by name without a guess. The check is a health check, not a new
+  rule: it should show the multi-step paths in order, or name the first step it is not.'
 wobble_deps: []

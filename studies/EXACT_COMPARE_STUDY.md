@@ -8,13 +8,14 @@
 
 **Deciding figure.** 4 of 4 witnesses answered with the rounded answer differing, 100 of 100 random pairs agreeing with Fraction, 1 refusal at a small budget and 1 decision at a larger one, 5 of 5 D marks and 6 of 6 M marks, 14 tests of `test_exact_compare.py`, 13 of `test_exact_surd.py` and 18 of `test_exact_input.py` (45 tests).
 
-**Recomputed by.** `glm_universal.reasoning.exact_compare.compare_report` and `glm_universal.reasoning.exact_input.input_report`
+**Recomputed by.** `glm_universal.reasoning.exact_compare.compare_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`exact_compare.py`](../src/glm_universal/reasoning/exact_compare.py), reached as `tool compare`; [`exact_input.py`](../src/glm_universal/reasoning/exact_input.py), reached as `tool recognize` and `tool measurement`
 **Supplied item:** `source_material/done/hiding_in_floats` (byte as supplied)
 **Created 10 December 2026.**
+**Last altered 25 December 2026** (repository check: the tier-0 recomputed name is one resolvable function).
 **Last altered 17 December 2026** (Phase 323: the item is absorbed and filed in
 `source_material/done/hiding_in_floats`; D1-D5 are stated met beside the other
 marks, so all 23 of 23 declared marks D1-D5, M1-M6, X1-X6 and C1-C6 hold).

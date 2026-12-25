@@ -4,13 +4,15 @@
 
 **Question.** Where does each kind of file go, and which files are not there yet?
 
-**Verdict.** The tree has five faces — the machine, the knowledge, the supply, the record and the state — and one rule puts a path in one of them; the rule is data in `glm_universal.layout`, not a list kept by hand, and it names every top-level entry that belongs to no face.
+**Verdict.** The tree has five faces — the machine, the knowledge, the supply, the record and the state — and one rule declares the face of a path; the rule is data in `glm_universal.layout`, and it fails on a top-level entry the table does not name.
 
 **Deciding figure.** Two documents at the root are records of rounds rather than state, and the map declares where each one goes; `tools layout` reports which have landed.
 
 **Recomputed by.** `glm_universal.layout.report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---
 

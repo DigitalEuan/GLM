@@ -4,7 +4,7 @@
 
 **Question.** Can the derived count grow further without weakening the rule — by listing the typed derivation planner's six solvable tasks (whose records `reasoning.derive_tasks` already puts under the derive rule) and by declaring four new records for the symbolic school answers the question path already returns — with every value re-derived in a fresh interpreter and reach unchanged?
 
-**Verdict.** Yes. The round ledger rises from derived 19 of 23 to 29 of 33 (87.87 %) and the derive rule reads 21 of 21, re-derived in fresh interpreters with 0 refused: the typed derivation planner's six solvable benchmark tasks gain their rows, and four new records match the live question path's symbolic school answers valued at a declared point (like terms 3, quadratic roots sum 5, derivative 15, indefinite integral 2). The table row and the three addressed rows stay recall and unchanged; reach is unchanged.
+**Verdict.** The ledger reads table 1, addressed 3, derived 29 of 33 (87.87 %), and the derive rule reads 21 of 21, re-derived in fresh interpreters with 0 refused: the typed derivation planner's six solvable benchmark tasks gain their rows, and four new records match the live question path symbolic school answers, each with its exact value at a declared point (like terms 3, quadratic roots sum 5, derivative 15, indefinite integral 2). The table row and the three addressed rows stay recall and unchanged; reach is unchanged.
 
 **Deciding figure.** derived 29 of 33 rows (87.87 %) and 21 of 21 declared records re-derived (planner tasks 6 derived / 24 held / 0 refused of 30); question path 33 of 34 correct, 0 wrong, 1 refused, 34 of 34 paraphrases stable; grammar alone 2 of 34 with 1 wrong; plan split derive 14 / table 9.
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 21 December 2026 by the development round of Phase 439 (directives D7 and D13; owner direction D-022): the pre-registration of Task 1 part 2, written before any record or ledger row is added.*
 

@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 13 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '**26 of the item''s 43 `mog_cube_1` files are byte-identical to a copy already filed
@@ -47,7 +47,7 @@ follow_ups: []
 hand_fields: []
 id: MOG_CUBE_LANGUAGE_STUDY
 junctions: []
-last_altered: 13 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -98,13 +98,13 @@ superseded_by: ''
 supersedes: []
 title: The MOG-cube language layer — what `lean_to_add` holds, what the tree holds, and whether its one
   method reaches a refusal the GLM makes
-verdict: '**Not now, and the reason is measurable.** The delivery''s language layer has no home in the
+verdict: '**Not now, and the reason is measured.** The language layer of the delivery is absent from the
   build (0 of its 22 language files is in the tree by content, and 20 have no file of that name at all),
   and a copy of the same development is already filed under the absorbed item `pi+phi_e_deepdive_results`
   — 26 of the 43 files byte-identical, 6 under the same name with different content — so a port must take
-  one copy, not two. Its one transferable *method*, the teaching set that chooses which observation to
-  ask for, changes nothing at the two places the GLM asks for one more observation: every one of the 917
-  refusals on the frame battery is settled by a single ask under both the shipped rule and the item''s
-  rule, and 51 of the 53 stored ARC test inputs refuse with **no** surviving hypothesis, so there is no
-  version space to choose in.'
+  one copy, not two. The one method that could transfer, the teaching set to choose which observation
+  to ask for, changes nothing at the two places the GLM asks for one more observation: every one of the
+  917 refusals on the frame battery is settled by one ask under both the shipped rule and the item''s
+  rule, and 51 of the 53 stored ARC test inputs refuse with 0 survivors, so there is no version space
+  at all.'
 wobble_deps: []

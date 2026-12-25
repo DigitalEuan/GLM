@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 13 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 611 package modules, 7 examples and 55 tools read; 35 of the 55 tools reached by a question;
@@ -36,7 +36,7 @@ follow_ups: []
 hand_fields: []
 id: IDLE_PARTS_STUDY
 junctions: []
-last_altered: 13 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -82,7 +82,7 @@ superseded_by: ''
 supersedes: []
 title: 'The idle parts: what nothing runs, and the point each one got'
 verdict: 'The tighter rule found five parts the loose one had called used: a comment or a docstring had
-  counted as a use. Three examples, the intake''s fallback test runner and the sandbox''s attention simulator
-  are named nowhere else in the tree. Each has a reader now, and the count of idle parts is pinned at
-  zero, so a new one fails a test instead of joining a list nobody reads.'
+  counted as a use. Three examples, the `intake/fallback_tests.py` fallback test runner and the sandbox''s
+  attention simulator, are named by a message and the occupant list only. Each has a reader now, and the
+  count of idle parts is pinned at zero, so a new one fails a test instead of joining a list nobody reads.'
 wobble_deps: []

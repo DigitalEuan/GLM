@@ -4,13 +4,15 @@
 
 **Question.** Can the definition harvest read a declared two-record slice of a supplied YAML document that uses anchors and aliases — recording each unique scalar leaf once, recording each alias path without duplicating the aliased scalars, and naming the anchor — while keeping the earlier 1,584 records and the marks already held intact?
 
-**Verdict.** Yes on the declared benchmark. The harvest now holds 1,662 records: the 1,214 structured records unchanged, 45 prose records unchanged, and 403 YAML records (264 study manifests including this study's own, the supplied packing witness, the 61 scalar-path records of Phase 308, and 77 new records from the declared slice: 75 scalar leaves and 2 alias paths). The eight declared questions answer with provenance, including both alias paths; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302 to 310 still hold.
+**Verdict.** The harvest now holds 1,662 records: the 1,214 structured records intact, 45 prose records and 403 YAML records (264 studies, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases, and 77 new records from the declared slice: 75 scalar records and 2 alias records). The eight declared questions answer with their declared fragments and the source address, including both alias paths; both unknown terms refuse `no harvested definition`; the four old answers and the marks of Phases 302 to 310 still hold.
 
 **Deciding figure.** 6 of 6 marks met; 1,662 total records (1,214 structured, 45 prose and 403 YAML), 0 failed live source checks, 75 scalar leaves and 2 alias paths from two records of one supplied YAML document, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6), 307 (6 of 6), 308 (6 of 6), 309 (6 of 6) and 310 (6 of 6) marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.yaml_aliases.yaml_aliases_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 17 December 2026 (Phase 316; pre-registered before code).*
 
@@ -80,7 +82,7 @@ The eight questions are:
 | **A3** | met: 8 of 8 YAML questions answer with their declared fragments and the source address, including both alias paths. |
 | **A4** | met: the earlier 1,584 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **A5** | met: no float site in `reasoning/yaml_aliases.py` or `reasoning/yaml_alias_tasks.py`. |
-| **A6** | met: the Phase 302 to 310 studies read 8 of 8, 6 of 6, 6 of 6, 6 of 6, 6 of 6, 6 of 6, 6 of 6, 6 of 6 and 6 of 6 marks, each stored measurement current. |
+| **A6** | met: the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6), 307 (6 of 6), 308 (6 of 6), 309 (6 of 6) and 310 (6 of 6) studies read their marks, each stored measurement current. |
 
 `test_yaml_aliases.py` covers the new records, their live check, the alias shape, the questions, the refusals, the old answers, exactness and the stored measurement.
 

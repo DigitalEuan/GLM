@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 22 December 2026 by the development round of Phase 470 (directives D7 and D13; owner direction D-021, D-022 and D024): the three reach tail classes are pre-registered here before any runtime or evaluation change.*
 
 ## 0. What this document is
@@ -146,7 +148,7 @@ The baseline for the 12 questions was 0 correct, 12 refused, 0 wrong. The old wo
 | factorisation-plain-wordings | 4/4 | 4 | 0 | yes |
 | arith-for-wordings | 4/4 | 4 | 0 | yes |
 
-The declared pass mark is met: 12/12 correct, 0 wrong, 0 refused, 3/3 stable, split derive 10 / table 2.
+The declared pass mark is met: 12/12 correct, 0 wrong, 0 refused, 3/3 stable, split derive 10 / table 2. The 12 refused answers became 12 correct answers and the old wordings did not move.
 
 ### 4.3 Probe, exactness, tests and scope (M6, M7)
 

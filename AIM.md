@@ -1,5 +1,19 @@
 # The aim, stated precisely
 
+## Tier 0 — the coarse read
+
+**Question.** What are we building, and how do we know it is working?
+
+**Verdict.** Build a machine that **derives** answers no register holds — that works things out from premises — reached by ordinary language, each answer independently re-derived, and which **refuses rather than guesses** when a derivation is not licensed. In three words: grow `derive`, widen `reach`, never `confident-wrong`.
+
+**Deciding figure.** The ledger reports `faculty.derived_count = 2`, the question path reads 33 / 34 with 0 wrong, and the grammar alone reads 2 / 34.
+
+**Recomputed by.** `glm_universal.reasoning.derive_dashboard.report`
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block added so the tier contract holds).*
+
 *This is the one document to read when asking "what are we building, and how do we know
 it is working?" Every other document points here rather than repeating it, so there is one
 sentence to change if the aim ever changes. Companion to the D24 directive and

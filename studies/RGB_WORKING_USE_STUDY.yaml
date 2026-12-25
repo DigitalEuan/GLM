@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 21 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 6 of 6 marks A1–A6 met; 12 stored-result topics answered exactly with zero float values;
@@ -29,7 +29,7 @@ follow_ups: []
 hand_fields: []
 id: RGB_WORKING_USE_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -91,17 +91,16 @@ superseded_by: ''
 supersedes: []
 title: RGB Working Use — stored results answered by the GLM
 verdict: 'The verified stored results of `rgb_study/working/` now answer the GLM directly: `content_answer(topic)`
-  builds exact answers for all 12 declared topics from the 112 stored JSON files, with no float value
-  anywhere in the answers, no supplied byte changed, and no supplied script run or stored measurement
-  retaken. The answers include the Step 41 audio final-checkpoint relation hits `826/75000` absolute and
-  `23062/75000` temporal, Step 42 `14` persisted views, Step 43 `16` views and horizons `[1, 2, 4, 7]`,
-  Step 44 `4` views with model bytes saved `329718` and `231183`, top-k `21` cases and `92` comparisons
-  with the `dpisha` reference `22016` pixels / `4155` rank records / `17861` literal records / `15056`
-  certified queries, the stored memory decision, adaptive selections, eight open-question statuses and
-  answers, Step 32–40 counts and gate totals, repaired certificate states `7/43/72/6`, portable rewire
-  and document defects. The previously failing specific questions now exit 0 through `GLM.py`; `tool rgb
-  working <topic>` and `tools rgb-working <topic>` answer in text and JSON; 14 focused tests pass; `intake
-  use` records a passing GLM run. All six marks A1–A6 are met. No timing, RSS, throughput, latency, PIL,
-  image, audio, puzzle, replay or benchmark claim is made; no held check ran and no Lean verification
-  is claimed.'
+  returns all 12 declared topics from the 112 stored JSON files, with no float value anywhere in the answers,
+  no supplied byte changed, and no supplied script run or stored measurement retaken. The answers include
+  the Step 41 audio final checkpoint relation hits `826/75000` absolute and `23062/75000` temporal, Step
+  42 `14` persisted views, Step 43 `16` views and horizons `[1, 2, 4, 7]`, Step 44 `4` views with model
+  bytes saved `329718` and `231183`, top-k `21` cases and `92` comparisons with the `dpisha` reference
+  `22016` pixels / `4155` rank records / `17861` literal records / `15056` certified queries, the stored
+  memory decision, adaptive selections, eight open-question statuses and answers, Step 32–40 counts and
+  gate totals, repaired certificate states `7/43/72/6`, portable rewire and document defects. The previously
+  failing specific questions now exit 0 through `GLM.py`; `tool rgb working <topic>` and `tools rgb-working
+  <topic>` answer in text and JSON; 14 focused tests pass; `intake use` records a passing GLM run. All
+  6 marks A1–A6 are met. No timing, RSS, throughput, latency, PIL, image, audio, puzzle, replay or benchmark
+  claim is made; no held check ran and no Lean verification is claimed.'
 wobble_deps: []

@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 22 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'This pre-registration round has 0 measurements run; it declares 10 candidate tests in
@@ -34,7 +34,7 @@ follow_ups: []
 hand_fields: []
 id: SCALE_CALIBRATION_STUDY
 junctions: []
-last_altered: 22 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -68,8 +68,7 @@ predecessors: []
 question: Which real measurements of time, length and frequency could test the scale and calibration chain,
   which of those tests are independent of the anchor κ, what must be settled before any tick-rate calibration
   may run, and what fail line and non-circularity check does each candidate test carry?
-recomputed_by: '`glm_universal.reasoning.kappa_anchor.kappa_report` for the current anchor figures; no
-  new evaluation module is written in this pre-registration round.'
+recomputed_by: '`glm_universal.reasoning.kappa_anchor.kappa_report`'
 related: []
 reversibility:
   class: unknown

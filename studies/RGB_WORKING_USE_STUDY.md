@@ -4,7 +4,7 @@
 
 **Question.** Can the GLM answer specific questions from the verified stored records of `rgb_study/working/` — the reversible-read perspectives, persisted replay, reuse horizons, compact model, top-k comparisons, memory decision, adaptive comparison, open review, steps 32–40 and the repaired certificate — with exact stored values, without rerunning supplied code or retaking any measurement?
 
-**Verdict.** The verified stored results of `rgb_study/working/` now answer the GLM directly: `content_answer(topic)` builds exact answers for all 12 declared topics from the 112 stored JSON files, with no float value anywhere in the answers, no supplied byte changed, and no supplied script run or stored measurement retaken. The answers include the Step 41 audio final-checkpoint relation hits `826/75000` absolute and `23062/75000` temporal, Step 42 `14` persisted views, Step 43 `16` views and horizons `[1, 2, 4, 7]`, Step 44 `4` views with model bytes saved `329718` and `231183`, top-k `21` cases and `92` comparisons with the `dpisha` reference `22016` pixels / `4155` rank records / `17861` literal records / `15056` certified queries, the stored memory decision, adaptive selections, eight open-question statuses and answers, Step 32–40 counts and gate totals, repaired certificate states `7/43/72/6`, portable rewire and document defects. The previously failing specific questions now exit 0 through `GLM.py`; `tool rgb working <topic>` and `tools rgb-working <topic>` answer in text and JSON; 14 focused tests pass; `intake use` records a passing GLM run. All six marks A1–A6 are met. No timing, RSS, throughput, latency, PIL, image, audio, puzzle, replay or benchmark claim is made; no held check ran and no Lean verification is claimed.
+**Verdict.** The verified stored results of `rgb_study/working/` now answer the GLM directly: `content_answer(topic)` returns all 12 declared topics from the 112 stored JSON files, with no float value anywhere in the answers, no supplied byte changed, and no supplied script run or stored measurement retaken. The answers include the Step 41 audio final checkpoint relation hits `826/75000` absolute and `23062/75000` temporal, Step 42 `14` persisted views, Step 43 `16` views and horizons `[1, 2, 4, 7]`, Step 44 `4` views with model bytes saved `329718` and `231183`, top-k `21` cases and `92` comparisons with the `dpisha` reference `22016` pixels / `4155` rank records / `17861` literal records / `15056` certified queries, the stored memory decision, adaptive selections, eight open-question statuses and answers, Step 32–40 counts and gate totals, repaired certificate states `7/43/72/6`, portable rewire and document defects. The previously failing specific questions now exit 0 through `GLM.py`; `tool rgb working <topic>` and `tools rgb-working <topic>` answer in text and JSON; 14 focused tests pass; `intake use` records a passing GLM run. All 6 marks A1–A6 are met. No timing, RSS, throughput, latency, PIL, image, audio, puzzle, replay or benchmark claim is made; no held check ran and no Lean verification is claimed.
 
 **Deciding figure.** 6 of 6 marks A1–A6 met; 12 stored-result topics answered exactly with zero float values; Step 41 `826/75000` vs `23062/75000` relation hits; Step 44 saved model bytes `329718` and `231183`; top-k `21` cases / `92` comparisons; 14 focused tests pass; specific GLM questions exit 0; `intake use` pass.
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 21 December 2026 (Phase 430 pre-registration): written before any content-answer code of this round exists. It follows `RGB_WORKING_STUDY.md` (Phase 428) and the user's check that the work must show whether the material works for the GLM, not only audit the folder.*
 
@@ -73,7 +75,7 @@ No Lean file is named in this round. The work is a read-only projection of verif
 
 ## 7. What the GLM gains
 
-The GLM can now ask what the working folder found, not only what its audit counted: the Step 41 perspective hit fractions, Step 42–44 persisted byte and horizon results, top-k reference metrics, memory decision, adaptive selections, open-question statuses, Step 32–40 counts and totals, the repaired certificate states and the recorded document defects. Each answer is exact, drawn from the verified stored files, and says when a topic is unknown or refused.
+The GLM can now ask the working folder directly what it found, not only what its audit counted: the Step 41 perspective hit fractions, Step 42–44 persisted byte and horizon results, top-k reference metrics, memory decision, adaptive selections, open-question statuses, Step 32–40 counts and totals, the repaired certificate states, the portable rewire and the recorded document defects. Each answer is exact, drawn from the verified stored files, and says when a topic is unknown or refused.
 
 ## 8. Result after measurement
 

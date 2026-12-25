@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 22 December 2026 by the development round of Phase 469 (directives D7 and D13; owner direction D-021, D-022 and D024): the three reach way classes are pre-registered here before any runtime or evaluation change.*
 
 ## 0. What this document is
@@ -146,7 +148,7 @@ The baseline for the 12 questions was 0 correct, 12 refused, 0 wrong. The old wo
 | gcd-lcm-for-wordings | 4/4 | 4 | 0 | yes |
 | arith-total-wordings | 4/4 | 4 | 0 | yes |
 
-The declared pass mark is met: 12/12 correct, 0 wrong, 0 refused, 3/3 stable, split derive 12 / table 0.
+The declared pass mark is met: 12/12 correct, 0 wrong, 0 refused, 3/3 stable, split derive 12 / table 0. The 12 refused answers became 12 correct answers and the old wordings did not move.
 
 ### 4.3 Probe, exactness, tests and scope (M6, M7)
 

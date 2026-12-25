@@ -4,13 +4,15 @@
 
 **Question.** How should YAML tags be read when the supplied documents carry no explicit tags — do any of the 50 supplied YAML files under `source_material/` carry an explicit tag, and can the harvest record that zero with a scanner proved by positive and negative controls while keeping the earlier 1,703 records and marks intact?
 
-**Verdict.** No supplied document carries an explicit tag. All 50 files (2 under `ToDo/`, 47 under `done/` and the ledger `INTAKE.yaml`; at least 78,890 lines) parse with `yaml.BaseLoader` and yield 0 explicit tag events and 0 parse errors; the scanner finds the declared tags on all 7 positive controls and none on all 5 negative controls, so the zero is measured and not a scanner failure. The round adds no tag record and no `yaml:tag` pattern record: the harvest holds 1,704 records (1,214 structured, 45 prose and 445 YAML: 266 study manifests including this study's own, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases and 40 non-scalar nodes). All 6 of 6 marks hold; the four old answers and the marks of Phases 302 to 310, 316 and 318 still hold; and `Q-004` is answered.
+**Verdict.** No supplied document carries an explicit tag. All 50 files (2 under `ToDo/`, 47 under `done/` and the ledger `INTAKE.yaml`; at least 78,890 lines) parse with `yaml.BaseLoader` and yield 0 explicit tag events and 0 parse errors; the scanner finds the declared tags on all 7 positive controls and none on all 5 negative controls, so the zero is measured and not a scanner failure. The round adds no tag record and no `yaml:tag` pattern record: the harvest holds 1,704 records (1,214 structured, 45 prose and 445 YAML: 266 studies, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases and 40 non-scalar nodes). All 6 of 6 marks hold; the four old answers and the marks of Phases 302 to 310, 316 and 318 still hold; and `Q-004` is answered.
 
 **Deciding figure.** 6 of 6 marks met; 50 supplied YAML files read (2 ToDo, 47 done, 1 ledger; at least 78,890 lines) with 0 parse errors and 0 explicit tag events; 7 of 7 positive controls and 5 of 5 negative controls pass; 1,704 total records (1,214 structured, 45 prose and 445 YAML), 0 failed live source checks, 0 `yaml:tag` records, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6), 307 (6 of 6), 308 (6 of 6), 309 (6 of 6), 310 (6 of 6), 316 (6 of 6) and 318 (6 of 6) marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.yaml_tags.yaml_tags_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 17 December 2026 (Phase 319; pre-registered before code).*
 
@@ -59,6 +61,8 @@ Declared before the first run:
 * **controls**: `explicit_tags(text)` returns the tag rows of one YAML text; the 7 positive controls and 5 negative controls run through it on every report;
 * **no new record**: `extract_records()` returns an empty tuple, because the supplied documents carry no explicit tag; the reserved pattern `yaml:tag` matches no harvested record.
 
+The positive controls show that the scanner finds the declared tags; the negative controls show that it finds none, so the zero is measured and not a scanner failure.
+
 `definition_harvest.py` and the language modules keep the earlier records unchanged; the earlier language modules and `yaml_tags.py` cover the new files in their `_SOURCES` digests. The source digest of the study covers the paths and bytes of all supplied YAML files, so an edited supplied file names the stored measurement stale until re-taken.
 
 ## 4. What came out
@@ -72,7 +76,7 @@ Declared before the first run:
 | **T3** | met: 7 of 7 positive controls yield their declared tags; 5 of 5 negative controls yield 0 tags. |
 | **T4** | met: the earlier 1,703 records are intact; 1,704 of 1,704 records pass the live source check, 0 failed, 11 derivations re-derived; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **T5** | met: no float site in `reasoning/yaml_tags.py` or `reasoning/yaml_tag_tasks.py`. |
-| **T6** | met: the Phase 302 to 310, 316 and 318 studies read their declared marks, each stored measurement current. |
+| **T6** | met: the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6), 307 (6 of 6), 308 (6 of 6), 309 (6 of 6), 310 (6 of 6), 316 (6 of 6) and 318 (6 of 6) studies read their declared marks, each stored measurement current. |
 
 `test_yaml_tags.py` has 30 tests covering the census, the zero tags, the positive and negative controls, the harvest counts, the live check, the old answers, the refusals, exactness and the stored measurement.
 

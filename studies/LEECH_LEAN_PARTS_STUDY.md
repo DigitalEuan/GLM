@@ -4,13 +4,15 @@
 
 **Question.** Does the supplied item `leechlean`'s part lexer round-trip the tree's Lean corpus byte-exact, and does every part of its codebook get a distinct Leech address, with the permuted codebook losing the addressing?
 
-**Verdict.** Yes. The ported part lexer round-trips all 438 `.lean` files under `src/lean` byte-exact with no file changed, in 1,527,595 tokens. The supplied codebook's 39,992 parts stand at 39,992 distinct Leech lattice addresses, each with its recorded integer energy. Of the current tree's 34,366 distinct token parts, 29,386 are held by the codebook at as many distinct addresses; 4,980 parts — mostly new comments and new identifiers — are not held, are counted and named, and no address is invented for them. The exact rank agreement between lattice energy and part count is `474685303/526258160` on the undisplaced parts and `276753069/311666263` on all parts, against the permuted control's `88452717/174879037` and `103928674/205763123`. All five marks P1-P5 hold, and the part address book is reached by `tool lean parts`.
+**Verdict.** The ported part lexer round-trips all 438 `.lean` files under `src/lean` byte-exact with no file changed, in 1,527,595 tokens. The supplied codebook's 39,992 parts stand at 39,992 distinct Leech lattice addresses, each with its recorded integer energy. Of the current tree's 34,366 distinct token parts, 29,386 are held by the codebook at 29,386 distinct addresses; 4,980 parts — new comments and identifiers — are not held, are counted and named, and no address is invented for them. The exact rank agreement between lattice energy and part count is `474685303/526258160` on the undisplaced parts and `276753069/311666263` on all parts, against the permuted codebook's `88452717/174879037` and `103928674/205763123`. All five marks P1-P5 hold, and `tool lean parts` prints the marks before the figures.
 
 **Deciding figure.** 5 of 5 marks P1-P5 met; 438 of 438 Lean files round-trip byte-exact with unchanged digests; 39,992 codebook parts at 39,992 distinct Leech addresses with 0 collisions, 0 not in the lattice and 0 energy mismatches; 29,386 of 34,366 distinct corpus token parts held, 4,980 not held (5,510 of 1,527,595 occurrences); rank agreement `474685303/526258160` undisplaced against the permuted control `88452717/174879037`.
 
 **Recomputed by.** `glm_universal.reasoning.leech_lean.parts_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026 (Phase 354; the marks P1-P5, the bars and the permutation seed were declared in `reasoning/leech_lean_parts_tasks.py` before the code of the round).*
 

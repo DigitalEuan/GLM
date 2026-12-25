@@ -4,11 +4,11 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 21 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '4 of 8 marks R1–R8 met (R1, R3, R5, R8; R2, R4, R6, R7 missed): 25 files and 646,404
-  bytes at digest `ff8f24f2...784b`; 0 of 8 claimed port paths same in the tree (2 different, 6 absent);
+  bytes at digest `ff8f24f2…784b`; 0 of 8 claimed port paths same in the tree (2 different, 6 absent);
   6 of 6 Lean files in the tree and in `AxiomAuditAll.lean` with 98 declarations and 0 code `sorry`, `admit`,
   custom `axiom` or `native_decide`; 0 of 15 questions answered and 6 of 6 controls refused on the current
   surface; stored report 15/15 right, 0 wrong, baseline 0/15 and 6 controls, with 42.5% and 51.6% and
@@ -52,7 +52,7 @@ follow_ups: []
 hand_fields: []
 id: LEECH_ROUND_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''

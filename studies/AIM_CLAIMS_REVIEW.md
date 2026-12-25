@@ -1,5 +1,19 @@
 # The aim documents read claim by claim
 
+## Tier 0 — the coarse read
+
+**Question.** Do the claims of the three aim documents hold against this tree?
+
+**Verdict.** A reading of every claim in the three documents placed at the repository root on 14 December 2026 against this tree: 22 verified, 7 corrected, 9 unchecked of 38 claims.
+
+**Deciding figure.** Totals: 22 verified, 7 corrected, 9 unchecked of 38 claims.
+
+**Recomputed by.** (hand-written argument; nothing to recompute)
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block added so the tier contract holds).*
+
 *Created 14 December 2026. Last altered 15 December 2026.*
 
 A reading of every claim in the three documents placed at the repository root on
@@ -14,7 +28,8 @@ marked one of three ways:
 | **unchecked** | not established here: a proposal that is not in the tree yet, or a number that needs a run this round did not make |
 
 Totals: **22 verified, 7 corrected, 9 unchecked** of 38 claims. This document is
-a reading, not a study with a tier-0 claim: it generates no figure of its own.
+a reading, not a study: its tier-0 block states the totals below and names no
+recomputing function.
 
 ## AIM.md
 

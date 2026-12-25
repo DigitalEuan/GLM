@@ -1,5 +1,19 @@
 # Buried capability map — the derivation & planning stack
 
+## Tier 0 — the coarse read
+
+**Question.** Where does the GLM's derivation and planning stack really live, and what does that mean for the aim?
+
+**Verdict.** Derivation is not missing — it is buried: the GLM's reasoning is a stack of capable, tested engines that are fragmented, sit behind fallbacks and the tool query kind, and are not counted as derive.
+
+**Deciding figure.** The 30-task benchmark passes: 6/6 solvable exact, 0 confident-wrong, 24/24 controls refused at their first precondition.
+
+**Recomputed by.** (hand-written argument; nothing to recompute)
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block added so the tier contract holds).*
+
 *What the deeper dig found. The GLM's "reasoning" is not one module — it is a **stack of
 capable, tested engines that are fragmented, sit behind fallbacks and the `tool` query
 kind, and are not counted as `derive`.** This map is the argument for BUILD_ORDER #1

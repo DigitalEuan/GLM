@@ -4,7 +4,7 @@
 
 **Question.** Does folder `3_leech_bridge/` of the supplied `leechlean` item — its codebook, its exported 442-file move corpus and its exact class map — give the GLM exact instruments, and do its finite claims hold on the tree's own Leech substrate?
 
-**Verdict.** The exact finite claims hold and the float, sampled and old-snapshot claims are refused. Folder `3_leech_bridge/` is read in full (17 files: 14 Python, 3 JSON; 24,944,533 bytes; SHA-256 `e17ca96c...c727`). Its 39,992-part codebook equals the supplied data codebook on every key and address, and every address is in the tree's Leech lattice. The 80,361-move, 442-file corpus lies wholly in the lattice and matches its summary (1,487,183 ticks; source tokens = ticks + files). The tree's class map gives 63,257 class words of rank 24, one zero-class move (8,824 occurrences) and zero homomorphism failures on all 442 sequences. The type census is `{0:1, 2:526, 3:39992, 4:39842}` distinct and `{0:8824, 2:17787, 3:800401, 4:660171}` weighted, with zero q-form mismatches; the exact distinct mean norm squared is `17509696/26787` (rounded 654), the median is 592 and the top-50 share is `581288/1487183` (39%), matching the rounded demo top five. All eight marks F1-F8 are met.
+**Verdict.** The exact finite claims hold and the float, sampled and 442-file snapshot claims are refused. Folder `3_leech_bridge/` holds 17 files (14 Python, 3 JSON; 24,944,533 bytes; SHA-256 `e17ca96c...c727`). Its 39,992-part codebook equals the supplied data codebook on every key and address, and every address is in the tree's Leech lattice. Every vector of the 80,361-move, 442-file corpus is in the tree's Leech lattice, and the corpus matches its summary (1,487,183 ticks; source tokens = ticks + files). The tree's class map gives 63,257 class words of rank 24, one zero-class move (8,824 occurrences) and zero homomorphism failures on all 442 sequences. The type census is `{0:1, 2:526, 3:39992, 4:39842}` distinct and `{0:8824, 2:17787, 3:800401, 4:660171}` weighted, with zero q-form mismatches; the exact distinct mean norm squared is `17509696/26787` (rounded 654), the median is 592 and the top-50 share is `581288/1487183` (39%), matching the rounded demo top five. All eight marks F1-F8 are met.
 
 **Deciding figure.** 8 of 8 marks F1-F8 met; 17 files, 24,944,533 bytes, SHA-256 `e17ca96c...c727`; 39,992 codebook parts at 39,992 distinct Leech addresses equal to the data codebook; 80,361 moves over 1,487,183 ticks in 442 sequences; 63,257 class words at rank 24 with one zero-class move / 8,824 occurrences and zero homomorphism failures; type census `{0:1, 2:526, 3:39992, 4:39842}`; `tool leech bridge` and `tools leech-bridge` answer with marks F1-F8 first.
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 21 December 2026 by the intake round of Phase 422 (directives D23 and D7): the pre-registration of the D23 folder read of `leechlean/3_leech_bridge/`, written before any module of the round exists. It follows `LEECH_LEAN_PARTS_STUDY.md` (the part lexer and codebook read of the same item).*
 

@@ -4,13 +4,15 @@
 
 **Question.** What does the supplied `ARC_AGI` item give the machine across its two folders, `04` and `ARC_50`?
 
-**Verdict.** `ARC_50` adds one exact capability: its 161-node, 140-edge colour-relation graph state is read without float by `reasoning/arc_relation_graph.py` and answered as `tool arc graph`, with all 6 marks G1-G6 met. Its 50 task files are byte-identical to the existing `arc_agi_17/data/training` set, so `tool arc` already covers them (2 right, 0 wrong, 48 refused at Phase 312; 10 right, 0 wrong, 40 refused at Phase 494, a dated restatement; 9 right, 0 wrong, 41 refused at Phase 493; 8 right, 0 wrong, 42 refused at Phase 488). The `04` folder is read and set aside: its encoding system is float-based and depends on an external `GMHGL` module and KB file that are not present.
+**Verdict.** The round takes one exact reading from `ARC_50`: its 161-node, 140-edge colour-relation graph state is read without float by `reasoning/arc_relation_graph.py` and answered as `tool arc graph`, with all 6 marks G1-G6 met. Its 50 task files are byte-identical to the existing `arc_agi_17/data/training` set, and the existing `tool arc` reads the same task JSON directly (2 right, 0 wrong, 48 refused at Phase 312; 10 right, 0 wrong, 40 refused at Phase 494, a dated restatement; 9 right, 0 wrong, 41 refused at Phase 493; 8 right, 0 wrong, 42 refused at Phase 488). The `04` folder is read and set aside in §6: its encoding path uses floats, its `GMHGL` symlink target is absent and its KB file is outside this checkout.
 
 **Deciding figure.** 161 unique nodes, 140 edges, edge weight 2,022 reconciled across 7 transform types, 92 colour pairs, 10 global colour mappings with 7 distinct values, 50 task files byte-identical to `arc_agi_17` (10 right, 0 wrong, 40 refused at Phase 494; 9 right, 0 wrong, 41 refused at Phase 493; 8 right, 0 wrong, 42 refused at Phase 488; 2 right, 0 wrong, 48 refused at Phase 312), 6 of 6 marks and 6 tests.
 
 **Recomputed by.** `glm_universal.reasoning.arc_relation_graph.relation_graph_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 16 December 2026 by `python3 -m glm_universal.intake scaffold ARC_AGI` (directive D22). §3 was written before the module, tool route or tests existed.*
 

@@ -4,7 +4,7 @@
 
 **Question.** The intake item `lean_to_add` is taken and not tested: it offers five Lean developments, and its largest (`mog_cube_1`, 43 files) is a small language machine — a 512-world semantics, measured sentences, a dialogue, plans and narration, a learner that fits its law table from twelve worlds. Does any part of it help the GLM in a functional way *now*, on this workspace, where the owner's build and the standing checks are held?
 
-**Verdict.** **Not now, and the reason is measurable.** The delivery's language layer has no home in the build (0 of its 22 language files is in the tree by content, and 20 have no file of that name at all), and a copy of the same development is already filed under the absorbed item `pi+phi_e_deepdive_results` — 26 of the 43 files byte-identical, 6 under the same name with different content — so a port must take one copy, not two. Its one transferable *method*, the teaching set that chooses which observation to ask for, changes nothing at the two places the GLM asks for one more observation: every one of the 917 refusals on the frame battery is settled by a single ask under both the shipped rule and the item's rule, and 51 of the 53 stored ARC test inputs refuse with **no** surviving hypothesis, so there is no version space to choose in.
+**Verdict.** **Not now, and the reason is measured.** The language layer of the delivery is absent from the build (0 of its 22 language files is in the tree by content, and 20 have no file of that name at all), and a copy of the same development is already filed under the absorbed item `pi+phi_e_deepdive_results` — 26 of the 43 files byte-identical, 6 under the same name with different content — so a port must take one copy, not two. The one method that could transfer, the teaching set to choose which observation to ask for, changes nothing at the two places the GLM asks for one more observation: every one of the 917 refusals on the frame battery is settled by one ask under both the shipped rule and the item's rule, and 51 of the 53 stored ARC test inputs refuse with 0 survivors, so there is no version space at all.
 
 **Deciding figure.** **26 of the item's 43 `mog_cube_1` files are byte-identical to a copy already filed under an absorbed item; 0 of its 22 language files is in the build tree by content.** Exact file counts and digests.
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 13 December 2026 (the `lean_to_add` reading, Phase 234; directive D22 — the item's files stay byte as supplied and nothing of it is copied in). No marks are declared and none are claimed: this is a reading and a census, taken after the probe ran, not a pre-registered test. It changes no answer the GLM gives.*
 

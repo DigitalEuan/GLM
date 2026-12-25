@@ -8,7 +8,7 @@
 
 **Deciding figure.** 26 of 26 tests pass in `test_nl_composition.py` (was 23 passed, 3 failed); 1,868 harvested records with 0 failed source checks and 87 derivations re-derived; stored report fresh with 8 of 8 marks and 0 minimum gaps; 0 files changed under `runtime/` or `evaluation/`.
 
-**Recomputed by.** `glm_universal.reasoning.nl_composition.nl_composition_report`.
+**Recomputed by.** `glm_universal.reasoning.nl_composition.nl_composition_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
@@ -18,9 +18,11 @@
 
 *Measured 22 December 2026 (Phase 477): pre-registration commit `e323d509`; the stale harvest pins in `reasoning/nl_composition_tasks.py` and `tests/test_nl_composition.py` are leveled to the live harvest, the stored report is re-taken, and marks T1-T8 are met 8 of 8.*
 
+*Last altered 25 December 2026 (repository check: the tier-0 verdict is grounded in the body and names one recomputing function).*
+
 ## 0. What this document is
 
-The queued development task is the `test_nl_composition.py` harvest count drift, recorded as `1863` against `1704` in Phases 475 and 476. The harvest is live from the repository sources: every study manifest in `studies/*.yaml` joins it as a `yaml` record, and every declared derivation in `derive_rule.DECLARED` joins it as a `derivation` record. Phases since 17 December 2026 (Phase 319) added study manifests and derivations without raising the pins in `test_nl_composition.py` and `reasoning/nl_composition_tasks.py`, so the stored measurement is now stale and three tests fail.
+The queued development task is the `test_nl_composition.py` harvest count drift, recorded as `1863` against `1704` in Phases 475 and 476. The round repairs it as a separate housekeeping round. The harvest is live from the repository sources: every study manifest in `studies/*.yaml` joins it as a `yaml` record, and every declared derivation in `derive_rule.DECLARED` joins it as a `derivation` record. Phases since 17 December 2026 (Phase 319) added study manifests and derivations without raising the pins in `test_nl_composition.py` and `reasoning/nl_composition_tasks.py`, so the stored measurement is now stale and three tests fail.
 
 The baseline on the current tree, measured before any edit in this round:
 
@@ -81,11 +83,11 @@ A missed mark is the finding, not a fault of the line.
 
 Measured 22 December 2026 after pre-registration commit `e323d509`.
 
-* **Harvest.** Live total 1,868 records: prose 45, yaml 533 (354 study manifests, 1 witness, 75 slice scalars, 2 slice aliases, 61 scalar paths and 40 non-scalar nodes), physics 726, chemistry 118, molecules 51, mathematics 22, harmonics 28, lexicon 149, units 17, laws 2, forms 22, facts 4, measure words 64 and derivations 87. This round's manifest raised only the YAML count by 1 against the 1,867 baseline; the derivation count is 87. `DH.verify_harvest` reads ok True, 0 failed, checked = fresh_total = 1,868 and derivations_rechecked 87.
+* **Harvest.** Live total 1,868 records: prose 45, yaml 533 (354 study manifests, 1 witness, 75 slice scalars, 2 slice aliases, 61 scalar paths and 40 non-scalar nodes), physics 726, chemistry 118, molecules 51, mathematics 22, harmonics 28, lexicon 149, units 17, laws 2, forms 22, facts 4, measure words 64 and derivations 87. This round's manifest raised only the YAML count by 1 against the 1,867 baseline; the derivation count is 87. The structured records across the other sources are unchanged. `DH.verify_harvest` reads ok True, 0 failed, checked = fresh_total = 1,868 and derivations_rechecked 87.
 * **Pins.** `HARVEST_MINIMUMS` now reads yaml 533 and derivations 87 with the other 12 entries unchanged. `test_nl_composition.py` pins the total and verify totals to 1,868 and derivations rechecked to 87. The minimum gaps are all 0.
 * **Stored report.** `python -m glm_universal.reasoning.nl_composition` wrote `reasoning/_data/nl_composition_study.json`. `NC.state()` reads `verdict: fresh` with digest `537b2bd883118b50e17cb1654f2eeac3305b8c1c559bde20e2b1551ba87faf08` equal to the live digest; `NC.current()` is present. The stored report reads 8 of 8 marks, 0 missed, blocked minimum gaps 0, 0 failed source checks, checked = fresh_total = records_total = 1,868 and derivations_rechecked 87. The five groups pass: dialogue 10/10, composition 14/14, paraphrase 14/14, refusal 8/8, old 8/8.
 * **Tests.** `.venv/bin/python -m pytest src/glm_universal/tests/test_nl_composition.py -q` reads **26 passed in 46.90s** (baseline 23 passed, 3 failed). Both changed Python files have 0 float sites.
-* **Scope.** `git diff --stat` shows only `reasoning/nl_composition_tasks.py`, `tests/test_nl_composition.py`, `reasoning/_data/nl_composition_study.json`, `studies/NL_COMPOSITION_STUDY.md` and `studies/NL_COMPOSITION_STUDY.yaml`, plus this study and its manifest and the record files; 0 files under `runtime/` or `evaluation/`. No label, other stored report, cache, calibration gate or the iron catch test (`55.84` against `55.845`, D-021) changed. No held check ran and no Lean verification is claimed.
+* **Scope.** `git diff --stat` shows only `reasoning/nl_composition_tasks.py`, `tests/test_nl_composition.py`, `reasoning/_data/nl_composition_study.json`, `studies/NL_COMPOSITION_STUDY.md` and `studies/NL_COMPOSITION_STUDY.yaml`, plus this study and its manifest and the record files; 0 files under `runtime/` or `evaluation/`. No label, other stored report, cache, calibration gate or the iron catch test (`55.84` against `55.845`, D-021) changed. No runtime or evaluation code changed. No held check ran and no Lean verification is claimed.
 * **Checks.** `study_manifest --check`, `brief --check`, `dates`, `intake check` and `git diff --check` pass. The tier report still carries the repository's pre-existing failures (119 across many documents); our study shows the same two classes of note as earlier studies (verdict vocabulary and recomputed-by resolution).
 * **Out of scope, named for later.** `test_language_sources.py`, `test_prose_*.py` and `test_yaml_*.py` also pin 1,704 and their stored reports still hold the old count; they are not part of this queued item and were not edited.
 

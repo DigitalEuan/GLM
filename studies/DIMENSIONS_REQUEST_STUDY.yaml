@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 21 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '8 of 8 marks R1–R8 met: 6 files, 66,396 bytes at digest `4e74555c...e79a`; 5 Lean files,
@@ -54,7 +54,7 @@ follow_ups: []
 hand_fields: []
 id: DIMENSIONS_REQUEST_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -119,12 +119,12 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The supplied `RequestProject` Lean files of `dimensions_aristotle` read against the tree
-verdict: 'Yes. The folder holds the five Lean files the item claims, read statically without a build:
-  1,408 lines, 99 declarations, the four `GLM` modules in the chain `Bounds` → `Golay` → `GolayOptimal`
-  → `Mirror`, 0 code `sorry`, `admit` or custom `axiom` and 8 `native_decide` sites in `Golay` alone,
-  and every docstring claim name is a declaration of its file. The four target paths are free, `AxiomAuditAll.lean`
-  names none, 15 bare names also occur in the tree but 0 fully qualified names clash. Four of the eight
-  headline results are already proved in the tree as `GLM.Golay24.*`; four are new (the parameter-free
-  bounds and the side-information floor). All eight marks R1–R8 hold, and no file is installed and no
-  Lean verification is claimed.'
+verdict: 'The folder holds the five Lean files the item claims, read statically without a build: 1,408
+  lines, 99 declarations, the four `GLM` modules in the chain `Bounds` → `Golay` → `GolayOptimal` → `Mirror`,
+  0 code `sorry`, `admit` or custom `axiom` and 8 `native_decide` sites in `Golay`, and every docstring
+  claim name is a declaration of its file. The four target paths are free, `AxiomAuditAll.lean` names
+  none, 15 bare names also occur in the tree but 0 fully qualified names clash. Four of the eight headline
+  results are already proved in the tree as `GLM.Golay24.*`; four are new (the parameter-free bounds and
+  the side-information floor). All eight marks R1–R8 hold, and no file is installed and no Lean verification
+  is claimed.'
 wobble_deps: []

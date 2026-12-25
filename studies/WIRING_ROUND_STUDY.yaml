@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 23 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '385 reasoning modules: 309 reached, 76 declared measurement-only, 0 undeclared and 0
@@ -64,7 +64,7 @@ follow_ups: []
 hand_fields: []
 id: WIRING_ROUND_STUDY
 junctions: []
-last_altered: 23 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -127,8 +127,8 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'Wiring round: VNA traces, audio and puzzle inputs, and what the GLM can reach'
-verdict: Yes — one wiring round reads the three supplied VNA S11(f) traces and the supplied audio and
-  puzzle inputs as exact, hash-checked answer surfaces, repairs the wiring census and returns the availability
-  census to the GLM, with supplied bytes unchanged, the holds kept, the iron catch test unchanged and
-  no Lean or measured-RF claim.
+verdict: One wiring round reads the three supplied VNA S11(f) traces and the supplied audio and puzzle
+  inputs as exact, hash-checked answer surfaces, does the repair of the wiring census and returns the
+  availability census to the GLM, with supplied bytes unchanged, the holds unchanged, the iron catch test
+  unchanged and no Lean or measured RF claim.
 wobble_deps: []

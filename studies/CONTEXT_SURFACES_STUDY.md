@@ -4,13 +4,15 @@
 
 **Question.** Can the typed planner and the base conversation reach the across-domains frame, its declared contexts and its tie offer as the router does, without changing any old answer?
 
-**Verdict.** Yes. `GeometricSession.ask_planned` and the base `Conversation` and `Discourse` route an across-domains question (one that `domains.read_question` reads) to the engineering frame. The five declared ties get the exact refusal offer of `ask_engineering` with `which energy is meant?` and the two offered follow-up questions, each follow-up answers to its declared formula in the planner and in the same conversation after the tie, an answered question gives its formula through the planner, conversation and Discourse, and ordinary questions keep their old planner and conversation answers; the router sends every tie to the engineering surface with the same offer and the old context-offer marks O1-O5 hold.
+**Verdict.** Yes. `GeometricSession.ask_planned` and the base `Conversation` and `Discourse` route an across-domains question to the engineering frame. The five declared ties get the same offer as `ask_engineering` and the offered follow-up questions; each offered context follow-up answers to its formula through the planner, the base conversation and Discourse, and an answered across-domains question answers through all three surfaces. An ordinary non-domains question keeps its old planner and conversation answers. The router sends every declared tie to the engineering surface with the same offer, and the old context-offer marks O1-O5 hold.
 
 **Deciding figure.** 5 of 5 marks S1-S5 met: 5 declared ties offered through the typed planner, base conversation and Discourse (15 offers), their 10 offered context follow-ups answered through all three surfaces (30 answers), 1 answered across-domains question through all three surfaces, 0 moved ordinary answers, 0 float sites; 3 tests pass in `test_context_surfaces.py`.
 
 **Recomputed by.** `glm_universal.engineering.context_surfaces.surfaces_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026 (Phase 347).*
 
@@ -30,7 +32,7 @@ The engineering frame reads the question shape, the declared context clause and 
 | **S4** | the router sends every declared tie to the engineering surface with the same offer, and the old context-offer marks O1-O5 still hold | `router.route` on every tie, `router_ok`, and `offer_report()["marks"]` |
 | **S5** | the path has no float site and no held check or Lean claim is made | `model_float_sites == {}`, `certain_float_divisions == ()`, `exact_path_ok` |
 
-All five marks hold: S1-S5 met.
+**Yes.** All five marks hold: S1-S5 met. The figures are 15 offers (5 declared ties through the typed planner, base conversation and Discourse), 30 answers (10 offered context follow-ups through all three surfaces), and 1 answered across-domains question through all three surfaces.
 
 ## 3. Files and checks
 

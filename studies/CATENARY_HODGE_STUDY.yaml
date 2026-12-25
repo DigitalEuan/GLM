@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 20 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'All eight marks H1–H8 met: XOR closure holds and AND closure of the 4,096-word Golay
@@ -36,7 +36,7 @@ follow_ups: []
 hand_fields: []
 id: CATENARY_HODGE_STUDY
 junctions: []
-last_altered: 20 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -103,6 +103,6 @@ superseded_by: ''
 supersedes: []
 title: The Hodge folder — the discrete Hodge conjecture, read exactly and its claims audited
 verdict: 'Taken as an exact audit on the GLM: the finite claims about the Golay code are counted exactly,
-  the item''s false or convention-dependent claims are refused, and only the exact audit, the refusals
-  and the controls go on the answering path; the Hodge conjecture and the UBP physical law are not taken.'
+  the item''s claims that do not hold are refused, and only the exact audit, the refusals and the controls
+  go on the answering path; the Hodge conjecture and the UBP physical law are not taken.'
 wobble_deps: []

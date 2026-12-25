@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 16 December 2026 (Phase 306; pre-registered before code).*
 
 *Last altered 17 December 2026 (Phase 324: the notation source moves with the absorbed `squares_in_squares` item into `source_material/done/squares_in_squares`; the stored measurement is re-taken).*
@@ -90,6 +92,8 @@ The eight questions are:
 | **C4** | Holds: the earlier 1,498 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **C5** | Holds: no float site in `reasoning/prose_codeblocks.py` or `reasoning/prose_code_tasks.py`. |
 | **C6** | Holds: `NL_COMPOSITION_STUDY.md` reads 8 of 8 marks, `PROSE_DEFINITIONS_STUDY.md` reads 6 of 6, `LANGUAGE_SOURCES_STUDY.md` reads 6 of 6 and `PROSE_SHAPES_STUDY.md` reads 6 of 6, each stored measurement current. |
+
+The answer is **yes** on the declared benchmark: the 11 new records come from three supplied prose sources, including the canonical squares document and two supplied evidence READMEs. Each record carries its provenance, the harvest keeps the supplied packing witness, plus this study's own manifest, and the earlier records stay unchanged.
 
 `test_prose_codeblocks.py` has 26 tests covering the new records, their live check, the `text` fence check, the questions, the refusals, the old answers, exactness and the stored measurement.
 

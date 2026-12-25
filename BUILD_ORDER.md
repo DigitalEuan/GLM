@@ -1,5 +1,19 @@
 # BUILD_ORDER — the leverage-ordered route
 
+## Tier 0 — the coarse read
+
+**Question.** What should be built next, in order, to raise `derive` and `reach` per unit of work?
+
+**Verdict.** The first move is not to build derivation — it is already here. It is to unify, surface and measure the buried stack, then widen reach, prove it honestly, and only then deepen. The order at a glance is: 0 reproducible measurement floor and dashboard; 1 unify and surface the buried derivation stack; 2 reach; 3 honest evaluation; 4 deepen substrate-native derivation; 5 typed multi-turn state; 6 external ground truth.
+
+**Deciding figure.** Item 1 is highest leverage — wiring, not building; item 2 is the reach multiplier; item 4 is the edge.
+
+**Recomputed by.** (hand-written argument; nothing to recompute)
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block added so the tier contract holds).*
+
 *What to build next, in the order that most raises `derive` and `reach` per unit of work.
 Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item names the
 **goal · what to build · where it lives · the gate that closes it · the metric it moves.**

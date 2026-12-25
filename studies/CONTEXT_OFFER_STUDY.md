@@ -4,13 +4,15 @@
 
 **Question.** When an *across domains* derivation is ambiguous because two declared formulas tie, can the engineering surface offer the declared context phrases that resolve the tie and ask which energy is meant, without changing the core refusal or any old answer?
 
-**Verdict.** Yes. `engineering.context_frames.tie_offer` finds the declared contexts whose pins or joins answer the tie with one of its formulas, asks `which energy is meant?`, and gives each context phrase with the formula it answers and a full across-domains follow-up question. `engineering.domains.frame_domains` appends that offer to its refusal. The core `derive_domains` refusal text stays unchanged, no non-resolving context is offered, and the old answers, probes, coupling marks and reading marks hold.
+**Verdict.** Yes. `engineering.context_frames.tie_offer` looks at the declared pin contexts whose quantity is asked and whose wheel appears in the tied formulas, and at the declared join contexts. A context is offered only when it answers with one of the tied formulas. The offer asks `which energy is meant?` and lists each choice with the formula it answers and a full across-domains follow-up question. `engineering.domains.frame_domains` calls `tie_offer` from `frame_domains`. The core `derive_domains` reason is untouched, no non-resolving context is offered, and the old answers, probes, coupling marks and reading marks hold.
 
 **Deciding figure.** 5 of 5 marks O1-O5 met: 5 declared ties, 2 context choices each, 5 ties asking `which energy is meant?`, each choice a validated follow-up question with its formula, 0 non-resolving offers, 0 moved old reasons, 0 float sites; 4 tests pass in `test_context_offer.py`.
 
 **Recomputed by.** `glm_universal.engineering.context_offer.offer_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026 (Phase 343).*
 
@@ -36,7 +38,7 @@ The five checked ties are d16 (energy from power and time), d17 (power from ener
 | **O4** | no offer appears for an answered question, a no-found refusal or a question with a `where` clause; the core refusal text is unchanged | `boundaries_ok` and the tests |
 | **O5** | the path uses exact arithmetic with no float site, and no held check or Lean verification is claimed | `model_float_sites == {}`, `exact_path_ok`, the study and tests |
 
-All five marks hold: O1-O5 met.
+**Yes.** All five marks hold: O1-O5 met.
 
 ## 3. Files and checks
 

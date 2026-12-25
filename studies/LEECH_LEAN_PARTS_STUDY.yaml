@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 18 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 5 of 5 marks P1-P5 met; 438 of 438 Lean files round-trip byte-exact with unchanged digests;
@@ -38,7 +38,7 @@ follow_ups: []
 hand_fields: []
 id: LEECH_LEAN_PARTS_STUDY
 junctions: []
-last_altered: 18 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -88,13 +88,12 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The `leechlean` part lexer and address book — I3 taken and reached by a question
-verdict: Yes. The ported part lexer round-trips all 438 `.lean` files under `src/lean` byte-exact with
-  no file changed, in 1,527,595 tokens. The supplied codebook's 39,992 parts stand at 39,992 distinct
-  Leech lattice addresses, each with its recorded integer energy. Of the current tree's 34,366 distinct
-  token parts, 29,386 are held by the codebook at as many distinct addresses; 4,980 parts — mostly new
-  comments and new identifiers — are not held, are counted and named, and no address is invented for them.
-  The exact rank agreement between lattice energy and part count is `474685303/526258160` on the undisplaced
-  parts and `276753069/311666263` on all parts, against the permuted control's `88452717/174879037` and
-  `103928674/205763123`. All five marks P1-P5 hold, and the part address book is reached by `tool lean
-  parts`.
+verdict: The ported part lexer round-trips all 438 `.lean` files under `src/lean` byte-exact with no file
+  changed, in 1,527,595 tokens. The supplied codebook's 39,992 parts stand at 39,992 distinct Leech lattice
+  addresses, each with its recorded integer energy. Of the current tree's 34,366 distinct token parts,
+  29,386 are held by the codebook at 29,386 distinct addresses; 4,980 parts — new comments and identifiers
+  — are not held, are counted and named, and no address is invented for them. The exact rank agreement
+  between lattice energy and part count is `474685303/526258160` on the undisplaced parts and `276753069/311666263`
+  on all parts, against the permuted codebook's `88452717/174879037` and `103928674/205763123`. All five
+  marks P1-P5 hold, and `tool lean parts` prints the marks before the figures.
 wobble_deps: []

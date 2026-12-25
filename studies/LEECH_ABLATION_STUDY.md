@@ -4,7 +4,7 @@
 
 **Question.** On a held-out split of the current tree's Lean files, how do plain text, raw 24-integer features, the current Leech codebook, the current 24-bit class words, and a unique 24-bit class assignment compare at next-part prediction, and does a random permutation of the class words fall away?
 
-**Verdict.** Plain text has the most hits: 93,743 of 228,075 held-out transitions (41.1 %). Raw 24-integer features reach 77,656 (34.0 %), the current Leech codebook 77,147 (33.8 %), current class words 71,392 (31.3 %), the unique class assignment 71,392 (31.3 %), and the random-class control 74,869 (32.8 %). The codebook sits 509 hits behind the raw features and 16,596 behind plain text. Class collisions are minor: the unique repair changes 602 of 39,992 parts (7 in the context set) and no hit count. The random permutation has 3,477 more hits than the current class words. All eight marks B1-B8 are met; no application gain is claimed.
+**Verdict.** Plain text has the most hits: 93,743 of 228,075 held-out transitions (41.1 %). Raw 24-integer features score 77,656 (34.0 %), the current Leech codebook 77,147 (33.8 %), current class words 71,392 (31.3 %), the unique class assignment 71,392 (31.3 %), and the random-class control 74,869 (32.8 %). The current codebook is 509 hits behind the raw features and 16,596 behind plain text. The class collisions are few: the unique repair changes 602 of 39,992 parts (7 in the context set) and no hit count. The random permutation has 3,477 more hits than the current class words. All eight marks B1-B8 are met; no application gain is claimed.
 
 **Deciding figure.** 8/8 marks B1-B8 met; 438 files (73 held-out, 365 train); 1,273,250 training transitions; 228,075 evaluated held-out transitions; 1,024 context parts; plain text 93,743 (41.1 %), raw features 77,656 (34.0 %), current codebook 77,147 (33.8 %), current class 71,392 (31.3 %), unique class 71,392 (31.3 %), random class 74,869 (32.8 %).
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 21 December 2026 by the diagnostic round of Phase 434 (directives D7 and D13): the pre-registration of the small leechlean representation diagnostic, written before the module of the round exists.*
 

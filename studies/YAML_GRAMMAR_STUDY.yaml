@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 17 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 6 of 6 marks met; 1,583 total records (1,214 structured, 45 prose and 324 YAML), 0 failed
@@ -32,7 +32,7 @@ follow_ups: []
 hand_fields: []
 id: YAML_GRAMMAR_STUDY
 junctions: []
-last_altered: 17 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -90,11 +90,10 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: A general YAML grammar — scalar paths read as meaning records
-verdict: 'Yes on the declared benchmark. The harvest now holds 1,583 records: the 1,214 structured records
-  unchanged, 45 prose records unchanged, and 324 YAML records (262 study manifests including this study''s
-  own and phase 309''s, the supplied packing witness, and 61 new scalar-path records from `LEECHLEAN_STUDY.yaml`).
+verdict: 'The harvest now holds 1,583 records: the 1,214 structured records intact, 45 prose records and
+  324 YAML records (262 studies, 1 witness, 61 scalar paths, and 61 new scalar-path records from `LEECHLEAN_STUDY.yaml`).
   The 61 new records are every scalar leaf of the declared supplied YAML document, read through a general
-  grammar over nested mappings and sequences. The eight declared questions answer with provenance; the
-  two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302 to 307
-  still hold.'
+  grammar over nested mappings and sequences. The eight declared questions answer with their declared
+  fragments and the source address; both unknown terms refuse `no harvested definition`; the four old
+  answers and the marks of Phases 302 to 307 still hold.'
 wobble_deps: []

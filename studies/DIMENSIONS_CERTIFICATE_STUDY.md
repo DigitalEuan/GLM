@@ -4,7 +4,7 @@
 
 **Question.** Does folder `phantom-hunt-certrep/` of the supplied `dimensions_aristotle` item — the second-sortie phantom-hunt certificate-reproduction sequence — give the GLM a real exact instrument, and do its five stored rational certificates and E8 shell counts hold under an independent exact check?
 
-**Verdict.** Yes, as an exact verifier. All five stored rational certificates (`d = 1, 2, 3, 4, 8`) satisfy every condition exactly when re-checked in `Fraction`: the Laguerre identity, `U(0) = 1`, the exact double root at `T_p` with `G > 0` beyond it, the exact double zeros at the `omegas` with `W > 0` beyond `0`, the bound square `beta^d / V(0)^2`, the 40-digit decimal within half a unit in the last place, and the parity law with odd degree. The E8 shell counts by direct enumeration match `240 sigma_3(n)` and the stored log. Four perturbations of a certificate are refused, the folder's own unused opposite-sign dual helper refuses all five, and every exact bound square clears the achieved density. The float LP search, the 40-digit Poisson check, the d=23 smoke certificate and the d=24 no-cert row are refused or left open.
+**Verdict.** The folder gives an exact verifier. All five stored rational certificates (`d = 1, 2, 3, 4, 8`) satisfy every condition exactly when checked in `Fraction`: the Laguerre identity, `U(0) = 1`, the exact double root at `T_p` with `G > 0` beyond it, the exact double zeros at the `omegas` with `W > 0` beyond `0`, the bound square `beta^d / V(0)^2`, the 40-digit decimal within half a unit in the last place, and the parity law with odd degree. The E8 shell counts by direct enumeration match `240 sigma_3(n)` and the stored log. Four perturbations of a certificate are refused, the folder's own unused opposite-sign dual helper refuses all five, and every exact bound square does clear the achieved density. The float LP search, the 40-digit Poisson check, the d=23 smoke certificate and the d=24 no-cert row are refused or left open.
 
 **Deciding figure.** All eight marks H1–H8 met: the five exact certificates have degrees `m = 17, 13, 11, 11, 11` (all odd) and certified centre-density bounds `0.5501129521326115233398278170814521677134` (d=1), `0.3821517438090745659917209029358726516348` (d=2), `0.3919833655673979424974101393282220744057` (d=3), `0.3370334763120019185151419314286347820836` (d=4) and `0.2713377734826903633082345310882526974884` (d=8); the E8 shell counts are `240, 2160, 6720, 17520, 30240, 60480` at squared norm 2..12; the audit marks M1–M6 are met 6/6.
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 20 December 2026 by the intake round of Phase 406 (directives D13, D22 and D23): the pre-registration of the D23 folder read of `dimensions_aristotle/phantom-hunt-certrep/`, written before any module of the round exists.*
 

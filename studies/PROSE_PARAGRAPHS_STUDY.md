@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 16 December 2026 (Phase 307; pre-registered before code).*
 
 *Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live check now covers 1,583 records (1,214 structured, 45 prose and 324 YAML) and the stored measurement is re-taken).*
@@ -84,6 +86,8 @@ The eight questions are:
 | **Q4** | Holds: the earlier 1,510 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **Q5** | Holds: no float site in `reasoning/prose_paragraphs.py` or `reasoning/prose_paragraph_tasks.py`. |
 | **Q6** | Holds: `NL_COMPOSITION_STUDY.md` reads 8 of 8 marks, `PROSE_DEFINITIONS_STUDY.md` reads 6 of 6, `LANGUAGE_SOURCES_STUDY.md` reads 6 of 6, `PROSE_SHAPES_STUDY.md` reads 6 of 6 and `PROSE_CODEBLOCKS_STUDY.md` reads 6 of 6, each stored measurement current. |
+
+The answer is **yes** on the declared benchmark: the seven records are read with their continued quoted lines and paragraphs, with provenance; the harvest includes the supplied packing witness, plus this study's own manifest, and the earlier records stay unchanged.
 
 `test_prose_paragraphs.py` has 27 tests covering the new records, their live check, the quoted-label shape (including quoted fence delimiters, the non-quoted stop and section scoping), the questions, the refusals, the old answers, exactness and the stored measurement.
 

@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 12 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '5 of 6 path marks (P2 missed): the path answers 12,553 of 29,193 positions at 32.2%
@@ -33,7 +33,7 @@ follow_ups: []
 hand_fields: []
 id: CONFIDENCE_CURVE_STUDY
 junctions: []
-last_altered: 12 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -119,8 +119,9 @@ verdict: 'Partly, and the modes answer now. On 29,193 sampled held-out positions
   32.2% precision at 43.0% coverage and the sure mode 59.7% at 7.5%, every one of them labelled, and the
   position table finds the same figures to the position — so five of the six marks of §8 hold. The sixth
   is missed: the round writes its own prose into the corpus the answers count, so eight of the eleven
-  recorded answers move, and a frozen path cannot be held still that way. The baseline is out of the corpus
-  and the three-minute trace is cut, and the mark is still missed. The original curve still misses C1
-  (the balanced coverage moved 3.0 points between folds); re-taken on this tree its marks are 7 of 8,
-  with C3 met at 3.07 times the held-out unguarded accuracy.'
+  recorded answers move, and a frozen path cannot be held still across a round that writes words about
+  the questions it asks. The baseline is out of the corpus and the three-minute trace is cut, and the
+  mark is still missed. The take of 12 December 2026 re-reads §7''s marks on this tree: C1 is still missed
+  (the balanced coverage moved 3.0 points between folds); its marks are 7 of 8, with C3 met at 3.07 times
+  the held-out unguarded accuracy.'
 wobble_deps: []

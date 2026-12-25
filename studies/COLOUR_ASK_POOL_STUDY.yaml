@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 23 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 122 of 122 ambiguous or unread in-vocabulary refusals answered right after asking, 0
@@ -40,7 +40,7 @@ follow_ups: []
 hand_fields: []
 id: COLOUR_ASK_POOL_STUDY
 junctions: []
-last_altered: 23 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -109,11 +109,11 @@ verdict: 'The result is 8 of 8 marks met. Phase 483 stored `_derived/colour_ask_
   refusals ambiguous: `mirror_h` seed 2024 was still ambiguous after one separating ask and then had no
   usable input, and `recolour_by_size` seed 2023 had no usable input at the first ask. The round keeps
   the Phase 482 and 483 declared pool and choice unchanged and adds a fallback of at most two grids, tried
-  only when `ask_choice` finds no usable input in that pool: a two-cell bar of the first non-background
-  colour of the query, and a two-cell pair of two distinct colours. The new report `_derived/colour_ask_pool_report.json`
+  only when the declared pool holds no usable input: a two-cell bar of the first non-background colour
+  of the query, and a two-cell pair of two distinct colours. The new report `_derived/colour_ask_pool_report.json`
   of 23 December 2026 reads **122 right, 0 wrong, 0 still refused, 123 asks**: 121 of 122 right answers
   in one ask and `mirror_h` seed 2024 right in two asks (`100/000` then the fallback two-colour grid `120/000`),
-  with the declared pool alone reproducing the Phase 483 tally exactly (120 right, 0 wrong, 2 still refused)
+  with the declared pool alone still gives the Phase 483 tally exactly (120 right, 0 wrong, 2 still refused)
   and the same ask trace on all 120 right answers; 111 separating asks and 24 reading asks with 0 exceptions;
   the largest pool is 23 grids; the Phase 483 fixed tool tasks, no-output control and reports are unchanged
   and the Phase 481 report is fresh with its figures unchanged. No held-out claim is made; the 50 stored

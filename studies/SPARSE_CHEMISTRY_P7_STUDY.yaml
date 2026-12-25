@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 18 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '6 of 6 marks P1-P6 met: the exact 210 (element, property) pairs come first and split
@@ -33,7 +33,7 @@ follow_ups: []
 hand_fields: []
 id: SPARSE_CHEMISTRY_P7_STUDY
 junctions: []
-last_altered: 18 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -87,10 +87,10 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'Sparse chemistry P7 split: the 210 unresolved cells kept explicit'
-verdict: 'The exact 210 pairs are listed first in §1; all 210 remain empty in the element register and
-  unresolved in the live completion view. P7 is recorded as a deferred, low-priority data task that waits
-  on sources for those cells and does not block absorption of the roadmap document. The live view after
-  the Phase 93 nested gate fills 1,344 of 1,652 cells (1,257 measured + 87 estimated) and leaves 308 empty:
-  the same 210 plus 98 nested-gate demotions (75 `covalent_radius_pm`, 23 `electron_affinity_eV`), all
-  explicit; none is filled silently.'
+verdict: 'The exact 210 pairs are listed first in §1; all 210 are still empty in the element register
+  and unresolved in the live completion view. P7 is recorded as a deferred, low-priority data task that
+  waits on sources for those cells and does not block absorption of the roadmap document. The live view
+  after the Phase 93 nested gate fills 1,344 of 1,652 cells (1,257 measured + 87 estimated), with 308
+  cells empty: the same 210 plus 98 nested-gate demotions (75 `covalent_radius_pm`, 23 `electron_affinity_eV`),
+  all explicit; none is filled silently.'
 wobble_deps: []

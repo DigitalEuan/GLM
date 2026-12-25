@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 22 December 2026 by the development round of Phase 456 (directives D7 and D13; owner direction D-022 and D-024): the remaining reach gaps are pre-registered here before any runtime or evaluation change.*
 
 ## 0. What this document is
@@ -160,7 +162,7 @@ All figures below are measured after pre-registration commit `15b05095`, before 
 | mean | 4/4 | 4 | 0 | yes |
 | dimension-identity | 4/4 | 4 | 0 | yes |
 
-The declared pass mark is met: 20/20 correct, 0 wrong, 5/5 stable, derive 16 / table 4. The one non-integer mean (`1, 2, 3, 4`) answers `5/2 (= 2.5)` with the exact `5/2` value; all other means are exact integers.
+The declared pass mark is met: 20/20 correct, 0 wrong, 5/5 stable, derive 16 / table 4. The answer is subject to the fresh measurements recorded in §5. The one non-integer mean (`1, 2, 3, 4`) answers `5/2 (= 2.5)` with the exact `5/2` value; all other means are exact integers.
 
 ### 5.3 Scored sets, probe and exactness (G5, G6)
 

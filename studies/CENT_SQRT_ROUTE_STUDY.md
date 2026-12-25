@@ -4,13 +4,15 @@
 
 **Question.** The supplied `cent_compiler_v12` compile certificate marks both the `scale` and the `sqrt` stages of `velocity = (2 * energy / mass)^(1/2)` as gaps, yet `cent transfer sqrt --validate` passes 3/3 fixed vectors through `log-domain-sqrt`. Is `sqrt` already settled by a passing operation contract and adapter and blocked only by the missing compile-stage wiring, and what exact boundary handoff do the three stages leave for future compiler wiring or the owner-side Lean build, without editing supplied bytes or claiming Lean verification?
 
-**Verdict.** Measured exactly and read only: `sqrt` is settled by its own operation contract, target interface and registry entry, and `cent transfer sqrt --validate` passes 3/3 fixed vectors through `log-domain-sqrt` with 9/9 checks, also when no mechanism is named. Yet the velocity compile certificate still marks stage 3 `sqrt` as a gap and leaves boundary 2 -> 3 unresolved, because the compile transfer map has no stage interface or adapter mapping for it. Side by side, `scale` has its meaning settled in 6 declarations but its transfer refused and is derived as `scale(x, k) = mult(x, k)`, `div` passes 3/3, and the exact-boundary sample `energy = 3/4`, `mass = 3/8` gives `3/2 -> 4 -> 2`. The handoff names the owner Lean build and optional compiler-side wiring. All ten marks Q1–Q4, R1–R4, A1 and I1 are met.
+**Verdict.** Measured exactly and read only: `sqrt` is settled by its own operation contract, target interface and registry entry, and `cent transfer sqrt --validate` passes 3/3 fixed vectors through `log-domain-sqrt` with 9/9 checks, also when no mechanism is named. The velocity compile certificate still marks stage 3 `sqrt` as a gap and leaves boundary 2 -> 3 unresolved, because the compile transfer map has no stage interface or adapter mapping for it. Side by side, `scale` has its meaning settled in 6 declarations but its transfer refused and is derived as `scale(x, k) = mult(x, k)`, `div` passes 3/3, and the exact-boundary sample `energy = 3/4`, `mass = 3/8` gives `3/2 -> 4 -> 2`. The handoff names the owner Lean build and optional compiler-side wiring. All ten marks Q1–Q4, R1–R4, A1 and I1 are met.
 
 **Deciding figure.** `sqrt` contract 13/13 checks; direct transfer 3/3 fixed vectors and 9/9 checks via `log-domain-sqrt` with adapter `cent_compiler/targets/glm.py:log_domain_sqrt`; compile velocity stages `scale`/`div`/`sqrt` have statuses `gap`/`pass`/`gap` with 1/3 passing and 2 unresolved boundaries; the exact sample chain gives `_scale1 = 3/2`, `_div2 = 4/1`, `velocity = 2/1`; 12 focused tests pass. The supplied item is unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`.
 
 **Recomputed by.** `glm_universal.reasoning.cent_sqrt_route.report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---
 

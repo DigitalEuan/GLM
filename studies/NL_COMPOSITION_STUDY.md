@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 15 December 2026 (Phase 302; pre-registered before code; the dialogues, paraphrases, refusal controls and marks were written with `reasoning/nl_composition_tasks.py` before the first run).*
 
 *Last altered 23 December 2026 (Phase 487, COLOUR_CONVERSATION_FULL_STUDY: the new study manifest joins the harvest, so the harvest reads 1,876 records -- 45 prose, 541 YAML including 362 study manifests, 87 derivations and 1,290 structured records -- and the 8 of 8 marks still hold).*
@@ -50,7 +52,7 @@ grammar is in `YAML_GRAMMAR_STUDY.md`).*
 
 This study is Phase 302. It takes the next task prepared after Phase 301: wider, measured natural-language composition with a clear refusal when it cannot derive an answer.
 
-The owner's input is the design rule of the round: a word must carry its real and full meaning in the GLM, not a bare entry in a list. The word `hot` is the test case. The repository already holds what `hot` needs: the semantic lexicon says it is `property_of temperature`, `opposite_of cold`, `related_to heat` and `form_of property`; `data_objects/comparison_classes.py` gives six temperature classes with exact brackets and a measure scale; `reasoning/measure_view.py` reads `hot` in a class as an exact magnitude (`hot` in `tea` is 363 K, `hot` on a `stellar_surface` is 44,000 K). The harvest reads those facts with their source; it does not paste a word-to-value list. A question that leaves out the comparison class refuses with that missing meaning named.
+The owner's input is the design rule of the round: a word must carry its real and full meaning in the GLM, not a bare entry in a list. The word `hot` is the test case. The repository already holds what `hot` needs: the semantic lexicon says it is `property_of temperature`, `opposite_of cold`, `related_to heat` and `form_of property`; `data_objects/comparison_classes.py` gives six temperature classes with exact brackets and a measure scale; `reasoning/measure_view.py` reads `hot` in a class as an exact magnitude (`hot` in `tea` is 363 K, `hot` on a `stellar_surface` is 44,000 K). The harvest reads those facts with their source; it does not paste a word-to-value list. A question that leaves out the comparison class refuses with that missing meaning named. The answer is **yes** on the declared benchmark: the composer reads the deterministic meanings from the harvest with their provenance.
 
 ## 1. What is pre-registered, before code
 

@@ -4,11 +4,11 @@
 
 **Question.** Where does the Stepwise Planner and its multi-step paths fail or refuse on adversarial combinations of branches, loop boundaries and named refusals — and does it ever answer confidently wrong instead of refusing or naming the gap?
 
-**Verdict.** The adversarial suite answered or refused 11 of 12 cases as declared, with 0 confident-wrong, and found one named gap: the cross-tool comparison in a condition (A4) refuses cleanly `UNKNOWN_STEP` instead of computing the comparison. The nested conditional (A3) works and answers its reference `29` in 5 steps with `gates` x2. The branch, loop-boundary and required-refusal cases hold as declared, and every answered chain passes the chain check and its ladder gate.
+**Verdict.** The adversarial suite answered or refused 11 of 12 cases as declared, with 0 confident-wrong, and found one named gap: the cross-tool comparison in a condition (A4) refuses cleanly `UNKNOWN_STEP` instead of evaluating the comparison. The nested conditional (A3) works and answers its reference `29` in 5 steps with `gates` x2. The branch, loop-boundary and required refusal cases hold as declared, and every answered chain passes the chain check and its ladder gate.
 
 **Deciding figure.** 11 of 12 cases as declared: 6 reference answers correct and 5 required refusals named; 1 named gap (A4); 0 confident-wrong; 6 of 6 answered chains pass the chain check and their ladder gate; 1 gap recorded.
 
-**Recomputed by.** `glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report` in the later run; not written in this pre-registration round.
+**Recomputed by.** `glm_universal.evaluation.stepwise_gap_probe.stepwise_gap_probe_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
@@ -19,6 +19,8 @@
 *Measured 22 December 2026 (Phase 475): the evaluation module and focused test were added after pre-registration; the stored report `_derived/stepwise_gap_probe_report.json` records 11/12 as declared, 1 gap (A4), 0 confident-wrong; marks P1-P8 met.*
 
 *Re-run after repair 22 December 2026 (Phase 476, `STEPWISE_CONDITION_REPAIR_STUDY.md`): the stored report now reads 12/12 correct, 0 gaps, 0 confident-wrong; A4 answers `26` in 5 steps (`planned, planned, compare, lookup, choose`; `gates` x1 and `convergent` x1; branch `otherwise`); the Phase 475 result below remains the record of the gap found.*
+
+*Last altered 25 December 2026 (repository check: the tier-0 verdict is grounded in the body and names one recomputing function).*
 
 ## 0. What this document is
 

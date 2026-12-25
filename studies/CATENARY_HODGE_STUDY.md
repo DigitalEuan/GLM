@@ -4,13 +4,15 @@
 
 **Question.** Does folder `hodge/` of the supplied `catenary_hodge_package` item — the TGIC_v2 discrete Hodge dynamics, the Literal Data Physics framework and the Discrete Hodge Conjecture — give the GLM exact and useful instruments, and do its finite claims hold on the tree's own Golay code?
 
-**Verdict.** Taken as an exact audit on the GLM: the finite claims about the Golay code are counted exactly, the item's false or convention-dependent claims are refused, and only the exact audit, the refusals and the controls go on the answering path; the Hodge conjecture and the UBP physical law are not taken.
+**Verdict.** Taken as an exact audit on the GLM: the finite claims about the Golay code are counted exactly, the item's claims that do not hold are refused, and only the exact audit, the refusals and the controls go on the answering path; the Hodge conjecture and the UBP physical law are not taken.
 
 **Deciding figure.** All eight marks H1–H8 met: XOR closure holds and AND closure of the 4,096-word Golay code is **115,648 / 16,777,216 = 1807 / 262144**; the 287,661 distinct octad pairs meet in **{0: 11,385, 2: 170,016, 4: 106,260}** with AND in the code only for the 11,385 disjoint pairs (`15/379`); the balanced pattern has **46,080 non-codewords** of 46,656 vectors; the covering radius is **4** with exact mean **3433/1024**; plain `NOISE = 0` aligns **2,048** codewords; and every one of the 4,096 codewords has syndrome energy **0**.
 
 **Recomputed by.** `glm_universal.substrate.ghost_census.hodge_audit`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---
 

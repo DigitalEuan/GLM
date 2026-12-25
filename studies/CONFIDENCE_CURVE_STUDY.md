@@ -4,13 +4,15 @@
 
 **Question.** Can the counted corpus model declare operating points on its precision/coverage curve — a sure mode, a balanced mode and a candidate mode — chosen on a calibration fold by rules written before the held-out measurement, and do they hold on held-out text; can a definition carry a description of its own quality that tells a good one from a weak one; and, once declared, do the two modes answer through the path the GLM actually takes, with a label on every outcome, under a frozen-path comparison?
 
-**Verdict.** Partly, and the modes answer now. On 29,193 sampled held-out positions the balanced mode holds 32.2% precision at 43.0% coverage and the sure mode 59.7% at 7.5%, every one of them labelled, and the position table finds the same figures to the position — so five of the six marks of §8 hold. The sixth is missed: the round writes its own prose into the corpus the answers count, so eight of the eleven recorded answers move, and a frozen path cannot be held still that way. The baseline is out of the corpus and the three-minute trace is cut, and the mark is still missed. The original curve still misses C1 (the balanced coverage moved 3.0 points between folds); re-taken on this tree its marks are 7 of 8, with C3 met at 3.07 times the held-out unguarded accuracy.
+**Verdict.** Partly, and the modes answer now. On 29,193 sampled held-out positions the balanced mode holds 32.2% precision at 43.0% coverage and the sure mode 59.7% at 7.5%, every one of them labelled, and the position table finds the same figures to the position — so five of the six marks of §8 hold. The sixth is missed: the round writes its own prose into the corpus the answers count, so eight of the eleven recorded answers move, and a frozen path cannot be held still across a round that writes words about the questions it asks. The baseline is out of the corpus and the three-minute trace is cut, and the mark is still missed. The take of 12 December 2026 re-reads §7's marks on this tree: C1 is still missed (the balanced coverage moved 3.0 points between folds); its marks are 7 of 8, with C3 met at 3.07 times the held-out unguarded accuracy.
 
 **Deciding figure.** 5 of 6 path marks (P2 missed): the path answers 12,553 of 29,193 positions at 32.2% under balanced and 2,200 at 59.7% under sure, 29,193 of 29,193 labelled, plain 20.4% at 86.4%, and the table on the same positions identical; the frozen path keeps 11 of 11 statuses and 3 of 11 texts. §4's marks stand at 6 of 8 (C1 and C3 missed in October), re-taken 7 of 8 on 12 December 2026.
 
 **Recomputed by.** `glm_universal.knowledge.confidence_curve.confidence_curve_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---
 
@@ -296,7 +298,7 @@ this round.
 **The path and the table agree to the last figure.** On the 29,193 sampled
 positions the guard applied by `predict` finds exactly what the position table
 finds: balanced 32.2% at 43.0%, sure 59.7% at 7.5%, to the position (P6). The
-wiring adds the label and the refusal; it does not change the rule. The plain
+wiring adds the label and the refusal; it does not change the rule. The counts behind the coverage figures are 12,553 of the 29,193 positions under balanced and 2,200 under sure. The plain
 reading answers 86.4% of the sample at 20.4%, which is the wider and weaker
 side of the curve as §2 described it.
 

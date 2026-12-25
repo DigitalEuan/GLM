@@ -4,13 +4,13 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 31 October 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: <!--figure:scales-as-declared-->12<!--/figure--> of <!--figure:scales-declared-->12<!--/figure-->
   declared questions came out as declared, <!--figure:scales-answered-->7<!--/figure--> answered and <!--figure:scales-refused-->5<!--/figure-->
   refused, off a table of <!--figure:scales-rows-->10<!--/figure--> rows that relates <!--figure:scales-bridged-->8<!--/figure-->
-  of the <!--figure:scales-pairs-->7,875<!--/figure--> pairs of the <!--figure:scales-numeric-->126<!--/figure-->
+  of the <!--figure:scales-pairs-->8,128<!--/figure--> pairs of the <!--figure:scales-numeric-->128<!--/figure-->
   numeric scales the field surface holds.
 directives:
 - D15

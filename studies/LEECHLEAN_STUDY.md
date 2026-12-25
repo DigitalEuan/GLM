@@ -4,7 +4,7 @@
 
 **Question.** Does the supplied item `leechlean` help the GLM as it offers, once its tests pass, its finite claims are proved in Lean and its help is measured?
 
-**Verdict.** **Half taken.** The Lean half is in the tree: six files, imported by `AxiomAuditAll.lean`, read by `lean_check` (434 files, 9,818 declarations, OK) and read again by `tests/test_leech_lean.py` (8 tests) — **audited here, not built**, because this workspace has no Lean build to run. The Python half's declared I3 figure is now taken (`LEECH_LEAN_PARTS_STUDY.md`; Phase 354): 438 of 438 Lean files round-trip byte-exact through the ported part lexer, and the supplied codebook's 39,992 parts stand at 39,992 distinct Leech addresses with the permuted control losing the rank agreement. The full Python bridge is left (§1).
+**Verdict.** **Half taken.** The Lean half is in the tree: six files, imported by `AxiomAuditAll.lean`, read by `lean_check` (434 files, 9,818 declarations, OK) and read again by `tests/test_leech_lean.py` (8 tests) — **audited here, not built**, because this workspace has no Lean build to run. The Python half declares I3 and it is now taken (`LEECH_LEAN_PARTS_STUDY.md`; Phase 354): 438 of 438 Lean files round-trip byte-exact by the ported part lexer, and the supplied codebook's 39,992 parts stand at 39,992 distinct Leech addresses while the permuted control loses the rank agreement. The full Python bridge is left (§1).
 
 Three things the round can already say. The import bug that stopped the item building as supplied is fixed and pinned by a test: the codec imports `LeechLeanGolay`, not `LechLeanGolay`. The codec's codeword literal is the extended Golay code: 4,096 distinct 24-bit words, each zero or of weight at least eight, closed under XOR with its twelve `[I12 | B]` rows. And the six files carry their claims in `theorem` form with no `sorry`, `admit`, `native_decide` or `axiom` outside a comment.
 
@@ -19,6 +19,8 @@ Three things the round can already say. The import bug that stopped the item bui
 *Last altered 18 December 2026 (Phase 354: I3 taken in `LEECH_LEAN_PARTS_STUDY.md` — the part lexer round trip, the injective codebook and the permuted control; the marks P1-P5 met).*
 
 *Created 9 December 2026 by `python3 -m glm_universal.intake scaffold leechlean` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left. Last altered 9 December 2026: Tier 0, §1 and the §3 marks filled from the six files in the tree and from `tests/test_leech_lean.py`. Last altered 10 December 2026: the tier-0 verdict reworded to the body's own words (audited here, not built) and the recomputed-by cell made a name that resolves.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ## 0. What this document is
 

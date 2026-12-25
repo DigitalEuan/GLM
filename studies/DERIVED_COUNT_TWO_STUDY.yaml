@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 21 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: derived 29 of 33 rows (87.87 %) and 21 of 21 declared records re-derived (planner tasks
@@ -34,7 +34,7 @@ follow_ups: []
 hand_fields: []
 id: DERIVED_COUNT_TWO_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -100,9 +100,9 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'Growing the derived count honestly, part 2: the planner''s six tasks and the symbolic school forms'
-verdict: 'Yes. The round ledger rises from derived 19 of 23 to 29 of 33 (87.87 %) and the derive rule
-  reads 21 of 21, re-derived in fresh interpreters with 0 refused: the typed derivation planner''s six
-  solvable benchmark tasks gain their rows, and four new records match the live question path''s symbolic
-  school answers valued at a declared point (like terms 3, quadratic roots sum 5, derivative 15, indefinite
+verdict: 'The ledger reads table 1, addressed 3, derived 29 of 33 (87.87 %), and the derive rule reads
+  21 of 21, re-derived in fresh interpreters with 0 refused: the typed derivation planner''s six solvable
+  benchmark tasks gain their rows, and four new records match the live question path symbolic school answers,
+  each with its exact value at a declared point (like terms 3, quadratic roots sum 5, derivative 15, indefinite
   integral 2). The table row and the three addressed rows stay recall and unchanged; reach is unchanged.'
 wobble_deps: []

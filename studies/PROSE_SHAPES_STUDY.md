@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 16 December 2026 (Phase 305; pre-registered before code).*
 
 *Last altered 17 December 2026 (Phase 324: the object-table source moves with the absorbed `squares_in_squares` item into `source_material/done/squares_in_squares`; the stored measurement is re-taken).*
@@ -96,6 +98,8 @@ The eight questions are:
 | **S4** | Holds: the earlier 1,482 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **S5** | Holds: no float site in `reasoning/prose_shapes.py` or `reasoning/prose_shape_tasks.py`. |
 | **S6** | Holds: `NL_COMPOSITION_STUDY.md` reads 8 of 8 marks, `PROSE_DEFINITIONS_STUDY.md` reads 6 of 6 and `LANGUAGE_SOURCES_STUDY.md` reads 6 of 6, each stored measurement current. |
+
+The answer is **yes** on the declared benchmark: the harvest now holds 27 prose records (12 earlier records plus 15 new ones) with provenance, and the two unknown terms refuse with the named gap. It includes the supplied packing witness, plus this study's own manifest, and the earlier marks of Phases 302, 303 and 304 still hold.
 
 `test_prose_shapes.py` has 26 tests covering the new records, their live check (including a changed supplemental facet), the questions, the refusals, the old answers, exactness, the stored measurement and its stale state when a source digest moves.
 

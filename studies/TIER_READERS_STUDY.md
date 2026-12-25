@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 18 December 2026 (Phase 355; the control corpus, the probe words and the marks R1-R5 were declared in `knowledge/tier_readers_tasks.py` before the code of the round).*
 
 ## 1. What is read and how
@@ -68,6 +70,8 @@ Read-only and live: 6,396 documents in the whole corpus, 2,936 in the written sl
 | **word address nearest lists** (14 declared probes) | 14 answered | 14 answered | 0 the same, 14 changed |
 | **context sets** | 19,875 words | 11,892 words | 11,892 shared: 2,232 same sets, 9,119 grown, 541 other changed; 7,983 whole-only, 0 written-only |
 | **respeller vocabulary** | 6,378 documents read, 18 left out; 33,226 known words; 10,411 coordinate words | 2,918 documents read, 18 left out; 19,672 known words; 6,991 coordinate words | 13,554 known words lost, 0 gained; 6,991 shared coordinate words, 899 same coordinates, 6,092 changed |
+
+Compared with the written slice, 9,507 of the 11,892 shared words move to a different address, 9,119 context sets grow and 541 change another way, and the respeller's vocabulary loses 13,554 known words.
 
 Every declared probe word changes under both `similar` and the word address when the supplied tier is left out. `similar("one")` on the whole corpus gives `every, each, its, a, no, the, any, this, two, an` and on the written slice `every, no, a, each, its, the, any, same, an, that`; `similar("two")` on the whole corpus gives `three, four, both, its, their, five, six, those, all, one` and on the written slice `three, four, both, six, five, its, their, eight, those, seven`. The nearest list of `alpha` on the whole corpus is `26, exponents, coherence, 500, cap, refuted, multiplication, 50, interpreter, add`, and on the written slice `triangle, emission, spectrum, computable, knowing, b2, fieldsurface, supply, m5, compiles`. The supplied tier is read by all four readers, and leaving it out changes every declared probe and most shared words; no reader module changes and no answer of the GLM moves by this round.
 

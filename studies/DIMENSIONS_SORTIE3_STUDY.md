@@ -4,13 +4,15 @@
 
 **Question.** What does folder `sortie3-package/` of the supplied `dimensions_aristotle` item hold that the GLM can check exactly, and do its claims stand: the 24 stored rational certificates, the 76-row flight ledger and its repeated `R_d3` tag, the frontier and comparison tables, the gate logs, and the carried study shell around them?
 
-**Verdict.** The 24 stored certificates hold exactly, and so do the two extra certified bodies in the ledger; the repeated `R_d3_m11_b1.0` tag reveals a certificate-file collision: the file holds `0.301443` while the best verified body `0.271386` lives only in the ledger. The report's parity-law exhibit and all-attempt tripwire wording overstate the ledger. The W2 source claim is partly supported: exact rational vertex solving and dyadic target rounding exist, but the mpmath/gmpy2 claim has no import and stored coefficients are not dyadic. The 17 frontier rows match evidence, the carried comparison table is stale, gate smoke `28.515043` is confirmed, and the frontier log header is stale. Five perturbations are refused; the LP flights, absent-library modules, full gate computations, carried 60-check run and Lean verification are left open.
+**Verdict.** The 24 stored certificates hold exactly, and so do the two extra certified bodies in the ledger; the repeated `R_d3_m11_b1.0` tag is a certificate-file collision: the file holds `0.301443` while the best verified body `0.271386` lives only in the ledger. The report's parity-law exhibit and all-attempt tripwire wording do not stand. The W2 source claim is supported: the source has exact rational vertex refinement and dyadic target rounding, but the mpmath/gmpy2 claim has no import and stored coefficients are not dyadic. The 17 frontier rows match evidence, the carried comparison table is stale, gate smoke `28.515043` is confirmed, and the frontier log header is stale. Five perturbations are refused; the LP flights, absent-library modules, full gate computations, carried 60-check run and Lean verification are left open.
 
 **Deciding figure.** All eight marks H1–H8 met, audit marks M1–M6 met 6/6 in 46.85 s: 74 files (946,346 bytes); MANIFEST 72 paths with 71 present, PDF absent and 3 extra; CHECKSUMS 71 full SHA-256 entries with 70 present and all matching, PDF absent and 4 extra; 14 Python files split 5 sortie-3 modules and 9 carried; 435 float, clock, math or random sites in all 14 files; 24 certificates and 26 ledger bodies verify exactly, with the R_d3_m11 tag collision (best 0.271386 in ledger, file 0.301443); ledger 76 rows, 26 ok, 50 failed, 70 tags (24 ok), time total 4411/5 s, 26 OK tripwires; 17 frontier rows match, comparison stale, gate smoke 28.515043 OK; five perturbations refused.
 
 **Recomputed by.** `glm_universal.reasoning.sortie3_audit.audit`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---
 

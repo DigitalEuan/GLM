@@ -4,13 +4,15 @@
 
 **Question.** The supplied `cent_compiler_v12` capability registry calls `scale` `implemented_tested`, but its transfer lookup refuses `scale` as an unknown operation contract and its compile certificate marks the `scale` stage as a gap. Is `scale` already settled by the compiler's own declarations and the GLM's exact arithmetic, and can a derived route replace the manual contract the earlier studies proposed, without editing the supplied compiler or running the owner-side Lean build?
 
-**Verdict.** Measured exactly and read only: `scale` is settled by six of the compiler's own declaration files and marked `implemented_tested` in its registry; the transfer gap is only the missing operation contract and adapter, while `mult` passes 3/3 fixed vectors through `log-domain-arithmetic`; the derived rule `scale(x, k) = mult(x, k)` gives exact results on 5/5 fixed vectors without a manual contract or supplied edit, and its limits (positive-only adapter, partial compile transfer) are recorded. All six marks S1–S4, A1 and I1 are met.
+**Verdict.** Measured exactly and read only: `scale` is settled by six of the compiler's own declaration files and declared `implemented_tested` in its registry; the transfer gap is only the missing operation contract and adapter, while `mult` passes 3/3 fixed vectors through `log-domain-arithmetic`; the derived rule `scale(x, k) = mult(x, k)` gives exact rational products on the fixed vectors without a manual contract or supplied edit, and its limit (positive-only adapter, partial compile transfer) is recorded. All six marks S1–S4, A1 and I1 are met.
 
 **Deciding figure.** Six declaration files checked with all nine declaration checks true; `cent transfer scale` refused as an unknown operation contract (10 known names); `cent transfer mult` passes 3/3 fixed vectors with 9/9 checks via `log-domain-arithmetic`; the velocity formula has 1/3 stages passing with its `scale` stage at factor `2/1` and gap; the derived rule gives 5/5 exact scale vectors, maps the stage to `mult(energy, 2)` and gives `3/2` for `energy = 3/4`; 10 focused tests pass. The supplied item is unchanged: 343 non-cache files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`.
 
 **Recomputed by.** `glm_universal.reasoning.cent_scale_route.report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---
 

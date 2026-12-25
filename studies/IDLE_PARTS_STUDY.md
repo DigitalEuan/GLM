@@ -6,9 +6,9 @@
 no question — and for each one, is there a point to it, or does it move aside?
 
 **Verdict.** The tighter rule found five parts the loose one had called used: a
-comment or a docstring had counted as a use. Three examples, the intake's
-fallback test runner and the sandbox's attention simulator are named nowhere
-else in the tree. Each has a reader now, and the count of idle parts is pinned
+comment or a docstring had counted as a use. Three examples, the `intake/fallback_tests.py` fallback test runner and the
+sandbox's attention simulator, are named by a message and the occupant list
+only. Each has a reader now, and the count of idle parts is pinned
 at zero, so a new one fails a test instead of joining a list nobody reads.
 
 **Deciding figure.** 611 package modules, 7 examples and 55 tools read; 35 of
@@ -18,6 +18,7 @@ after; the census costs about 2 s and the test file 15 s.
 **Recomputed by.** `glm_universal.reasoning.idle_parts.report`
 
 **Created 13 December 2026 (Phase 250).**
+**Last altered 25 December 2026 (repository check: tier-0 block made true against the body).**
 **Last altered 13 December 2026 (Phase 251: the rule reads uses, not mentions,
 and the five parts it found have a reader).**
 
@@ -103,6 +104,10 @@ demo cannot be dropped without the list changing.
 **I1, I2 and I3 met** on 13 December 2026. `tools idle` prints them before the
 figures (D13), and `python3 -m glm_universal.tools idle` exits 1 when one
 misses.
+
+The census read 611 package modules, 7 examples and 55 tools; 35 of the 55 tools
+are reached by a question. Because the count is pinned at zero, a new idle part
+fails a test instead of joining a list nobody reads.
 
 ## 4. The controls
 

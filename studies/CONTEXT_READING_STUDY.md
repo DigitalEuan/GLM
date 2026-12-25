@@ -4,13 +4,15 @@
 
 **Question.** Can the capacitor context declare the reading of its stored energy in words, so the answer says what that energy is, without moving any other context, probe or coupling mark?
 
-**Verdict.** Yes. The context `energy-stored-capacitor` now declares its reading in words: the energy after a steady current has charged the capacitor, with power taken at the final voltage. The frame adds that sentence to the capacitor context's description, so the stored-energy answers say it, while the delivered-energy answer and the other seven contexts do not. The old probes keep their grades and all five coupling marks K1-K5 still hold. The union table is unchanged and the path has no float site.
+**Verdict.** Yes. The context `energy-stored-capacitor` now declares its reading in words: the energy after a steady current has charged the capacitor, with power taken at the final voltage. `derive_in_context` puts `says()` in the answer's frame description, so the stored-energy answers carry the reading while the delivered-energy answer and the other contexts carry none. The Phase 170 probes keep their grades and the five coupling marks K1-K5 stay met. The union table is unchanged and the path has no float site.
 
 **Deciding figure.** 4 of 4 marks R1-R4 met: 1 capacitor context declaring the reading, 2 stored answers that say it and 1 delivered answer that does not, 0 moved old probes, 0 missed coupling marks, 0 float sites; 4 tests pass in `test_context_reading.py`.
 
 **Recomputed by.** `glm_universal.engineering.context_reading.reading_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026 (Phase 340: declared before the code).*
 
@@ -33,7 +35,7 @@ This fills the open item in `CONTEXT_FRAMES_STUDY.md` §6 and §7.5: the frame s
 | **R3** | the Phase 170 probes keep their grades and the five coupling marks K1-K5 stay met; the union table is unchanged | `old_ok` and the tests |
 | **R4** | the path uses exact arithmetic with no float site, and no held check or Lean verification is claimed | `model_float_sites == {}`, `exact_path_ok`, the study and tests |
 
-All four marks hold: R1-R4 met.
+**Yes.** All four marks hold: R1-R4 met.
 
 ## 3. Files and checks
 

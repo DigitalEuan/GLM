@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Last altered 17 December 2026 (Phase 327: the D24 pointer to `AIM.md`, the derive dashboard and `BUILD_ORDER.md` is at the top of §0).*
 
 *Last altered 15 December 2026 (Phase 294: the test-file markers follow the two new test files, 341).*
@@ -613,6 +615,8 @@ pass (the record is
 [`studies/ITERATION_COST_STUDY.md`](studies/ITERATION_COST_STUDY.md) §5g–§5i).
 
 ### 4.1 Write it down — every edit, in one batch, before any gate
+
+Every edit goes in one batch before any gate: the round does the line's work, checks the file it touched, and closes by writing the finding down and committing.
 
 | what | where | why it is on the list |
 |---|---|---|

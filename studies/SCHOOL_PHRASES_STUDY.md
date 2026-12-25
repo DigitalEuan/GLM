@@ -4,13 +4,15 @@
 
 **Question.** Can the school-form readers accept ordinary English power phrases — `squared`, `cubed`, `to the fourth power` and `to the power 2` — in the polynomial expressions they already read, without adding a school form, changing the forty supplied school questions, or using a float?
 
-**Verdict.** Yes on the declared benchmark. Random questions put to the GLM showed that `what is the derivative of x cubed?` and `what is the integral from 0 to 2 of x squared dx?` refused although the same questions with `x^3` and `x^2` answered. The shared expression reader in `reasoning/school_forms.py` now turns those declared power phrases into caret powers before the existing derivative, definite-integral, like-terms and quadratic-roots forms read the expression. Eight declared questions answer through the ordinary routed path with their exact values; two malformed or non-polynomial controls keep refusing by name; four old controls and the forty supplied school questions are unchanged.
+**Verdict.** The random probe found that the school forms only read caret powers such as `x^2` and `x^3`, while ordinary English questions say `x squared`, `x cubed` or `x to the fourth power`. The shared expression reader in `reasoning/school_forms.py` now normalises the declared spoken power phrases to caret notation before the existing derivative, definite-integral, like-terms and quadratic-roots forms read the expression. Eight declared questions answer through the ordinary routed path with their exact values; two refusal controls keep refusing `not a polynomial`; four old controls and the forty supplied school questions are unchanged.
 
-**Deciding figure.** 6 of 6 marks met; 8 of 8 spoken-power questions answered with their exact values, 2 of 2 refusals named, 4 of 4 old answers kept, 40 supplied cases still 25 as supplied and 26 as read with 0 wrong, no float site on the path, and the language harvest holds 1,583 records after this round's manifest joins it.
+**Deciding figure.** 6 of 6 marks met; 8 of 8 spoken-power questions answered with their exact values, 2 of 2 refusals named, 4 of 4 old answers kept, forty supplied cases still 25 as supplied and 26 as read with 0 wrong, no float site on the path, and the language harvest holds 1,583 records after this round's manifest joins it.
 
 **Recomputed by.** `glm_universal.reasoning.school_phrases.school_phrase_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 16 December 2026 (Phase 309; pre-registered before code).*
 

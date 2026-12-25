@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 15 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 8 of 8 marks on the first take; 18 of 18 truthful replies at gaps 0..5 read and bound
@@ -37,7 +37,7 @@ follow_ups: []
 hand_fields: []
 id: DIALOGUE_REST_STUDY
 junctions: []
-last_altered: 15 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -106,13 +106,13 @@ title: Dialogue, the rest — the window boundary, named open questions, and a r
 verdict: 'Yes for the boundary, names and evidence. The window boundary is measured on the declared schedule:
   with the required length 5, replies at gaps 0..5 are read and gaps 6..8 are expired; the least candidate
   window meeting the declared requirement is 5, equal to `OPEN_TIE_WINDOW`, and 0 of 60 control texts
-  is taken for a reply or evidence. The length 5 remains the declared requirement from Phase 173, not
-  learned from human dialogues. An older open question can be named by order (`the first question`, `the
-  second question`, `the older question`, `the newest question`, `the last question`) or by topic (`the
-  unit question`, `the question about unit`, `the acoustic absorption question`), and ambiguous or unmatched
-  names refuse by name without binding a wrong turn. A true reply that is no option of the open question
-  refuses `outside-head`, names witness carriers outside the head, states that if the reply is true the
-  carrier meant lies outside the head, and leaves the question, head and turn count unchanged on both
-  `Conversation` and `Discourse` (the `--converse` surface). The Phase 172 reading is kept with `OPEN_TIE_STACK`
-  off, and no member outside a head is ever live or selected.'
+  is read as a reply or evidence. The length 5 remains the declared requirement from Phase 173, not learned
+  from human dialogues. An older open question can be named by order (`the first question`, `the second
+  question`, `the older question`, `the newest question`, `the last question`) or by topic (`the unit
+  question`, `the question about unit`, `the acoustic absorption question`), and ambiguous or unmatched
+  names refuse by name and bind no turn. A true reply that is no option of the open question refuses `outside-head`,
+  names witness carriers outside the head, states that if the reply is true the carrier meant lies outside
+  the head, and leaves the question, head and turn count unchanged on both `Conversation` and `Discourse`
+  (the `--converse` surface). The Phase 172 reading is kept with `OPEN_TIE_STACK` off, and no member outside
+  a head is ever live or selected.'
 wobble_deps: []

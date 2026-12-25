@@ -13,9 +13,10 @@ of the four were **already held** by the tree — water is in the molecule
 register and force is `measured_in` newton in the semantic lexicon — so those
 two rows are read and not copied.  When measured, 19 of the forty answered as
 supplied and 20 as the machine reads them, 0 wrong in either pass, and the four
-cases were the only ones that moved.  Later school-form rounds raise the forty
-to 25 answered as supplied and 26 as read, 0 wrong, 12 of 12 marks on
-`SCHOOL_FORTY_STUDY`; the four facts stay answered.
+cases were the only ones that moved.  Phases 305–310 added school forms to the
+same forty: the current `tool school` reports 25 answered as supplied and 26 as
+read, 0 wrong, 12 of 12 marks on `SCHOOL_FORTY_STUDY`; the four facts of this
+item are still answered.
 
 **Deciding figure.** 40 cases: 15 answered before the supply and 19 after, 16
 and 20 as read, 0 confidently wrong in either pass, 4 rows of which 2 read a
@@ -28,6 +29,8 @@ and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 11 December 2026 (the school round's second target: the four register
 facts, supplied through intake as `school_facts`).*

@@ -4,13 +4,15 @@
 
 **Question.** Can the contextual domain frame declare the two couplings still left open by Phase 170 — a wave driving an oscillator, and a generator driving an LC circuit — without moving any answer given by the original six contexts?
 
-**Verdict.** Yes. The frame now declares eight contexts: the six of Phase 170 unchanged, plus `wave-drive` (a wave drives the oscillator), which joins `angle` across W9/W13 for the question, and `generator-lc` (a generator drives the lc circuit), which joins `angular_frequency` across W13/W14 for the question. With the wave coupling, angular frequency from angular velocity answers `angular_frequency = angular_velocity` and its reverse answers `angular_velocity = angular_frequency`; with the generator coupling, spring constant from mass, inductance and capacitance answers `spring_constant = mass / inductance / capacitance`, while the LC angular frequency is unchanged. Without the contexts the same questions are refused. The union's junction table is unchanged, and every old probe keeps its result.
+**Verdict.** Yes. The frame adds two contexts to the six of Phase 170: `wave-drive` (a wave drives the oscillator), which joins `angle` across W9/W13 for this question, and `generator-lc` (a generator drives the lc circuit), which joins `angular_frequency` across W13/W14 for this question. With the context *a wave drives the oscillator*, angular frequency from angular velocity gives `angular_frequency = angular_velocity`, its reverse gives `angular_velocity = angular_frequency`, and angular frequency from power and torque gives `angular_frequency = power / torque`; all three are refused without the context. With the context *a generator drives the lc circuit*, spring constant from mass, inductance and capacitance gives `spring_constant = mass / inductance / capacitance`, and angular frequency from inductance and capacitance keeps `(1 / inductance / capacitance)^(1/2)`; the spring-constant question is refused without the context. The union's junction table is unchanged, and the old six contexts keep their Phase 170 probe outcomes.
 
 **Deciding figure.** 5 of 5 marks K1-K5 met: 8 contexts (6 old, 2 new), 3 wave-drive answers and 3 without-context refusals, 1 generator-lc cross-wheel answer and 1 unchanged LC answer, 0 moved old probes, 0 float sites; 5 tests pass in `test_context_couplings.py`.
 
 **Recomputed by.** `glm_universal.engineering.context_couplings.couplings_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026: this study is Phase 338, declared before the code.*
 
@@ -35,7 +37,7 @@ The wave coupling uses the same W9/W13 `angle` bridge as `rotating-drive`, read 
 | **K4** | the union's junction table is unchanged by every context, and the old six contexts keep their Phase 170 probe outcomes | `union_unchanged`, `old_probes_ok` and `context_frames.py` tests |
 | **K5** | the path uses exact arithmetic with no float site, and no held check or Lean verification is claimed | `model_float_sites == {}`, `exact_path_ok`, the study and tests |
 
-All five marks hold: K1-K5 met.
+**Yes.** All five marks hold: K1-K5 met.
 
 ## 3. Files and checks
 

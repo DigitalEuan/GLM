@@ -4,13 +4,15 @@
 
 **Question.** Can the union census code use the post-hoc reading that `DOMAIN_WHEELS_STUDY.md` §7.3 and §7.5 already declared as its rule — a one-wheel answer counts as in-wheel, and a label matches up to any non-zero multiple — while keeping the positive-multiple comparison beside it and leaving the stored census untouched?
 
-**Verdict.** Yes. `engineering.domains.census` now counts an answer the licensed union gives from one wheel alone as in-wheel, so every gained row uses more than one wheel; it matches labels up to any non-zero multiple (`same_relation_any`) on `gained_right`, `naive_new` and `naive_refused`; and it reports the positive-multiple comparison beside them in `positive`. Two small exact controls pin both changes: the one-wheel control moves its two answers to in-wheel and leaves no gained row, and the label control reads 3 of 3 gained answers right under any non-zero multiple against 2 of 3 under the positive-multiple comparison. The old domain frame, answers and report hold, and the stored census was not retaken.
+**Verdict.** `engineering.domains.census` now counts an answer the licensed union gives from one wheel alone as in-wheel, so every gained row uses more than one wheel; it matches labels up to any non-zero multiple (`same_relation_any`) on `gained_right`, `naive_new` and `naive_refused`; and it reports the positive-multiple comparison beside them in `positive`. Two small exact controls pin both changes: the one-wheel control moves its two answers to in-wheel and leaves no gained row, and the label control reads 3 of 3 gained answers right under any non-zero multiple against 2 of 3 under the positive-multiple comparison. The old domain frame, answers and report hold, and the stored census was not retaken.
 
 **Deciding figure.** 4 of 4 marks C1-C4 met; one-wheel control 3 questions, 2 in-wheel (2 one-wheel answers moved), 0 gained; label control 30 questions, 3 in-wheel, 3 gained, 3 right up to any non-zero multiple and 2 under the positive-multiple comparison; 0 float sites; 4 tests pass in `test_domain_census.py`.
 
 **Recomputed by.** `glm_universal.engineering.domains_census.census_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026 (Phase 349; the marks C1-C4 and the two small exact controls were declared in `engineering/domains_census_tasks.py` before the code of the round).*
 
@@ -28,6 +30,8 @@ The controls in `engineering/domains_census_tasks.py` are exact and small:
 
 * `one_wheel`: names `frequency`, `period`, `area`; label `frequency = 1 / period`. W13 derives frequency from period and ignores area, so the control has 3 questions, 2 in-wheel (both one-wheel answers moved), 0 gained, and 0 right.
 * `label_multiple`: names `volume`, `volume_flow_rate`, `time`, `area`, `length`; label `volume_flow_rate = volume / time`. The control has 30 questions, 3 direct in-wheel, 3 multi-wheel gained, 3 right up to any non-zero multiple, and 2 right under the positive-multiple comparison.
+
+Together the two controls pin both changes: the one-wheel control moves its two answers to in-wheel and leaves no gained row, and the label control matches its declared counts.
 
 ## 2. The marks
 

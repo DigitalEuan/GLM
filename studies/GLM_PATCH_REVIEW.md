@@ -4,7 +4,7 @@
 
 **Question.** Does the supplied `glm_patch` folder name a real gap in the GLM's derivation work, and which parts of it belong in this tree?
 
-**Verdict.** Yes, with five repairs and one gate change. The patch names the gap correctly: the round ledger counted 2 derived results while a tested derivation stack already existed. The five repairs are placed and tested, together with D24, the three aim documents, `reasoning/derive_dashboard.py`, `reasoning/derive_rule.py`, `reasoning/derive_tasks.py` and `reasoning/derive_facade.py`. The dashboard now names the meaning composition reader added in Phase 302 apart from the typed planner and the grammar. The owner's decision of 17 December 2026 absorbs the item.
+**Verdict.** Good for here, with the five repairs and one gate change. The patch names the gap correctly: the round ledger counted 2 derived results while a tested derivation stack already exists. The five repairs are placed and tested: D24, the three aim documents, `reasoning/derive_dashboard.py`, `reasoning/derive_rule.py`, `reasoning/derive_tasks.py` and `reasoning/derive_facade.py`. The dashboard prints 33 correct, 0 wrong and 1 refusal of 34, with reader attribution typed planner 23, nl composition 3, frames 7 and grammar 1 refusal. The owner's decision of 17 December 2026 absorbs the item.
 
 **Deciding figure.** 24 of 24 directives present; question path 33 correct, 0 wrong and 1 refusal of 34 with all 34 paraphrases kept; by reader typed planner 23, nl composition 3, frames 7, grammar 1 refusal; 23 of 34 canonical answers carry a typed plan (derive 14, table 9); 43 tests pass across the four derive test files.
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 14 December 2026.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Last altered 17 December 2026 (Phase 327: absorbed after the five repairs and the gate change; the dashboard names the meaning composition reader, the three aim pointers are in place, the manifest opens, and the four derive test files pass).*
 

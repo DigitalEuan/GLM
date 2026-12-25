@@ -4,7 +4,7 @@
 
 **Question.** Can one wiring round read the owner's supplied calibrated VNA S11(f) traces and the supplied audio and puzzle inputs into the GLM as exact answer surfaces, repair the reasoning wiring census, and measure exactly how the rest of the machine is plugged in and available to the GLM — with supplied bytes unchanged, the holds kept, the iron catch test unchanged and no Lean or measured-RF claim?
 
-**Verdict.** Yes — one wiring round reads the three supplied VNA S11(f) traces and the supplied audio and puzzle inputs as exact, hash-checked answer surfaces, repairs the wiring census and returns the availability census to the GLM, with supplied bytes unchanged, the holds kept, the iron catch test unchanged and no Lean or measured-RF claim.
+**Verdict.** One wiring round reads the three supplied VNA S11(f) traces and the supplied audio and puzzle inputs as exact, hash-checked answer surfaces, does the repair of the wiring census and returns the availability census to the GLM, with supplied bytes unchanged, the holds unchanged, the iron catch test unchanged and no Lean or measured RF claim.
 
 **Deciding figure.** 385 reasoning modules: 309 reached, 76 declared measurement-only, 0 undeclared and 0 stale; 104 tools; 356 study manifests; 66 intake records; live harvest 1,870 records — with three supplied VNA traces (201 / 201 / 101 exact points; `short.s1p` 201/201 exactly `-1 + 0j`) and the supplied audio and puzzle inputs (52 MPEG-1 Layer III frames, 59,904 samples, exact duration 1664/1225 s; 1,000 puzzle rows, 30,415 tokens matching both Step 41 views 1,000/1,000) wired and readable.
 
@@ -15,6 +15,8 @@
 ---
 
 *Created 23 December 2026 by the development round of Phase 479 (directives D7 and D13): the wiring of the supplied VNA traces, the supplied audio and puzzle inputs, the wiring census repair and the availability check are pre-registered here before any code, test, stored report or intake edit of this round.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Last altered 23 December 2026 (measured: marks R1-R8 met 8 of 8; the R6 result records that the actual census reads 385 modules and 309 reached, not the pre-registered 384 and 308, because the round adds three new modules -- `formula_wheel_vna`, `rgb_inputs` and `wiring_availability`).*
 

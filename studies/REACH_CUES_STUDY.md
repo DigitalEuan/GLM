@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 22 December 2026 by the development round of Phase 466 (directives D7 and D13; owner direction D-021, D-022 and D024): the three reach cue classes are pre-registered here before any runtime or evaluation change.*
 
 ## 0. What this document is
@@ -111,7 +113,7 @@ All figures below are measured after pre-registration, before this work is commi
 
 ### 4.1 The wordings (M2-M4)
 
-The three readers now accept the declared wordings and answer through the existing exact rules:
+The three readers now accept the declared wordings and answer through the existing exact rules; each reader accepts only its declared forms:
 
 * `turn 2 metres into feet and inches` -> `2 metres = 6 feet 6.74 inches (6.5617 feet total) -- exact by the 1959 international yard and pound definitions: 1 foot = 0.3048 metre and 1 inch = 0.0254 metre`
 * `put 180 cm into feet and inches` -> `180 centimetres = 5 feet 10.87 inches (5.9055 feet total) -- exact by the 1959 international yard and pound definitions: 1 foot = 0.3048 metre and 1 inch = 0.0254 metre`

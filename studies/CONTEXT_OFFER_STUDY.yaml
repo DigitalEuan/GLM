@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 18 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '5 of 5 marks O1-O5 met: 5 declared ties, 2 context choices each, 5 ties asking `which
@@ -35,7 +35,7 @@ follow_ups: []
 hand_fields: []
 id: CONTEXT_OFFER_STUDY
 junctions: []
-last_altered: 18 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -81,9 +81,10 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: Context offer — which energy is meant at a derivation tie
-verdict: Yes. `engineering.context_frames.tie_offer` finds the declared contexts whose pins or joins answer
-  the tie with one of its formulas, asks `which energy is meant?`, and gives each context phrase with
-  the formula it answers and a full across-domains follow-up question. `engineering.domains.frame_domains`
-  appends that offer to its refusal. The core `derive_domains` refusal text stays unchanged, no non-resolving
+verdict: Yes. `engineering.context_frames.tie_offer` looks at the declared pin contexts whose quantity
+  is asked and whose wheel appears in the tied formulas, and at the declared join contexts. A context
+  is offered only when it answers with one of the tied formulas. The offer asks `which energy is meant?`
+  and lists each choice with the formula it answers and a full across-domains follow-up question. `engineering.domains.frame_domains`
+  calls `tie_offer` from `frame_domains`. The core `derive_domains` reason is untouched, no non-resolving
   context is offered, and the old answers, probes, coupling marks and reading marks hold.
 wobble_deps: []

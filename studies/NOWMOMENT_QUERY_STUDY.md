@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 21 December 2026 by the intake round of Phase 435 (directives D7 and D13): the pre-registration of the open Phase 1 part of `HISTORY_RECORDED_NOW_V4_STUDY`, written before the module of the round exists.*
 
 ## 0. What this document is
@@ -189,7 +191,7 @@ All **6 of 6** declared nonsense strings name no declared subject and are refuse
 
 ### 8.9 What this means for the GLM
 
-What stands from Phase 1: **the query loop as a carrier resolver works exactly**: given a carrier, the rungs in the item's order name that carrier itself at `Z` with no wrong answer (125 of 142; 17 refused because their cell is shared or empty), and the `NowMoment` state (mask, coset weight, codewords, tax) of a resolved carrier is exact. What does not stand: the item's six rows as queries. Its own rule gives 1 of 6; its accumulator states lie outside its own `[0,1)` interval; its TAX column cannot be recomputed from any declared carrier; `0xBB67AE` has six nearest codewords, not one; and the loop has no wording layer, so a nonsense string given a real carrier behaves exactly as the real question.
+What stands from Phase 1: **the query loop as a carrier resolver works exactly**: given a carrier, the rungs in the item's order name that carrier itself at `Z` with no wrong answer (125 of 142; 17 refused because their cell is shared or empty), and the `NowMoment` state (mask, coset weight, codewords, tax) of a resolved carrier is exact. What does not stand: the item's six rows as queries. Its own rule gives 1 of 6; its accumulator states lie outside its own `[0,1)` interval; its TAX column cannot be recomputed from any declared carrier; `0xBB67AE` has six nearest codewords, not one; and the loop has no wording layer, so a nonsense string given a real carrier behaves identically to the real question.
 
 **Next development tasks.**
 

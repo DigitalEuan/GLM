@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 21 December 2026 by the intake round of Phase 428: the pre-registration of the D23 folder read of `rgb_study/working/`, written before any module of the round exists. It follows `RGB_STUDY.md` (the parent item study) and `RGB_SCRIPTS_STUDY.md` (the sibling folder read of `rgb_study/scripts/`, Phase 427). The module and tests are written after this pre-registration; §8 is written after the measurement.*
 
 ## 0. What this document is
@@ -101,7 +103,7 @@ The repaired certificate in `reasoning/rgb_working.py` uses integer geometry onl
 
 The static census parses both working Python scripts (103 lines, 1 `float()` call, 0 float literals, 0 `/` operators, supplied imports resolve) and both markdown notes (287 and 150 lines, 1 and 0 `/home/ubuntu` references; the specification has 2 script references with 1 absent, the plan has 14 with none absent). Document hash claims give README 14 claims/13 matching and Whiteboard 20 claims/19 matching; both mismatches are `working/phase5_step41_reversible_read_perspectives.json` claimed `c59f554a...bb9...` against actual `c59f554a...fb9...` (now corrected in this record and exposed by the module, while supplied docs stay byte-identical). There are 17 absent working references (15 files, 2 directories) and 10 absent script references; `source_material/INTAKE.yaml` now records 32 scripts in `scripts/` (repaired from 27) and lists `RGB_WORKING_STUDY` beside the parent studies. No supplied byte changed.
 
-`tool rgb working` with three English routes and `tools rgb-working` answer with marks W1-W8 first in text and JSON; `GLM.py -q "what is in rgb working"` reaches the same answer; 9 focused tests pass and `test_connected_machine.py` names `rgb_working`; the parent `RGB_STUDY.md` register moves `working/` from `named` to `taken`. Refused: supplied script and working-Python execution, PIL/image/audio/puzzle/replay runtime, stored timing/RSS/throughput/latency and benchmark claims, creation of absent external files, all held checks and Lean verification.
+`tool rgb working` with three English routes and `tools rgb-working` answer with marks W1-W8 first in text and JSON; `GLM.py -q "what is in rgb working"` reaches the same answer; 9 focused tests pass and `test_connected_machine.py` names `rgb_working`; the parent `RGB_STUDY.md` register moves `working/` from `named` to `taken`. Refused: supplied script and working-Python execution, PIL/image/audio/puzzle/replay runtime, stored timing/RSS/throughput/latency and benchmark claims, creation of absent external files, all held checks and Lean verification. All eight marks W1-W8 are met.
 
 **Next tasks.** (1) The absent external images, audio and output paths prevent any runtime re-run; the owner can supply them if replay or image claims are wanted. (2) The 17 absent working references, 10 absent script references and two supplied-document hash typos stay recorded as finite supplied-document defects; correcting the source documents needs owner action because supplied bytes are frozen. (3) Any benchmark, PIL, audio or replay claim needs separate fresh work with the real inputs; this round deliberately did not measure or re-run them. (4) The owner-side Lean build stays outstanding; no Lean verification is claimed. Both owner-free RGB folders (`scripts/` and `working/`) are now taken; the item stays `study_drafted` and the census/full retake stay locked.
 

@@ -4,10 +4,10 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 21 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 6/6 audit marks M1-M6 met; 8/8 study marks G1-G8 met; 10 files, 36,459 bytes, SHA-256
+deciding_figure: 6/6 audit marks M1-M6 met; 8/8 study marks G1-G8 met; 10 files, 36,459 bytes, digest
   `cdea94f4...2c24`; sample 1,686 tokens byte-exact with energy 42,200 and path squared 450,896; stitched
   1,746 ticks (1,741 context, 5 new) with 4 new parts; 80,361 directed moves over 1,487,183 ticks; proof
   journey 216 ticks, net squared 368, tortuosity 154.1; 8 claims and 6 perturbations refused; no new application
@@ -37,7 +37,7 @@ follow_ups: []
 hand_fields: []
 id: LEECH_DEMO_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -105,10 +105,10 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The leechlean demo folder — four demos, the sample file, the stitched file and the move journey
-verdict: 'The exact finite core of the four demos holds, while their random, sampled, model and old-corpus
-  figures are refused. Folder `demo/` is read in full (10 files: 4 Python, 4 text, 2 Lean; 36,459 bytes;
-  SHA-256 `cdea94f4...2c24`). All four Python files parse and are not float-free (3 float literals, 3
-  float calls, 5 random calls, 1 write site, 4 numpy imports); 0 Python `/home/z` paths and 1 old `/home/z`
+verdict: 'The exact checkable content of the four demos holds, while their random, sampled, model and
+  old-corpus figures are refused. Folder `demo/` holds 10 files (4 Python, 4 text, 2 Lean; 36,459 bytes;
+  digest `cdea94f4...2c24`). All four Python files parse and are not float-free (3 float literals, 3 float
+  calls, 5 random calls, 1 write site, 4 numpy imports); 0 Python `/home/z` paths and 1 old `/home/z`
   path in `demo_output.txt`. The bundled sample equals the tree''s `Golay/Code.lean` byte for byte: 1,686
   tokens, all addressed in the Leech lattice, byte-exact round trip, energy 42,200 (10,550 bits), path
   squared 450,896 and work integral matching the stored vector. The stitched file is exactly the rename

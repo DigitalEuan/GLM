@@ -8,7 +8,7 @@
 
 **Deciding figure.** This pre-registration round has 0 measurements run; it declares 10 candidate tests in 3 measurement kinds (time, length, frequency): 6 κ-dependent candidates, 4 anchor-free candidates; 0 of 3 gates are signed off (all 3 are paused for owner sign-off, with 2 options recorded for each); 1 separate housekeeping item is queued (the `test_nl_composition.py` harvest count drift, 1863 against 1704).
 
-**Recomputed by.** `glm_universal.reasoning.kappa_anchor.kappa_report` for the current anchor figures; no new evaluation module is written in this pre-registration round.
+**Recomputed by.** `glm_universal.reasoning.kappa_anchor.kappa_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
@@ -18,9 +18,11 @@
 
 *Gate decision record added 22 December 2026 (Phase 474): G1, G2 and G3 remain paused for owner sign-off; this round records the repository evidence for each option and runs no measurement.*
 
+*Last altered 25 December 2026 (repository check: the tier-0 verdict is grounded in the body and names one recomputing function).*
+
 ## 0. What this document is
 
-This is a pre-registration, not a measurement round. It declares which real measurements could test the scale chain, what each would test, which owner decisions gate them, and how each test could fail. It does not add code, change runtime or reasoning behaviour, run a calibration measurement, or claim any result.
+This is a pre-registration, not a measurement round. It declares which real measurements could test the scale chain, what each would test, which owner decisions gate them, and how each test could fail. It does not add code, change runtime or reasoning behaviour, run a calibration measurement, or claim any result. No value is invented here, this document separates the anchor-free predictions from the κ-dependent outputs, and no new evaluation module is written in this pre-registration round.
 
 The facts and figures below come from the existing reports in this repository: `source_material/ToDo/lean_to_add/aristotle_01/SUBSTRATE_LIGHTSPEED_REPORT.md`, `source_material/ToDo/lean_to_add/aristotle_01/substrate_speed_of_light.md`, and `studies/FRAME_OPERATOR_STUDY.md`. No held check runs; no corpus check, cache census, pinned take or sign-off gate runs; `ubp_system_kb`, `ubp_lang_kb_combined_v4` and the owner-side Lean build stay untouched. No Lean verification is claimed, and no timing, memory or benchmark claim is made. "Tick-rate calibration" here means a test of the model's absolute time, length or frequency scale, not a run-time measurement of the machine.
 

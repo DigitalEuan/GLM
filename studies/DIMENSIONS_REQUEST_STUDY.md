@@ -4,13 +4,15 @@
 
 **Question.** Does the supplied folder `source_material/ToDo/dimensions_aristotle/RequestProject` hold the Lean proof the `dimensions_aristotle` item claims, what of it does the current tree already prove, and can its audit be made reachable to the GLM?
 
-**Verdict.** Yes. The folder holds the five Lean files the item claims, read statically without a build: 1,408 lines, 99 declarations, the four `GLM` modules in the chain `Bounds` → `Golay` → `GolayOptimal` → `Mirror`, 0 code `sorry`, `admit` or custom `axiom` and 8 `native_decide` sites in `Golay` alone, and every docstring claim name is a declaration of its file. The four target paths are free, `AxiomAuditAll.lean` names none, 15 bare names also occur in the tree but 0 fully qualified names clash. Four of the eight headline results are already proved in the tree as `GLM.Golay24.*`; four are new (the parameter-free bounds and the side-information floor). All eight marks R1–R8 hold, and no file is installed and no Lean verification is claimed.
+**Verdict.** The folder holds the five Lean files the item claims, read statically without a build: 1,408 lines, 99 declarations, the four `GLM` modules in the chain `Bounds` → `Golay` → `GolayOptimal` → `Mirror`, 0 code `sorry`, `admit` or custom `axiom` and 8 `native_decide` sites in `Golay`, and every docstring claim name is a declaration of its file. The four target paths are free, `AxiomAuditAll.lean` names none, 15 bare names also occur in the tree but 0 fully qualified names clash. Four of the eight headline results are already proved in the tree as `GLM.Golay24.*`; four are new (the parameter-free bounds and the side-information floor). All eight marks R1–R8 hold, and no file is installed and no Lean verification is claimed.
 
 **Deciding figure.** 8 of 8 marks R1–R8 met: 6 files, 66,396 bytes at digest `4e74555c...e79a`; 5 Lean files, 1,408 lines, 99 declarations, 0 code `sorry`/`admit`/`axiom`, 8 `native_decide` sites in `Golay`; docstring claims 6 / 8 / 8 and 6 Golay objects all declared; 4 free target paths, 15 bare-name overlaps, 0 qualified-name clashes; 4 headline results already proved in the tree and 4 new; enumerator 4096, `C(24,4) = 10,626 = 6 × 1,771`, share `1771/4096` = 43.24 %, weight-4 share `1/6`, 2 / 3 bits; toolchain `leanprover/lean4:v4.28.0` equal.
 
 **Recomputed by.** `glm_universal.reasoning.dimensions_request.report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---
 

@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 20 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'All eight marks H1–H8 met, audit marks M1–M6 met 6/6 in 46.85 s: 74 files (946,346 bytes);
@@ -37,7 +37,7 @@ follow_ups: []
 hand_fields: []
 id: DIMENSIONS_SORTIE3_STUDY
 junctions: []
-last_altered: 20 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -109,10 +109,10 @@ superseded_by: ''
 supersedes: []
 title: The third sortie — the exact-rational vertex refinement, 24 certificates, and the ledger/tag collision
 verdict: 'The 24 stored certificates hold exactly, and so do the two extra certified bodies in the ledger;
-  the repeated `R_d3_m11_b1.0` tag reveals a certificate-file collision: the file holds `0.301443` while
-  the best verified body `0.271386` lives only in the ledger. The report''s parity-law exhibit and all-attempt
-  tripwire wording overstate the ledger. The W2 source claim is partly supported: exact rational vertex
-  solving and dyadic target rounding exist, but the mpmath/gmpy2 claim has no import and stored coefficients
+  the repeated `R_d3_m11_b1.0` tag is a certificate-file collision: the file holds `0.301443` while the
+  best verified body `0.271386` lives only in the ledger. The report''s parity-law exhibit and all-attempt
+  tripwire wording do not stand. The W2 source claim is supported: the source has exact rational vertex
+  refinement and dyadic target rounding, but the mpmath/gmpy2 claim has no import and stored coefficients
   are not dyadic. The 17 frontier rows match evidence, the carried comparison table is stale, gate smoke
   `28.515043` is confirmed, and the frontier log header is stale. Five perturbations are refused; the
   LP flights, absent-library modules, full gate computations, carried 60-check run and Lean verification

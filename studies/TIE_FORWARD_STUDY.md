@@ -4,7 +4,7 @@
 
 **Question.** `BUILD_ORDER.md` item 5 asks for the tie-forward case of typed multi-turn state: after a fourteen-row tie, keep a set-valued referent and route it to a set-capable operation (`describe-many`, `field-of-each`, `extremum-over-present`), converting a refusal into composition without weakening ambiguity handling. Does the dialogue layer do that?
 
-**Verdict.** It does: the layer keeps the tied rows as a set and reads three set-capable operations over it — `describe them all` describes every member in the fold's order; `field <field> of each of them` gives every present row's exact value and names every absent row, or refuses `field-absent`; `which of them has the largest/smallest <field>` takes an extremum over the present rows, naming every winner and every omitted row, or refuses `field-absent`. The ambiguity ask stays an ask, a set operation on one row refuses `number-mismatch`, a refusal is carried, and the old fourteen-row tie column still answers. All four group marks hold, with 0 confident wrong answers or cells, 0 silent refusals or asks, and the set-operations-off control gets 0 of the 18 new cases as declared while the old 30 keep 5 of 5 marks.
+**Verdict.** It does: the layer keeps the tied rows as a set and reads three set-capable operations over it — `describe them all` describes every declared row of the set in order; `field <field> of each of them` gives every present row with its exact value and names every absent row, or refuses `field-absent`; `which of them has the largest/smallest <field>` takes an extremum over the present rows, naming every winner and every omitted row, or refuses `field-absent`. The ambiguity ask stays an ask, a set operation on one row refuses `number-mismatch`, a refusal is carried, and the old fourteen-row tie column still answers. All four group marks hold, with 0 confident wrong answers or cells, 0 silent refusals or asks, and the control with set operations off gets 0 of the 18 new cases as declared while the old 30 keep 5 of 5 marks.
 
 **Deciding figure.** 24 dialogues in four groups of six, 4 of 4 group marks (T5 and T6 hold too), 0 confident wrong, 0 silent, 0 of 18 new cases as declared with set operations off, old 30 at 5 of 5 marks and 0 wrong, and 27 tests.
 
@@ -15,6 +15,8 @@
 **Code:** [`tie_forward.py`](../src/glm_universal/reasoning/tie_forward.py) and [`dialogue_state.py`](../src/glm_universal/reasoning/dialogue_state.py), reached as `tool tie-forward`
 **Declarations:** [`tie_forward_tasks.py`](../src/glm_universal/reasoning/tie_forward_tasks.py) (written before the layer)
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md` §5 and `source_material/done/glm_patch/BUILD_ORDER.md` §5, byte as supplied
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 **Created 15 December 2026.**
 **Last altered 17 December 2026** (the `glm_patch` item is filed in `source_material/done/glm_patch`, so the supplied item path follows the move).
 

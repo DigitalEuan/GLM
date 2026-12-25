@@ -9,7 +9,7 @@
 *Altered 10 December 2026 (the blast-radius rows carry the counts measured after
 the round's own test files: 287 units, 431 Lean files).*
 
-**Deciding figure.** Rebuilding both address books from nothing decodes <!--figure:rebuild-decodes-from-nothing-->26,565<!--/figure--> vectors and against the stored books decodes <!--figure:rebuild-decodes-now-->0<!--/figure-->; the planner's report is taken once per change instead of <!--figure:planner-reports-per-check-->5<!--/figure--> times per check.
+**Deciding figure.** Rebuilding both address books from nothing decodes <!--figure:rebuild-decodes-from-nothing-->26,573<!--/figure--> vectors and against the stored books decodes <!--figure:rebuild-decodes-now-->0<!--/figure-->; the planner's report is taken once per change instead of <!--figure:planner-reports-per-check-->5<!--/figure--> times per check.
 
 **Recomputed by.** `glm_universal.corpus.cost.cost_report`
 
@@ -87,7 +87,7 @@ nothing.
 | book | units | decodes from nothing | decodes now | reused |
 |---|---|---|---|---|
 | Lean declarations | 9,859 | 17,875 | 0 | 19,718 |
-| corpus sections | 4,695 | 8,690 | 0 | 9,390 |
+| corpus sections | 4,699 | 8,698 | 0 | 9,398 |
 
 Reuse is checked, not assumed: each rebuild re-decodes a sample of the answers it reused and reports any that moved (4 sampled in the declaration book, 4 in the document book, none moved).
 <!-- end generated -->
@@ -1052,5 +1052,5 @@ that pays for it, with the storage, loading, digesting and rebuilding of the
 table counted on the table's side rather than assumed away.
 
 <!-- generated: cost-tier -->
-**Rebuilding both address books from nothing decodes 26,565 vectors; rebuilding them against the stored books decodes 0.**  The planner's report, one pass over 245 evaluation cases, is quoted by 5 generated blocks and is now taken once per change to that code rather than 5 times per check.  585 figures inside sentences, across 32 documents, are emitted rather than typed.
+**Rebuilding both address books from nothing decodes 26,573 vectors; rebuilding them against the stored books decodes 0.**  The planner's report, one pass over 245 evaluation cases, is quoted by 5 generated blocks and is now taken once per change to that code rather than 5 times per check.  585 figures inside sentences, across 32 documents, are emitted rather than typed.
 <!-- end generated -->

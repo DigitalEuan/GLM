@@ -4,7 +4,7 @@
 
 **Question.** Can the held-out folds be dealt from each document's path digest in `knowledge/study.py`, so that adding a document leaves every existing document's fold and train/held side unchanged, while the old callers keep their shape and the stored measurements stay untouched?
 
-**Verdict.** Yes. `knowledge.study.fold_of` assigns a document to `sha256(path) mod 5`; `heldout_split` holds fold 4 out and sorts both lists. `confidence_curve` reads the same fold function, and the stored `corpus-knowledge` and `source-tiers` measurements are neither retaken nor changed. Two small exact controls pin the rule: the fold map reads five paths at folds 0 to 4 as declared, and adding `aaa/new.md` (fold 1) leaves `notes/larch.md` held and every existing side unchanged, where the old index rule would hold `notes/pine.md`.
+**Verdict.** `knowledge.study.fold_of` is `int(sha256_hex(path.encode("utf-8")), 16) % 5`; `heldout_split` sorts the documents by path and puts those with `fold_of(d.path) == HELD` in the held list and the rest in the training list, so the held list is fold 4. `confidence_curve` reads the same fold function, and the stored `corpus-knowledge` and `source-tiers` measurements are not retaken or changed. Two small exact controls pin the rule: the fold map reads five paths at folds 0 to 4 as declared, and adding `aaa/new.md` (fold 1) leaves `notes/larch.md` held and every existing side unchanged, where the old index rule would hold `notes/pine.md`.
 
 **Deciding figure.** 4 of 4 marks F1-F4 met; fold map 5 paths at folds 0, 1, 2, 3 and 4; stable-add base 4 documents with 1 held and 3 training, after adding 1 document still 1 held (`notes/larch.md`) and 4 training; 0 float sites; 4 tests pass in `test_heldout_folds.py`.
 
@@ -52,5 +52,7 @@ All four marks hold: F1-F4 met.
 * This study: `studies/HELDOUT_FOLDS_STUDY.md` and `studies/HELDOUT_FOLDS_STUDY.yaml`.
 
 Focused checks: `pytest src/glm_universal/tests/test_heldout_folds.py src/glm_universal/tests/test_corpus_knowledge.py src/glm_universal/tests/test_source_tiers.py src/glm_universal/tests/test_confidence_curve.py -q`, `study_manifest --check`, `brief --check`, `tools dates`, `git diff --check`.
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Last altered 18 December 2026 (Phase 351).*

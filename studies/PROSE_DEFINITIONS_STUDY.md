@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 16 December 2026 (Phase 303; pre-registered before code).*
 
 *Last altered 17 December 2026 (Phase 324: the canonical prose source moves with the absorbed `squares_in_squares` item into `source_material/done/squares_in_squares`; the stored measurement is re-taken).*
@@ -89,6 +91,8 @@ The file is read as supplied and never written. `definition_harvest.py` adds the
 | **P4** | Holds: 1,214 structured records match their declared counts; 3 of 3 old answers kept; the unknown term refuses `no harvested definition`. |
 | **P5** | Holds: no float site in `reasoning/prose_definitions.py` or `reasoning/prose_definition_tasks.py`. |
 | **P6** | Holds: `NL_COMPOSITION_STUDY.md` still reads 8 of 8 marks with its stored measurement current (now 1,583 records from 18 source groups). |
+
+The answer is **yes** on the declared benchmark: at the close of Phase 303 the harvest held 1,219 records from 13 source groups, and the six declared questions compose those definitions through the composition path. This source gives six prose definitions, plus its own manifest, while the structured harvest stays at 1,214 records.
 
 `test_prose_definitions.py` has 17 tests.
 

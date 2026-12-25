@@ -4,13 +4,15 @@
 
 **Question.** Can the definition harvest read every non-scalar node below the root of the supplied `LEECHLEAN_STUDY.yaml` — each mapping and each sequence, including the empty collections that produce no scalar leaf — as one record with its node kind and child count, while keeping the earlier 1,662 records and the marks already held intact?
 
-**Verdict.** Yes on the declared benchmark. The harvest now holds 1,703 records: the 1,214 structured records unchanged, 45 prose records unchanged, and 444 YAML records (265 study manifests including this study's own, the supplied packing witness, the 61 scalar-path records of Phase 308, the 77 anchors-and-aliases slice records of Phase 316, and 40 new non-scalar node records from `LEECHLEAN_STUDY.yaml`: 14 mappings and 26 sequences, of which 18 are empty sequences). The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302 to 310 and 316 still hold.
+**Verdict.** The harvest now holds 1,703 records: the 1,214 structured records intact, 45 prose records and 444 YAML records (265 studies, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases, and 40 new non-scalar node records from `LEECHLEAN_STUDY.yaml`: 14 mappings and 26 sequences, of which 18 are empty sequences). The eight declared questions answer with their declared fragments and the source address; both unknown terms refuse `no harvested definition`; the four old answers and the marks of Phases 302 to 310 and Phase 316 still hold.
 
 **Deciding figure.** 6 of 6 marks met; 1,703 total records (1,214 structured, 45 prose and 444 YAML), 0 failed live source checks, 40 non-scalar nodes from one supplied YAML document (14 mappings and 26 sequences, 18 empty), 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6), 307 (6 of 6), 308 (6 of 6), 309 (6 of 6), 310 (6 of 6) and 316 (6 of 6) marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.yaml_nodes.yaml_nodes_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 17 December 2026 (Phase 318; pre-registered before code).*
 
@@ -80,7 +82,7 @@ The eight questions are:
 | **N3** | met: 8 of 8 YAML node questions answer with their declared fragments and the source address, including `controls`, `file_refs`, `file_refs.wheel` and `sections[0]`. |
 | **N4** | met: the earlier 1,662 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **N5** | met: no float site in `reasoning/yaml_nodes.py` or `reasoning/yaml_node_tasks.py`. |
-| **N6** | met: the Phase 302 to 310 and Phase 316 studies read their declared marks, each stored measurement current. |
+| **N6** | met: the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6), 307 (6 of 6), 308 (6 of 6), 309 (6 of 6), 310 (6 of 6) and 316 (6 of 6) studies read their declared marks, each stored measurement current. |
 
 `test_yaml_nodes.py` has 25 tests covering the new records, their live check, the node shape, the questions, the refusals, the old answers, exactness and the stored measurement.
 

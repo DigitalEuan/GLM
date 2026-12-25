@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 21 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: derived 19 of 23 rows (82.60 %) and 17 of 17 declared records re-derived; question path
@@ -33,7 +33,7 @@ follow_ups: []
 hand_fields: []
 id: DERIVED_COUNT_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -100,10 +100,10 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'Growing the derived count honestly: Task 1 part 1, counting what the stack already derives'
-verdict: 'Yes. The round ledger rises from derived 10 of 14 to 19 of 23 (82.60 %) and the derive rule
-  reads 17 of 17, re-derived in fresh interpreters with 0 refused: the three declared records the ledger
-  did not list gain their rows, and six new records match the live question path''s own `derive` answers
-  (the molar mass of water, a definite integral, a sine limit, a projectile height, a photon energy and
-  metres in feet). The four non-derived rows stay table (1) and addressed (3), so 100 % of the old 14
-  rows is not possible; reach and confident-wrong are unchanged.'
+verdict: 'The round ledger grows from derived 10 of 14 to 19 of 23 (82.60 %) and the derive rule reads
+  17 of 17, re-derived in a fresh interpreter with 0 refused: the three declared records the ledger did
+  not list gain their rows, and six new records match the live question path''s own `derive` answers (the
+  molar mass of water, a definite integral, a sine limit, a projectile height, a photon energy and metres
+  in feet). The four non-derived rows stay table (1) and addressed (3), so 100 % of the old 14 rows is
+  not possible; reach and confident-wrong are unchanged.'
 wobble_deps: []

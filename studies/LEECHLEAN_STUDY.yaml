@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 21 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'I3 taken (Phase 354, `LEECH_LEAN_PARTS_STUDY.md`): 438 of 438 Lean files round-trip
@@ -40,7 +40,7 @@ follow_ups: []
 hand_fields: []
 id: LEECHLEAN_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -100,9 +100,9 @@ supersedes: []
 title: leechlean — intake study (draft)
 verdict: '**Half taken.** The Lean half is in the tree: six files, imported by `AxiomAuditAll.lean`, read
   by `lean_check` (434 files, 9,818 declarations, OK) and read again by `tests/test_leech_lean.py` (8
-  tests) — **audited here, not built**, because this workspace has no Lean build to run. The Python half''s
-  declared I3 figure is now taken (`LEECH_LEAN_PARTS_STUDY.md`; Phase 354): 438 of 438 Lean files round-trip
-  byte-exact through the ported part lexer, and the supplied codebook''s 39,992 parts stand at 39,992
-  distinct Leech addresses with the permuted control losing the rank agreement. The full Python bridge
-  is left (§1).'
+  tests) — **audited here, not built**, because this workspace has no Lean build to run. The Python half
+  declares I3 and it is now taken (`LEECH_LEAN_PARTS_STUDY.md`; Phase 354): 438 of 438 Lean files round-trip
+  byte-exact by the ported part lexer, and the supplied codebook''s 39,992 parts stand at 39,992 distinct
+  Leech addresses while the permuted control loses the rank agreement. The full Python bridge is left
+  (§1).'
 wobble_deps: []

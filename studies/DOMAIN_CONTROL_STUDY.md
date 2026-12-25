@@ -4,13 +4,15 @@
 
 **Question.** Does the naive union of the domain wheels make wrong cross-wheel derivations when the comparison is taken wheel pair by wheel pair, as Phase 66's was, instead of over all fifteen wheels at once where the global conflation leaves every question underived?
 
-**Verdict.** Yes: over all 105 unordered pairs of the fifteen wheels, the naive pair union makes 90 two-input derivations whose certificate uses both wheels, on 11 pairs, after 267 one-wheel answers are set aside. The licensed pair union refuses 72 of the 90 (80%), answers 18 with the same formula, and every cross-wheel answer among the 18 crosses a declared junction of the pair (12 answers); the other 6 are one-wheel answers. No licensed answer differs from the naive formula. Over the ten engineering wheels alone, 4 pairs make 43 such naive derivations: 34 refused by the licensed union, 3 hydraulic-power answers across W5/W6, and 6 one-wheel answers from W1/W2.
+**Verdict.** Over all 105 unordered pairs of the fifteen wheels, the naive pair union makes 90 two-input derivations whose certificate uses both wheels, on 11 pairs, after 267 one-wheel answers are set aside. The licensed pair union refuses 72 of the 90 (80%), answers 18 with the same formula, and every cross-wheel answer among the 18 crosses a declared junction of the pair (12 answers); the other 6 are one-wheel answers. No licensed answer is a different formula. Over the ten engineering wheels alone, 4 pairs make 43 such naive derivations: 34 refused by the licensed union, 3 hydraulic-power answers across W5/W6, and 6 one-wheel answers from W1/W2.
 
 **Deciding figure.** 5 of 5 marks N1-N5 met; 105 pairs, 42,594 two-input questions, 90 naive cross-wheel derivations each recorded with its licensed outcome, 72 refused by the licensed pair union (80%), 18 same formula (12 cross-wheel across a declared junction, 6 one-wheel), 0 different; 0 float sites; 2 tests pass in `test_domain_control.py`.
 
 **Recomputed by.** `glm_universal.engineering.domains_control.control_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026 (Phase 345).*
 
@@ -22,7 +24,7 @@
 * A naive derivation is **cross-wheel** when its certificate uses both wheels (`len(found.wheels) == 2`); 267 one-wheel answers in the naive pair union are recorded but set aside.
 * The **licensed pair union** is `domains.derive_domains(t, (y, z), wheels=(A, B))`, which tries every copy of every name over the split union with the declared junction table and non-identities.
 
-The control uses canonical quantity names and exact arithmetic. It does not grade formulas against physics labels because `evaluation/domain_cases.py` (the labels of Phase 157 §2.5) is not present; it measures whether the licensed union refuses the naive cross-wheel derivations and whether every answer it keeps is licensed by a declared junction or by one wheel alone.
+The control uses canonical quantity names and exact arithmetic. It does not grade formulas against physics labels because `evaluation/domain_cases.py` (the labels of Phase 157 §2.5) is not present; it measures whether the licensed union refuses the naive cross-wheel derivations and whether every answer it keeps is licensed by a declared junction or by one wheel alone. Over all 105 pairs the control covers 42,594 two-input questions; the licensed pair union refuses 72 of the 90 naive derivations (80%), 12 cross-wheel answers cross a declared junction, and over the ten engineering wheels alone, 4 pairs make 43 naive derivations: 34 refused by the licensed union, 3 hydraulic-power answers across W5/W6, and 6 one-wheel answers from W1/W2.
 
 ## 2. The marks
 

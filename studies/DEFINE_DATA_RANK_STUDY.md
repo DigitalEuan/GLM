@@ -4,13 +4,15 @@
 
 **Question.** Should a stored measurement (JSON or CSV) be a definition source in `define`, or does `define` skip its sentences while keeping the other answers and the stored measurements untouched?
 
-**Verdict.** No: a stored measurement is a report of an earlier answer, not a definition source. `define` skips candidates whose source is `data file` under both rankings, while `source_of` and `SOURCES` keep the `data file` label for the other readings. The three small exact controls hold: a higher-support data-file sentence loses to the written sentence, a data-file-only term now refuses `no sentence defines it`, and an old written answer stays. On a read-only live corpus read, 50 of 60 bold terms answer before and after, 48 answers stay identical, and the two answers that rested on a data file change: `deciding figure` now answers from `studies/INTEGER_WHEEL_STUDY.md#p45.s0` and `refused` from `src/lean/RequestProject/GLM/Admission.lean#p0.s1`. The stored measurements are untouched.
+**Verdict.** No: a stored measurement is a report of an earlier answer, not a definition source. `define` skips candidates whose source is `data file` under both rankings, while `source_of` and `SOURCES` keep the `data file` label for the other readings. The three small exact controls hold: a data-file sentence with higher context support is excluded and the written sentence answers in its place, a term defined only in a stored data file refuses `no sentence defines it`, and an old answer that does not rest on a data file keeps its address and text. On a read-only live corpus read, 50 of 60 bold terms answer before and after, 48 addresses and texts are identical, and the two answers that rested on a data file are changed: `deciding figure` now answers from `studies/INTEGER_WHEEL_STUDY.md#p45.s0` and `refused` from `src/lean/RequestProject/GLM/Admission.lean#p0.s1`. The stored measurements are not retaken or changed.
 
 **Deciding figure.** 5 of 5 marks D1-D5 met; three controls hold (EXCLUDED, DATA_FILE_ONLY, OLD_KEPT); live bold-term read: 50 of 60 answered before and after, 12 terms had data-file candidates, 0 answers from a data file after, 2 top answers changed, 48 unchanged; 0 float sites; 5 tests pass in `test_define_data_rank.py`.
 
 **Recomputed by.** `glm_universal.knowledge.define_data_rank.data_rank_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026 (Phase 353; the rule, the three small exact controls and the marks D1-D5 were declared in `knowledge/define_data_rank_tasks.py` before the code of the round).*
 

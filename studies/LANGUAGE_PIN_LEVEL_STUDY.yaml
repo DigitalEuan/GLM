@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 22 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 298 of 298 tests pass across the 12 focused language test files (baseline 27 failed,
@@ -63,7 +63,7 @@ follow_ups: []
 hand_fields: []
 id: LANGUAGE_PIN_LEVEL_STUDY
 junctions: []
-last_altered: 22 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -126,10 +126,10 @@ superseded_by: ''
 supersedes: []
 title: 'Language test pins and stored reports: level the other language studies to the live harvest'
 verdict: 'The other language pins and stored reports are leveled to the live harvest in one housekeeping
-  round. The live harvest now holds 1,869 records (45 prose, 534 YAML including 355 study manifests, 87
-  derivations and 1,290 non-prose, non-YAML records including the 87 derivations). The 12 language test
-  files pass 298 of 298 tests (baseline 27 failed, 245 passed over the 11 language files), and the 12
-  stored language reports are re-taken by their own writers and fresh: `nl_composition` holds 8 of 8 marks
-  with 0 minimum gaps, the other 11 hold 6 of 6 marks with 0 missed, and every stored count matches the
-  live harvest. No runtime or evaluation code, label, iron catch test or hold changes.'
+  round. The live harvest now holds 1,869 records (45 prose, 534 YAML (355 study manifests), 87 derivations
+  and 1,290 non-prose, non-YAML records (the 87 derivations)). The 12 language test files pass 298 of
+  298 tests (baseline 27 failed, 245 passed over the 11 language files), and the 12 stored language reports
+  are re-taken by their own writers and fresh: `nl_composition` holds 8 of 8 marks with 0 minimum gaps,
+  the other 11 hold 6 of 6 marks with 0 missed, and every stored count is equal to the live count. No
+  runtime or evaluation code, label, iron catch test or hold changes.'
 wobble_deps: []

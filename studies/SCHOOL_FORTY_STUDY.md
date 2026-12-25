@@ -21,7 +21,7 @@ in both passes.  The presentation moves one case (the quadratic), and the
 reading pass found two wrong answers the supplied pass hid — a permutation
 counted from the word `the`, and a sine written `0.6` where the key says `3/5`.
 The seven open operation cases were declared as S11 and S12 before they were
-written, and they now answer through the school forms: collecting like terms,
+written, and they now answer through the school forms: like terms,
 a quadratic's rational roots, a derivative, a definite integral, a sine limit,
 a projectile's height from an exact sine squared, and a photon's energy with a
 declared rounding.  What is left is the fourteen walls, and the quadratic's
@@ -45,6 +45,8 @@ presentation is `school_forty.PRESENTED`; the cases that answer right are the
 written records `RIGHT_KEYS` and `RIGHT_KEYS_READ`.
 **Supplied item:** `source_material/done/40_questions.txt`, digest
 `27c578c3…0e4ff`, byte as supplied
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 **Created 11 December 2026.**
 **Last altered 17 December 2026** (Phase 321: the twelve measured marks S1–S12 are met in the manifest and the study states its criterion and result; the supplied `40_questions` item is completed through the intake ladder and filed in `source_material/done/40_questions.txt`).
 

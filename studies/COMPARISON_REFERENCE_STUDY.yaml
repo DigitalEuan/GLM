@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 22 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: the new comparison-reference set 8/8 answered with the explicit reference clause and
@@ -43,7 +43,7 @@ follow_ups: []
 hand_fields: []
 id: COMPARISON_REFERENCE_STUDY
 junctions: []
-last_altered: 22 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -104,16 +104,16 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'Comparison with an explicit reference: both sides, the quantity and the scale, or a named refusal'
-verdict: 'The answer should be yes. The comparison rules already answer eight declared comparisons and
-  refuse four, and every answer uses exact values and declared scales or declared unit conversions. What
+verdict: 'The answer should be yes. The comparison paths already answer eight declared comparisons and
+  refuse four, and every answer uses exact values and a declared scale or declared unit conversions. What
   they do not state is the reference: the ordering sentence names the scale and unit but not the quantity
   ("mass", "length", "molar energy"), the measure comparison names the units but not the quantity, the
-  measure comparative names the two uses and kelvins but not "temperature", and three of the four declared
-  refusals fall through to a generic planner refusal that does not name the missing side or unit. The
-  round adds an explicit reference clause to the comparison answers and named refusals to the missing-reference
-  cases. The stored report of 22 December 2026 should read 8 of 8 answered comparisons carrying the declared
-  reference clause, 4 of 4 refusals naming the missing side, unit or quantity, 0 confident-wrong, and
-  the stored report carries the day 2026-12-22. The reach probe stays 33 of 34 with 0 wrong and 1 refused
-  (34 of 34 paraphrases kept), the stored scored sets stay as taken on 22 December 2026, and the iron
-  catch test, every label and the holds are untouched.'
+  measure comparative names the two uses and the kelvin magnitudes but not "temperature", and three of
+  the four declared refusals are unnamed (2 generic `UNKNOWN_STEP` refusals, 1 wrong judge-word refusal).
+  The round adds an explicit reference clause to the comparison answers and named refusals to the missing-reference
+  questions. The stored report of 22 December 2026 should read 8 of 8 answered comparisons carrying the
+  declared reference clause, 4 of 4 refusals naming the missing side, unit or quantity, 0 confident-wrong,
+  and the stored report carries the day 2026-12-22. The reach probe stays 33 of 34 with 0 wrong and 1
+  refused (34 of 34 paraphrases kept), the stored scored sets stay as taken on 22 December 2026, and the
+  iron catch test, every label and the holds are untouched.'
 wobble_deps: []

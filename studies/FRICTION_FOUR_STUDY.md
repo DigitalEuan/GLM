@@ -4,11 +4,11 @@
 
 **Question.** Two things were left open by the earlier friction rounds: the self-made valley — the continuation the corpus sends the most prompts into — and a sample that does not shift with the corpus. Is the valley real when it is read as a basin over distinct prompts, and does a sample frozen by address make the reading repeat?
 
-**Verdict.** The basin is real: one first token takes between one prompt in thirteen and one in four, and the census accounts for the whole sample every time. The discount is **not a gain**: it moved a handful of the sixty-four choices and its first token was right at best three times more often than the plain reading's — and on one take one time fewer, so F3 was missed there. Whether the basin is *singular* is a margin of a few prompts, and 64 of them do not settle it. The second reading of §9 is mixed: weighting the *contact* score by the same basin pays — it moved a few first choices, cost no answer and left the first token right at least as often — and the anchor is **not** the steadier reader on this sample, because it changed its reading more often than the fixed quarter margin. It is, though, the reader that keeps the informative switches at almost no cost (§10, H1 met), so its trade is settled and the mark that missed was the one that asked it for fewer changes.
+**Verdict.** The basin is real: one first token takes between one prompt in thirteen and one in four, and the census accounts for the whole sample every time. The discount is **not a gain**: it moved a handful of the 64 choices and its first token was right at best three times more often than the plain reading's — and on one take one time fewer, so F3 was missed there. Whether the basin is *singular* is a margin of a few prompts, and 64 of them do not settle it. The second reading of §9 is mixed: weighting the *contact* score by the same basin pays — it moved a few first choices, cost no answer and left the first token right at least as often — and the anchor is **not** the steadier reader on this sample, because it changed its reading more often than the fixed quarter margin. It is, though, the reader that keeps the informative switches at almost no cost (§10, H1 met), so its trade is settled and the mark that missed was the one that asked it for fewer changes.
 
 **Deciding figure.** F1, F4 and F5 held on every take; F2 alternated; F3 held on all but one take, where it was missed. The take of record is pinned to the digest of the corpus it read, so its figures no longer move under the writer's hand. On the second reading G1, G2 and G4 hold, G3 is missed and H1 holds; its figures live in its own take, pinned the same way.
 
-**Recomputed by.** `glm_universal.knowledge.friction_four.measure` (§3-§5); `glm_universal.knowledge.contact_basin.measure` (§9)
+**Recomputed by.** `glm_universal.knowledge.friction_four.measure`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below.*
 
@@ -16,6 +16,7 @@
 **Last altered 12 December 2026** (Phase 226: §10 declares and takes H1, the mark that asks for the anchor's informative switches; the take is pinned by `knowledge/take_pin.py`, one definition for both friction readings).
 **Last altered 12 December 2026** (Phase 225: §9 takes the reading §8 declared — the weighted contact score and the anchor's steadiness — and §6 and §7 are brought level with it).
 **Last altered 12 December 2026** (Phase 224: the take is pinned to the corpus digest, the figures of record stopped being copied into §4, and §5 names the weakness and the fix).
+**Last altered 25 December 2026** (repository check: the tier-0 verdict matches the body and names one recomputing function).
 
 ## 1. What the earlier rounds left open
 
@@ -185,7 +186,7 @@ prompts, and a difference between the two is the weight and nothing else.
 The reading was taken on 12 December 2026 (Phase 225) by `tools contact-basin`,
 on the same 64 prompts as §4 and pinned the same way as §5: the take is
 `knowledge/_data/contact_basin.json`, and it carries the digest of the corpus
-it read. The figures are in that take and are not copied here (§4's rule).
+it read. The figures are in that take and are not copied here (§4's rule). Taken as a whole, the second reading is mixed: the weighted contact reading pays (G1, G2, G4), while the anchor's steadiness mark G3 is missed; its figures are recomputed by `glm_universal.knowledge.contact_basin.measure`.
 
 | mark | says | measured | verdict |
 |---|---|---|---|

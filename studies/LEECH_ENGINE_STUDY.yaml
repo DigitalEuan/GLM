@@ -4,11 +4,11 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 21 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '6/6 audit marks M1-M6 met; 6/8 study marks H1-H8 met (pre-registered H5 and H6 clauses
-  missed: 5/25 shared joins match and sieve sums are 1,500); 14 Python files, 125,648 bytes, SHA-256 `d9543bd6...93bd`;
+  missed: 5/25 shared joins match and sieve sums are 1,500); 14 Python files, 125,648 bytes, digest `d9543bd6...93bd`;
   39,992 distinct Leech addresses; 39,390 occupied cosets; minimum distance squared 32; 442 exact codec
   round trips; 5 of 25 shared joins matched; 6 perturbations refused.'
 directives:
@@ -36,7 +36,7 @@ follow_ups: []
 hand_fields: []
 id: LEECH_ENGINE_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -101,17 +101,17 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The leechlean engine — the Python package, its stored records, and the float defects
-verdict: 'The exact finite records of the engine''s sibling data hold, and the engine itself is read statically
+verdict: 'The exact stored records of the engine''s sibling data hold, and the engine itself is read statically
   without running or importing it. All six audit marks M1-M6 are met. Six of the eight study marks are
   met; two pre-registered clauses H5 and H6 are missed against the stored records: 5 of 25 shared joinings
   match the library core counts because the other 20 are structural joins, not tick joins; each correction
-  condition''s sieve sums to 1,500, not the 2,800 the pre-registration assumed. The folder holds 14 Python
-  files, 125,648 bytes, all parse, no cache, 0 `/home/z` paths, 0 clock calls and 1 write site; the engine
-  itself is not float-free (52 float literals, 21 float calls, 24 random calls, 1 hash call, 11 numpy
-  files, 2 scipy files). The codebook has 39,992 distinct Leech addresses with exact energies and 1,487,625
-  tokens; the tree class map gives 39,390 occupied cosets and minimum squared distance 32; the codec has
-  442 exact round trips, the library 80,375 unique edges and 55,269 contexts, the stitch 1,746 ticks and
-  4 new parts, and 120 sample ticks match the current `Code.lean`; the file subgraph has 137 nodes and
-  415 edges all exact, the correction internal identities hold, 12 claims and six perturbations are refused,
-  and no held check ran and no Lean verification is claimed.'
+  sieve sums to 1,500, not the 2,800 in the pre-registration. The folder holds 14 Python files, 125,648
+  bytes, all parse, no cache, 0 `/home/z` paths, 0 clock calls and 1 write site; the engine itself is
+  not float-free (52 float literals, 21 float calls, 24 random calls, 1 hash call, 11 numpy files, 2 scipy
+  files). The codebook has 39,992 distinct Leech addresses with exact energies and 1,487,625 tokens; the
+  tree class map gives 39,390 occupied cosets and minimum squared distance 32; the codec has 442 exact
+  round trips, the library 80,375 unique edges and 55,269 contexts, the stitch 1,746 ticks and 4 new parts,
+  and 120 sample ticks match the current `Code.lean`; the file subgraph has 137 nodes and 415 edges all
+  exact, the correction internal identities hold, 12 claims and six perturbations are refused, and no
+  held check ran and no Lean verification is claimed.'
 wobble_deps: []

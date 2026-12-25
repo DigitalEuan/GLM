@@ -4,13 +4,15 @@
 
 **Question.** Can a definition's grade say whether the answer agrees with a gloss held out of the corpus — a score built from the answer's own declared parts, whose bands are ordered by agreement on the held-out glossary, better than the corpus order and stricter than the two-way grade Phase 168 measured?
 
-**Verdict.** No. The four declared parts, one point each, do not predict agreement: the 3–4 band is empty (no answer scored 3 or 4), the middle band agrees 4 of 9 (44.4%) and the low band 7 of 13 (53.8%), so the order the study declared is inverted. The parts still describe the answers — 22 of 22 carry them — and the corpus-order control separates by only 7.1 points, so the inversion is not the corpus's order. The two-way grade Phase 168 measured separates on the same terms (strong 11 of 18, weak 0 of 4).
+**Verdict.** No. The four declared parts, one point each, do not predict agreement: the 3–4 band is empty (no answer scored 3 or 4), the middle band agrees 4 of 9 (44.4%) and the low band 7 of 13 (53.8%), so the order the study declared inverts. The parts still describe the answers — 22 of 22 carry them — and the corpus-order control separates by only 7.1 points, so the inversion is not the corpus's order. The two-way grade Phase 168 measured separates on the same terms (strong 11 of 18, weak 0 of 4).
 
 **Deciding figure.** 2 of 5 marks (G4 and G5 met): scores 0 for 2 terms, 1 for 11, 2 for 9, 3–4 for none; bands low 7 of 13, middle 4 of 9, top empty; control by corpus order 50.0% against 42.9%, a gap of 7.1 points; the two-way grade strong 61.1% against weak 0.0%.
 
 **Recomputed by.** `glm_universal.knowledge.definition_grade.definition_grade_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---
 

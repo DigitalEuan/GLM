@@ -1718,8 +1718,8 @@ twenty questions rather than three samples. `tools oracle`. Write-up:
 **The field surface, and what it was worth.** `runtime/fields.py` answers one
 named field of one named row — `field atomic_weight_u of carbon` — over
 <!--figure:fieldsurface-tables-->15<!--/figure--> declared tables holding
-<!--figure:fieldsurface-rows-->23,619<!--/figure--> rows and
-<!--figure:fieldsurface-pairs-->135,292<!--/figure--> addressable `(row,
+<!--figure:fieldsurface-rows-->23,633<!--/figure--> rows and
+<!--figure:fieldsurface-pairs-->135,362<!--/figure--> addressable `(row,
 field)` pairs: the element and molecule source rows, one table per register's
 carrier attributes, the Lean address book, the package's own top-level
 definitions, and a registry of declared zero-argument functions whose returned

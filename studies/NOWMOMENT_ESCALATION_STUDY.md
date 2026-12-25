@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 20 December 2026 by the intake round of Phase 413 (directives D13 and D22): the pre-registration of the Phase 2 audit of `HISTORY_RECORDED_NOW_V4_STUDY`, written before any module of the round exists.*
 
 ## 0. What this document is
@@ -105,11 +107,11 @@ No Lean file is written this round. The existing `HigherLattices.lean` already c
 
 ### 8.1 The canonical deep hole
 
-`deep_holes.octad_pair_hole()` returns the midpoint of two orthogonal octad vectors of a MOG trio. Both vertices are Leech points (`left_in_leech = True`, `right_in_leech = True`), each has support weight 8 (coordinates `2` on its octad, `0` elsewhere), and the center has 16 ones and 8 zeros. Its raw squared distance is 16 to each vertex and the raw squared separation of the two vertices is 64. The first ten coordinates of the canonical center, left and right are `(1,1,1,1,1,1,1,1,0,1)`, `(2,2,2,0,2,2,2,0,0,0)` and `(0,0,0,2,0,0,0,2,0,2)`; they match the item's displayed opening. The tie is exact in 24D.
+`deep_holes.octad_pair_hole()` returns the midpoint of two orthogonal octad vectors of a MOG trio. Both vertices are Leech points (`left_in_leech = True`, `right_in_leech = True`), each has support weight 8 (coordinates `2` on its octad, `0` elsewhere), and the center has 16 ones and 8 zeros. Its raw squared distance is 16 to each vertex and the raw squared separation of the two vertices is 64. The first ten coordinates of the canonical center, left and right are `(1,1,1,1,1,1,1,1,0,1)`, `(2,2,2,0,2,2,2,0,0,0)` and `(0,0,0,2,0,0,0,2,0,2)`; this matches the item's displayed opening. The tie is exact in 24D.
 
 ### 8.2 The 32D Barnes-Wall refusal
 
-Appending eight zeros to the center gives a 32-coordinate vector of norm² 16. `lattice32.address` returns `None`: `resolution_sieve` reports `coarse_ok = False`, `middle_ok = True`, and the first failure `coarse (x mod 2 is not an outer codeword)`. The known BW point `(4, 0, ..., 0)` passes the same address test. Zero-padded left and right octad vertices are also refused. The item's honest note on the 32D run holds; no 24D-to-32D sub-lattice embedding is supplied or claimed.
+Appending eight zeros to the center gives a 32-coordinate vector of norm² 16. `lattice32.address` returns `None`: `resolution_sieve` reports `coarse_ok = False`, `middle_ok = True`, and the first failure `coarse (x mod 2 is not an outer codeword)`. The known BW point `(4, 0, ..., 0)` passes the same address test. Zero-padded left and right octad vertices are also refused. The item admits that the zero-padded carrier is not a 32D lattice point. The item's honest note on the 32D run holds; no 24D-to-32D sub-lattice embedding is supplied or claimed.
 
 ### 8.3 The 48D code facts
 
@@ -117,18 +119,18 @@ Appending eight zeros to the center gives a 32-coordinate vector of norm² 16. `
 |---|---|---|
 | code in the package | extended quadratic residue code `QR(47)` | Pless symmetry code `C(23)` |
 | field | binary (F₂) | ternary (F₃) |
-| parameters | `[48, 24, 12]` | `[48, 24, 15]` |
+| parameters | `[48,24,12]` | `[48,24,15]` |
 | self-dual / doubly even or weights divisible by 3 | self-dual, doubly even | self-dual, all weights divisible by 3 |
 | Construction A minimum | **2** (contains `2 e_i`) | 3 (odd) |
 | even sublattice minimum | — | **6** |
 | extremal neighbour `N2` minimum | — | **6** |
 | `A_48` and full-weight census | — | 96, and 96 of 96 have an even number of twos |
 
-The item's statement that the 48D ternary lattice uses `QR(47)` with minimum weight 12 conflates the binary `QR(47)` route, whose Construction A stops at minimum 2, with the ternary `C(23)` route, whose minimum weight is 15 and whose extremal neighbour reaches minimum 6. That is mark E3 missed.
+The item's statement that the 48D ternary lattice uses `QR(47)` with minimum weight 12 is misidentified: it conflates the binary `QR(47)` route, whose Construction A stops at minimum 2, with the ternary `C(23)` route, whose minimum weight is 15 and whose extremal neighbour reaches minimum 6. That is mark E3 missed.
 
 ### 8.4 The tie and the missing map
 
-The item supplies no embedding or lift rule from the 24D carrier to 32D or 48D. Zero-padding the center, left and right gives ternary weights 16, 8 and 8 and binary weights 16, 8 and 8. None of the three padded vectors lies in `C(23)`, and none lies in binary `QR(47)`. Both halves of `C(23)` are information sets: no nonzero vector `(a, 0)` or `(0, a)` lies in the code, which the audit checks on the three vectors and `e_0`. Padding both sides with zeros is an isometry: the raw squared distances in 48D remain 16/16, so the tie stays a tie. The item's inference from the code minimum distance to a broken tie does not follow. That is mark E4 missed, and the Phase 2 resolution claim is mark E6 missed.
+The item supplies no embedding or lift rule from the 24D carrier to 32D or 48D. Zero-padding the center, left and right gives ternary weights 16, 8 and 8 and binary weights 16, 8 and 8. None of the three padded vectors lies in either code: none lies in `C(23)` and none in binary `QR(47)`. Both halves of `C(23)` are information sets: no nonzero vector `(a, 0)` or `(0, a)` lies in the code, which the audit checks on the three vectors and `e_0`. Padding both sides with zeros is an isometry: the raw squared distances in 48D remain 16/16, so the tie stays a tie. The item's inference from the code minimum distance to a broken tie does not follow. That is mark E4 missed, and the Phase 2 resolution claim is mark E6 missed.
 
 ### 8.5 What works
 

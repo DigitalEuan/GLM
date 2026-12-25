@@ -4,7 +4,7 @@
 
 **Question.** After the recent rounds, does the Stepwise Planner and its multi-step paths still work on declared questions — easy, medium and complex, with an odd stress question — and can the check state the steps taken, the declared tools used, how a branch recovers, and where it refuses?
 
-**Verdict.** The declared checks should all pass: six Stepwise questions and one Python-dialect loop question answer their declared verdicts and values, each chain takes the declared number of steps, each tool-use case uses exactly its declared tools, the deferral narrative recovers its deferred step, the branch cases build only the branch they take, and four refusal cases refuse by name without a guess. The check is a health check, not a new rule: it should show the multi-step machinery in order, or name the first place it is not.
+**Verdict.** The declared checks should all pass: six Stepwise questions and one Python-dialect loop question answer their declared verdicts and values, each chain takes the declared number of steps, each answerable question uses exactly its declared tools, the narrative recovers its deferred step, a branch not taken is not built, and four refusals refuse by name without a guess. The check is a health check, not a new rule: it should show the multi-step paths in order, or name the first step it is not.
 
 **Deciding figure.** 7 of 7 answerable multi-step questions as declared and 4 of 4 named refusals, 0 wrong; 6 of 6 Stepwise chains pass the chain check and their ladder gate, with 5, 3, 4, 3, 13 and 15 steps in the declared order; 0 unexpected tool steps and 0 skipped-branch steps built.
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 22 December 2026 by the development round of Phase 472 (directives D7 and D13; owner direction D-021, D-022 and D024): the Stepwise Planner health check is pre-registered here before any evaluation module or stored run.*
 

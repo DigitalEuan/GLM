@@ -4,15 +4,17 @@
 
 **Question.** Can the school forms answer an indefinite integral of a polynomial in `x` exactly — with the constant of integration stated and without a float — while keeping the definite integral and the forty supplied school questions unchanged?
 
-**Verdict.** Yes on the declared benchmark. Random questions put to the GLM showed that `what is the integral of x squared?` refused while the definite integral `what is the integral from 0 to 2 of x squared dx?` answered. The new school form `indefinite-integral` reads `the integral of <polynomial> dx` (with optional `indefinite`), takes the exact rational antiderivative already used by the definite-integral form, and answers with the polynomial plus `C`. Eight declared questions answer through the ordinary routed path; two non-polynomial controls refuse by name; four old controls and the forty supplied school questions are unchanged.
+**Verdict.** **6 of 6 marks met.** The random probe found that `what is the integral of x squared?` refused while the definite integral `what is the integral from 0 to 2 of x squared dx?` answered. The new school form `indefinite-integral` reads `the integral of <polynomial> dx` (with optional `indefinite`), takes the exact rational antiderivative already used by the definite-integral form, and appends ` + C` to the antiderivative. Eight declared questions answer through the ordinary routed path; two non-polynomial controls refuse by name; four old controls and the forty supplied school questions keep their answers.
 
-**Deciding figure.** 6 of 6 marks met; 8 of 8 indefinite-integral questions answered exactly, 2 of 2 refusals named, 4 of 4 old answers kept, 40 supplied cases still 25 as supplied and 26 as read with 0 wrong, 22 school forms with no float site on the path, and the language harvest holds 1,583 records after this round's form and manifest join it.
+**Deciding figure.** 6 of 6 marks met; 8 of 8 indefinite-integral questions answered exactly, 2 of 2 refusals named, 4 of 4 old answers kept, forty supplied cases still 25 as supplied and 26 as read with 0 wrong, 22 school forms with no float site on the path, and the language harvest holds 1,583 records after this round's form and manifest join it.
 
 **Recomputed by.** `glm_universal.reasoning.indefinite_integrals.indefinite_integral_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 16 December 2026 (Phase 310; pre-registered before code).*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Last altered 16 December 2026 (Phase 310: the indefinite-integral form and its measurement).*
 

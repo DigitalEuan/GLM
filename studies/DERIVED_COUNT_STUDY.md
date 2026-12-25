@@ -4,7 +4,7 @@
 
 **Question.** Can the round ledger's derived count grow honestly — by listing three derivations the rule already re-derives but the ledger does not count, and declaring six new records for answers the live question path already returns with a `derive` plan — with every value re-derived in a fresh interpreter before it counts?
 
-**Verdict.** Yes. The round ledger rises from derived 10 of 14 to 19 of 23 (82.60 %) and the derive rule reads 17 of 17, re-derived in fresh interpreters with 0 refused: the three declared records the ledger did not list gain their rows, and six new records match the live question path's own `derive` answers (the molar mass of water, a definite integral, a sine limit, a projectile height, a photon energy and metres in feet). The four non-derived rows stay table (1) and addressed (3), so 100 % of the old 14 rows is not possible; reach and confident-wrong are unchanged.
+**Verdict.** The round ledger grows from derived 10 of 14 to 19 of 23 (82.60 %) and the derive rule reads 17 of 17, re-derived in a fresh interpreter with 0 refused: the three declared records the ledger did not list gain their rows, and six new records match the live question path's own `derive` answers (the molar mass of water, a definite integral, a sine limit, a projectile height, a photon energy and metres in feet). The four non-derived rows stay table (1) and addressed (3), so 100 % of the old 14 rows is not possible; reach and confident-wrong are unchanged.
 
 **Deciding figure.** derived 19 of 23 rows (82.60 %) and 17 of 17 declared records re-derived; question path 33 of 34 correct, 0 wrong, 1 refused, 34 of 34 paraphrases stable; grammar alone 2 of 34 with 1 wrong; plan split derive 14 / table 9.
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 21 December 2026 by the development round of Phase 438 (directives D7 and D13; owner direction D-022): the pre-registration of Task 1 part 1, written before any record or ledger row is added.*
 

@@ -4,7 +4,7 @@
 
 **Question.** Does the supplied `exact_arithmetic_study/exact_arithmetic_study/` folder — the exact-arithmetic visibility study itself, with its runner, controls, four summaries, 60 run CSVs, stored control records, figures and reports — give the GLM exact reusable evidence, and do its finite exact records hold when re-derived from the stored inputs without running the supplied scripts?
 
-**Verdict.** The exact branch, the stored exact fields and the finite exact controls hold, and the float, empirical, figure, log and document-overclaim records are refused. Folder `exact_arithmetic_study/` is read in full (117 files: 61 CSV, 20 JSON, 9 Python, 9 text, 8 PNG, 5 Markdown, 3 JS plus two `.DS_Store` files of 6,148 bytes each; 33,533,333 bytes; SHA-256 `5880ab84...2354`). All 15 cases in all four summaries reproduce their exact branch fields (60/60 case records), all 67,500 run-CSV `exact_denom_bits` values match the re-derived exact trajectory frozen after the cap, and the exact controls hold. Five finite document and label defects are recorded: the reports say 12 cases where the code and summaries have 15; three input notes simplify finite decimals to `1/7` or `1/3` or give the wrong threshold delta; the denominator-cap keys are off by one exponent; the exact multiplier display rounds away tiny deltas; and the giant control-CSV bits beyond step 19 are stored-only. All eight marks F1-F8 are met.
+**Verdict.** The exact branch, the stored exact fields and the finite exact controls hold, and the float, empirical, figure, log and document defect claims are refused. Folder `exact_arithmetic_study/` is read in full (117 files: 61 CSV, 20 JSON, 9 Python, 9 text, 8 PNG, 5 Markdown, 3 JS plus two `.DS_Store` files of 6,148 bytes each; 33,533,333 bytes; SHA-256 `5880ab84...2354`). All 15 cases in all four summaries reproduce their exact branch fields (60/60 case records), all 67,500 run-CSV `exact_denom_bits` values match the re-derived exact trajectory frozen after the cap, and the exact controls hold. Five finite document defects are recorded: the reports say 12 cases where the code and summaries have 15; three input notes state finite decimals as `1/7` or `1/3` or give the wrong threshold delta; the denominator-cap keys are off by one exponent; the exact multiplier display round away tiny deltas; and the giant control-CSV bits beyond step 19 are stored-only. All eight marks F1-F8 are met.
 
 **Deciding figure.** 8 of 8 marks F1-F8 met; 117 files, 33,533,333 bytes, SHA-256 `5880ab84...2354`; 60/60 exact summary records match; 67,500/67,500 run-CSV rows match exact denominator bits; 80/80 round-trip booleans match; five cap deaths (`15,17,19,21,23`) match actual caps `2^16..2^24`; `tool exact visibility` and `tools exact-visibility` answer with marks F1-F8 first.
 
@@ -15,6 +15,8 @@
 ---
 
 *Created 21 December 2026 by the intake round of Phase 426 (directives D23 and D7): the pre-registration of the D23 folder read of `exact_arithmetic_study/exact_arithmetic_study/`, written before any module of the round exists. It follows `EXACT_ARITHMETIC_STUDY.md` (the parent item study whose folder register leaves this folder named). The module and tests are written after this pre-registration; §8 is written after the measurement.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ## 0. What this document is
 

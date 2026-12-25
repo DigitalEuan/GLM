@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 21 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 199 files (4,242,711 bytes); 140 exact certificates; d=4 record `P_d4_m11_b1.2_tp0.95_z1.15`
@@ -33,7 +33,7 @@ follow_ups: []
 hand_fields: []
 id: DIMENSIONS_CONSOLIDATED_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -85,14 +85,14 @@ title: The consolidated edition — 140 exact certificates, their ledgers, and t
 verdict: 'The exact certificate content holds. All 140 stored rational certificates pass their exact conditions
   and the achieved-density tripwire: 5 sortie-2, 24 sortie-3 and 111 sortie-4 certificates. The sortie-4
   ledger has 183 rows (111 certified, 72 failed) and its 111 certified rows match the 111 certificate
-  files exactly. The sortie-3 ledger has 76 rows (26 ok, 50 failed) and reproduces the `R_d3_m11_b1.0`
-  tag collision: the file holds `0.301443`, while the best ledger body is `0.271386`. The 17-row frontier
+  files exactly. The sortie-3 ledger has 76 rows (26 ok, 50 failed) and the `R_d3_m11_b1.0` tag collision
+  is reproduced: the file holds `0.301443`, while the best ledger body is `0.271386`. The 17-row frontier
   table, six-row comparison table, six gate verdicts, the `28.515043` d=23 smoke bound and the report
   anchors hold. The TeX package has 13 files, 133 labels and 303 references, with 0 undefined references
-  and 0 missing figures. The package carries defects: `Designed-Dimensions_Study.pdf` and a `__pycache__`
+  and 0 missing figures. The package has defects: `Designed-Dimensions_Study.pdf` and a `__pycache__`
   `.pyc` are listed but absent; the README''s "No RNG, no hashing, anywhere" statement is contradicted
   by 15 random sites; 9 hardcoded `/home/z` paths occur in 8 files; and 4 figures are not included in
-  the TeX. The 111 sortie-4 pins use a swept contact `T_p_cert` (70 equal `floor5(8*pi*beta)`, 41 equal
-  `T_p`), not the fixed floor5 contact of the earlier formats; every `U` is certified at `T_p_cert`. All
-  eight marks H1-H8 and audit marks M1-M6 are met 6/6.'
+  the TeX. The 111 sortie-4 pinned certificates do not all use the fixed floor5 contact of the earlier
+  sortie format: 70 have `T_p_cert = floor5(8*pi*beta)` and 41 have `T_p_cert = T_p`; every `U` is certified
+  at `T_p_cert`. All eight marks H1-H8 and audit marks M1-M6 are met 6/6.'
 wobble_deps: []

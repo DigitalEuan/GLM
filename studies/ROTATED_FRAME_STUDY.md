@@ -4,13 +4,15 @@
 
 **Question.** 555 of the 1,000 supplied square-table rows carry at least one square at a rational angle in radians. A rational angle's cosine is transcendental, so `square_table.py` refuses those rows by name. Can the machine give the 555 rotated rows an exact, float-free frame — rational bounds for a square's cosine, sine and half-extent, plus exact quadratic checks — so it can verify each row and learn from the reference set without binary64 floats?
 
-**Verdict.** Yes. Every one of the 555 rotated rows and all 295,465 squares in them has an exact frame: the stored decimal centre and angle as `Fraction`, cosine and sine enclosed in rational intervals at 64 bits, a half-extent interval, and exact quadratic checks (`c^2 + s^2` contains 1 and `u · v` contains 0) on every frame; 176,654 cells are rotated. All 100,834,333 pairs are decided apart: 0 overlaps and 0 ambiguous pairs, with the certified clearance lower bound 1.03380674903494631×10⁻¹³. Every row's bounding width fits its stored side within clearance (the upper bracket exceeds the stored side by at most 1.224181×10⁻¹⁹); 346 rows need a translation to sit inside `[0, L]^2`, while 209 already sit inside within the item's 10⁻⁹ clearance. No float literal, float call or inexact library is on the path. The tool `tool rotated frame` gives the census, `tool rotated frame row 5` gives one row, and the phrase routes reach both.
+**Verdict.** Every one of the 555 rotated rows and all 295,465 squares in them has an exact frame: the stored decimal centre and angle as `Fraction`, a frame that encloses the cosine and sine in rational intervals at 64 bits, a half-extent interval, and exact quadratic checks (`c^2 + s^2` contains 1 and `u · v` contains 0) on every frame; 176,654 cells are rotated. All 100,834,333 pairs are decided apart: 0 overlaps and 0 ambiguous pairs, with the certified clearance lower bound 1.03380674903494631×10⁻¹³. Every row's bounding width fits its stored side within clearance (the upper bracket exceeds the stored side by at most 1.224181×10⁻¹⁹); 346 rows need a translation to sit inside `[0, L]^2`, while 209 rows sit inside within the item's 10⁻⁹ clearance. No float literal, float call or inexact library is on the path. The tool `tool rotated frame` gives the census, `tool rotated frame row 5` gives one row, and the phrase routes reach both.
 
 **Deciding figure.** 555 rotated rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided (0 overlaps, 0 ambiguous), 251,805 SAT pairs after 90,918,851 x-sweep skips, 9,915,482 inspected candidates (3,147,242 x-pruned and 6,516,435 y-pruned), 0 quadratic failures, worst certified clearance 1.03380674903494631×10⁻¹³, 346 translated rows, 5 of 5 module marks plus F6, 9 tests, and 175.5 seconds for the full census on 4 workers.
 
 **Recomputed by.** `glm_universal.reasoning.rotated_frame.frame_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 **Code:** [`rotated_frame.py`](../src/glm_universal/reasoning/rotated_frame.py)
 **Supplied item:** `source_material/done/squares_in_squares` (byte as supplied)
@@ -91,7 +93,7 @@ The 346 stored-box outside rows are not failures of the packing: their width fit
 |---|---|---|
 | **F1** | 555 rows, 295,465 cells, 176,654 rotated cells, no row dropped | **Holds**: 555 rows, 295,465 cells, 176,654 rotated cells, 0 dropped |
 | **F2** | every frame passes both quadratic checks | **Holds**: 295,465 frames checked, 0 failures |
-| **F3** | every pair decided apart, 0 overlaps, 0 ambiguous | **Holds**: 100,834,333 pairs, 0 overlaps, 0 ambiguous; 90,918,851 skipped by the x-sweep; 9,915,482 inspected (3,147,242 x-pruned, 6,516,435 y-pruned, 251,805 SAT-checked); worst certified clearance lower bound `0.000000000000103380674903494631` |
+| **F3** | every pair decided apart, 0 overlaps, 0 ambiguous | **Holds**: 100,834,333 pairs, 0 overlaps, 0 ambiguous; 90,918,851 skipped by the x-sweep; 9,915,482 inspected (3,147,242 x-pruned, 6,516,435 y-pruned, 251,805 SAT-checked); worst certified clearance lower bound `1.03380674903494631×10⁻¹³` (`0.000000000000103380674903494631`) |
 | **F4** | width fits stored side, translated rows named | **Holds**: all 555 widths fit; width gap from `-0.0000000000000000001224181` (upper bracket rounding) to `0`; 0 width exceeds; 209 rows sit inside `[0, L]^2`, 346 need translation (including row 994 centered at the origin) |
 | **F5** | no float site | **Holds**: `module_float_sites` returns `{}` |
 | **F6** | tool and phrase routes reach the frame | **Holds**: `tool rotated frame row 5` answers; both phrase routes map to it; `test_rotated_frame.py` passes 9 tests |

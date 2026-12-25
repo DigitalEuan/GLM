@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 12 December 2026 by `python3 -m glm_universal.intake scaffold rgb_study` (directive D22), and written the same day from the item's two documents and its scripts. The marks of §3 are fixed before any code of the GLM's round exists.*
 
 *Last altered 17 December 2026 (Phase 329: §22 -- U4 met after the targeted `queryesc` refresh; `report-query-escalation` passes 1/1, so the pinned set holds on all 245 cases).*
@@ -210,6 +212,8 @@ minute.
 
 **Three of the four marks, and the fourth not taken rather than claimed.**
 
+The space replays the 4,096 words digest-equal and certifies the 16-nearest list on the 64 queries; the study is not yet finished, and the item's own numbers still refuse the compression and semantic-distance claims. Its distance beats a structureless control of the same size: 3,372 of 4,096 codewords (82.3%) have every RGB-nearest neighbour at Hamming 8 against 281 of 4,096 (6.9%).
+
 **What the figures say.** The space's distance is not the code's metric — it is
 built from byte differences and the code from bit differences — yet on the
 machine's own words it lands on the code's least weight eight times in ten,
@@ -281,7 +285,7 @@ The three states are defined there once, and `rgb_space` and
 `word_address` both read them (D21).
 
 **On the book it cuts.** `address of seven` now reads *"The nearest list is
-certified tie-complete: 464 of 9654 addresses were measured and no unmeasured
+certified tie-complete: 464 of 9,654 addresses were measured and no unmeasured
 one can be as near as the last word (bound 6648)."* — 4.8% of the book. On a
 sample of 97 words (every 200th of 19,373) the certified list equals the full
 scan's on every word, 0 disagreements; 56 came out `certified_complete` (an

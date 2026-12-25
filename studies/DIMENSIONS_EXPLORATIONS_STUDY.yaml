@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 20 December 2026 (study_manifest --sync).
+# Last altered 25 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'All eight marks H1–H8 met: 4096 masks, distances `{7: 4095, 8: 1}`, every syndrome hit,
@@ -36,7 +36,7 @@ follow_ups: []
 hand_fields: []
 id: DIMENSIONS_EXPLORATIONS_STUDY
 junctions: []
-last_altered: 20 December 2026
+last_altered: 25 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -104,13 +104,13 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The explorations folder — the 4096 one-bit extensions of the Golay code G23
-verdict: Yes, as an exact check. The generator `g << i` with `g = 2787` rebuilds G23 with its standard
+verdict: As an exact check. From the generator `g << i` with `g = 2787`, G23 is rebuilt with its standard
   parameters. All 4096 one-bit extensions have minimum distance at least 7 (4095 have distance 7 and only
   the all-ones mask 4095, the extended Golay code G24, has distance 8), and every one of the 4096 syndromes
   holds a word of weight at most 4, so every extension has covering radius at most 4 and the max list
   is 6. An independent exact enumeration over all 4096 masks reproduces the stored 8-row table row for
-  row and byte for byte. The silent weight-4 count equals 35 times the number of weight-7 codewords of
-  the extension code for every mask, and the direct definition agrees on the control masks. The four stored
+  row and byte for byte. The silent weight-4 count is 35 times the number of weight-7 codewords of the
+  extension code for every mask, and the direct definition agrees on the control masks. The four stored
   annealing codes reproduce their stored distance, max list, cost and histogram exactly. The simulated-annealing
   search itself, the two empty `d >= 7` runs and the missing `STUDY-REPORT.md` are not taken.
 wobble_deps: []

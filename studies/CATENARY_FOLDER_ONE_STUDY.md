@@ -6,11 +6,13 @@
 
 **Verdict.** The exact finite claims hold and the fitted claims are refused. Folder `01/` is read in full (39 files); the ladder enumerators reproduce, including the true ternary Golay `{0: 1, 6: 264, 9: 440, 12: 24}` and the truncated `[14,7,2]`; full binary AND closure is counted (Golay `1807/262144`) and the ternary `0.004` / `0.054` figures are wrong-field samples; the Gray map is a bijection and Lee isometry, there are 117 block-sum projections, all 4,096 codewords have zero syndrome, `H G^T = 0`, and the octad intersections lie in `{0, 2, 4, 8}`; the ghost census agrees with the identity counts `262,144 / 128 / 262,016`; `n_c = 13` is the midpoint of the `d/n` drop (6 from `beta_and`), the stored Z4 `0.4x` closure and dispersion `R^2 = 0.0001` are FAIL samples, and the Leech verdict says isotropic while its own flag is false on 28,936 of 196,560 points. All eight marks F1–F8 are met.
 
-**Deciding figure.** 8 of 8 marks F1–F8 met; folder `01/` has 39 files, 1,221,823 bytes and SHA-256 `7a29440f...c97a5`; ternary Golay `{0: 1, 6: 264, 9: 440, 12: 24}`; Golay AND closure `115648/16777216 = 1807/262144`; wrong-field ternary XOR `3769/531441` and AND `401/6561` against GF(3) additive closure `1`; 117 block-sum projections; zero-syndrome energy `4096/4096`; identity census `262144/128/262016` and tree `2048/260096`; `tool catenary folder one` and `tools catenary-folder-one` answer with marks F1–F8 first.
+**Deciding figure.** 8 of 8 marks F1–F8 met; folder `01/` has 39 files, 1,221,823 bytes and SHA-256 `7a29440f...c97a5`; ternary Golay `{0: 1, 6: 264, 9: 440, 12: 24}`; Golay AND closure `115648/16777216 = 1807/262144`; wrong-field ternary XOR `3769/531441` and AND `401/6561` against GF(3) additive closure `1`; 117 block-sum projections; zero-syndrome energy `4096/4096`; identity census `262,144 / 128 / 262,016` and tree `2,048 / 260,096`; `tool catenary folder one` and `tools catenary-folder-one` answer with marks F1–F8 first.
 
 **Recomputed by.** `glm_universal.substrate.catenary_folder_one.audit`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---
 

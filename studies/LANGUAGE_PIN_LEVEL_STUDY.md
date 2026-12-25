@@ -4,7 +4,7 @@
 
 **Question.** Can the other language test files that still pin 1,704 — `test_language_sources.py`, the prose tests, the YAML grammar, alias, node and tag tests, and the two later language reports (`test_school_phrases.py` and `test_indefinite_integrals.py`) — and the stored language reports they guard be leveled to the live harvest as one housekeeping round, with no runtime change, no label edit, the iron catch test unchanged and the holds kept?
 
-**Verdict.** The other language pins and stored reports are leveled to the live harvest in one housekeeping round. The live harvest now holds 1,869 records (45 prose, 534 YAML including 355 study manifests, 87 derivations and 1,290 non-prose, non-YAML records including the 87 derivations). The 12 language test files pass 298 of 298 tests (baseline 27 failed, 245 passed over the 11 language files), and the 12 stored language reports are re-taken by their own writers and fresh: `nl_composition` holds 8 of 8 marks with 0 minimum gaps, the other 11 hold 6 of 6 marks with 0 missed, and every stored count matches the live harvest. No runtime or evaluation code, label, iron catch test or hold changes.
+**Verdict.** The other language pins and stored reports are leveled to the live harvest in one housekeeping round. The live harvest now holds 1,869 records (45 prose, 534 YAML (355 study manifests), 87 derivations and 1,290 non-prose, non-YAML records (the 87 derivations)). The 12 language test files pass 298 of 298 tests (baseline 27 failed, 245 passed over the 11 language files), and the 12 stored language reports are re-taken by their own writers and fresh: `nl_composition` holds 8 of 8 marks with 0 minimum gaps, the other 11 hold 6 of 6 marks with 0 missed, and every stored count is equal to the live count. No runtime or evaluation code, label, iron catch test or hold changes.
 
 **Deciding figure.** 298 of 298 tests pass across the 12 focused language test files (baseline 27 failed, 245 passed over the 11 language files); 12 of 12 stored reports fresh, 8 of 8 and 6 of 6 marks with 0 missed; 1,869 harvested records with 0 failed source checks and 87 derivations re-derived; 0 files changed under `runtime/` or `evaluation/`.
 
@@ -17,6 +17,8 @@
 *Created 22 December 2026 by the development round of Phase 478 (directives D7 and D13; owner direction D-021, D-022 and D-024): the remaining language test pins and stored reports are pre-registered here before any task, test or stored-report edit.*
 
 *Pre-registered 22 December 2026 (Phase 478); measured 22 December 2026.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Measured 22 December 2026 (Phase 478): pre-registration commit `a03845ad`; the declared counts and test pins are leveled to the live harvest, the 12 stored reports are re-taken, and marks U1-U8 are met 8 of 8.*
 

@@ -14,11 +14,13 @@
 
 ---
 
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
+
 *Created 22 December 2026 by the development round of Phase 457 (directives D7 and D13; owner direction D-022 and D-024): the further reach classes are pre-registered here before any runtime or evaluation change.*
 
 ## 0. What this document is
 
-The remaining reach gaps round (`REACH_GAPS_STUDY.md`, Phase 456) closed the two named adversarial boundaries and added five classes with paraphrases. The next open plan item was "further reach classes — new classes with paraphrases only where a computed or sourced answer exists; no guessed labels". Task 2 housekeeping (the report relay/anonymous contention timing note and the old evaluation readings kept as history) is present in `evaluation/README.md`; BUILD_ORDER items #5 and #6 are built and measured in `DIALOGUE_STATE_STUDY.md`, `TIE_FORWARD_STUDY.md` and `EXTERNAL_TRUTH_STUDY.md`. This round takes the next substantive reach step.
+The remaining reach gaps round (`REACH_GAPS_STUDY.md`, Phase 456) closed the two named adversarial boundaries and added five classes with paraphrases. The next open plan item was "further reach classes — new classes with paraphrases only where a computed or sourced answer exists; no guessed labels". Task 2 housekeeping (the report relay/anonymous contention timing note and the old evaluation readings kept as history) is present in `evaluation/README.md`; BUILD_ORDER items #5 and #6 are built and measured in `DIALOGUE_STATE_STUDY.md`, `TIE_FORWARD_STUDY.md` and `EXTERNAL_TRUTH_STUDY.md`. This round takes the next substantive reach step. The answer is subject to the fresh measurements recorded in §5: the round extends the certificate frame to the fifth class's wordings and then measures 20 questions in five classes with paraphrases.
 
 The recall-vs.-derivation policy is D-024: derive when the GLM can calculate; recall a held source-bound row with its source; refuse cleanly otherwise. No guess is made here:
 

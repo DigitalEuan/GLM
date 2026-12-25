@@ -4,11 +4,11 @@
 
 **Question.** The supplied file `glm_vision_experiments_v14.py` says the GLM could use its method to look at its own substrate and consider things: "like visualizing a geometry but everything means something". What does that give the machine, and can it be made to do it?
 
-**Verdict.** It gives two gains. The self-inspection half gives one answer about one row of the GLM's own registers: what the carrier is (24 coordinates, a kind index, and whether it is a decodable meaning), its exact squared length, the three nearest rows, and the operations that reach it. That is `tool inspect`, and it holds on all 149 lexicon rows. The grid half is now measured at scale on the 50 supplied `ARC_AGI/ARC_50` tasks through `reasoning/vision_grid.py` and `tool vision grid`: 600 candidates are proposed, the eight-dimension filter keeps 52 and cuts 548 (exact share 137/150) with 0 false cuts, one rule verifies on training and solves its test (`1e0a9b12`), 0 are wrong, and 49 tasks are refused.
+**Verdict.** It gives two gains. The self-inspection half gives one answer about one row of the GLM's own registers: what the carrier is (24 coordinates, a kind index, and whether it is a decodable meaning), its exact squared length, the three nearest rows, and the operations that reach it. That is `tool inspect`, and it holds on all 149 lexicon rows. The grid half is now measured at scale on the 50 supplied `ARC_AGI/ARC_50` tasks through `reasoning/vision_grid.py` and `tool vision grid`: 600 candidates are proposed, the eight-dimension filter keeps 52 and cuts 548 (exact share 137/150) with 0 false cuts, one rule verifies on training and its test is solved (`1e0a9b12`), 0 are wrong, and 49 tasks are refused.
 
-**Deciding figure.** 149 of 149 rows well formed, 149 of 149 with the geometry exact, 149 of 149 with the nearest three right, 2 refusals by name, 4 of the 4 meaning kinds well formed, 50 of 50 ARC_50 tasks read (167 training pairs, 53 test pairs), 600 proposals with 548 cut (137/150), 1 verified task solved 1 of 1 test, 0 wrong, 49 refused, 0 false cuts, and 11 of 11 marks met (five P marks and six V marks).
+**Deciding figure.** 149 of 149 rows well formed, 149 of 149 with the geometry exact, 149 of 149 with the nearest three right, 2 refusals by name, 4 of the 4 meaning kinds well formed, 50 of 50 ARC_50 tasks read (167 training pairs, 53 test pairs), 600 proposals with 548 cut (137/150), 1 verified task solved 1 of 1 test, 0 wrong, 49 refused, 0 false cuts, and 5 of 5 P marks and 6 of 6 V marks met.
 
-**Recomputed by.** `glm_universal.reasoning.substrate_inspection.inspection_report` and `glm_universal.reasoning.vision_grid.vision_grid_report`
+**Recomputed by.** `glm_universal.reasoning.substrate_inspection.inspection_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
@@ -16,6 +16,7 @@
 **Supplied item:** `source_material/done/glm_vision_experiments_v14.py` (969 lines, byte as supplied)
 **Created 10 December 2026.**
 **Last altered 17 December 2026** (Phase 314 closed the intake: §9 records that no Lean file is owed, and the item is absorbed into `reasoning/substrate_inspection`, `reasoning/vision_faculties`, `reasoning/vision_grid` and `runtime/toolbox`; the §8 grid marks and P1–P5 stay met).
+**Last altered 25 December 2026** (repository check: the tier-0 verdict and figure match the body, and the recomputed name is one resolvable function).
 
 ---
 

@@ -4,13 +4,15 @@
 
 **Question.** Does folder `explorations/` of the supplied `dimensions_aristotle` item hold a checkable exact claim about the 4096 one-bit extensions of the [23,12,7] Golay code G23: every extension code has minimum distance at least 7 and covering radius at most 4, the silent weight-4 error count and the coset-list profile of each of the 4096 codes match the stored `extension_family_output.txt`, and the four codes stored by the simulated-annealing search match the stored runs file?
 
-**Verdict.** Yes, as an exact check. The generator `g << i` with `g = 2787` rebuilds G23 with its standard parameters. All 4096 one-bit extensions have minimum distance at least 7 (4095 have distance 7 and only the all-ones mask 4095, the extended Golay code G24, has distance 8), and every one of the 4096 syndromes holds a word of weight at most 4, so every extension has covering radius at most 4 and the max list is 6. An independent exact enumeration over all 4096 masks reproduces the stored 8-row table row for row and byte for byte. The silent weight-4 count equals 35 times the number of weight-7 codewords of the extension code for every mask, and the direct definition agrees on the control masks. The four stored annealing codes reproduce their stored distance, max list, cost and histogram exactly. The simulated-annealing search itself, the two empty `d >= 7` runs and the missing `STUDY-REPORT.md` are not taken.
+**Verdict.** As an exact check. From the generator `g << i` with `g = 2787`, G23 is rebuilt with its standard parameters. All 4096 one-bit extensions have minimum distance at least 7 (4095 have distance 7 and only the all-ones mask 4095, the extended Golay code G24, has distance 8), and every one of the 4096 syndromes holds a word of weight at most 4, so every extension has covering radius at most 4 and the max list is 6. An independent exact enumeration over all 4096 masks reproduces the stored 8-row table row for row and byte for byte. The silent weight-4 count is 35 times the number of weight-7 codewords of the extension code for every mask, and the direct definition agrees on the control masks. The four stored annealing codes reproduce their stored distance, max list, cost and histogram exactly. The simulated-annealing search itself, the two empty `d >= 7` runs and the missing `STUDY-REPORT.md` are not taken.
 
 **Deciding figure.** All eight marks H1–H8 met: 4096 masks, distances `{7: 4095, 8: 1}`, every syndrome hit, max list 6; the 8 stored table rows reproduce byte for byte with silent values `0, 2695, 3920, 4375, 4480, 4935, 6160, 8855` equal to `35 *` the weight-7 counts `0, 77, 112, 125, 128, 141, 176, 253`; the four stored search codes re-cost exactly (`maxlist 6`, `dmin 5`, `ss` 180393, 181767, 179697, 177813); the audit marks M1–M6 are met 6/6.
 
 **Recomputed by.** `glm_universal.reasoning.coset_extensions.audit`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---
 
