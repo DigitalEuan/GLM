@@ -138,7 +138,7 @@
  "language": {
   "counts": {
    "prose": 45,
-   "yaml": 541
+   "yaml": 542
   },
   "fresh_records": 11,
   "minima": {
@@ -147,7 +147,7 @@
   },
   "study_minimum": 258,
   "verification": {
-   "checked": 1876,
+   "checked": 1877,
    "counts": {
     "chemistry": 118,
     "derivation": 87,
@@ -162,18 +162,18 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 541
+    "yaml": 542
    },
    "derivations_rechecked": 87,
    "failed": [],
-   "fresh_total": 1876,
+   "fresh_total": 1877,
    "ok": true,
-   "records_total": 1876
+   "records_total": 1877
   },
   "yaml": {
-   "studies": 362,
+   "studies": 363,
    "witness": 1,
-   "yaml": 541
+   "yaml": 542
   }
  },
  "marks": {
