@@ -17,6 +17,13 @@ re-taken at 1,583 records and 324 YAML).*
 
 from __future__ import annotations
 
+# Last altered 25 December 2026 (repository check: declares the module's
+# command in RETAKE so the cache census no longer reports it without one).
+#: The command that re-takes this cache.  It is a module CLI rather than a
+#: ``tools`` sub-command; the cache census reads this name.
+RETAKE = ("PYTHONPATH=src python3 -m glm_universal.reasoning."
+          "school_phrases")
+
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple

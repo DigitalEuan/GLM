@@ -57,7 +57,7 @@
  "U6": {
   "bound": 900,
   "jobs": 4,
-  "seconds": 1221
+  "seconds": 923
  },
  "cases": 245,
  "lean": {
@@ -200,6 +200,6 @@
   "runtime/_data/respell_table.json",
   "wheels/_data/provisional.json"
  ],
- "source_digest": "eecaf0c3bb60f79ca80ef9e0a23546292be76a96d52b80bba031974f82f3532d",
+ "source_digest": "d4464de940996e64628d576b1b11d0cae766c90753a2469bcaa9f38864a14acd",
  "taken": 7
 }
