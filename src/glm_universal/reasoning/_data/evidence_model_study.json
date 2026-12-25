@@ -72,7 +72,7 @@
     "boundary": "corpus:strong",
     "budget": {
      "documents": 529,
-     "mentions": 1255
+     "mentions": 1256
     },
     "candidates": [],
     "evidence": [
@@ -92,7 +92,7 @@
      "pattern=copula:is",
      "strength=2",
      "source=archive or supplied",
-     "support=5"
+     "support=4"
     ]
    },
    {
@@ -340,6 +340,7 @@
   "knowledge/_data/confidence_curve.json",
   "knowledge/_data/contact_basin.json",
   "knowledge/_data/corpus_definitions.json",
+  "knowledge/_data/corpus_knowledge.json",
   "knowledge/_data/definition_grade.json",
   "knowledge/_data/friction.json",
   "knowledge/_data/friction_four.json",
@@ -8379,21 +8380,21 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "context=24,12,extended,binary,weight,lattice,leech,lean,bit,substrate,one,codewords",
+    "context=24,12,extended,binary,weight,lattice,leech,lean,bit,one,substrate,exact",
     "documents=529",
     "head=source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1",
-    "mentions=1255",
+    "mentions=1256",
     "pattern=copula:is",
     "ranking=source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1 | source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1 | MASTER_PLAN.md#p1505.s3",
     "reading=define",
     "strength=2",
-    "support=5",
+    "support=4",
     "term=golay code"
    ]
   },
   {
    "ambiguity": [],
-   "answer": "a digest addresses … integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (25/37, AGENTS.md#p26.s10); never (18/27, AGENTS.md#p26.s10); meaning (21/21, AGENTS.md#p26.s10); d3 (13/31, AGENTS.md#p26.s10); the (7/19, src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0)",
+   "answer": "a digest addresses … integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (25/37, AGENTS.md#p26.s10); never (18/27, AGENTS.md#p26.s10); meaning (22/22, AGENTS.md#p26.s10); d3 (14/32, AGENTS.md#p26.s10); the (8/20, src/glm_universal/knowledge/_data/confidence_curve.json#p8.s0)",
    "boundary": "certified",
    "budget": {
     "steps": 1
@@ -8416,7 +8417,7 @@
    "theorems_declared": [],
    "witness": [
     "continuation=integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way",
-    "counts=25/37,18/27,21/21,13/31,7/19,6/27,37/104,13/38,13/14,19/89,8/19,8/8,8/8,145/303,512/26908,221/8422",
+    "counts=25/37,18/27,22/22,14/32,8/20,7/28,39/106,15/40,15/16,21/91,10/21,10/10,10/10,148/306,514/26916,223/8425",
     "prefix=a digest addresses",
     "reading=continue",
     "stop=end",
@@ -8450,7 +8451,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "'seven' sits at the Leech point (72, 44, 54, 28, 18, 62, 0, 0, 54, 46, 72, 28, 18, 26, 34, 18, 0, 62, 0, 0, 46, 26, 36, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, 'to _' 8, '3 _' 3, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ to' 4. Its nearest words on the lattice (squared distance): four (2928), three (3152), five (3184), ten (3424), two (3968), six (4624), one (5568), nine (5664), work (6224), data (6864). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 321 from that middle squared, with 4 coordinates raised and 18 lowered (highest 'the _' at 8, 'to _' at 8, '_ of' at 7); the nearest word 'four' lies 2928 away on the lattice, reached along '_ 0' +28, '2 _' +26, '_ is' +18; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 698 of 10201 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6864).",
+   "answer": "'seven' sits at the Leech point (72, 44, 54, 28, 18, 62, 0, 0, 54, 46, 72, 28, 18, 26, 34, 18, 0, 62, 0, 0, 46, 26, 36, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, 'to _' 8, '3 _' 3, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ to' 4. Its nearest words on the lattice (squared distance): four (2928), three (3152), five (3328), ten (3424), two (3968), six (4624), one (5568), nine (5664), work (6224), data (6864). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 321 from that middle squared, with 4 coordinates raised and 18 lowered (highest 'the _' at 8, 'to _' at 8, '_ of' at 7); the nearest word 'four' lies 2928 away on the lattice, reached along '_ 0' +28, '2 _' +26, '_ is' +18; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 698 of 10201 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6864).",
    "boundary": "certified",
    "budget": {
     "steps": 1
@@ -9592,6 +9593,6 @@
    "witness": []
   }
  ],
- "source_digest": "54a3413d2291a9b409a872d1f048899cdc34aa30badf8cf1dcdeeead855e05b6",
+ "source_digest": "83d43f30d5b968e3c44ad1e87e85da1c3704564b1ab4bc052aae946aef2bcd95",
  "taken": 9
 }
