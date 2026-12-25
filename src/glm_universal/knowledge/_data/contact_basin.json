@@ -1,5 +1,5 @@
 {
- "corpus_digest": "f01e0bfaae092492a3703eb92e3bf48069b48df7b1b3cc8ad2bcfb13363ae2ce",
+ "corpus_digest": "b35a3e28be90f4a0adfd0270f76dc2918a99b96a27775581fa485bc1b2b654e6",
  "holds": false,
  "marks": {
   "G1": true,
@@ -8,35 +8,35 @@
   "G4": true,
   "H1": true
  },
- "moved": 4,
+ "moved": 5,
  "new_refusals": 0,
- "plain_answered": 57,
- "plain_right": 12,
+ "plain_answered": 56,
+ "plain_right": 14,
  "prompts": 64,
- "sample_digest": "0b2d0097445059e10ba7bea4c0155c132a1267c3496fcc6bba98ab258af95418",
+ "sample_digest": "6fc468860a3cea01c6204803eaf5ee2d35a3e61a8fdb99199bd65d31819a2354",
  "steady": {
-  "anchor": 43,
-  "hot": 22,
-  "quarter": 29,
+  "anchor": 47,
+  "hot": 24,
+  "quarter": 33,
   "read": 64,
   "readers": {
    "anchor": {
-    "final_correct": 18,
+    "final_correct": 17,
     "into_truth": 14,
-    "switches": 43
+    "switches": 47
    },
    "frictionless": {
-    "final_correct": 18,
+    "final_correct": 17,
     "into_truth": 13,
-    "switches": 42
+    "switches": 45
    },
    "stick 1/4": {
-    "final_correct": 16,
-    "into_truth": 9,
-    "switches": 29
+    "final_correct": 18,
+    "into_truth": 11,
+    "switches": 33
    }
   }
  },
- "weighted_answered": 61,
- "weighted_right": 12
+ "weighted_answered": 59,
+ "weighted_right": 14
 }
