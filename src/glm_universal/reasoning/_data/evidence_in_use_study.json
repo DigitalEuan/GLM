@@ -1,21 +1,8 @@
 {
  "U1": {
-  "agree": 243,
+  "agree": 245,
   "census_rows": 245,
-  "disagree": [
-   {
-    "fields": [
-     "answer"
-    ],
-    "id": "corpus-continue"
-   },
-   {
-    "fields": [
-     "answer"
-    ],
-    "id": "corpus-address"
-   }
-  ]
+  "disagree": []
  },
  "U2": {
   "fields_ok": 245,
@@ -23,15 +10,13 @@
  },
  "U3": {
   "cases": 245,
-  "passed": 241
+  "passed": 244
  },
  "U4": {
   "cases": 194,
-  "errors": [
-   "corpus-define",
-   "corpus-continue"
-  ],
+  "errors": [],
   "failed": [
+   "corpus-define",
    "nearest-address-moved",
    "nearest-address-point",
    "nearest-address-uncertified",
@@ -40,7 +25,7 @@
    "nearest-tie-reply",
    "nearest-tie-confirmed"
   ],
-  "replayable": 179,
+  "replayable": 181,
   "status_disagree": [],
   "unreplayable": [
    "describe-carbon",
@@ -57,7 +42,7 @@
    "tool-derive-not-a-law",
    "tool-arc-plan-search"
   ],
-  "verified": 172
+  "verified": 173
  },
  "U5": {
   "absent": true,
@@ -69,7 +54,7 @@
  "U6": {
   "bound": 900,
   "jobs": 4,
-  "seconds": 1374
+  "seconds": 1371
  },
  "cases": 245,
  "lean": {
@@ -85,14 +70,14 @@
  },
  "marks": {
   "L1": true,
-  "U1": false,
+  "U1": true,
   "U2": true,
   "U3": false,
   "U4": false,
   "U5": true,
   "U6": false
  },
- "met": 3,
+ "met": 4,
  "quoted": [
   "corpus/_data/document_addresses.json",
   "corpus/_data/lean_measurements.json",
@@ -107,6 +92,7 @@
   "knowledge/_data/confidence_curve.json",
   "knowledge/_data/contact_basin.json",
   "knowledge/_data/corpus_definitions.json",
+  "knowledge/_data/corpus_knowledge.json",
   "knowledge/_data/definition_grade.json",
   "knowledge/_data/friction.json",
   "knowledge/_data/friction_four.json",
@@ -211,6 +197,6 @@
   "runtime/_data/respell_table.json",
   "wheels/_data/provisional.json"
  ],
- "source_digest": "2527f370b2ecec7bfd78bad63248621b0b2e0a8b9407d3db2d8821ee49f5e0b9",
+ "source_digest": "c0101567752c70b91136a4ab57d2d41ff652acbd3f8f702adda6b6bfd5a68abe",
  "taken": 7
 }
