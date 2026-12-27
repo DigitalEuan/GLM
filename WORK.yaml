@@ -23,7 +23,7 @@
 #
 
 schema: glm-work/v1
-last_altered: 27 December 2026  # T2 closed; no cache or corpus digest reads this file
+last_altered: 27 December 2026  # T2 and T3 closed; no cache or corpus digest reads this file
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
@@ -255,8 +255,8 @@ development_todo:
     next: "Done 27 December 2026.  `knowledge/ask.py` `_recheck_define` now skips `answer.NON_DEFINITION_SOURCES`, and the `nearest_address` template in `runtime/tct_engine.py` recomputes `completeness` with `certificate.certified_nearest`.  All eight former failures replay verified (`corpus-define`, the seven nearest-address and nearest-tie cases).  Retaken: the two pinned takes, the seven tct-dependent caches, `confidence-curve`, `evidence-model` (9 of 9 marks, 181 of 181 verified), `evidence-in-use` (5 of 7 marks, U4 met with 0 failed, U3 242 of 245, U6 2730 s on 2 processes), `machine_reading_frozen` (6 sets, 25 plans, current), the derived reports and `corpus --write`; census 81 of 81 fresh.  Focused tests: 65 passed, 1 pre-existing failure (`nearest_address_study` marks 6 of 7, F1 false in the stored baseline)."
   - id: T3
     title: "Name the failing evaluation cases behind U3 (242/245)"
-    stage: ready
-    next: "Run the evaluation and read its failures list; the stored U3 record keeps only cases and passed (242 of 245 on the 27 December 2026 retake, was 244 of 245).  Read-only."
+    stage: done
+    next: "Done 27 December 2026, read-only.  The evaluation at 4 jobs passes 244 of 245 in 938.6 s: one failure, `tool-arc-plan-search` [wrong_answer], question `solve the arc task d631b094`; the colour solver of `tool induce` now answers test 1 (44444) itself, so the answer lacks `RIGHT by the plan search`, which the case still expects.  At the U3 setting (`GLM_EVIDENCE_JOBS=2`, `GLM_PLANNER_JOBS=1`) the evaluation runs 2041.8 s and passes 241 of 245: the same arc failure plus three timeouts at 300 s, `report-measure`, `report-denotations` and `report-anonymous` (144, 145 and 161 s at 4 jobs).  The stored U3 242 of 245 keeps only counts, so its three failures are the arc case and two timeouts among those three slow report cases.  No tracked file changed."
   - id: T4
     title: "Bring the replay wall time under the declared bound (U6)"
     stage: ready
