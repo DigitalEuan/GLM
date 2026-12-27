@@ -29,10 +29,17 @@ ten cases across the templates, at least 9 of 10 exact with 0 wrong answers.
 
 *Created 15 December 2026 (Phase 294; ``BUILD_ORDER.md`` #4 -- reusable exact
 dynamics templates).*
+
+*Last altered 27 December 2026 (T8, Stage 1 batch 4: the gradient-descent
+certificate now states the exact closed form for a non-zero offset c -- for
+multiplier m = 1 - eta*a not equal to 1,
+x_t = m^t*x_0 + eta*a*c*(1 - m^t)/(1 - m), and for m = 1,
+x_t = x_0 + t*eta*a*c -- and its tests sit in ``test_dynamics_templates.py``).*
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Callable, Dict, Mapping, Optional, Tuple
 
 from glm_universal.reasoning import exact_arithmetic as XA
@@ -45,6 +52,7 @@ __all__ = [
     "template",
     "template_names",
     "templates_report",
+    "gd_closed_form",
 ]
 
 
@@ -77,15 +85,43 @@ def _inputs_for(template: str, given: Mapping[str, object],
     return out
 
 
+def gd_closed_form(eta: Fraction, a: Fraction, c: Fraction, t: int,
+                   x0: Fraction = Fraction(1)) -> Fraction:
+    """The exact gradient-descent iterate after ``t`` steps, by closed form.
+
+    The step is x_{t+1} = x_t - eta*a*(x_t - c) = m*x_t + eta*a*c with
+    m = 1 - eta*a.  For m != 1 the closed form is
+    x_t = m^t*x_0 + eta*a*c*(1 - m^t)/(1 - m); for m = 1 it is
+    x_0 + t*eta*a*c.  The engine starts at x_0 = 1.  Exact rational
+    arithmetic only (D7).
+    """
+    m = 1 - eta * a
+    if t < 0:
+        raise ValueError("a gradient-descent step count is not negative")
+    if m == 1:
+        return x0 + Fraction(t) * eta * a * c
+    return m ** t * x0 + eta * a * c * (1 - m ** t) / (1 - m)
+
+
 def _decide_gd(record: Mapping[str, object],
-               _window: Optional[Mapping[str, object]]) -> Tuple[str, str]:
+               window: Optional[Mapping[str, object]]) -> Tuple[str, str]:
     prm = XA.params(record)
     multiplier = 1 - prm["eta"] * prm["a"]
+    offset = prm["c"]
     verdict = XA.regime(multiplier)
+    if offset == 0:
+        law = (f"the multiplier law x_t = (1 - eta*a)^t x_0 holds for every "
+               f"t in the window")
+    elif multiplier == 1:
+        law = (f"the offset law x_t = x_0 + t*eta*a*c holds for every t in "
+               f"the window (m = 1, so eta*a = 0 and x_t stays x_0)")
+    else:
+        law = (f"the offset law x_t = m^t*x_0 + eta*a*c*(1 - m^t)/(1 - m) "
+               f"with m = {multiplier} and c = {offset} holds for every t "
+               f"in the window")
     certificate = (
         f"1 - eta*a = {multiplier} exactly, with |1 - eta*a| "
-        f"compared with 1; the multiplier law x_t = (1 - eta*a)^t x_0 "
-        f"holds for every t in the window, so the threshold is "
+        f"compared with 1; {law}, so the threshold is "
         f"decided by the sign of a rational and not by the orbit")
     return verdict, certificate
 

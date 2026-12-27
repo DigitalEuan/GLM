@@ -15,6 +15,12 @@ perturbation moves the verdict, and the query kind reads through the templates.
 
 *Created 15 December 2026 (Phase 294; ``BUILD_ORDER.md`` #4 -- reusable exact
 dynamics templates).*
+
+*Last altered 27 December 2026 (T8, Stage 1 batch 4: tests for the offset
+certificate of the gd template -- ``gd_closed_form`` checked against the
+engine's own ``step`` for a convergent, a divergent and the marginal case,
+the ``m = 1`` linear branch, and the certificate text naming the closed
+form).*
 """
 from __future__ import annotations
 
@@ -24,6 +30,7 @@ from fractions import Fraction
 
 from glm_universal.reasoning import dynamics_read as dr
 from glm_universal.reasoning import dynamics_templates as dt
+from glm_universal.reasoning import exact_arithmetic as XA
 from glm_universal.reasoning import exactness
 
 
@@ -137,6 +144,62 @@ class TestInputsAndRefusals(unittest.TestCase):
             got = dt.TEMPLATES["gd"].decide(eta=eta, a=a)
             self.assertEqual(got["answer"], want)
             self.assertIn(str(mult), got["certificate"])
+
+
+class TestTheOffsetCertificate(unittest.TestCase):
+
+    def _stepped(self, eta, a, c, steps):
+        record = dt.TEMPLATES["gd"].instantiate(eta=eta, a=a, c=c)
+        state = XA.initial(record)
+        prm = XA.params(record)
+        for _ in range(steps):
+            state = XA.step("gd", state, prm)
+        return state["x"]
+
+    def test_the_closed_form_matches_the_engine_steps(self):
+        for eta, a, c, steps in (
+            ("0.5", "1", "1/3", 5),
+            ("0.4", "3", "1/3", 4),
+            ("2.5", "1", "2", 3),
+            ("0.25", "8", "1/2", 4),
+        ):
+            want = self._stepped(eta, a, c, steps)
+            got = dt.gd_closed_form(Fraction(eta), Fraction(a),
+                                    Fraction(c), steps)
+            self.assertEqual(got, want, (eta, a, c, steps))
+
+    def test_the_unit_multiplier_branch_is_linear(self):
+        #  m = 1 - eta*a = 1 means eta*a = 0, so x_t = x_0 + t*eta*a*c = x_0.
+        #  The branch is checked against the engine's own steps too.
+        for eta, a, c, steps in (
+            ("0", "3", "2", 4),
+            ("2.5", "0", "2", 3),
+        ):
+            want = self._stepped(eta, a, c, steps)
+            got = dt.gd_closed_form(Fraction(eta), Fraction(a),
+                                    Fraction(c), steps)
+            self.assertEqual(got, want, (eta, a, c, steps))
+            self.assertEqual(got, Fraction(1))
+
+    def test_a_negative_step_count_is_refused(self):
+        with self.assertRaises(ValueError):
+            dt.gd_closed_form(Fraction(1, 2), Fraction(1), Fraction(0), -1)
+
+    def test_the_certificate_names_the_offset_law(self):
+        got = dt.TEMPLATES["gd"].decide(eta="0.5", a="1", c="1/3")
+        self.assertIn("m = 1/2", got["certificate"])
+        self.assertIn("c = 1/3", got["certificate"])
+        self.assertIn("eta*a*c*(1 - m^t)/(1 - m)", got["certificate"])
+        no_offset = dt.TEMPLATES["gd"].decide(eta="0.5", a="1")
+        self.assertIn("multiplier law", no_offset["certificate"])
+        self.assertNotIn("eta*a*c*(1 - m^t)/(1 - m)",
+                         no_offset["certificate"])
+
+    def test_the_certificate_handles_the_unit_multiplier(self):
+        got = dt.TEMPLATES["gd"].decide(eta="2", a="0", c="3")
+        self.assertEqual(got["answer"], "marginal")
+        self.assertIn("offset law x_t = x_0 + t*eta*a*c", got["certificate"])
+        self.assertIn("m = 1", got["certificate"])
 
 
 class TestPerturbationAndExactness(unittest.TestCase):
