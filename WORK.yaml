@@ -23,7 +23,7 @@
 #
 
 schema: glm-work/v1
-last_altered: 27 December 2026  # T2 and T3 closed; no cache or corpus digest reads this file
+last_altered: 27 December 2026  # T6 done and T12 queued; no cache or corpus digest reads this file
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
@@ -240,6 +240,21 @@ open_questions:
 # the corpus digest the pinned takes hash: editing it moves no cache.
 # Development that changes a source file or a study document will move those
 # digests; plan each batch with its retake chain before editing.
+#
+# Staged plan (27 December 2026, from the position review):
+#   Stage 1 -- no refresh: cold-module work (T8, T9), read-only tests (T6),
+#     and recording measured misses (T5).  A cold file is one no stored
+#     measurement names; derived_planner.py, dynamics_templates.py and
+#     layer_escalation.py are cold, while router.py (15 caches), reader.py
+#     (18), evaluation/cases.py (12), toolbox.py (9), tct_engine.py (8),
+#     nl_composition.py (10), semantic_plan.py (6) and stepwise.py (5) are
+#     hot.  A study or root document moves the corpus digest.
+#   Stage 2 -- one batched hot edit, one retake (T10): T0, the stale
+#     tool-arc-plan-search pin, and one reach change together.
+#   Stage 3 -- wire the multi-turn state module into session.py (18 caches)
+#     inside the next single hot batch.
+#   Optional -- narrow each cache's _SOURCES to what it reads (T11); needs
+#     the owner's word because it edits study modules and their digests.
 development_todo:
   - id: T0
     title: "Keep the virtual environment out of the knowledge corpus"
@@ -267,12 +282,32 @@ development_todo:
     next: "Measured misses, not code defects, on the 27 December 2026 retake: friction-four F2 (basin 'the' takes 6 of 64 prompts, 9.4% against the 10% bar), F3 (discounted right 20 vs plain right 21), and contact-basin G3 (anchor 38 switches vs fixed quarter 23).  Keep them as results unless a new reading is declared."
   - id: T6
     title: "Run the test suite in small file groups"
-    stage: ready
-    next: "Read-only; 480 test files; run a few files at a time with logs under /tmp."
+    stage: done
+    next: "Done 27 December 2026, read-only: all 480 test files, one file per pytest run, 3 at a time, 420 s cap each.  387 files passed; 90 failed; 3 hit the cap (test_sandbox_planner, test_signoff, test_yaml_grammar).  Driver `3 at a time`, logs in /tmp/glm_t6/logs/, results in /tmp/glm_t6/results.tsv, index in /tmp/glm_t6/failure_index.txt.  Queue: T12.  Tests wrote two tracked files (sandbox_planner_report.json, meta_quotes.json); both restored to HEAD, so only WORK.yaml is modified."
   - id: T7
     title: "Lean build and sign-off close"
     stage: blocked-owner
     next: "Needs the owner's Lean toolchain (Q-003); write Lean and check it statically with `lean_check` here."
+  - id: T8
+    title: "Deepen derivation in cold modules (no cache churn)"
+    stage: ready
+    next: "Stage 1. Add new laws and certificates in `reasoning/derivation_planner.py`, `dynamics_templates.py` and `layer_escalation.py`, with tests only. These files are in no stored measurement, so no cache goes stale. To count a new result in the ledger, `reasoning/blockers.py` and `typed_plans.py` do go stale (2 caches): a small retake."
+  - id: T9
+    title: "Typed multi-turn state as a new cold module"
+    stage: ready
+    next: "Stage 1/3. Build the agent-like part (set-valued values carried across turns, BUILD_ORDER #5) as a new module with tests. It stays cold until it is wired into `runtime/session.py` and the router, which is a hot batch (18 and 15 caches)."
+  - id: T10
+    title: "One batched hot edit and one retake (Stage 2)"
+    stage: ready
+    next: "Bundle the hot edits: T0 (.venv skip in `knowledge/reader.py`), the stale `tool-arc-plan-search` pin in `evaluation/cases.py`, and one reach change in `semantic_plan.py`/router. Then retake once: pinned takes, the affected caches, `evidence-model`, `evidence-in-use` (~103 min at 2 jobs), `machine_reading_frozen`, derived reports and `corpus --write`."
+  - id: T11
+    title: "Optional: narrow cache digest lists to the files each cache reads"
+    stage: blocked-owner
+    next: "Ask the owner first: narrowing `_SOURCES` per cache would shrink future retakes, but it edits many study modules and their measurement dependencies (router.py sits in 15 caches, reader.py in 18)."
+  - id: T12
+    title: "Clear the T6 test findings in the next batched edit"
+    stage: ready
+    next: "Queue from T6 (27 December 2026; logs /tmp/glm_t6/logs/, index /tmp/glm_t6/failure_index.txt): (a) real defect: `where is X defined` is now answered by the typed planner with one module (`module of Interval = harmonics`) instead of the program register's files (test_program_register, reached 0 of unique queries) -- fix the route or refuse the ambiguity. (b) stale expectations after capability gains: 38 typed_* files (no-chain now returns covering radius and decoder-probability chains; test_typed_bounds factorises 1000000007 -- confirm widened bound or fix), test_adversarial_guard (fact-boiling is now held by the substance_point table; control-order wording `carbon (C) =`), test_hypothesis_tools (arc fig has no `solvers` key, same root as the T3 arc pin), test_answer_dashboard (stress now 41 answered + 6 refused right = 47 safe, text `1/1`), test_pi_machine (PISUMF0 not emitted), test_session (active row is rule-induction), test_anonymous (text_is_within_twice_chance now True, recorded miss stale). (c) stored-measurement and bookkeeping drift: mark tests (budget_reading F1, carried_read T1, lorentzian_lift L, nearest_address F1 known, corpus_resample M5, evidence_in_use 5 of 7, intake_capability_study, citation_scope L2 and stale reference); harvests one yaml record short (language_sources, nl_composition, prose_definitions/codeblocks/shapes/paragraphs, yaml_aliases/nodes/tags/grammar, wiring_round 363 vs 362); retrieved_lean (SpatialArithmetic 328 lines / 28 declarations vs 290 / 22); yaml_schemas manifest drift (IDLE_PARTS_STUDY); intake ledger disagreement and never-run pin 8 against 2 now (lower constants.INTAKE_NEVER_RUN); corpus doc figures (held check); frozen_path causes; Lean citations and citation graph (lean_address, leech_shells `minimal_shape`, proof_dependency re-take); audit baselines (combiner unclassified modules, constants hand-built paths, project_directives/substrate/reasoning/runtime/blueprint/exactness: hashlib and math imports in core modules, digest sites); repository_hygiene (29 tracked supplied files over 10 MB under source_material/ToDo/catenary_hodge_package -- owner's files, report only). (d) environment: the cent_* tests and test_catenary_hodge_item need numpy, absent from /tmp/glm_venv; re-run the 3 timeouts (sandbox_planner, signoff, yaml_grammar) with a larger cap."
 
 items:
 
