@@ -278,8 +278,8 @@ development_todo:
     next: "Replay took 2730 s on 2 processes (2611 s serial) against WALL_BOUND 900 s.  Options: more memory-safe parallel subprocesses, or shorter parts; `evidence_in_use_study.py` and `evaluation/replay.py`, inside the evidence digest."
   - id: T5
     title: "Decide the three missed friction marks F2, F3 and G3"
-    stage: ready
-    next: "Measured misses, not code defects, on the 27 December 2026 retake: friction-four F2 (basin 'the' takes 6 of 64 prompts, 9.4% against the 10% bar), F3 (discounted right 20 vs plain right 21), and contact-basin G3 (anchor 38 switches vs fixed quarter 23).  Keep them as results unless a new reading is declared."
+    stage: done
+    next: "Decided 27 December 2026: keep all three as measured results; no code change and no new reading.  F2 stays missed: on the retake the top token 'the' took 6 of 64 prompts (9.4%), under the 10% bar, so 64 prompts do not settle a singular basin.  F3 stays missed: the discounted reading was right 20 times against the plain reading's 21, so the discount is not a gain and is not shipped; the weighted contact score of FRICTION_FOUR_STUDY section 9 is the reading to carry forward.  G3 stays missed: the anchor changed its leader 38 times against the fixed quarter margin's 23, because fewer changes is the margins' property; H1 already asks for what the anchor does and is met.  The study manifest keeps F3 and G3 as missed and records F2 as the mark that alternated."
   - id: T6
     title: "Run the test suite in small file groups"
     stage: done
