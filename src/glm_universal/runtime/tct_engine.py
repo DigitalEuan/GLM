@@ -1,5 +1,8 @@
 """``glm_universal.runtime.tct_engine`` -- Three Column Thinking.
 
+*Last altered 26 December 2026 (T2: the `nearest_address` template recomputes
+the completeness state that Phase 213 added to the answer's expected keys).*
+
 *Last altered 6 December 2026 (the exact-arithmetic round: the `dynamics`
 template re-takes one exact decision from the question's own parameters and
 asserts the predicate the answer claims).*
@@ -2737,10 +2740,13 @@ def _body_nearest_address(args: Mapping[str, object]) -> str:
 from fractions import Fraction
 
 from glm_universal.reasoning import address_read as adr
+from glm_universal.reasoning import certificate as _cert
 from glm_universal.reasoning import ladder_escalation as le
 
 _rows = le.sample_carriers()
 _point = adr.parse_request({request!r}, _rows)["point"]
+_covered = _cert.certified_nearest([_row[2] for _row in _rows],
+                                   _point, min({limit}, len(_rows)))
 
 
 def _d2(_a, _b):
@@ -2760,6 +2766,7 @@ observed = {{
     "top_names": str([_l for _d, _l, _i in _top]),
     "top_distances2": str([q(_d) for _d, _l, _i in _top]),
     "certified": EXPECTED.get("certified", "False"),
+    "completeness": _covered["state"],
 }}
 if EXPECTED.get("certified") == "True":
     # GLM.NearestAddress.ranking_tail_outside: the head set inside the

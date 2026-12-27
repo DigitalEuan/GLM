@@ -10,21 +10,12 @@
  },
  "U3": {
   "cases": 245,
-  "passed": 244
+  "passed": 242
  },
  "U4": {
   "cases": 194,
   "errors": [],
-  "failed": [
-   "corpus-define",
-   "nearest-address-moved",
-   "nearest-address-point",
-   "nearest-address-uncertified",
-   "nearest-address-junction",
-   "nearest-tie-question",
-   "nearest-tie-reply",
-   "nearest-tie-confirmed"
-  ],
+  "failed": [],
   "replayable": 181,
   "status_disagree": [],
   "unreplayable": [
@@ -42,7 +33,7 @@
    "tool-derive-not-a-law",
    "tool-arc-plan-search"
   ],
-  "verified": 173
+  "verified": 181
  },
  "U5": {
   "absent": true,
@@ -53,8 +44,8 @@
  },
  "U6": {
   "bound": 900,
-  "jobs": 1,
-  "seconds": 2611
+  "jobs": 2,
+  "seconds": 2730
  },
  "cases": 245,
  "lean": {
@@ -73,11 +64,11 @@
   "U1": true,
   "U2": true,
   "U3": false,
-  "U4": false,
+  "U4": true,
   "U5": true,
   "U6": false
  },
- "met": 4,
+ "met": 5,
  "quoted": [
   "corpus/_data/document_addresses.json",
   "corpus/_data/lean_measurements.json",
@@ -197,6 +188,6 @@
   "runtime/_data/respell_table.json",
   "wheels/_data/provisional.json"
  ],
- "source_digest": "f52b02455cbedd35e925e863dd4a4a288063a78315741acbdb8ff7eea17ad7a6",
+ "source_digest": "d57aa4426ce1fe053e676d89ba1def53193bc400a82162f8d1ee8d284a3bbc57",
  "taken": 7
 }

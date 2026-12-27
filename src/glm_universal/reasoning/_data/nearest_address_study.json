@@ -137,10 +137,10 @@
   "N1": true,
   "N2": true,
   "N3": true,
-  "Q1": false,
+  "Q1": true,
   "W1": true
  },
- "met": 5,
+ "met": 6,
  "questions": {
   "answered": 8,
   "as_declared": 8,
@@ -149,7 +149,7 @@
   "mutants_rejected": 16,
   "questions": 13,
   "reads": 5,
-  "reads_sound": 0,
+  "reads_sound": 5,
   "rows": [
    {
     "address": true,
@@ -224,7 +224,7 @@
     "ok": true,
     "question": "nearest to C moved 8 by 1/2",
     "reason": "",
-    "script": false
+    "script": true
    },
    {
     "address": true,
@@ -239,7 +239,7 @@
     "ok": true,
     "question": "nearest to 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0",
     "reason": "",
-    "script": false
+    "script": true
    },
    {
     "address": true,
@@ -254,7 +254,7 @@
     "ok": true,
     "question": "nearest 3 to harmonics:perfect_fifth moved 2 by 2",
     "reason": "",
-    "script": false
+    "script": true
    },
    {
     "address": true,
@@ -269,7 +269,7 @@
     "ok": true,
     "question": "nearest to albedo moved 4 by 1/4",
     "reason": "",
-    "script": false
+    "script": true
    },
    {
     "address": true,
@@ -284,7 +284,7 @@
     "ok": true,
     "question": "nearest to energy moved 24 by 1/4",
     "reason": "",
-    "script": false
+    "script": true
    },
    {
     "address": true,
@@ -299,7 +299,7 @@
     "ok": true,
     "question": "nearest 2 to golay_codeword_1 moved 4 by 3/2",
     "reason": "",
-    "script": false
+    "script": true
    },
    {
     "address": true,
@@ -314,7 +314,7 @@
     "ok": true,
     "question": "nearest to 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0",
     "reason": "",
-    "script": false
+    "script": true
    },
    {
     "address": true,
@@ -329,10 +329,10 @@
     "ok": true,
     "question": "nearest to physics:acceleration moved 8 by 1/4 word 7",
     "reason": "",
-    "script": false
+    "script": true
    }
   ],
-  "scripts": 0
+  "scripts": 8
  },
  "sets": {
   "sets": {
@@ -429,7 +429,7 @@
    "refused_head_tied": 128
   }
  },
- "source_digest": "579e979bd7e3cc0cd78a924d0965d8e3e1468d1f0458506c78ce4604bfdee53d",
+ "source_digest": "51a5131606c2853b9e3d8af0d4780e1edf560f9d0d118121a7b32469a6346568",
  "taken": 7,
  "wiring": {
   "census": {

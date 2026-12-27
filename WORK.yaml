@@ -23,7 +23,7 @@
 #
 
 schema: glm-work/v1
-last_altered: 26 December 2026  # development To-Do list added; no cache or corpus digest reads this file
+last_altered: 27 December 2026  # T2 closed; no cache or corpus digest reads this file
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
@@ -244,27 +244,27 @@ development_todo:
   - id: T0
     title: "Keep the virtual environment out of the knowledge corpus"
     stage: ready
-    next: "Add `.venv` to `SKIP_DIRECTORIES` in `knowledge/reader.py` and check `corpus/inventory.py`.  Observed 26 December 2026: the workspace restore dropped `.venv`, so the pinned takes arrived stale (stored corpus b35a3e28; live without `.venv` 501821ab; with a rebuilt `.venv` 7556241e) while the evidence caches stayed current.  A rebuilt `.venv` also differs when package versions move.  This edit changes `reader.py`, so retake the pinned takes and then the evidence chain in one batch."
+    next: "Add `.venv` to `SKIP_DIRECTORIES` in `knowledge/reader.py` and check `corpus/inventory.py`.  Observed 26 December 2026: the workspace restore dropped `.venv`, so the pinned takes arrived stale (stored corpus b35a3e28; live without `.venv` 501821ab; with a rebuilt `.venv` 7556241e) while the evidence caches stayed current.  A rebuilt `.venv` also differs when package versions move.  Also observed 27 December 2026: the pinned takes hash every knowledge document except `knowledge/_data/` and `_knowledge_cache/`, so they include `reasoning/_data/*.json`; retaking any evidence cache or the frozen baseline after them leaves them stale again (stored 6c02a4ea, live 6328f832 after the T2 retakes), while the census and the evidence caches stay current.  This edit changes `reader.py`, so retake the pinned takes and then the evidence chain in one batch."
   - id: T1
     title: "Run the corpus check and confirm the tree is current"
     stage: blocked-owner
     next: "Run `GLM_PLANNER_JOBS=1 PYTHONPATH=src .venv/bin/python -m glm_universal.corpus --check --all` (about 3-4 min); held: the owner must release it first."
   - id: T2
     title: "Fix the eight column-3 replay failures (R6 / U4)"
-    stage: ready
-    next: "Two source defects are diagnosed (26 December 2026, read-only): (a) `knowledge/ask.py` `_recheck_define` does not skip `answer.NON_DEFINITION_SOURCES`, which Phase 353 added only to `answer.define`, so `corpus-define` ranks `reasoning/_data/evidence_model_study.json#p0.s0` second where column 2 ranks `MASTER_PLAN.md#p1506.s3` third; (b) `runtime/tct_engine.py` `_body_nearest_address` does not recompute `completeness`, which Phase 213 added to `expected` in `runtime/reports/address.py`, so the seven nearest reads miss it.  Both files feed the evidence digests; apply and retake the pinned takes, evidence-model, evidence-in-use and machine-reading-frozen as one batch."
+    stage: done
+    next: "Done 27 December 2026.  `knowledge/ask.py` `_recheck_define` now skips `answer.NON_DEFINITION_SOURCES`, and the `nearest_address` template in `runtime/tct_engine.py` recomputes `completeness` with `certificate.certified_nearest`.  All eight former failures replay verified (`corpus-define`, the seven nearest-address and nearest-tie cases).  Retaken: the two pinned takes, the seven tct-dependent caches, `confidence-curve`, `evidence-model` (9 of 9 marks, 181 of 181 verified), `evidence-in-use` (5 of 7 marks, U4 met with 0 failed, U3 242 of 245, U6 2730 s on 2 processes), `machine_reading_frozen` (6 sets, 25 plans, current), the derived reports and `corpus --write`; census 81 of 81 fresh.  Focused tests: 65 passed, 1 pre-existing failure (`nearest_address_study` marks 6 of 7, F1 false in the stored baseline)."
   - id: T3
-    title: "Name the one failing evaluation case behind U3 (244/245)"
+    title: "Name the failing evaluation cases behind U3 (242/245)"
     stage: ready
-    next: "Run the evaluation and read its failures list; the stored U3 record keeps only cases and passed.  Read-only."
+    next: "Run the evaluation and read its failures list; the stored U3 record keeps only cases and passed (242 of 245 on the 27 December 2026 retake, was 244 of 245).  Read-only."
   - id: T4
     title: "Bring the replay wall time under the declared bound (U6)"
     stage: ready
-    next: "Serial replay took 2611 s against WALL_BOUND 900 s.  Options: a separate replay job count for memory-safe parallel subprocesses, or shorter parts; `evidence_in_use_study.py` and `evaluation/replay.py`, inside the evidence digest."
+    next: "Replay took 2730 s on 2 processes (2611 s serial) against WALL_BOUND 900 s.  Options: more memory-safe parallel subprocesses, or shorter parts; `evidence_in_use_study.py` and `evaluation/replay.py`, inside the evidence digest."
   - id: T5
-    title: "Decide the two missed friction marks F3 and G3"
+    title: "Decide the three missed friction marks F2, F3 and G3"
     stage: ready
-    next: "Measured misses, not code defects: friction-four F3 (discounted right 15 vs plain right 17) and contact-basin G3 (anchor 47 switches vs fixed quarter 33).  Keep them as results unless a new reading is declared."
+    next: "Measured misses, not code defects, on the 27 December 2026 retake: friction-four F2 (basin 'the' takes 6 of 64 prompts, 9.4% against the 10% bar), F3 (discounted right 20 vs plain right 21), and contact-basin G3 (anchor 38 switches vs fixed quarter 23).  Keep them as results unless a new reading is declared."
   - id: T6
     title: "Run the test suite in small file groups"
     stage: ready

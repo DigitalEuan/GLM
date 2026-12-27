@@ -1,41 +1,41 @@
 {
  "basin": "the",
- "basin_count": 7,
- "corpus_digest": "b35a3e28be90f4a0adfd0270f76dc2918a99b96a27775581fa485bc1b2b654e6",
+ "basin_count": 6,
+ "corpus_digest": "6c02a4ea10d15bc2a3834e17a13e5c45c82a074191704ce96406579b566b837a",
  "counts": [
   [
    "the",
-   7
+   6
   ],
   [
    "</s>",
-   5
+   4
   ],
   [
-   "1",
+   "an",
    2
   ],
   [
-   "as",
+   "and",
    2
   ],
   [
-   "by",
+   "of",
    2
   ]
  ],
- "discounted_right": 15,
+ "discounted_right": 20,
  "holds": false,
  "marks": {
   "F1": true,
-  "F2": true,
+  "F2": false,
   "F3": false,
   "F4": true,
   "F5": true
  },
- "moved": 10,
- "plain_right": 17,
+ "moved": 13,
+ "plain_right": 21,
  "prompts": 64,
  "refused": 0,
- "sample_digest": "6fc468860a3cea01c6204803eaf5ee2d35a3e61a8fdb99199bd65d31819a2354"
+ "sample_digest": "61078b09bbb9c85e6dbb50511802abbc9e02535c9f9eeacc23a2d203a4cf6d72"
 }

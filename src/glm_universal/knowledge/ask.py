@@ -54,6 +54,10 @@ original answers stored in reasoning/_data/evidence_model_study.json (the
 answer shapes are theirs), the runtime's ``_solve_corpus`` and
 ``_body_corpus``, and the ``corpus-ask`` handler of tools.py.*
 
+*Last altered 26 December 2026 (T2: column 3 of ``corpus define`` skips the
+sources in ``answer.NON_DEFINITION_SOURCES``, as ``answer.define`` does since
+Phase 353).*
+
 *Last altered 12 December 2026 (Phase 216: ``address of X`` costs one walk and
 names the tie, and column 3 recounts the tie by a full scan --
 `studies/RGB_STUDY.md` §16).*
@@ -438,7 +442,10 @@ def _recheck_define(subject: str, knowledge: mdl.Knowledge) -> Dict[str, str]:
         hit = ans.match_pattern(sentences[i], run)
         if hit is None:
             continue
-        order = (ans.source_of(sentences[i])[0], hit[1], i)
+        rank, label = ans.source_of(sentences[i])
+        if label in ans.NON_DEFINITION_SOURCES:
+            continue
+        order = (rank, hit[1], i)
         key = sentences[i].tokens
         if key not in best or order < best[key][0]:
             best[key] = (order, i, hit[0])
