@@ -12,6 +12,11 @@ case; no distinct carrier first separates above the rational layer; and
 
 *Created 15 December 2026 (Phase 293; ``BUILD_ORDER.md`` #4 -- the
 layer-escalation instrument).*
+
+*Last altered 27 December 2026 (T8, Stage 1 batch 5: tests for the
+refinement law ``refinement_law`` -- the zero layers form a prefix and the
+separating layers a suffix on every declared case and on a rational-layer
+pair, the certificate names the shape, and a float carrier is refused).*
 """
 
 from __future__ import annotations
@@ -98,6 +103,62 @@ class TestDeclaredBenchmark(unittest.TestCase):
             carrying = [name for name, value in got["facets"].items()
                         if value != 0]
             self.assertEqual(got["carrying"], carrying, cid)
+
+
+class TestTheRefinementLaw(unittest.TestCase):
+
+    def test_the_law_holds_on_every_declared_case(self):
+        for cid, left, right, want_layer, _want_carrying, _whole \
+                in le.SEPARATION_CASES:
+            a = le._carrier_for(left)
+            b = le._carrier_for(right)
+            law = le.refinement_law(a, b)
+            self.assertTrue(law["holds"], cid)
+            self.assertEqual(law["first_layer"], want_layer, cid)
+            zero = law["zero_layers"]
+            self.assertEqual(zero, le.LAYER_NAMES[:len(zero)], cid)
+            separating = law["separating_layers"]
+            self.assertEqual(separating,
+                             le.LAYER_NAMES[len(zero):], cid)
+
+    def test_the_law_on_equal_carriers_has_a_whole_prefix(self):
+        carrier = le.carrier_of_coordinate(0, 1)
+        law = le.refinement_law(carrier, carrier)
+        self.assertTrue(law["holds"])
+        self.assertIsNone(law["first_layer"])
+        self.assertEqual(law["zero_layers"], le.LAYER_NAMES)
+        self.assertEqual(law["separating_layers"], ())
+        self.assertIn("all five layers measure 0", law["certificate"])
+
+    def test_the_law_states_the_prefix_and_the_suffix(self):
+        law = le.refinement_law(le.carrier_of_coordinate(),
+                                le.carrier_of_coordinate(0, Fraction(1, 2)))
+        self.assertTrue(law["holds"])
+        self.assertEqual(law["zero_layers"], ("substrate", "integer"))
+        self.assertEqual(law["separating_layers"],
+                         ("rational", "griess", "universal"))
+        self.assertEqual(law["first_layer"], "rational")
+        self.assertEqual(law["measures"]["rational"], Fraction(1, 32))
+        self.assertIn("the layers below rational (substrate, integer) "
+                      "measure 0", law["certificate"])
+        self.assertIn("every layer above it (rational, griess, universal) "
+                      "separate", law["certificate"])
+
+    def test_the_law_agrees_with_the_separation(self):
+        for cid, left, right, _want_layer, _want_carrying, _whole \
+                in le.SEPARATION_CASES:
+            a = le._carrier_for(left)
+            b = le._carrier_for(right)
+            law = le.refinement_law(a, b)
+            got = le.separation(a, b)
+            self.assertEqual(law["first_layer"], got["first_layer"], cid)
+            self.assertEqual(law["measures"], got["layer_measures"], cid)
+
+    def test_a_float_carrier_is_refused_by_the_law(self):
+        carrier = list(le.carrier_of_coordinate())
+        carrier[0] = 0.5
+        with self.assertRaises(TypeError):
+            le.refinement_law(carrier, le.carrier_of_coordinate())
 
 
 class TestRefusalsAndTool(unittest.TestCase):

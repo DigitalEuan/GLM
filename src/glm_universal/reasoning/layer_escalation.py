@@ -26,6 +26,11 @@ layer-escalation instrument).*
 separation result names its Lean certificate from
 :mod:`reasoning.derivation_certificates`, and the proof cites the new
 theorems of ``RequestProject.GLM.Derivation.LayerEscalation``).*
+
+*Last altered 27 December 2026 (T8, Stage 1 batch 5: the refinement law
+``refinement_law`` certifies that on the cumulative stack the layers that
+measure zero form a prefix and the layers that separate form a suffix; its
+tests sit in ``test_layer_escalation.py``).*
 """
 
 from __future__ import annotations
@@ -46,6 +51,7 @@ __all__ = [
     "carrier_of_coordinate",
     "resolve_carrier",
     "separation",
+    "refinement_law",
     "layer_escalation_report",
     "parse_operands",
     "layer_text",
@@ -168,6 +174,57 @@ def separation(left: Sequence, right: Sequence) -> Dict[str, object]:
         "whole": whole,
         "pythagoras_holds": facet_sum == whole,
         "certificate": cert.as_dict() if cert is not None else None,
+    }
+
+
+def refinement_law(left: Sequence, right: Sequence) -> Dict[str, object]:
+    """The refinement law for two carriers, certified on the layer walk.
+
+    The five layers are cumulative: each view holds what the layer below saw,
+    and each measure is zero only when every reading in the view agrees.  So
+    the layers that measure zero form a prefix of :data:`LAYER_NAMES` and the
+    layers that separate form a suffix of it.  The law is checked by walking
+    :func:`dimension_layers.escalate` and reading the measures in order.  The
+    certificate states the measures and the shape they take for this pair.
+    """
+    a = metric.as_exact_vector(left)
+    b = metric.as_exact_vector(right)
+    walked = dimension_layers.escalate(a, b)
+    measures: List[Tuple[str, Fraction]] = []
+    for name, _view_a, _view_b, measure in walked["all_views"]:
+        measures.append((name, Fraction(measure)))
+    seen_nonzero = False
+    holds = True
+    for _name, value in measures:
+        if value != 0:
+            seen_nonzero = True
+        elif seen_nonzero:
+            holds = False
+    zero_layers = tuple(name for name, value in measures if value == 0)
+    separating_layers = tuple(name for name, value in measures if value != 0)
+    first = separating_layers[0] if separating_layers else None
+    values = ", ".join(f"{name} {value}" for name, value in measures)
+    if first is None:
+        shape = ("all five layers measure 0, so the prefix is the whole "
+                 "stack and the carriers are equal")
+    else:
+        at = LAYER_NAMES.index(first)
+        below = ", ".join(LAYER_NAMES[:at]) or "none"
+        above = ", ".join(LAYER_NAMES[at:])
+        shape = (f"the layers below {first} ({below}) measure 0 and "
+                 f"{first} measures {measures[at][1]}, so {first} and every "
+                 f"layer above it ({above}) separate")
+    certificate = (
+        "the five layers are cumulative, so the layers that measure zero "
+        "form a prefix of the stack and the layers that separate form a "
+        f"suffix of it: {values}; {shape}")
+    return {
+        "measures": {name: value for name, value in measures},
+        "zero_layers": zero_layers,
+        "separating_layers": separating_layers,
+        "first_layer": first,
+        "holds": holds,
+        "certificate": certificate,
     }
 
 
