@@ -17,6 +17,12 @@ layer-escalation instrument).*
 refinement law ``refinement_law`` -- the zero layers form a prefix and the
 separating layers a suffix on every declared case and on a rational-layer
 pair, the certificate names the shape, and a float carrier is refused).*
+
+*Last altered 27 December 2026 (T8, Stage 1 batch 6: tests for the top-layer
+law ``top_layer_law`` -- the rational layer measures the whole squared
+distance, the Griess and universal layers agree, the difference is the
+non-negative semantic part, the law agrees with ``refinement_law``, and a
+float carrier is refused).*
 """
 
 from __future__ import annotations
@@ -159,6 +165,67 @@ class TestTheRefinementLaw(unittest.TestCase):
         carrier[0] = 0.5
         with self.assertRaises(TypeError):
             le.refinement_law(carrier, le.carrier_of_coordinate())
+
+
+class TestTheTopLayerLaw(unittest.TestCase):
+
+    def test_the_law_holds_on_every_declared_case(self):
+        for cid, left, right, _want_layer, _want_carrying, whole \
+                in le.SEPARATION_CASES:
+            a = le._carrier_for(left)
+            b = le._carrier_for(right)
+            law = le.top_layer_law(a, b)
+            self.assertTrue(law["holds"], cid)
+            self.assertTrue(law["rational_equals_whole"], cid)
+            self.assertTrue(law["top_layers_agree"], cid)
+            self.assertEqual(law["whole"], whole, cid)
+            self.assertEqual(law["measures"]["rational"], whole, cid)
+            self.assertEqual(law["measures"]["griess"],
+                             law["measures"]["universal"], cid)
+            self.assertEqual(law["spread"],
+                             law["measures"]["griess"]
+                             - law["measures"]["rational"], cid)
+            self.assertEqual(law["spread"], law["semantic"], cid)
+            self.assertGreaterEqual(law["spread"], Fraction(0), cid)
+
+    def test_the_law_on_a_rational_pair_names_the_measures(self):
+        law = le.top_layer_law(le.carrier_of_coordinate(),
+                               le.carrier_of_coordinate(7, 2))
+        self.assertTrue(law["holds"])
+        self.assertEqual(law["whole"], Fraction(1, 2))
+        self.assertEqual(law["measures"]["rational"], Fraction(1, 2))
+        self.assertIn("the rational layer measures the whole squared "
+                      "distance 1/2", law["certificate"])
+        self.assertIn("the Griess and universal layers report one and the "
+                      "same measure", law["certificate"])
+
+    def test_the_law_on_equal_carriers_measures_zero_at_the_top(self):
+        carrier = le.carrier_of_coordinate(0, 1)
+        law = le.top_layer_law(carrier, carrier)
+        self.assertTrue(law["holds"])
+        self.assertEqual(law["whole"], Fraction(0))
+        self.assertEqual(law["measures"]["rational"], Fraction(0))
+        self.assertEqual(law["measures"]["griess"], Fraction(0))
+        self.assertEqual(law["measures"]["universal"], Fraction(0))
+        self.assertEqual(law["semantic"], Fraction(0))
+
+    def test_the_law_agrees_with_the_separation_and_the_refinement_law(self):
+        for cid, left, right, _want_layer, _want_carrying, whole \
+                in le.SEPARATION_CASES:
+            a = le._carrier_for(left)
+            b = le._carrier_for(right)
+            law = le.top_layer_law(a, b)
+            got = le.separation(a, b)
+            refined = le.refinement_law(a, b)
+            self.assertEqual(law["measures"], got["layer_measures"], cid)
+            self.assertEqual(law["measures"], refined["measures"], cid)
+            self.assertEqual(law["whole"], got["whole"], cid)
+
+    def test_a_float_carrier_is_refused_by_the_law(self):
+        carrier = list(le.carrier_of_coordinate())
+        carrier[0] = 0.5
+        with self.assertRaises(TypeError):
+            le.top_layer_law(carrier, le.carrier_of_coordinate())
 
 
 class TestRefusalsAndTool(unittest.TestCase):
