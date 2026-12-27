@@ -1,22 +1,22 @@
 {
  "calibration": {
-  "positions": 1083918,
-  "unguarded": "78831/361306",
-  "unguarded_right": 236493
+  "positions": 1084453,
+  "unguarded": "236622/1084453",
+  "unguarded_right": 236622
  },
  "candidate": {
   "calibration": {
-   "coverage": "1074617/1083918",
-   "hit_rate": "363894/1074617"
+   "coverage": "1075146/1084453",
+   "hit_rate": "60678/179191"
   },
   "held": {
-   "coverage": "229579/232853",
-   "hit_rate": "75729/229579"
+   "coverage": "918352/931451",
+   "hit_rate": "302927/918352"
   }
  },
  "control": {
-  "positions": 931412,
-  "unguarded": "11051/465706"
+  "positions": 931451,
+  "unguarded": "22103/931451"
  },
  "definitions": {
   "answered": 22,
@@ -258,9 +258,9 @@
   ]
  },
  "held": {
-  "positions": 931412,
-  "unguarded": "197817/931412",
-  "unguarded_right": 197817
+  "positions": 931451,
+  "unguarded": "6821/32119",
+  "unguarded_right": 197809
  },
  "marks": {
   "C1": true,
@@ -275,44 +275,44 @@
  "met": 8,
  "modes": {
   "balanced": {
-   "bar": "236493/722612",
+   "bar": "354933/1084453",
    "calibration": {
-    "answered": 458118,
-    "coverage": "76353/180653",
-    "precision": "55675/152706",
-    "right": 167025
+    "answered": 458325,
+    "coverage": "458325/1084453",
+    "precision": "6189/16975",
+    "right": 167103
    },
    "chosen": true,
    "control": {
-    "answered": 178956,
-    "coverage": "44739/232853",
-    "precision": "7169/178956",
-    "right": 7169
+    "answered": 178969,
+    "coverage": "178969/931451",
+    "precision": "7172/178969",
+    "right": 7172
    },
    "guard": [
     1,
     "1/5"
    ],
    "held": {
-    "answered": 407616,
-    "coverage": "101904/232853",
-    "precision": "1619/4632",
-    "right": 142472
+    "answered": 407687,
+    "coverage": "407687/931451",
+    "precision": "142474/407687",
+    "right": 142474
    }
   },
   "sure": {
-   "bar": "236493/361306",
+   "bar": "709866/1084453",
    "calibration": {
-    "answered": 88623,
-    "coverage": "29541/361306",
-    "precision": "60680/88623",
-    "right": 60680
+    "answered": 88679,
+    "coverage": "88679/1084453",
+    "precision": "60728/88679",
+    "right": 60728
    },
    "chosen": true,
    "control": {
-    "answered": 35091,
-    "coverage": "35091/931412",
-    "precision": "962/11697",
+    "answered": 35093,
+    "coverage": "35093/931451",
+    "precision": "2886/35093",
     "right": 2886
    },
    "guard": [
@@ -320,10 +320,10 @@
     "2/3"
    ],
    "held": {
-    "answered": 80950,
-    "coverage": "40475/465706",
-    "precision": "52661/80950",
-    "right": 52661
+    "answered": 80928,
+    "coverage": "80928/931451",
+    "precision": "52651/80928",
+    "right": 52651
    }
   }
  },
@@ -340,7 +340,7 @@
     "outcomes": 200
    },
    "sure": {
-    "answered": 27,
+    "answered": 26,
     "labelled": 200,
     "outcomes": 200
    }
@@ -357,7 +357,7 @@
     {
      "now": "answer",
      "question": "corpus context of gears",
-     "text_now": "The words over-represented around 'gears' at sentence scale (17 of 353704 sentences mention it): 24 (7), baryons (7), 29 (6), base (6), leptons (6), occupy (6),",
+     "text_now": "The words over-represented around 'gears' at sentence scale (17 of 353730 sentences mention it): 24 (7), baryons (7), 29 (6), base (6), leptons (6), occupy (6),",
      "text_was": "The words over-represented around 'gears' at sentence scale (13 of 382066 sentences mention it): 24 (5), 29 (4), base (4), 65 (3), baryons (3), circuits (3), co",
      "was": "answer"
     },
@@ -392,7 +392,7 @@
     {
      "now": "answer",
      "question": "corpus related to gears",
-     "text_now": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 30 features): ec, y¹, baryons, isometric, leptons, occupy, wo",
+     "text_now": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 30 features): y¹, baryons, ec, isometric, leptons, occupy, wo",
      "text_was": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 22 features): baryons, leptons, ec, occupy, y¹, isometric, pr",
      "was": "answer"
     },
@@ -418,56 +418,56 @@
   },
   "modes": {
    "balanced": {
-    "answered": 15055,
-    "coverage": "15055/32478",
-    "labelled": 32478,
-    "labelled_of": 32478,
-    "outcomes": 32478,
-    "precision": "5293/15055",
-    "refusals": 17423,
-    "right": 5293
+    "answered": 14880,
+    "coverage": "93/203",
+    "labelled": 32480,
+    "labelled_of": 32480,
+    "outcomes": 32480,
+    "precision": "5263/14880",
+    "refusals": 17600,
+    "right": 5263
    },
    "plain": {
-    "answered": 28364,
-    "coverage": "14182/16239",
+    "answered": 28289,
+    "coverage": "28289/32480",
     "labelled": 0,
-    "labelled_of": 32478,
-    "outcomes": 32478,
-    "precision": "931/4052",
-    "refusals": 4114,
-    "right": 6517
+    "labelled_of": 32480,
+    "outcomes": 32480,
+    "precision": "6481/28289",
+    "refusals": 4191,
+    "right": 6481
    },
    "sure": {
-    "answered": 3141,
-    "coverage": "1047/10826",
-    "labelled": 32478,
-    "labelled_of": 32478,
-    "outcomes": 32478,
-    "precision": "2063/3141",
-    "refusals": 29337,
-    "right": 2063
+    "answered": 3102,
+    "coverage": "1551/16240",
+    "labelled": 32480,
+    "labelled_of": 32480,
+    "outcomes": 32480,
+    "precision": "1027/1551",
+    "refusals": 29378,
+    "right": 2054
    }
   },
-  "positions": 32478,
+  "positions": 32480,
   "stride": 25,
   "table": {
    "balanced": {
-    "answered": 15055,
-    "coverage": "15055/32478",
-    "precision": "5293/15055",
-    "right": 5293
+    "answered": 14880,
+    "coverage": "93/203",
+    "precision": "5263/14880",
+    "right": 5263
    },
    "plain": {
-    "answered": 23381,
-    "coverage": "23381/32478",
-    "precision": "5951/23381",
-    "right": 5951
+    "answered": 23274,
+    "coverage": "11637/16240",
+    "precision": "5909/23274",
+    "right": 5909
    },
    "sure": {
-    "answered": 3141,
-    "coverage": "1047/10826",
-    "precision": "2063/3141",
-    "right": 2063
+    "answered": 3102,
+    "coverage": "1551/16240",
+    "precision": "1027/1551",
+    "right": 2054
    }
   }
  },
@@ -483,18 +483,18 @@
  "path_taken": 6,
  "phase154_guards": {
   "(2, 0)": {
-   "answered": 633676,
-   "coverage": "158419/232853",
-   "precision": "150159/633676",
-   "right": 150159
+   "answered": 633725,
+   "coverage": "633725/931451",
+   "precision": "150166/633725",
+   "right": 150166
   },
   "(3, 1/2)": {
-   "answered": 116322,
-   "coverage": "58161/465706",
-   "precision": "63535/116322",
-   "right": 63535
+   "answered": 116329,
+   "coverage": "116329/931451",
+   "precision": "63534/116329",
+   "right": 63534
   }
  },
- "source_digest": "75f412a211bb0dd52158503208c6b4e8ede5c288a9b33c78db8242ea39f57331",
+ "source_digest": "f4e30d534b545aaccb8a8ae7b6fcc03ebce68635037a025362f6455a77578e05",
  "taken": 8
 }

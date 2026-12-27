@@ -98,14 +98,14 @@
    }
   ]
  },
- "held": 6,
+ "held": 5,
  "marks": {
   "P1": true,
   "P2": true,
   "P3": true,
   "P4": true,
   "P5": true,
-  "P6": true
+  "P6": false
  },
  "marks_declared": [
   "P1",
@@ -120,18 +120,19 @@
   "P2",
   "P3",
   "P4",
-  "P5",
+  "P5"
+ ],
+ "marks_missed": [
   "P6"
  ],
- "marks_missed": [],
- "module_digest": "0d112b797c6703871a1c4cfbc45900b66578ea39987c660adcab87a9dab17821",
+ "module_digest": "724336c79814aaf4733777de4c5cfdc6a8f8b7360531dc7ecf19f335ab05dfb6",
  "of": 6,
  "phase": 303,
  "prior_benchmark": {
   "held": 8,
   "marks_missed": [],
   "of": 8,
-  "stored_current": true
+  "stored_current": false
  },
  "prose": {
   "counts": {

@@ -1396,7 +1396,7 @@ itself whether it is `table`, `address` or `derive` (§22.3).
 
 | operation | what it does | measured on its declared set | study |
 |---|---|---|---|
-| **field surface** | one named field of one named row, over <!--figure:fieldsurface-tables-->15<!--/figure--> tables, <!--figure:fieldsurface-rows-->23,633<!--/figure--> rows and <!--figure:fieldsurface-pairs-->135,362<!--/figure--> addressable pairs | answers <!--figure:fieldsurface-moved-->9<!--/figure--> of the <!--figure:fieldsurface-held-->10<!--/figure--> held-but-unreachable probe questions, exactly the <!--figure:fieldsurface-predicted-->9<!--/figure--> declared reachable | [`FIELD_SURFACE_STUDY.md`](FIELD_SURFACE_STUDY.md) |
+| **field surface** | one named field of one named row, over <!--figure:fieldsurface-tables-->15<!--/figure--> tables, <!--figure:fieldsurface-rows-->23,644<!--/figure--> rows and <!--figure:fieldsurface-pairs-->135,428<!--/figure--> addressable pairs | answers <!--figure:fieldsurface-moved-->9<!--/figure--> of the <!--figure:fieldsurface-held-->10<!--/figure--> held-but-unreachable probe questions, exactly the <!--figure:fieldsurface-predicted-->9<!--/figure--> declared reachable | [`FIELD_SURFACE_STUDY.md`](FIELD_SURFACE_STUDY.md) |
 | **ordering** | one coordinate off two rows, ordered exactly, refused across scales | answers <!--figure:ordering-answered-->4<!--/figure--> and refuses <!--figure:ordering-refused-->3<!--/figure--> of <!--figure:ordering-declared-count-->7<!--/figure-->, every one as declared | [`ORDERING_STUDY.md`](ORDERING_STUDY.md) |
 | **extremum** | one coordinate over every row of a table, folded or refused | folds <!--figure:extremum-answered-->4<!--/figure--> and refuses <!--figure:extremum-refused-->4<!--/figure--> of <!--figure:extremum-declared-count-->8<!--/figure--> columns, every one as declared | [`COLUMN_EXTREMUM_STUDY.md`](COLUMN_EXTREMUM_STUDY.md) |
 | **scale conversion** | a declared table of <!--figure:scales-rows-->10<!--/figure--> scales over <!--figure:scales-quantities-->4<!--/figure--> quantities | answers <!--figure:scales-answered-->7<!--/figure--> and refuses <!--figure:scales-refused-->5<!--/figure--> of <!--figure:scales-declared-->12<!--/figure-->; relates <!--figure:scales-bridged-->8<!--/figure--> of <!--figure:scales-pairs-->8,128<!--/figure--> scale pairs and refuses the rest | [`SCALE_CONVERSION_STUDY.md`](SCALE_CONVERSION_STUDY.md) |
@@ -4239,8 +4239,8 @@ separates the three mechanically, and on its own count only
 rather than lookup or addressing when it was taken. Across the
 <!--figure:plans-questions-->225<!--/figure--> questions asked both through the
 grammar and through the typed planner, the
-<!--figure:plans-gained-->170<!--/figure--> answers the planner gains sort into <!--figure:plans-gains-derive-->90<!--/figure-->
-derived, <!--figure:plans-gains-table-->78<!--/figure--> looked up and
+<!--figure:plans-gained-->169<!--/figure--> answers the planner gains sort into <!--figure:plans-gains-derive-->90<!--/figure-->
+derived, <!--figure:plans-gains-table-->77<!--/figure--> looked up and
 <!--figure:plans-gains-address-->2<!--/figure--> addressed
 ([`SEMANTIC_PLAN_STUDY.md`](SEMANTIC_PLAN_STUDY.md) §7). Derivation is the
 scarce faculty and stays the one most worth a round.

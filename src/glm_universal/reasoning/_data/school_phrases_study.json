@@ -150,7 +150,7 @@
    }
   ]
  },
- "held": 6,
+ "held": 5,
  "language": {
   "prose": 45,
   "structured": 1290,
@@ -163,7 +163,7 @@
   "E3": true,
   "E4": true,
   "E5": true,
-  "E6": true
+  "E6": false
  },
  "marks_declared": [
   "E1",
@@ -178,55 +178,56 @@
   "E2",
   "E3",
   "E4",
-  "E5",
+  "E5"
+ ],
+ "marks_missed": [
   "E6"
  ],
- "marks_missed": [],
- "module_digest": "7375eb38925542610248d5e03ef9b76c72bfd051deba540538b1d09ac2e92d03",
+ "module_digest": "8fa9191bbe58710b73db6798ec4cc6485ad518e4620183a21f9f046fce6c3718",
  "of": 6,
  "phase": 309,
  "prior_studies": {
   "phase_302": {
    "expected_held": 8,
-   "held": 8,
-   "of": 8,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_303": {
    "expected_held": 6,
-   "held": 6,
+   "held": 5,
    "of": 6,
    "stored_current": true
   },
   "phase_304": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_305": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_306": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_307": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_308": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   }
  },
  "school_forty": {

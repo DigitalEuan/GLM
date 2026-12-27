@@ -23,7 +23,7 @@
 #
 
 schema: glm-work/v1
-last_altered: 27 December 2026  # T6 done and T12 queued; no cache or corpus digest reads this file
+last_altered: 27 December 2026  # T10 done: batched hot edit and retake; no cache or corpus digest reads this file
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
@@ -258,8 +258,8 @@ open_questions:
 development_todo:
   - id: T0
     title: "Keep the virtual environment out of the knowledge corpus"
-    stage: ready
-    next: "Add `.venv` to `SKIP_DIRECTORIES` in `knowledge/reader.py` and check `corpus/inventory.py`.  Observed 26 December 2026: the workspace restore dropped `.venv`, so the pinned takes arrived stale (stored corpus b35a3e28; live without `.venv` 501821ab; with a rebuilt `.venv` 7556241e) while the evidence caches stayed current.  A rebuilt `.venv` also differs when package versions move.  Also observed 27 December 2026: the pinned takes hash every knowledge document except `knowledge/_data/` and `_knowledge_cache/`, so they include `reasoning/_data/*.json`; retaking any evidence cache or the frozen baseline after them leaves them stale again (stored 6c02a4ea, live 6328f832 after the T2 retakes), while the census and the evidence caches stay current.  This edit changes `reader.py`, so retake the pinned takes and then the evidence chain in one batch."
+    stage: done
+    next: "Done 27 December 2026 as part of T10: `.venv` added to `SKIP_DIRECTORIES` in `knowledge/reader.py`; `corpus/inventory.py` already skips it.  Manual check: `iter_sources` returned only `kept.md` with `.venv/x.md` present.  Retaken with the T10 batch (pinned takes, affected caches, evidence chain, frozen baseline, derived reports and `corpus --write`)."
   - id: T1
     title: "Run the corpus check and confirm the tree is current"
     stage: blocked-owner
@@ -298,8 +298,8 @@ development_todo:
     next: "Stage 1/3. Build the agent-like part (set-valued values carried across turns, BUILD_ORDER #5) as a new module with tests. It stays cold until it is wired into `runtime/session.py` and the router, which is a hot batch (18 and 15 caches)."
   - id: T10
     title: "One batched hot edit and one retake (Stage 2)"
-    stage: ready
-    next: "Bundle the hot edits: T0 (.venv skip in `knowledge/reader.py`), the stale `tool-arc-plan-search` pin in `evaluation/cases.py`, and one reach change in `semantic_plan.py`/router. Then retake once: pinned takes, the affected caches, `evidence-model`, `evidence-in-use` (~103 min at 2 jobs), `machine_reading_frozen`, derived reports and `corpus --write`."
+    stage: done
+    next: "Done 27 December 2026.  Hot edit: `.venv` added to `SKIP_DIRECTORIES` in `knowledge/reader.py` (T0); the `tool-arc-plan-search` pin in `evaluation/cases.py` now expects the colour solver's answer (`RIGHT from 4 training pairs by the colour solver`, `44444 -- RIGHT`), and its focused case passed 1 of 1; `where is ... defined` was removed from `frame_field` in `runtime/semantic_plan.py` so it reaches `_phrased_tool` -> `tool source` (program register) instead of one module field (T12a).  Retake: pinned takes `friction-four` (F1, F2, F4, F5 met; F3 missed, discount 14 vs plain 15) and `contact-basin` (G1, G4, H1 met; G2 missed, weighted 13 vs plain 14; G3 missed, anchor 40 vs quarter 24; G2 also had `the` at 7 of 64); all 34 stale caches retaken, including `corpus-knowledge` (7 of 9 marks, amended 0 of 2), `evidence-model` (9 of 9 marks, 181 of 181 verified, 0 failed), `evidence-in-use` (6 of 7 marks, U3 245 of 245, U4 181 verified 0 failed, U6 missed at 2208 s against 900 s), and `machine_reading_frozen` (6 sets, 25 plans, current); derived reports and `corpus --write` refreshed.  Held checks were not run beyond the owner's T10 retake words."
   - id: T11
     title: "Optional: narrow cache digest lists to the files each cache reads"
     stage: blocked-owner

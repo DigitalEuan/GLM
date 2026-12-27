@@ -1,5 +1,10 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 27 December 2026 (T10, the batched hot edit: the field reader
+no longer claims ``where is NAME defined``, so that question reaches ``tool
+source`` and the program register's files, not one module field of a table
+row).*
+
 *Last altered 23 December 2026 (Phase 480, CARRIED_READ_STUDY §7.48: the
 named frame `source-refusal` refuses a why-shaped question which no declared
 source table row names, with a message naming the four source tables and
@@ -1982,7 +1987,6 @@ def frame_field(t: str, g: Grounder) -> List[Plan]:
          r"(.+)", "module", 1),
         (r"(?:in )?(?:which|what) module is (?:the function )?(.+?)"
          r"(?: defined)?(?: in)?", "module", 1),
-        (r"where is (?:the function )?(.+?) defined", "module", 1),
         (r"where does (.+?) live", "module", 1),
     )
     for pattern, fwords, irow in specific:

@@ -134,7 +134,7 @@
    }
   ]
  },
- "held": 6,
+ "held": 5,
  "language": {
   "counts": {
    "prose": 45,
@@ -182,7 +182,7 @@
   "S3": true,
   "S4": true,
   "S5": true,
-  "S6": true
+  "S6": false
  },
  "marks_declared": [
   "S1",
@@ -197,11 +197,12 @@
   "S2",
   "S3",
   "S4",
-  "S5",
+  "S5"
+ ],
+ "marks_missed": [
   "S6"
  ],
- "marks_missed": [],
- "module_digest": "d0f6a1beb63ff9439919d4800bf032825e141280842e376014b672af34ed8d14",
+ "module_digest": "3f14eba117726cb51be836ed15dc2242c2578840a0494ef6c4b128a0055e34b1",
  "of": 6,
  "phase": 305,
  "prior_studies": {
@@ -209,19 +210,23 @@
    "held": 8,
    "marks_missed": [],
    "of": 8,
-   "stored_current": true
+   "stored_current": false
   },
   "phase_303": {
-   "held": 6,
-   "marks_missed": [],
+   "held": 5,
+   "marks_missed": [
+    "P6"
+   ],
    "of": 6,
    "stored_current": true
   },
   "phase_304": {
-   "held": 6,
-   "marks_missed": [],
+   "held": 5,
+   "marks_missed": [
+    "L6"
+   ],
    "of": 6,
-   "stored_current": true
+   "stored_current": false
   }
  },
  "shapes": {

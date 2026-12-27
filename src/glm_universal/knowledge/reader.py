@@ -38,6 +38,10 @@ original is found, the original's behaviour is the spec.*
 ``glm_universal.integrity`` rather than ``hashlib`` (the D9 digest
 inventory declares no digest site here); every digest value is unchanged.*
 
+*Last altered 27 December 2026 (T10: `.venv` is added to
+``SKIP_DIRECTORIES``, so a rebuilt virtual environment is never walked as
+corpus; it is already in ``corpus/inventory.py``'s skip set).*
+
 *Last altered 31 October 2026 (repository check): four repairs of the
 reconstruction.  (1) Python files were all dropped: ``_read_python`` called
 ``ast.get_docstring`` on every node of the tree, which raises ``TypeError``
@@ -126,6 +130,7 @@ REPOSITORY_ROOT = _HERE.parent.parent.parent.parent
 SKIP_DIRECTORIES: FrozenSet[str] = frozenset({
     ".git",
     ".lake",
+    ".venv",               # a virtual environment is a tool, not the corpus
     "__pycache__",
     ".pytest_cache",
     "_knowledge_cache",   # the knowledge cache itself -- regenerated on demand

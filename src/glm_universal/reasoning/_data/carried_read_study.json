@@ -228,12 +228,12 @@
    }
   ]
  },
- "source_digest": "12a4ede32e678c0d3510382fc6dcf0d81f309ed6a21b937dcd0f84ba598090cc",
+ "source_digest": "36a25d269a7050a5c2f002d154e92126dd49005d22e3be7715c2b4b07349eb98",
  "switches": "fold_machine.ON and tool_machine.ON off",
  "taken": 12,
  "typed": {
   "admitted": 54,
-  "answered": 178,
+  "answered": 177,
   "by_kind": {
    "arith": 9,
    "convert": 13,

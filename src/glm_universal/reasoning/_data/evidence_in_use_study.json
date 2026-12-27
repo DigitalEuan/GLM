@@ -10,7 +10,7 @@
  },
  "U3": {
   "cases": 245,
-  "passed": 242
+  "passed": 245
  },
  "U4": {
   "cases": 194,
@@ -45,7 +45,7 @@
  "U6": {
   "bound": 900,
   "jobs": 2,
-  "seconds": 2730
+  "seconds": 2208
  },
  "cases": 245,
  "lean": {
@@ -63,12 +63,12 @@
   "L1": true,
   "U1": true,
   "U2": true,
-  "U3": false,
+  "U3": true,
   "U4": true,
   "U5": true,
   "U6": false
  },
- "met": 5,
+ "met": 6,
  "quoted": [
   "corpus/_data/document_addresses.json",
   "corpus/_data/lean_measurements.json",
@@ -188,6 +188,6 @@
   "runtime/_data/respell_table.json",
   "wheels/_data/provisional.json"
  ],
- "source_digest": "d57aa4426ce1fe053e676d89ba1def53193bc400a82162f8d1ee8d284a3bbc57",
+ "source_digest": "97a4099254977749ff217c4ebc5897082a96cfe14418b53a578e178be9dd8a87",
  "taken": 7
 }

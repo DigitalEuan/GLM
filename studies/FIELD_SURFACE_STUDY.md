@@ -61,10 +61,10 @@ fields of water                      -- the field names that row answers to
 | `carrier:physics` | `carrier` | 726 | 7 | the attributes every carrier of the physics register keeps |
 | `carrier:spatial` | `carrier` | 28 | 7 | the attributes every carrier of the spatial register keeps |
 | `lean` | `address` | 9,859 | 5 | the Lean address book: one row per declaration of the development |
-| `python` | `code` | 12,444 | 6 | the package's own top-level functions and classes, read by an AST walk |
+| `python` | `code` | 12,455 | 6 | the package's own top-level functions and classes, read by an AST walk |
 | `function` | `function` | 3 | 26 | the declared zero-argument functions whose returned mapping is addressable by key |
 
-15 tables, 23,633 rows and 135,362 addressable (row, field) pairs over 199 distinct field names.
+15 tables, 23,644 rows and 135,428 addressable (row, field) pairs over 199 distinct field names.
 <!-- end generated -->
 
 Four things about that list are deliberate.

@@ -1,43 +1,43 @@
 {
  "corpus": {
   "corpus": {
-   "digest": "a24deba6bded8414f041bcba7459529816d562b34be558b3caeeaa2e315216da",
-   "documents": 6663,
-   "sentences": 422304
+   "digest": "edb358d8e2788a0380e2fe1d57d2019a90c772c5459f21fedf7814dfbdb08f10",
+   "documents": 5718,
+   "sentences": 353729
   },
   "noise": {
-   "folders": 501,
+   "folders": 419,
    "read": 1000,
    "readers": {
     "frictionless": {
-     "final_correct": 257,
-     "into_truth": 236,
-     "returns": 15,
-     "switches": 730
+     "final_correct": 250,
+     "into_truth": 228,
+     "returns": 14,
+     "switches": 717
     },
     "noise r/16": {
-     "final_correct": 238,
-     "into_truth": 204,
-     "returns": 6,
-     "switches": 634
+     "final_correct": 236,
+     "into_truth": 197,
+     "returns": 1,
+     "switches": 621
     },
     "noise r/4": {
-     "final_correct": 188,
-     "into_truth": 138,
-     "returns": 2,
-     "switches": 409
+     "final_correct": 182,
+     "into_truth": 128,
+     "returns": 0,
+     "switches": 374
     },
     "noise r/8": {
-     "final_correct": 215,
-     "into_truth": 172,
-     "returns": 3,
-     "switches": 533
+     "final_correct": 221,
+     "into_truth": 173,
+     "returns": 1,
+     "switches": 505
     },
     "stick 1/4": {
-     "final_correct": 208,
-     "into_truth": 164,
-     "returns": 4,
-     "switches": 478
+     "final_correct": 195,
+     "into_truth": 144,
+     "returns": 1,
+     "switches": 430
     }
    },
    "scale": "directory",
@@ -585,78 +585,78 @@
   },
   "wear": {
    "distinct": {
-    "contact": 698,
-    "loaded": 615,
-    "loaded_worn": 613,
-    "patch": 539,
-    "worn": 687
+    "contact": 691,
+    "loaded": 632,
+    "loaded_worn": 626,
+    "patch": 551,
+    "worn": 683
    },
    "most_frequent": {
     "contact": [
-     "same way",
-     11
+     "the two diagonals outside it exactly when white d 1 odd parity",
+     14
     ],
     "loaded": [
      "the same way",
-     32
+     36
     ],
     "loaded_worn": [
      "the same way",
-     32
+     36
     ],
     "patch": [
      "the same way",
-     47
+     54
     ],
     "worn": [
      "the two diagonals outside it exactly when the",
-     17
+     14
     ]
    },
    "overlap": {
-    "contact": 725,
-    "loaded": 806,
-    "loaded_worn": 804,
-    "patch": 735,
-    "worn": 755
+    "contact": 730,
+    "loaded": 847,
+    "loaded_worn": 828,
+    "patch": 737,
+    "worn": 758
    },
    "stops": {
     "contact": {
-     "cycle": 56,
-     "end": 355,
-     "limit": 246,
-     "refusal": 343
+     "cycle": 70,
+     "end": 341,
+     "limit": 266,
+     "refusal": 323
     },
     "loaded": {
-     "cycle": 136,
-     "end": 507,
-     "limit": 162,
-     "refusal": 195
+     "cycle": 46,
+     "end": 527,
+     "limit": 180,
+     "refusal": 247
     },
     "loaded_worn": {
-     "cycle": 139,
-     "end": 511,
-     "limit": 147,
-     "refusal": 203
+     "cycle": 35,
+     "end": 522,
+     "limit": 143,
+     "refusal": 300
     },
     "patch": {
-     "cycle": 73,
-     "end": 549,
-     "limit": 80,
-     "refusal": 298
+     "cycle": 35,
+     "end": 536,
+     "limit": 91,
+     "refusal": 338
     },
     "worn": {
-     "cycle": 74,
-     "end": 361,
-     "limit": 211,
-     "refusal": 354
+     "cycle": 61,
+     "end": 371,
+     "limit": 191,
+     "refusal": 377
     }
    },
    "touches_spent": {
-    "loaded_worn": 5723,
-    "worn": 7838
+    "loaded_worn": 5419,
+    "worn": 7349
    }
   }
  },
- "source_digest": "aa6238720aa866195fd8a64997becdff4dc200a3c73a4386dd7c94f0d1f452f4"
+ "source_digest": "73bb83c05deae788a8146f32c857f5aeb06134464c12ff041f3c41b28266f3c6"
 }

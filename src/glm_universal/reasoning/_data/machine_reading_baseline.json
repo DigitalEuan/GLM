@@ -1481,10 +1481,10 @@
   "caveat": "the held-out sets were written by the same author as the frames, an hour before them, so they measure phrasing the author anticipated as well as phrasing he did not; the stress set was written knowing the frames and is evidence of safety rather than of reach. Every gained answer is an operation the system already had, reached from English: the table gains are coverage, not reasoning.",
   "census": {
    "ambiguous": 0,
-   "answered": 178,
-   "candidates": 190,
-   "fallthrough": 35,
-   "licensed": 178,
+   "answered": 177,
+   "candidates": 189,
+   "fallthrough": 36,
+   "licensed": 177,
    "refused": 12,
    "unlicensed": 12
   },
@@ -1497,7 +1497,7 @@
    "describe": 8,
    "dimension": 7,
    "extremum": 2,
-   "field": 57,
+   "field": 56,
    "gcd-lcm": 9,
    "inverse-relation": 2,
    "meaning": 5,
@@ -1519,11 +1519,11 @@
    "refused": 31,
    "wrong": 1
   },
-  "gained_total": 170,
+  "gained_total": 169,
   "gains": {
    "address": 2,
    "derive": 90,
-   "table": 78
+   "table": 77
   },
   "held_bare": {
    "correct": 4,
@@ -2417,21 +2417,21 @@
     "verdict": "answered"
    },
    {
-    "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+    "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
     "bare": "refused",
     "expect": [
      "norm_escalation"
     ],
-    "faculty": "table",
-    "frame": "field",
-    "gained": true,
+    "faculty": "",
+    "frame": "",
+    "gained": false,
     "key": "prog-python",
-    "plan": "field module of rung_audit",
-    "planned": "correct",
+    "plan": "",
+    "planned": "refused",
     "question": "where is rung_audit defined?",
-    "reason": "",
+    "reason": "no frame read the question",
     "set": "probe-paraphrase",
-    "verdict": "answered"
+    "verdict": "fallthrough"
    },
    {
     "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
@@ -5417,9 +5417,9 @@
      "wrong": 0
     },
     "planned": {
-     "correct": 26,
+     "correct": 25,
      "correct-refusal": 1,
-     "refused": 7,
+     "refused": 8,
      "wrong": 0
     }
    },
@@ -5700,5 +5700,5 @@
    "is energy less abstract than water?"
   ]
  },
- "source_digest": "264a701a30277a6cef68cbc371e7bb7d36233f71861c6d617cb34efc6ca5a9a3"
+ "source_digest": "6af114e4742931f772b093fd956ea1fb3239406596ea9f93e0ac737d127d7535"
 }
