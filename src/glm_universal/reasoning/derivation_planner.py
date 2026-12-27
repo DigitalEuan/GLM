@@ -22,6 +22,16 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 27 December 2026 (T8, Stage 1 batch 3: the power law -- ``power =
+work / time`` -- added in this cold module under the same four preconditions,
+with units J and s, exact rational arithmetic, and a zero time refused; its
+tests are in ``test_derivation_planner.py``).*
+
+*Last altered 27 December 2026 (T8, Stage 1 batch 2: the work law -- ``work =
+force x distance`` -- added in this cold module under the same four
+preconditions, with units N and m and exact rational arithmetic; its tests are
+in ``test_derivation_planner.py``).*
+
 *Last altered 27 December 2026 (T8, Stage 1: the pressure law -- ``pressure =
 force / area`` -- added in this cold module under the same four preconditions,
 with units N and m^2 and exact rational arithmetic; its tests are in
@@ -249,6 +259,10 @@ LAWS: Dict[str, Law] = {
     #  preconditions and needs no column of answers.
     "pressure": Law("pressure", "pressure = force / area",
                     ("a force", "an area")),
+    "work": Law("work", "work = force x distance",
+                ("a force", "a distance")),
+    "power": Law("power", "power = work / time",
+                 ("a work", "a time")),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -421,6 +435,10 @@ def _asked_law(question: str) -> Optional[str]:
         return "molar mass"
     if "fraction of the mass" in text:
         return "fraction"
+    if "power" in text:
+        return "power"
+    if "work" in text:
+        return "work"
     if "speed" in text:
         return "speed"
     if "density" in text:
@@ -454,6 +472,10 @@ def _named_law(question: str) -> Optional[str]:
         return "maximum"
     if "pressure = force / area" in tail:
         return "pressure"
+    if "work = force x distance" in tail:
+        return "work"
+    if "power = work / time" in tail:
+        return "power"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -790,6 +812,14 @@ def plan_task(task: Task) -> Dict[str, object]:
                                 or "area" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a force and an "
                         "area, and one is not declared", law.says, plan)
+    if asked == "work" and ("force" not in by_name
+                            or "distance" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a force and a "
+                        "distance, and one is not declared", law.says, plan)
+    if asked == "power" and ("work" not in by_name
+                             or "time" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a work and a "
+                        "time, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -901,6 +931,24 @@ def _unit_check(asked: str,
         if unit_of("area") not in ("m^2", "?"):
             return unit_of("area"), (
                 f"area is in {unit_of('area')} where m^2 is required, and no "
+                "conversion is licensed")
+    if asked == "work":
+        if unit_of("force") not in ("N", "?"):
+            return unit_of("force"), (
+                f"force is in {unit_of('force')} where N is required, and no "
+                "conversion is licensed")
+        if unit_of("distance") not in ("m", "?"):
+            return unit_of("distance"), (
+                f"distance is in {unit_of('distance')} where m is required, "
+                "and no conversion is licensed")
+    if asked == "power":
+        if unit_of("work") not in ("J", "?"):
+            return unit_of("work"), (
+                f"work is in {unit_of('work')} where J is required, and no "
+                "conversion is licensed")
+        if unit_of("time") not in ("s", "?"):
+            return unit_of("time"), (
+                f"time is in {unit_of('time')} where s is required, and no "
                 "conversion is licensed")
     if asked == "conversion":
         factor_unit = unit_of("factor")
@@ -2061,6 +2109,20 @@ def _compute(asked: str,
             raise LawRefusal("the area is zero, so no pressure is defined")
         pressure = force / area
         return f"{render(pressure)} N/m^2", render(pressure)
+    if asked == "work":
+        force, distance = value_of("force"), value_of("distance")
+        if force is None or distance is None:
+            return None
+        work = force * distance
+        return f"{render(work)} J", render(work)
+    if asked == "power":
+        work, time = value_of("work"), value_of("time")
+        if work is None or time is None:
+            return None
+        if time == 0:
+            raise LawRefusal("the time is zero, so no power is defined")
+        power = work / time
+        return f"{render(power)} W", render(power)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:
