@@ -35,6 +35,11 @@ certificate now states the exact closed form for a non-zero offset c -- for
 multiplier m = 1 - eta*a not equal to 1,
 x_t = m^t*x_0 + eta*a*c*(1 - m^t)/(1 - m), and for m = 1,
 x_t = x_0 + t*eta*a*c -- and its tests sit in ``test_dynamics_templates.py``).*
+
+*Last altered 27 December 2026 (T8, Stage 1 batch 7: the distance law
+``gd_distance_law`` certifies that after t steps the distance to the offset c
+is exactly the starting distance times m^t, so the distance shrinks, holds or
+grows with the multiplier; its tests sit in ``test_dynamics_templates.py``).*
 """
 from __future__ import annotations
 
@@ -53,6 +58,7 @@ __all__ = [
     "template_names",
     "templates_report",
     "gd_closed_form",
+    "gd_distance_law",
 ]
 
 
@@ -101,6 +107,48 @@ def gd_closed_form(eta: Fraction, a: Fraction, c: Fraction, t: int,
     if m == 1:
         return x0 + Fraction(t) * eta * a * c
     return m ** t * x0 + eta * a * c * (1 - m ** t) / (1 - m)
+
+
+def gd_distance_law(eta: Fraction, a: Fraction, c: Fraction, t: int,
+                    x0: Fraction = Fraction(1)) -> Dict[str, object]:
+    """The distance law for gradient descent, certified by the closed form.
+
+    For the step x_{t+1} = x_t - eta*a*(x_t - c) with m = 1 - eta*a, the
+    distance to the offset obeys x_t - c = m^t*(x_0 - c) for every rational
+    set of parameters, including m = 1.  So after t steps the distance is the
+    starting distance times m^t: it shrinks when |m| < 1, holds when |m| = 1
+    and grows when |m| > 1.  Exact rational arithmetic only (D7).
+    """
+    if t < 0:
+        raise ValueError("a gradient-descent step count is not negative")
+    m = 1 - eta * a
+    x_t = gd_closed_form(eta, a, c, t, x0)
+    start_distance = x0 - c
+    distance = x_t - c
+    factor = m ** t
+    holds = distance == factor * start_distance
+    as_signed = abs(m)
+    if as_signed < 1:
+        direction = "shrinks"
+    elif as_signed == 1:
+        direction = "holds"
+    else:
+        direction = "grows"
+    certificate = (
+        f"after {t} gradient-descent step(s) the distance x_t - c equals "
+        f"the starting distance x_0 - c = {start_distance} times m^t = "
+        f"{factor} (m = {m}), giving {distance}; with |m| = {as_signed} "
+        f"compared with 1 the distance {direction}")
+    return {
+        "steps": t,
+        "multiplier": m,
+        "factor": factor,
+        "x_t": x_t,
+        "start_distance": start_distance,
+        "distance": distance,
+        "holds": holds,
+        "certificate": certificate,
+    }
 
 
 def _decide_gd(record: Mapping[str, object],
@@ -238,7 +286,8 @@ TEMPLATES: Dict[str, DynamicsTemplate] = {
         needs=("eta", "a"),
         family="gradient descent with step eta and curvature a",
         law="x_t = (1 - eta*a)^t x_0; the sign of 1 - eta*a against 1 "
-            "decides convergence, marginality or divergence",
+            "decides convergence, marginality or divergence; the distance "
+            "to the offset c is the starting distance times (1 - eta*a)^t",
         decides=True,
         decider=_decide_gd,
     ),
