@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 27 December 2026 (T8, Stage 1: the pressure law -- ``pressure =
+force / area`` -- added in this cold module under the same four preconditions,
+with units N and m^2 and exact rational arithmetic; its tests are in
+``test_derivation_planner.py``).*
+
 *Last altered 15 December 2026 (Phase 294, `BUILD_ORDER.md` #4: an
 answered squared-distance plan carries its Lean certificate record from
 :mod:`reasoning.derivation_certificates` on `"certificate"`, so the geometry
@@ -239,6 +244,11 @@ LAWS: Dict[str, Law] = {
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
     "force": PHYSICS_LAWS["force"],       # type: ignore[dict-item]
+    #  A law added in a cold module (T8, 27 December 2026): pressure is the
+    #  quotient of two exact quantities, so it keeps the same four
+    #  preconditions and needs no column of answers.
+    "pressure": Law("pressure", "pressure = force / area",
+                    ("a force", "an area")),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -419,6 +429,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "conversion"
     if "greatest" in text or "which of" in text:
         return "maximum"
+    if "pressure" in text:
+        return "pressure"
     if "area" in text:
         return "area"
     if "force" in text:
@@ -440,6 +452,8 @@ def _named_law(question: str) -> Optional[str]:
         return "molar mass"
     if "maximum over a column" in tail:
         return "maximum"
+    if "pressure = force / area" in tail:
+        return "pressure"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -772,6 +786,10 @@ def plan_task(task: Task) -> Dict[str, object]:
             if name not in by_name:
                 return _refusal("law", f"refused: {law.says} needs {name}, and "
                                 "none is declared", f"no {name}", plan)
+    if asked == "pressure" and ("force" not in by_name
+                                or "area" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a force and an "
+                        "area, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -875,6 +893,15 @@ def _unit_check(asked: str,
             return unit_of("volume"), (
                 f"volume is in {unit_of('volume')} where cm^3 is required, and "
                 "no conversion is licensed")
+    if asked == "pressure":
+        if unit_of("force") not in ("N", "?"):
+            return unit_of("force"), (
+                f"force is in {unit_of('force')} where N is required, and no "
+                "conversion is licensed")
+        if unit_of("area") not in ("m^2", "?"):
+            return unit_of("area"), (
+                f"area is in {unit_of('area')} where m^2 is required, and no "
+                "conversion is licensed")
     if asked == "conversion":
         factor_unit = unit_of("factor")
         if factor_unit and factor_unit != "?":
@@ -2026,6 +2053,14 @@ def _compute(asked: str,
         if mass is None or volume is None:
             return None
         return f"{render(mass / volume)} g/cm^3", render(mass / volume)
+    if asked == "pressure":
+        force, area = value_of("force"), value_of("area")
+        if force is None or area is None:
+            return None
+        if area == 0:
+            raise LawRefusal("the area is zero, so no pressure is defined")
+        pressure = force / area
+        return f"{render(pressure)} N/m^2", render(pressure)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:

@@ -5,6 +5,11 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 27 December 2026 (T8, Stage 1: tests for the pressure law,
+``pressure = force / area``, added in the cold ``reasoning/derivation_planner``
+module -- the exact answer, a fraction answer, the four preconditions in order,
+a zero area refused, and a changed premise moving the answer).*
+
 *Last altered 15 December 2026 (Phase 293, `BUILD_ORDER.md` #4: the
 information-inequality program of `runtime/derivation_two_frames` is a law of
 the planner -- all 16 declared inequalities exact through it (16 of 16, 0
@@ -1272,6 +1277,59 @@ class TestTheInformationInequalityLaw:
         assert got["verdict"].kind == "proved"
         assert got["problem"].claim_text == "H(X) + H(Y) >= H(X,Y)"
         assert dp.ask_information_inequality("what is entropy?") is None
+
+class TestThePressureLaw:
+    def test_a_declared_pressure_answers_exactly(self):
+        got = dp.plan_declared(
+            "force=25 N; area=5 m^2 at what is its pressure")
+        assert got["ok"]
+        assert got["answer"] == "5 N/m^2"
+        assert got["value"] == "5"
+        assert got["law"] == "pressure"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "force=10 N; area=3 m^2 at what is its pressure")
+        assert got["ok"]
+        assert got["answer"] == "10/3 N/m^2"
+        assert got["value"] == "10/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("force=10 N at what is its pressure")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "force=hole N; area=2 m^2 at what is its pressure")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit = dp.plan_declared(
+            "force=10 N; area=2 cm^2 at what is its pressure")
+        assert not unit["ok"] and unit["precondition"] == "unit"
+        assert unit["witness"] == "cm^2"
+        unknowns = dp.plan_declared(
+            "force=? N; area=2 m^2 at what is its pressure")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_area_is_refused_not_divided(self):
+        got = dp.plan_declared(
+            "force=10 N; area=0 m^2 at what is its pressure")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_premise_moves_the_answer(self):
+        first = dp.plan_declared(
+            "force=10 N; area=2 m^2 at what is its pressure")
+        second = dp.plan_declared(
+            "force=12 N; area=2 m^2 at what is its pressure")
+        assert first["answer"] == "5 N/m^2"
+        assert second["answer"] == "6 N/m^2"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "force=10 N; area=2 m^2 at what is its pressure using the law "
+            "pressure = force / area")
+        assert got["ok"] and got["law"] == "pressure"
+
 
 class TestTheMarks:
     def test_the_report_holds_all_three(self):

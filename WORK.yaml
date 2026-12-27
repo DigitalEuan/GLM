@@ -291,7 +291,7 @@ development_todo:
   - id: T8
     title: "Deepen derivation in cold modules (no cache churn)"
     stage: ready
-    next: "Stage 1. Add new laws and certificates in `reasoning/derivation_planner.py`, `dynamics_templates.py` and `layer_escalation.py`, with tests only. These files are in no stored measurement, so no cache goes stale. To count a new result in the ledger, `reasoning/blockers.py` and `typed_plans.py` do go stale (2 caches): a small retake."
+    next: "Stage 1. Batch 1 done 27 December 2026: the pressure law (`pressure = force / area`, units N and m^2, exact rational, four preconditions in order, zero area refused) added to the cold `reasoning/derivation_planner.py` with tests in `test_derivation_planner.py` only; no stored measurement lists the module in its `_SOURCES`, so no cache goes stale. Next: one more cold law or certificate in `dynamics_templates.py` or `layer_escalation.py`, with its test only. To count a new result in the ledger, `reasoning/blockers.py` and `typed_plans.py` do go stale (2 caches): a small retake."
   - id: T9
     title: "Typed multi-turn state as a new cold module"
     stage: ready
