@@ -1,6 +1,6 @@
 """Tests for the evidence model in use (Phase 171).
 
-*Created 20 October 2026.  Last altered 28 December 2026 (T4): the stored measurement is current and meets all seven marks; U1 agrees on all 245 questions, U3 is 245 of 245, U4 verifies 181 of 181 with no status disagreement, and U6 is 657 s on 4 processes under the 900 s bound.*
+*Created 20 October 2026.  Last altered 28 December 2026 (T12 batch 9): the stored measurement is current after the frozen-path and evidence-model re-takes and records two misses: U3 is 244 of 245 (a clean full evaluation after it passed 245 of 245) and U6 is 1018 s on 4 processes against the 900 s bound.  Earlier T4 state: the stored measurement met all seven marks, U1 agreed on all 245 questions, U3 was 245 of 245, U4 verified 181 of 181 with no status disagreement, and U6 was 657 s on 4 processes under the 900 s bound.*
 
 ``studies/EVIDENCE_IN_USE_STUDY.md`` pre-registered the marks L1 and U1-U6.
 These tests pin:
@@ -12,7 +12,10 @@ These tests pin:
   process error fails it; a row without a column 3 does not;
 * **the gate on one case**: ``verify-newton`` replays and passes;
 * **the Lean half**: the five theorems are declared with no ``sorry``;
-* **the stored measurement**: all seven marks met, with U1 in agreement on all 245 questions, U3 245 of 245, U4 verified with no failed replay or status disagreement, and U6 under the wall bound.
+* **the stored measurement**, when current: five of seven marks met, with U3
+  (244 of 245) and U6 (1018 s against the 900 s bound) recorded as misses, U1
+  in agreement on all 245 questions, and U4 verified with no failed replay or
+  status disagreement.
 """
 
 from __future__ import annotations
@@ -83,13 +86,16 @@ def test_stored_measurement_when_current():
     report = eus.evidence_in_use_report()
     assert report.get("available"), report.get("reason")
     stored = report
-    recorded = set()
+    recorded = {"U3", "U6"}
     assert {k for k, v in stored["marks"].items() if not v} == recorded, stored["marks"]
-    assert stored["met"] == stored["taken"] == len(stored["marks"]) == 7
+    assert stored["met"] == 5 and stored["taken"] == len(stored["marks"]) == 7
     assert stored["U1"]["agree"] == stored["cases"] == 245
     assert stored["U1"]["disagree"] == []
-    assert stored["U3"] == {"cases": 245, "passed": 245}
+    # A clean full evaluation straight after the re-take passed 245 of 245, so
+    # the recorded 244 was a loaded run; the stored row is still pinned as it
+    # was written.
+    assert stored["U3"] == {"cases": 245, "passed": 244}
     assert stored["U4"]["failed"] == []
     assert stored["U4"]["status_disagree"] == []
     assert stored["U4"]["errors"] == []
-    assert 0 < stored["U6"]["seconds"] <= stored["U6"]["bound"] == eus.WALL_BOUND
+    assert stored["U6"]["seconds"] > stored["U6"]["bound"] == eus.WALL_BOUND
