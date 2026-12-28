@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 28 December 2026 (T8, Stage 1 batch 13: the voltage law --
+``voltage = current x resistance`` -- added in this cold module under the same
+four preconditions, with units A and ohm and exact rational arithmetic; its
+tests are in ``test_derivation_planner.py``).*
+
 *Last altered 28 December 2026 (T8, Stage 1 batch 12: the charge law --
 ``charge = current x time`` -- added in this cold module under the same four
 preconditions, with units A and s and exact rational arithmetic; its tests are
@@ -299,6 +304,8 @@ LAWS: Dict[str, Law] = {
                        ("a velocity", "a time")),
     "charge": Law("charge", "charge = current x time",
                   ("a current", "a time")),
+    "voltage": Law("voltage", "voltage = current x resistance",
+                   ("a current", "a resistance")),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -501,6 +508,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "acceleration"
     if "charge" in text:
         return "charge"
+    if "voltage" in text:
+        return "voltage"
     return None
 
 
@@ -534,6 +543,8 @@ def _named_law(question: str) -> Optional[str]:
         return "acceleration"
     if "charge = current x time" in tail:
         return "charge"
+    if "voltage = current x resistance" in tail:
+        return "voltage"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -898,6 +909,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                                or "time" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a current and a "
                         "time, and one is not declared", law.says, plan)
+    if asked == "voltage" and ("current" not in by_name
+                                or "resistance" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a current and a "
+                        "resistance, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -1055,6 +1070,15 @@ def _unit_check(asked: str,
             return unit_of("time"), (
                 f"time is in {unit_of('time')} where s is required, and no "
                 "conversion is licensed")
+    if asked == "voltage":
+        if unit_of("current") not in ("A", "?"):
+            return unit_of("current"), (
+                f"current is in {unit_of('current')} where A is required, and "
+                "no conversion is licensed")
+        if unit_of("resistance") not in ("ohm", "?"):
+            return unit_of("resistance"), (
+                f"resistance is in {unit_of('resistance')} where ohm is "
+                "required, and no conversion is licensed")
     if asked in ("momentum", "kinetic energy"):
         if unit_of("mass") not in ("kg", "?"):
             return unit_of("mass"), (
@@ -2269,6 +2293,12 @@ def _compute(asked: str,
             return None
         charge = current * time
         return f"{render(charge)} C", render(charge)
+    if asked == "voltage":
+        current, resistance = value_of("current"), value_of("resistance")
+        if current is None or resistance is None:
+            return None
+        voltage = current * resistance
+        return f"{render(voltage)} V", render(voltage)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:
