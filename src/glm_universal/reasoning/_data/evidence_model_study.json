@@ -8408,7 +8408,7 @@
    "theorems_declared": [],
    "witness": [
     "continuation=integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way",
-    "counts=25/37,18/27,22/22,14/32,8/20,7/28,39/106,15/40,15/16,21/90,10/21,10/10,10/10,99/187,503/25377,214/8144",
+    "counts=25/37,18/27,22/22,14/32,8/20,7/28,39/106,15/40,15/16,21/90,10/21,10/10,10/10,99/187,503/25378,214/8146",
     "prefix=a digest addresses",
     "reading=continue",
     "stop=end",
@@ -8442,7 +8442,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "'seven' sits at the Leech point (71, 45, 55, 27, 19, 1, 63, 1, 53, 45, 27, 55, 17, 27, 37, 17, 1, 1, 63, -1, 45, 27, 1, 27) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, '3 _' 3, 'with _' 6, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ with' 3. Its nearest words on the lattice (squared distance): five (2832), four (2912), ten (2976), three (2976), six (3088), two (3280), one (5440), twelve (5952), nine (6016), data (6368). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 322 from that middle squared, with 3 coordinates raised and 18 lowered (highest 'the _' at 8, '_ of' at 7, 'of _' at 7); the nearest word 'five' lies 2832 away on the lattice, reached along 'by _' -27, '2 _' +25, '1 _' -19; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 680 of 9761 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6368).",
+   "answer": "'seven' sits at the Leech point (71, 45, 55, 27, 19, 1, 63, 1, 53, 45, 27, 55, 17, 27, 37, 17, 1, 1, 63, -1, 45, 27, 1, 27) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, '3 _' 3, 'with _' 6, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ with' 3. Its nearest words on the lattice (squared distance): five (2736), four (2912), ten (2976), three (2976), six (3088), two (3280), one (5440), twelve (5952), nine (6016), data (6368). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 322 from that middle squared, with 3 coordinates raised and 18 lowered (highest 'the _' at 8, '_ of' at 7, 'of _' at 7); the nearest word 'five' lies 2736 away on the lattice, reached along '2 _' +26, 'by _' -26, '1 _' -20; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 679 of 9761 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6368).",
    "boundary": "certified",
    "budget": {
     "steps": 1
@@ -8468,7 +8468,7 @@
     "anchors=the,a,and,is,1,0,of,2,in,by,3,with",
     "bound=6368",
     "certificate=certified_complete",
-    "compared=680",
+    "compared=679",
     "coordinates=8,5,6,3,2,0,7,0,6,5,3,6,2,3,4,2,0,0,7,0,5,3,0,3",
     "points=1",
     "readback=True",
@@ -9584,6 +9584,6 @@
    "witness": []
   }
  ],
- "source_digest": "8ee4030c40be2bbb1e94916d0012b4ca0240cf2cddcb21abea4e63cbc022630f",
+ "source_digest": "e22c18da14db27891f63ca2e2ed33cb3d62add7635d11db664b06a50fa35fe33",
  "taken": 9
 }
