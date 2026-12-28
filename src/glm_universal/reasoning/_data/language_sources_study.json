@@ -125,7 +125,7 @@
    }
   ]
  },
- "held": 5,
+ "held": 6,
  "language": {
   "counts": {
    "prose": 45,
@@ -202,7 +202,7 @@
   "L3": true,
   "L4": true,
   "L5": true,
-  "L6": false
+  "L6": true
  },
  "marks_declared": [
   "L1",
@@ -217,11 +217,10 @@
   "L2",
   "L3",
   "L4",
-  "L5"
- ],
- "marks_missed": [
+  "L5",
   "L6"
  ],
+ "marks_missed": [],
  "module_digest": "cd78192376ade7f23ac29902e814dc81b7f082cd2d52dd0bf937d04dda03a077",
  "of": 6,
  "phase": 304,

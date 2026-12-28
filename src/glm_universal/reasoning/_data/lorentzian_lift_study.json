@@ -22,7 +22,7 @@
   }
  },
  "marks": {
-  "L": false,
+  "L": true,
   "M1": true,
   "M10": true,
   "M11": false,
@@ -35,7 +35,7 @@
   "M8": true,
   "M9": true
  },
- "met": 10,
+ "met": 11,
  "several": {
   "4+0": {
    "first_min": {

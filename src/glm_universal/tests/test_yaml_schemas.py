@@ -41,14 +41,16 @@ def _yaml_available() -> bool:
 class TestYamlSchemaRegistry(unittest.TestCase):
     """The registry itself."""
 
-    def test_five_schemas_are_registered(self):
-        """The five schemas named in the protocol are all registered."""
+    def test_six_schemas_are_registered(self):
+        """The six schemas in the registry are all registered (28 December
+        2026: `glm-work/v1` joined the five study schemas)."""
         expected = {
             "glm-study/v1",
             "glm-study-index/v1",
             "glm-study-rounds/v1",
             "glm-study-card/v1",
             "glm-study-manifest/v1",
+            "glm-work/v1",
         }
         self.assertEqual(set(yml.YAML_SCHEMAS), expected)
 

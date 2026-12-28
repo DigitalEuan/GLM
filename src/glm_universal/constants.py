@@ -656,8 +656,9 @@ WORK_STAGES: Tuple[str, ...] = (
 #: as its own record -- a new item that nothing has run yet, so the pin rises
 #: with it rather than the growth going unrecorded (`reasoning/intake_census.py`).
 #: (Added 13 December 2026, Phase 249; lowered by Phase 252; raised to 8 by
-#: Phase 255.)
-INTAKE_NEVER_RUN: int = 8
+#: Phase 255.  Last altered 28 December 2026, T12 bookkeeping: lowered to 2;
+#: only `lean_recovery` and `lean_to_add` remain never run.)
+INTAKE_NEVER_RUN: int = 2
 
 #: How many parts of the machine nothing runs -- a package module no other
 #: file names, or a tool no test names and no English opening reaches
