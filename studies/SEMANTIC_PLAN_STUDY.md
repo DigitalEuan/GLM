@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Through the planner the frozen probe passes the mark declared before it was first run, and the held-out questions committed before the planner existed are answered or correctly refused in all but one; the one wrong answer is a register reading that disagrees with the world, not a misreading of the question, and two licensed readings that disagree are refused with both named.
+
+
 *Last altered 15 December 2026 (the probe widens to 34 questions with seven school-operation questions: the planner reads 26 correct, 0 wrong and 8 refused, the grammar 2, 1 and 31; the held-out 110 are unchanged).*
 
 ---

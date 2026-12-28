@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Nine of the ten, which is exactly the number declared reachable before the run: the tenth asks for a comparison across two rows and needs an operation rather than a surface. The whole probe moves from six parsed to fifteen, and none of it is reasoning — a field surface is `table`, the weakest of the three faculties, and every question it moves is one whose answer the system already held.
+
+
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the text is otherwise unchanged.)*
 
 ---

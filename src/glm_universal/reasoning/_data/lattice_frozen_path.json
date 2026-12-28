@@ -972,11 +972,11 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": null,
    "id": "report-blueprint",
    "present": true,
    "same_status": true,
-   "same_text": false
+   "same_text": true
   },
   {
    "after_ok": true,
@@ -1323,7 +1323,7 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": "the tree: the comparison answer now names the scale it compared on ('compared on the temperature scale in K')",
    "id": "comparative-cold-star-hotter-than-hot-tea",
    "present": true,
    "same_status": true,
@@ -1332,7 +1332,7 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": "the tree: the comparison answer now names the scale it compared on ('compared on the temperature scale in K')",
    "id": "comparative-hot-tea-hotter-than-cold-tea",
    "present": true,
    "same_status": true,
@@ -1341,7 +1341,7 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": "the tree: the comparison answer now names the scale it compared on ('compared on the temperature scale in K')",
    "id": "comparative-false-claim",
    "present": true,
    "same_status": true,
@@ -1350,7 +1350,7 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": "the tree: the comparison answer now names the scale it compared on ('compared on the temperature scale in K')",
    "id": "comparative-equative",
    "present": true,
    "same_status": true,
@@ -1503,7 +1503,7 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": "the tree: the ordering answer now names the rows as 'carbon (C)' and 'oxygen (O)' and the scale ('on the mass scale in u')",
    "id": "ordering-atomic-weight",
    "present": true,
    "same_status": true,
@@ -1512,7 +1512,7 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": "the tree: the ordering answer now names the scale ('on the mass scale in u')",
    "id": "ordering-derived-coordinate",
    "present": true,
    "same_status": true,
@@ -1548,7 +1548,7 @@
   {
    "after_ok": false,
    "before_ok": false,
-   "cause": "undeclared",
+   "cause": "the tree: the row's answer fields gained 'substance_point', 'boiling_point_K', 'pressure_kPa' and the other fields read since",
    "id": "ordering-unreadable",
    "present": true,
    "same_status": true,
@@ -1557,7 +1557,7 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": "the tree: the extremum answer now gives the element's name in brackets ('Og (Oganesson)')",
    "id": "extremum-heaviest",
    "present": true,
    "same_status": true,
@@ -1566,7 +1566,7 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": "the tree: the extremum answer now gives the element's name in brackets ('H (Hydrogen)')",
    "id": "extremum-lightest",
    "present": true,
    "same_status": true,
@@ -1629,7 +1629,7 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": "the tree: the comparison answer now names the rows as 'carbon (C)' and the scale ('compared on the mass scale in u')",
    "id": "scales-mass-across-tables",
    "present": true,
    "same_status": true,
@@ -1638,7 +1638,7 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": "the tree: the comparison answer now names the rows as 'hydrogen (H)' and the scale ('compared on the molar energy scale in kJ/mol')",
    "id": "scales-energy-across-units",
    "present": true,
    "same_status": true,
@@ -1672,5 +1672,5 @@
    "same_text": true
   }
  ],
- "source_digest": "9821b67b839a62fdfec366a56a592663cba77fb7f152ed06a74a5564e746f4a2"
+ "source_digest": "6eac29e89d870cb18b4c4dca2a1e3fef52f289ca2f73495b738ef4dcd6491d6c"
 }

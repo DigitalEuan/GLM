@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes, on every mark: the dialect now admits argument unpacking, and the refused program answers equal to CPython as a fresh declared case. Reading the third view only on demand gives the three-view answer on every read inside the fault model while reading a third fewer views. Re-declared correctly, independent faults are resolved by three views with 0 wrong, and two views cannot be helped by any frame, which is proved. All twelve declared marks were met.
+
+
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the text is otherwise unchanged.)*
 
 ---

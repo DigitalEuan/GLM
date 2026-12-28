@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** The seventeen refusals are three different failures: written into the system's own query grammar, six of the twenty questions are answered against two asked in English, ten more are held by a register row or a shipped function that no query kind returns, and four are held by nothing at all, where the refusal is right.
+
+
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; §6 now quotes the English-answered count, a registered figure no document quoted; the text is otherwise unchanged.)*
 
 ---

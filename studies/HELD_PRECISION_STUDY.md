@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Every answered derivation that reads a register value now states the exact interval its answer lies in, carried from the precision the register wrote the value at; two chains are exact because the held value cancels, which step-by-step interval arithmetic would have missed. No verdict or value moved. From Phase 86 the two cancelling chains are refused, because they read a temperature level as a difference, and mark H3 is no longer met (§4).
+
+
 ---
 
 ## 0. Where this comes from

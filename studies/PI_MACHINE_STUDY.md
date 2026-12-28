@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes. Machin's formula, the error bound of the series for `arctan` and the machine's Horner loop in two integers are proved in Lean, and the four integers the machine leaves are proved to enclose π for every number of terms. The summed enclosure is about 10⁻⁵⁷ wide (the declared constant was 10⁻²⁰), certifies 53 terms of π's continued fraction (the constant certified 19), and every one-step π chain the constant admitted is admitted with the same value.
+
+
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the text is otherwise unchanged.)*
 
 ---

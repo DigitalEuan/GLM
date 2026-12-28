@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** The machine can estimate it from the reads, with a measured price: the posterior over the declared grid is exact, the soft floor keeps its promise averaged over the prior in every cell, and the edge refusal catches part of the danger above the grid. At a fixed true rate the promise is not guaranteed: it broke in 2 cells on the grid (1/10, floor 9999/10000), so the declared expectation failed, and in 35 cells at 1/5, above the hunted grid.
+
+
 ---
 
 ## 0. Where this comes from

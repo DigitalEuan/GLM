@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Exact, proved for all `d`: starting the clock `m` steps later costs `m` + (tests skipped), and each wheel has a best phase; the hubs `1^(q−1)0` are hubs for every `q ≥ 2`, and what remains is exactly the codes of length `d ≥ q − 3`; consultation went from 0/11 to 11/11. None of the three prize problems is settled.
+
+
 *Last altered 31 October 2026 (repository check: this tier-0 block added so that the document keeps the corpus's tier contract like the other `RULE30_*` documents; the text below the rule is unchanged).*
 
 ---

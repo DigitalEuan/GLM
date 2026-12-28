@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** The second reading has an exact channel measure: every pair of reads is counted in one census of rate-independent integer tables, and in the hunt it has a working threshold at every declared rate — 9999/10000 up to 1/20 and 999/1000 at 1/10, where the decoder alone has none. The owner's expectation holds; the seven-reading grid still has none at 1/10, because the decoder binds.
+
+
 ---
 
 ## 0. Where this comes from

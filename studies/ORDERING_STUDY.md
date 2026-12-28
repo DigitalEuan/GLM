@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** It answers four of the seven comparisons declared before the run and refuses three, every one of the seven as declared, and the refusals are the result rather than fussiness: two readings of one coordinate are comparable only when they are readings on one scale, and a rescaling of one of them flips the comparison of the bare numbers. It closes the tenth question, so all ten questions the oracle called held and unreachable are now parsed.
+
+
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the text is otherwise unchanged.)*
 
 ---

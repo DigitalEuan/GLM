@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Every question round three refused `INTEGER_UNDECIDED` in the declared corpus and the declared battery is now decided, as declared and in agreement with enumeration, each refutation a tree the column-3 script checks step by step; nothing round three decided moved. The refusal is kept only for a declared limit of search steps.
+
+
 ---
 
 ## 0. Where this comes from

@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes: the ITS-90 fixed-point register holds its fourteen temperatures in degrees Celsius, the scale table's first offset row carries them onto the ITS-90 kelvin column exactly, and the ordering operation, the extremum operation and the stepwise planner read them with every declared case as declared and 0 wrong.
+
+
 *Last altered 17 December 2026 (owner decision: leave the element register at 933.437 K as its frozen source gives it, and keep the 9/250 K (0.036 K) discrepancy against ITS-90 (933.473 K) reported without modifying the register or the Lean file `GLM.CelsiusRegister.aluminium_gap`; it can be amended later in a deliberate, source-verified register update).*
 
 *Last altered 31 October 2026 (repository check: 4 links repointed to where the files now live after the October 2026 reorganisation — the package under `src/glm_universal/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*

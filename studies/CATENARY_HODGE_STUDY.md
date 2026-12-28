@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Taken as an exact audit on the GLM: the finite claims about the Golay code are counted exactly, the item's claims that do not hold are refused, and only the exact audit, the refusals and the controls go on the answering path; the Hodge conjecture and the UBP physical law are not taken.
+
+
 *Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 ---

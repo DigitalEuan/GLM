@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** The 49 open items reduce to 7 tracks of development plus a set of items gated on the owner or on outside material; the measurand register is taken first because six items are that one piece of work and three later tracks read it, and the loop through the planner is taken second because four items are that one piece of work and it is what the standing target calls scarce.
+
+
 ---
 
 ## 0. Where this comes from

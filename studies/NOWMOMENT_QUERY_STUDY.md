@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** No — the Phase 1 query loop works over the package's own carriers, but the item's six rows do not stand as queries: its own rule gives 1 of 6, the accumulator states lie outside its own interval `[0,1)`, the TAX column is not reproduced from any declared carrier, `0xBB67AE` has six nearest codewords, and the loop reads the carrier, not the wording, so a nonsense string given a real query's carrier traces identically (marks Q1–Q6 missed, Q7 and Q8 met).
+
+
 ---
 
 *Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*

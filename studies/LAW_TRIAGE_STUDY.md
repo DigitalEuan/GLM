@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** No. None of the 106 laws passes the service rule, so none is absorbed: three are already served by code the GLM runs, three are refuted by computation from the substrate, and one hundred are retired with a reason each — most because they rest on a pipeline the GLM does not implement or make claims about the world it cannot observe.
+
+
 ---
 
 ## 0. Where this comes from

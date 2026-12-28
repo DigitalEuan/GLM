@@ -63,7 +63,7 @@
     "boundary": "corpus:strong",
     "budget": {
      "documents": 529,
-     "mentions": 1253
+     "mentions": 1254
     },
     "candidates": [],
     "evidence": [
@@ -121,7 +121,7 @@
     "boundary": "corpus:strong",
     "budget": {
      "documents": 456,
-     "mentions": 811
+     "mentions": 871
     },
     "candidates": [],
     "evidence": [
@@ -141,7 +141,7 @@
      "pattern=copula:is",
      "strength=1",
      "source=archive or supplied",
-     "support=4"
+     "support=5"
     ]
    },
    {
@@ -150,7 +150,7 @@
     "boundary": "corpus:strong",
     "budget": {
      "documents": 831,
-     "mentions": 4832
+     "mentions": 4843
     },
     "candidates": [],
     "evidence": [
@@ -4442,7 +4442,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report blueprint: 25 of the blueprint's 39 testable claims are reproduced exactly by the package; 10 are false as written and the ledger records what holds instead; 4 are not shown by the measurement they name; 0 describe a subsystem the package does not have.",
+   "answer": "report blueprint: 26 of the blueprint's 39 testable claims are reproduced exactly by the package; 9 are false as written and the ledger records what holds instead; 4 are not shown by the measurement they name; 0 describe a subsystem the package does not have.",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -4466,14 +4466,14 @@
    "witness": [
     "all_within_one_over_n=True",
     "claim_count=39",
-    "confirmed=25",
-    "core_clean=False",
+    "confirmed=26",
+    "core_clean=True",
     "core_modules=532",
     "not_implemented=0",
     "not_reproduced=4",
     "outside_core_violations=35",
     "rate_rows=20",
-    "refuted=10",
+    "refuted=9",
     "section_0=1",
     "section_1=1",
     "section_10=3.1",
@@ -4514,7 +4514,7 @@
     "section_8=2.3",
     "section_9=2.3",
     "sections=1,2.1,2.2,2.3,3.1,4.1,4.2,5.1,5.2,5.3,6,6.2,7,7.1,7.2,7.3",
-    "verdict_0=refuted",
+    "verdict_0=confirmed",
     "verdict_1=refuted",
     "verdict_10=confirmed",
     "verdict_11=not reproduced",
@@ -5212,7 +5212,7 @@
     "stage_wobble-landscape=6",
     "stage_zero-storage=6",
     "stages=studied,implemented,wired,tested,formalised,verified",
-    "total_tests=3376"
+    "total_tests=3381"
    ]
   },
   {
@@ -8374,7 +8374,7 @@
     "context=24,12,extended,binary,weight,lattice,leech,lean,bit,substrate,one,exact",
     "documents=529",
     "head=source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1",
-    "mentions=1253",
+    "mentions=1254",
     "pattern=copula:is",
     "ranking=source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1 | source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1 | MASTER_PLAN.md#p1506.s3",
     "reading=define",
@@ -8408,7 +8408,7 @@
    "theorems_declared": [],
    "witness": [
     "continuation=integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way",
-    "counts=25/37,18/27,22/22,14/32,8/20,7/28,39/106,15/40,15/16,21/90,10/21,10/10,10/10,99/187,503/25383,214/8149",
+    "counts=25/37,18/27,22/22,14/32,8/20,7/28,39/106,15/40,15/16,21/90,10/21,10/10,10/10,99/187,503/25408,214/8151",
     "prefix=a digest addresses",
     "reading=continue",
     "stop=end",
@@ -8442,7 +8442,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "'seven' sits at the Leech point (71, 45, 55, 27, 19, 1, 63, 1, 53, 45, 27, 55, 17, 27, 37, 17, 1, 1, 63, -1, 45, 27, 1, 27) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, '3 _' 3, 'with _' 6, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ with' 3. Its nearest words on the lattice (squared distance): five (2736), four (2912), ten (2976), three (2976), six (3088), two (3280), one (5440), twelve (5952), nine (6016), data (6368). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 322 from that middle squared, with 3 coordinates raised and 18 lowered (highest 'the _' at 8, '_ of' at 7, 'of _' at 7); the nearest word 'five' lies 2736 away on the lattice, reached along '2 _' +26, 'by _' -26, '1 _' -20; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 679 of 9761 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6368).",
+   "answer": "'seven' sits at the Leech point (71, 45, 55, 27, 19, 1, 63, 1, 53, 45, 27, 55, 17, 27, 37, 17, 1, 1, 63, -1, 45, 27, 1, 27) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, '3 _' 3, 'with _' 6, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ with' 3. Its nearest words on the lattice (squared distance): five (2736), four (2912), ten (2976), three (2976), six (3088), two (3280), one (5440), twelve (5952), nine (6016), data (6368). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 322 from that middle squared, with 3 coordinates raised and 18 lowered (highest 'the _' at 8, '_ of' at 7, 'of _' at 7); the nearest word 'five' lies 2736 away on the lattice, reached along '2 _' +26, 'by _' -26, '1 _' -20; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 678 of 9763 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6368).",
    "boundary": "certified",
    "budget": {
     "steps": 1
@@ -8468,7 +8468,7 @@
     "anchors=the,a,and,is,1,0,of,2,in,by,3,with",
     "bound=6368",
     "certificate=certified_complete",
-    "compared=679",
+    "compared=678",
     "coordinates=8,5,6,3,2,0,7,0,6,5,3,6,2,3,4,2,0,0,7,0,5,3,0,3",
     "points=1",
     "readback=True",
@@ -9584,6 +9584,6 @@
    "witness": []
   }
  ],
- "source_digest": "7b853ae62b8c5660096c3e1c499a60f987ef577cb060215c85cbc70683344f52",
+ "source_digest": "db3324aecf9ba67a0f566b3736b7daeea94d51a2806fa8cc5ad1b509eb9a8bc3",
  "taken": 9
 }
