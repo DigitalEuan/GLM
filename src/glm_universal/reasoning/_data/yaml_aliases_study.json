@@ -134,7 +134,7 @@
    }
   ]
  },
- "held": 5,
+ "held": 6,
  "language": {
   "counts": {
    "prose": 45,
@@ -182,7 +182,7 @@
   "A3": true,
   "A4": true,
   "A5": true,
-  "A6": false
+  "A6": true
  },
  "marks_declared": [
   "A1",
@@ -197,79 +197,76 @@
   "A2",
   "A3",
   "A4",
-  "A5"
- ],
- "marks_missed": [
+  "A5",
   "A6"
  ],
- "module_digest": "0a97c047ba66b6b00509dc8d64518e66e8f2840ed3b3024a16da7758fb8cb826",
+ "marks_missed": [],
+ "module_digest": "df7c24a4620646372e94d6179db4774d7340f91540036e2855189c4b077a4d73",
  "of": 6,
  "phase": 316,
  "prior_studies": {
   "phase_302": {
    "expected_held": 8,
-   "held": null,
-   "marks_missed": null,
-   "of": null,
-   "stored_current": false
+   "held": 8,
+   "marks_missed": [],
+   "of": 8,
+   "stored_current": true
   },
   "phase_303": {
    "expected_held": 6,
-   "held": 5,
-   "marks_missed": [
-    "P6"
-   ],
+   "held": 6,
+   "marks_missed": [],
    "of": 6,
    "stored_current": true
   },
   "phase_304": {
    "expected_held": 6,
-   "held": null,
-   "marks_missed": null,
-   "of": null,
-   "stored_current": false
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
   },
   "phase_305": {
    "expected_held": 6,
-   "held": null,
-   "marks_missed": null,
-   "of": null,
-   "stored_current": false
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
   },
   "phase_306": {
    "expected_held": 6,
-   "held": null,
-   "marks_missed": null,
-   "of": null,
-   "stored_current": false
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
   },
   "phase_307": {
    "expected_held": 6,
-   "held": null,
-   "marks_missed": null,
-   "of": null,
-   "stored_current": false
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
   },
   "phase_308": {
    "expected_held": 6,
-   "held": null,
-   "marks_missed": null,
-   "of": null,
-   "stored_current": false
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
   },
   "phase_309": {
    "expected_held": 6,
-   "held": null,
-   "marks_missed": null,
-   "of": null,
-   "stored_current": false
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
   },
   "phase_310": {
    "expected_held": 6,
-   "held": null,
-   "marks_missed": null,
-   "of": null,
-   "stored_current": false
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
   }
  },
  "shapes": {
