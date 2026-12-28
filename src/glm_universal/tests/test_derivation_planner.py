@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 28 December 2026 (T8, Stage 1 batch 14: tests for the energy
+law, ``energy = power x time``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, wrong units for power and time,
+a changed time moving the answer, and the named law).*
+
 *Last altered 28 December 2026 (T8, Stage 1 batch 13: tests for the voltage
 law, ``voltage = current x resistance``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -1776,6 +1782,56 @@ class TestTheVoltageLaw:
             "current=2 A; resistance=6 ohm at what is its voltage using the "
             "law voltage = current x resistance")
         assert got["ok"] and got["law"] == "voltage"
+
+
+class TestTheEnergyLaw:
+    def test_a_declared_energy_answers_exactly(self):
+        got = dp.plan_declared(
+            "power=50 W; time=4 s at what is its energy")
+        assert got["ok"]
+        assert got["answer"] == "200 J"
+        assert got["value"] == "200"
+        assert got["law"] == "energy"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "power=1/3 W; time=5 s at what is its energy")
+        assert got["ok"]
+        assert got["answer"] == "5/3 J"
+        assert got["value"] == "5/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("power=50 W at what is its energy")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "power=hole W; time=4 s at what is its energy")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_power = dp.plan_declared(
+            "power=50 J; time=4 s at what is its energy")
+        assert not unit_power["ok"] and unit_power["precondition"] == "unit"
+        assert unit_power["witness"] == "J"
+        unit_time = dp.plan_declared(
+            "power=50 W; time=4 min at what is its energy")
+        assert not unit_time["ok"] and unit_time["precondition"] == "unit"
+        assert unit_time["witness"] == "min"
+        unknowns = dp.plan_declared(
+            "power=50 W; time=? s at what is its energy")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_changed_time_moves_the_answer(self):
+        first = dp.plan_declared(
+            "power=10 W; time=2 s at what is its energy")
+        second = dp.plan_declared(
+            "power=10 W; time=3 s at what is its energy")
+        assert first["answer"] == "20 J"
+        assert second["answer"] == "30 J"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "power=50 W; time=4 s at what is its energy using the law "
+            "energy = power x time")
+        assert got["ok"] and got["law"] == "energy"
 
 
 class TestTheMarks:
