@@ -15,15 +15,31 @@ instances; a float is refused (D7).
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Dict, Mapping, Optional, Sequence, Tuple
 
-from .derivation_planner import render
-
-__all__ = ["Turn", "TurnState", "exact_value"]
+__all__ = [
+    "Turn", "TurnState", "exact_value", "value_of_answer",
+    "record_outcome", "record_solution", "record_routed",
+]
 
 Result = Dict[str, object]
+
+_VALUE = re.compile(
+    r"(?<![A-Za-z0-9_])(-?\d+(?:\.\d+)?(?:/\d+)?)\s+"
+    r"([A-Za-z][A-Za-z0-9_/^.]*)")
+
+
+def _render(value: Fraction) -> str:
+    """Render an exact rational through the planner's one decimal writer.
+
+    Imported lazily so importing this module does not load the derivation
+    planner and its stack into every session.
+    """
+    from .derivation_planner import render
+    return render(value)
 
 
 def exact_value(value: object) -> Fraction:
@@ -44,6 +60,23 @@ def exact_value(value: object) -> Fraction:
         except (ValueError, ZeroDivisionError):
             raise TypeError(f"{value!r} is not an exact rational") from None
     raise TypeError(f"an exact rational is required, not {type(value).__name__}")
+
+
+def value_of_answer(answer: str) -> Tuple[Optional[Fraction], Optional[str]]:
+    """Read the first exact number and unit word from an answer text.
+
+    ``"height = 5 m"`` gives ``(Fraction(5), "m")``; a text with no such
+    pair gives ``(None, None)``.  A decimal is read as the exact rational it
+    names, never as a float (D7).
+    """
+    found = _VALUE.search(answer or "")
+    if found is None:
+        return None, None
+    try:
+        value = exact_value(found.group(1))
+    except TypeError:
+        return None, None
+    return value, found.group(2).lower()
 
 
 @dataclass(frozen=True)
@@ -206,7 +239,7 @@ class TurnState:
         present_tuple = tuple(present)
         absent_tuple = tuple(absent)
         shown = "; ".join(
-            f"{row} {field} = {render(value)}"
+            f"{row} {field} = {_render(value)}"
             for row, value in present_tuple)
         if absent_tuple:
             shown += f"; absent: {', '.join(absent_tuple)}"
@@ -246,7 +279,7 @@ class TurnState:
         best = max(values) if end == "largest" else min(values)
         winners = tuple(row for row, value in present if value == best)
         omitted = tuple(absent)
-        shown = f"{end} {field} = {render(best)} at {', '.join(winners)}"
+        shown = f"{end} {field} = {_render(best)} at {', '.join(winners)}"
         if omitted:
             shown += f"; absent: {', '.join(omitted)}"
         return self, {"ok": True, "outcome": "answer",
@@ -275,9 +308,89 @@ class TurnState:
         total = left.value + right.value
         scale = left.scale
         suffix = f" {scale}" if scale else ""
-        detail = (f"{render(left.value)}{suffix} + "
-                  f"{render(right.value)}{suffix} = "
-                  f"{render(total)}{suffix}")
+        detail = (f"{_render(left.value)}{suffix} + "
+                  f"{_render(right.value)}{suffix} = "
+                  f"{_render(total)}{suffix}")
         return self, {"ok": True, "outcome": "answer", "op": "sum",
-                      "value": total, "total": render(total),
+                      "value": total, "total": _render(total),
                       "scale": scale, "detail": detail}
+
+
+def _payload_of(item: object) -> Mapping[str, object]:
+    payload = getattr(item, "payload", None)
+    return payload if isinstance(payload, Mapping) else {}
+
+
+def _reason_from(item: object, error: str = "") -> str:
+    payload = _payload_of(item)
+    for key in ("reason", "refusal", "named_refusal", "code"):
+        value = payload.get(key)
+        if isinstance(value, str) and value:
+            return value
+        if key == "named_refusal" and value is True:
+            found = payload.get("named_refusal_reason")
+            if isinstance(found, str) and found:
+                return found
+    text = error.strip()
+    if text.startswith("refused:"):
+        text = text[len("refused:"):].strip()
+    return text or "refused"
+
+
+def _members_from(item: object, members: Optional[Sequence[str]]) -> Tuple[str, ...]:
+    if members is not None:
+        return tuple(str(member) for member in members)
+    payload = _payload_of(item)
+    for key in ("answer_rows", "members", "rows"):
+        block = payload.get(key)
+        if isinstance(block, (list, tuple)) and block:
+            return tuple(str(member) for member in block)
+    for key in ("row", "name"):
+        value = payload.get(key)
+        if isinstance(value, str) and value:
+            return (value,)
+    return ()
+
+
+def record_outcome(state: TurnState, text: str, *, ok: bool,
+                   answer: str = "", payload: object = None,
+                   error: str = "",
+                   members: Optional[Sequence[str]] = None) -> TurnState:
+    """Append one plain outcome to ``state`` as a typed turn.
+
+    A refusal records its reason so a later follow-up carries it.  An answer
+    records its member rows (the explicit ``members`` first, then payload keys
+    ``answer_rows``, ``members``, ``rows``, ``row`` and ``name``, and finally
+    the single referent ``whole``) and reads its exact value and scale from
+    the answer text when it holds one.
+    """
+    shape = type("Outcome", (), {
+        "payload": payload if isinstance(payload, Mapping) else {},
+    })()
+    if not ok:
+        return state.refuse(text, _reason_from(shape, error))
+    names = _members_from(shape, members) or ("whole",)
+    value, scale = value_of_answer(answer)
+    return state.answer(text, names, value=value, scale=scale)
+
+
+def record_solution(state: TurnState, text: str, solution: object, *,
+                    members: Optional[Sequence[str]] = None) -> TurnState:
+    """Append a session solution-like object (``ok``, ``answer``, ``payload``)."""
+    return record_outcome(
+        state, text, ok=bool(getattr(solution, "ok", False)),
+        answer=str(getattr(solution, "answer", "") or ""),
+        payload=getattr(solution, "payload", None),
+        error=str(getattr(solution, "error", "") or ""),
+        members=members)
+
+
+def record_routed(state: TurnState, text: str, routed: object, *,
+                  members: Optional[Sequence[str]] = None) -> TurnState:
+    """Append a router result-like object (``answered``, ``text``, ``payload``)."""
+    answered = bool(getattr(routed, "answered", False))
+    body = str(getattr(routed, "text", "") or "")
+    return record_outcome(
+        state, text, ok=answered, answer=body,
+        payload=getattr(routed, "payload", None),
+        error="" if answered else body, members=members)

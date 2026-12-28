@@ -5,7 +5,8 @@ the typed state alone: single and set-valued referents, ambiguity asks that
 stay asks until resolved, refusal carry-forward, the three set operations, a
 scale-safe exact sum, and the rule that no float enters (D7).
 
-*Last altered 28 December 2026 (T9 Stage 1: the first tests of the module).*
+*Last altered 28 December 2026 (T9 cold prep: tests for the adapter helpers
+and the lazy render import, so the hot batch stays small).*
 """
 
 from __future__ import annotations
@@ -229,6 +230,97 @@ class TestSumAndRefusalCarry:
         assert got["carried"] is True
 
 
+class TestAdapterHelpers:
+    def test_value_of_answer_reads_a_number_and_unit(self):
+        assert tt.value_of_answer("height = 5 m") == (Fraction(5), "m")
+        assert tt.value_of_answer("the total is 1/3 m") == (Fraction(1, 3), "m")
+        assert tt.value_of_answer("the half is 0.5 m") == (Fraction(1, 2), "m")
+        assert tt.value_of_answer("no number here") == (None, None)
+
+    def test_record_solution_records_a_single_answer_and_its_value(self):
+        class Solution:
+            ok = True
+            answer = "height = 5 m"
+            payload = {}
+            error = ""
+        state = tt.record_solution(tt.TurnState(), "which height?", Solution())
+        assert state.last is not None
+        assert state.last.outcome == "answer"
+        assert state.last.members == ("whole",)
+        assert state.last.value == Fraction(5)
+        assert state.last.scale == "m"
+
+    def test_record_solution_keeps_a_set_from_the_payload(self):
+        class Solution:
+            ok = True
+            answer = "the tie has 3 rows"
+            payload = {"answer_rows": ("row a", "row b", "row c")}
+            error = ""
+        state = tt.record_solution(tt.TurnState(), "which rows?", Solution())
+        assert state.last is not None
+        assert state.last.members == ("row a", "row b", "row c")
+        after, got = state.describe_all()
+        assert got["ok"] is True
+        assert got["members"] == ("row a", "row b", "row c")
+        assert after == state
+
+    def test_explicit_members_win_over_the_payload(self):
+        class Solution:
+            ok = True
+            answer = "5 m"
+            payload = {"members": ("row a", "row b")}
+            error = ""
+        state = tt.record_solution(
+            tt.TurnState(), "which row?", Solution(), members=("row z",))
+        assert state.last is not None and state.last.members == ("row z",)
+
+    def test_record_solution_refuses_with_its_reason_and_carries(self):
+        class Solution:
+            ok = False
+            answer = "refused: field-absent"
+            payload = {"reason": "field-absent"}
+            error = "refused: field-absent"
+        state = tt.record_solution(tt.TurnState(), "bad turn", Solution())
+        assert state.last is not None
+        assert state.last.outcome == "refuse"
+        assert state.last.reason == "field-absent"
+        _after, got = state.describe_all()
+        assert got["outcome"] == "carry"
+        assert got["reason"] == "field-absent"
+
+    def test_record_routed_reads_answered_text_and_refusal_text(self):
+        class Routed:
+            answered = True
+            text = "total = 2/3 m"
+            payload = {"members": ("row a",)}
+        state = tt.record_routed(tt.TurnState(), "ask", Routed())
+        assert state.last is not None
+        assert state.last.members == ("row a",)
+        assert state.last.value == Fraction(2, 3)
+        assert state.last.scale == "m"
+
+        class Refused:
+            answered = False
+            text = "refused: no-antecedent"
+            payload = {}
+        refused = tt.record_routed(tt.TurnState(), "ask", Refused())
+        assert refused.last is not None
+        assert refused.last.outcome == "refuse"
+        assert refused.last.reason == "no-antecedent"
+
+    def test_record_outcome_accepts_plain_fields(self):
+        state = tt.record_outcome(
+            tt.TurnState(), "which rows?", ok=True, answer="2 m",
+            payload={"rows": ["row a", "row b"]})
+        assert state.last is not None
+        assert state.last.members == ("row a", "row b")
+        assert state.last.value == Fraction(2)
+        refused = tt.record_outcome(
+            tt.TurnState(), "bad", ok=False, error="refused: scale-conflict")
+        assert refused.last is not None
+        assert refused.last.reason == "scale-conflict"
+
+
 class TestExactnessAndColdness:
     def test_exact_values_refuse_floats(self):
         with pytest.raises(TypeError):
@@ -255,3 +347,25 @@ class TestExactnessAndColdness:
         assert "runtime.session" not in text
         assert "runtime.router" not in text
         assert "from ..runtime" not in text
+
+    def test_importing_the_module_does_not_load_the_derivation_planner(self):
+        import os
+        import subprocess
+        import sys
+        code = (
+            "import sys; "
+            "from glm_universal.reasoning import typed_turns; "
+            "print(int('glm_universal.reasoning.derivation_planner' in sys.modules))")
+        done = subprocess.run([sys.executable, "-c", code],
+                              capture_output=True, text=True,
+                              env=os.environ, timeout=30)
+        assert done.returncode == 0, done.stderr
+        assert done.stdout.strip() == "0"
+
+    def test_the_lazy_render_produces_the_same_exact_text(self):
+        state = (tt.TurnState()
+                 .answer("first?", ("row a",), value="1/3", scale="m")
+                 .answer("second?", ("row b",), value="1/3", scale="m"))
+        _after, got = state.sum_answers()
+        assert got["total"] == "2/3"
+        assert "2/3 m" in str(got["detail"])
