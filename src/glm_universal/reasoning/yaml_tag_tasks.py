@@ -19,6 +19,11 @@ stay intact; this round's study manifest raises the harvest to 1,704 records.
 
 *Created 17 December 2026 (Phase 319; pre-registered before code).*
 
+*Last altered 28 December 2026 (T12 bookkeeping: YAML_MINIMUM rises from
+541 to 542 and STUDY_MINIMUM from 362 to 363 with the new study manifest, so
+TOTAL_RECORDS reads the live 1,877; the declared prose minimum,
+STRUCTURED_TOTAL and prior totals are unchanged).*
+
 *Last altered 23 December 2026 (Phase 487, COLOUR_CONVERSATION_FULL_STUDY:
 YAML_MINIMUM rises from 535 to 541 and STUDY_MINIMUM from 356 to 362 with
 the new study manifest, so TOTAL_RECORDS reads the live 1,876; the declared
@@ -121,8 +126,8 @@ MARKS: Tuple[str, ...] = ("T1", "T2", "T3", "T4", "T5", "T6")
 #: scalar-path records, 75 slice scalars, 2 slice aliases and 40 non-scalar
 #: nodes), and 362 study manifests.
 PROSE_MINIMUM: int = 45
-YAML_MINIMUM: int = 541
-STUDY_MINIMUM: int = 362
+YAML_MINIMUM: int = 542
+STUDY_MINIMUM: int = 363
 
 #: The structured harvest total, declared from Phase 302; leveled to the live
 #: 1,290 in Phase 478.

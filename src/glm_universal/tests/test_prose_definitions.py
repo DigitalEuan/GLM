@@ -7,6 +7,9 @@ prose path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 303).*
 
+*Last altered 28 December 2026 (T12 bookkeeping: the language pins are
+leveled to the live 1,877 records, 542 YAML and 363 study manifests).*
+
 *Last altered 23 December 2026 (Phase 487, COLOUR_CONVERSATION_FULL_STUDY:
 the language pins are leveled to the live 1,876 records, 541 YAML and 362
 study manifests).*
@@ -126,7 +129,7 @@ class TestTheProseHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1876
+        assert checked["checked"] == checked["fresh_total"] == 1877
         assert checked["derivations_rechecked"] == 87
         record = [r for r in harvested.all_records()
                   if r.kind == "prose"
