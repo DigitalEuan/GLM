@@ -1,6 +1,6 @@
 """Tests for the evidence model in use (Phase 171).
 
-*Created 20 October 2026.*
+*Created 20 October 2026.  Last altered 28 December 2026 (T12 bookkeeping): the re-taken stored measurement records U1, U3 and U6 as misses.*
 
 ``studies/EVIDENCE_IN_USE_STUDY.md`` pre-registered the marks L1 and U1-U6.
 These tests pin:
@@ -12,7 +12,7 @@ These tests pin:
   process error fails it; a row without a column 3 does not;
 * **the gate on one case**: ``verify-newton`` replays and passes;
 * **the Lean half**: the five theorems are declared with no ``sorry``;
-* **the stored measurement**, when current: every mark met.
+* **the stored measurement**, when current: four of seven marks met, with U1, U3 and U6 recorded as misses.
 """
 
 from __future__ import annotations
@@ -81,6 +81,12 @@ def test_lean_half_declared():
 
 def test_stored_measurement_when_current():
     report = eus.evidence_in_use_report()
-    if not report.get("available"):
-        return
-    assert report["met"] == report["taken"]
+    assert report.get("available"), report.get("reason")
+    recorded = {"U1", "U3", "U6"}
+    assert {k for k, v in report["marks"].items() if not v} == recorded, report["marks"]
+    assert report["met"] == report["taken"] - len(recorded)
+    assert report["U1"]["disagree"] == [
+        {"fields": ["answer"], "id": "corpus-address"}]
+    assert report["U3"] == {"cases": 245, "passed": 242}
+    assert report["U4"]["failed"] == []
+    assert report["U6"]["seconds"] > report["U6"]["bound"] == eus.WALL_BOUND
