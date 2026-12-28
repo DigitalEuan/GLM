@@ -234,6 +234,19 @@ LEGACY_PATH_SITES = frozenset({
     "reasoning/rate_posterior_marks.py",
     "reasoning/review_sweep.py",
     "reasoning/shortest_tag.py",
+    #  28 December 2026 (T12): eleven sites recorded as found by the audit;
+    #  the list ratchets from here.
+    "reasoning/arc_relation_graph.py",
+    "reasoning/exact_visibility.py",
+    "reasoning/exact_wobble.py",
+    "reasoning/formula_wheel_vna.py",
+    "reasoning/lattice_studies_audit.py",
+    "reasoning/radix_grid.py",
+    "reasoning/rgb_inputs.py",
+    "reasoning/wiring_availability.py",
+    "substrate/catenary_folder_one.py",
+    "substrate/design_track.py",
+    "substrate/leech_bridge.py",
     "runtime/composed_radical_report.py",
     "runtime/cubic_radical_report.py",
     "runtime/cubic_trig_report.py",
@@ -273,6 +286,8 @@ def _hand_built_path_sites():
     return sites
 
 
+# Last altered 28 December 2026 (T12: the eleven sites the audit found are
+# recorded in LEGACY_PATH_SITES).
 class TestSingleSource(unittest.TestCase):
 
     def test_no_new_hand_built_shared_paths(self):

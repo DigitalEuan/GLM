@@ -40,7 +40,7 @@ from __future__ import annotations
 
 import ast
 import csv
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 import re
 import time
@@ -110,7 +110,7 @@ def folder_files() -> Dict[str, Dict[str, Any]]:
         rel = path.relative_to(root).as_posix()
         data = path.read_bytes()
         out[rel] = {"bytes": len(data),
-                    "sha256": hashlib.sha256(data).hexdigest()}
+                    "sha256": integrity_stream.sha256(data).hexdigest()}
     return out
 
 
@@ -198,7 +198,7 @@ def _tree_hashes(path: Path) -> Dict[str, str]:
         return out
     for p in sorted(path.rglob("*")):
         if p.is_file():
-            out[p.relative_to(path).as_posix()] = hashlib.sha256(
+            out[p.relative_to(path).as_posix()] = integrity_stream.sha256(
                 p.read_bytes()).hexdigest()
     return out
 
@@ -280,8 +280,8 @@ def archive_map(files: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
         "study_overview_present": overview_nested.exists(),
         "study_overview_identical_top": bool(
             overview_top.exists()
-            and hashlib.sha256(overview_nested.read_bytes()).hexdigest()
-            == hashlib.sha256(overview_top.read_bytes()).hexdigest()),
+            and integrity_stream.sha256(overview_nested.read_bytes()).hexdigest()
+            == integrity_stream.sha256(overview_top.read_bytes()).hexdigest()),
         "hpskl_present": hpskl.exists(),
         "hpskl_bytes": hpskl.stat().st_size if hpskl.exists() else 0,
     }

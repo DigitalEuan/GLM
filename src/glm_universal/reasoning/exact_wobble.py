@@ -17,7 +17,7 @@ module exists.  The result is reached by ``tool exact wobble`` and
 from __future__ import annotations
 
 import ast
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 from collections import Counter
 from fractions import Fraction
@@ -85,7 +85,7 @@ def _png_header(path: Path) -> Dict[str, object]:
 def folder_snapshot() -> Dict[str, object]:
     """Count files, bytes, suffixes, PNG headers and the folder digest."""
     pairs = _folder_pairs()
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     counts: Counter = Counter()
     total_bytes = 0
     png_headers: Dict[str, Dict[str, object]] = {}
@@ -97,7 +97,7 @@ def folder_snapshot() -> Dict[str, object]:
         total_bytes += len(data)
         digest.update(relative.encode("utf-8"))
         digest.update(b"\0")
-        digest.update(hashlib.sha256(data).digest())
+        digest.update(integrity_stream.sha256(data).digest())
         counts[kinds.get(path.suffix, "other")] += 1
         if path.suffix == ".png":
             png_headers[relative] = _png_header(path)
@@ -1059,7 +1059,7 @@ def _supplied_static() -> Dict[str, object]:
     tree_mantissa = (Path(__file__).resolve().parent / "mantissa.py")
     mantissa_bytes_equal = (supplied_mantissa.read_bytes()
                             == tree_mantissa.read_bytes())
-    mantissa_hash = hashlib.sha256(supplied_mantissa.read_bytes()).hexdigest()
+    mantissa_hash = integrity_stream.sha256(supplied_mantissa.read_bytes()).hexdigest()
     study = details.get("exact_integer_study.py", {})
     mantissa = details.get("mantissa.py", {})
     return {

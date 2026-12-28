@@ -28,7 +28,7 @@ float is built on the path (D7).
 """
 from __future__ import annotations
 
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 from functools import lru_cache
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
@@ -67,7 +67,7 @@ def item_snapshot() -> Dict[str, object]:
     if not root.is_dir():
         raise CompilerGapRefusal(
             f"the cent compiler item is not in this checkout: {root}")
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     files = 0
     total = 0
     for path in sorted(root.rglob("*")):
@@ -81,7 +81,7 @@ def item_snapshot() -> Dict[str, object]:
         total += len(data)
         digest.update(rel.encode("utf-8"))
         digest.update(b"\0")
-        digest.update(hashlib.sha256(data).digest())
+        digest.update(integrity_stream.sha256(data).digest())
     return {"files": files, "bytes": total, "sha256": digest.hexdigest()}
 
 

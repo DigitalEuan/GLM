@@ -43,7 +43,7 @@ claimed.
 
 from __future__ import annotations
 
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import re
 from fractions import Fraction
 from pathlib import Path
@@ -116,7 +116,7 @@ def item_file_report() -> Dict[str, object]:
     except ValueError:
         shown = str(path)
     return {"path": shown, "bytes": len(data),
-            "sha256": hashlib.sha256(data).hexdigest()}
+            "sha256": integrity_stream.sha256(data).hexdigest()}
 
 
 # ---------------------------------------------------------------------------

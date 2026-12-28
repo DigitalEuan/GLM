@@ -37,6 +37,9 @@ tests sit in ``test_layer_escalation.py``).*
 distance and that the Griess and universal layers report the same measure,
 which is the rational measure plus the non-negative Griess semantic part; its
 tests sit in ``test_layer_escalation.py``).*
+
+*Last altered 28 December 2026 (T12: three Lean citations corrected to their
+namespaces ``GLM.Derivation`` and ``GLM.Info``).*
 """
 
 from __future__ import annotations
@@ -151,14 +154,14 @@ def separation(left: Sequence, right: Sequence) -> Dict[str, object]:
             "all five layers measure 0 and distance2 = 0, so the carriers "
             "are equal; every layer's view is a function of the carrier, so "
             "no layer at any resolution separates them "
-            "(GLM.Derivation.LayerEscalation.no_layer_separates_of_eq; "
-            "GLM.Escalation.indist_of_carrier_eq)")
+            "(GLM.Derivation.no_layer_separates_of_eq; "
+            "GLM.Info.indist_of_carrier_eq)")
     else:
         proof = (
             f"every layer below {first} measures 0 and {first} measures "
             f"{first_measure}, so {first} is the first layer that separates "
             "the claim "
-            "(GLM.Derivation.LayerEscalation.facet_separates_of_ne)")
+            "(GLM.Derivation.facet_separates_of_ne)")
     parts = facets.facet_distance_breakdown(a, b)
     facet_sum = sum(parts.values(), Fraction(0))
     if facet_sum != whole:                   # pragma: no cover - facet gap

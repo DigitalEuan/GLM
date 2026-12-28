@@ -37,7 +37,7 @@ claimed.
 
 from __future__ import annotations
 
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import re
 from collections import Counter
 from fractions import Fraction
@@ -146,7 +146,7 @@ def folder_files() -> List[Dict[str, object]]:
             "bytes": len(data),
             "kind": (path.suffix.lstrip(".")
                      or path.name.lstrip(".")),
-            "sha256": hashlib.sha256(data).hexdigest(),
+            "sha256": integrity_stream.sha256(data).hexdigest(),
         })
     return out
 
@@ -156,7 +156,7 @@ def folder_digest(entries: Optional[List[Dict[str, object]]] = None
     """The declared folder digest over the sorted relative paths of 4.1."""
     rows = folder_files() if entries is None else entries
     root = folder_path()
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     for row in rows:
         data = (root / str(row["path"])).read_bytes()
         digest.update(str(row["path"]).encode("utf-8"))

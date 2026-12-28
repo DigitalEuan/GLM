@@ -25,7 +25,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from fractions import Fraction
 from functools import lru_cache
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 from itertools import combinations
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -75,7 +75,7 @@ def _codebook_path() -> Path:
 
 
 def _file_sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return integrity_stream.sha256(path.read_bytes()).hexdigest()
 
 
 def _cache_files() -> List[str]:
@@ -100,7 +100,7 @@ def split_files() -> Dict[str, Any]:
     test: List[str] = []
     for path in files:
         rel = path.relative_to(root).as_posix()
-        first = int(hashlib.sha256(rel.encode("utf-8")).hexdigest()[:16], 16)
+        first = int(integrity_stream.sha256(rel.encode("utf-8")).hexdigest()[:16], 16)
         (test if first % 5 == 0 else train).append(rel)
     return {
         "files": len(files),
@@ -115,11 +115,11 @@ def split_files() -> Dict[str, Any]:
 
 def _tree_digest() -> str:
     root = C.LEAN_SOURCE_DIR
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     for path in _corpus_files():
         digest.update(path.relative_to(root).as_posix().encode("utf-8"))
         digest.update(b"\0")
-        digest.update(hashlib.sha256(path.read_bytes()).digest())
+        digest.update(integrity_stream.sha256(path.read_bytes()).digest())
     return digest.hexdigest()
 
 
@@ -269,7 +269,7 @@ def classes() -> Dict[str, Any]:
     sources = sorted(
         keys,
         key=lambda key: (
-            hashlib.sha256(f"{SEED}:{key}".encode("utf-8")).hexdigest(),
+            integrity_stream.sha256(f"{SEED}:{key}".encode("utf-8")).hexdigest(),
             key))
     random_words = {key: unique[source]
                     for key, source in zip(keys, sources)}
@@ -330,7 +330,7 @@ def _top_next(counter: Counter) -> Optional[str]:
 
 
 def _out_digest(counter: Counter) -> str:
-    h = hashlib.sha256()
+    h = integrity_stream.sha256()
     for key in sorted(counter):
         h.update(f"{key}\0{counter[key]}\n".encode("utf-8"))
     return h.hexdigest()
@@ -666,7 +666,7 @@ def report() -> Dict[str, Any]:
             "all_integers": feat["all_integers"],
             "all_24": feat["all_24"],
             "window": WINDOW,
-            "feature_digest": hashlib.sha256(
+            "feature_digest": integrity_stream.sha256(
                 repr((sorted(feat["vectors"].items()),
                       feat["landmarks"])).encode("utf-8")).hexdigest(),
         },

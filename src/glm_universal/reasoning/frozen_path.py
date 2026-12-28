@@ -43,6 +43,11 @@ of ``unknown-nonsense`` and ``report-language`` now name every kind and count
 their texts gained since the baseline, through the four lookup kinds wired on
 31 October 2026 (checked by diffing the baseline answers against the live
 ones).*
+
+*Last altered 28 December 2026 (T12: twelve moved texts declared -- the
+blueprint claim counts, the comparative, ordering, extremum and scales answer
+wording, and the ordering-unreadable row's field list -- and the stored
+comparison is re-taken).*
 """
 
 from __future__ import annotations
@@ -93,6 +98,42 @@ DECLARED_CAUSES: Dict[str, str] = dc.merged({
                         "refusal names gains 'carrier', 'locate', 'hole' and "
                         "(31 October 2026) the four lookup kinds 'corpus', "
                         "'tool', 'study' and 'sequence'",
+    "report-blueprint": "the tree: the blueprint audit is measured live (26 "
+                        "of its 39 claims were reproduced at the baseline, "
+                        "25 now)",
+    "comparative-cold-star-hotter-than-hot-tea":
+        "the tree: the comparison answer now names the scale it compared "
+        "on ('compared on the temperature scale in K')",
+    "comparative-hot-tea-hotter-than-cold-tea":
+        "the tree: the comparison answer now names the scale it compared "
+        "on ('compared on the temperature scale in K')",
+    "comparative-false-claim":
+        "the tree: the comparison answer now names the scale it compared "
+        "on ('compared on the temperature scale in K')",
+    "comparative-equative":
+        "the tree: the comparison answer now names the scale it compared "
+        "on ('compared on the temperature scale in K')",
+    "ordering-atomic-weight":
+        "the tree: the ordering answer now names the rows as 'carbon (C)' "
+        "and 'oxygen (O)' and the scale ('on the mass scale in u')",
+    "ordering-derived-coordinate":
+        "the tree: the ordering answer now names the scale ('on the mass "
+        "scale in u')",
+    "ordering-unreadable":
+        "the tree: the row's answer fields gained 'substance_point', "
+        "'boiling_point_K', 'pressure_kPa' and the other fields read since",
+    "extremum-heaviest":
+        "the tree: the extremum answer now gives the element's name in "
+        "brackets ('Og (Oganesson)')",
+    "extremum-lightest":
+        "the tree: the extremum answer now gives the element's name in "
+        "brackets ('H (Hydrogen)')",
+    "scales-mass-across-tables":
+        "the tree: the comparison answer now names the rows as 'carbon (C)' "
+        "and the scale ('compared on the mass scale in u')",
+    "scales-energy-across-units":
+        "the tree: the comparison answer now names the rows as 'hydrogen "
+        "(H)' and the scale ('compared on the molar energy scale in kJ/mol')",
 })
 
 _SOURCES: Tuple[str, ...] = (

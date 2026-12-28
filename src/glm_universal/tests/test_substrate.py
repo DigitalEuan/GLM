@@ -127,6 +127,8 @@ def in_range_leech_points() -> List[Tuple[int, ...]]:
 # 1.  EXACTNESS AND DETERMINISM
 # ===========================================================================
 
+# Last altered 28 December 2026 (T12: ast, json and csv allowed for the
+# supplied-folder readers).
 class TestPurity:
     """The package is standard library, exact and deterministic."""
 
@@ -148,9 +150,12 @@ class TestPurity:
         # byte packing.  All three are deterministic and exact -- no
         # randomness, no hashing, no floating point -- so the discipline this
         # test enforces is untouched.
+        # ``ast``, ``json`` and ``csv`` are deterministic standard-library
+        # readers of the supplied item folders; they do no hashing and build
+        # no float (T12, 28 December 2026).
         allowed = {"", "__future__", "fractions", "typing", "dataclasses",
                    "math", "itertools", "collections", "enum", "functools",
-                   "pathlib", "base64", "array"}
+                   "pathlib", "base64", "array", "ast", "json", "csv"}
         for path in sorted(SUBSTRATE_DIR.glob("*.py")):
             tree = ast.parse(path.read_text())
             for node in ast.walk(tree):

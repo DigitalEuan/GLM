@@ -62,7 +62,7 @@ audit, reached by ``tool sortie six``).*
 
 from __future__ import annotations
 
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 import re
 from fractions import Fraction
@@ -127,7 +127,7 @@ def folder_files() -> Dict[str, Dict[str, Any]]:
         rel = path.relative_to(root).as_posix()
         data = path.read_bytes()
         out[rel] = {"bytes": len(data),
-                    "sha256": hashlib.sha256(data).hexdigest()}
+                    "sha256": integrity_stream.sha256(data).hexdigest()}
     return out
 
 
@@ -169,7 +169,7 @@ def checksums() -> Dict[str, Any]:
         digest, name = line.split("  ", 1)
         path = root / name
         exists = path.is_file()
-        actual = hashlib.sha256(path.read_bytes()).hexdigest() if exists else ""
+        actual = integrity_stream.sha256(path.read_bytes()).hexdigest() if exists else ""
         entries.append({"path": name, "sha256": digest, "exists": exists,
                         "match": bool(exists) and actual == digest,
                         "actual": actual})

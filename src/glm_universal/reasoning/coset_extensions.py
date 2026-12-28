@@ -53,7 +53,7 @@ extension-family audit, reached by ``tool extension family``).*
 from __future__ import annotations
 
 import ast
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import re
 from functools import lru_cache
 from typing import Any, Dict, List, Sequence, Tuple
@@ -129,7 +129,7 @@ def folder_files() -> Dict[str, Dict[str, Any]]:
         out[name] = {
             "exists": path.is_file(),
             "bytes": len(data),
-            "sha256": hashlib.sha256(data).hexdigest(),
+            "sha256": integrity_stream.sha256(data).hexdigest(),
         }
     return out
 

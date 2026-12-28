@@ -49,7 +49,7 @@ from __future__ import annotations
 
 import ast
 import csv
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 import re
 import time
@@ -132,7 +132,7 @@ def folder_files() -> Dict[str, Dict[str, Any]]:
         rel = path.relative_to(root).as_posix()
         data = path.read_bytes()
         out[rel] = {"bytes": len(data),
-                    "sha256": hashlib.sha256(data).hexdigest()}
+                    "sha256": integrity_stream.sha256(data).hexdigest()}
     return out
 
 
@@ -216,7 +216,7 @@ def cross_folder_check(files: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
         other = fourth / name
         identical[name] = bool(
             other.exists()
-            and hashlib.sha256(other.read_bytes()).hexdigest()
+            and integrity_stream.sha256(other.read_bytes()).hexdigest()
             == files["phantom-hunt/" + name]["sha256"])
     fourth_certs = (fourth / "certs" / "sortie3").exists()
     return {

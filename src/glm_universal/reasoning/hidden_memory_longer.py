@@ -339,13 +339,13 @@ def item_path():
 
 
 def item_file() -> Dict[str, object]:
-    import hashlib
+    from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
     from .. import constants as C
     p = item_path()
     data = p.read_bytes()
     return {"path": p.relative_to(C.REPOSITORY_ROOT).as_posix(),
             "bytes": len(data),
-            "sha256": hashlib.sha256(data).hexdigest()}
+            "sha256": integrity_stream.sha256(data).hexdigest()}
 
 
 def _machine_view(m: Mapping[str, object]) -> Dict[str, object]:
