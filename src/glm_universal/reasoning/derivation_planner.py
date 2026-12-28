@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 28 December 2026 (T8, Stage 1 batch 11: the acceleration law --
+``acceleration = velocity / time`` -- added in this cold module under the same
+four preconditions, with units m/s and s, exact rational arithmetic, and a
+zero time refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 28 December 2026 (T8, Stage 1 batch 10: the impulse law --
 ``impulse = force x time`` -- added in this cold module under the same four
 preconditions, with units N and s and exact rational arithmetic; its tests are
@@ -285,6 +290,8 @@ LAWS: Dict[str, Law] = {
         ("a mass", "a velocity")),
     "impulse": Law("impulse", "impulse = force x time",
                    ("a force", "a time")),
+    "acceleration": Law("acceleration", "acceleration = velocity / time",
+                       ("a velocity", "a time")),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -481,6 +488,10 @@ def _asked_law(question: str) -> Optional[str]:
         return "area"
     if "force" in text:
         return "force"
+    #  After ``force``: task U4 says "unknown mass and unknown acceleration.
+    #  What force acts on it?" and asks for force, so force must win there.
+    if "acceleration" in text:
+        return "acceleration"
     return None
 
 
@@ -510,6 +521,8 @@ def _named_law(question: str) -> Optional[str]:
         return "kinetic energy"
     if "impulse = force x time" in tail:
         return "impulse"
+    if "acceleration = velocity / time" in tail:
+        return "acceleration"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -866,6 +879,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                                or "time" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a force and a "
                         "time, and one is not declared", law.says, plan)
+    if asked == "acceleration" and ("velocity" not in by_name
+                                    or "time" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a velocity and a "
+                        "time, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -1001,6 +1018,15 @@ def _unit_check(asked: str,
             return unit_of("force"), (
                 f"force is in {unit_of('force')} where N is required, and no "
                 "conversion is licensed")
+        if unit_of("time") not in ("s", "?"):
+            return unit_of("time"), (
+                f"time is in {unit_of('time')} where s is required, and no "
+                "conversion is licensed")
+    if asked == "acceleration":
+        if unit_of("velocity") not in ("m/s", "?"):
+            return unit_of("velocity"), (
+                f"velocity is in {unit_of('velocity')} where m/s is required, "
+                "and no conversion is licensed")
         if unit_of("time") not in ("s", "?"):
             return unit_of("time"), (
                 f"time is in {unit_of('time')} where s is required, and no "
@@ -2205,6 +2231,14 @@ def _compute(asked: str,
             return None
         impulse = force * time
         return f"{render(impulse)} N*s", render(impulse)
+    if asked == "acceleration":
+        velocity, time = value_of("velocity"), value_of("time")
+        if velocity is None or time is None:
+            return None
+        if time == 0:
+            raise LawRefusal("the time is zero, so no acceleration is defined")
+        acceleration = velocity / time
+        return f"{render(acceleration)} m/s^2", render(acceleration)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:
