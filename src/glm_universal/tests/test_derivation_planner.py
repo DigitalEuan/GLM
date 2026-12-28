@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 28 December 2026 (T8, Stage 1 batch 12: tests for the charge
+law, ``charge = current x time``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, wrong units for current and time,
+a changed time moving the answer, and the named law).*
+
 *Last altered 28 December 2026 (T8, Stage 1 batch 11: tests for the
 acceleration law, ``acceleration = velocity / time``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -1663,6 +1669,56 @@ class TestTheAccelerationLaw:
             "velocity=20 m/s; time=4 s at what is its acceleration using "
             "the law acceleration = velocity / time")
         assert got["ok"] and got["law"] == "acceleration"
+
+
+class TestTheChargeLaw:
+    def test_a_declared_charge_answers_exactly(self):
+        got = dp.plan_declared(
+            "current=3 A; time=4 s at what is its charge")
+        assert got["ok"]
+        assert got["answer"] == "12 C"
+        assert got["value"] == "12"
+        assert got["law"] == "charge"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "current=1/3 A; time=5 s at what is its charge")
+        assert got["ok"]
+        assert got["answer"] == "5/3 C"
+        assert got["value"] == "5/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("current=3 A at what is its charge")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "current=hole A; time=4 s at what is its charge")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_current = dp.plan_declared(
+            "current=3 V; time=4 s at what is its charge")
+        assert not unit_current["ok"] and unit_current["precondition"] == "unit"
+        assert unit_current["witness"] == "V"
+        unit_time = dp.plan_declared(
+            "current=3 A; time=4 min at what is its charge")
+        assert not unit_time["ok"] and unit_time["precondition"] == "unit"
+        assert unit_time["witness"] == "min"
+        unknowns = dp.plan_declared(
+            "current=3 A; time=? s at what is its charge")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_changed_time_moves_the_answer(self):
+        first = dp.plan_declared(
+            "current=2 A; time=3 s at what is its charge")
+        second = dp.plan_declared(
+            "current=2 A; time=5 s at what is its charge")
+        assert first["answer"] == "6 C"
+        assert second["answer"] == "10 C"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "current=3 A; time=4 s at what is its charge using the law "
+            "charge = current x time")
+        assert got["ok"] and got["law"] == "charge"
 
 
 class TestTheMarks:

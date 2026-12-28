@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 28 December 2026 (T8, Stage 1 batch 12: the charge law --
+``charge = current x time`` -- added in this cold module under the same four
+preconditions, with units A and s and exact rational arithmetic; its tests are
+in ``test_derivation_planner.py``).*
+
 *Last altered 28 December 2026 (T8, Stage 1 batch 11: the acceleration law --
 ``acceleration = velocity / time`` -- added in this cold module under the same
 four preconditions, with units m/s and s, exact rational arithmetic, and a
@@ -292,6 +297,8 @@ LAWS: Dict[str, Law] = {
                    ("a force", "a time")),
     "acceleration": Law("acceleration", "acceleration = velocity / time",
                        ("a velocity", "a time")),
+    "charge": Law("charge", "charge = current x time",
+                  ("a current", "a time")),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -492,6 +499,8 @@ def _asked_law(question: str) -> Optional[str]:
     #  What force acts on it?" and asks for force, so force must win there.
     if "acceleration" in text:
         return "acceleration"
+    if "charge" in text:
+        return "charge"
     return None
 
 
@@ -523,6 +532,8 @@ def _named_law(question: str) -> Optional[str]:
         return "impulse"
     if "acceleration = velocity / time" in tail:
         return "acceleration"
+    if "charge = current x time" in tail:
+        return "charge"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -883,6 +894,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                                     or "time" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a velocity and a "
                         "time, and one is not declared", law.says, plan)
+    if asked == "charge" and ("current" not in by_name
+                               or "time" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a current and a "
+                        "time, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -1027,6 +1042,15 @@ def _unit_check(asked: str,
             return unit_of("velocity"), (
                 f"velocity is in {unit_of('velocity')} where m/s is required, "
                 "and no conversion is licensed")
+        if unit_of("time") not in ("s", "?"):
+            return unit_of("time"), (
+                f"time is in {unit_of('time')} where s is required, and no "
+                "conversion is licensed")
+    if asked == "charge":
+        if unit_of("current") not in ("A", "?"):
+            return unit_of("current"), (
+                f"current is in {unit_of('current')} where A is required, and "
+                "no conversion is licensed")
         if unit_of("time") not in ("s", "?"):
             return unit_of("time"), (
                 f"time is in {unit_of('time')} where s is required, and no "
@@ -2239,6 +2263,12 @@ def _compute(asked: str,
             raise LawRefusal("the time is zero, so no acceleration is defined")
         acceleration = velocity / time
         return f"{render(acceleration)} m/s^2", render(acceleration)
+    if asked == "charge":
+        current, time = value_of("current"), value_of("time")
+        if current is None or time is None:
+            return None
+        charge = current * time
+        return f"{render(charge)} C", render(charge)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:
