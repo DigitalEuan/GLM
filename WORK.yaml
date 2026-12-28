@@ -23,7 +23,7 @@
 #
 
 schema: glm-work/v1
-last_altered: 28 December 2026  # T10 done, T8 batches 8 to 13, T12 low-cost batches 1 to 10, T4 replay gate wall 657 s under bound; no cache or corpus digest reads this file
+last_altered: 28 December 2026  # T10 done, T8 batches 8 to 13, T9 Stage 1 done, T12 low-cost batches 1 to 10, T4 replay gate wall 657 s under bound; no cache or corpus digest reads this file
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
@@ -295,7 +295,7 @@ development_todo:
   - id: T9
     title: "Typed multi-turn state as a new cold module"
     stage: ready
-    next: "Stage 1/3. Build the agent-like part (set-valued values carried across turns, BUILD_ORDER #5) as a new module with tests. It stays cold until it is wired into `runtime/session.py` and the router, which is a hot batch (18 and 15 caches)."
+    next: "Stage 1/3 done 28 December 2026: the cold `reasoning/typed_turns.py` module and `tests/test_typed_turns.py` add an immutable typed `TurnState` for single and set-valued referents, ambiguity asks that stay asks until `choose`, refusal carry-forward, `describe_all`, `field_of_each`, `extremum_over_present`, a scale-safe exact `sum_answers`, and `exact_value` that refuses floats (D7); 23 tests pass, no runtime file imports it, and no stored measurement lists it in `_SOURCES`, so the frozen path is fresh and the evidence model, evidence in use and machine reading stay current.  Next is Stage 2/3: the hot wiring into `runtime/session.py` and the router, in one batched edit with its retake (18 and 15 caches); do not start it until the hot batch is planned."
   - id: T10
     title: "One batched hot edit and one retake (Stage 2)"
     stage: done
