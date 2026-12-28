@@ -1,6 +1,6 @@
 """Tests for the evidence model in use (Phase 171).
 
-*Created 20 October 2026.  Last altered 28 December 2026 (T12 bookkeeping): the stored measurement records U1, U3 and U6 as misses; after the `evidence_model` re-take it is stale, so the test pins the recorded result and allows that known stale state.*
+*Created 20 October 2026.  Last altered 28 December 2026 (T4): the stored measurement is current and meets all seven marks; U1 agrees on all 245 questions, U3 is 245 of 245, U4 verifies 181 of 181 with no status disagreement, and U6 is 657 s on 4 processes under the 900 s bound.*
 
 ``studies/EVIDENCE_IN_USE_STUDY.md`` pre-registered the marks L1 and U1-U6.
 These tests pin:
@@ -12,7 +12,7 @@ These tests pin:
   process error fails it; a row without a column 3 does not;
 * **the gate on one case**: ``verify-newton`` replays and passes;
 * **the Lean half**: the five theorems are declared with no ``sorry``;
-* **the stored measurement**: four of seven marks met, with U1, U3 and U6 recorded as misses; when current it must be available, and when stale the recorded result is still pinned.
+* **the stored measurement**: all seven marks met, with U1 in agreement on all 245 questions, U3 245 of 245, U4 verified with no failed replay or status disagreement, and U6 under the wall bound.
 """
 
 from __future__ import annotations
@@ -81,20 +81,15 @@ def test_lean_half_declared():
 
 def test_stored_measurement_when_current():
     report = eus.evidence_in_use_report()
-    if report.get("available"):
-        stored = report
-    else:
-        # T12: the stored measurement is stale after the evidence_model
-        # re-take (its sources include evidence_model_study.json); pin what
-        # it recorded and allow the known stale state until a re-take is run.
-        assert eus.state()["verdict"] == "stale"
-        stored = eus.measurements()
-        assert stored is not None
-    recorded = {"U1", "U3", "U6"}
+    assert report.get("available"), report.get("reason")
+    stored = report
+    recorded = set()
     assert {k for k, v in stored["marks"].items() if not v} == recorded, stored["marks"]
-    assert stored["met"] == stored["taken"] - len(recorded)
-    assert stored["U1"]["disagree"] == [
-        {"fields": ["answer"], "id": "corpus-address"}]
-    assert stored["U3"] == {"cases": 245, "passed": 242}
+    assert stored["met"] == stored["taken"] == len(stored["marks"]) == 7
+    assert stored["U1"]["agree"] == stored["cases"] == 245
+    assert stored["U1"]["disagree"] == []
+    assert stored["U3"] == {"cases": 245, "passed": 245}
     assert stored["U4"]["failed"] == []
-    assert stored["U6"]["seconds"] > stored["U6"]["bound"] == eus.WALL_BOUND
+    assert stored["U4"]["status_disagree"] == []
+    assert stored["U4"]["errors"] == []
+    assert 0 < stored["U6"]["seconds"] <= stored["U6"]["bound"] == eus.WALL_BOUND

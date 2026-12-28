@@ -1,15 +1,8 @@
 {
  "U1": {
-  "agree": 244,
+  "agree": 245,
   "census_rows": 245,
-  "disagree": [
-   {
-    "fields": [
-     "answer"
-    ],
-    "id": "corpus-address"
-   }
-  ]
+  "disagree": []
  },
  "U2": {
   "fields_ok": 245,
@@ -17,7 +10,7 @@
  },
  "U3": {
   "cases": 245,
-  "passed": 242
+  "passed": 245
  },
  "U4": {
   "cases": 194,
@@ -52,7 +45,7 @@
  "U6": {
   "bound": 900,
   "jobs": 4,
-  "seconds": 1278
+  "seconds": 657
  },
  "cases": 245,
  "lean": {
@@ -68,14 +61,14 @@
  },
  "marks": {
   "L1": true,
-  "U1": false,
+  "U1": true,
   "U2": true,
-  "U3": false,
+  "U3": true,
   "U4": true,
   "U5": true,
-  "U6": false
+  "U6": true
  },
- "met": 4,
+ "met": 7,
  "quoted": [
   "corpus/_data/document_addresses.json",
   "corpus/_data/lean_measurements.json",
@@ -195,6 +188,6 @@
   "runtime/_data/respell_table.json",
   "wheels/_data/provisional.json"
  ],
- "source_digest": "6ac2ec421a6cf271f5c19effeaa9fbc5eb422a17e639f888cae3ef7e55c652e0",
+ "source_digest": "bee653aa1fe535992c78341e6845b09eaf0097943291a1b45bca3a1d2a4a0d92",
  "taken": 7
 }

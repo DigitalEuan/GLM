@@ -1,37 +1,37 @@
 {
  "audit": {
   "legacy": {
-   "confirmed": 7519,
+   "confirmed": 7993,
    "declarations": 5091,
-   "edges": 15521,
-   "found_visible": 7510,
-   "one_letter_edges": 1463,
-   "one_letter_unconfirmed": 1405,
+   "edges": 16061,
+   "found_visible": 7984,
+   "one_letter_edges": 1522,
+   "one_letter_unconfirmed": 1465,
    "precision": {
-    "__fraction__": "7519/15521"
+    "__fraction__": "7993/16061"
    },
    "recall_visible": {
-    "__fraction__": "3755/5953"
+    "__fraction__": "3992/5953"
    },
    "reference_edges": 14032,
-   "unconfirmed": 8002,
+   "unconfirmed": 8068,
    "visible_edges": 11906
   },
   "scoped": {
-   "confirmed": 10802,
+   "confirmed": 10860,
    "declarations": 5091,
    "edges": 10965,
-   "found_visible": 10802,
+   "found_visible": 10860,
    "one_letter_edges": 154,
-   "one_letter_unconfirmed": 6,
+   "one_letter_unconfirmed": 5,
    "precision": {
-    "__fraction__": "10802/10965"
+    "__fraction__": "724/731"
    },
    "recall_visible": {
-    "__fraction__": "5401/5953"
+    "__fraction__": "5430/5953"
    },
    "reference_edges": 14032,
-   "unconfirmed": 163,
+   "unconfirmed": 105,
    "visible_edges": 11906
   }
  },
@@ -40,134 +40,134 @@
   "decl": {
    "chance": {
     "1": {
-     "__fraction__": "9121/1979046"
+     "__fraction__": "1451/331886"
     },
     "10": {
-     "__fraction__": "10323685421582709436379221722431243/236056417640990388497907576781852653"
+     "__fraction__": "415107409997069110081908805275859/10005807053135405875591896973395090"
     },
     "3": {
-     "__fraction__": "1898547851/138983782806"
+     "__fraction__": "29843365995/2303065812608"
     },
     "5": {
-     "__fraction__": "3483698200777001321/154836310459489934814"
+     "__fraction__": "3341348202850565945/156557390954554541952"
     }
    },
    "hits": {
     "address": {
-     "1": 67,
-     "10": 102,
-     "3": 82,
-     "5": 88
+     "1": 63,
+     "10": 107,
+     "3": 84,
+     "5": 93
     },
     "digest": {
      "1": 1,
-     "10": 8,
-     "3": 2,
-     "5": 4
-    },
-    "features": {
-     "1": 64,
-     "10": 105,
-     "3": 81,
-     "5": 90
-    },
-    "lexical": {
-     "1": 75,
-     "10": 119,
-     "3": 97,
-     "5": 111
-    },
-    "name": {
-     "1": 15,
-     "10": 46,
-     "3": 27,
-     "5": 38
-    },
-    "random": {
-     "1": 9,
-     "10": 22,
-     "3": 11,
-     "5": 11
-    },
-    "shuffled": {
-     "1": 1,
-     "10": 11,
-     "3": 2,
+     "10": 13,
+     "3": 5,
      "5": 7
     },
+    "features": {
+     "1": 62,
+     "10": 111,
+     "3": 82,
+     "5": 93
+    },
+    "lexical": {
+     "1": 72,
+     "10": 132,
+     "3": 98,
+     "5": 110
+    },
+    "name": {
+     "1": 17,
+     "10": 36,
+     "3": 23,
+     "5": 30
+    },
+    "random": {
+     "1": 1,
+     "10": 13,
+     "3": 2,
+     "5": 3
+    },
+    "shuffled": {
+     "1": 3,
+     "10": 9,
+     "3": 3,
+     "5": 4
+    },
     "text": {
-     "1": 130,
+     "1": 136,
      "10": 178,
-     "3": 154,
-     "5": 166
+     "3": 153,
+     "5": 165
     }
    },
    "mrr10": {
     "address": {
-     "__fraction__": "21617/56280"
+     "__fraction__": "38431/101808"
     },
     "digest": {
-     "__fraction__": "133/12060"
+     "__fraction__": "131/7070"
     },
     "features": {
-     "__fraction__": "7954/21105"
+     "__fraction__": "47477/127260"
     },
     "lexical": {
-     "__fraction__": "44963/101304"
+     "__fraction__": "12493/28280"
     },
     "name": {
-     "__fraction__": "29627/253260"
+     "__fraction__": "2617/24240"
     },
     "random": {
-     "__fraction__": "4057/72360"
+     "__fraction__": "6709/509040"
     },
     "shuffled": {
-     "__fraction__": "35/2412"
+     "__fraction__": "1639/84840"
     },
     "text": {
-     "__fraction__": "91333/126630"
+     "__fraction__": "24877/33936"
     }
    },
-   "queries": 201
+   "queries": 202
   },
-  "declarations": 9847,
-  "edges": 22651,
+  "declarations": 9859,
+  "edges": 23350,
   "goal": {
    "hits": {
     "address": {
-     "1": 5,
-     "10": 20,
+     "1": 7,
+     "10": 24,
      "3": 10,
-     "5": 14
+     "5": 12
     },
     "digest": {
      "1": 0,
-     "10": 3,
-     "3": 1,
-     "5": 2
-    },
-    "lexical": {
-     "1": 25,
-     "10": 49,
-     "3": 37,
-     "5": 42
-    },
-    "name": {
-     "1": 7,
-     "10": 24,
-     "3": 11,
-     "5": 17
-    },
-    "random": {
-     "1": 2,
-     "10": 7,
+     "10": 4,
      "3": 2,
      "5": 2
     },
+    "lexical": {
+     "1": 15,
+     "10": 43,
+     "3": 28,
+     "5": 37
+    },
+    "name": {
+     "1": 9,
+     "10": 17,
+     "3": 12,
+     "5": 16
+    },
+    "random": {
+     "1": 0,
+     "10": 6,
+     "3": 1,
+     "5": 1
+    },
     "text": {
-     "1": 63,
+     "1": 64,
      "10": 89,
-     "3": 73,
+     "3": 75,
      "5": 81
     }
    },
@@ -175,18 +175,18 @@
    "reproduced": 0
   },
   "injectivity": {
-   "collision_classes": 834,
-   "distinct_addresses": 7898,
+   "collision_classes": 824,
+   "distinct_addresses": 8016,
    "largest_class_size": 36
   },
   "mean_relatives": {
-   "__fraction__": "9121/201"
+   "__fraction__": "4353/101"
   },
   "neighbours": {
    "linked_nearest": 336,
-   "same_file_nearest": 2322
+   "same_file_nearest": 2285
   },
-  "tree": "4d88cbf2b4de98b128c303f91a70c5796b92af82bb8c812dd286c4d569251de2"
+  "tree": "fbcd4c85657bcce9c5711f678753b5a4a7fb7960a78f931cd2689bdec3c94f1c"
  },
  "lean_file": "RequestProject/GLM/CitationScope.lean",
  "legacy": {
@@ -344,7 +344,7 @@
  },
  "marks": {
   "L1": true,
-  "L2": false,
+  "L2": true,
   "L3": true,
   "L4": true,
   "L5": true,
@@ -352,24 +352,24 @@
  },
  "reference": {
   "fresh": false,
-  "live_digest": "4d88cbf2b4de98b128c303f91a70c5796b92af82bb8c812dd286c4d569251de2",
+  "live_digest": "fbcd4c85657bcce9c5711f678753b5a4a7fb7960a78f931cd2689bdec3c94f1c",
   "present": true,
   "stored_digest": "329c0abbf03ded1fee707017bc7c2dc47f207e14a0da395ebd0fcc4dcb576116",
   "verdict": "stale"
  },
- "source_digest": "92a8bf89c795e00176dc708fdabfcc7e3b7cc475dadbe6e5e172be2c5ca88c89",
+ "source_digest": "d39d968dba281d5bf302a73a1efda5881800230ee05ce7b2dcfa28f4d4708f40",
  "study": "studies/CITATION_SCOPE_STUDY.md",
  "type_words": {
   "examples_legacy": [
    "GLM.CopyLemma.entropy_congr",
-   "GLM.Escalation.Niemeier.Comp._example_49",
-   "GLM.Info.integer_indist_half_vacuum",
-   "GLM.FitCapacity.muon_relErr_pos",
-   "GLM.Gen2.tGrade_add"
+   "GLM.ExplanationAnchors.frechet_lower",
+   "GLM.GhostCensus.rowSet_complete",
+   "GLM.ImperativeGrammar.encT",
+   "GLM.ModeAlgebra.Label"
   ],
   "examples_repaired": [],
-  "moved_legacy": 37,
+  "moved_legacy": 29,
   "moved_repaired": 0,
-  "queries": 821
+  "queries": 822
  }
 }

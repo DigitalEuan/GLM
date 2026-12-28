@@ -23,7 +23,7 @@
 #
 
 schema: glm-work/v1
-last_altered: 28 December 2026  # T10 done, T8 batches 8 and 9, T12 low-cost batches 1 to 7; no cache or corpus digest reads this file
+last_altered: 28 December 2026  # T10 done, T8 batches 8 and 9, T12 low-cost batches 1 to 7, T4 replay gate wall 657 s under bound; no cache or corpus digest reads this file
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
@@ -274,8 +274,8 @@ development_todo:
     next: "Done 27 December 2026, read-only.  The evaluation at 4 jobs passes 244 of 245 in 938.6 s: one failure, `tool-arc-plan-search` [wrong_answer], question `solve the arc task d631b094`; the colour solver of `tool induce` now answers test 1 (44444) itself, so the answer lacks `RIGHT by the plan search`, which the case still expects.  At the U3 setting (`GLM_EVIDENCE_JOBS=2`, `GLM_PLANNER_JOBS=1`) the evaluation runs 2041.8 s and passes 241 of 245: the same arc failure plus three timeouts at 300 s, `report-measure`, `report-denotations` and `report-anonymous` (144, 145 and 161 s at 4 jobs).  The stored U3 242 of 245 keeps only counts, so its three failures are the arc case and two timeouts among those three slow report cases.  No tracked file changed."
   - id: T4
     title: "Bring the replay wall time under the declared bound (U6)"
-    stage: ready
-    next: "Replay took 2730 s on 2 processes (2611 s serial) against WALL_BOUND 900 s.  Options: more memory-safe parallel subprocesses, or shorter parts; `evidence_in_use_study.py` and `evaluation/replay.py`, inside the evidence digest."
+    stage: done
+    next: "Done 28 December 2026: the replay gate measures 657 s on 4 processes in the stored evidence-in-use measurement (one clean full run 670.3 s), under WALL_BOUND 900 s.  Changes: a cached concept carrier in `measure_view.py`; local cached rankers in `anonymous.py`; integer-scaled `exact_snap` in `generative.py`; a reading prefilter in `nl_composition.py` skips the definition harvest for text no composition shape can match; `evaluation/replay.py` runs heavy cases one at a time in one worker and starts report cases first.  A trial `leech_construct.py` speed-up was reverted because it staled the address and junction studies.  Retaken: `nl_composition` (26 tests), `citation_scope`, `evidence-model` (9 of 9 marks, 181 of 181 verified, 0 errors), `evidence-in-use` (7 of 7 marks: U1 245 agree 0 differ, U3 245 of 245, U4 181 of 181 verified with no failed replay or status disagreement, U6 657 s at 4 jobs).  Focused tests: `test_evidence_in_use` 7 passed, `test_evidence_model` 8 passed, `test_citation_scope` 18 passed, `test_nl_composition` 26 passed, `test_generative` 16 passed, `test_retrieval` 42 passed (1089 subtests), `test_measure_words` 52 passed (2338 subtests), `test_anonymous` 28 passed (141 subtests).  Standing checks held (Q-002); Lean build held (Q-003)."
   - id: T5
     title: "Decide the three missed friction marks F2, F3 and G3"
     stage: done

@@ -62,11 +62,17 @@ Exactness
 ---------
 Every magnitude is an ``int`` or a :class:`fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 28 December 2026 (T4: the concept carrier is cached per word -- the
+semantic lexicon re-encodes its objects on every call, and the widening audit
+re-read the carrier for every pair of uses; the reading is unchanged and the
+reported figures are the same.)*
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from fractions import Fraction
 from typing import (Callable, Dict, Hashable, List, Optional, Sequence, Tuple)
 
@@ -517,8 +523,14 @@ def uses(words: Optional[Sequence[str]] = None,
     return tuple(out)
 
 
+@lru_cache(maxsize=None)
 def _concept_carrier(word: str) -> Tuple[Fraction, ...]:
-    """The 24-coordinate carrier the semantic lexicon gives the word."""
+    """The 24-coordinate carrier the semantic lexicon gives the word.
+
+    Cached per word: ``semantic_lexicon_objects`` re-encodes the whole sample
+    lexicon on every call, and the audits ask for the same carrier once per use
+    and once per pair of uses.  The value is a pure function of the word.
+    """
     objects, _codec = sl.semantic_lexicon_objects()
     for obj in objects:
         if obj.name == word:

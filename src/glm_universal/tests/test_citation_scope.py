@@ -5,6 +5,11 @@ the type-word repair, and the marks declared in
 The measurement itself is read from the stored record when it is current
 (``tools citation-scope --write``) and re-taken otherwise.
 
+*Last altered 28 December 2026 (T4): the citation-scope measurement is
+re-taken after the ``anonymous.py`` edit; L2 is met on the fresh audit
+(``one_letter_unconfirmed <= 5``), and the reference remains stale pending
+the owner's Lean build.*
+
 *Last altered 31 October 2026 (repository check): the one-letter-sink test
 no longer pins ``GLM.Heisenberg.a`` as the legacy reader's sink -- which
 declaration a bare ``a`` resolves to depends on the corpus, and on the
@@ -151,11 +156,10 @@ class TestTheMarks(unittest.TestCase):
     #: the legacy figures, taken by Phase 100's code, cannot be re-taken.
     #: So L6 is recorded as a miss by construction since then, and the
     #: legacy figures are kept as the record (CITATION_SCOPE_STUDY.md §3.3).
-    #: Last altered 28 December 2026 (T12 bookkeeping): L2 is missed because
-    #: the elaborator reference is a recorded observation of an older Lean
-    #: tree and cannot be re-taken here (no Lean build; Q-003).  Its
-    #: unconfirmed one-letter edge count is read against that stale reference.
-    RECORDED_MISSES: tuple = ("L2", "L6")
+    #: Last altered 28 December 2026 (T4): the stored measurement is re-taken
+    #: and L2 is met on the fresh audit; the reference remains stale pending
+    #: the owner's Lean build (Q-003).  L6 stays missed by construction.
+    RECORDED_MISSES: tuple = ("L6",)
 
     #: True while the stored reference is known to be of an older Lean tree.
     #: Clear it when the owner supplies a new reference from the Lean build.

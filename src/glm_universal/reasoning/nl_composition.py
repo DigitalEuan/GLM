@@ -5,6 +5,10 @@ composition over harvested meanings, with clear refusals.
 ``studies/NL_COMPOSITION_STUDY.md`` and ``reasoning/nl_composition_tasks.py``
 before this code or its measurement).*
 
+*Last altered 28 December 2026 (T4: a reading prefilter skips the definition
+harvest when no parser shape can match the text; the stored measurement is
+re-taken with this round's study manifest).*
+
 *Last altered 17 December 2026 (Phase 319: the YAML tags census module and its
 declared tasks join the digest sources; the stored measurement is re-taken
 with this round's study manifest).*
@@ -398,16 +402,24 @@ def _parse_vague(t: str, h: dh.Harvest) -> Optional[Parsed]:
     return Parsed("vague", (term, subject), "judge word without context")
 
 
+def _may_read(t: str) -> bool:
+    """Whether any parser shape can match ``t``; skips the harvest when not."""
+    if t.startswith(("what ", "define ", "tell me about ", "explain ",
+                      "in what unit is ", "which unit measures ", "is ")):
+        return True
+    return t.endswith((" converts to what", " causes what"))
+
+
 def parse(text: str, harvested: Optional[dh.Harvest] = None) -> Optional[Parsed]:
     """Read ``text`` as a definition/composition question, or ``None``.
 
     Only the shapes this round owns are read; every other text returns
     ``None`` so the existing machine reads it as before.
     """
-    h = harvested if harvested is not None else dh.harvest()
     t = _clean(text)
-    if not t:
+    if not t or not _may_read(t):
         return None
+    h = harvested if harvested is not None else dh.harvest()
     for parser in (_parse_vague, _parse_context, _parse_property,
                    _parse_relation):
         got = parser(t, h)
@@ -523,6 +535,8 @@ def _vague_refusal(term: str, subject: str, h: dh.Harvest):
 
 def answer(text: str, harvested: Optional[dh.Harvest] = None):
     """Answer one parsed question, or return ``None`` when not owned."""
+    if not _may_read(_clean(text)):
+        return None
     h = harvested if harvested is not None else dh.harvest()
     parsed = parse(text, h)
     if parsed is None:

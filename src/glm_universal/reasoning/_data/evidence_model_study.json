@@ -8408,7 +8408,7 @@
    "theorems_declared": [],
    "witness": [
     "continuation=integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way",
-    "counts=25/37,18/27,22/22,14/32,8/20,7/28,39/106,15/40,15/16,21/90,10/21,10/10,10/10,99/187,503/25378,214/8146",
+    "counts=25/37,18/27,22/22,14/32,8/20,7/28,39/106,15/40,15/16,21/90,10/21,10/10,10/10,99/187,503/25383,214/8149",
     "prefix=a digest addresses",
     "reading=continue",
     "stop=end",
@@ -9584,6 +9584,6 @@
    "witness": []
   }
  ],
- "source_digest": "e22c18da14db27891f63ca2e2ed33cb3d62add7635d11db664b06a50fa35fe33",
+ "source_digest": "7b853ae62b8c5660096c3e1c499a60f987ef577cb060215c85cbc70683344f52",
  "taken": 9
 }
