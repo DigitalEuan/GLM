@@ -2,6 +2,10 @@
 
 *Created 19 October 2026.*
 
+*Last altered 28 December 2026 (T12: the switch test uses a fresh machine
+buffer for the summed run, because `_enclose` memoises each enclosure per
+buffer since Phase 232).*
+
 ``studies/PI_MACHINE_STUDY.md`` pre-registered its marks.  These tests pin:
 
 * the **Lean file**: ``PiMachine.lean`` states the theorems of §1 and has no
@@ -61,6 +65,7 @@ def test_switch_off_restores_the_declared_constant():
     with pms.switch(False):
         tm._enclose(b, "pi", 0)
     assert f"SET /A XLA={tm.PI_LOW[0]}" in b.lines
+    b = _B()
     b.lines = []
     tm._enclose(b, "pi", 0)
     assert any("PISUMF0" in x for x in b.lines)

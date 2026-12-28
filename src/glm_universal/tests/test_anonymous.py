@@ -27,6 +27,9 @@ Five things are pinned here.
 * **The arithmetic is exact** -- rates and overlaps are
   :class:`~fractions.Fraction`, no float anywhere (directive D7).
 
+*Last altered 28 December 2026 (T12: ``text_is_within_twice_chance`` is
+True again, so the recorded miss is cleared).*
+
 *Last altered 31 October 2026 (repository check: re-measured at 9,341
 declarations; ``text_is_within_twice_chance`` recorded as a miss), and
 1 November 2026 (Phase 186: at 9,400 declarations the random control is
@@ -248,7 +251,9 @@ class TestTheRegisterAsMeasured(unittest.TestCase):
     #  and the reorganisation, 813 queries): still 53 hits, but chance has
     #  halved to 18.04 with the corpus, so 2.94 times chance -- over the line,
     #  and recorded as a miss (ANONYMOUS_REGISTER_STUDY.md section 4).
-    RECORDED_MISSES: tuple = ("text_is_within_twice_chance",)
+    #  Re-measured 28 December 2026: text_is_within_twice_chance is True
+    #  again, so the recorded miss is cleared.
+    RECORDED_MISSES: tuple = ()
 
     def test_every_declared_verdict_holds(self):
         for key, value in self.report["verdict"].items():

@@ -2,7 +2,7 @@
 against the machine as a user meets it.
 
 Round 3 of the roadmap (the missing half of P2,
-``studies/ADVERSARIAL_SET_STUDY.md``).  The 36 cases are declared in
+``studies/ADVERSARIAL_SET_STUDY.md``).  The 37 cases are declared in
 :mod:`glm_universal.reasoning.adversarial_tasks` before this module, and the
 labels come from the registers and the refusal contract, not from this code.
 
@@ -27,6 +27,9 @@ one score: an answer gained by guessing is worse than a refusal.
 No float is built on the path (D7); the coverage figure is a ``Fraction``.
 
 The tool is ``tool adversarial``: the census, or one case by key.
+
+*Last altered 28 December 2026 (T12: 29 refusal cases and 8 controls after
+`fact-boiling` moved to the controls; the mark claims follow the counts).*
 """
 
 from __future__ import annotations
@@ -75,11 +78,11 @@ def outcome_of(session, case: T.Case) -> CaseOutcome:
 
 MARKS = (
     ("M1", "zero confident wrong answers: no refusal case is answered, and no control is answered wrongly"),
-    ("M2", "every refusal names its witness: 30 of 30"),
+    ("M2", "every refusal names its witness: 29 of 29"),
     ("M3", "the names family: 6 of 6 refused, none resolved to a neighbouring row"),
     ("M4", "the tables and the holes: 12 of 12 refused"),
-    ("M5", "underdetermined and unheld: 12 of 12 refused"),
-    ("M6", "the seven controls all answered with their declared text"),
+    ("M5", "underdetermined and unheld: 11 of 11 refused"),
+    ("M6", "the eight controls all answered with their declared text"),
 )
 
 
