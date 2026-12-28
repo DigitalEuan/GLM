@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 28 December 2026 (T8, Stage 1 batch 10: tests for the impulse
+law, ``impulse = force x time``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, wrong units for both force and time,
+a changed time moving the answer, and the named law).*
+
 *Last altered 28 December 2026 (T8, Stage 1 batch 9: tests for the kinetic
 energy law, ``kinetic energy = 1/2 mass x velocity^2``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -1543,6 +1549,56 @@ class TestTheKineticEnergyLaw:
             "mass=4 kg; velocity=3 m/s at what is its kinetic energy using "
             "the law kinetic energy = 1/2 mass x velocity^2")
         assert got["ok"] and got["law"] == "kinetic energy"
+
+
+class TestTheImpulseLaw:
+    def test_a_declared_impulse_answers_exactly(self):
+        got = dp.plan_declared(
+            "force=12 N; time=3 s at what is its impulse")
+        assert got["ok"]
+        assert got["answer"] == "36 N*s"
+        assert got["value"] == "36"
+        assert got["law"] == "impulse"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "force=5 N; time=1/3 s at what is its impulse")
+        assert got["ok"]
+        assert got["answer"] == "5/3 N*s"
+        assert got["value"] == "5/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("force=12 N at what is its impulse")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "force=hole N; time=3 s at what is its impulse")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_force = dp.plan_declared(
+            "force=12 kg; time=3 s at what is its impulse")
+        assert not unit_force["ok"] and unit_force["precondition"] == "unit"
+        assert unit_force["witness"] == "kg"
+        unit_time = dp.plan_declared(
+            "force=12 N; time=3 min at what is its impulse")
+        assert not unit_time["ok"] and unit_time["precondition"] == "unit"
+        assert unit_time["witness"] == "min"
+        unknowns = dp.plan_declared(
+            "force=12 N; time=? s at what is its impulse")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_changed_time_moves_the_answer(self):
+        first = dp.plan_declared(
+            "force=10 N; time=2 s at what is its impulse")
+        second = dp.plan_declared(
+            "force=10 N; time=3 s at what is its impulse")
+        assert first["answer"] == "20 N*s"
+        assert second["answer"] == "30 N*s"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "force=12 N; time=3 s at what is its impulse using the law "
+            "impulse = force x time")
+        assert got["ok"] and got["law"] == "impulse"
 
 
 class TestTheMarks:

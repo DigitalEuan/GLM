@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 28 December 2026 (T8, Stage 1 batch 10: the impulse law --
+``impulse = force x time`` -- added in this cold module under the same four
+preconditions, with units N and s and exact rational arithmetic; its tests are
+in ``test_derivation_planner.py``).*
+
 *Last altered 28 December 2026 (T8, Stage 1 batch 9: the kinetic energy law --
 ``kinetic energy = 1/2 mass x velocity^2`` -- added in this cold module under
 the same four preconditions, with units kg and m/s and exact rational
@@ -278,6 +283,8 @@ LAWS: Dict[str, Law] = {
     "kinetic energy": Law(
         "kinetic energy", "kinetic energy = 1/2 mass x velocity^2",
         ("a mass", "a velocity")),
+    "impulse": Law("impulse", "impulse = force x time",
+                   ("a force", "a time")),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -456,6 +463,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "momentum"
     if "kinetic energy" in text:
         return "kinetic energy"
+    if "impulse" in text:
+        return "impulse"
     if "work" in text:
         return "work"
     if "speed" in text:
@@ -499,6 +508,8 @@ def _named_law(question: str) -> Optional[str]:
         return "momentum"
     if "kinetic energy = 1/2 mass x velocity^2" in tail:
         return "kinetic energy"
+    if "impulse = force x time" in tail:
+        return "impulse"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -851,6 +862,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                                       or "velocity" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a mass and a "
                         "velocity, and one is not declared", law.says, plan)
+    if asked == "impulse" and ("force" not in by_name
+                               or "time" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a force and a "
+                        "time, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -976,6 +991,15 @@ def _unit_check(asked: str,
         if unit_of("work") not in ("J", "?"):
             return unit_of("work"), (
                 f"work is in {unit_of('work')} where J is required, and no "
+                "conversion is licensed")
+        if unit_of("time") not in ("s", "?"):
+            return unit_of("time"), (
+                f"time is in {unit_of('time')} where s is required, and no "
+                "conversion is licensed")
+    if asked == "impulse":
+        if unit_of("force") not in ("N", "?"):
+            return unit_of("force"), (
+                f"force is in {unit_of('force')} where N is required, and no "
                 "conversion is licensed")
         if unit_of("time") not in ("s", "?"):
             return unit_of("time"), (
@@ -2175,6 +2199,12 @@ def _compute(asked: str,
             return None
         energy = mass * velocity * velocity / 2
         return f"{render(energy)} J", render(energy)
+    if asked == "impulse":
+        force, time = value_of("force"), value_of("time")
+        if force is None or time is None:
+            return None
+        impulse = force * time
+        return f"{render(impulse)} N*s", render(impulse)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:
