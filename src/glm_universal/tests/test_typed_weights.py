@@ -2,6 +2,10 @@
 
 *Created 18 December 2026.*
 
+*Last altered 28 December 2026 (T12: the outside-slice control asks a
+question still outside the typed slice after covering radius and decoder
+probability became chains).*
+
 These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.9:
 
 * the six declared weight questions (24, 6, 1, 4, 17 and 23) are said as
@@ -34,10 +38,8 @@ QUESTIONS = (
     ("how many codewords of weight 23 does the golay code have", "0"),
 )
 UNSAID = (
-    "what is the covering radius of the golay code",
-    "is the xor of two golay codewords a codeword",
     "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 1/10",
+    "bit-flip rate of 1/7",
 )
 
 

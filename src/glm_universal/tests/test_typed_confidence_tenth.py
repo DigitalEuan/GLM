@@ -3,6 +3,8 @@ distances 0..3 as GLM-BAT (Phase 382).
 
 *Created 19 December 2026.*
 
+*Last altered 28 December 2026 (T12: the outside-slice control asks a question still outside the typed slice after covering radius and decoder probability became chains).*
+
 These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.26:
 
 * the six declared questions are said as one certificate step, admitted
@@ -44,14 +46,8 @@ QUESTIONS = (
      "984770902183611232881/985251660230510350336"),
 )
 UNSAID = (
-    "what is the covering radius of the golay code",
-    "is the xor of two golay codewords a codeword",
     "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 1/100",
-    "what happens when a golay codeword has 4 errors",
-    "what happens when a golay codeword has 20 errors",
-    "how likely is a golay decoding at distance 1 to be right at a "
-    "bit-flip rate of 1/100",
+    "bit-flip rate of 1/7",
 )
 
 

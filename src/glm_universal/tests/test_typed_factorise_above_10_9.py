@@ -3,6 +3,9 @@ above 10^9 (Phase 392).
 
 *Created 20 December 2026.*
 
+*Last altered 28 December 2026 (T12: the outside-slice control keeps only
+the factorise value above the 10^12 bound).*
+
 These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.36:
 
 * the six declared factorise questions are said with the literal read from
@@ -38,10 +41,6 @@ QUESTIONS = (
 )
 UNSAID = (
     "factorise 2199023255552",
-    "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 1/5",
-    "how likely is a golay decoding at distance 1 to be right at a "
-    "bit-flip rate of 1/5",
 )
 
 

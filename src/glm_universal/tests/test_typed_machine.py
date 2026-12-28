@@ -2,6 +2,10 @@
 
 *Created 18 December 2026.*
 
+*Last altered 28 December 2026 (T12: the outside-slice control asks a
+question still outside the typed slice after covering radius and decoder
+probability became chains).*
+
 These tests pin the marks of ``studies/FOLD_MACHINE_STUDY.md`` §7.7:
 
 * every answered ordering plan over the six typed planner sets is said as a
@@ -148,7 +152,8 @@ def test_the_plan_kinds_not_yet_said_return_no_chain(session):
     # C2: linear and Bezout are said by Phase 361, factorise by Phase 362,
     # and a slice of substrate facts by Phase 364; the rest stay unsaid.
     for text, kind in (
-            ("what is the covering radius of the golay code", "substrate"),):
+            ("what is the probability that the golay decoder is right at a "
+             "bit-flip rate of 1/7", "substrate"),):
         p = SP.plan_question(session, text)
         assert p.verdict == "answered", text
         assert p.chosen.plan.compute == kind, text
