@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 28 December 2026 (T8, Stage 1 batch 9: the kinetic energy law --
+``kinetic energy = 1/2 mass x velocity^2`` -- added in this cold module under
+the same four preconditions, with units kg and m/s and exact rational
+arithmetic; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 28 December 2026 (T8, Stage 1 batch 8: the momentum law --
 ``momentum = mass x velocity`` -- added in this cold module under the same
 four preconditions, with units kg and m/s, exact rational arithmetic; its
@@ -270,6 +275,9 @@ LAWS: Dict[str, Law] = {
                  ("a work", "a time")),
     "momentum": Law("momentum", "momentum = mass x velocity",
                     ("a mass", "a velocity")),
+    "kinetic energy": Law(
+        "kinetic energy", "kinetic energy = 1/2 mass x velocity^2",
+        ("a mass", "a velocity")),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -446,6 +454,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "power"
     if "momentum" in text:
         return "momentum"
+    if "kinetic energy" in text:
+        return "kinetic energy"
     if "work" in text:
         return "work"
     if "speed" in text:
@@ -487,6 +497,8 @@ def _named_law(question: str) -> Optional[str]:
         return "power"
     if "momentum = mass x velocity" in tail:
         return "momentum"
+    if "kinetic energy = 1/2 mass x velocity^2" in tail:
+        return "kinetic energy"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -835,6 +847,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                                 or "velocity" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a mass and a "
                         "velocity, and one is not declared", law.says, plan)
+    if asked == "kinetic energy" and ("mass" not in by_name
+                                      or "velocity" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass and a "
+                        "velocity, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -965,7 +981,7 @@ def _unit_check(asked: str,
             return unit_of("time"), (
                 f"time is in {unit_of('time')} where s is required, and no "
                 "conversion is licensed")
-    if asked == "momentum":
+    if asked in ("momentum", "kinetic energy"):
         if unit_of("mass") not in ("kg", "?"):
             return unit_of("mass"), (
                 f"mass is in {unit_of('mass')} where kg is required, and no "
@@ -2153,6 +2169,12 @@ def _compute(asked: str,
             return None
         momentum = mass * velocity
         return f"{render(momentum)} kg*m/s", render(momentum)
+    if asked == "kinetic energy":
+        mass, velocity = value_of("mass"), value_of("velocity")
+        if mass is None or velocity is None:
+            return None
+        energy = mass * velocity * velocity / 2
+        return f"{render(energy)} J", render(energy)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:

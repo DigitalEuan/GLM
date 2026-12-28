@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 28 December 2026 (T8, Stage 1 batch 9: tests for the kinetic
+energy law, ``kinetic energy = 1/2 mass x velocity^2``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, a changed velocity moving the answer
+by its square, and the named law).*
+
 *Last altered 28 December 2026 (T8, Stage 1 batch 8: tests for the momentum
 law, ``momentum = mass x velocity``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -1487,6 +1493,56 @@ class TestTheMomentumLaw:
             "mass=10 kg; velocity=2 m/s at what is its momentum using the "
             "law momentum = mass x velocity")
         assert got["ok"] and got["law"] == "momentum"
+
+
+class TestTheKineticEnergyLaw:
+    def test_a_declared_kinetic_energy_answers_exactly(self):
+        got = dp.plan_declared(
+            "mass=4 kg; velocity=3 m/s at what is its kinetic energy")
+        assert got["ok"]
+        assert got["answer"] == "18 J"
+        assert got["value"] == "18"
+        assert got["law"] == "kinetic energy"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "mass=1 kg; velocity=1/3 m/s at what is its kinetic energy")
+        assert got["ok"]
+        assert got["answer"] == "1/18 J"
+        assert got["value"] == "1/18"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("mass=4 kg at what is its kinetic energy")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "mass=hole kg; velocity=3 m/s at what is its kinetic energy")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_mass = dp.plan_declared(
+            "mass=4 g; velocity=3 m/s at what is its kinetic energy")
+        assert not unit_mass["ok"] and unit_mass["precondition"] == "unit"
+        assert unit_mass["witness"] == "g"
+        unit_velocity = dp.plan_declared(
+            "mass=4 kg; velocity=3 km/h at what is its kinetic energy")
+        assert not unit_velocity["ok"] and unit_velocity["precondition"] == "unit"
+        assert unit_velocity["witness"] == "km/h"
+        unknowns = dp.plan_declared(
+            "mass=? kg; velocity=3 m/s at what is its kinetic energy")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_changed_velocity_moves_the_answer_by_its_square(self):
+        first = dp.plan_declared(
+            "mass=2 kg; velocity=2 m/s at what is its kinetic energy")
+        second = dp.plan_declared(
+            "mass=2 kg; velocity=3 m/s at what is its kinetic energy")
+        assert first["answer"] == "4 J"
+        assert second["answer"] == "9 J"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "mass=4 kg; velocity=3 m/s at what is its kinetic energy using "
+            "the law kinetic energy = 1/2 mass x velocity^2")
+        assert got["ok"] and got["law"] == "kinetic energy"
 
 
 class TestTheMarks:
