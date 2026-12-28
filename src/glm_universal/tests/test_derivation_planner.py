@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 28 December 2026 (T8, Stage 1 batch 8: tests for the momentum
+law, ``momentum = mass x velocity``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, a changed premise moving the answer,
+and the named law).*
+
 *Last altered 27 December 2026 (T8, Stage 1 batch 3: tests for the power law,
 ``power = work / time``, added in the cold ``reasoning/derivation_planner``
 module -- the exact answer, a fraction answer, the four preconditions in order,
@@ -1435,6 +1441,52 @@ class TestThePowerLaw:
             "work=10 J; time=2 s at what is its power using the law "
             "power = work / time")
         assert got["ok"] and got["law"] == "power"
+
+
+class TestTheMomentumLaw:
+    def test_a_declared_momentum_answers_exactly(self):
+        got = dp.plan_declared(
+            "mass=25 kg; velocity=4 m/s at what is its momentum")
+        assert got["ok"]
+        assert got["answer"] == "100 kg*m/s"
+        assert got["value"] == "100"
+        assert got["law"] == "momentum"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "mass=10 kg; velocity=1/3 m/s at what is its momentum")
+        assert got["ok"]
+        assert got["answer"] == "10/3 kg*m/s"
+        assert got["value"] == "10/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("mass=10 kg at what is its momentum")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "mass=hole kg; velocity=2 m/s at what is its momentum")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit = dp.plan_declared(
+            "mass=10 g; velocity=2 m/s at what is its momentum")
+        assert not unit["ok"] and unit["precondition"] == "unit"
+        assert unit["witness"] == "g"
+        unknowns = dp.plan_declared(
+            "mass=? kg; velocity=2 m/s at what is its momentum")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_changed_premise_moves_the_answer(self):
+        first = dp.plan_declared(
+            "mass=10 kg; velocity=2 m/s at what is its momentum")
+        second = dp.plan_declared(
+            "mass=10 kg; velocity=3 m/s at what is its momentum")
+        assert first["answer"] == "20 kg*m/s"
+        assert second["answer"] == "30 kg*m/s"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "mass=10 kg; velocity=2 m/s at what is its momentum using the "
+            "law momentum = mass x velocity")
+        assert got["ok"] and got["law"] == "momentum"
 
 
 class TestTheMarks:
