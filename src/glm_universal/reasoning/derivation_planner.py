@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 18: the weight law --
+``weight = mass x gravity`` -- added in this cold module under the same four
+preconditions, with units kg and m/s^2, exact rational arithmetic; its tests
+are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 17: the current law --
 ``current = voltage / resistance`` -- added in this cold module under the same
 four preconditions, with units V and ohm, exact rational arithmetic, and a
@@ -334,6 +339,8 @@ LAWS: Dict[str, Law] = {
                      ("a voltage", "a current")),
     "current": Law("current", "current = voltage / resistance",
                    ("a voltage", "a resistance")),
+    "weight": Law("weight", "weight = mass x gravity",
+                  ("a mass", "a gravity")),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -542,6 +549,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "resistance"
     if "current" in text:
         return "current"
+    if "weight" in text:
+        return "weight"
     if "energy" in text:
         return "energy"
     if "frequency" in text:
@@ -589,6 +598,8 @@ def _named_law(question: str) -> Optional[str]:
         return "resistance"
     if "current = voltage / resistance" in tail:
         return "current"
+    if "weight = mass x gravity" in tail:
+        return "weight"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -972,6 +983,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                                or "resistance" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a voltage and a "
                         "resistance, and one is not declared", law.says, plan)
+    if asked == "weight" and ("mass" not in by_name
+                              or "gravity" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass and a "
+                        "gravity, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -1170,6 +1185,15 @@ def _unit_check(asked: str,
             return unit_of("resistance"), (
                 f"resistance is in {unit_of('resistance')} where ohm is "
                 "required, and no conversion is licensed")
+    if asked == "weight":
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("gravity") not in ("m/s^2", "?"):
+            return unit_of("gravity"), (
+                f"gravity is in {unit_of('gravity')} where m/s^2 is required, "
+                "and no conversion is licensed")
     if asked in ("momentum", "kinetic energy"):
         if unit_of("mass") not in ("kg", "?"):
             return unit_of("mass"), (
@@ -2420,6 +2444,12 @@ def _compute(asked: str,
             raise LawRefusal("the resistance is zero, so no current is defined")
         current = voltage / resistance
         return f"{render(current)} A", render(current)
+    if asked == "weight":
+        mass, gravity = value_of("mass"), value_of("gravity")
+        if mass is None or gravity is None:
+            return None
+        weight = mass * gravity
+        return f"{render(weight)} N", render(weight)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:
