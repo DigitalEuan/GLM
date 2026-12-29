@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 21: tests for the gravity
+law, ``gravity = weight / mass``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, wrong units for weight and mass, a
+zero mass refused, a changed mass moving the answer, and the named law).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 20: tests for the volume
 law, ``volume = mass / density``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -2190,6 +2196,62 @@ class TestTheVolumeLaw:
             "mass=6 g; density=2 g/cm^3 at what is its volume using the law "
             "volume = mass / density")
         assert got["ok"] and got["law"] == "volume"
+
+
+class TestTheGravityLaw:
+    def test_a_declared_gravity_answers_exactly(self):
+        got = dp.plan_declared("weight=10 N; mass=2 kg at what is its gravity")
+        assert got["ok"]
+        assert got["answer"] == "5 m/s^2"
+        assert got["value"] == "5"
+        assert got["law"] == "gravity"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("weight=5 N; mass=3 kg at what is its gravity")
+        assert got["ok"]
+        assert got["answer"] == "5/3 m/s^2"
+        assert got["value"] == "5/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("weight=10 N at what is its gravity")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "weight=hole N; mass=2 kg at what is its gravity")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_weight = dp.plan_declared(
+            "weight=10 kN; mass=2 kg at what is its gravity")
+        assert not unit_weight["ok"]
+        assert unit_weight["precondition"] == "unit"
+        assert unit_weight["witness"] == "kN"
+        unit_mass = dp.plan_declared(
+            "weight=10 N; mass=2 g at what is its gravity")
+        assert not unit_mass["ok"]
+        assert unit_mass["precondition"] == "unit"
+        assert unit_mass["witness"] == "g"
+        unknowns = dp.plan_declared(
+            "weight=10 N; mass=? kg at what is its gravity")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_mass_is_refused_not_divided(self):
+        got = dp.plan_declared("weight=10 N; mass=0 kg at what is its gravity")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_premise_moves_the_answer(self):
+        first = dp.plan_declared(
+            "weight=10 N; mass=2 kg at what is its gravity")
+        second = dp.plan_declared(
+            "weight=10 N; mass=5 kg at what is its gravity")
+        assert first["answer"] == "5 m/s^2"
+        assert second["answer"] == "2 m/s^2"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "weight=10 N; mass=2 kg at what is its gravity using the law "
+            "gravity = weight / mass")
+        assert got["ok"] and got["law"] == "gravity"
 
 
 class TestTheMarks:

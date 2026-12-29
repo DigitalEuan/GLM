@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 21: the gravity law --
+``gravity = weight / mass`` -- added in this cold module under the same four
+preconditions, with units N and kg, exact rational arithmetic, and a zero mass
+refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 20: the volume law --
 ``volume = mass / density`` -- added in this cold module under the same four
 preconditions, with units g and g/cm^3, exact rational arithmetic, and a zero
@@ -351,6 +356,8 @@ LAWS: Dict[str, Law] = {
                    ("a voltage", "a resistance")),
     "weight": Law("weight", "weight = mass x gravity",
                   ("a mass", "a gravity")),
+    "gravity": Law("gravity", "gravity = weight / mass",
+                   ("a weight", "a mass")),
     "mass": Law("mass", "mass = density x volume",
                 ("a density", "a volume")),
     "volume": Law("volume", "volume = mass / density",
@@ -565,6 +572,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "current"
     if "weight" in text:
         return "weight"
+    if "gravity" in text:
+        return "gravity"
     if "energy" in text:
         return "energy"
     if "frequency" in text:
@@ -618,6 +627,8 @@ def _named_law(question: str) -> Optional[str]:
         return "current"
     if "weight = mass x gravity" in tail:
         return "weight"
+    if "gravity = weight / mass" in tail:
+        return "gravity"
     if "mass = density x volume" in tail:
         return "mass"
     if "volume = mass / density" in tail:
@@ -1009,6 +1020,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                               or "gravity" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a mass and a "
                         "gravity, and one is not declared", law.says, plan)
+    if asked == "gravity" and ("weight" not in by_name
+                               or "mass" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a weight and a "
+                        "mass, and one is not declared", law.says, plan)
     if asked == "mass" and ("density" not in by_name
                             or "volume" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a density and a "
@@ -1224,6 +1239,15 @@ def _unit_check(asked: str,
             return unit_of("gravity"), (
                 f"gravity is in {unit_of('gravity')} where m/s^2 is required, "
                 "and no conversion is licensed")
+    if asked == "gravity":
+        if unit_of("weight") not in ("N", "?"):
+            return unit_of("weight"), (
+                f"weight is in {unit_of('weight')} where N is required, and no "
+                "conversion is licensed")
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
     if asked == "mass":
         if unit_of("density") not in ("g/cm^3", "?"):
             return unit_of("density"), (
@@ -2498,6 +2522,14 @@ def _compute(asked: str,
             return None
         weight = mass * gravity
         return f"{render(weight)} N", render(weight)
+    if asked == "gravity":
+        weight, mass = value_of("weight"), value_of("mass")
+        if weight is None or mass is None:
+            return None
+        if mass == 0:
+            raise LawRefusal("the mass is zero, so no gravity is defined")
+        gravity = weight / mass
+        return f"{render(gravity)} m/s^2", render(gravity)
     if asked == "mass":
         density, volume = value_of("density"), value_of("volume")
         if density is None or volume is None:
