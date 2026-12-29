@@ -23,7 +23,11 @@ Everything here is pure except :func:`run_one`. Nothing imports the modules it
 hashes — the closure is computed from the source with :mod:`ast`, so hashing a
 module cannot execute it.
 
-*Last altered 29 December 2026 (T12 batch 13: a data-file glob pattern in
+*Last altered 29 December 2026 (T12 batch 14: the data-file and document
+name tokens of each module are filtered and memoised once per file version,
+and exact Lean path lookups are memoised, so the unit plan no longer scans
+every string token of the closure for each unit; T12 batch 13: a data-file
+glob pattern in
 ``_data_files_for`` now applies only to the ``_data`` directory beside the
 module that names the pattern, so a reasoning module's ``"*.json"`` no longer
 pulls every JSON book of every other package into its closure; T12 batch 10:
@@ -485,6 +489,37 @@ def scaffolding_paths() -> Tuple[Path, ...]:
 #: ``\\s*`` is not a file pattern and is not matched.
 _DATA_GLOB = _re.compile(r"^[\w.\-]*\*[\w\-]*\.(\w+)$")
 
+_data_names_cache: Dict[Tuple[str, int], Tuple[frozenset, frozenset]] = {}
+
+
+def _data_names_of(path: Path) -> Tuple[frozenset, frozenset]:
+    """The data file names and patterns one module names, memoised.
+
+    Computed once per file version: the unit plan scans the whole closure on
+    every unit, and the same reasoning modules name hundreds of thousands of
+    tokens (mostly prose docstrings), which must not be read again for each
+    unit.
+    """
+    try:
+        key = (str(path), path.stat().st_mtime_ns)
+    except OSError:  # pragma: no cover - defensive
+        key = (str(path), 0)
+    cached = _data_names_cache.get(key)
+    if cached is not None:
+        return cached
+    names: Set[str] = set()
+    patterns: Set[str] = set()
+    for cleaned in _name_tokens(path, docstrings=True):
+        name = cleaned.rsplit("/", 1)[-1]
+        glob = _DATA_GLOB.match(name)
+        if glob is not None:
+            patterns.add(glob.group(1))
+        elif name:
+            names.add(name)
+    result = (frozenset(names), frozenset(patterns))
+    _data_names_cache[key] = result
+    return result
+
 
 def _data_files_for(paths: Iterable[Path]) -> Tuple[Path, ...]:
     """Frozen data files reachable from a set of modules.
@@ -508,10 +543,12 @@ def _data_files_for(paths: Iterable[Path]) -> Tuple[Path, ...]:
     """
     modules = [Path(p) for p in paths]
     directories = set()
+    own_by_path: Dict[Path, Path] = {}
     for path in modules:
-        candidate = path.resolve().parent / "_data"
-        if candidate.is_dir():
-            directories.add(candidate)
+        own = path.resolve().parent / "_data"
+        own_by_path[path] = own
+        if own.is_dir():
+            directories.add(own)
     if not directories:
         return ()
     names: Set[str] = set()
@@ -519,15 +556,11 @@ def _data_files_for(paths: Iterable[Path]) -> Tuple[Path, ...]:
     for path in modules:
         if path.suffix != ".py":
             continue
-        own = path.resolve().parent / "_data"
-        for cleaned in _name_tokens(path, docstrings=True):
-            name = cleaned.rsplit("/", 1)[-1]
-            glob = _DATA_GLOB.match(name)
-            if glob is not None:
-                if own.is_dir():
-                    patterns.setdefault(own, set()).add(glob.group(1))
-            elif name:
-                names.add(name)
+        own = own_by_path[path]
+        module_names, module_patterns = _data_names_of(path)
+        names.update(module_names)
+        if module_patterns and own.is_dir():
+            patterns.setdefault(own, set()).update(module_patterns)
     out: List[Path] = []
     for directory in sorted(directories):
         suffixes = patterns.get(directory, set())
@@ -867,13 +900,28 @@ def lean_index() -> Dict[str, Tuple[Path, ...]]:
     return _lean_index_cache
 
 
+_lean_exact_cache: Dict[str, Optional[Path]] = {}
+
+
 def _lean_path_exact(token: str) -> Optional[Path]:
     """The one Lean source a path token names, or ``None``.
 
     The token is tried below each of :data:`LEAN_ROOTS` as written, from its
     ``RequestProject/`` component on, and relative to ``RequestProject/GLM``
     (the form :func:`glm_universal.constants.lean_file` accepts).
+
+    Memoised by token, against the cached Lean source list (a new Lean file
+    is not seen until the process restarts, as with :func:`lean_index`).
     """
+    if token in _lean_exact_cache:
+        return _lean_exact_cache[token]
+    found = _lean_path_exact_uncached(token)
+    _lean_exact_cache[token] = found
+    return found
+
+
+def _lean_path_exact_uncached(token: str) -> Optional[Path]:
+    """The uncached lookup behind :func:`_lean_path_exact`."""
     sources = set(lean_sources())
     token = token.lstrip("./")
     tails = [token]
@@ -886,6 +934,39 @@ def _lean_path_exact(token: str) -> Optional[Path]:
                 if candidate in sources:
                     return candidate
     return None
+
+
+_document_tokens_cache: Dict[Tuple[str, int, bool],
+                                Tuple[Tuple[str, ...], Tuple[str, ...]]] = {}
+
+
+def _document_tokens_of(path: Path, docstrings: bool
+                        ) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
+    """The Lean and written-document tokens one module names, memoised.
+
+    Only a token whose last part ends in ``.lean`` or in a document suffix
+    can name a file of either index, so the large set of other string tokens
+    (prose, field names) is filtered out once per file version instead of on
+    every unit of the plan.
+    """
+    try:
+        key = (str(path), path.stat().st_mtime_ns, docstrings)
+    except OSError:  # pragma: no cover - defensive
+        key = (str(path), 0, docstrings)
+    cached = _document_tokens_cache.get(key)
+    if cached is not None:
+        return cached
+    lean: List[str] = []
+    written: List[str] = []
+    for cleaned in _name_tokens(path, docstrings=docstrings):
+        name = cleaned.rsplit("/", 1)[-1]
+        if name.endswith(".lean"):
+            lean.append(cleaned)
+        elif name.endswith(DOCUMENT_SUFFIXES):
+            written.append(cleaned)
+    result = (tuple(lean), tuple(written))
+    _document_tokens_cache[key] = result
+    return result
 
 
 def referenced_documents(paths: Iterable[Path]) -> Tuple[Path, ...]:
@@ -910,37 +991,40 @@ def referenced_documents(paths: Iterable[Path]) -> Tuple[Path, ...]:
     sources = [Path(p) for p in paths if Path(p).suffix == ".py"]
     docstrings = any(_reads_docstrings(p) for p in sources)
     for source in sources:
-        for cleaned in _name_tokens(source, docstrings=docstrings):
+        lean_tokens, written_tokens = _document_tokens_of(source, docstrings)
+        for cleaned in lean_tokens:
             name = cleaned.rsplit("/", 1)[-1]
-            if name.endswith(".lean"):
-                #  A path token names one file when it resolves to one
-                #  (``"RequestProject/GLM/Shortcut/Golay.lean"``); a bare
-                #  name, or a path that does not resolve, takes every file
-                #  of that name -- five names repeat in different folders
-                #  since the October 2026 reorganisation (``Golay.lean``,
-                #  ``Leech.lean``, ``Niemeier.lean``, ``Permutation.lean``,
-                #  ``Wobble.lean``), so resolving by name alone would pull
-                #  in both copies for a token that names one.
-                exact = _lean_path_exact(cleaned) if "/" in cleaned else None
-                if exact is not None:
-                    out.add(exact)
-                elif name in lean:
-                    out.update(lean[name])
-                elif "*" in name or name == ".lean":
-                    wants_lean = True
-            elif name in index:
-                #  A document token written as a path --
-                #  ``"studies/RECIPE_STUDY.md"``,
-                #  ``"glm_universal/tests/README.md"`` -- names one file,
-                #  and resolving it as a path is exact where resolving it
-                #  by base name would pull in every file of that name.
-                #  Fifteen READMEs share a name, so that distinction is
-                #  most of what a document edit costs.
-                exact = _path_in_repository(cleaned)
-                if exact is not None:
-                    out.add(exact)
-                else:
-                    out.update(index[name])
+            #  A path token names one file when it resolves to one
+            #  (``"RequestProject/GLM/Shortcut/Golay.lean"``); a bare
+            #  name, or a path that does not resolve, takes every file
+            #  of that name -- five names repeat in different folders
+            #  since the October 2026 reorganisation (``Golay.lean``,
+            #  ``Leech.lean``, ``Niemeier.lean``, ``Permutation.lean``,
+            #  ``Wobble.lean``), so resolving by name alone would pull
+            #  in both copies for a token that names one.
+            exact = _lean_path_exact(cleaned) if "/" in cleaned else None
+            if exact is not None:
+                out.add(exact)
+            elif name in lean:
+                out.update(lean[name])
+            elif "*" in name or name == ".lean":
+                wants_lean = True
+        for cleaned in written_tokens:
+            name = cleaned.rsplit("/", 1)[-1]
+            if name not in index:
+                continue
+            #  A document token written as a path --
+            #  ``"studies/RECIPE_STUDY.md"``,
+            #  ``"glm_universal/tests/README.md"`` -- names one file,
+            #  and resolving it as a path is exact where resolving it
+            #  by base name would pull in every file of that name.
+            #  Fifteen READMEs share a name, so that distinction is
+            #  most of what a document edit costs.
+            exact = _path_in_repository(cleaned)
+            if exact is not None:
+                out.add(exact)
+            else:
+                out.update(index[name])
     if wants_lean:
         out.update(lean_sources())
     return tuple(sorted(out))
