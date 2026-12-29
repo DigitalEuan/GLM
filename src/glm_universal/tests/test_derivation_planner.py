@@ -5,6 +5,13 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 30: tests for the
+efficiency law, ``efficiency = useful energy / total energy``, added in the
+cold ``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, wrong units for useful energy and
+total energy, a zero total energy refused, a changed total energy moving the
+answer, and the named law).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 29: tests for the amount
 law, ``amount = mass / molar mass``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -2737,6 +2744,65 @@ class TestTheAmountLaw:
             "mass=36 g; molar mass=18 g/mol at what is its amount using the "
             "law amount = mass / molar mass")
         assert got["ok"] and got["law"] == "amount"
+
+
+class TestTheEfficiencyLaw:
+    def test_a_declared_efficiency_answers_exactly(self):
+        got = dp.plan_declared(
+            "useful energy=30 J; total energy=40 J at what is its efficiency")
+        assert got["ok"]
+        assert got["answer"] == "0.75"
+        assert got["value"] == "0.75"
+        assert got["law"] == "efficiency"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "useful energy=10 J; total energy=3 J at what is its efficiency")
+        assert got["ok"]
+        assert got["answer"] == "10/3"
+        assert got["value"] == "10/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("useful energy=30 J at what is its efficiency")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "useful energy=hole J; total energy=40 J at what is its efficiency")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_useful = dp.plan_declared(
+            "useful energy=30 kJ; total energy=40 J at what is its efficiency")
+        assert not unit_useful["ok"]
+        assert unit_useful["precondition"] == "unit"
+        assert unit_useful["witness"] == "kJ"
+        unit_total = dp.plan_declared(
+            "useful energy=30 J; total energy=40 kJ at what is its efficiency")
+        assert not unit_total["ok"]
+        assert unit_total["precondition"] == "unit"
+        assert unit_total["witness"] == "kJ"
+        unknowns = dp.plan_declared(
+            "useful energy=? J; total energy=40 J at what is its efficiency")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_total_energy_is_refused_not_divided(self):
+        got = dp.plan_declared(
+            "useful energy=30 J; total energy=0 J at what is its efficiency")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_total_energy_moves_the_answer(self):
+        first = dp.plan_declared(
+            "useful energy=30 J; total energy=40 J at what is its efficiency")
+        second = dp.plan_declared(
+            "useful energy=30 J; total energy=50 J at what is its efficiency")
+        assert first["answer"] == "0.75"
+        assert second["answer"] == "0.6"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "useful energy=30 J; total energy=40 J at what is its efficiency "
+            "using the law efficiency = useful energy / total energy")
+        assert got["ok"] and got["law"] == "efficiency"
 
 
 class TestTheMarks:

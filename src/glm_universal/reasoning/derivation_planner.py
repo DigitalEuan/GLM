@@ -22,6 +22,12 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 30: the efficiency law --
+``efficiency = useful energy / total energy`` -- added in this cold module
+under the same four preconditions, with unit J on both premises, exact
+rational arithmetic, a dimensionless answer, and a zero total energy refused;
+its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 29: the amount law --
 ``amount = mass / molar mass`` -- added in this cold module under the same
 four preconditions, with units g and g/mol, exact rational arithmetic, and a
@@ -363,6 +369,9 @@ LAWS: Dict[str, Law] = {
                       ("a formula", "a mass")),
     "amount": Law("amount", "amount = mass / molar mass",
                   ("a mass", "a molar mass")),
+    "efficiency": Law("efficiency",
+                      "efficiency = useful energy / total energy",
+                      ("a useful energy", "a total energy")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
     "height": Law("height", "height = area / width",
@@ -588,6 +597,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "prefix code"
     if "amount" in text:
         return "amount"
+    if "efficiency" in text:
+        return "efficiency"
     if "molar mass" in text:
         return "molar mass"
     if "fraction of the mass" in text:
@@ -673,6 +684,8 @@ def _named_law(question: str) -> Optional[str]:
         return "molar mass"
     if "amount = mass / molar mass" in tail:
         return "amount"
+    if "efficiency = useful energy / total energy" in tail:
+        return "efficiency"
     if "maximum over a column" in tail:
         return "maximum"
     if "pressure = force / area" in tail:
@@ -1137,6 +1150,11 @@ def plan_task(task: Task) -> Dict[str, object]:
                             or "volume" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a density and a "
                         "volume, and one is not declared", law.says, plan)
+    if asked == "efficiency" and ("useful energy" not in by_name
+                                  or "total energy" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a useful energy "
+                        "and a total energy, and one is not declared",
+                        law.says, plan)
     if asked == "amount" and ("mass" not in by_name
                               or "molar mass" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a mass and a "
@@ -1419,6 +1437,15 @@ def _unit_check(asked: str,
             return unit_of("density"), (
                 f"density is in {unit_of('density')} where g/cm^3 is required, "
                 "and no conversion is licensed")
+    if asked == "efficiency":
+        if unit_of("useful energy") not in ("J", "?"):
+            return unit_of("useful energy"), (
+                f"useful energy is in {unit_of('useful energy')} where J is "
+                "required, and no conversion is licensed")
+        if unit_of("total energy") not in ("J", "?"):
+            return unit_of("total energy"), (
+                f"total energy is in {unit_of('total energy')} where J is "
+                "required, and no conversion is licensed")
     if asked == "amount":
         if unit_of("mass") not in ("g", "?"):
             return unit_of("mass"), (
@@ -2835,6 +2862,14 @@ def _compute(asked: str,
             return None
         area = width * height
         return f"{render(area)} m^2", render(area)
+    if asked == "efficiency":
+        useful, total = value_of("useful energy"), value_of("total energy")
+        if useful is None or total is None:
+            return None
+        if total == 0:
+            raise LawRefusal("the total energy is zero, so no efficiency is defined")
+        efficiency = useful / total
+        return render(efficiency), render(efficiency)
     if asked == "amount":
         mass, molar_mass = value_of("mass"), value_of("molar mass")
         if mass is None or molar_mass is None:
