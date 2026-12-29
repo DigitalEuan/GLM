@@ -5,6 +5,11 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 33: tests for
+``reasoning/derivation_analogy``, the small analogy pilot -- one worked task
+read for its operation and units, the same operation applied to a new question
+exactly, and named refusals when the match is not clear).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 32: tests for the perimeter
 law, ``perimeter = 2 x (width + height)``, added in the cold
 ``reasoning/derivation_planner`` module).*
@@ -238,6 +243,7 @@ from fractions import Fraction
 
 import pytest
 
+from glm_universal.reasoning import derivation_analogy as da
 from glm_universal.reasoning import derivation_planner as dp
 from glm_universal.reasoning import derivation_tasks as dt
 from glm_universal.runtime.toolbox import phrase_tool, run_tool
@@ -2935,6 +2941,90 @@ class TestThePerimeterLaw:
             "width=3 m; height=4 m at what is its perimeter using the law "
             "perimeter = 2 x (width + height)")
         assert got["ok"] and got["law"] == "perimeter"
+
+
+class TestTheAnalogyPilot:
+    def test_the_worked_task_is_read_for_its_operation_and_units(self):
+        got = da.read_operation()
+        assert got["ok"]
+        assert got["source"] == "S1"
+        assert got["operation"] == "divide distance by time"
+        assert got["inputs"] == ["distance", "time"]
+        assert got["units"] == ["m", "s"]
+        assert got["output_unit"] == "m/s"
+
+    def test_a_new_question_uses_the_worked_operation_and_units(self):
+        got = da.plan_analogy(
+            "distance=240 m; time=30 s at what is its quickness")
+        assert got["ok"]
+        assert got["answer"] == "8 m/s"
+        assert got["value"] == "8"
+        assert got["operation"] == "divide distance by time"
+        assert got["source"] == "S1"
+
+    def test_the_new_answer_follows_the_new_numbers_exactly(self):
+        first = da.plan_analogy(
+            "distance=100 m; time=3 s at what is its quickness")
+        second = da.plan_analogy(
+            "distance=100 m; time=4 s at what is its quickness")
+        assert first["ok"] and first["answer"] == "100/3 m/s"
+        assert second["ok"] and second["answer"] == "25 m/s"
+
+    def test_a_known_law_question_is_sent_to_the_planner_and_refused_here(self):
+        got = da.plan_analogy("distance=150 m; time=25 s at what is its speed")
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "already holds" in got["text"]
+
+    def test_premise_names_that_do_not_match_are_refused(self):
+        got = da.plan_analogy(
+            "distance=240 m; duration=30 s at what is its quickness")
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "do not match" in got["text"]
+        assert "time" in got["text"] and "duration" in got["text"]
+
+    def test_a_different_unit_is_refused_with_its_witness(self):
+        got = da.plan_analogy(
+            "distance=240 km; time=30 s at what is its quickness")
+        assert not got["ok"]
+        assert got["precondition"] == "unit"
+        assert got["witness"] == "km"
+
+    def test_a_hole_and_an_unknown_are_refused_at_their_own_precondition(self):
+        hole = da.plan_analogy(
+            "distance=hole m; time=30 s at what is its quickness")
+        assert not hole["ok"] and hole["precondition"] == "data"
+        unknown = da.plan_analogy(
+            "distance=240 m; time=? s at what is its quickness")
+        assert not unknown["ok"] and unknown["precondition"] == "unknowns"
+
+    def test_a_zero_divisor_is_refused_not_divided(self):
+        got = da.plan_analogy(
+            "distance=240 m; time=0 s at what is its quickness")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_bad_declaration_and_a_missing_worked_task_are_refused(self):
+        bad = da.plan_analogy("distance 240 m at what is its quickness")
+        assert not bad["ok"] and bad["precondition"] == "declaration"
+        missing = da.plan_analogy(
+            "distance=240 m; time=30 s at what is its quickness", "ZZ")
+        assert not missing["ok"] and missing["precondition"] == "law"
+        assert "no worked task named" in missing["text"]
+
+    def test_an_unclear_worked_operation_is_refused_not_guessed(self):
+        #  With 0 and 0, add, subtract and multiply all give 0: no one
+        #  operation is clear, so the pilot refuses.
+        worked = dt.Task(
+            "X0", "solvable", "A worked task with 0 m and 0 m. What is its x?",
+            (("a", "0", "m", "declared"), ("b", "0", "m", "declared")),
+            ("add a and b",), "0 m")
+        got = da.infer_operation(worked)
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "not clear" in got["text"]
 
 
 class TestTheMarks:
