@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 24: the time law --
+``time = work / power`` -- added in this cold module under the same four
+preconditions, with units J and W, exact rational arithmetic, and a zero power
+refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 23: the distance law --
 ``distance = work / force`` -- added in this cold module under the same four
 preconditions, with units J and N, exact rational arithmetic, and a zero force
@@ -345,6 +350,8 @@ LAWS: Dict[str, Law] = {
                      ("a work", "a force")),
     "power": Law("power", "power = work / time",
                  ("a work", "a time")),
+    "time": Law("time", "time = work / power",
+                ("a work", "a power")),
     "momentum": Law("momentum", "momentum = mass x velocity",
                     ("a mass", "a velocity")),
     "kinetic energy": Law(
@@ -600,6 +607,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "mass"
     if "volume" in text:
         return "volume"
+    if "time" in text:
+        return "time"
     return None
 
 
@@ -625,6 +634,8 @@ def _named_law(question: str) -> Optional[str]:
         return "distance"
     if "power = work / time" in tail:
         return "power"
+    if "time = work / power" in tail:
+        return "time"
     if "momentum = mass x velocity" in tail:
         return "momentum"
     if "kinetic energy = 1/2 mass x velocity^2" in tail:
@@ -1003,6 +1014,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                              or "time" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a work and a "
                         "time, and one is not declared", law.says, plan)
+    if asked == "time" and ("work" not in by_name
+                            or "power" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a work and a "
+                        "power, and one is not declared", law.says, plan)
     if asked == "momentum" and ("mass" not in by_name
                                 or "velocity" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a mass and a "
@@ -1199,6 +1214,15 @@ def _unit_check(asked: str,
         if unit_of("time") not in ("s", "?"):
             return unit_of("time"), (
                 f"time is in {unit_of('time')} where s is required, and no "
+                "conversion is licensed")
+    if asked == "time":
+        if unit_of("work") not in ("J", "?"):
+            return unit_of("work"), (
+                f"work is in {unit_of('work')} where J is required, and no "
+                "conversion is licensed")
+        if unit_of("power") not in ("W", "?"):
+            return unit_of("power"), (
+                f"power is in {unit_of('power')} where W is required, and no "
                 "conversion is licensed")
     if asked == "impulse":
         if unit_of("force") not in ("N", "?"):
@@ -2499,6 +2523,14 @@ def _compute(asked: str,
             raise LawRefusal("the time is zero, so no power is defined")
         power = work / time
         return f"{render(power)} W", render(power)
+    if asked == "time":
+        work, power = value_of("work"), value_of("power")
+        if work is None or power is None:
+            return None
+        if power == 0:
+            raise LawRefusal("the power is zero, so no time is defined")
+        time = work / power
+        return f"{render(time)} s", render(time)
     if asked == "momentum":
         mass, velocity = value_of("mass"), value_of("velocity")
         if mass is None or velocity is None:
