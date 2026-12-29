@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 22: the period law --
+``period = 1 / frequency`` -- added in this cold module under the same four
+preconditions, with unit Hz, exact rational arithmetic, and a zero frequency
+refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 21: the gravity law --
 ``gravity = weight / mass`` -- added in this cold module under the same four
 preconditions, with units N and kg, exact rational arithmetic, and a zero mass
@@ -350,6 +355,8 @@ LAWS: Dict[str, Law] = {
                   ("a power", "a time")),
     "frequency": Law("frequency", "frequency = 1 / period",
                     ("a period",)),
+    "period": Law("period", "period = 1 / frequency",
+                 ("a frequency",)),
     "resistance": Law("resistance", "resistance = voltage / current",
                      ("a voltage", "a current")),
     "current": Law("current", "current = voltage / resistance",
@@ -578,6 +585,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "energy"
     if "frequency" in text:
         return "frequency"
+    if "period" in text:
+        return "period"
     if "mass" in text:
         return "mass"
     if "volume" in text:
@@ -621,6 +630,8 @@ def _named_law(question: str) -> Optional[str]:
         return "energy"
     if "frequency = 1 / period" in tail:
         return "frequency"
+    if "period = 1 / frequency" in tail:
+        return "period"
     if "resistance = voltage / current" in tail:
         return "resistance"
     if "current = voltage / resistance" in tail:
@@ -1008,6 +1019,9 @@ def plan_task(task: Task) -> Dict[str, object]:
     if asked == "frequency" and "period" not in by_name:
         return _refusal("law", f"refused: {law.says} needs a period and "
                         "none is declared", law.says, plan)
+    if asked == "period" and "frequency" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs a frequency and "
+                        "none is declared", law.says, plan)
     if asked == "resistance" and ("voltage" not in by_name
                                   or "current" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a voltage and a "
@@ -1212,6 +1226,11 @@ def _unit_check(asked: str,
             return unit_of("period"), (
                 f"period is in {unit_of('period')} where s is required, and "
                 "no conversion is licensed")
+    if asked == "period":
+        if unit_of("frequency") not in ("Hz", "?"):
+            return unit_of("frequency"), (
+                f"frequency is in {unit_of('frequency')} where Hz is required, "
+                "and no conversion is licensed")
     if asked == "resistance":
         if unit_of("voltage") not in ("V", "?"):
             return unit_of("voltage"), (
@@ -2500,6 +2519,14 @@ def _compute(asked: str,
             raise LawRefusal("the period is zero, so no frequency is defined")
         frequency = Fraction(1) / period
         return f"{render(frequency)} Hz", render(frequency)
+    if asked == "period":
+        frequency = value_of("frequency")
+        if frequency is None:
+            return None
+        if frequency == 0:
+            raise LawRefusal("the frequency is zero, so no period is defined")
+        period = Fraction(1) / frequency
+        return f"{render(period)} s", render(period)
     if asked == "resistance":
         voltage, current = value_of("voltage"), value_of("current")
         if voltage is None or current is None:

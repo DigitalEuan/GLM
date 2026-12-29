@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 22: tests for the period
+law, ``period = 1 / frequency``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, a wrong unit for frequency, a zero
+frequency refused, a changed frequency moving the answer, and the named law).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 21: tests for the gravity
 law, ``gravity = weight / mass``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -2252,6 +2258,54 @@ class TestTheGravityLaw:
             "weight=10 N; mass=2 kg at what is its gravity using the law "
             "gravity = weight / mass")
         assert got["ok"] and got["law"] == "gravity"
+
+
+class TestThePeriodLaw:
+    def test_a_declared_period_answers_exactly(self):
+        got = dp.plan_declared("frequency=4 Hz at what is its period")
+        assert got["ok"]
+        assert got["answer"] == "0.25 s"
+        assert got["value"] == "0.25"
+        assert got["law"] == "period"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("frequency=3 Hz at what is its period")
+        assert got["ok"]
+        assert got["answer"] == "1/3 s"
+        assert got["value"] == "1/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("period=4 s at what is its period")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "frequency=hole Hz at what is its period")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit = dp.plan_declared(
+            "frequency=4 kHz at what is its period")
+        assert not unit["ok"] and unit["precondition"] == "unit"
+        assert unit["witness"] == "kHz"
+        unknowns = dp.plan_declared(
+            "frequency=? Hz at what is its period")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_frequency_is_refused_not_divided(self):
+        got = dp.plan_declared("frequency=0 Hz at what is its period")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_frequency_moves_the_answer(self):
+        first = dp.plan_declared("frequency=4 Hz at what is its period")
+        second = dp.plan_declared("frequency=2 Hz at what is its period")
+        assert first["answer"] == "0.25 s"
+        assert second["answer"] == "0.5 s"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "frequency=4 Hz at what is its period using the law "
+            "period = 1 / frequency")
+        assert got["ok"] and got["law"] == "period"
 
 
 class TestTheMarks:
