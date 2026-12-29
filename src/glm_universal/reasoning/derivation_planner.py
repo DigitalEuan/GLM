@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 37: the spring constant law --
+``spring constant = force / extension`` -- added in this cold module under the
+same four preconditions, with units N and m, exact rational arithmetic, and a
+zero extension refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 32: the perimeter law --
 ``perimeter = 2 x (width + height)`` -- added in this cold module under the
 same four preconditions, with unit m on both premises, exact rational
@@ -386,6 +391,9 @@ LAWS: Dict[str, Law] = {
     "mechanical advantage": Law("mechanical advantage",
                                 "mechanical advantage = load / effort",
                                 ("a load", "an effort")),
+    "spring constant": Law("spring constant",
+                           "spring constant = force / extension",
+                           ("a force", "an extension")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
     "height": Law("height", "height = area / width",
@@ -615,6 +623,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "amount"
     if "mechanical advantage" in text:
         return "mechanical advantage"
+    if "spring constant" in text:
+        return "spring constant"
     if "efficiency" in text:
         return "efficiency"
     if "molar mass" in text:
@@ -708,6 +718,8 @@ def _named_law(question: str) -> Optional[str]:
         return "efficiency"
     if "mechanical advantage = load / effort" in tail:
         return "mechanical advantage"
+    if "spring constant = force / extension" in tail:
+        return "spring constant"
     if "maximum over a column" in tail:
         return "maximum"
     if "pressure = force / area" in tail:
@@ -1178,6 +1190,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                                             or "effort" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a load and an "
                         "effort, and one is not declared", law.says, plan)
+    if asked == "spring constant" and ("force" not in by_name
+                                       or "extension" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a force and an "
+                        "extension, and one is not declared", law.says, plan)
     if asked == "efficiency" and ("useful energy" not in by_name
                                   or "total energy" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a useful energy "
@@ -1478,6 +1494,15 @@ def _unit_check(asked: str,
             return unit_of("effort"), (
                 f"effort is in {unit_of('effort')} where N is required, and no "
                 "conversion is licensed")
+    if asked == "spring constant":
+        if unit_of("force") not in ("N", "?"):
+            return unit_of("force"), (
+                f"force is in {unit_of('force')} where N is required, and no "
+                "conversion is licensed")
+        if unit_of("extension") not in ("m", "?"):
+            return unit_of("extension"), (
+                f"extension is in {unit_of('extension')} where m is required, "
+                "and no conversion is licensed")
     if asked == "efficiency":
         if unit_of("useful energy") not in ("J", "?"):
             return unit_of("useful energy"), (
@@ -2920,6 +2945,14 @@ def _compute(asked: str,
             raise LawRefusal("the effort is zero, so no mechanical advantage is defined")
         advantage = load / effort
         return render(advantage), render(advantage)
+    if asked == "spring constant":
+        force, extension = value_of("force"), value_of("extension")
+        if force is None or extension is None:
+            return None
+        if extension == 0:
+            raise LawRefusal("the extension is zero, so no spring constant is defined")
+        constant = force / extension
+        return f"{render(constant)} N/m", render(constant)
     if asked == "efficiency":
         useful, total = value_of("useful energy"), value_of("total energy")
         if useful is None or total is None:

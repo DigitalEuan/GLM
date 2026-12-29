@@ -5,6 +5,10 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 37: the spring constant
+law ``spring constant = force / extension`` is tested under the same four
+preconditions, with a zero extension refused and the named law read).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 36: the interactive
 surface routes through the same router as `-q`, so the analogy pilot
 answers in the REPL; the recorded interactive refusal is replaced by that
@@ -2989,6 +2993,62 @@ class TestThePerimeterLaw:
             "width=3 m; height=4 m at what is its perimeter using the law "
             "perimeter = 2 x (width + height)")
         assert got["ok"] and got["law"] == "perimeter"
+
+
+class TestTheSpringConstantLaw:
+    def test_a_declared_spring_constant_answers_exactly(self):
+        got = dp.plan_declared("force=12 N; extension=3 m at what is its spring constant")
+        assert got["ok"]
+        assert got["answer"] == "4 N/m"
+        assert got["value"] == "4"
+        assert got["law"] == "spring constant"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("force=1 N; extension=3 m at what is its spring constant")
+        assert got["ok"]
+        assert got["answer"] == "1/3 N/m"
+        assert got["value"] == "1/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("force=12 N at what is its spring constant")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "force=hole N; extension=3 m at what is its spring constant")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_force = dp.plan_declared(
+            "force=12 kN; extension=3 m at what is its spring constant")
+        assert not unit_force["ok"]
+        assert unit_force["precondition"] == "unit"
+        assert unit_force["witness"] == "kN"
+        unit_extension = dp.plan_declared(
+            "force=12 N; extension=3 cm at what is its spring constant")
+        assert not unit_extension["ok"]
+        assert unit_extension["precondition"] == "unit"
+        assert unit_extension["witness"] == "cm"
+        unknowns = dp.plan_declared(
+            "force=? N; extension=3 m at what is its spring constant")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_extension_is_refused_not_divided(self):
+        got = dp.plan_declared("force=12 N; extension=0 m at what is its spring constant")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_extension_moves_the_answer(self):
+        first = dp.plan_declared(
+            "force=12 N; extension=3 m at what is its spring constant")
+        second = dp.plan_declared(
+            "force=12 N; extension=4 m at what is its spring constant")
+        assert first["answer"] == "4 N/m"
+        assert second["answer"] == "3 N/m"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "force=12 N; extension=3 m at what is its spring constant using "
+            "the law spring constant = force / extension")
+        assert got["ok"] and got["law"] == "spring constant"
 
 
 class TestTheAnalogyPilot:
