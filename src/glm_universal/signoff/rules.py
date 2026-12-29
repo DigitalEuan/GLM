@@ -23,9 +23,13 @@ Everything here is pure except :func:`run_one`. Nothing imports the modules it
 hashes — the closure is computed from the source with :mod:`ast`, so hashing a
 module cannot execute it.
 
-*Last altered 29 December 2026 (T12 batch 10: ``document_index`` leaves out
-``source_material/``, matching ``written_documents`` and the corpus inventory;
-``test_signoff`` expected one ``STATUS.md`` and the supplied copy made two).*
+*Last altered 29 December 2026 (T12 batch 13: a data-file glob pattern in
+``_data_files_for`` now applies only to the ``_data`` directory beside the
+module that names the pattern, so a reasoning module's ``"*.json"`` no longer
+pulls every JSON book of every other package into its closure; T12 batch 10:
+``document_index`` leaves out ``source_material/``, matching
+``written_documents`` and the corpus inventory; ``test_signoff`` expected one
+``STATUS.md`` and the supplied copy made two).*
 
 *Last altered 31 October 2026 (repository check): a unit's environment puts
 ``src/`` on ``PYTHONPATH`` (the package moved there in the reorganisation);
@@ -489,8 +493,12 @@ def _data_files_for(paths: Iterable[Path]) -> Tuple[Path, ...]:
     -- so a file in a ``_data`` directory is in the closure when some module
     of the closure names it in a string constant (docstrings included: the
     safe direction).  A module that names a *pattern* instead -- a constant
-    holding a file pattern, ``"*.json"`` -- could read any file of that
-    kind, so every file with that suffix is taken.
+    holding a file pattern, ``"*.json"`` -- could read any file of that kind
+    in its **own** ``_data`` directory, so every file with that suffix in the
+    directory beside that module is taken (29 December 2026, T12 batch 13: a
+    pattern used to apply to every ``_data`` directory of the closure, so one
+    reasoning module's ``"*.json"`` pulled the corpus document address book
+    into every session unit).
 
     Before this rule every ``_data`` directory beside a module in the closure
     was hashed whole.  ``reasoning/_data`` holds eighteen files, most of them
@@ -507,24 +515,27 @@ def _data_files_for(paths: Iterable[Path]) -> Tuple[Path, ...]:
     if not directories:
         return ()
     names: Set[str] = set()
-    patterns: Set[str] = set()
+    patterns: Dict[Path, Set[str]] = {}
     for path in modules:
         if path.suffix != ".py":
             continue
+        own = path.resolve().parent / "_data"
         for cleaned in _name_tokens(path, docstrings=True):
             name = cleaned.rsplit("/", 1)[-1]
             glob = _DATA_GLOB.match(name)
             if glob is not None:
-                patterns.add(glob.group(1))
+                if own.is_dir():
+                    patterns.setdefault(own, set()).add(glob.group(1))
             elif name:
                 names.add(name)
     out: List[Path] = []
     for directory in sorted(directories):
+        suffixes = patterns.get(directory, set())
         for p in sorted(directory.rglob("*")):
             if not p.is_file():
                 continue
             suffix = p.suffix.lstrip(".")
-            if p.name in names or suffix in patterns:
+            if p.name in names or suffix in suffixes:
                 out.append(p)
     return tuple(out)
 

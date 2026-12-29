@@ -69,6 +69,11 @@ below the text control at any window, and carries an order of magnitude more
 queries than the same relay to a digest and a reshuffle does.
 ``studies/STACK_RELAY_STUDY.md`` states it with the numbers, which are
 regenerated from this module rather than quoted here.
+
+*Last altered 29 December 2026 (T12 batch 13: ``_relay_report_inputs`` lists
+only the code and the Lean development the relay report reads, not the
+written documents, so the report no longer drags the corpus inventory into
+the closure of every unit that imports this module).*
 """
 
 from __future__ import annotations
@@ -623,11 +628,13 @@ def relay_report() -> Dict[str, object]:
 
 
 def _relay_report_inputs() -> Tuple[object, ...]:
+    """What the relay report reads: this module and the Lean development.
+
+    The report measures Lean declarations only; it reads no written document,
+    so the written corpus is not listed here (29 December 2026, T12 batch 13).
+    """
     from pathlib import Path
-    from ..corpus import inventory as inv
 
     paths: List[object] = [Path(__file__).resolve()]
     paths.extend(lean_tree.lean_files())
-    for doc in inv.source_documents():
-        paths.append(inv.REPOSITORY_ROOT / doc.path)
     return tuple(paths)
