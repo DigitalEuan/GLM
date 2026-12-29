@@ -23,7 +23,11 @@ Everything here is pure except :func:`run_one`. Nothing imports the modules it
 hashes — the closure is computed from the source with :mod:`ast`, so hashing a
 module cannot execute it.
 
-*Last altered 29 December 2026 (T12 batch 16: ``tree_digest`` can take
+*Last altered 29 December 2026 (T12 batch 17: ``code_store`` leaves the
+sign-off record and rule out of a derivation's inputs even when the
+module's function-local import of ``code_store`` reaches them, so a rule
+edit no longer stales a stored report whose code did not move; T12 batch
+16: ``tree_digest`` can take
 already-resolved paths, the render-reader test looks up only paths with a
 reader's file name, and the closure walk resolves each module path once and
 keeps the already-resolved data, document and Lean paths, so signing a unit
@@ -1121,8 +1125,18 @@ def code_store(name: str, module_file: str, schema: int = 1,
         #  change what a derivation computes, and keeping them in its key
         #  meant that every edit to the rule re-derived the planner's reading
         #  of the whole evaluation set -- a quarter of an hour for nothing.
-        return unit_closure(Path(module_file), include_documents=False,
-                            include_scaffolding=False)
+        #  A module that calls ``code_store`` imports ``signoff.ledger``
+        #  inside its function, so the import closure still holds the record
+        #  and the rule beside this one; they are store infrastructure, not
+        #  inputs of the derivation, and are left out too.
+        excluded = {p.resolve() for p in scaffolding_paths()} | {
+            (PACKAGE_ROOT / "signoff" / name).resolve()
+            for name in ("ledger.py", "rules.py")
+        }
+        return tuple(p for p in unit_closure(Path(module_file),
+                                            include_documents=False,
+                                            include_scaffolding=False)
+                     if p not in excluded)
 
     return DerivedStore(name, inputs, schema=schema, root=root)
 
