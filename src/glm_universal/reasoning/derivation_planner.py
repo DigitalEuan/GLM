@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 28: the wavelength law --
+``wavelength = speed / frequency`` -- added in this cold module under the same
+four preconditions, with units m/s and Hz, exact rational arithmetic, and a
+zero frequency refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 27: the width law --
 ``width = area / height`` -- added in this cold module under the same four
 preconditions, with units m^2 and m, exact rational arithmetic, and a zero
@@ -392,6 +397,8 @@ LAWS: Dict[str, Law] = {
                     ("a period",)),
     "period": Law("period", "period = 1 / frequency",
                  ("a frequency",)),
+    "wavelength": Law("wavelength", "wavelength = speed / frequency",
+                     ("a speed", "a frequency")),
     "resistance": Law("resistance", "resistance = voltage / current",
                      ("a voltage", "a current")),
     "current": Law("current", "current = voltage / resistance",
@@ -628,6 +635,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "gravity"
     if "energy" in text:
         return "energy"
+    if "wavelength" in text:
+        return "wavelength"
     if "frequency" in text:
         return "frequency"
     if "period" in text:
@@ -685,6 +694,8 @@ def _named_law(question: str) -> Optional[str]:
         return "frequency"
     if "period = 1 / frequency" in tail:
         return "period"
+    if "wavelength = speed / frequency" in tail:
+        return "wavelength"
     if "resistance = voltage / current" in tail:
         return "resistance"
     if "current = voltage / resistance" in tail:
@@ -1091,6 +1102,10 @@ def plan_task(task: Task) -> Dict[str, object]:
     if asked == "period" and "frequency" not in by_name:
         return _refusal("law", f"refused: {law.says} needs a frequency and "
                         "none is declared", law.says, plan)
+    if asked == "wavelength" and ("speed" not in by_name
+                                  or "frequency" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a speed and a "
+                        "frequency, and one is not declared", law.says, plan)
     if asked == "resistance" and ("voltage" not in by_name
                                   or "current" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a voltage and a "
@@ -1316,6 +1331,15 @@ def _unit_check(asked: str,
             return unit_of("time"), (
                 f"time is in {unit_of('time')} where s is required, and no "
                 "conversion is licensed")
+    if asked == "wavelength":
+        if unit_of("speed") not in ("m/s", "?"):
+            return unit_of("speed"), (
+                f"speed is in {unit_of('speed')} where m/s is required, and "
+                "no conversion is licensed")
+        if unit_of("frequency") not in ("Hz", "?"):
+            return unit_of("frequency"), (
+                f"frequency is in {unit_of('frequency')} where Hz is required, "
+                "and no conversion is licensed")
     if asked == "frequency":
         if unit_of("period") not in ("s", "?"):
             return unit_of("period"), (
@@ -2657,6 +2681,14 @@ def _compute(asked: str,
             return None
         energy = power * time
         return f"{render(energy)} J", render(energy)
+    if asked == "wavelength":
+        speed, frequency = value_of("speed"), value_of("frequency")
+        if speed is None or frequency is None:
+            return None
+        if frequency == 0:
+            raise LawRefusal("the frequency is zero, so no wavelength is defined")
+        wavelength = speed / frequency
+        return f"{render(wavelength)} m", render(wavelength)
     if asked == "frequency":
         period = value_of("period")
         if period is None:

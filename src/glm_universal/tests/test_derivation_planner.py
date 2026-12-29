@@ -5,6 +5,13 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 28: tests for the wavelength
+law, ``wavelength = speed / frequency``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, wrong units for speed and frequency,
+a zero frequency refused, a changed frequency moving the answer, and the named
+law).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 27: tests for the width
 law, ``width = area / height``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -2615,6 +2622,60 @@ class TestTheWidthLaw:
             "area=12 m^2; height=3 m at what is its width using the law "
             "width = area / height")
         assert got["ok"] and got["law"] == "width"
+
+
+class TestTheWavelengthLaw:
+    def test_a_declared_wavelength_answers_exactly(self):
+        got = dp.plan_declared("speed=12 m/s; frequency=3 Hz at what is its wavelength")
+        assert got["ok"]
+        assert got["answer"] == "4 m"
+        assert got["value"] == "4"
+        assert got["law"] == "wavelength"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("speed=10 m/s; frequency=3 Hz at what is its wavelength")
+        assert got["ok"]
+        assert got["answer"] == "10/3 m"
+        assert got["value"] == "10/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("speed=12 m/s at what is its wavelength")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "speed=hole m/s; frequency=3 Hz at what is its wavelength")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_speed = dp.plan_declared(
+            "speed=12 km/h; frequency=3 Hz at what is its wavelength")
+        assert not unit_speed["ok"]
+        assert unit_speed["precondition"] == "unit"
+        assert unit_speed["witness"] == "km/h"
+        unit_freq = dp.plan_declared(
+            "speed=12 m/s; frequency=3 kHz at what is its wavelength")
+        assert not unit_freq["ok"]
+        assert unit_freq["precondition"] == "unit"
+        assert unit_freq["witness"] == "kHz"
+        unknowns = dp.plan_declared(
+            "speed=12 m/s; frequency=? Hz at what is its wavelength")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_frequency_is_refused_not_divided(self):
+        got = dp.plan_declared("speed=12 m/s; frequency=0 Hz at what is its wavelength")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_frequency_moves_the_answer(self):
+        first = dp.plan_declared("speed=12 m/s; frequency=3 Hz at what is its wavelength")
+        second = dp.plan_declared("speed=12 m/s; frequency=4 Hz at what is its wavelength")
+        assert first["answer"] == "4 m"
+        assert second["answer"] == "3 m"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "speed=12 m/s; frequency=3 Hz at what is its wavelength using the "
+            "law wavelength = speed / frequency")
+        assert got["ok"] and got["law"] == "wavelength"
 
 
 class TestTheMarks:
