@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 27: tests for the width
+law, ``width = area / height``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, wrong units for area and height, a
+zero height refused, a changed height moving the answer, and the named law).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 26: tests for the height
 law, ``height = area / width``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -2555,6 +2561,60 @@ class TestTheHeightLaw:
             "area=12 m^2; width=3 m at what is its height using the law "
             "height = area / width")
         assert got["ok"] and got["law"] == "height"
+
+
+class TestTheWidthLaw:
+    def test_a_declared_width_answers_exactly(self):
+        got = dp.plan_declared("area=12 m^2; height=3 m at what is its width")
+        assert got["ok"]
+        assert got["answer"] == "4 m"
+        assert got["value"] == "4"
+        assert got["law"] == "width"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("area=10 m^2; height=3 m at what is its width")
+        assert got["ok"]
+        assert got["answer"] == "10/3 m"
+        assert got["value"] == "10/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("area=12 m^2 at what is its width")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "area=hole m^2; height=3 m at what is its width")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_area = dp.plan_declared(
+            "area=12 cm^2; height=3 m at what is its width")
+        assert not unit_area["ok"]
+        assert unit_area["precondition"] == "unit"
+        assert unit_area["witness"] == "cm^2"
+        unit_height = dp.plan_declared(
+            "area=12 m^2; height=3 cm at what is its width")
+        assert not unit_height["ok"]
+        assert unit_height["precondition"] == "unit"
+        assert unit_height["witness"] == "cm"
+        unknowns = dp.plan_declared(
+            "area=12 m^2; height=? m at what is its width")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_height_is_refused_not_divided(self):
+        got = dp.plan_declared("area=12 m^2; height=0 m at what is its width")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_height_moves_the_answer(self):
+        first = dp.plan_declared("area=12 m^2; height=3 m at what is its width")
+        second = dp.plan_declared("area=12 m^2; height=4 m at what is its width")
+        assert first["answer"] == "4 m"
+        assert second["answer"] == "3 m"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "area=12 m^2; height=3 m at what is its width using the law "
+            "width = area / height")
+        assert got["ok"] and got["law"] == "width"
 
 
 class TestTheMarks:
