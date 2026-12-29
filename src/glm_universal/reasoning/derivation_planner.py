@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 26: the height law --
+``height = area / width`` -- added in this cold module under the same four
+preconditions, with units m^2 and m, exact rational arithmetic, and a zero
+width refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 25: the velocity law --
 ``velocity = momentum / mass`` -- added in this cold module under the same
 four preconditions, with units kg*m/s and kg, exact rational arithmetic, and a
@@ -343,6 +348,8 @@ LAWS: Dict[str, Law] = {
                       ("a formula", "a mass")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
+    "height": Law("height", "height = area / width",
+                   ("an area", "a width")),
     "force": PHYSICS_LAWS["force"],       # type: ignore[dict-item]
     #  A law added in a cold module (T8, 27 December 2026): pressure is the
     #  quotient of two exact quantities, so it keeps the same four
@@ -586,6 +593,10 @@ def _asked_law(question: str) -> Optional[str]:
         return "pressure"
     if "area" in text:
         return "area"
+    #  After ``area``: task U2 says "A rectangle has an unknown width and an
+    #  unknown height. What is its area?" and asks for area, so area must win.
+    if "height" in text:
+        return "height"
     if "force" in text:
         return "force"
     #  After ``force``: task U4 says "unknown mass and unknown acceleration.
@@ -677,6 +688,8 @@ def _named_law(question: str) -> Optional[str]:
         return "mass"
     if "volume = mass / density" in tail:
         return "volume"
+    if "height = area / width" in tail:
+        return "height"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -1091,6 +1104,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                               or "density" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a mass and a "
                         "density, and one is not declared", law.says, plan)
+    if asked == "height" and ("area" not in by_name
+                              or "width" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs an area and a "
+                        "width, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -1348,6 +1365,15 @@ def _unit_check(asked: str,
             return unit_of("density"), (
                 f"density is in {unit_of('density')} where g/cm^3 is required, "
                 "and no conversion is licensed")
+    if asked == "height":
+        if unit_of("area") not in ("m^2", "?"):
+            return unit_of("area"), (
+                f"area is in {unit_of('area')} where m^2 is required, and no "
+                "conversion is licensed")
+        if unit_of("width") not in ("m", "?"):
+            return unit_of("width"), (
+                f"width is in {unit_of('width')} where m is required, and no "
+                "conversion is licensed")
     if asked in ("momentum", "kinetic energy"):
         if unit_of("mass") not in ("kg", "?"):
             return unit_of("mass"), (
@@ -2729,6 +2755,14 @@ def _compute(asked: str,
             return None
         area = width * height
         return f"{render(area)} m^2", render(area)
+    if asked == "height":
+        area, width = value_of("area"), value_of("width")
+        if area is None or width is None:
+            return None
+        if width == 0:
+            raise LawRefusal("the width is zero, so no height is defined")
+        height = area / width
+        return f"{render(height)} m", render(height)
     if asked == "force":
         mass, acceleration = value_of("mass"), value_of("acceleration")
         if mass is None or acceleration is None:
