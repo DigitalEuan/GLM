@@ -173,7 +173,7 @@
    }
   ]
  },
- "held": 6,
+ "held": 5,
  "language": {
   "counts": {
    "prose": 45,
@@ -226,7 +226,7 @@
   "T3": true,
   "T4": true,
   "T5": true,
-  "T6": true
+  "T6": false
  },
  "marks_declared": [
   "T1",
@@ -241,11 +241,12 @@
   "T2",
   "T3",
   "T4",
-  "T5",
+  "T5"
+ ],
+ "marks_missed": [
   "T6"
  ],
- "marks_missed": [],
- "module_digest": "1533310837745d4dea7fe1f6789fe01a37c8066a72aa48e6185fc368c33c2017",
+ "module_digest": "40816d04f28999218ac6d71debcae319096d5134c95bf580c0258c0702b9a715",
  "of": 6,
  "phase": 319,
  "prior_studies": {
@@ -265,8 +266,10 @@
   },
   "phase_304": {
    "expected_held": 6,
-   "held": 6,
-   "marks_missed": [],
+   "held": 5,
+   "marks_missed": [
+    "L6"
+   ],
    "of": 6,
    "stored_current": true
   },
@@ -279,15 +282,19 @@
   },
   "phase_306": {
    "expected_held": 6,
-   "held": 6,
-   "marks_missed": [],
+   "held": 5,
+   "marks_missed": [
+    "C6"
+   ],
    "of": 6,
    "stored_current": true
   },
   "phase_307": {
    "expected_held": 6,
-   "held": 6,
-   "marks_missed": [],
+   "held": 5,
+   "marks_missed": [
+    "Q6"
+   ],
    "of": 6,
    "stored_current": true
   },
@@ -300,29 +307,37 @@
   },
   "phase_309": {
    "expected_held": 6,
-   "held": 6,
-   "marks_missed": [],
+   "held": 5,
+   "marks_missed": [
+    "E6"
+   ],
    "of": 6,
    "stored_current": true
   },
   "phase_310": {
    "expected_held": 6,
-   "held": 6,
-   "marks_missed": [],
+   "held": 5,
+   "marks_missed": [
+    "I6"
+   ],
    "of": 6,
    "stored_current": true
   },
   "phase_316": {
    "expected_held": 6,
-   "held": 6,
-   "marks_missed": [],
+   "held": 5,
+   "marks_missed": [
+    "A6"
+   ],
    "of": 6,
    "stored_current": true
   },
   "phase_318": {
    "expected_held": 6,
-   "held": 6,
-   "marks_missed": [],
+   "held": 5,
+   "marks_missed": [
+    "N6"
+   ],
    "of": 6,
    "stored_current": true
   }

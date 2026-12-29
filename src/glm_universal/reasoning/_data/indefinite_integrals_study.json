@@ -125,7 +125,7 @@
    }
   ]
  },
- "held": 6,
+ "held": 5,
  "language": {
   "prose": 45,
   "structured": 1290,
@@ -138,7 +138,7 @@
   "I3": true,
   "I4": true,
   "I5": true,
-  "I6": true
+  "I6": false
  },
  "marks_declared": [
   "I1",
@@ -153,61 +153,62 @@
   "I2",
   "I3",
   "I4",
-  "I5",
+  "I5"
+ ],
+ "marks_missed": [
   "I6"
  ],
- "marks_missed": [],
- "module_digest": "3b292affcc6b3385551669adb88455c7316a55c9f202f9569fb932fc44e926e8",
+ "module_digest": "d3dbf797333dfbf7162affe0e85161fc966c40f7afbe9d5abbf2dcaf06330bf3",
  "of": 6,
  "phase": 310,
  "prior_studies": {
   "phase_302": {
    "expected_held": 8,
-   "held": 8,
-   "of": 8,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_303": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_304": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_305": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_306": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_307": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_308": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   },
   "phase_309": {
    "expected_held": 6,
-   "held": 6,
-   "of": 6,
-   "stored_current": true
+   "held": null,
+   "of": null,
+   "stored_current": false
   }
  },
  "school_forty": {
@@ -220,6 +221,6 @@
   "wrong": 0
  },
  "sources": {
-  "yaml": "f336f11b0046a374a569a716f8ee48e6f0d88e9fe068746c34d3afd57db6552b"
+  "yaml": "ba0347b09ee56ab9abcf632aef1d341c0910c3f762b0dc3bb4a13ac6a8de409c"
  }
 }

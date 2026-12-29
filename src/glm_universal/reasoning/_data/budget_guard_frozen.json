@@ -16,10 +16,6 @@
    "id": "report-capabilities"
   },
   {
-   "cause": "undeclared",
-   "id": "report-blueprint"
-  },
-  {
    "cause": "the tree: the Lean declaration count, measured live",
    "id": "report-lean"
   },
@@ -114,7 +110,7 @@
  ],
  "new_answers": {
   "corpus-address": {
-   "answer": "'seven' sits at the Leech point (71, 45, 55, 27, 19, 1, 63, 1, 53, 45, 27, 55, 17, 27, 37, 17, 1, 1, 63, -1, 45, 27, 1, 27) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, '3 _' 3, 'with _' 6, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ with' 3. Its nearest words on the lattice (squared distance): five (2736), four (2912), ten (2976), three (2976), six (3088), two (3280), one (5440), twelve (5952), nine (6016), data (6368). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 322 from that middle squared, with 3 coordinates raised and 18 lowered (highest 'the _' at 8, '_ of' at 7, 'of _' at 7); the nearest word 'five' lies 2736 away on the lattice, reached along '2 _' +26, 'by _' -26, '1 _' -20; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 680 of 9761 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6368).",
+   "answer": "'seven' sits at the Leech point (71, 45, 55, 27, 19, 1, 63, 1, 53, 45, 27, 55, 17, 27, 37, 17, 1, 1, 63, -1, 45, 27, 1, 27) (read back exactly: True), from its positional company 'the _' 8, 'a _' 5, 'and _' 6, 'is _' 3, '1 _' 2, 'of _' 7, 'in _' 6, 'by _' 5, '3 _' 3, 'with _' 6, '_ the' 2, '_ a' 3, '_ and' 4, '_ is' 2, '_ of' 7, '_ in' 5, '_ by' 3, '_ with' 3. Its nearest words on the lattice (squared distance): five (2736), four (2912), ten (2976), three (2976), six (3088), two (3280), one (5440), twelve (5952), nine (6016), data (6368). Where it stands: each of its 24 coordinates runs 0 to 12 around a middle of 6, and it lies 322 from that middle squared, with 3 coordinates raised and 18 lowered (highest 'the _' at 8, '_ of' at 7, 'of _' at 7); the nearest word 'five' lies 2736 away on the lattice, reached along '2 _' +26, 'by _' -26, '1 _' -20; the end of the list: nothing else stands at the last distance. The nearest list is complete but not tie-complete: 678 of 9762 addresses were measured, and an unmeasured one may lie at the last word's distance (bound 6368).",
    "ok": true
   },
   "corpus-address-phrase": {
@@ -333,11 +329,10 @@
  ],
  "present": 202,
  "same_status": 202,
- "same_text": 176,
- "source_digest": "94ff79f2aff4dcb94d9f9dbb8edb06297596e0858bad77c2d2bf5a8bf3ae72bf",
+ "same_text": 177,
+ "source_digest": "39221c68d32d527908e01e0c10a988c8e99fe597c3cca8348045f4a82bf37d28",
  "status_changed": [],
  "undeclared": [
-  "report-blueprint",
   "report-unknown-subject",
   "comparative-cold-star-hotter-than-hot-tea",
   "comparative-hot-tea-hotter-than-cold-tea",

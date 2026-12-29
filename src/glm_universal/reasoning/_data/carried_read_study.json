@@ -228,7 +228,7 @@
    }
   ]
  },
- "source_digest": "36a25d269a7050a5c2f002d154e92126dd49005d22e3be7715c2b4b07349eb98",
+ "source_digest": "5a577e42fd71033df850b6de87bf82662b1fcf55ed7c5c5967367f0646bbe32d",
  "switches": "fold_machine.ON and tool_machine.ON off",
  "taken": 12,
  "typed": {

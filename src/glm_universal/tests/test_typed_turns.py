@@ -5,6 +5,9 @@ the typed state alone: single and set-valued referents, ambiguity asks that
 stay asks until resolved, refusal carry-forward, the three set operations, a
 scale-safe exact sum, and the rule that no float enters (D7).
 
+*Last altered 28 December 2026 (T9 Stage 2/3: tests for the session recording
+and the router's typed follow-up route).*
+
 *Last altered 28 December 2026 (T9 cold prep: tests for the adapter helpers
 and the lazy render import, so the hot batch stays small).*
 """
@@ -369,3 +372,58 @@ class TestExactnessAndColdness:
         _after, got = state.sum_answers()
         assert got["total"] == "2/3"
         assert "2/3 m" in str(got["detail"])
+
+
+class TestSessionAndRouterWiring:
+    def _session(self):
+        from glm_universal.runtime.session import GeometricSession
+        return GeometricSession()
+
+    def test_an_answer_is_recorded_and_a_sum_routes_to_it(self):
+        from glm_universal.runtime import router
+        session = self._session()
+        router.ask_routed(session, "how many cm in 2 m")
+        router.ask_routed(session, "how many cm in 4 m")
+        last = session.typed_state.last
+        assert last is not None and last.outcome == "answer"
+        assert last.value is not None and last.scale
+        routed = router.route(session, "add the two answers")
+        assert routed.answered is True
+        assert "600 centimetres" in routed.text
+        after = session.typed_state.last
+        assert after is not None and after.outcome == "answer"
+
+    def test_set_follow_ups_route_to_the_typed_state(self):
+        from glm_universal.runtime import router
+        session = self._session()
+        router.ask_routed(session, "largest abstract_concrete in carrier:lexicon")
+        last = session.typed_state.last
+        assert last is not None and len(last.members) >= 2
+        described = router.route(session, "describe them all")
+        assert described.answered is True
+        assert all(name in described.text for name in last.members)
+        each = router.route(
+            session, "field electronegativity_pauling of each of them")
+        assert each.answered is True
+        assert "carbon" in each.text and "absent:" in each.text
+        extreme = router.route(
+            session, "which of them has the largest electronegativity_pauling")
+        assert extreme.answered is True
+        assert "chlorine" in extreme.text
+        assert session.typed_state.last.members == ("chlorine",)
+
+    def test_a_fresh_session_keeps_the_older_route(self):
+        from glm_universal.runtime import router
+        session = self._session()
+        routed = router.route(session, "describe them all")
+        assert routed.answered is False
+        assert session.typed_state.last is not None
+        assert session.typed_state.last.outcome == "refuse"
+
+    def test_a_router_verdict_is_recorded_when_the_planner_did_not_record(self):
+        from glm_universal.runtime import router
+        session = self._session()
+        before = len(session.typed_state.turns)
+        router.ask_routed(session, "tools")
+        assert len(session.typed_state.turns) == before + 1
+        assert session.typed_state.last.outcome == "answer"

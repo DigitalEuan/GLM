@@ -1197,11 +1197,11 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "this round: the query-escalation report counts the evaluation cases, which gain the new one, and it is re-taken over them",
+   "cause": null,
    "id": "report-query-escalation",
    "present": true,
    "same_status": true,
-   "same_text": false
+   "same_text": true
   },
   {
    "after_ok": true,

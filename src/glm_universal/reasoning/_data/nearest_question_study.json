@@ -195,7 +195,6 @@
   "reason": "ties_ladder_baseline.json: baseline lost in the October 2026 reorganisation; a new baseline needs a frozen-path comparison before the answering path moves again",
   "same_status": 0,
   "same_text": 0,
-  "source_digest": "19ea0e131e47488558d0461478357e3878274bf53970a3c48ac2f9f47097444e",
   "undeclared": []
  },
  "lean": {
@@ -257,6 +256,6 @@
   ],
   "refused": 5
  },
- "source_digest": "b0d3bfe102c00e7aec55d1ad12455c79022e6a91798e445957017ae42c2aa84b",
+ "source_digest": "b81de174f7d289736ceb6b9ce53b158a051f6bd8700dd2d8974d0324b54617af",
  "taken": 8
 }

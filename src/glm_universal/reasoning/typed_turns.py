@@ -10,6 +10,10 @@ The module is cold until it is wired into ``runtime/session.py`` and the
 router in one later hot batch.  Values are exact :class:`fractions.Fraction`
 instances; a float is refused (D7).
 
+*Last altered 28 December 2026 (T9 Stage 2/3: `value_of_answer` reads the
+value after an ``=`` when the answer text has one, so a conversion states the
+value it answered in).*
+
 *Last altered 28 December 2026 (T9 Stage 1: the cold typed-turn module added).*
 """
 
@@ -65,11 +69,17 @@ def exact_value(value: object) -> Fraction:
 def value_of_answer(answer: str) -> Tuple[Optional[Fraction], Optional[str]]:
     """Read the first exact number and unit word from an answer text.
 
-    ``"height = 5 m"`` gives ``(Fraction(5), "m")``; a text with no such
-    pair gives ``(None, None)``.  A decimal is read as the exact rational it
-    names, never as a float (D7).
+    ``"height = 5 m"`` gives ``(Fraction(5), "m")``; when the text has an
+    ``=``, the value after it is read first, so ``"2 metres = 200 centimetres"``
+    gives the answered value.  A text with no such pair gives ``(None, None)``.
+    A decimal is read as the exact rational it names, never as a float (D7).
     """
-    found = _VALUE.search(answer or "")
+    text = answer or ""
+    found = None
+    if "=" in text:
+        found = _VALUE.search(text.split("=", 1)[1])
+    if found is None:
+        found = _VALUE.search(text)
     if found is None:
         return None, None
     try:

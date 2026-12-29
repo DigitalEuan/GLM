@@ -1,5 +1,11 @@
 """``glm_universal.runtime.router`` -- one question path to every surface.
 
+*Last altered 28 December 2026 (T9 Stage 2/3: the four declared follow-up
+shapes -- `describe them all`, `field X of each of them`, `which of them has
+the largest/smallest X`, `add the two answers` -- go to the session's typed
+state first when the state holds their antecedent, and every routed verdict
+is recorded as the next typed turn).*
+
 *Last altered 15 December 2026 (Phase 302: the planner path first asks
 ``reasoning.nl_composition`` for the definition and composition shapes it
 owns; every other text falls through to the typed planner and grammar
@@ -87,6 +93,7 @@ read.
 from __future__ import annotations
 
 import ast
+import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
@@ -215,7 +222,83 @@ class Routed:
                 "text": self.text, "faculty": self.faculty}
 
 
+#: The declared follow-up shapes the typed state answers first.
+_TYPED_END = {
+    "largest": "largest", "highest": "largest", "maximum": "largest",
+    "greatest": "largest", "biggest": "largest",
+    "smallest": "smallest", "lowest": "smallest", "minimum": "smallest",
+    "least": "smallest"}
+_TYPED_MANY = re.compile(
+    r"^(?:describe|show)\s+(?:them\s+all|all\s+of\s+them|each\s+of\s+them|"
+    r"every\s+one\s+of\s+them)$", re.I)
+_TYPED_FIELD = re.compile(
+    r"^field\s+([A-Za-z][A-Za-z0-9_]*)\s+(?:of|for)\s+"
+    r"(?:each\s+of\s+them|all\s+of\s+them|them\s+all|"
+    r"each\s+one\s+of\s+them|every\s+one\s+of\s+them)$", re.I)
+_TYPED_EXTREMUM = re.compile(
+    r"^which(?:\s+one)?\s+of\s+them\s+(?:has|have)\s+the\s+"
+    r"(largest|smallest|highest|lowest|maximum|minimum|greatest|least|"
+    r"biggest)\s+([A-Za-z][A-Za-z0-9_]*)$", re.I)
+_TYPED_SUM = ("add the two answers", "add both answers",
+              "the sum of the two answers", "the sum of both answers")
+
+
+def _typed_shape(text: str):
+    """The declared typed follow-up ``text`` asks, or ``None``."""
+    s = re.sub(r"\s+", " ", text.strip()).rstrip("?.!").strip().lower()
+    if _TYPED_MANY.match(s):
+        return "many", None
+    found = _TYPED_FIELD.match(s)
+    if found:
+        return "field", found.group(1)
+    found = _TYPED_EXTREMUM.match(s)
+    if found:
+        return "extremum", (_TYPED_END[found.group(1)], found.group(2))
+    if s in _TYPED_SUM:
+        return "sum", None
+    return None
+
+
+def _typed_follow_up(session, text: str) -> Optional[Routed]:
+    """Answer a declared follow-up from the session's typed turns.
+
+    Consulted first, and kept only when the typed state holds the antecedent
+    the shape needs, so every older route stays unchanged.
+    """
+    if session is None:
+        return None
+    follow_up = getattr(session, "typed_follow_up", None)
+    if follow_up is None:
+        return None
+    shape = _typed_shape(text)
+    if shape is None:
+        return None
+    result = follow_up(shape[0], text, shape[1])
+    if result is None:
+        return None
+    ok = bool(result.get("ok"))
+    return Routed("planner", ok, str(result.get("detail", "")),
+                  payload=result, faculty="derive" if ok else "refusal")
+
+
 def route(session, text: str) -> Routed:
+    """Give ``text`` to the first surface that reads it."""
+    typed = _typed_follow_up(session, text)
+    if typed is not None:
+        return typed
+    before = (getattr(session, "typed_state", None)
+              if session is not None else None)
+    routed = _route_surface(session, text)
+    after = (getattr(session, "typed_state", None)
+             if session is not None else None)
+    if before is not None and after is before:
+        recorder = getattr(session, "record_routed_turn", None)
+        if recorder is not None:
+            recorder(text, routed)
+    return routed
+
+
+def _route_surface(session, text: str) -> Routed:
     """Give ``text`` to the first surface that reads it."""
     surface = reader_of(text)
     if surface == "toolbox":
