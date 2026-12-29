@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 23: the distance law --
+``distance = work / force`` -- added in this cold module under the same four
+preconditions, with units J and N, exact rational arithmetic, and a zero force
+refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 22: the period law --
 ``period = 1 / frequency`` -- added in this cold module under the same four
 preconditions, with unit Hz, exact rational arithmetic, and a zero frequency
@@ -336,6 +341,8 @@ LAWS: Dict[str, Law] = {
                     ("a force", "an area")),
     "work": Law("work", "work = force x distance",
                 ("a force", "a distance")),
+    "distance": Law("distance", "distance = work / force",
+                     ("a work", "a force")),
     "power": Law("power", "power = work / time",
                  ("a work", "a time")),
     "momentum": Law("momentum", "momentum = mass x velocity",
@@ -553,6 +560,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "work"
     if "speed" in text:
         return "speed"
+    if "distance" in text:
+        return "distance"
     if "density" in text:
         return "density"
     if "how many metres" in text or "how many meters" in text:
@@ -612,6 +621,8 @@ def _named_law(question: str) -> Optional[str]:
         return "pressure"
     if "work = force x distance" in tail:
         return "work"
+    if "distance = work / force" in tail:
+        return "distance"
     if "power = work / time" in tail:
         return "power"
     if "momentum = mass x velocity" in tail:
@@ -984,6 +995,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                             or "distance" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a force and a "
                         "distance, and one is not declared", law.says, plan)
+    if asked == "distance" and ("work" not in by_name
+                                or "force" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a work and a "
+                        "force, and one is not declared", law.says, plan)
     if asked == "power" and ("work" not in by_name
                              or "time" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a work and a "
@@ -1167,6 +1182,15 @@ def _unit_check(asked: str,
             return unit_of("distance"), (
                 f"distance is in {unit_of('distance')} where m is required, "
                 "and no conversion is licensed")
+    if asked == "distance":
+        if unit_of("work") not in ("J", "?"):
+            return unit_of("work"), (
+                f"work is in {unit_of('work')} where J is required, and no "
+                "conversion is licensed")
+        if unit_of("force") not in ("N", "?"):
+            return unit_of("force"), (
+                f"force is in {unit_of('force')} where N is required, and no "
+                "conversion is licensed")
     if asked == "power":
         if unit_of("work") not in ("J", "?"):
             return unit_of("work"), (
@@ -2459,6 +2483,14 @@ def _compute(asked: str,
             return None
         work = force * distance
         return f"{render(work)} J", render(work)
+    if asked == "distance":
+        work, force = value_of("work"), value_of("force")
+        if work is None or force is None:
+            return None
+        if force == 0:
+            raise LawRefusal("the force is zero, so no distance is defined")
+        distance = work / force
+        return f"{render(distance)} m", render(distance)
     if asked == "power":
         work, time = value_of("work"), value_of("time")
         if work is None or time is None:

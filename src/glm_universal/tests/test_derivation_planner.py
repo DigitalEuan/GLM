@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 23: tests for the distance
+law, ``distance = work / force``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, wrong units for work and force, a zero
+force refused, a changed force moving the answer, and the named law).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 22: tests for the period
 law, ``period = 1 / frequency``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -2306,6 +2312,62 @@ class TestThePeriodLaw:
             "frequency=4 Hz at what is its period using the law "
             "period = 1 / frequency")
         assert got["ok"] and got["law"] == "period"
+
+
+class TestTheDistanceLaw:
+    def test_a_declared_distance_answers_exactly(self):
+        got = dp.plan_declared("work=10 J; force=2 N at what is its distance")
+        assert got["ok"]
+        assert got["answer"] == "5 m"
+        assert got["value"] == "5"
+        assert got["law"] == "distance"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("work=5 J; force=3 N at what is its distance")
+        assert got["ok"]
+        assert got["answer"] == "5/3 m"
+        assert got["value"] == "5/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("work=10 J at what is its distance")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "work=hole J; force=2 N at what is its distance")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_work = dp.plan_declared(
+            "work=10 kJ; force=2 N at what is its distance")
+        assert not unit_work["ok"]
+        assert unit_work["precondition"] == "unit"
+        assert unit_work["witness"] == "kJ"
+        unit_force = dp.plan_declared(
+            "work=10 J; force=2 kN at what is its distance")
+        assert not unit_force["ok"]
+        assert unit_force["precondition"] == "unit"
+        assert unit_force["witness"] == "kN"
+        unknowns = dp.plan_declared(
+            "work=10 J; force=? N at what is its distance")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_force_is_refused_not_divided(self):
+        got = dp.plan_declared("work=10 J; force=0 N at what is its distance")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_force_moves_the_answer(self):
+        first = dp.plan_declared(
+            "work=10 J; force=2 N at what is its distance")
+        second = dp.plan_declared(
+            "work=10 J; force=5 N at what is its distance")
+        assert first["answer"] == "5 m"
+        assert second["answer"] == "2 m"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "work=10 J; force=2 N at what is its distance using the law "
+            "distance = work / force")
+        assert got["ok"] and got["law"] == "distance"
 
 
 class TestTheMarks:
