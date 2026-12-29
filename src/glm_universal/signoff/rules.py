@@ -23,6 +23,10 @@ Everything here is pure except :func:`run_one`. Nothing imports the modules it
 hashes — the closure is computed from the source with :mod:`ast`, so hashing a
 module cannot execute it.
 
+*Last altered 29 December 2026 (T12 batch 10: ``document_index`` leaves out
+``source_material/``, matching ``written_documents`` and the corpus inventory;
+``test_signoff`` expected one ``STATUS.md`` and the supplied copy made two).*
+
 *Last altered 31 October 2026 (repository check): a unit's environment puts
 ``src/`` on ``PYTHONPATH`` (the package moved there in the reorganisation);
 the Lean root comment names ``src/lean``.*
@@ -608,14 +612,18 @@ def document_index() -> Dict[str, Tuple[Path, ...]]:
     global _document_index_cache
     if _document_index_cache is not None:
         return _document_index_cache
+    material = (REPOSITORY_ROOT / "source_material").resolve()
     index: Dict[str, List[Path]] = {}
     for path in _walk(REPOSITORY_ROOT, DOCUMENT_SUFFIXES):
         try:
             if path.stat().st_size > _MAX_DOCUMENT_BYTES:
                 continue
+            resolved = path.resolve()
         except OSError:  # pragma: no cover - defensive
             continue
-        index.setdefault(path.name, []).append(path.resolve())
+        if material in resolved.parents:
+            continue
+        index.setdefault(path.name, []).append(resolved)
     _document_index_cache = {name: tuple(sorted(paths))
                              for name, paths in index.items()}
     return _document_index_cache
