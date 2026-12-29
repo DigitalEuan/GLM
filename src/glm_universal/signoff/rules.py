@@ -23,7 +23,12 @@ Everything here is pure except :func:`run_one`. Nothing imports the modules it
 hashes — the closure is computed from the source with :mod:`ast`, so hashing a
 module cannot execute it.
 
-*Last altered 29 December 2026 (T12 batch 14: the data-file and document
+*Last altered 29 December 2026 (T12 batch 16: ``tree_digest`` can take
+already-resolved paths, the render-reader test looks up only paths with a
+reader's file name, and the closure walk resolves each module path once and
+keeps the already-resolved data, document and Lean paths, so signing a unit
+no longer resolves every closure path several times; T12 batch 14: the
+data-file and document
 name tokens of each module are filtered and memoised once per file version,
 and exact Lean path lookups are memoised, so the unit plan no longer scans
 every string token of the closure for each unit; T12 batch 13: a data-file
@@ -133,7 +138,8 @@ def file_digest(path: Path) -> str:
 
 
 def tree_digest(paths: Iterable[Path], root: Optional[Path] = None,
-                masked: bool = False, mode: Optional[str] = None) -> str:
+                masked: bool = False, mode: Optional[str] = None,
+                resolved: bool = False) -> str:
     """A canonical digest of a set of files.
 
     Sorted by path relative to ``root`` so the result does not depend on the
@@ -148,13 +154,18 @@ def tree_digest(paths: Iterable[Path], root: Optional[Path] = None,
     :data:`DIGEST_MODES` -- ``"written"`` (the same as ``masked=True``),
     ``"rendered"`` (raw bytes with only the run-measured figures emptied,
     :func:`rendered_text`) or ``"raw"`` (the same as ``masked=False``).
+
+    ``resolved=True`` says the caller already gives resolved paths -- the
+    closure of a unit is one such set -- and skips resolving every entry
+    again, which is most of the cost of signing a unit.
     """
     if mode is None:
         mode = "written" if masked else "raw"
     if mode not in DIGEST_MODES:
         raise ValueError(f"unknown digest mode {mode!r}")
     base = root or PROJECT_ROOT
-    entries = sorted({Path(p).resolve() for p in paths})
+    entries = sorted({Path(p) if resolved else Path(p).resolve()
+                      for p in paths})
     h = _hasher()
     for path in entries:
         try:
@@ -245,7 +256,14 @@ RENDER_READERS: Tuple[str, ...] = ("corpus/render.py", "corpus/checks.py",
 def reads_rendered_regions(closure: Iterable[Path]) -> bool:
     """Whether a closure holds a module that reads generated regions."""
     readers = {(PACKAGE_ROOT / name).resolve() for name in RENDER_READERS}
-    return any(Path(p).resolve() in readers for p in closure)
+    names = {reader.name for reader in readers}
+    for p in closure:
+        path = Path(p)
+        #  Only a path with a reader's file name can resolve to a reader, so
+        #  the other thousand files of a closure need no filesystem lookup.
+        if path.name in names and path.resolve() in readers:
+            return True
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -376,6 +394,8 @@ def _module_path(dotted: str) -> Optional[Path]:
     if dotted in _module_path_cache:
         return _module_path_cache[dotted]
     found = _module_path_uncached(dotted)
+    if found is not None:
+        found = found.resolve()
     _module_path_cache[dotted] = found
     return found
 
@@ -1055,17 +1075,18 @@ def unit_closure(test_path: Path, include_documents: bool = True,
         except (SyntaxError, UnicodeDecodeError):  # pragma: no cover - defensive
             continue
         for dotted in imports:
-            resolved = _module_path(dotted)
+            resolved = _module_path(dotted)   # already resolved, once
             if resolved is None:
                 # ``from x import name`` where ``name`` is not a module
                 continue
-            resolved = resolved.resolve()
             if resolved not in seen:
                 seen.add(resolved)
                 frontier.append(resolved)
-    seen.update(p.resolve() for p in _data_files_for(seen))
+    #  The data files, documents and Lean sources come back resolved from
+    #  their own lookups, so they need no second filesystem walk here.
+    seen.update(_data_files_for(seen))
     if include_documents:
-        seen.update(p.resolve() for p in referenced_documents(tuple(seen))
+        seen.update(p for p in referenced_documents(tuple(seen))
                     if p.name not in SESSION_NOTES)
         if test_path.name in DOCUMENT_CHECKS:
             #  A document check reads every written document through the
@@ -1073,7 +1094,7 @@ def unit_closure(test_path: Path, include_documents: bool = True,
             #  them: it holds them all (:func:`written_documents`).
             seen.update(written_documents())
     if include_scaffolding:
-        seen.update(p.resolve() for p in scaffolding_paths())
+        seen.update(scaffolding_paths())
     return tuple(sorted(seen))
 
 
@@ -1114,7 +1135,7 @@ def unit_digest(test_path: Path) -> str:
     h.update(f"schema={SCHEMA}\0".encode("ascii"))
     h.update(f"python={interpreter_tag()}\0".encode("ascii"))
     h.update(f"mode={mode}\0".encode("ascii"))
-    h.update(tree_digest(closure, mode=mode).encode("ascii"))
+    h.update(tree_digest(closure, mode=mode, resolved=True).encode("ascii"))
     return h.hexdigest()
 
 
@@ -1291,7 +1312,7 @@ def group_digests(test_path: Path) -> Dict[str, str]:
     groups = closure_groups(test_path)
     mode = digest_mode(test_path,
                        [p for paths in groups.values() for p in paths])
-    return {name: tree_digest(paths, mode=mode)
+    return {name: tree_digest(paths, mode=mode, resolved=True)
             for name, paths in groups.items()}
 
 
