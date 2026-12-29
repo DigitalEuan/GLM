@@ -21,6 +21,10 @@ Five concerns, in order:
 Subprocess verification is the slow part; it is confined to the classes named
 ``...Subprocess`` so it is easy to deselect with ``-k``.
 
+*Last altered 29 December 2026 (T8 batch 36: the interactive surface sends
+each question through the same router as ``-q``; tests ask a phrased toolbox
+question and a direct tool line in the REPL and see both answer).*
+
 *Last altered 29 December 2026 (T12 batch 15: the runtime import audit
 allows ``math`` only for the exact integer functions named in
 ``reasoning.exactness.EXACT_MATH_NAMES``, so the exact ``isqrt`` import of
@@ -958,6 +962,40 @@ class TestCommandLine:
         out = io.StringIO()
         assert glm.main(["--interactive", "--no-banner", "-c", "1"],
                         out=out, source=source) == 0
+
+    def test_interactive_routes_to_the_phrased_toolbox(self, glm):
+        """The REPL goes through the same router as ``-q``, so a phrased
+        toolbox answer is reached in the interactive surface."""
+        source = io.StringIO(
+            "what does the derivation plan say for S4\n:quit\n")
+        out = io.StringIO()
+        assert glm.main(["--interactive", "--no-banner", "-c", "1"],
+                        out=out, source=source) == 0
+        text = out.getvalue()
+        assert "SURFACE toolbox (phrased, after the planner refused)" in text
+        assert "Answer 1.6 m" in text
+        assert "[0] ok  routed" in text
+
+    def test_interactive_routes_a_tool_line_to_the_toolbox(self, glm):
+        source = io.StringIO(
+            "tool plan analogy distance=240 m; time=30 s at what is its "
+            "quickness\n:quit\n")
+        out = io.StringIO()
+        assert glm.main(["--interactive", "--no-banner", "-c", "1"],
+                        out=out, source=source) == 0
+        text = out.getvalue()
+        assert "SURFACE toolbox" in text
+        assert "Answer 8 m/s, by analogy with worked task S1" in text
+        assert "[0] ok  routed" in text
+
+    def test_interactive_keeps_the_refusal_hint_through_the_router(self, glm):
+        source = io.StringIO("zzzz_nope\n:quit\n")
+        out = io.StringIO()
+        assert glm.main(["--interactive", "--no-banner"], out=out,
+                        source=source) == 1
+        text = out.getvalue()
+        assert "UNSOLVED" in text
+        assert "matched no declared reading" in text
 
 
 class TestCommandLineSubprocess:

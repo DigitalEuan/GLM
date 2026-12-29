@@ -5,6 +5,11 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 36: the interactive
+surface routes through the same router as `-q`, so the analogy pilot
+answers in the REPL; the recorded interactive refusal is replaced by that
+answer, while `--plan` and `--grammar` keep their malformed refusal).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 35: the analogy pilot is
 tested through the GLM's own command-line surfaces -- `-q`, `-a/--ask`,
 `--converse` and `--result` -- and the plain paths' refusals are recorded:
@@ -3149,9 +3154,9 @@ class TestTheAnalogyOnTheGLChatSurfaces:
     The pilot is wired into the toolbox, and the GLM's question surfaces go
     through the router and then the phrased toolbox.  These tests ask one
     declared question -- ``work out distance=240 m; time=30 s at what is its
-    quickness by analogy`` -- at each question surface of ``src/GLM.py``, and
-    record what the plain planner and grammar paths still refuse for the same
-    words.
+    quickness by analogy`` -- at each question surface of ``src/GLM.py``,
+    including the interactive REPL, and record what the plain planner and
+    grammar flags still refuse for the same words.
     """
 
     QUESTION = ("work out distance=240 m; time=30 s at what is its quickness "
@@ -3231,15 +3236,18 @@ class TestTheAnalogyOnTheGLChatSurfaces:
             assert "holds 2 top-level '=' signs" in text
             assert "a chained equality is not a single relation" in text
 
-    def test_the_interactive_surface_uses_the_grammar_path(self):
-        #  The interactive surface calls the grammar alone, not the router, so
-        #  the pilot is not reached there yet; the refusal is recorded here.
+    def test_the_interactive_surface_answers_by_analogy(self):
+        #  The interactive surface now uses the same router as ``-q``, so the
+        #  pilot answers in the REPL.
         source = io.StringIO(self.QUESTION + "\n:quit\n")
-        code, text = self._run("--interactive", "--no-banner",
+        code, text = self._run("--interactive", "--no-banner", "-c", "1",
                                source=source)
-        assert code == 1
-        assert "UNSOLVED" in text
-        assert "holds 2 top-level '=' signs" in text
+        assert code == 0
+        assert "SURFACE toolbox (phrased, after the planner refused)" in text
+        assert "ANSWER  analogy:" in text
+        assert "Answer 8 m/s, by analogy with worked task S1" in text
+        assert "[0] ok  routed" in text
+        assert "UNSOLVED" not in text
 
 
 class TestTheMarks:

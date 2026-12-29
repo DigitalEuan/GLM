@@ -48,6 +48,8 @@ each answer, or refusal, read into the one result model of Phase 169
 column 3 is replayed and the field ``replayed`` says whether it verified.  The
 reading changes no answer.
 
+*Last altered 29 December 2026 (T8 batch 36: the interactive surface sends each question through the same router as `-q`, so phrased toolbox answers -- the analogy pilot among them -- answer in the REPL; its summary line says `ok  routed` for a surface with no three-column trace).*
+
 *Last altered 16 December 2026 (Phase 304 review: `-q` and `--ask` ask `reasoning.nl_composition` before the typed planner, so a meaning the harvest holds is answered from the default command line as well as from the router and `--result`).*
 
 *Last altered 14 November 2026 (platform round, P5 the chat surface: the query is echoed once, `:kinds` lists the declared readings, and a refusal says so -- `studies/CHAT_SURFACE_STUDY.md`; Phase 188 adds the second refusal hint, naming `:domains` when a question resolves to a real kind and no register names what it asks about).*
@@ -296,9 +298,11 @@ def _solve_one(session: GeometricSession, query: str,
 
 
 def _print_solution_summary(out: Out, idx: int,
-                            trace: Optional[ThreeColumnTrace]) -> None:
+                            trace: Optional[ThreeColumnTrace],
+                            code: Optional[int] = None) -> None:
     if trace is None:
-        out.line(f"[{idx}] UNSOLVED")
+        out.line(f"[{idx}] ok  routed" if code == 0
+                 else f"[{idx}] UNSOLVED")
     else:
         out.line(f"[{idx}] ok  {trace.kind}")
 
@@ -621,12 +625,15 @@ def _interactive(out: Out, source: TextIO, session: GeometricSession,
                 asked = reply_rewrite(pending[0], pending[1], token)
                 out.line(f"REPLY   {line!r} answers the previous question: "
                          f"{asked}")
-        #  The query is echoed once, by the answer path itself (``_batch_query``
-        #  prints it on every branch, and ``_render_text`` prints
-        #  ``trace.query``); echoing it here as well printed it twice.
+        #  The question goes through the same router as ``-q`` (Phase 89),
+        #  so the phrased toolbox, the reverse surface, the Python dialect
+        #  and the analogy pilot answer in the REPL as they do in batch.
+        #  The query is echoed once, by the answer path itself; echoing it
+        #  here as well printed it twice.
         session.last_solution = None
-        code, trace = _batch_query(out, session, asked, None, state.columns,
-                                   "text", state.verify, state.exactness_check)
+        code, trace = _respelt_query(out, session, asked, state.columns,
+                                     "text", state.verify,
+                                     state.exactness_check)
         if code != 0:
             _print_refusal_hint(out, getattr(session, "last_solution", None))
         if trace is not None:
@@ -635,7 +642,7 @@ def _interactive(out: Out, source: TextIO, session: GeometricSession,
         pending = (asked, record) if record else None
         if record:
             _print_question(out, record)
-        _print_solution_summary(out, idx - 1, trace)
+        _print_solution_summary(out, idx - 1, trace, code)
         if code != 0:
             state.exit_code = 1
     return state.exit_code

@@ -24,16 +24,22 @@ task it copied and why the match was clear.
 Reached from the GLM
 --------------------
 The batch surface ``-q``, the connected surface ``-a/--ask``, the
-conversation surface ``--converse`` and the result model ``--result`` reach
-the pilot through the toolbox's phrased surface, after the typed planner
-refuses.  The plain planner flag ``--plan``, the grammar flag ``--grammar``
-and the interactive surface read the text without the router and refuse the
-same sentence as malformed (``parse_query``: it holds two top-level ``=``
-signs).  Without the words "by analogy" the declared path answers a law it
-holds and refuses a new word at the law precondition ("the question names no
-operation this planner holds").  The tests that record these surfaces are
-``TestTheAnalogyOnTheGLChatSurfaces`` in
+conversation surface ``--converse``, the result model ``--result`` and the
+interactive surface ``--interactive`` reach the pilot through the toolbox's
+phrased surface, after the typed planner refuses.  The interactive surface
+uses the same router as ``-q``.  Only the plain planner flag ``--plan`` and
+the grammar flag ``--grammar`` read the text without the router and refuse
+the same sentence as malformed (``parse_query``: it holds two top-level
+``=`` signs).  Without the words "by analogy" the declared path answers a
+law it holds and refuses a new word at the law precondition ("the question
+names no operation this planner holds").  The tests that record these
+surfaces are ``TestTheAnalogyOnTheGLChatSurfaces`` in
 ``tests/test_derivation_planner.py``.
+
+*Last altered 29 December 2026 (T8 batch 36: the interactive surface now
+routes through the router, so the pilot answers there; this docstring and
+``TestTheAnalogyOnTheGLChatSurfaces`` record that and keep the two plain
+flag refusals).*
 
 *Last altered 29 December 2026 (T8 batch 35: the GLM surfaces and the plain
 paths' refusals for the pilot's question are recorded in this docstring and
