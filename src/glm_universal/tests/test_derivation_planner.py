@@ -5,6 +5,10 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 32: tests for the perimeter
+law, ``perimeter = 2 x (width + height)``, added in the cold
+``reasoning/derivation_planner`` module).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 31: tests for the
 mechanical advantage law, ``mechanical advantage = load / effort``, added in
 the cold ``reasoning/derivation_planner`` module, and tests that the English
@@ -2878,6 +2882,59 @@ class TestTheMechanicalAdvantageLaw:
             "load=60 N; effort=20 N at what is its mechanical advantage using "
             "the law mechanical advantage = load / effort")
         assert got["ok"] and got["law"] == "mechanical advantage"
+
+
+class TestThePerimeterLaw:
+    def test_a_declared_perimeter_answers_exactly(self):
+        got = dp.plan_declared("width=3 m; height=4 m at what is its perimeter")
+        assert got["ok"]
+        assert got["answer"] == "14 m"
+        assert got["value"] == "14"
+        assert got["law"] == "perimeter"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("width=1/2 m; height=1/3 m at what is its perimeter")
+        assert got["ok"]
+        assert got["answer"] == "5/3 m"
+        assert got["value"] == "5/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("width=3 m at what is its perimeter")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "width=hole m; height=4 m at what is its perimeter")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_width = dp.plan_declared(
+            "width=3 cm; height=4 m at what is its perimeter")
+        assert not unit_width["ok"]
+        assert unit_width["precondition"] == "unit"
+        assert unit_width["witness"] == "cm"
+        unit_height = dp.plan_declared(
+            "width=3 m; height=4 cm at what is its perimeter")
+        assert not unit_height["ok"]
+        assert unit_height["precondition"] == "unit"
+        assert unit_height["witness"] == "cm"
+        unknowns = dp.plan_declared(
+            "width=? m; height=4 m at what is its perimeter")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_width_is_allowed_because_there_is_no_division(self):
+        got = dp.plan_declared("width=0 m; height=4 m at what is its perimeter")
+        assert got["ok"]
+        assert got["answer"] == "8 m"
+
+    def test_a_changed_width_moves_the_answer(self):
+        first = dp.plan_declared("width=3 m; height=4 m at what is its perimeter")
+        second = dp.plan_declared("width=5 m; height=4 m at what is its perimeter")
+        assert first["answer"] == "14 m"
+        assert second["answer"] == "18 m"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "width=3 m; height=4 m at what is its perimeter using the law "
+            "perimeter = 2 x (width + height)")
+        assert got["ok"] and got["law"] == "perimeter"
 
 
 class TestTheMarks:

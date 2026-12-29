@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 32: the perimeter law --
+``perimeter = 2 x (width + height)`` -- added in this cold module under the
+same four preconditions, with unit m on both premises, exact rational
+arithmetic, and no division; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 31: the mechanical advantage
 law -- ``mechanical advantage = load / effort`` -- added in this cold module
 under the same four preconditions, with unit N on both premises, exact
@@ -387,6 +392,8 @@ LAWS: Dict[str, Law] = {
                    ("an area", "a width")),
     "width": Law("width", "width = area / height",
                   ("an area", "a height")),
+    "perimeter": Law("perimeter", "perimeter = 2 x (width + height)",
+                      ("a width", "a height")),
     "force": PHYSICS_LAWS["force"],       # type: ignore[dict-item]
     #  A law added in a cold module (T8, 27 December 2026): pressure is the
     #  quotient of two exact quantities, so it keeps the same four
@@ -644,6 +651,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "height"
     if "width" in text:
         return "width"
+    if "perimeter" in text:
+        return "perimeter"
     if "force" in text:
         return "force"
     #  After ``force``: task U4 says "unknown mass and unknown acceleration.
@@ -749,6 +758,8 @@ def _named_law(question: str) -> Optional[str]:
         return "height"
     if "width = area / height" in tail:
         return "width"
+    if "perimeter = 2 x (width + height)" in tail:
+        return "perimeter"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -1184,6 +1195,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                               or "width" not in by_name):
         return _refusal("law", f"refused: {law.says} needs an area and a "
                         "width, and one is not declared", law.says, plan)
+    if asked == "perimeter" and ("width" not in by_name
+                                  or "height" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a width and a "
+                        "height, and one is not declared", law.says, plan)
     if asked == "width" and ("area" not in by_name
                              or "height" not in by_name):
         return _refusal("law", f"refused: {law.says} needs an area and a "
@@ -1489,6 +1504,15 @@ def _unit_check(asked: str,
         if unit_of("width") not in ("m", "?"):
             return unit_of("width"), (
                 f"width is in {unit_of('width')} where m is required, and no "
+                "conversion is licensed")
+    if asked == "perimeter":
+        if unit_of("width") not in ("m", "?"):
+            return unit_of("width"), (
+                f"width is in {unit_of('width')} where m is required, and no "
+                "conversion is licensed")
+        if unit_of("height") not in ("m", "?"):
+            return unit_of("height"), (
+                f"height is in {unit_of('height')} where m is required, and no "
                 "conversion is licensed")
     if asked == "width":
         if unit_of("area") not in ("m^2", "?"):
@@ -2920,6 +2944,12 @@ def _compute(asked: str,
             raise LawRefusal("the width is zero, so no height is defined")
         height = area / width
         return f"{render(height)} m", render(height)
+    if asked == "perimeter":
+        width, height = value_of("width"), value_of("height")
+        if width is None or height is None:
+            return None
+        perimeter = 2 * (width + height)
+        return f"{render(perimeter)} m", render(perimeter)
     if asked == "width":
         area, height = value_of("area"), value_of("height")
         if area is None or height is None:
