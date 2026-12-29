@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 25: the velocity law --
+``velocity = momentum / mass`` -- added in this cold module under the same
+four preconditions, with units kg*m/s and kg, exact rational arithmetic, and a
+zero mass refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 24: the time law --
 ``time = work / power`` -- added in this cold module under the same four
 preconditions, with units J and W, exact rational arithmetic, and a zero power
@@ -354,6 +359,8 @@ LAWS: Dict[str, Law] = {
                 ("a work", "a power")),
     "momentum": Law("momentum", "momentum = mass x velocity",
                     ("a mass", "a velocity")),
+    "velocity": Law("velocity", "velocity = momentum / mass",
+                    ("a momentum", "a mass")),
     "kinetic energy": Law(
         "kinetic energy", "kinetic energy = 1/2 mass x velocity^2",
         ("a mass", "a velocity")),
@@ -585,6 +592,8 @@ def _asked_law(question: str) -> Optional[str]:
     #  What force acts on it?" and asks for force, so force must win there.
     if "acceleration" in text:
         return "acceleration"
+    if "velocity" in text:
+        return "velocity"
     if "charge" in text:
         return "charge"
     if "voltage" in text:
@@ -638,6 +647,8 @@ def _named_law(question: str) -> Optional[str]:
         return "time"
     if "momentum = mass x velocity" in tail:
         return "momentum"
+    if "velocity = momentum / mass" in tail:
+        return "velocity"
     if "kinetic energy = 1/2 mass x velocity^2" in tail:
         return "kinetic energy"
     if "impulse = force x time" in tail:
@@ -1022,6 +1033,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                                 or "velocity" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a mass and a "
                         "velocity, and one is not declared", law.says, plan)
+    if asked == "velocity" and ("momentum" not in by_name
+                                or "mass" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a momentum and a "
+                        "mass, and one is not declared", law.says, plan)
     if asked == "kinetic energy" and ("mass" not in by_name
                                       or "velocity" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a mass and a "
@@ -1342,6 +1357,15 @@ def _unit_check(asked: str,
             return unit_of("velocity"), (
                 f"velocity is in {unit_of('velocity')} where m/s is required, "
                 "and no conversion is licensed")
+    if asked == "velocity":
+        if unit_of("momentum") not in ("kg*m/s", "?"):
+            return unit_of("momentum"), (
+                f"momentum is in {unit_of('momentum')} where kg*m/s is "
+                "required, and no conversion is licensed")
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
     if asked == "conversion":
         factor_unit = unit_of("factor")
         if factor_unit and factor_unit != "?":
@@ -2537,6 +2561,14 @@ def _compute(asked: str,
             return None
         momentum = mass * velocity
         return f"{render(momentum)} kg*m/s", render(momentum)
+    if asked == "velocity":
+        momentum, mass = value_of("momentum"), value_of("mass")
+        if momentum is None or mass is None:
+            return None
+        if mass == 0:
+            raise LawRefusal("the mass is zero, so no velocity is defined")
+        velocity = momentum / mass
+        return f"{render(velocity)} m/s", render(velocity)
     if asked == "kinetic energy":
         mass, velocity = value_of("mass"), value_of("velocity")
         if mass is None or velocity is None:
