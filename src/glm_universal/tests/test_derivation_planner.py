@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 19: tests for the mass law,
+``mass = density x volume``, added in the cold ``reasoning/derivation_planner``
+module -- the exact answer, a fraction answer, the four preconditions in order,
+wrong units for density and volume, a changed volume moving the answer, and the
+named law).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 18: tests for the weight
 law, ``weight = mass x gravity``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -2069,6 +2075,57 @@ class TestTheWeightLaw:
             "mass=3 kg; gravity=10 m/s^2 at what is its weight using the law "
             "weight = mass x gravity")
         assert got["ok"] and got["law"] == "weight"
+
+
+class TestTheMassLaw:
+    def test_a_declared_mass_answers_exactly(self):
+        got = dp.plan_declared("density=2 g/cm^3; volume=3 cm^3 at what is its mass")
+        assert got["ok"]
+        assert got["answer"] == "6 g"
+        assert got["value"] == "6"
+        assert got["law"] == "mass"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "density=1/3 g/cm^3; volume=5 cm^3 at what is its mass")
+        assert got["ok"]
+        assert got["answer"] == "5/3 g"
+        assert got["value"] == "5/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("density=2 g/cm^3 at what is its mass")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "density=hole g/cm^3; volume=3 cm^3 at what is its mass")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_density = dp.plan_declared(
+            "density=2 kg/m^3; volume=3 cm^3 at what is its mass")
+        assert not unit_density["ok"]
+        assert unit_density["precondition"] == "unit"
+        assert unit_density["witness"] == "kg/m^3"
+        unit_volume = dp.plan_declared(
+            "density=2 g/cm^3; volume=3 m^3 at what is its mass")
+        assert not unit_volume["ok"]
+        assert unit_volume["precondition"] == "unit"
+        assert unit_volume["witness"] == "m^3"
+        unknowns = dp.plan_declared(
+            "density=2 g/cm^3; volume=? cm^3 at what is its mass")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_changed_premise_moves_the_answer(self):
+        first = dp.plan_declared(
+            "density=2 g/cm^3; volume=3 cm^3 at what is its mass")
+        second = dp.plan_declared(
+            "density=2 g/cm^3; volume=5 cm^3 at what is its mass")
+        assert first["answer"] == "6 g"
+        assert second["answer"] == "10 g"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "density=2 g/cm^3; volume=3 cm^3 at what is its mass using the law "
+            "mass = density x volume")
+        assert got["ok"] and got["law"] == "mass"
 
 
 class TestTheMarks:
