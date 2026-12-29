@@ -125,7 +125,7 @@
    }
   ]
  },
- "held": 5,
+ "held": 6,
  "language": {
   "counts": {
    "prose": 45,
@@ -202,7 +202,7 @@
   "L3": true,
   "L4": true,
   "L5": true,
-  "L6": false
+  "L6": true
  },
  "marks_declared": [
   "L1",
@@ -217,11 +217,10 @@
   "L2",
   "L3",
   "L4",
-  "L5"
- ],
- "marks_missed": [
+  "L5",
   "L6"
  ],
+ "marks_missed": [],
  "module_digest": "6f5fffd660d0528b4674ae868d7742b350f1152debe09d27f53d559609a07a58",
  "of": 6,
  "phase": 304,
@@ -230,15 +229,13 @@
    "held": 8,
    "marks_missed": [],
    "of": 8,
-   "stored_current": false
+   "stored_current": true
   },
   "phase_303": {
-   "held": 5,
-   "marks_missed": [
-    "P6"
-   ],
+   "held": 6,
+   "marks_missed": [],
    "of": 6,
-   "stored_current": false
+   "stored_current": true
   }
  },
  "sources": {
