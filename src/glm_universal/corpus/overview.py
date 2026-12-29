@@ -17,7 +17,11 @@ Command line::
     PYTHONPATH=src python3 -m glm_universal.corpus.overview --write /tmp/overview.md
 
 *Created 29 December 2026 (T13: a read-only YAML overview of the whole
-system, by area and theme, with gap and overlap views).*
+system, by area and theme, with gap and overlap views).  Last altered
+29 December 2026 (T15: fixed the five T14 named defects -- unaccounted marks
+are totaled and listed, stray manifest keys are reported, cuts keep every
+tie, the area label matches the rule and shows multi-area studies, and close
+question pairs mark identical texts and name repeated wording).*
 """
 from __future__ import annotations
 
@@ -40,6 +44,7 @@ __all__ = [
     "CLOSE_QUESTION_MIN_WORDS",
     "CLOSE_QUESTION_SHARE_NUM",
     "CLOSE_QUESTION_SHARE_DEN",
+    "MANIFEST_KEYS",
     "load_inputs",
     "build_overview",
     "render_markdown",
@@ -56,6 +61,16 @@ TOP_SHARED = 20
 CLOSE_QUESTION_MIN_WORDS = 4
 CLOSE_QUESTION_SHARE_NUM = 9
 CLOSE_QUESTION_SHARE_DEN = 10
+
+#: Top-level keys a ``glm-study-manifest/v1`` manifest may carry.
+MANIFEST_KEYS = frozenset({
+    "schema", "id", "phase", "status", "title", "question", "verdict",
+    "deciding_figure", "recomputed_by", "faculty", "predecessors",
+    "related", "successors", "directives", "marks", "sections",
+    "file_refs", "controls", "evidence", "follow_ups", "layer",
+    "junctions", "wobble_deps", "reversibility", "perturbations",
+    "last_altered", "hand_fields", "supersedes", "superseded_by",
+})
 
 #: Words ignored when two questions are compared.
 _STOP = frozenset("""
@@ -92,25 +107,41 @@ def _marks(data: Mapping[str, Any]) -> Dict[str, Any]:
     amended = [str(m) for m in marks.get("amended") or []]
     met = [str(m) for m in marks.get("met") or []]
     missed = [str(m) for m in marks.get("missed") or []]
-    total = len(set(declared) | set(amended))
+    combined: List[str] = []
+    for mark in declared + amended:
+        if mark not in combined:
+            combined.append(mark)
+    accounted = set(met) | set(missed)
+    unaccounted = [mark for mark in combined if mark not in accounted]
+    total = len(combined)
     return {
         "declared": declared,
         "met": met,
         "missed": missed,
+        "unaccounted": unaccounted,
         "total": total,
     }
 
 
+def _area_of_ref(ref: str) -> str:
+    if "/" in ref:
+        return ref.split("/", 1)[0]
+    return "top-level"
+
+
 def _area_of(data: Mapping[str, Any]) -> str:
-    """The package folder of the first cited code file; ``top-level`` for a
-    file at the package root, ``no code`` when nothing is cited."""
+    """The package folder of the alphabetically first cited code file;
+    ``top-level`` for a file at the package root, ``no code`` when nothing
+    is cited."""
     code = _refs(data, "code")
     if not code:
         return "no code"
-    first = code[0]
-    if "/" in first:
-        return first.split("/", 1)[0]
-    return "top-level"
+    return _area_of_ref(code[0])
+
+
+def _areas_of(data: Mapping[str, Any]) -> set:
+    """Every package folder the cited code files belong to."""
+    return {_area_of_ref(ref) for ref in _refs(data, "code")}
 
 
 def _phase_span(ids: Iterable[str],
@@ -141,13 +172,16 @@ def _summary(ids: Sequence[str],
              manifests: Mapping[str, Mapping[str, Any]]) -> Dict[str, Any]:
     mark_met = 0
     mark_missed = 0
+    mark_unaccounted = 0
     code: set = set()
     test: set = set()
     lean: set = set()
     for sid in ids:
         data = manifests[sid] or {}
-        mark_met += len(_marks(data)["met"])
-        mark_missed += len(_marks(data)["missed"])
+        marks = _marks(data)
+        mark_met += len(marks["met"])
+        mark_missed += len(marks["missed"])
+        mark_unaccounted += len(marks["unaccounted"])
         code.update(_refs(data, "code"))
         test.update(_refs(data, "test"))
         lean.update(_refs(data, "lean"))
@@ -156,7 +190,8 @@ def _summary(ids: Sequence[str],
         "study_ids": sorted(ids),
         "phases": _phase_span(ids, manifests),
         "status": _status_counts(ids, manifests),
-        "marks": {"met": mark_met, "missed": mark_missed},
+        "marks": {"met": mark_met, "missed": mark_missed,
+                  "unaccounted": mark_unaccounted},
         "unique": {"code": len(code), "test": len(test), "lean": len(lean)},
     }
 
@@ -258,6 +293,7 @@ def build_overview(manifests: Mapping[str, Mapping[str, Any]],
         marks = _marks(data)
         met = len(marks["met"])
         missed = len(marks["missed"])
+        unaccounted = len(marks["unaccounted"])
         total = marks["total"]
         study_rows.append({
             "id": sid,
@@ -270,6 +306,7 @@ def build_overview(manifests: Mapping[str, Mapping[str, Any]],
                 "declared": total,
                 "met": met,
                 "missed": missed,
+                "unaccounted": unaccounted,
                 "ratio": f"{met}/{total}",
             },
             "refs": {
@@ -282,6 +319,8 @@ def build_overview(manifests: Mapping[str, Mapping[str, Any]],
 
     mark_met = sum(row["marks"]["met"] for row in study_rows)
     mark_missed = sum(row["marks"]["missed"] for row in study_rows)
+    mark_unaccounted = sum(row["marks"]["unaccounted"]
+                           for row in study_rows)
     mark_declared = sum(row["marks"]["declared"] for row in study_rows)
     unique_code = set()
     unique_test = set()
@@ -300,12 +339,17 @@ def build_overview(manifests: Mapping[str, Mapping[str, Any]],
         "phases": _phase_span(ids, manifests),
         "status": _status_counts(ids, manifests),
         "marks": {"declared": mark_declared, "met": mark_met,
-                  "missed": mark_missed},
+                  "missed": mark_missed,
+                  "unaccounted": mark_unaccounted},
+        "multi_area_studies": sum(1 for sid in ids
+                                  if len(_areas_of(manifests[sid])) > 1),
         "unique_refs": {"code": len(unique_code), "test": len(unique_test),
                         "lean": len(unique_lean)},
     }
 
     missed_marks = []
+    unaccounted_marks = []
+    extra_keys = []
     open_studies = []
     negative_studies = []
     no_test = []
@@ -318,6 +362,12 @@ def build_overview(manifests: Mapping[str, Mapping[str, Any]],
         if marks["missed"]:
             missed_marks.append({"id": sid, "phase": phase,
                                  "missed": marks["missed"]})
+        if marks["unaccounted"]:
+            unaccounted_marks.append({"id": sid, "phase": phase,
+                                      "marks": marks["unaccounted"]})
+        stray = sorted(str(key) for key in data if key not in MANIFEST_KEYS)
+        if stray:
+            extra_keys.append({"id": sid, "keys": stray})
         status = str(data.get("status") or "")
         if status == "open":
             open_studies.append({"id": sid, "phase": phase,
@@ -333,6 +383,8 @@ def build_overview(manifests: Mapping[str, Mapping[str, Any]],
             no_lean.append(sid)
     gaps = {
         "missed_marks": missed_marks,
+        "unaccounted_marks": unaccounted_marks,
+        "extra_keys": extra_keys,
         "open": open_studies,
         "negative": negative_studies,
         "no_test_ref": no_test,
@@ -349,8 +401,11 @@ def build_overview(manifests: Mapping[str, Mapping[str, Any]],
 
     def _top(counts: Counter) -> List[Dict[str, Any]]:
         ordered = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+        if len(ordered) > TOP_SHARED:
+            cutoff = ordered[TOP_SHARED - 1][1]
+            ordered = [item for item in ordered if item[1] >= cutoff]
         return [{"ref": ref, "studies": count}
-                for ref, count in ordered[:TOP_SHARED]]
+                for ref, count in ordered]
 
     def _same_sets(kind: str) -> List[Dict[str, Any]]:
         groups: Dict[Tuple[str, ...], List[str]] = defaultdict(list)
@@ -365,6 +420,9 @@ def build_overview(manifests: Mapping[str, Mapping[str, Any]],
 
     words = {sid: _question_words(manifests[sid].get("question"))
              for sid in ids}
+    question_texts = {
+        sid: " ".join(str(manifests[sid].get("question") or "").split())
+        for sid in ids}
     close_pairs: List[Dict[str, Any]] = []
     for left, right in combinations(ids, 2):
         a, b = words[left], words[right]
@@ -376,8 +434,11 @@ def build_overview(manifests: Mapping[str, Mapping[str, Any]],
         if shared >= CLOSE_QUESTION_MIN_WORDS and \
                 shared * CLOSE_QUESTION_SHARE_DEN >= \
                 CLOSE_QUESTION_SHARE_NUM * shorter:
-            close_pairs.append({"a": left, "b": right, "shared": shared,
-                                "shorter": shorter})
+            close_pairs.append({
+                "a": left, "b": right, "shared": shared,
+                "shorter": shorter,
+                "identical": question_texts[left] == question_texts[right],
+            })
     close_pairs.sort(key=lambda item: (
         -(item["shared"] * 1000 // item["shorter"]),
         -item["shared"], item["a"], item["b"]))
@@ -456,7 +517,8 @@ def render_markdown(payload: Mapping[str, Any]) -> str:
         f"- Status: closed {status.get('closed', 0)}, open "
         f"{status.get('open', 0)}, negative {status.get('negative', 0)}",
         f"- Marks: {totals['marks']['met']} met, "
-        f"{totals['marks']['missed']} missed of "
+        f"{totals['marks']['missed']} missed, "
+        f"{totals['marks']['unaccounted']} unaccounted of "
         f"{totals['marks']['declared']} declared",
         f"- Files cited: {totals['unique_refs']['code']} code, "
         f"{totals['unique_refs']['test']} test, "
@@ -467,8 +529,10 @@ def render_markdown(payload: Mapping[str, Any]) -> str:
         "",
         "## By area",
         "",
-        "Area is the package folder of the first cited code file; "
-        "`top-level` is a file at the package root.",
+        "Area is the package folder of the alphabetically first cited code "
+        "file, so each study lands in one area. A study can cite code in "
+        f"more than one area; {totals.get('multi_area_studies', 0)} studies "
+        "do. `top-level` is a file at the package root.",
         "",
     ]
     lines.extend(_markdown_category_table(payload["areas"], "Area"))
@@ -516,6 +580,35 @@ def render_markdown(payload: Mapping[str, Any]) -> str:
                      f"{_cell(', '.join(row['missed']))} |")
     lines.extend([
         "",
+        f"### Unaccounted marks ({len(gaps['unaccounted_marks'])} studies)",
+        "",
+        "Declared or amended marks in neither `met` nor `missed`.",
+        "",
+    ])
+    if gaps["unaccounted_marks"]:
+        lines.extend(["| Study | Phase | Unaccounted marks |",
+                      "|---|---:|---|"])
+        for row in gaps["unaccounted_marks"]:
+            lines.append(f"| {_cell(row['id'])} | {row['phase']} | "
+                         f"{_cell(', '.join(row['marks']))} |")
+    else:
+        lines.append("None.")
+    lines.extend([
+        "",
+        f"### Unknown manifest keys ({len(gaps['extra_keys'])} studies)",
+        "",
+        "Top-level keys outside the manifest schema.",
+        "",
+    ])
+    if gaps["extra_keys"]:
+        lines.extend(["| Study | Extra keys |", "|---|---|"])
+        for row in gaps["extra_keys"]:
+            lines.append(f"| {_cell(row['id'])} | "
+                         f"{_cell(', '.join(row['keys']))} |")
+    else:
+        lines.append("None.")
+    lines.extend([
+        "",
         f"### Open studies ({len(gaps['open'])})",
         "",
     ])
@@ -555,7 +648,10 @@ def render_markdown(payload: Mapping[str, Any]) -> str:
         "",
         "## Repetition and overlap",
         "",
-        f"### Most shared code modules (top {TOP_SHARED})",
+        f"### Most shared code modules (top {TOP_SHARED} ranks, ties "
+        "included)",
+        "",
+        "Every tie at the cutoff is included.",
         "",
     ])
     if overlaps["shared_code"]:
@@ -566,7 +662,9 @@ def render_markdown(payload: Mapping[str, Any]) -> str:
         lines.append("None.")
     lines.extend([
         "",
-        f"### Most shared tests (top {TOP_SHARED})",
+        f"### Most shared tests (top {TOP_SHARED} ranks, ties included)",
+        "",
+        "Every tie at the cutoff is included.",
         "",
     ])
     if overlaps["shared_test"]:
@@ -596,21 +694,27 @@ def render_markdown(payload: Mapping[str, Any]) -> str:
             lines.append("None.")
 
     pairs = overlaps["close_questions"]
+    identical = sum(1 for pair in pairs if pair.get("identical"))
     lines.extend([
         "",
-        f"### Close questions ({len(pairs)} pairs)",
+        f"### Close questions ({len(pairs)} pairs; {identical} with "
+        "identical question text)",
         "",
         f"Two questions are close when they share at least "
         f"{CLOSE_QUESTION_MIN_WORDS} words and at least "
         f"{CLOSE_QUESTION_SHARE_NUM}/{CLOSE_QUESTION_SHARE_DEN} of the "
-        "shorter question's words.",
+        "shorter question's words. A pair counts repeated wording, not "
+        "duplicate work: pairs include identical question texts and "
+        "supplied-item templates that differ only by an item name.",
         "",
     ])
     if pairs:
-        lines.extend(["| Study A | Study B | Shared words |", "|---|---|---:|"])
+        lines.extend(["| Study A | Study B | Shared words | Same text |",
+                      "|---|---|---:|---|"])
         for pair in pairs:
+            same = "yes" if pair.get("identical") else "no"
             lines.append(f"| {_cell(pair['a'])} | {_cell(pair['b'])} | "
-                         f"{pair['shared']}/{pair['shorter']} |")
+                         f"{pair['shared']}/{pair['shorter']} | {same} |")
     else:
         lines.append("None.")
     return "\n".join(lines) + "\n"

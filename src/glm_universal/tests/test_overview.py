@@ -5,7 +5,8 @@ rows, partitions every manifest once by area and once by theme, computes
 totals, gaps and overlaps, and writes a file only when ``--write`` is given.
 
 *Created 29 December 2026 (T13: a read-only YAML overview of the whole
-system).*
+system).  Last altered 29 December 2026 (T15: tests for the five T14
+named defects).*
 """
 from __future__ import annotations
 
@@ -170,6 +171,89 @@ class TestTheOverview(unittest.TestCase):
         self.assertIn("ALPHA_STUDY", text)
         self.assertIn("alpha-row: The alpha row", text)
 
+    def test_the_area_label_matches_the_rule_and_names_multi_area(self):
+        manifests = {
+            "MULTI_STUDY": _manifest(
+                "MULTI_STUDY", 1, "The multi note",
+                code=["reasoning/z.py", "evaluation/a.py"]),
+        }
+        payload = ov.build_overview(manifests, [])
+        self.assertEqual("evaluation", payload["studies"][0]["area"])
+        self.assertEqual(1, payload["totals"]["multi_area_studies"])
+        text = ov.render_markdown(payload)
+        self.assertIn("alphabetically first cited code file", text)
+        self.assertIn("1 studies do", text)
+
+    def test_markdown_does_not_claim_identical_questions_are_duplicate_work(self):
+        text = ov.render_markdown(self.payload)
+        self.assertIn("1 pairs; 1 with identical question text", text)
+        self.assertIn("not duplicate work", text)
+        self.assertIn("Same text", text)
+
+
+class TestTheT14Fixes(unittest.TestCase):
+    """One focused test for each T14 named defect."""
+
+    def test_unaccounted_marks_are_totaled_and_listed_in_gaps(self):
+        manifests = {
+            "OPEN_STUDY": _manifest(
+                "OPEN_STUDY", 4, "The open note",
+                marks={"declared": ["M1", "M2", "M3"], "met": ["M1"],
+                       "missed": ["M3"], "amended": []}),
+        }
+        payload = ov.build_overview(manifests, [])
+        marks = payload["totals"]["marks"]
+        self.assertEqual({"declared": 3, "met": 1, "missed": 1,
+                          "unaccounted": 1}, marks)
+        self.assertEqual(
+            [{"id": "OPEN_STUDY", "phase": 4, "marks": ["M2"]}],
+            payload["gaps"]["unaccounted_marks"])
+        self.assertIn("Unaccounted marks (1 studies)",
+                      ov.render_markdown(payload))
+
+    def test_a_stray_manifest_key_is_reported(self):
+        manifests = {"STRAY_STUDY": _manifest("STRAY_STUDY", 1, "Stray")}
+        manifests["STRAY_STUDY"]["Stray key"] = "text"
+        payload = ov.build_overview(manifests, [])
+        self.assertEqual(
+            [{"id": "STRAY_STUDY", "keys": ["Stray key"]}],
+            payload["gaps"]["extra_keys"])
+        self.assertIn("Unknown manifest keys (1 studies)",
+                      ov.render_markdown(payload))
+
+    def test_shared_lists_keep_every_tie_at_the_cutoff(self):
+        manifests = {}
+        for index in range(ov.TOP_SHARED + 3):
+            sid = f"S{index:02d}_STUDY"
+            manifests[sid] = _manifest(
+                sid, 1, f"Study {index}", code=[f"reasoning/m{index:02d}.py"])
+        payload = ov.build_overview(manifests, [])
+        shared = payload["overlaps"]["shared_code"]
+        self.assertEqual(ov.TOP_SHARED + 3, len(shared))
+        self.assertEqual(1, len({row["studies"] for row in shared}))
+        self.assertIn("reasoning/m22.py",
+                      [row["ref"] for row in shared])
+        text = ov.render_markdown(payload)
+        self.assertIn("ties included", text)
+        self.assertIn("Every tie at the cutoff is included.", text)
+
+    def test_close_pairs_mark_identical_question_text(self):
+        question = ("Does the alpha rule hold always today across test "
+                    "limit guessed answer note?")
+        manifests = {
+            "ONE_STUDY": _manifest("ONE_STUDY", 1, "One", question=question),
+            "TWO_STUDY": _manifest("TWO_STUDY", 2, "Two", question=question),
+            "THREE_STUDY": _manifest(
+                "THREE_STUDY", 3, "Three",
+                question=question.replace("alpha", "beta")),
+        }
+        payload = ov.build_overview(manifests, [])
+        pairs = payload["overlaps"]["close_questions"]
+        by_pair = {(pair["a"], pair["b"]): pair["identical"]
+                   for pair in pairs}
+        self.assertTrue(by_pair[("ONE_STUDY", "TWO_STUDY")])
+        self.assertFalse(by_pair[("ONE_STUDY", "THREE_STUDY")])
+
 
 class TestTheCommand(unittest.TestCase):
     """The command reads the real tree and writes nothing unless asked."""
@@ -190,6 +274,7 @@ class TestTheCommand(unittest.TestCase):
         self.assertEqual(len(load_manifests()), payload["totals"]["studies"])
         self.assertEqual([], payload["work_unknown_studies"])
         self.assertEqual([], payload["work_theme_overlaps"])
+        self.assertEqual([], payload["gaps"]["extra_keys"])
 
     def test_write_creates_only_the_named_file(self):
         with tempfile.TemporaryDirectory() as tmp:
