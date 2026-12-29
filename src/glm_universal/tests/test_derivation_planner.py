@@ -5,6 +5,13 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 29: tests for the amount
+law, ``amount = mass / molar mass``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, wrong units for mass and molar mass,
+a zero molar mass refused, a changed mass moving the answer, and the named
+law).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 28: tests for the wavelength
 law, ``wavelength = speed / frequency``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -2676,6 +2683,60 @@ class TestTheWavelengthLaw:
             "speed=12 m/s; frequency=3 Hz at what is its wavelength using the "
             "law wavelength = speed / frequency")
         assert got["ok"] and got["law"] == "wavelength"
+
+
+class TestTheAmountLaw:
+    def test_a_declared_amount_answers_exactly(self):
+        got = dp.plan_declared("mass=36 g; molar mass=18 g/mol at what is its amount")
+        assert got["ok"]
+        assert got["answer"] == "2 mol"
+        assert got["value"] == "2"
+        assert got["law"] == "amount"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("mass=10 g; molar mass=3 g/mol at what is its amount")
+        assert got["ok"]
+        assert got["answer"] == "10/3 mol"
+        assert got["value"] == "10/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("mass=36 g at what is its amount")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "mass=hole g; molar mass=18 g/mol at what is its amount")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_mass = dp.plan_declared(
+            "mass=36 kg; molar mass=18 g/mol at what is its amount")
+        assert not unit_mass["ok"]
+        assert unit_mass["precondition"] == "unit"
+        assert unit_mass["witness"] == "kg"
+        unit_molar = dp.plan_declared(
+            "mass=36 g; molar mass=18 kg/mol at what is its amount")
+        assert not unit_molar["ok"]
+        assert unit_molar["precondition"] == "unit"
+        assert unit_molar["witness"] == "kg/mol"
+        unknowns = dp.plan_declared(
+            "mass=? g; molar mass=18 g/mol at what is its amount")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_molar_mass_is_refused_not_divided(self):
+        got = dp.plan_declared("mass=36 g; molar mass=0 g/mol at what is its amount")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_mass_moves_the_answer(self):
+        first = dp.plan_declared("mass=36 g; molar mass=18 g/mol at what is its amount")
+        second = dp.plan_declared("mass=18 g; molar mass=18 g/mol at what is its amount")
+        assert first["answer"] == "2 mol"
+        assert second["answer"] == "1 mol"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "mass=36 g; molar mass=18 g/mol at what is its amount using the "
+            "law amount = mass / molar mass")
+        assert got["ok"] and got["law"] == "amount"
 
 
 class TestTheMarks:

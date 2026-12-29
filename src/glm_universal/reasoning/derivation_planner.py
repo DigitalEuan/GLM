@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 29: the amount law --
+``amount = mass / molar mass`` -- added in this cold module under the same
+four preconditions, with units g and g/mol, exact rational arithmetic, and a
+zero molar mass refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 28: the wavelength law --
 ``wavelength = speed / frequency`` -- added in this cold module under the same
 four preconditions, with units m/s and Hz, exact rational arithmetic, and a
@@ -356,6 +361,8 @@ LAWS: Dict[str, Law] = {
     "maximum": Law("maximum", "a maximum over a column", ("a column",)),
     "molar mass": Law("molar mass", "molar mass = sum of element masses",
                       ("a formula", "a mass")),
+    "amount": Law("amount", "amount = mass / molar mass",
+                  ("a mass", "a molar mass")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
     "height": Law("height", "height = area / width",
@@ -579,6 +586,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "fft"
     if "prefix code" in text:
         return "prefix code"
+    if "amount" in text:
+        return "amount"
     if "molar mass" in text:
         return "molar mass"
     if "fraction of the mass" in text:
@@ -662,6 +671,8 @@ def _named_law(question: str) -> Optional[str]:
         return "density"
     if "molar mass = sum of element masses" in tail:
         return "molar mass"
+    if "amount = mass / molar mass" in tail:
+        return "amount"
     if "maximum over a column" in tail:
         return "maximum"
     if "pressure = force / area" in tail:
@@ -1126,6 +1137,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                             or "volume" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a density and a "
                         "volume, and one is not declared", law.says, plan)
+    if asked == "amount" and ("mass" not in by_name
+                              or "molar mass" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass and a "
+                        "molar mass, and one is not declared", law.says, plan)
     if asked == "volume" and ("mass" not in by_name
                               or "density" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a mass and a "
@@ -1404,6 +1419,15 @@ def _unit_check(asked: str,
             return unit_of("density"), (
                 f"density is in {unit_of('density')} where g/cm^3 is required, "
                 "and no conversion is licensed")
+    if asked == "amount":
+        if unit_of("mass") not in ("g", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where g is required, and no "
+                "conversion is licensed")
+        if unit_of("molar mass") not in ("g/mol", "?"):
+            return unit_of("molar mass"), (
+                f"molar mass is in {unit_of('molar mass')} where g/mol is "
+                "required, and no conversion is licensed")
     if asked == "height":
         if unit_of("area") not in ("m^2", "?"):
             return unit_of("area"), (
@@ -2811,6 +2835,14 @@ def _compute(asked: str,
             return None
         area = width * height
         return f"{render(area)} m^2", render(area)
+    if asked == "amount":
+        mass, molar_mass = value_of("mass"), value_of("molar mass")
+        if mass is None or molar_mass is None:
+            return None
+        if molar_mass == 0:
+            raise LawRefusal("the molar mass is zero, so no amount is defined")
+        amount = mass / molar_mass
+        return f"{render(amount)} mol", render(amount)
     if asked == "height":
         area, width = value_of("area"), value_of("width")
         if area is None or width is None:
