@@ -5,6 +5,13 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 35: the analogy pilot is
+tested through the GLM's own command-line surfaces -- `-q`, `-a/--ask`,
+`--converse` and `--result` -- and the plain paths' refusals are recorded:
+`--plan` and `--grammar` refuse the sentence as malformed, the interactive
+surface uses the grammar path and refuses the same way, and the declared
+planner without "by analogy" refuses a new word at the law precondition).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 34: more tests for the
 analogy pilot -- another worked task, an operation that is not a single
 operation refused, premise order, extra and repeated premises -- and tests
@@ -245,6 +252,8 @@ what comes back).*
 
 from __future__ import annotations
 
+import io
+import json
 from fractions import Fraction
 
 import pytest
@@ -3132,6 +3141,105 @@ class TestTheAnalogyPilot:
         assert not got["ok"]
         assert got["precondition"] == "law"
         assert "not clear" in got["text"]
+
+
+class TestTheAnalogyOnTheGLChatSurfaces:
+    """The pilot reached through the GLM's own surfaces, not only the tool.
+
+    The pilot is wired into the toolbox, and the GLM's question surfaces go
+    through the router and then the phrased toolbox.  These tests ask one
+    declared question -- ``work out distance=240 m; time=30 s at what is its
+    quickness by analogy`` -- at each question surface of ``src/GLM.py``, and
+    record what the plain planner and grammar paths still refuse for the same
+    words.
+    """
+
+    QUESTION = ("work out distance=240 m; time=30 s at what is its quickness "
+                "by analogy")
+
+    def _run(self, *args, source=None):
+        import GLM as cli
+        out = io.StringIO()
+        code = cli.main(list(args), out=out, source=source)
+        return code, out.getvalue()
+
+    def test_the_batch_surface_answers_by_analogy(self):
+        code, text = self._run("-q", self.QUESTION, "-c", "1")
+        assert code == 0
+        assert "SURFACE toolbox (phrased, after the planner refused)" in text
+        assert "ANSWER  analogy:" in text
+        assert "Answer 8 m/s, by analogy with worked task S1" in text
+        assert "divide distance by time" in text
+
+    def test_the_connected_ask_surface_answers_by_analogy(self):
+        code, text = self._run("-a", self.QUESTION)
+        assert code == 0
+        assert "SURFACE planner" in text
+        assert "SURFACE toolbox (phrased, after the planner refused)" in text
+        assert "Answer 8 m/s, by analogy with worked task S1" in text
+
+    def test_the_conversation_surface_answers_by_analogy(self):
+        code, text = self._run("--converse", self.QUESTION)
+        assert code == 0
+        assert "TURN    0" in text
+        assert "ANSWER  analogy:" in text
+        assert "Answer 8 m/s, by analogy with worked task S1" in text
+
+    def test_the_result_model_names_the_tool_surface(self):
+        code, text = self._run("-q", self.QUESTION, "--result")
+        assert code == 0
+        row = json.loads(text)[0]
+        assert row["status"] == "answered"
+        assert row["surface"] == "toolbox"
+        assert "tool" in row["evidence"]
+        assert "Answer 8 m/s, by analogy with worked task S1" in row["answer"]
+
+    def test_the_batch_surface_keeps_the_named_refusals(self):
+        unit = ("work out distance=240 km; time=30 s at what is its "
+                "quickness by analogy")
+        code, text = self._run("-q", unit, "-c", "1")
+        assert code == 0
+        assert "Refused at the unit precondition" in text
+        assert "distance is in km where m is required by worked task S1" in text
+        law = ("work out distance=240 m; time=30 s at what is its speed "
+               "by analogy")
+        code, text = self._run("-q", law, "-c", "1")
+        assert code == 0
+        assert "Refused at the law precondition" in text
+        assert "already holds" in text
+
+    def test_the_plain_declared_planner_refuses_a_new_word(self):
+        #  Without "by analogy" the same declaration goes to the declared
+        #  planner, which refuses at the law precondition: it holds no
+        #  operation for the new word "quickness".
+        plain = "derive distance=240 m; time=30 s at what is its quickness"
+        code, text = self._run("-q", plain, "-c", "1")
+        assert code == 0
+        assert "SURFACE toolbox (phrased, after the planner refused)" in text
+        assert "Refused at the law precondition" in text
+        assert "the question names no operation this planner holds" in text
+        unit = "derive distance=240 km; time=30 s at what is its quickness"
+        code, text = self._run("-q", unit, "-c", "1")
+        assert code == 0
+        assert "Refused at the law precondition" in text
+
+    def test_the_plan_and_grammar_flags_refuse_the_sentence(self):
+        for flag in ("--plan", "--grammar"):
+            code, text = self._run(flag, "-q", self.QUESTION)
+            assert code == 1
+            assert "malformed: parse_query" in text
+            assert "holds 2 top-level '=' signs" in text
+            assert "a chained equality is not a single relation" in text
+
+    def test_the_interactive_surface_uses_the_grammar_path(self):
+        #  The interactive surface calls the grammar alone, not the router, so
+        #  the pilot is not reached there yet; the refusal is recorded here.
+        source = io.StringIO(self.QUESTION + "\n:quit\n")
+        code, text = self._run("--interactive", "--no-banner",
+                               source=source)
+        assert code == 1
+        assert "UNSOLVED" in text
+        assert "holds 2 top-level '=' signs" in text
 
 
 class TestTheMarks:

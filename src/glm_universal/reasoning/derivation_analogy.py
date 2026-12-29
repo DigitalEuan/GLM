@@ -21,6 +21,24 @@ The pilot does not write a new law into the planner's table.  It answers one
 new question by copying the worked task's operation, and says which worked
 task it copied and why the match was clear.
 
+Reached from the GLM
+--------------------
+The batch surface ``-q``, the connected surface ``-a/--ask``, the
+conversation surface ``--converse`` and the result model ``--result`` reach
+the pilot through the toolbox's phrased surface, after the typed planner
+refuses.  The plain planner flag ``--plan``, the grammar flag ``--grammar``
+and the interactive surface read the text without the router and refuse the
+same sentence as malformed (``parse_query``: it holds two top-level ``=``
+signs).  Without the words "by analogy" the declared path answers a law it
+holds and refuses a new word at the law precondition ("the question names no
+operation this planner holds").  The tests that record these surfaces are
+``TestTheAnalogyOnTheGLChatSurfaces`` in
+``tests/test_derivation_planner.py``.
+
+*Last altered 29 December 2026 (T8 batch 35: the GLM surfaces and the plain
+paths' refusals for the pilot's question are recorded in this docstring and
+in ``TestTheAnalogyOnTheGLChatSurfaces``).*
+
 *Last altered 29 December 2026 (T8 batch 34: the pilot is reached by the GLM
 as ``tool plan analogy <premises> at <question>`` and by the English sentence
 ``work out <premises> at <question> by analogy`` through
