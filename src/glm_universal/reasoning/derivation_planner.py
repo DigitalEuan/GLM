@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 15: the frequency law --
+``frequency = 1 / period`` -- added in this cold module under the same four
+preconditions, with units Hz and s, exact rational arithmetic, and a zero
+period refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 28 December 2026 (T8, Stage 1 batch 14: the energy law --
 ``energy = power x time`` -- added in this cold module under the same four
 preconditions, with units W and s and exact rational arithmetic; its tests are
@@ -313,6 +318,8 @@ LAWS: Dict[str, Law] = {
                    ("a current", "a resistance")),
     "energy": Law("energy", "energy = power x time",
                   ("a power", "a time")),
+    "frequency": Law("frequency", "frequency = 1 / period",
+                    ("a period",)),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -519,6 +526,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "voltage"
     if "energy" in text:
         return "energy"
+    if "frequency" in text:
+        return "frequency"
     return None
 
 
@@ -556,6 +565,8 @@ def _named_law(question: str) -> Optional[str]:
         return "voltage"
     if "energy = power x time" in tail:
         return "energy"
+    if "frequency = 1 / period" in tail:
+        return "frequency"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -928,6 +939,9 @@ def plan_task(task: Task) -> Dict[str, object]:
                                or "time" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a power and a "
                         "time, and one is not declared", law.says, plan)
+    if asked == "frequency" and "period" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs a period and "
+                        "none is declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -1103,6 +1117,11 @@ def _unit_check(asked: str,
             return unit_of("time"), (
                 f"time is in {unit_of('time')} where s is required, and no "
                 "conversion is licensed")
+    if asked == "frequency":
+        if unit_of("period") not in ("s", "?"):
+            return unit_of("period"), (
+                f"period is in {unit_of('period')} where s is required, and "
+                "no conversion is licensed")
     if asked in ("momentum", "kinetic energy"):
         if unit_of("mass") not in ("kg", "?"):
             return unit_of("mass"), (
@@ -2329,6 +2348,14 @@ def _compute(asked: str,
             return None
         energy = power * time
         return f"{render(energy)} J", render(energy)
+    if asked == "frequency":
+        period = value_of("period")
+        if period is None:
+            return None
+        if period == 0:
+            raise LawRefusal("the period is zero, so no frequency is defined")
+        frequency = Fraction(1) / period
+        return f"{render(frequency)} Hz", render(frequency)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:
