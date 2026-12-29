@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 17: the current law --
+``current = voltage / resistance`` -- added in this cold module under the same
+four preconditions, with units V and ohm, exact rational arithmetic, and a
+zero resistance refused; its tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 16: the resistance law --
 ``resistance = voltage / current`` -- added in this cold module under the same
 four preconditions, with units V and A, exact rational arithmetic, and a zero
@@ -327,6 +332,8 @@ LAWS: Dict[str, Law] = {
                     ("a period",)),
     "resistance": Law("resistance", "resistance = voltage / current",
                      ("a voltage", "a current")),
+    "current": Law("current", "current = voltage / resistance",
+                   ("a voltage", "a resistance")),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -533,6 +540,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "voltage"
     if "resistance" in text:
         return "resistance"
+    if "current" in text:
+        return "current"
     if "energy" in text:
         return "energy"
     if "frequency" in text:
@@ -578,6 +587,8 @@ def _named_law(question: str) -> Optional[str]:
         return "frequency"
     if "resistance = voltage / current" in tail:
         return "resistance"
+    if "current = voltage / resistance" in tail:
+        return "current"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -957,6 +968,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                                   or "current" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a voltage and a "
                         "current, and one is not declared", law.says, plan)
+    if asked == "current" and ("voltage" not in by_name
+                               or "resistance" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a voltage and a "
+                        "resistance, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
@@ -1146,6 +1161,15 @@ def _unit_check(asked: str,
             return unit_of("current"), (
                 f"current is in {unit_of('current')} where A is required, and "
                 "no conversion is licensed")
+    if asked == "current":
+        if unit_of("voltage") not in ("V", "?"):
+            return unit_of("voltage"), (
+                f"voltage is in {unit_of('voltage')} where V is required, and "
+                "no conversion is licensed")
+        if unit_of("resistance") not in ("ohm", "?"):
+            return unit_of("resistance"), (
+                f"resistance is in {unit_of('resistance')} where ohm is "
+                "required, and no conversion is licensed")
     if asked in ("momentum", "kinetic energy"):
         if unit_of("mass") not in ("kg", "?"):
             return unit_of("mass"), (
@@ -2388,6 +2412,14 @@ def _compute(asked: str,
             raise LawRefusal("the current is zero, so no resistance is defined")
         resistance = voltage / current
         return f"{render(resistance)} ohm", render(resistance)
+    if asked == "current":
+        voltage, resistance = value_of("voltage"), value_of("resistance")
+        if voltage is None or resistance is None:
+            return None
+        if resistance == 0:
+            raise LawRefusal("the resistance is zero, so no current is defined")
+        current = voltage / resistance
+        return f"{render(current)} A", render(current)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:

@@ -5,6 +5,13 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 17: tests for the current
+law, ``current = voltage / resistance``, added in the cold
+``reasoning/derivation_planner`` module -- the exact answer, a fraction
+answer, the four preconditions in order, wrong units for voltage and
+resistance, a zero resistance refused, a changed resistance moving the
+answer, and the named law).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 16: tests for the resistance
 law, ``resistance = voltage / current``, added in the cold
 ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -1949,6 +1956,62 @@ class TestTheResistanceLaw:
             "voltage=6 V; current=2 A at what is its resistance using the law "
             "resistance = voltage / current")
         assert got["ok"] and got["law"] == "resistance"
+
+
+class TestTheCurrentLaw:
+    def test_a_declared_current_answers_exactly(self):
+        got = dp.plan_declared("voltage=6 V; resistance=3 ohm at what is its current")
+        assert got["ok"]
+        assert got["answer"] == "2 A"
+        assert got["value"] == "2"
+        assert got["law"] == "current"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("voltage=2 V; resistance=3 ohm at what is its current")
+        assert got["ok"]
+        assert got["answer"] == "2/3 A"
+        assert got["value"] == "2/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("voltage=6 V at what is its current")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "voltage=hole V; resistance=3 ohm at what is its current")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_voltage = dp.plan_declared(
+            "voltage=6 mV; resistance=3 ohm at what is its current")
+        assert not unit_voltage["ok"]
+        assert unit_voltage["precondition"] == "unit"
+        assert unit_voltage["witness"] == "mV"
+        unit_resistance = dp.plan_declared(
+            "voltage=6 V; resistance=3 kohm at what is its current")
+        assert not unit_resistance["ok"]
+        assert unit_resistance["precondition"] == "unit"
+        assert unit_resistance["witness"] == "kohm"
+        unknowns = dp.plan_declared(
+            "voltage=6 V; resistance=? ohm at what is its current")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_resistance_is_refused_not_divided(self):
+        got = dp.plan_declared("voltage=6 V; resistance=0 ohm at what is its current")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_premise_moves_the_answer(self):
+        first = dp.plan_declared(
+            "voltage=6 V; resistance=3 ohm at what is its current")
+        second = dp.plan_declared(
+            "voltage=6 V; resistance=6 ohm at what is its current")
+        assert first["answer"] == "2 A"
+        assert second["answer"] == "1 A"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "voltage=6 V; resistance=3 ohm at what is its current using the "
+            "law current = voltage / resistance")
+        assert got["ok"] and got["law"] == "current"
 
 
 class TestTheMarks:
