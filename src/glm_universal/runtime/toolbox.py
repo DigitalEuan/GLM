@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 29 December 2026 (T8 batch 34: `tool plan analogy <premises> at
+<question>` reaches the small analogy pilot of
+`reasoning/derivation_analogy.py`, and the English phrase "work out ... by
+analogy" routes to it).
 Last altered 23 December 2026 (Phase 486: `_colour_reason` names grids of
 different shapes for the routing rule of `COLOUR_ROUTE_STUDY.md`, so a
 shape-mixed task such as `enclosed_fill` seed 3008 goes to the colour solver).
@@ -1684,10 +1688,13 @@ def _plan(arg: str) -> ToolResult:
     ``tool plan S1`` runs the plan of task S1 and answers with the composed
     value and the steps that reached it, or refuses at the first precondition
     that fails and names it.  ``tool plan`` gives the census of the thirty
-    tasks.  ``tool plan declared <premises> at <question>`` runs the same four
+    tasks.      ``tool plan declared <premises> at <question>`` runs the same four
     checks over premises the caller writes -- ``name=value unit`` items
     separated by ``;`` -- so a derivation is not limited to the thirty stored
-    tasks (11 December 2026).  Every figure is recomputed by
+    tasks (11 December 2026).  ``tool plan analogy <premises> at <question>``
+    answers a new question by the operation and units read from worked task
+    S1, through :mod:`glm_universal.reasoning.derivation_analogy` (29 December
+    2026).  Every figure is recomputed by
     :mod:`glm_universal.reasoning.derivation_planner`.
     """
     from ..reasoning import derivation_planner as dp
@@ -1695,6 +1702,8 @@ def _plan(arg: str) -> ToolResult:
     raw = arg.strip()
     if raw.lower().startswith("declared "):
         return _plan_declared(raw[len("declared "):].strip())
+    if raw.lower().startswith("analogy"):
+        return _plan_analogy(raw[len("analogy"):].strip())
     text = raw.upper()
     if not text:
         report = dp.planner_report()
@@ -1707,7 +1716,8 @@ def _plan(arg: str) -> ToolResult:
             f"first precondition -- and {declared['held']} of {declared['of']} with "
             f"the declared path. Name a task id for its plan, as `tool plan S1`, or "
             f"declare one: `tool plan declared distance=150 m; time=25 s at what is "
-            f"its speed`.",
+            f"its speed`, or work out a new word by analogy: `tool plan analogy "
+            f"distance=240 m; time=30 s at what is its quickness`.",
             {"tasks": len(dt.TASKS), "marks": dict(report),
              "declared_marks": dict(declared)})
     task = next((t for t in dt.TASKS if t.id == text), None)
@@ -1754,6 +1764,49 @@ def _plan_declared(body: str) -> ToolResult:
              "plan": list(dp.DECLARED_PLAN)})
     return ToolResult(
         True, f"declared: {body} Refused at the {got['precondition']} "
+        f"precondition -- {got['text']}.",
+        {"declared": body, "refused": True,
+         "precondition": got["precondition"], "witness": got["witness"]})
+
+
+def _plan_analogy(body: str) -> ToolResult:
+    """One new question answered by the operation of worked task S1.
+
+    ``tool plan analogy <premises> at <question>`` reads the operation and
+    units of worked task S1 and applies the same operation to the caller's
+    numbers.  A match that is not clear is refused with its precondition and
+    witness, as the planner refuses.
+    """
+    from ..reasoning import derivation_analogy as da
+    if not body:
+        worked = da.read_operation()
+        if not worked["ok"]:
+            return ToolResult(False, str(worked["text"]))
+        return ToolResult(
+            True,
+            f"analogy pilot: worked task {worked['source']} is read as "
+            f"{worked['operation']}, premises {', '.join(worked['inputs'])} "
+            f"in {' and '.join(worked['units'])}, answer unit "
+            f"{worked['output_unit']}. Ask `tool plan analogy distance=240 m; "
+            f"time=30 s at what is its quickness`.",
+            {"worked": worked["source"], "operation": worked["operation"],
+             "inputs": worked["inputs"], "units": worked["units"],
+             "output_unit": worked["output_unit"]})
+    got = da.plan_analogy(body)
+    if got["precondition"] == "declaration":
+        return ToolResult(False, str(got["text"]))
+    if got["ok"]:
+        return ToolResult(
+            True,
+            f"analogy: {body} Answer {got['answer']}, by analogy with worked "
+            f"task {got['source']} ({got['operation']}). The premise names and "
+            f"units were matched to the worked task, then the value was "
+            f"computed exactly.",
+            {"declared": body, "answer": got["answer"],
+             "value": got["value"], "operation": got["operation"],
+             "source": got["source"], "plan": got["plan"]})
+    return ToolResult(
+        True, f"analogy: {body} Refused at the {got['precondition']} "
         f"precondition -- {got['text']}.",
         {"declared": body, "refused": True,
          "precondition": got["precondition"], "witness": got["witness"]})
@@ -7611,6 +7664,7 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"is (.+=.+) derivable(?: from the (?:formula )?wheels)?", "tool derive {1}"),
     (r"(?:can|could) (.+=.+) be derived(?: from the (?:formula )?wheels)?",
      "tool derive {1}"),
+    (r"(?:work out|answer) (.+=.+ at .+) by analogy", "tool plan analogy {1}"),
     (r"derive (?:from )?(.+=.+ at .+)", "tool plan declared {1}"),
     (r"derive (.+=.+)", "tool derive {1}"),
     (r"(?:which|what) (?:register )?(?:values|weights) are externally "

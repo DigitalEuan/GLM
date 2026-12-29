@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 34: more tests for the
+analogy pilot -- another worked task, an operation that is not a single
+operation refused, premise order, extra and repeated premises -- and tests
+that `tool plan analogy` and the English phrase "work out ... by analogy"
+reach it).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 33: tests for
 ``reasoning/derivation_analogy``, the small analogy pilot -- one worked task
 read for its operation and units, the same operation applied to a new question
@@ -823,6 +829,34 @@ class TestTheTool:
     def test_the_sentence_route_reaches_a_declared_derivation(self):
         assert phrase_tool("derive distance=150 m; time=25 s at what is its speed") \
             == "tool plan declared distance=150 m; time=25 s at what is its speed"
+
+    def test_the_analogy_route_reaches_the_plan_tool(self):
+        text = "work out distance=240 m; time=30 s at what is its quickness by analogy"
+        assert phrase_tool(text) == (
+            "tool plan analogy distance=240 m; time=30 s at what is its quickness")
+        got = run_tool(phrase_tool(text))
+        assert got.ok
+        assert "8 m/s" in got.text
+        assert "worked task S1" in got.text
+        assert "divide distance by time" in got.text
+
+    def test_the_analogy_route_refusal_through_the_plan_tool(self):
+        got = run_tool("tool plan analogy distance=240 km; time=30 s at what "
+                       "is its quickness")
+        assert got.ok
+        assert "Refused at the unit precondition" in got.text
+        bad = run_tool("tool plan analogy distance 240 m at what is its quickness")
+        assert not bad.ok
+        assert "no '='" in bad.text
+
+    def test_the_plan_census_names_the_analogy(self):
+        got = run_tool("tool plan")
+        assert got.ok
+        assert "tool plan analogy" in got.text
+        census = run_tool("tool plan analogy")
+        assert census.ok
+        assert "worked task S1" in census.text
+        assert "divide distance by time" in census.text
 
     def test_the_machine_works_out_a_new_law_from_its_premises(self):
         #  The answer is computed from the caller's numbers, not recalled:
@@ -3013,6 +3047,79 @@ class TestTheAnalogyPilot:
             "distance=240 m; time=30 s at what is its quickness", "ZZ")
         assert not missing["ok"] and missing["precondition"] == "law"
         assert "no worked task named" in missing["text"]
+
+    def test_another_worked_task_is_read_for_its_own_operation_and_units(self):
+        worked = da.read_operation("S2")
+        assert worked["ok"]
+        assert worked["operation"] == "divide mass by volume"
+        assert worked["units"] == ["g", "cm^3"]
+        assert worked["output_unit"] == "g/cm^3"
+        got = da.plan_analogy(
+            "mass=2400 g; volume=300 cm^3 at what is its heaviness", "S2")
+        assert got["ok"]
+        assert got["answer"] == "8 g/cm^3"
+        assert got["source"] == "S2"
+
+    def test_a_worked_task_that_is_not_one_operation_is_refused(self):
+        #  No single binary operation over 1 and 16 gives 8/9, so the pilot
+        #  refuses rather than guess.
+        worked = dt.Task(
+            "F1", "solvable", "A worked task with 1 g/mol and 16 g/mol.",
+            (("a", "1", "g/mol", "declared"),
+             ("b", "16", "g/mol", "declared")),
+            ("mass fraction of O",), "8/9 g/mol")
+        got = da.infer_operation(worked)
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "not clear" in got["text"]
+
+    def test_a_worked_answer_without_a_unit_is_refused(self):
+        #  A unitless worked answer 8/9 gives no output unit to read.
+        worked = dt.Task(
+            "U1", "solvable", "A worked task with 1 g/mol and 16 g/mol.",
+            (("a", "1", "g/mol", "declared"),
+             ("b", "16", "g/mol", "declared")),
+            ("mass fraction of O",), "8/9")
+        got = da.infer_operation(worked)
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "no readable answer with a unit" in got["text"]
+
+    def test_a_worked_task_with_three_premises_is_refused(self):
+        #  S6 has a formula premise as well as the two masses.
+        got = da.read_operation("S6")
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "3 premises" in got["text"]
+
+    def test_a_read_operation_other_than_division_is_recognised(self):
+        worked = dt.Task(
+            "M1", "solvable", "A worked task with 6 m and 7 m. What is its x?",
+            (("a", "6", "m", "declared"), ("b", "7", "m", "declared")),
+            ("multiply a by b",), "42 m")
+        got = da.infer_operation(worked)
+        assert got["ok"]
+        assert got["operation"] == "multiply a by b"
+        assert got["kind"] == "multiply"
+        assert got["output_unit"] == "m"
+
+    def test_premise_order_does_not_change_the_answer(self):
+        got = da.plan_analogy(
+            "time=30 s; distance=240 m at what is its quickness")
+        assert got["ok"]
+        assert got["answer"] == "8 m/s"
+
+    def test_an_extra_or_repeated_premise_is_refused(self):
+        extra = da.plan_analogy(
+            "distance=240 m; time=30 s; mass=2 kg at what is its quickness")
+        assert not extra["ok"]
+        assert extra["precondition"] == "law"
+        assert "extra mass" in extra["text"]
+        repeated = da.plan_analogy(
+            "distance=240 m; distance=10 m; time=30 s at what is its quickness")
+        assert not repeated["ok"]
+        assert repeated["precondition"] == "law"
+        assert "repeats" in repeated["text"]
 
     def test_an_unclear_worked_operation_is_refused_not_guessed(self):
         #  With 0 and 0, add, subtract and multiply all give 0: no one

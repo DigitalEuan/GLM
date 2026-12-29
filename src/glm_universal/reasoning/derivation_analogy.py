@@ -20,6 +20,11 @@ value is an exact :class:`fractions.Fraction` (D7); no float is used.
 The pilot does not write a new law into the planner's table.  It answers one
 new question by copying the worked task's operation, and says which worked
 task it copied and why the match was clear.
+
+*Last altered 29 December 2026 (T8 batch 34: the pilot is reached by the GLM
+as ``tool plan analogy <premises> at <question>`` and by the English sentence
+``work out <premises> at <question> by analogy`` through
+``runtime/toolbox.py``).*
 """
 
 from __future__ import annotations
