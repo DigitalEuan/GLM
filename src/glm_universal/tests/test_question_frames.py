@@ -1,6 +1,10 @@
 """Phase 89: the declared question frames, their column-3 gate, the router's
 ``frames`` surface, the question-set scorer, and K1 (``-q`` through the
-router).  ``studies/QUESTION_SET_B_STUDY.md``."""
+router).  ``studies/QUESTION_SET_B_STUDY.md``.
+
+*Last altered 29 December 2026 (T12 batch 11: ``reach_more.py`` and
+``school_forty.py`` are later declared question corpora the frames read, so
+the non-interference scan exempts them as it exempts the earlier corpora).*"""
 
 from __future__ import annotations
 
@@ -235,7 +239,8 @@ class TestNonInterference(unittest.TestCase):
                     or "composed_radical_cases" in f \
                     or "primitive_degree_cases" in f \
                     or "meta_question_cases" in f \
-                    or "explanation_cases" in f:
+                    or "explanation_cases" in f \
+                    or "reach_more" in f or "school_forty" in f:
                 continue     # the frames' own corpora (Phases 89, 90, 98,
                              # 103, 104, 105, 106, 107, 108, 112, 113, 114,
                              # 115, 116, 117, 118, 120)
