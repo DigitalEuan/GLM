@@ -22,6 +22,12 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 31: the mechanical advantage
+law -- ``mechanical advantage = load / effort`` -- added in this cold module
+under the same four preconditions, with unit N on both premises, exact
+rational arithmetic, a dimensionless answer, and a zero effort refused; its
+tests are in ``test_derivation_planner.py``).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 30: the efficiency law --
 ``efficiency = useful energy / total energy`` -- added in this cold module
 under the same four preconditions, with unit J on both premises, exact
@@ -372,6 +378,9 @@ LAWS: Dict[str, Law] = {
     "efficiency": Law("efficiency",
                       "efficiency = useful energy / total energy",
                       ("a useful energy", "a total energy")),
+    "mechanical advantage": Law("mechanical advantage",
+                                "mechanical advantage = load / effort",
+                                ("a load", "an effort")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
     "height": Law("height", "height = area / width",
@@ -597,6 +606,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "prefix code"
     if "amount" in text:
         return "amount"
+    if "mechanical advantage" in text:
+        return "mechanical advantage"
     if "efficiency" in text:
         return "efficiency"
     if "molar mass" in text:
@@ -686,6 +697,8 @@ def _named_law(question: str) -> Optional[str]:
         return "amount"
     if "efficiency = useful energy / total energy" in tail:
         return "efficiency"
+    if "mechanical advantage = load / effort" in tail:
+        return "mechanical advantage"
     if "maximum over a column" in tail:
         return "maximum"
     if "pressure = force / area" in tail:
@@ -1150,6 +1163,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                             or "volume" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a density and a "
                         "volume, and one is not declared", law.says, plan)
+    if asked == "mechanical advantage" and ("load" not in by_name
+                                            or "effort" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a load and an "
+                        "effort, and one is not declared", law.says, plan)
     if asked == "efficiency" and ("useful energy" not in by_name
                                   or "total energy" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a useful energy "
@@ -1437,6 +1454,15 @@ def _unit_check(asked: str,
             return unit_of("density"), (
                 f"density is in {unit_of('density')} where g/cm^3 is required, "
                 "and no conversion is licensed")
+    if asked == "mechanical advantage":
+        if unit_of("load") not in ("N", "?"):
+            return unit_of("load"), (
+                f"load is in {unit_of('load')} where N is required, and no "
+                "conversion is licensed")
+        if unit_of("effort") not in ("N", "?"):
+            return unit_of("effort"), (
+                f"effort is in {unit_of('effort')} where N is required, and no "
+                "conversion is licensed")
     if asked == "efficiency":
         if unit_of("useful energy") not in ("J", "?"):
             return unit_of("useful energy"), (
@@ -2862,6 +2888,14 @@ def _compute(asked: str,
             return None
         area = width * height
         return f"{render(area)} m^2", render(area)
+    if asked == "mechanical advantage":
+        load, effort = value_of("load"), value_of("effort")
+        if load is None or effort is None:
+            return None
+        if effort == 0:
+            raise LawRefusal("the effort is zero, so no mechanical advantage is defined")
+        advantage = load / effort
+        return render(advantage), render(advantage)
     if asked == "efficiency":
         useful, total = value_of("useful energy"), value_of("total energy")
         if useful is None or total is None:

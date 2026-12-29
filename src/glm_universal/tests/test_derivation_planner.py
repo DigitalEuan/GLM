@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 29 December 2026 (T8, Stage 1 batch 31: tests for the
+mechanical advantage law, ``mechanical advantage = load / effort``, added in
+the cold ``reasoning/derivation_planner`` module, and tests that the English
+``derive ...`` route through the toolbox works out a declared value instead of
+recalling it).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 30: tests for the
 efficiency law, ``efficiency = useful energy / total energy``, added in the
 cold ``reasoning/derivation_planner`` module -- the exact answer, a fraction
@@ -807,6 +813,21 @@ class TestTheTool:
     def test_the_sentence_route_reaches_a_declared_derivation(self):
         assert phrase_tool("derive distance=150 m; time=25 s at what is its speed") \
             == "tool plan declared distance=150 m; time=25 s at what is its speed"
+
+    def test_the_machine_works_out_a_new_law_from_its_premises(self):
+        #  The answer is computed from the caller's numbers, not recalled:
+        #  the same law answers two different values as the premises move.
+        first_text = ("derive area=12 m^2; width=3 m at what is its height")
+        second_text = ("derive area=12 m^2; width=4 m at what is its height")
+        assert phrase_tool(first_text) == f"tool plan declared {first_text[7:]}"
+        first = run_tool(phrase_tool(first_text))
+        second = run_tool(phrase_tool(second_text))
+        assert first.ok and "4 m" in first.text and "height law" in first.text
+        assert second.ok and "3 m" in second.text and "height law" in second.text
+        eff_text = ("derive useful energy=30 J; total energy=40 J at what is "
+                    "its efficiency")
+        eff = run_tool(phrase_tool(eff_text))
+        assert eff.ok and "0.75" in eff.text and "efficiency law" in eff.text
 
 
 class TestTheMaximumEntropyLaw:
@@ -2803,6 +2824,60 @@ class TestTheEfficiencyLaw:
             "useful energy=30 J; total energy=40 J at what is its efficiency "
             "using the law efficiency = useful energy / total energy")
         assert got["ok"] and got["law"] == "efficiency"
+
+
+class TestTheMechanicalAdvantageLaw:
+    def test_a_declared_advantage_answers_exactly(self):
+        got = dp.plan_declared("load=60 N; effort=20 N at what is its mechanical advantage")
+        assert got["ok"]
+        assert got["answer"] == "3"
+        assert got["value"] == "3"
+        assert got["law"] == "mechanical advantage"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("load=10 N; effort=3 N at what is its mechanical advantage")
+        assert got["ok"]
+        assert got["answer"] == "10/3"
+        assert got["value"] == "10/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("load=60 N at what is its mechanical advantage")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "load=hole N; effort=20 N at what is its mechanical advantage")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_load = dp.plan_declared(
+            "load=60 kN; effort=20 N at what is its mechanical advantage")
+        assert not unit_load["ok"]
+        assert unit_load["precondition"] == "unit"
+        assert unit_load["witness"] == "kN"
+        unit_effort = dp.plan_declared(
+            "load=60 N; effort=20 kN at what is its mechanical advantage")
+        assert not unit_effort["ok"]
+        assert unit_effort["precondition"] == "unit"
+        assert unit_effort["witness"] == "kN"
+        unknowns = dp.plan_declared(
+            "load=60 N; effort=? N at what is its mechanical advantage")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_effort_is_refused_not_divided(self):
+        got = dp.plan_declared("load=60 N; effort=0 N at what is its mechanical advantage")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_effort_moves_the_answer(self):
+        first = dp.plan_declared("load=60 N; effort=20 N at what is its mechanical advantage")
+        second = dp.plan_declared("load=60 N; effort=30 N at what is its mechanical advantage")
+        assert first["answer"] == "3"
+        assert second["answer"] == "2"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "load=60 N; effort=20 N at what is its mechanical advantage using "
+            "the law mechanical advantage = load / effort")
+        assert got["ok"] and got["law"] == "mechanical advantage"
 
 
 class TestTheMarks:
