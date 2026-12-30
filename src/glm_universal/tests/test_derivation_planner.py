@@ -5,6 +5,10 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 30 December 2026 (T8, Stage 1 batch 39: the flow rate law
+``flow rate = volume / time`` is tested under the same four preconditions,
+with a zero time refused and the named law read).*
+
 *Last altered 29 December 2026 (T8, Stage 1 batch 38: the extension law
 ``extension = force / spring constant`` is tested under the same four
 preconditions, with a zero spring constant refused and the named law read).*
@@ -3112,6 +3116,60 @@ class TestTheExtensionLaw:
             "force=12 N; spring constant=4 N/m at what is its extension "
             "using the law extension = force / spring constant")
         assert got["ok"] and got["law"] == "extension"
+
+
+class TestTheFlowRateLaw:
+    def test_a_declared_flow_rate_answers_exactly(self):
+        got = dp.plan_declared("volume=12 m^3; time=3 s at what is its flow rate")
+        assert got["ok"]
+        assert got["answer"] == "4 m^3/s"
+        assert got["value"] == "4"
+        assert got["law"] == "flow rate"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared("volume=1 m^3; time=3 s at what is its flow rate")
+        assert got["ok"]
+        assert got["answer"] == "1/3 m^3/s"
+        assert got["value"] == "1/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("volume=12 m^3 at what is its flow rate")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "volume=hole m^3; time=3 s at what is its flow rate")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_volume = dp.plan_declared(
+            "volume=12 cm^3; time=3 s at what is its flow rate")
+        assert not unit_volume["ok"]
+        assert unit_volume["precondition"] == "unit"
+        assert unit_volume["witness"] == "cm^3"
+        unit_time = dp.plan_declared(
+            "volume=12 m^3; time=3 min at what is its flow rate")
+        assert not unit_time["ok"]
+        assert unit_time["precondition"] == "unit"
+        assert unit_time["witness"] == "min"
+        unknowns = dp.plan_declared(
+            "volume=? m^3; time=3 s at what is its flow rate")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_time_is_refused_not_divided(self):
+        got = dp.plan_declared("volume=12 m^3; time=0 s at what is its flow rate")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_time_moves_the_answer(self):
+        first = dp.plan_declared("volume=12 m^3; time=3 s at what is its flow rate")
+        second = dp.plan_declared("volume=12 m^3; time=4 s at what is its flow rate")
+        assert first["answer"] == "4 m^3/s"
+        assert second["answer"] == "3 m^3/s"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "volume=12 m^3; time=3 s at what is its flow rate using the law "
+            "flow rate = volume / time")
+        assert got["ok"] and got["law"] == "flow rate"
 
 
 class TestTheAnalogyPilot:
