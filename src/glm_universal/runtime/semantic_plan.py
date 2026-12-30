@@ -1,5 +1,10 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 30 December 2026 (T12(a): ``where is X written|declared|proved|
+stated`` is read by the field reader only when X is a Lean declaration, so a
+Python name reaches the program register (``tool source``) and its files, or
+the register's refusal when the name is ambiguous).*
+
 *Last altered 27 December 2026 (T10, the batched hot edit: the field reader
 no longer claims ``where is NAME defined``, so that question reaches ``tool
 source`` and the program register's files, not one module field of a table
@@ -1966,6 +1971,23 @@ def frame_field(t: str, g: Grounder) -> List[Plan]:
         out.extend(_field_plans("field", g, m.group(2), m.group(1)))
         if out:
             return out
+    #  T12(a), 30 December 2026: only a Lean declaration is read from the
+    #  Lean address table here.  A Python name is left to the program register
+    #  (``tool source``), which names every file that writes it and refuses an
+    #  ambiguous name instead of answering with one file.
+    m = re.fullmatch(
+        r"where is (.+?) (?:declared|written|proved|stated)", t)
+    if m:
+        for ref, row_slot in _row_slots(g, m.group(1)):
+            if not any(table.name == "lean"
+                       for table, _key in g.surface.matches(ref.name)):
+                continue
+            fslot = g.field("file", ref.name)
+            if fslot is not None:
+                out.append(Plan("field", "field", (fslot, row_slot),
+                                query=f"field {fslot.value} of {ref.name}"))
+        if out:
+            return out
     specific = (
         # (pattern, field words, row group)
         (r"how heavy is (.+)", "weight", 1),
@@ -1982,7 +2004,6 @@ def frame_field(t: str, g: Grounder) -> List[Plan]:
         (r"(?:which|what) file is (.+?) (?:declared|written|proved|stated) "
          r"in", "file", 1),
         (r"what file (?:declares|contains|holds) (.+)", "file", 1),
-        (r"where is (.+?) (?:declared|written|proved|stated)", "file", 1),
         (r"(?:which|what) module (?:defines|contains) (?:the function )?"
          r"(.+)", "module", 1),
         (r"(?:in )?(?:which|what) module is (?:the function )?(.+?)"

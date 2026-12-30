@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (T12(a): the phrase reader for `where is X`
+now accepts `proved` and `stated` as well as `written`, `defined` and
+`declared`, so Python names reach the program register).
+
 Last altered 29 December 2026 (T8 batch 34: `tool plan analogy <premises> at
 <question>` reaches the small analogy pilot of
 `reasoning/derivation_analogy.py`, and the English phrase "work out ... by
@@ -7676,7 +7680,8 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"what does the world say about (.+)", "tool world {1}"),
     (r"what does the world say", "tool world"),
     (r"is (.+) externally (?:supported|validated|consistent)", "tool world {1}"),
-    (r"where is ((?:\w+\.)*\w+) (?:written|defined|declared)", "tool source {1}"),
+    (r"where is ((?:\w+\.)*\w+) (?:written|defined|declared|proved|stated)",
+     "tool source {1}"),
     (r"which file (?:defines|holds|writes) ((?:\w+\.)*\w+)", "tool source {1}"),
     # 13 December 2026: the three supplied readings, asked in English.  Each
     # pattern names the supplied item, so no declared question of another
