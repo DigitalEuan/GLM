@@ -12,7 +12,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Created 29 December 2026 (supplied package `source_material/done/landauer_thermal_study/`: the question was put by the owner in one line — run a test of whether reversible bit operations reduce computational temperature, Landauer's principle, using the system the GLM already has rather than a substitute; `reasoning/landauer_thermal.py` is that test and `tool landauer` reaches it). Last altered 30 December 2026 (Phase 515, intake: the supplied study document and manifest are brought level with the supplied instrument — 13 procedures, marks A1–A4 and N1–N4, the read/write/delete model, the noise-native appendix and the checkpoint correction; the supplied package, its instrument and its 85 tests were read, installed and run on this tree, and all 23 supplied data files recompute byte-identical).*
+*Created 29 December 2026 (supplied package `source_material/done/landauer_thermal_study/`: the question was put by the owner in one line — run a test of whether reversible bit operations reduce computational temperature, Landauer's principle, using the system the GLM already has rather than a substitute; `reasoning/landauer_thermal.py` is that test and `tool landauer` reaches it). Last altered 30 December 2026 (Phase 515, intake: the supplied study document and manifest are brought level with the supplied instrument — 13 procedures, marks A1–A4 and N1–N4, the read/write/delete model, the noise-native appendix and the checkpoint correction; the supplied package, its instrument and its 85 tests were read, installed and run on this tree, and all 23 supplied data files recompute byte-identical). Last altered 30 December 2026 (Phase 516: `tool landauer access` and `tool landauer noise` are added to the tool's surface, with nine English phrase openings, so all 14 marks are reachable through the GLM; the test file is 88 tests).*
 
 ---
 
@@ -109,7 +109,7 @@ The criterion fixed before the measurement: every declared mark holds when the i
 
 * `src/glm_universal/reasoning/landauer_thermal.py` — the instrument: erasure measured from the map, the operation ledger, the Landauer bracket, the switching cost, the temperature rise, the two routes to the same work, workspace reclamation, the Golay normalisation tax and its checkpoint correction, Gray/binary comparison, exact break-even, the exchange rate, the access model, the noise-native reports, the 13 procedures and the 14 marks.
 * `src/glm_universal/tests/test_landauer_thermal.py` — 85 tests over the marks, the physics, the access model, the noise-native appendix, rendering and the tool surface.
-* `src/glm_universal/runtime/toolbox.py` — `tool landauer [optimal]`, one entry and one function.
+* `src/glm_universal/runtime/toolbox.py` — `tool landauer [optimal|access|noise]`, one entry and one function, with English phrase openings for the study, the optimal procedure, the access model and the noise-native report.
 * `studies/LANDAUER_THERMAL_STUDY.md` — this document.
 * Supplied package, byte as supplied, at `source_material/done/landauer_thermal_study/`: `code/landauer_thermal.py`, `code/test_landauer_thermal.py`, the study document and manifest, `code/make_figures.py`, `code/make_pdf.py`, 23 `data/*.json` reports, 6 `figures/*.png`, `paper/PAPER.md` and `paper/PAPER.pdf`, `patch/`, `reproduce.sh` and `MANIFEST.sha256`.
 
@@ -202,7 +202,9 @@ Gray saves `6.2230e-14 J` of switching over the cycle and **0 J** of Landauer he
 ```bash
 PYTHONPATH=src python3 src/GLM.py -a "tool landauer"
 PYTHONPATH=src python3 src/GLM.py -a "tool landauer optimal"
-PYTHONPATH=src python3 -m pytest src/glm_universal/tests/test_landauer_thermal.py -q   # 85 passed
+PYTHONPATH=src python3 src/GLM.py -a "tool landauer access"   # the access model, marks A1-A4
+PYTHONPATH=src python3 src/GLM.py -a "tool landauer noise"    # the noise-native report, marks N1-N4
+PYTHONPATH=src python3 -m pytest src/glm_universal/tests/test_landauer_thermal.py -q   # 88 passed
 ```
 
 All 23 reports of the supplied `data/` directory were recomputed from the installed module and diffed against the supplied files: identical, byte for byte.
@@ -306,7 +308,7 @@ Landauer's bound is symmetric: erasing one bit and creating one deterministic bi
 
 * **Item:** `landauer_thermal_study` at `source_material/done/landauer_thermal_study/` (kind: full study), supplied 30 December 2026, pinned to GLM commit `61929ef4b70e66a402c8b169bd921258b1dba304`.
 * **Read and run here:** the instrument is importable on this tree with a compatible `PhysicalCostLayer`, `reversible`, `substrate_cognition`, `mog` and `golay_decode`; all 23 supplied data files recompute byte-identical; the supplied 85 tests pass once `tool landauer` is registered; `reasoning.exactness` finds no float site in the module.
-* **Taken:** `reasoning/landauer_thermal.py`, its 85-test file `test_landauer_thermal.py`, this study and its manifest, and `tool landauer [optimal]` in `runtime/toolbox.py`.
+* **Taken:** `reasoning/landauer_thermal.py`, its test file `test_landauer_thermal.py` (85 supplied tests plus 3 for the wider tool surface, 88 in all), this study and its manifest, and `tool landauer [optimal|access|noise]` in `runtime/toolbox.py`.
 * **Not taken:** the supplied `patch/toolbox_and_figures.patch`, whose documentation hunks are against a tree older than this one; the unbuilt figure scripts and PDF builder remain in the supplied folder and the supplied 6 figures and paper are recorded there.
 * **Lean:** none owed (§6); the item's claims are measurements, and the physical layer's theorems were already proved in `GLM.PCGS`.
 

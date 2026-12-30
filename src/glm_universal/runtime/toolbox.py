@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 516: `tool landauer` also takes `access`
+and `noise` and English phrase openings reach all three forms: the access model
+of reads, writes and deletes (marks A1–A4) and the noise-native report (marks
+N1–N4) are now reachable through the GLM as `tool landauer access` and
+`tool landauer noise`).
+
 Last altered 30 December 2026 (Phase 515: `tool landauer [optimal]` is wired
 from the supplied Landauer thermal study: erasure, Landauer heat and
 computational temperature for reversible against irreversible operations, and
@@ -6546,25 +6552,81 @@ def _bit_cost(arg: str) -> ToolResult:
 
 
 def _landauer(arg: str) -> ToolResult:
-    """``tool landauer [optimal]`` -- erasure, Landauer heat and computational
-    temperature for reversible against irreversible bit operations, and the
-    optimal operational procedure derived from them.
+    """``tool landauer [optimal|access|noise]`` -- erasure, Landauer heat and
+    computational temperature for reversible against irreversible bit
+    operations, the derived optimal operational procedure, the read/write/delete
+    access model, and the noise-native report.
 
     The marks of ``LANDAUER_THERMAL_STUDY``, each declared before the
     instrument was run and each recomputed here from the substrate's own gates,
     the package's own physical cost layer and the Golay code.  With ``optimal``
     it returns the thirteen optimal operational procedures, each with the
-    measurement that licenses it.  About 1 s.
+    measurement that licenses it; with ``access`` the ten priced accesses and
+    marks A1–A4; with ``noise`` the noise-native marks N1–N4.  About 1 s.
     """
     from fractions import Fraction as _F
     from ..reasoning import landauer_thermal as lt
     word = arg.strip().lower()
-    if word and word != "optimal":
-        return ToolResult(False, "refused: 'tool landauer' takes no argument, or "
-                          "'optimal' for the derived operational procedure; "
-                          "it measures the reversible and irreversible "
-                          "operations the substrate already has, e.g. "
-                          "tool landauer or tool landauer optimal", {})
+    if word not in ("", "optimal", "access", "noise"):
+        return ToolResult(False, "refused: 'tool landauer' takes no argument, or one "
+                          "of 'optimal', 'access' or 'noise'; it measures the "
+                          "reversible and irreversible operations the substrate "
+                          "already has, e.g. tool landauer or tool landauer "
+                          "optimal", {})
+    if word == "access":
+        report = lt.access_report()
+        marks = "; ".join(f"{m['mark']} {m['figure']}" for m in report["marks"])
+        text = (f"landauer access: {report['marks_holding']} of "
+                f"{report['mark_count']} access marks hold; a non-destructive "
+                f"read into a clean register erases "
+                f"{'0' if report['non_destructive_read_erases_nothing'] else 'a positive number of'} "
+                f"bits, a destructive read erases {report['destructive_read_erases']}, "
+                f"an overwrite erases {report['overwrite_erases']} where an XOR write "
+                f"erases {report['xor_write_erases']}, and a delete erases "
+                f"{report['delete_erases']} bits; {marks}. {report['summary']}")
+        figures = {
+            "access_marks_holding": report["marks_holding"],
+            "access_mark_count": report["mark_count"],
+            "accesses_priced": report["counts"]["accesses_priced"],
+            "non_destructive_read_erases_nothing":
+                report["non_destructive_read_erases_nothing"],
+            "destructive_read_erases": report["destructive_read_erases"],
+            "overwrite_erases": report["overwrite_erases"],
+            "xor_write_erases": report["xor_write_erases"],
+            "delete_erases": report["delete_erases"],
+        }
+        return ToolResult(True, text, figures)
+    if word == "noise":
+        report = lt.noise_report()
+        nn = report["noise_native"]
+        marks = "; ".join(f"{m['mark']} {m['figure']}" for m in report["marks"])
+        text = (f"landauer noise: {report['marks_holding']} of "
+                f"{report['mark_count']} noise-native marks hold; initialising a "
+                f"24-bit carrier erases {nn['initialisation']['bits_erased']} bits "
+                f"exactly and a dirty ancilla erases "
+                f"{nn['dirty_ancilla']['bits_erased']}; computing from noise is "
+                f"{'cheaper' if nn['noise_native_is_cheaper'] else 'NOT cheaper'} "
+                f"at these constants: it saves "
+                f"{nn['bits_of_erasure_the_noise_native_route_saves']} bits of "
+                f"erasure and spends {nn['extra_operations_it_spends']} extra "
+                f"operations, and falls short of break even by a factor of "
+                f"{lt.decimal_string(_F(nn['the_saving_falls_short_by_a_factor_of']), 2)}; "
+                f"{marks}. {report['verdict']}")
+        figures = {
+            "noise_marks_holding": report["marks_holding"],
+            "noise_mark_count": report["mark_count"],
+            "noise_native_is_cheaper": nn["noise_native_is_cheaper"],
+            "extra_operations_it_spends": nn["extra_operations_it_spends"],
+            "bits_of_erasure_saved":
+                str(nn["bits_of_erasure_the_noise_native_route_saves"]),
+            "saving_falls_short_by_a_factor_of":
+                lt.decimal_string(_F(nn["the_saving_falls_short_by_a_factor_of"]), 2),
+            "initialisation_bits_erased": nn["initialisation"]["bits_erased"],
+            "dirty_ancilla_bits_erased": nn["dirty_ancilla"]["bits_erased"],
+            "samples_for_confidence":
+                nn["noise_native_route"]["samples_for_confidence"],
+        }
+        return ToolResult(True, text, figures)
     if word == "optimal":
         report = lt.optimality_report()
         lines = "; ".join(f"{p['id']} {p['procedure'].rstrip('.')} "
@@ -7564,10 +7626,11 @@ TOOLS: Tuple[Tool, ...] = (
          "operations reduce computational temperature: the bits erased, the "
          "Landauer heat and the CMOS switching heat of every gate, the "
          "break-even regime solved exactly, the Gray/binary correction and "
-         "the Golay normalisation tax, and with 'optimal' the thirteen optimal "
-         "operational procedures derived from them", "derive, refuse", (),
+         "the Golay normalisation tax, with 'optimal' the thirteen optimal "
+         "operational procedures, with 'access' the read/write/delete model "
+         "and with 'noise' the noise-native report", "derive, refuse", (),
          "studies/LANDAUER_THERMAL_STUDY.md", _landauer,
-         takes="no argument, or 'optimal'"),
+         takes="no argument, or 'optimal', 'access' or 'noise'"),
     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
     # instrument -- three declared questions about a 24-bit ordering, with the
     # three check values read exactly.
@@ -8179,6 +8242,27 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"supply", "tool rgb working inputs"),
     (r"what does rgb working say about (?:the )?(?:supplied )?inputs",
      "tool rgb working inputs"),
+    # 30 December 2026 (Phase 516): the absorbed Landauer thermal study -- its
+    # optimal procedure, access model and noise-native report.
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?landauer optimal"
+     r"(?: procedures?| operational procedures?| route)?", "tool landauer optimal"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?(?:optimal|best) "
+     r"(?:operational )?procedures? (?:for landauer|for reversible (?:bit )?"
+     r"operations?)", "tool landauer optimal"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?landauer "
+     r"(?:access model|access|read write delete|read/write/delete)"
+     r"(?: marks?| costs?| report)?", "tool landauer access"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?landauer "
+     r"(?:noise|from noise|noise native)(?: marks?| report| study)?",
+     "tool landauer noise"),
+    (r"(?:is|are) computing from noise (?:cheaper|dearer|more expensive)",
+     "tool landauer noise"),
+    (r"does computing from noise (?:pay|cost less|win)", "tool landauer noise"),
+    (r"does reversibility cool a computer", "tool landauer"),
+    (r"do reversible (?:bit )?operations (?:cool|reduce) (?:a computer|"
+     r"computational temperature)", "tool landauer"),
+    (r"(?:what is |what's |show |read |give me )?(?:the )?landauer"
+     r"(?: thermal)?(?: study| report| instrument| heat)?", "tool landauer"),
 )
 
 

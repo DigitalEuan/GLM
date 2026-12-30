@@ -10,6 +10,10 @@ seed, nothing sampled (D7).  The tests are written so that they fail if the
 measurement is faked -- the erasure of each operation is recomputed here from
 the map itself, and the Gray successor is checked to move exactly one bit at
 every state, which is the check that caught the one wrong draft of this module.
+
+*Last altered 30 December 2026 (Phase 516): the tool-surface tests also cover
+`tool landauer access` and `tool landauer noise` and the English phrase
+openings that route to the tool.*
 """
 
 from __future__ import annotations
@@ -735,3 +739,48 @@ class TestToolSurface(unittest.TestCase):
         self.assertEqual(result.figures["procedure_count"], 13)
         self.assertTrue(result.figures["all_procedures_licensed"])
         self.assertTrue(result.figures["refusal_dominates_on_both_axes"])
+
+    def test_the_tool_answers_the_access_model(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool landauer access")
+        self.assertTrue(result.ok, result.text)
+        self.assertIn("A1", result.text)
+        self.assertIn("A4", result.text)
+        self.assertEqual(result.figures["access_marks_holding"], 4)
+        self.assertEqual(result.figures["access_mark_count"], 4)
+        self.assertEqual(result.figures["accesses_priced"], 10)
+        self.assertTrue(result.figures["non_destructive_read_erases_nothing"])
+        self.assertEqual(result.figures["overwrite_erases"], 3)
+        self.assertEqual(result.figures["xor_write_erases"], 0)
+        self.assertEqual(result.figures["delete_erases"], 3)
+
+    def test_the_tool_answers_the_noise_native_report(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool landauer noise")
+        self.assertTrue(result.ok, result.text)
+        self.assertIn("N1", result.text)
+        self.assertIn("N4", result.text)
+        self.assertEqual(result.figures["noise_marks_holding"], 4)
+        self.assertEqual(result.figures["noise_mark_count"], 4)
+        self.assertFalse(result.figures["noise_native_is_cheaper"])
+        self.assertEqual(result.figures["extra_operations_it_spends"], 768)
+        self.assertEqual(result.figures["initialisation_bits_erased"], 24)
+        self.assertEqual(result.figures["dirty_ancilla_bits_erased"], 0)
+        self.assertEqual(result.figures["samples_for_confidence"], 33)
+
+    def test_english_openings_reach_the_tool(self):
+        from glm_universal.runtime import toolbox as tb
+        self.assertEqual(tb.phrase_tool("does reversibility cool a computer"),
+                         "tool landauer")
+        self.assertEqual(tb.phrase_tool("show the landauer study"),
+                         "tool landauer")
+        self.assertEqual(tb.phrase_tool("what are the landauer optimal procedures"),
+                         "tool landauer optimal")
+        self.assertEqual(tb.phrase_tool("what is the optimal procedure for landauer"),
+                         "tool landauer optimal")
+        self.assertEqual(tb.phrase_tool("show the landauer access model"),
+                         "tool landauer access")
+        self.assertEqual(tb.phrase_tool("is computing from noise cheaper"),
+                         "tool landauer noise")
+        self.assertEqual(tb.phrase_tool("the landauer noise report"),
+                         "tool landauer noise")

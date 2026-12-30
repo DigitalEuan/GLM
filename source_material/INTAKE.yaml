@@ -10604,10 +10604,11 @@ items:
       reversible gates erase 0 bits and force 0 J of Landauer heat, a switching event costs 85,336.75
       times the Landauer price of erasing a bit, and thirteen optimal read/write/delete procedures
       follow from that one exchange rate'
-    reaches: tool landauer [optimal] in runtime/toolbox.py, from reasoning/landauer_thermal.py, and
-      the study LANDAUER_THERMAL_STUDY with its manifest
-    shows: 14 of 14 declared marks hold (L1-L6, A1-A4, N1-N4); 13 of 13 procedures licensed; all 23
-      supplied data reports recompute byte-identical on this tree; 85 tests pass
+    reaches: tool landauer [optimal|access|noise] in runtime/toolbox.py, from reasoning/landauer_thermal.py,
+      and the study LANDAUER_THERMAL_STUDY with its manifest
+    shows: 14 of 14 declared marks hold (L1-L6, A1-A4, N1-N4); all 14 are reachable through tool landauer;
+      13 of 13 procedures licensed; all 23 supplied data reports recompute byte-identical on this
+      tree; 88 tests pass
   disposition:
     decision: helps
     basis: 'read to a decision on 30 December 2026: the supplied instrument installs on this tree
@@ -10682,6 +10683,6 @@ items:
   last_action: '30 December 2026: GLM gain: an exact measured account of Landauer heat and switching
     energy on the GLM own substrate: reversible gates erase 0 bits and force 0 J of Landauer heat,
     a switching event costs 85,336.75 times the Landauer price of erasing a bit, and thirteen optimal
-    read/write/delete procedures follow from that one exchange rate -- reached by tool landauer [optimal]
+    read/write/delete procedures follow from that one exchange rate -- reached by tool landauer [optimal|access|noise]
     in runtime/toolbox.py, from reasoning/landauer_thermal.py, and the study LANDAUER_THERMAL_STUDY
     with its manifest'

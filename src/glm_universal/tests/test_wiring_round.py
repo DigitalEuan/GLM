@@ -7,6 +7,7 @@ census.  Supplied bytes are read only; mutations are made on temporary copies.
 *Created 23 December 2026 (Phase 479).*
 *Last altered 30 December 2026 (Phase 514): the intake pins follow the ledger after the supplied `landauer_thermal_study` package is adopted at received (67 records, 18 ToDo, never-run 3); the phrase-opening pin follows the live toolbox (245); the reasoning census pins follow the live census (398 modules, 311 reached, 87 declared measurement-only after the eleven new modules are declared).*
 *Last altered 30 December 2026 (Phase 515): the supplied Landauer thermal study is absorbed (`tool landauer [optimal]`, 105 tools, 92 study refs, 364 manifests, 399 reasoning modules with 312 reached, 87 declared, 0 undeclared); the ledger pins follow the live ledger (67 records, 36 absorbed, 28 GLM-use pass, 17 ToDo, never-run 2).*
+*Last altered 30 December 2026 (Phase 516): `tool landauer` also takes `access` and `noise`, and nine English phrase openings reach the tool; the phrase-opening pin follows the live toolbox (254 openings, 86 tools with an opening).*
 *Last altered 29 December 2026 (T12 batch 12): the reasoning census rises from 385 to 386 modules and from 309 to 310 reached after `reasoning/typed_turns.py` is added (T9 Stage 1); the pins follow the live census.*
 *Last altered 28 December 2026 (T12 bookkeeping): the study-manifest census rises from 362 to 363 after the new study manifest is added; the pins follow the live census.*
 *Last altered 23 December 2026 (Phase 487): the study-manifest census rises from 361 to 362 after COLOUR_CONVERSATION_FULL_STUDY.yaml is added (335 with resolvable names, 27 with none); no tool, opening or intake count changes.*
@@ -323,8 +324,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["study_refs"] == 92
     assert tools_report["study_refs_exist"] == 92
     assert tools_report["study_refs_missing"] == []
-    assert tools_report["phrase_openings"] == 245
-    assert tools_report["tools_with_opening"] == 85
+    assert tools_report["phrase_openings"] == 254
+    assert tools_report["tools_with_opening"] == 86
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
     assert studies["manifests"] == 364
