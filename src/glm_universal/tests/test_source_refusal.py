@@ -17,6 +17,12 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.48 part B:
   plan ``source-refusal`` and empty faculty, and the grammar-alone probe
   stays at 2 of 34 correct, 1 wrong and 31 refused canonical (2 correct,
   0 wrong and 32 refused paraphrased; 31 stable).
+
+*Last altered 30 December 2026 (T12: the `prog-python` probe now reaches the
+program register through `tool source`, so its two wordings are counted under
+`grammar` by `derive_dashboard.reader_of` -- a routed answer with no typed
+plan -- which gives typed planner 22 and 23, grammar 1 on both sides,
+`by_faculty` table 8 and `plans_named` 23 and 24).*
 """
 
 from __future__ import annotations
@@ -122,17 +128,19 @@ def test_the_reach_figures_hold_with_the_named_refusal(session):
         "paraphrased": {"surface": "planner", "reader": "typed planner",
                         "plan": "source-refusal", "faculty": ""}}
     assert got["by_reader"]["canonical"] == {
-        "typed planner": {"correct": 23, "wrong": 0, "refused": 1},
+        "typed planner": {"correct": 22, "wrong": 0, "refused": 1},
         "nl composition": {"correct": 3, "wrong": 0, "refused": 0},
+        "grammar": {"correct": 1, "wrong": 0, "refused": 0},
         "frames": {"correct": 7, "wrong": 0, "refused": 0}}
     assert got["by_reader"]["paraphrased"] == {
-        "typed planner": {"correct": 24, "wrong": 0, "refused": 1},
+        "typed planner": {"correct": 23, "wrong": 0, "refused": 1},
         "nl composition": {"correct": 2, "wrong": 0, "refused": 0},
+        "grammar": {"correct": 1, "wrong": 0, "refused": 0},
         "frames": {"correct": 7, "wrong": 0, "refused": 0}}
     assert got["by_frame"]["canonical"].get("source-refusal") == 1
     assert got["by_frame"]["paraphrased"].get("source-refusal") == 1
-    assert got["by_faculty"]["canonical"] == {"derive": 14, "table": 9}
-    assert got["plans_named"] == {"canonical": 24, "paraphrased": 25}
+    assert got["by_faculty"]["canonical"] == {"derive": 14, "table": 8}
+    assert got["plans_named"] == {"canonical": 23, "paraphrased": 24}
 
 
 def test_the_grammar_alone_probe_is_unchanged(session):
