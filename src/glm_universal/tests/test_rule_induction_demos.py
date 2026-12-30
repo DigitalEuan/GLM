@@ -46,6 +46,12 @@ operands and a stated answer is checked against the unique rule (`holds`,
 `stated`, exact `answer`/`value`); `check_answer` is the public entry point
 for one proposed worked demonstration; `tool rule demos` reports `holds` and
 `stated`.*
+
+*Last altered 30 December 2026 (Phase 525): several proposed worked answers
+separated by `;` are checked against the same unique rule (`checks`, `checked`,
+`held`, `failed`, top-level `holds`); a malformed, incomplete or dividing
+proposal refuses; `tool rule demos` splits a request containing semicolons
+from the demonstrations and reports the check list.*
 """
 
 from fractions import Fraction
@@ -594,6 +600,81 @@ class TestCheckAnswer:
             assert got["rule"] == "multiply", new_pair
 
 
+class TestCheckSeveralAnswers:
+    def test_several_proposals_against_one_rule(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20"],
+            "3, 5 -> 15 ; 3, 6 -> 17 ; 4, 5 -> 20")
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["holds"] is False
+        assert got["checked"] == 3 and got["held"] == 2 and got["failed"] == 1
+        assert got["checks"] == [
+            {"proposed": "3, 5 -> 15", "holds": True, "stated": "15",
+             "answer": "15", "value": "15", "described": "3 * 5",
+             "relation": "3 * 5 = 15"},
+            {"proposed": "3, 6 -> 17", "holds": False, "stated": "17",
+             "answer": "18", "value": "18", "described": "3 * 6",
+             "relation": "3 * 6 = 18"},
+            {"proposed": "4, 5 -> 20", "holds": True, "stated": "20",
+             "answer": "20", "value": "20", "described": "4 * 5",
+             "relation": "4 * 5 = 20"}]
+        assert "under multiply, 2 of 3 proposed answers hold" in got["text"]
+        assert "3, 5 -> 15 holds (3 * 5 = 15)" in got["text"]
+        assert ("3, 6 -> 17 does not hold (3 * 6 = 18, the rule gives 18; "
+                "stated 17)") in got["text"]
+
+    def test_all_proposals_hold(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20"], "3, 5 -> 15 ; 4, 5 -> 20")
+        assert got["ok"] and got["holds"] is True
+        assert got["checked"] == 2 and got["held"] == 2 and got["failed"] == 0
+        assert "under multiply, 2 of 2 proposed answers hold" in got["text"]
+
+    def test_several_checks_report_filled_demonstrations_once(self):
+        got = rid.work_out(
+            ["2, 3 -> ?", "4, 5 -> 20"], "3, 5 -> 15 ; 3, 6 -> 18")
+        assert got["ok"] and got["holds"] is True
+        assert got["checked"] == 2
+        assert got["filled"][0]["line"] == "2, 3 -> 6"
+        assert got["text"].count("filled 2, 3 -> ? as 2, 3 -> 6") == 1
+
+    def test_several_checks_refuse_a_dividing_proposal(self):
+        got = rid.work_out(
+            ["2, 4 -> 1/2", "6, 12 -> 1/2"], "3, 9 -> 1/3 ; 5, 0 -> 0")
+        assert not got["ok"] and got["precondition"] == "data"
+        assert got["rule"] == "divide"
+        assert got["witness"] == "5, 0 -> 0"
+        assert "divides by zero" in got["text"]
+        assert "checks" not in got
+
+    def test_several_checks_refuse_a_malformed_or_incomplete_proposal(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        for new_pair in ("3, 5 -> 15 ; ?, 5 -> 20",
+                         "3, 5 -> 15 ; 3, 6 -> abc"):
+            got = rid.work_out(demos, new_pair)
+            assert not got["ok"], new_pair
+            assert got["precondition"] == "data", new_pair
+            assert got["rule"] == "multiply", new_pair
+            assert "proposed worked answer" in got["text"], new_pair
+
+    def test_several_checks_on_an_ambiguous_rule_refuse_ambiguity(self):
+        got = rid.work_out(["2, 2 -> 4"], "3, 3 -> 9 ; 4, 4 -> 16")
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["tied"] == ["add", "multiply"]
+        assert "checks" not in got
+
+    def test_several_checks_with_exact_fractions(self):
+        got = rid.work_out(
+            ["2, 4 -> 1/2", "6, 12 -> 1/2"], "3, 9 -> 1/3 ; 6, 12 -> 3/4")
+        assert got["ok"] and got["rule"] == "divide"
+        assert got["checked"] == 2 and got["held"] == 1 and got["failed"] == 1
+        assert got["checks"][0]["holds"] is True
+        assert got["checks"][1] == {
+            "proposed": "6, 12 -> 3/4", "holds": False, "stated": "3/4",
+            "answer": "1/2", "value": "1/2", "described": "6 / 12",
+            "relation": "6 / 12 = 1/2"}
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -801,6 +882,47 @@ class TestToolSurface:
     def test_english_opening_reaches_a_check_question(self):
         from glm_universal.runtime import toolbox as tb
         arg = "2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5 -> 15"
+        assert tb.phrase_tool(
+            f"read the rule from the worked demonstrations {arg}"
+        ) == f"tool rule demos {arg}"
+
+    def test_the_tool_checks_several_proposed_answers_in_one_call(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> ? ; 4, 5 -> 20 ? "
+            "3, 5 -> 15 ; 3, 6 -> 17 ; 2, 3 -> 6")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "multiply"
+        assert result.figures["holds"] is False
+        assert result.figures["checked"] == 3
+        assert result.figures["held"] == 2
+        assert result.figures["failed"] == 1
+        assert result.figures["checks"] == [
+            {"proposed": "3, 5 -> 15", "holds": True, "stated": "15",
+             "answer": "15", "relation": "3 * 5 = 15"},
+            {"proposed": "3, 6 -> 17", "holds": False, "stated": "17",
+             "answer": "18", "relation": "3 * 6 = 18"},
+            {"proposed": "2, 3 -> 6", "holds": True, "stated": "6",
+             "answer": "6", "relation": "2 * 3 = 6"}]
+        assert result.figures["filled"] == ["2, 3 -> 6"]
+        assert ("under multiply, 2 of 3 proposed answers hold") in result.text
+        assert "does not hold" in result.text
+        assert "filled 2, 3 -> ? as 2, 3 -> 6" in result.text
+
+    def test_the_tool_reports_all_good_proposals_as_holding(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5 -> 15 ; 4, 5 -> 20")
+        assert result.ok, result.text
+        assert result.figures["holds"] is True
+        assert result.figures["checked"] == 2
+        assert result.figures["held"] == 2
+        assert result.figures["failed"] == 0
+        assert "under multiply, 2 of 2 proposed answers hold" in result.text
+
+    def test_english_opening_reaches_several_check_questions(self):
+        from glm_universal.runtime import toolbox as tb
+        arg = "2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5 -> 15 ; 4, 5 -> 20"
         assert tb.phrase_tool(
             f"read the rule from the worked demonstrations {arg}"
         ) == f"tool rule demos {arg}"

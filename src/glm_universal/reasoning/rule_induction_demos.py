@@ -2,6 +2,12 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 525): a new request may list several
+proposed worked answers separated by `;` (`3, 5 -> 15 ; 3, 6 -> 17`); each is
+checked against the same unique rule and returned in `checks`, with `checked`,
+`held`, `failed` and top-level `holds` true only when every proposal holds; a
+malformed, incomplete or dividing proposal refuses.*
+
 *Last altered 30 December 2026 (Phase 524): a new pair with two rational
 operands and a stated answer (`3, 5 -> 15`) is checked against the unique
 rule: `holds` is true when the stated answer matches and false when it
@@ -52,8 +58,9 @@ answer (``2, 3 -> 6``).  The module tries each declared operation on the
 demonstration inputs and keeps the operations that reproduce every worked
 answer.  When exactly one operation fits, it applies that operation to a new
 pair of inputs and returns the exact answer, solves one missing input operand
-for a stated answer, or checks a proposed worked answer (`3, 5 -> 15`) and
-reports whether it holds with the exact rule answer.  `check_answer` is the
+for a stated answer, or checks a proposed worked answer (`3, 5 -> 15`) and reports whether it holds
+with the exact rule answer; several proposed answers may be listed with `;`
+and are checked against the same rule in `checks`.  `check_answer` is the
 public entry point for one proposed worked demonstration.
 
 It refuses rather than guesses:
@@ -431,6 +438,40 @@ def _filled_extra(filled: Sequence[Dict[str, str]]) -> str:
         f"{f['answer']})" for f in filled)
 
 
+def _checked(name: str, line: str
+             ) -> Tuple[Optional[Dict[str, object]],
+                        Optional[Dict[str, object]]]:
+    """Check one proposed worked answer under one rule, or refuse it."""
+    error, mode, first, second, target = _read_new_pair(line)
+    if error:
+        return None, _refusal(
+            "data", f"refused: the proposed worked answer {line!r} is "
+            f"invalid: {error}", line, name)
+    if (mode != "check" or first is None or second is None
+            or target is None):
+        return None, _refusal(
+            "data", "refused: a proposed worked answer "
+            f"{line!r} must give two rational operands and a stated rational "
+            "answer", line, name)
+    got = apply_rule(name, first, second)
+    if got is None:
+        return None, _refusal(
+            "data", "refused: the chosen operation divides by zero on the "
+            f"proposed answer {line!r}, so no answer is defined", line, name)
+    rendered = render(got)
+    stated = render(target)
+    described = _DESCRIBED[name].format(a=render(first), b=render(second))
+    return {
+        "proposed": line,
+        "holds": got == target,
+        "stated": stated,
+        "answer": rendered,
+        "value": rendered,
+        "described": described,
+        "relation": f"{described} = {rendered}",
+    }, None
+
+
 def work_out(demonstrations: Sequence[str],
              new_input: str) -> Dict[str, object]:
     """Read the rule from the demonstrations and apply it to one new pair.
@@ -447,8 +488,10 @@ def work_out(demonstrations: Sequence[str],
     ``3, ? -> 15``), which solves for the missing input operand; or two
     rational operands and a stated answer (``3, 5 -> 15``), which checks
     whether that answer holds under the unique rule and reports ``holds``,
-    ``stated`` and the exact rule answer.  A pair with no unique rational
-    operand or a check that divides by zero is a ``data`` refusal.
+    ``stated`` and the exact rule answer.  Several proposed answers separated
+    by ``;`` (``3, 5 -> 15 ; 3, 6 -> 17``) are checked against the same rule
+    and returned in ``checks``.  A pair with no unique rational operand or a
+    check that divides by zero is a ``data`` refusal.
     """
     complete: List[str] = []
     pending: List[Tuple[str, Optional[Fraction], Optional[Fraction],
@@ -523,6 +566,41 @@ def work_out(demonstrations: Sequence[str],
         return refusal
     extra = _filled_extra(filled)
     if "->" in new_input:
+        if ";" in new_input:
+            pieces = [part.strip() for part in new_input.split(";")
+                      if part.strip()]
+            if not pieces:
+                return _refusal("data", f"refused: the new input "
+                                f"{new_input!r} has no proposed worked answer",
+                                new_input, name)
+            checks: List[Dict[str, object]] = []
+            for piece in pieces:
+                checked, refusal = _checked(name, piece)
+                if refusal is not None:
+                    return refusal
+                assert checked is not None
+                checks.append(checked)
+            held = sum(1 for item in checks if item["holds"])
+            failed = len(checks) - held
+            details = []
+            for item in checks:
+                relation = str(item["relation"])
+                if item["holds"]:
+                    details.append(f"{item['proposed']} holds ({relation})")
+                else:
+                    details.append(
+                        f"{item['proposed']} does not hold ({relation}, the "
+                        f"rule gives {item['answer']}; stated "
+                        f"{item['stated']})")
+            words = (f"under {name}, {held} of {len(checks)} proposed answers "
+                     f"hold: " + "; ".join(details))
+            return {"ok": True, "answer": "", "value": "", "rule": name,
+                    "says": _SAYS[name], "tied": [name], "precondition": "",
+                    "witness": "", "ask_for": {}, "described": "",
+                    "relation": "", "holds": held == len(checks),
+                    "stated": "", "checks": checks, "checked": len(checks),
+                    "held": held, "failed": failed, "filled": filled,
+                    "text": f"{words}{extra}"}
         error, mode, first, second, target = _read_new_pair(new_input)
         if error:
             return _refusal("data", f"refused: {error}", new_input, name)
@@ -549,17 +627,15 @@ def work_out(demonstrations: Sequence[str],
                     "relation": relation, "filled": filled,
                     "text": f"the missing {label} operand {missing} is "
                             f"{rendered}: {relation}{extra}"}
-        assert first is not None and second is not None
-        got = apply_rule(name, first, second)
-        if got is None:
-            return _refusal("data", "refused: the chosen operation divides by "
-                            "zero on the new pair, so no answer is defined",
-                            new_input, name)
-        rendered = render(got)
-        stated = render(target)
-        described = _DESCRIBED[name].format(a=render(first), b=render(second))
-        relation = f"{described} = {rendered}"
-        holds = got == target
+        checked, refusal = _checked(name, new_input)
+        if refusal is not None:
+            return refusal
+        assert checked is not None
+        holds = bool(checked["holds"])
+        rendered = str(checked["answer"])
+        stated = str(checked["stated"])
+        described = str(checked["described"])
+        relation = str(checked["relation"])
         if holds:
             words = (f"{relation} holds under {name}: the stated worked "
                      f"answer {stated} is correct")

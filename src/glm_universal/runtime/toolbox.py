@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 525: `tool rule demos` checks several
+proposed worked answers separated by `;` against the same unique rule in one
+call and reports `checks`, `checked`, `held` and `failed`, splitting the
+request from demonstrations even when the request contains semicolons).
+
 Last altered 30 December 2026 (Phase 524: `tool rule demos` also checks a new
 pair with two rational operands and a stated answer (`3, 5 -> 15`) against the
 unique rule and reports `holds`, `stated` and the exact rule answer, through
@@ -6765,38 +6770,50 @@ def _landauer(arg: str) -> ToolResult:
 
 
 def _split_rule_demos(text: str) -> Optional[Tuple[str, str]]:
-    """Split demonstrations from the new pair at the separator ``?``.
+    """Split demonstrations from the new request at the separator ``?``.
 
-    The last demonstration's worked answer may be a hole and the new pair may
-    name a missing operand, so the separator cannot be found as the first or
-    the last ``?``.  Parse the last demonstration's answer token and find the
-    next ``?`` after it.  Returns ``(demonstrations, new_input)`` or ``None``.
+    Walks demonstration slots from the left, so a hole marker in a
+    demonstration slot or in the new request cannot be mistaken for the
+    separator, and semicolons inside the new request (several proposed
+    answers) stay there.  Returns ``(demonstrations, new_input)`` or ``None``.
     """
-    if ";" in text:
-        head, _sep, tail = text.rpartition(";")
-    else:
-        head, tail = "", text
-    segment = tail.strip()
-    arrow = segment.find("->")
-    if arrow == -1:
-        return None
-    i = arrow + 2
-    while i < len(segment) and segment[i].isspace():
-        i += 1
-    if i < len(segment) and segment[i] == "?":
-        i += 1
-    else:
-        while (i < len(segment) and not segment[i].isspace()
-               and segment[i] != "?"):
-            i += 1
-    while i < len(segment) and segment[i].isspace():
-        i += 1
-    if i >= len(segment) or segment[i] != "?":
-        return None
-    demonstration = segment[:i].rstrip()
-    new_input = segment[i + 1:].strip()
-    left = (head.strip() + " ; " if head.strip() else "") + demonstration
-    return left, new_input
+    demonstrations: List[str] = []
+    pos = 0
+    n = len(text)
+    while True:
+        while pos < n and text[pos].isspace():
+            pos += 1
+        if pos >= n:
+            return None
+        start = pos
+        arrow = text.find("->", pos)
+        semi = text.find(";", pos)
+        if arrow == -1 or (semi != -1 and semi < arrow):
+            return None
+        pos = arrow + 2
+        while pos < n and text[pos].isspace():
+            pos += 1
+        if pos >= n:
+            return None
+        if text[pos] == "?":
+            pos += 1
+        else:
+            while (pos < n and not text[pos].isspace()
+                   and text[pos] not in ";?"):
+                pos += 1
+        answer_end = pos
+        while pos < n and text[pos].isspace():
+            pos += 1
+        if pos >= n:
+            return None
+        if text[pos] == ";":
+            demonstrations.append(text[start:answer_end].strip())
+            pos += 1
+            continue
+        if text[pos] != "?":
+            return None
+        demonstrations.append(text[start:answer_end].strip())
+        return " ; ".join(demonstrations), text[pos + 1:].strip()
 
 
 def _rule_demos(arg: str) -> ToolResult:
@@ -6823,7 +6840,9 @@ def _rule_demos(arg: str) -> ToolResult:
     demonstrations are filled under that remaining rule and reported in
     `filled` and `filled_missing`.  A new pair with two rational operands and a
     stated answer (`3, 5 -> 15`) is checked against the rule and reported with
-    `holds`, `stated` and the exact rule answer.  About 1 ms.
+    `holds`, `stated` and the exact rule answer; several proposed answers
+    separated by `;` are checked in one call and reported in `checks`, with
+    `checked`, `held` and `failed`.  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
@@ -6880,13 +6899,23 @@ def _rule_demos(arg: str) -> ToolResult:
             for item in (got.get("filled") or []) if "missing" in item],
         "holds": bool(got["holds"]) if "holds" in got else None,
         "stated": str(got.get("stated", "")),
+        "checks": [
+            {"proposed": str(item["proposed"]),
+             "holds": bool(item["holds"]),
+             "stated": str(item["stated"]),
+             "answer": str(item["answer"]),
+             "relation": str(item["relation"])}
+            for item in (got.get("checks") or [])],
+        "checked": int(got.get("checked", 0)),
+        "held": int(got.get("held", 0)),
+        "failed": int(got.get("failed", 0)),
         "missing": str(got.get("missing", "")),
         "relation": str(got.get("relation", "")),
         "demonstrations": len(demonstrations),
     }
     if not got["ok"]:
         return ToolResult(False, "rule demos: " + str(got["text"]), figures)
-    if "holds" in got:
+    if "checks" in got or "holds" in got:
         return ToolResult(True, "rule demos: " + str(got["text"]), figures)
     described = str(got.get("described", ""))
     filled = got.get("filled") or []
@@ -7827,17 +7856,19 @@ TOOLS: Tuple[Tool, ...] = (
          "binary rule from several worked demonstrations of an operation on "
          "rational numbers (`a, b -> answer`), apply the unique fitting "
          "operation to a new pair, solve a missing input operand that gives a "
-         "stated answer, check a proposed worked answer and report whether it "
-         "holds with the exact rule answer, fill a missing worked answer or "
-         "input operand in a demonstration, name the one conflicting "
+         "stated answer, check one or several proposed worked answers against "
+         "the same rule and report whether each holds with the exact rule "
+         "answer, fill a missing worked answer or input operand in a "
+         "demonstration, name the one conflicting "
          "demonstration when a `law` refusal has a single removal that leaves "
          "a unique rule and fill the pending holed demonstrations under that "
          "remaining rule, and refuse "
          "`data`, `law` or `ambiguity` (naming every tied rule) rather than "
          "guess; no float",
          "derive, refusal", (), "studies/RULE_INDUCTION_DEMOS_STUDY.md",
-         _rule_demos, takes="a, b -> answer ; ... ? a, b (or ? ?, b -> answer "
-         "to solve a missing operand), or nothing for the declared operations"),
+         _rule_demos, takes="a, b -> answer ; ... ? a, b, or a, b -> answer ; "
+         "c, d -> answer to check several proposals, or ? ?, b -> answer to "
+         "solve a missing operand, or nothing for the declared operations"),
     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
     # instrument -- three declared questions about a 24-bit ordering, with the
     # three check values read exactly.
