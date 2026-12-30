@@ -1,0 +1,55 @@
+{
+ "R": {
+  "decimal": 85336.74743249879,
+  "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+ },
+ "complete_decoder": {
+  "bits_erased": 0,
+  "erasure_in_operation_equivalents": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "erasure_share_of_total": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "operations": 1,
+  "total_operation_equivalents": {
+   "decimal": 1.0,
+   "fraction": "1"
+  }
+ },
+ "complete_decoder_erases_bits": 0,
+ "complete_decoder_popcount_calls": 1,
+ "complete_decoder_status": "corrected",
+ "legacy_snap": {
+  "bits_erased": 12,
+  "erasure_in_operation_equivalents": {
+   "decimal": 0.00014061937396303952,
+   "fraction": "4174207046035531476720780087275990324047056484669973/29684437701540914006482153970739725510010470400000000000"
+  },
+  "erasure_share_of_total": {
+   "decimal": 3.433090066783442e-08,
+   "fraction": "4174207046035531476720780087275990324047056484669973/121587460999718629806082379384930002964993210805456484669973"
+  },
+  "operations": 4096,
+  "total_operation_equivalents": {
+   "decimal": 4096.000140619374,
+   "fraction": "121587460999718629806082379384930002964993210805456484669973/29684437701540914006482153970739725510010470400000000000"
+  }
+ },
+ "legacy_snap_erases_bits": 12,
+ "legacy_snap_popcount_calls": 4096,
+ "operation_ratio_snap_over_complete": {
+  "decimal": 4096.0,
+  "fraction": "4096"
+ },
+ "refusal_dominates_on_both_axes": true,
+ "refusal_erases_less": true,
+ "refusal_is_cheaper_in_operations": true,
+ "snap_extra_cost_operation_equivalents": {
+  "decimal": 4095.000140619374,
+  "fraction": "121557776562017088892075897230959263239483200335056484669973/29684437701540914006482153970739725510010470400000000000"
+ },
+ "word": 11767118
+}

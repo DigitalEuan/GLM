@@ -1,0 +1,44 @@
+[
+ {
+  "claim": "every reversible operation on the substrate erases exactly nothing, measured over its whole domain",
+  "figure": "6 of 11 operations are bijections, each erasing 0 bits and costing 0 J on the Landauer floor: identity, not first bit, toffoli, fredkin, gate round (toffoli then fredkin), AND with 011 into an ancilla",
+  "holds": true,
+  "mark": "L1",
+  "predicted": "met"
+ },
+ {
+  "claim": "every irreversible operation erases a positive number of bits and therefore a positive Landauer heat",
+  "figure": "5 irreversible operations, erasing clear to 000 3 bit(s), set to 111 3 bit(s), AND with 011 in place 1 bit(s), OR with 011 in place 2 bit(s), erase the first bit in place 1 bit(s)",
+  "holds": true,
+  "mark": "L2",
+  "predicted": "met"
+ },
+ {
+  "claim": "for the same computational work, the reversible route's Landauer-bounded temperature rise is strictly lower -- in fact exactly zero against a positive figure",
+  "figure": "irreversible route erases 8 bits and forces 2.2968e-20 J at least; reversible route erases 0 and forces 0 J",
+  "holds": true,
+  "mark": "L3",
+  "predicted": "met"
+ },
+ {
+  "claim": "but the reversible route does NOT lower the total heat, because at the package's own CMOS constants the extra gates cost more switching energy than the erasure they avoid",
+  "figure": "Landauer saving 2.2968e-20 J against extra switching 1.9600e-15 J -- a factor of 85336.75 the wrong way",
+  "holds": true,
+  "mark": "L4",
+  "predicted": "met -- the expected answer fails on total heat"
+ },
+ {
+  "claim": "a bit flip is not an erasure: binary and Gray counting differ in switching activity and not at all in Landauer heat, both being bijections over a full cycle",
+  "figure": "binary flips 510 bits and Gray 256, yet both successor maps are bijections of 256 states and both erase 0 bits; Gray saves 6.2230e-14 J of switching and 0 J of Landauer heat",
+  "holds": true,
+  "mark": "L5",
+  "predicted": "met -- the common reading of Gray code is wrong"
+ },
+ {
+  "claim": "a carrier held inside the Golay code pays a fixed erasure that no reversible gate sequence avoids, because the gates do not conserve the syndrome",
+  "figure": "syndrome map erases 12 bits exactly (rank 12 over F2, 4096 syndromes); the complete decoder refuses on 1771 of 4096 syndromes and so erases nothing, while the gate round moves the carrier to syndrome weights [4, 7]",
+  "holds": true,
+  "mark": "L6",
+  "predicted": "met -- reversibility alone does not zero the bill"
+ }
+]

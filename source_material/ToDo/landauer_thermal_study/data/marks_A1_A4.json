@@ -1,0 +1,30 @@
+[
+ {
+  "claim": "a non-destructive read into a clean register erases nothing, because with the register included the map is a bijection of the enlarged state space",
+  "figure": "domain 64, image 64, erased 0 bits, yet 3 operations",
+  "holds": true,
+  "mark": "A1",
+  "predicted": "met"
+ },
+ {
+  "claim": "an overwrite is a delete that was never budgeted for: writing a fixed value over a location is a constant map and erases the whole window, where an XOR write of the same value is a bijection and erases nothing",
+  "figure": "overwrite erases 3 bits and XOR write erases 0, at the same 2 operations",
+  "holds": true,
+  "mark": "A2",
+  "predicted": "met -- the two writes are not the same operation"
+ },
+ {
+  "claim": "in operation equivalents the delete is the cheapest of the three accesses, which inverts the impression Landauer's slogan leaves: reads and writes are where the cost is, because they are where the operations are",
+  "figure": "delete costs 1.000000 operation-equivalents against 3 for one read; erasing the whole block is 3.5155e-05 of one operation",
+  "holds": true,
+  "mark": "A3",
+  "predicted": "met"
+ },
+ {
+  "claim": "for a workload of reads, overwrites and deletes, erasure is a vanishing share of the total heat -- the bill is operations, not bits erased",
+  "figure": "8 reads, 8 overwrites and 8 deletes: 48 operations and 48 bits erased, of which erasure is 1.1718e-05 of the total heat",
+  "holds": true,
+  "mark": "A4",
+  "predicted": "met"
+ }
+]

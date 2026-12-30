@@ -1,0 +1,15 @@
+ M DIGEST.md
+ M FIGURES.md
+ M ITERATE.md
+ M MASTER_PLAN.md
+ M STATUS.md
+ M SYSTEM.md
+ M src/glm_universal/README.md
+ M src/glm_universal/reasoning/README.md
+ M src/glm_universal/runtime/toolbox.py
+ M src/glm_universal/tests/README.md
+ M studies/ITERATION_COST_STUDY.md
+?? src/glm_universal/reasoning/landauer_thermal.py
+?? src/glm_universal/tests/test_landauer_thermal.py
+?? studies/LANDAUER_THERMAL_STUDY.md
+?? studies/LANDAUER_THERMAL_STUDY.yaml

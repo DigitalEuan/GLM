@@ -657,8 +657,11 @@ WORK_STAGES: Tuple[str, ...] = (
 #: with it rather than the growth going unrecorded (`reasoning/intake_census.py`).
 #: (Added 13 December 2026, Phase 249; lowered by Phase 252; raised to 8 by
 #: Phase 255.  Last altered 28 December 2026, T12 bookkeeping: lowered to 2;
-#: only `lean_recovery` and `lean_to_add` remain never run.)
-INTAKE_NEVER_RUN: int = 2
+#: only `lean_recovery` and `lean_to_add` remain never run.  Last altered
+#: 30 December 2026, Phase 514: raised to 3 when the supplied thermal study
+#: `landauer_thermal_study` was unpacked, filed and adopted at received, so it
+#: joins the never-run backlog until a round runs the GLM on it.)
+INTAKE_NEVER_RUN: int = 3
 
 #: How many parts of the machine nothing runs -- a package module no other
 #: file names, or a tool no test names and no English opening reaches

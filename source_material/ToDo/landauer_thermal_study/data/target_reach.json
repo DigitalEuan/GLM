@@ -1,0 +1,50 @@
+{
+ "R": {
+  "decimal": 85336.74743249879,
+  "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+ },
+ "bits_an_overwrite_erases": 24,
+ "least_reversible_moves": 1,
+ "overwrite_route": {
+  "bits_erased": 24,
+  "erasure_in_operation_equivalents": {
+   "decimal": 0.00028123874792607904,
+   "fraction": "4174207046035531476720780087275990324047056484669973/14842218850770457003241076985369862755005235200000000000"
+  },
+  "erasure_share_of_total": {
+   "decimal": 0.0002811596749311341,
+   "fraction": "4174207046035531476720780087275990324047056484669973/14846393057816492534717797765457138745329282256484669973"
+  },
+  "operations": 1,
+  "total_operation_equivalents": {
+   "decimal": 1.000281238747926,
+   "fraction": "14846393057816492534717797765457138745329282256484669973/14842218850770457003241076985369862755005235200000000000"
+  }
+ },
+ "reachable": true,
+ "reversible_is_optimal": true,
+ "reversible_route": {
+  "bits_erased": 0,
+  "erasure_in_operation_equivalents": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "erasure_share_of_total": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "operations": 1,
+  "total_operation_equivalents": {
+   "decimal": 1.0,
+   "fraction": "1"
+  }
+ },
+ "reversible_wins_only_at_a_single_move": true,
+ "source": 7,
+ "target": 3,
+ "threshold_moves_below_which_reversible_wins": {
+  "decimal": 1.000281238747926,
+  "fraction": "14846393057816492534717797765457138745329282256484669973/14842218850770457003241076985369862755005235200000000000"
+ },
+ "threshold_rendered": "1.000281"
+}

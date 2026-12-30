@@ -1,0 +1,45 @@
+{
+ "binary_erases_bits": 0,
+ "binary_flips": 510,
+ "binary_is_bijection": true,
+ "binary_landauer_J_upper": {
+  "decimal": 0.0,
+  "fraction": "0"
+ },
+ "binary_successor_moves_one_bit_at_states": 128,
+ "binary_successor_states": 256,
+ "binary_switching_J": {
+  "decimal": 1.2495e-13,
+  "fraction": "2499/20000000000000000"
+ },
+ "both_landauer_costs_are_zero": true,
+ "flip_ratio": {
+  "decimal": 0.5019607843137255,
+  "fraction": "128/255"
+ },
+ "flips_are_not_erasure": true,
+ "gray_erases_bits": 0,
+ "gray_flips": 256,
+ "gray_is_bijection": true,
+ "gray_is_cheaper_in_landauer": false,
+ "gray_is_cheaper_in_switching": true,
+ "gray_landauer_J_upper": {
+  "decimal": 0.0,
+  "fraction": "0"
+ },
+ "gray_successor_moves_one_bit_at_every_state": true,
+ "gray_switching_J": {
+  "decimal": 6.272e-14,
+  "fraction": "49/781250000000000"
+ },
+ "states": 256,
+ "switching_ratio_gray_over_binary": {
+  "decimal": 0.5019607843137255,
+  "fraction": "128/255"
+ },
+ "switching_saved_by_gray_J": {
+  "decimal": 6.223e-14,
+  "fraction": "6223/100000000000000000"
+ },
+ "width": 8
+}

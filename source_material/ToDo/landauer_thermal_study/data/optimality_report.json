@@ -1,0 +1,624 @@
+{
+ "access": {
+  "counts": {
+   "accesses_priced": 10,
+   "bijections": 5,
+   "deletes": 2,
+   "erasing_accesses": 5,
+   "reads": 3,
+   "writes": 4
+  },
+  "delete_erases": 3,
+  "destructive_read_erases": 3,
+  "ledger": [
+   {
+    "access": "read (non-destructive, into a clean register)",
+    "bijective": true,
+    "domain": 64,
+    "erased_lower": 0,
+    "erased_upper": 0,
+    "erases_exactly": 0,
+    "erasure_share_of_its_heat": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "image": 64,
+    "kind": "read",
+    "landauer_J_lower": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "landauer_J_upper": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "operation_equivalents": {
+     "decimal": 3.0,
+     "fraction": "3"
+    },
+    "operations": 3,
+    "window_bits": 6
+   },
+   {
+    "access": "read (destructive: the source is cleared)",
+    "bijective": false,
+    "domain": 64,
+    "erased_lower": 3,
+    "erased_upper": 3,
+    "erases_exactly": 3,
+    "erasure_share_of_its_heat": {
+     "decimal": 1.1718143847082312e-05,
+     "fraction": "4174207046035531476720780087275990324047056484669973/356217426625537003609262568428963982110449691856484669973"
+    },
+    "image": 8,
+    "kind": "read",
+    "landauer_J_lower": {
+     "decimal": 8.612936655236172e-21,
+     "fraction": "4174207046035531476720780087275990324047056484669973/484643880841484310309912717889628171592007680000000000000000000000000000"
+    },
+    "landauer_J_upper": {
+     "decimal": 8.612936655236172e-21,
+     "fraction": "834841409207106295345160507049825558631452708553489/96928776168296862061982543577925634318401536000000000000000000000000000"
+    },
+    "operation_equivalents": {
+     "decimal": 3.000035154843491,
+     "fraction": "356217426625537003609262568428963982110449691856484669973/118737750806163656025928615882958902040041881600000000000"
+    },
+    "operations": 3,
+    "window_bits": 6
+   },
+   {
+    "access": "read (into a register already holding something)",
+    "bijective": false,
+    "domain": 64,
+    "erased_lower": 3,
+    "erased_upper": 3,
+    "erases_exactly": 3,
+    "erasure_share_of_its_heat": {
+     "decimal": 1.1718143847082312e-05,
+     "fraction": "4174207046035531476720780087275990324047056484669973/356217426625537003609262568428963982110449691856484669973"
+    },
+    "image": 8,
+    "kind": "read",
+    "landauer_J_lower": {
+     "decimal": 8.612936655236172e-21,
+     "fraction": "4174207046035531476720780087275990324047056484669973/484643880841484310309912717889628171592007680000000000000000000000000000"
+    },
+    "landauer_J_upper": {
+     "decimal": 8.612936655236172e-21,
+     "fraction": "834841409207106295345160507049825558631452708553489/96928776168296862061982543577925634318401536000000000000000000000000000"
+    },
+    "operation_equivalents": {
+     "decimal": 3.000035154843491,
+     "fraction": "356217426625537003609262568428963982110449691856484669973/118737750806163656025928615882958902040041881600000000000"
+    },
+    "operations": 3,
+    "window_bits": 6
+   },
+   {
+    "access": "write (overwrite in place with a fixed value)",
+    "bijective": false,
+    "domain": 8,
+    "erased_lower": 3,
+    "erased_upper": 3,
+    "erases_exactly": 3,
+    "erasure_share_of_its_heat": {
+     "decimal": 1.7577112785055453e-05,
+     "fraction": "4174207046035531476720780087275990324047056484669973/237479675819373347583333952546005080070407810256484669973"
+    },
+    "image": 1,
+    "kind": "write",
+    "landauer_J_lower": {
+     "decimal": 8.612936655236172e-21,
+     "fraction": "4174207046035531476720780087275990324047056484669973/484643880841484310309912717889628171592007680000000000000000000000000000"
+    },
+    "landauer_J_upper": {
+     "decimal": 8.612936655236172e-21,
+     "fraction": "834841409207106295345160507049825558631452708553489/96928776168296862061982543577925634318401536000000000000000000000000000"
+    },
+    "operation_equivalents": {
+     "decimal": 2.000035154843491,
+     "fraction": "237479675819373347583333952546005080070407810256484669973/118737750806163656025928615882958902040041881600000000000"
+    },
+    "operations": 2,
+    "window_bits": 3
+   },
+   {
+    "access": "write (XOR / toggle in place)",
+    "bijective": true,
+    "domain": 8,
+    "erased_lower": 0,
+    "erased_upper": 0,
+    "erases_exactly": 0,
+    "erasure_share_of_its_heat": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "image": 8,
+    "kind": "write",
+    "landauer_J_lower": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "landauer_J_upper": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "operation_equivalents": {
+     "decimal": 2.0,
+     "fraction": "2"
+    },
+    "operations": 2,
+    "window_bits": 3
+   },
+   {
+    "access": "write (conditional, under a control bit)",
+    "bijective": true,
+    "domain": 64,
+    "erased_lower": 0,
+    "erased_upper": 0,
+    "erases_exactly": 0,
+    "erasure_share_of_its_heat": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "image": 64,
+    "kind": "write",
+    "landauer_J_lower": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "landauer_J_upper": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "operation_equivalents": {
+     "decimal": 2.0,
+     "fraction": "2"
+    },
+    "operations": 2,
+    "window_bits": 6
+   },
+   {
+    "access": "write (into a location already clean)",
+    "bijective": true,
+    "domain": 1,
+    "erased_lower": 0,
+    "erased_upper": 0,
+    "erases_exactly": 0,
+    "erasure_share_of_its_heat": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "image": 1,
+    "kind": "write",
+    "landauer_J_lower": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "landauer_J_upper": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "operation_equivalents": {
+     "decimal": 2.0,
+     "fraction": "2"
+    },
+    "operations": 2,
+    "window_bits": 0
+   },
+   {
+    "access": "delete (reset to zero)",
+    "bijective": false,
+    "domain": 8,
+    "erased_lower": 3,
+    "erased_upper": 3,
+    "erases_exactly": 3,
+    "erasure_share_of_its_heat": {
+     "decimal": 3.515360767118407e-05,
+     "fraction": "4174207046035531476720780087275990324047056484669973/118741925013209691557405336663046178030365928656484669973"
+    },
+    "image": 1,
+    "kind": "delete",
+    "landauer_J_lower": {
+     "decimal": 8.612936655236172e-21,
+     "fraction": "4174207046035531476720780087275990324047056484669973/484643880841484310309912717889628171592007680000000000000000000000000000"
+    },
+    "landauer_J_upper": {
+     "decimal": 8.612936655236172e-21,
+     "fraction": "834841409207106295345160507049825558631452708553489/96928776168296862061982543577925634318401536000000000000000000000000000"
+    },
+    "operation_equivalents": {
+     "decimal": 1.0000351548434907,
+     "fraction": "118741925013209691557405336663046178030365928656484669973/118737750806163656025928615882958902040041881600000000000"
+    },
+    "operations": 1,
+    "window_bits": 3
+   },
+   {
+    "access": "delete (reset to a fixed value)",
+    "bijective": false,
+    "domain": 8,
+    "erased_lower": 3,
+    "erased_upper": 3,
+    "erases_exactly": 3,
+    "erasure_share_of_its_heat": {
+     "decimal": 3.515360767118407e-05,
+     "fraction": "4174207046035531476720780087275990324047056484669973/118741925013209691557405336663046178030365928656484669973"
+    },
+    "image": 1,
+    "kind": "delete",
+    "landauer_J_lower": {
+     "decimal": 8.612936655236172e-21,
+     "fraction": "4174207046035531476720780087275990324047056484669973/484643880841484310309912717889628171592007680000000000000000000000000000"
+    },
+    "landauer_J_upper": {
+     "decimal": 8.612936655236172e-21,
+     "fraction": "834841409207106295345160507049825558631452708553489/96928776168296862061982543577925634318401536000000000000000000000000000"
+    },
+    "operation_equivalents": {
+     "decimal": 1.0000351548434907,
+     "fraction": "118741925013209691557405336663046178030365928656484669973/118737750806163656025928615882958902040041881600000000000"
+    },
+    "operations": 1,
+    "window_bits": 3
+   },
+   {
+    "access": "no access (the state is left alone)",
+    "bijective": true,
+    "domain": 8,
+    "erased_lower": 0,
+    "erased_upper": 0,
+    "erases_exactly": 0,
+    "erasure_share_of_its_heat": null,
+    "image": 8,
+    "kind": "none",
+    "landauer_J_lower": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "landauer_J_upper": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "operation_equivalents": {
+     "decimal": 0.0,
+     "fraction": "0"
+    },
+    "operations": 0,
+    "window_bits": 3
+   }
+  ],
+  "mark_count": 4,
+  "marks": [
+   {
+    "claim": "a non-destructive read into a clean register erases nothing, because with the register included the map is a bijection of the enlarged state space",
+    "figure": "domain 64, image 64, erased 0 bits, yet 3 operations",
+    "holds": true,
+    "mark": "A1",
+    "predicted": "met"
+   },
+   {
+    "claim": "an overwrite is a delete that was never budgeted for: writing a fixed value over a location is a constant map and erases the whole window, where an XOR write of the same value is a bijection and erases nothing",
+    "figure": "overwrite erases 3 bits and XOR write erases 0, at the same 2 operations",
+    "holds": true,
+    "mark": "A2",
+    "predicted": "met -- the two writes are not the same operation"
+   },
+   {
+    "claim": "in operation equivalents the delete is the cheapest of the three accesses, which inverts the impression Landauer's slogan leaves: reads and writes are where the cost is, because they are where the operations are",
+    "figure": "delete costs 1.000000 operation-equivalents against 3 for one read; erasing the whole block is 3.5155e-05 of one operation",
+    "holds": true,
+    "mark": "A3",
+    "predicted": "met"
+   },
+   {
+    "claim": "for a workload of reads, overwrites and deletes, erasure is a vanishing share of the total heat -- the bill is operations, not bits erased",
+    "figure": "8 reads, 8 overwrites and 8 deletes: 48 operations and 48 bits erased, of which erasure is 1.1718e-05 of the total heat",
+    "holds": true,
+    "mark": "A4",
+    "predicted": "met"
+   }
+  ],
+  "marks_holding": 4,
+  "non_destructive_read_erases_nothing": true,
+  "overwrite_erases": 3,
+  "summary": "Reads and writes, not deletes, are where the operational cost is. A non-destructive read into a clean register erases nothing but still costs operations; an overwrite is an unbudgeted delete, where an XOR write of the same value erases nothing at all; and a delete -- the operation Landauer's principle is usually stated for -- is the cheapest of the three in operation equivalents, because bits erased are cheap and operations are dear.",
+  "value": 5,
+  "xor_write_erases": 0
+ },
+ "all_procedures_licensed": true,
+ "bits_worth_of_one_operation": {
+  "decimal": 85336.74743249879,
+  "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+ },
+ "decoders": {
+  "R": {
+   "decimal": 85336.74743249879,
+   "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+  },
+  "complete_decoder": {
+   "bits_erased": 0,
+   "erasure_in_operation_equivalents": {
+    "decimal": 0.0,
+    "fraction": "0"
+   },
+   "erasure_share_of_total": {
+    "decimal": 0.0,
+    "fraction": "0"
+   },
+   "operations": 1,
+   "total_operation_equivalents": {
+    "decimal": 1.0,
+    "fraction": "1"
+   }
+  },
+  "complete_decoder_erases_bits": 0,
+  "complete_decoder_popcount_calls": 1,
+  "complete_decoder_status": "corrected",
+  "legacy_snap": {
+   "bits_erased": 12,
+   "erasure_in_operation_equivalents": {
+    "decimal": 0.00014061937396303952,
+    "fraction": "4174207046035531476720780087275990324047056484669973/29684437701540914006482153970739725510010470400000000000"
+   },
+   "erasure_share_of_total": {
+    "decimal": 3.433090066783442e-08,
+    "fraction": "4174207046035531476720780087275990324047056484669973/121587460999718629806082379384930002964993210805456484669973"
+   },
+   "operations": 4096,
+   "total_operation_equivalents": {
+    "decimal": 4096.000140619374,
+    "fraction": "121587460999718629806082379384930002964993210805456484669973/29684437701540914006482153970739725510010470400000000000"
+   }
+  },
+  "legacy_snap_erases_bits": 12,
+  "legacy_snap_popcount_calls": 4096,
+  "operation_ratio_snap_over_complete": {
+   "decimal": 4096.0,
+   "fraction": "4096"
+  },
+  "refusal_dominates_on_both_axes": true,
+  "refusal_erases_less": true,
+  "refusal_is_cheaper_in_operations": true,
+  "snap_extra_cost_operation_equivalents": {
+   "decimal": 4095.000140619374,
+   "fraction": "121557776562017088892075897230959263239483200335056484669973/29684437701540914006482153970739725510010470400000000000"
+  },
+  "word": 11767118
+ },
+ "exchange_rate": {
+  "R": {
+   "decimal": 85336.74743249879,
+   "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+  },
+  "R_lower": {
+   "decimal": 85336.74743249879,
+   "fraction": "71242650483698193615557169529775341224025128960000000000/834841409207106295345160507049825558631452708553489"
+  },
+  "R_upper": {
+   "decimal": 85336.74743249879,
+   "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+  },
+  "bits_worth_of_one_operation": {
+   "decimal": 85336.74743249879,
+   "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+  },
+  "landauer_per_bit_J": {
+   "decimal": 2.870978885078724e-21,
+   "fraction": "4174207046035531476720780087275990324047056484669973/1453931642524452930929738153668884514776023040000000000000000000000000000"
+  },
+  "operations_worth_of_one_bit": {
+   "decimal": 1.1718281163586628e-05,
+   "fraction": "4174207046035531476720780087275990324047056484669973/356213252418490968077785847648876706120125644800000000000"
+  },
+  "rendered": "85336.747432",
+  "switching_per_op_J": {
+   "decimal": 2.45e-16,
+   "fraction": "49/200000000000000000"
+  }
+ },
+ "exchange_rate_rendered": "85336.747432",
+ "objective": "minimise operations + bits_erased / R, in operation equivalents, where R = E_switch / (k_B T ln 2)",
+ "procedure_count": 13,
+ "procedures": [
+  {
+   "because": "one gate operation costs the same heat as erasing R bits, so an operation is the expensive unit and a bit of erasure is the cheap one",
+   "figure": "R = 85336.75 bits per operation",
+   "id": "P1",
+   "licensed": true,
+   "procedure": "Optimise the operation count, not the erasure."
+  },
+  {
+   "because": "that is exactly the condition e/d > R, and the reversible-with-ancilla route fails it by five orders of magnitude",
+   "figure": "reversible route avoids 8 bits for 8 extra operations, i.e. 1.0000 bits per operation against the 85336.75 required",
+   "id": "P2",
+   "licensed": true,
+   "procedure": "Never spend an operation to avoid fewer than R bits of erasure."
+  },
+  {
+   "because": "they erase nothing *and* cost one operation, so they dominate on both axes at once -- the only free lunch in the ledger",
+   "figure": "4 such operations measured, each 0 bits erased and 1 operation: identity, not first bit, toffoli, fredkin",
+   "id": "P3",
+   "licensed": true,
+   "procedure": "Prefer operations that are bijective and single: the identity, a bit flip, Toffoli, Fredkin."
+  },
+  {
+   "because": "both erase nothing, so the whole difference is switching, and Gray does less of it",
+   "figure": "254 fewer bit flips over an 8-bit cycle, which is 254.0000 operations saved and 0 J of Landauer heat either way",
+   "id": "P4",
+   "licensed": true,
+   "procedure": "Count in Gray code rather than binary."
+  },
+  {
+   "because": "the 12-bit tax is real but is a ten-thousandth of one gate operation, so correctness is far cheaper than the heat skipping it would save",
+   "figure": "12 bits = 1.4062e-04 operation-equivalents, i.e. 3.4452e-20 J against 2.4500e-16 J for a single gate",
+   "id": "P5",
+   "licensed": true,
+   "procedure": "Normalise the carrier as often as correctness requires; never skip a normalisation to save heat."
+  },
+  {
+   "because": "refusing is cheaper in operations *and* erases nothing, so it dominates on both axes -- the tree's own retired decoder was the worse choice twice over",
+   "figure": "1 popcount against 4096, a ratio of 4096, and 0 bits erased against 12",
+   "id": "P6",
+   "licensed": true,
+   "procedure": "Refuse rather than snap to the nearest codeword."
+  },
+  {
+   "because": "an overwrite is one operation and 24 bits, and 24 bits is less than one operation, so the reversible sequence is cooler only at exactly one move",
+   "figure": "threshold m < 1.000281 moves; reversible wins at m = 1 and loses for every m >= 2",
+   "id": "P7",
+   "licensed": true,
+   "procedure": "To reach a target state, overwrite it -- unless the least reversible gate sequence is a single move."
+  },
+  {
+   "because": "the erasure is deferred, not escaped, and the workspace has to be reclaimed eventually at the same price",
+   "figure": "reclaiming 24 ancilla bits erases 24 bits against the irreversible route's 8 -- deferred, not avoided",
+   "id": "P8",
+   "licensed": true,
+   "procedure": "Do not hold ancilla bits in order to avoid erasure."
+  },
+  {
+   "because": "every rule here is a consequence of R being large; in the adiabatic regime R falls below one and the optimal procedure inverts",
+   "figure": "break even at 2.8710e-21 J per operation, 85336.75 times below the stated 2.4500e-16 J",
+   "id": "P9",
+   "licensed": true,
+   "procedure": "Recompute all of the above if the switching energy per operation is ever driven below k_B T ln 2."
+  },
+  {
+   "because": "the two cost exactly the same number of operations, but an overwrite is a constant map and erases the whole window while an XOR write is a bijection and erases nothing -- a free win, the only one in the access model",
+   "figure": "overwrite 3 bits against XOR write 0, both at 2 operations (mark A2)",
+   "id": "P10",
+   "licensed": true,
+   "procedure": "Write by XOR (toggle), never by overwrite."
+  },
+  {
+   "because": "a non-destructive read into a clean register is a bijection and erases nothing, while reading into a register that already holds something, or clearing the source as it is read, each erase the whole window at the same operation count",
+   "figure": "clean read 0 bits, dirty-register read 3, destructive read 3, all at 3 operations (mark A1)",
+   "id": "P11",
+   "licensed": true,
+   "procedure": "Read into a clean register, and never destructively."
+  },
+  {
+   "because": "a delete is one operation and a read is three, and erasing a whole block is a ten-thousandth of one operation -- so the access mix, not the erasure count, sets the temperature",
+   "figure": "delete 1.000000 operation-equivalents against 3 for a read; in an 8/8/8 workload erasure is 1.1718e-05 of the total heat (marks A3, A4)",
+   "id": "P12",
+   "licensed": true,
+   "procedure": "Budget reads and writes, not deletes: that is where the heat is."
+  },
+  {
+   "because": "the round is a permutation of order three, so round_forward applied three times is the identity and the carrier returns exactly to the codeword it started from -- the 12-bit normalisation is a bill you pay only by stopping in the wrong place",
+   "figure": "95.90% of 512 codewords leave the code after one round, and 0 of 512 after 3; the round cubed is the identity: True (mark N3)",
+   "id": "P13",
+   "licensed": true,
+   "procedure": "Checkpoint the carrier at multiples of the gate round's period, which is 3."
+  }
+ ],
+ "procedures_licensed": 13,
+ "same_work_decision": {
+  "R": {
+   "decimal": 85336.74743249879,
+   "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+  },
+  "bits_actually_avoided_per_extra_operation": {
+   "decimal": 1.0,
+   "fraction": "1"
+  },
+  "bits_of_erasure_it_avoids": 8,
+  "bits_that_must_be_avoided_per_extra_operation": {
+   "decimal": 85336.74743249879,
+   "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+  },
+  "extra_operations_of_the_reversible_route": 8,
+  "irreversible": {
+   "bits_erased": 8,
+   "erasure_in_operation_equivalents": {
+    "decimal": 9.374624930869303e-05,
+    "fraction": "4174207046035531476720780087275990324047056484669973/44526656552311371009723230956109588265015705600000000000"
+   },
+   "erasure_share_of_total": {
+    "decimal": 1.1718143847082312e-05,
+    "fraction": "4174207046035531476720780087275990324047056484669973/356217426625537003609262568428963982110449691856484669973"
+   },
+   "operations": 8,
+   "total_operation_equivalents": {
+    "decimal": 8.00009374624931,
+    "fraction": "356217426625537003609262568428963982110449691856484669973/44526656552311371009723230956109588265015705600000000000"
+   }
+  },
+  "irreversible_is_optimal": true,
+  "margin_operation_equivalents": {
+   "decimal": -7.999906253750691,
+   "fraction": "-356209078211444932546309126868789430129801597743515330027/44526656552311371009723230956109588265015705600000000000"
+  },
+  "reversible": {
+   "bits_erased": 0,
+   "erasure_in_operation_equivalents": {
+    "decimal": 0.0,
+    "fraction": "0"
+   },
+   "erasure_share_of_total": {
+    "decimal": 0.0,
+    "fraction": "0"
+   },
+   "operations": 16,
+   "total_operation_equivalents": {
+    "decimal": 16.0,
+    "fraction": "16"
+   }
+  },
+  "reversible_is_optimal": false,
+  "rule": "reversible is optimal exactly when the bits of erasure it avoids per extra operation exceed R = E_switch / (k_B T ln 2)"
+ },
+ "summary": "Minimise gate operations, not erasure: at the stated constants one operation costs the heat of erasing about 85,337 bits. Prefer operations that are bijective and single, count in Gray code, normalise as often as correctness needs because the 12-bit tax is a ten-thousandth of one operation, refuse rather than snap because refusing is cheaper and erases nothing, overwrite a target state unless the least reversible sequence is one move, and do not hold ancilla bits to defer an erasure that falls due anyway. On the access side: write by XOR rather than overwrite, read into a clean register and never destructively, and budget reads and writes rather than deletes, because a delete is the cheapest of the three and reads are the dearest. Every rule inverts only in the adiabatic regime, where the switching energy per operation drops below k_B T ln 2.",
+ "target_reach": {
+  "R": {
+   "decimal": 85336.74743249879,
+   "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+  },
+  "bits_an_overwrite_erases": 24,
+  "least_reversible_moves": 1,
+  "overwrite_route": {
+   "bits_erased": 24,
+   "erasure_in_operation_equivalents": {
+    "decimal": 0.00028123874792607904,
+    "fraction": "4174207046035531476720780087275990324047056484669973/14842218850770457003241076985369862755005235200000000000"
+   },
+   "erasure_share_of_total": {
+    "decimal": 0.0002811596749311341,
+    "fraction": "4174207046035531476720780087275990324047056484669973/14846393057816492534717797765457138745329282256484669973"
+   },
+   "operations": 1,
+   "total_operation_equivalents": {
+    "decimal": 1.000281238747926,
+    "fraction": "14846393057816492534717797765457138745329282256484669973/14842218850770457003241076985369862755005235200000000000"
+   }
+  },
+  "reachable": true,
+  "reversible_is_optimal": true,
+  "reversible_route": {
+   "bits_erased": 0,
+   "erasure_in_operation_equivalents": {
+    "decimal": 0.0,
+    "fraction": "0"
+   },
+   "erasure_share_of_total": {
+    "decimal": 0.0,
+    "fraction": "0"
+   },
+   "operations": 1,
+   "total_operation_equivalents": {
+    "decimal": 1.0,
+    "fraction": "1"
+   }
+  },
+  "reversible_wins_only_at_a_single_move": true,
+  "source": 7,
+  "target": 3,
+  "threshold_moves_below_which_reversible_wins": {
+   "decimal": 1.000281238747926,
+   "fraction": "14846393057816492534717797765457138745329282256484669973/14842218850770457003241076985369862755005235200000000000"
+  },
+  "threshold_rendered": "1.000281"
+ }
+}

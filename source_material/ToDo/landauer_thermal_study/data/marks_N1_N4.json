@@ -1,0 +1,30 @@
+[
+ {
+  "claim": "initialising a carrier to a known state is a real and exact bill, paid before anything is computed",
+  "figure": "24 bits erased, exactly (2.8124e-04 operation-equivalents, 6.8903e-20 J)",
+  "holds": true,
+  "mark": "N1",
+  "predicted": "met"
+ },
+ {
+  "claim": "but that bill can genuinely be avoided: a dirty ancilla supports reversible computation with no initialisation and no erasure, whatever state it starts in",
+  "figure": "bijection over all 64 workspace states, 0 bits erased, exact round trip on 64 of them, and the visible result is a XOR f on all 56 dirty starts",
+  "holds": true,
+  "mark": "N2",
+  "predicted": "met -- the mechanism the intuition reaches for works"
+ },
+ {
+  "claim": "holding a carrier deterministic is a real bill -- but only at a badly chosen checkpoint: the gate round has order 3, so at a round count divisible by 3 the carrier is back in the code and the bill is zero",
+  "figure": "95.90% of 512 genuine Golay codewords leave the code after one round, but round_forward applied 3 times is the identity -- every codeword returns exactly to itself at round counts divisible by 3, so the 12-bit normalisation is avoidable by choosing the checkpoint",
+  "holds": true,
+  "mark": "N3",
+  "predicted": "met -- and this corrects the stronger claim made earlier in this study"
+ },
+ {
+  "claim": "and yet computing from noise is NOT cheaper at these constants, because what it saves is erasure and what it spends is operations -- the same exchange rate again",
+  "figure": "saves 23 bits (2.6952e-04 operation-equivalents) and spends 768 extra operations; break even needs 65538622.03 bits saved, so it falls short by a factor of 2849505.31",
+  "holds": true,
+  "mark": "N4",
+  "predicted": "met -- the intuition is right about the mechanism and wrong about the cost"
+ }
+]

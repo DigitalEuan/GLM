@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 23 December 2026
+last_altered: 30 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: done/GLM_IMPROVEMENT_ROADMAP.md
@@ -10591,3 +10591,30 @@ items:
   - reasoning/derive_tasks
   - reasoning/derive_facade
   last_action: '17 December 2026: advanced to absorbed'
+- id: landauer_thermal_study
+  path: ToDo/landauer_thermal_study
+  kind: full study
+  offers: 'a measured exact study of Landauer''s principle on the GLM''s own substrate: reversible
+    bit operations erase 0 bits and force 0 J of Landauer heat while one switching event costs 85,336.75
+    times the Landauer price of erasing a bit; twelve derived optimal read/write/delete procedures;
+    23 exact data files, six figures, a paper, an instrument (code/landauer_thermal.py, 85 tests),
+    a study document with its manifest, and a GLM patch for tool landauer and figures'
+  glm_gain:
+    gives: 'an exact measured account of Landauer heat and switching energy on the GLM''s own substrate:
+      reversible gates erase 0 bits and force 0 J of Landauer heat, a switching event costs 85,336.75
+      times the Landauer price of erasing a bit, and the optimal read/write/delete procedure follows
+      from that ratio'
+    reaches: the supplied instrument code/landauer_thermal.py and its tool landauer patch, and the
+      supplied study LANDAUER_THERMAL_STUDY; not yet absorbed into the package
+    shows: the package reports 6 of 6 declared marks met, k_B T ln 2 at 300 K bracketed, the ratio
+      85336.75, and 12 derived procedures holding; the intake has still to run the instrument and
+      its 85 tests here
+  stage: received
+  last_action: '30 December 2026: GLM gain: an exact measured account of Landauer heat and switching
+    energy on the GLM''s own substrate: reversible gates erase 0 bits and force 0 J of Landauer heat,
+    a switching event costs 85,336.75 times the Landauer price of erasing a bit, and the optimal read/write/delete
+    procedure follows from that ratio -- reached by the supplied instrument code/landauer_thermal.py
+    and its tool landauer patch, and the supplied study LANDAUER_THERMAL_STUDY; not yet absorbed into
+    the package'
+  next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
+    landauer_thermal_study triaged`'

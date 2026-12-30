@@ -1,0 +1,93 @@
+[
+ {
+  "because": "one gate operation costs the same heat as erasing R bits, so an operation is the expensive unit and a bit of erasure is the cheap one",
+  "figure": "R = 85336.75 bits per operation",
+  "id": "P1",
+  "licensed": true,
+  "procedure": "Optimise the operation count, not the erasure."
+ },
+ {
+  "because": "that is exactly the condition e/d > R, and the reversible-with-ancilla route fails it by five orders of magnitude",
+  "figure": "reversible route avoids 8 bits for 8 extra operations, i.e. 1.0000 bits per operation against the 85336.75 required",
+  "id": "P2",
+  "licensed": true,
+  "procedure": "Never spend an operation to avoid fewer than R bits of erasure."
+ },
+ {
+  "because": "they erase nothing *and* cost one operation, so they dominate on both axes at once -- the only free lunch in the ledger",
+  "figure": "4 such operations measured, each 0 bits erased and 1 operation: identity, not first bit, toffoli, fredkin",
+  "id": "P3",
+  "licensed": true,
+  "procedure": "Prefer operations that are bijective and single: the identity, a bit flip, Toffoli, Fredkin."
+ },
+ {
+  "because": "both erase nothing, so the whole difference is switching, and Gray does less of it",
+  "figure": "254 fewer bit flips over an 8-bit cycle, which is 254.0000 operations saved and 0 J of Landauer heat either way",
+  "id": "P4",
+  "licensed": true,
+  "procedure": "Count in Gray code rather than binary."
+ },
+ {
+  "because": "the 12-bit tax is real but is a ten-thousandth of one gate operation, so correctness is far cheaper than the heat skipping it would save",
+  "figure": "12 bits = 1.4062e-04 operation-equivalents, i.e. 3.4452e-20 J against 2.4500e-16 J for a single gate",
+  "id": "P5",
+  "licensed": true,
+  "procedure": "Normalise the carrier as often as correctness requires; never skip a normalisation to save heat."
+ },
+ {
+  "because": "refusing is cheaper in operations *and* erases nothing, so it dominates on both axes -- the tree's own retired decoder was the worse choice twice over",
+  "figure": "1 popcount against 4096, a ratio of 4096, and 0 bits erased against 12",
+  "id": "P6",
+  "licensed": true,
+  "procedure": "Refuse rather than snap to the nearest codeword."
+ },
+ {
+  "because": "an overwrite is one operation and 24 bits, and 24 bits is less than one operation, so the reversible sequence is cooler only at exactly one move",
+  "figure": "threshold m < 1.000281 moves; reversible wins at m = 1 and loses for every m >= 2",
+  "id": "P7",
+  "licensed": true,
+  "procedure": "To reach a target state, overwrite it -- unless the least reversible gate sequence is a single move."
+ },
+ {
+  "because": "the erasure is deferred, not escaped, and the workspace has to be reclaimed eventually at the same price",
+  "figure": "reclaiming 24 ancilla bits erases 24 bits against the irreversible route's 8 -- deferred, not avoided",
+  "id": "P8",
+  "licensed": true,
+  "procedure": "Do not hold ancilla bits in order to avoid erasure."
+ },
+ {
+  "because": "every rule here is a consequence of R being large; in the adiabatic regime R falls below one and the optimal procedure inverts",
+  "figure": "break even at 2.8710e-21 J per operation, 85336.75 times below the stated 2.4500e-16 J",
+  "id": "P9",
+  "licensed": true,
+  "procedure": "Recompute all of the above if the switching energy per operation is ever driven below k_B T ln 2."
+ },
+ {
+  "because": "the two cost exactly the same number of operations, but an overwrite is a constant map and erases the whole window while an XOR write is a bijection and erases nothing -- a free win, the only one in the access model",
+  "figure": "overwrite 3 bits against XOR write 0, both at 2 operations (mark A2)",
+  "id": "P10",
+  "licensed": true,
+  "procedure": "Write by XOR (toggle), never by overwrite."
+ },
+ {
+  "because": "a non-destructive read into a clean register is a bijection and erases nothing, while reading into a register that already holds something, or clearing the source as it is read, each erase the whole window at the same operation count",
+  "figure": "clean read 0 bits, dirty-register read 3, destructive read 3, all at 3 operations (mark A1)",
+  "id": "P11",
+  "licensed": true,
+  "procedure": "Read into a clean register, and never destructively."
+ },
+ {
+  "because": "a delete is one operation and a read is three, and erasing a whole block is a ten-thousandth of one operation -- so the access mix, not the erasure count, sets the temperature",
+  "figure": "delete 1.000000 operation-equivalents against 3 for a read; in an 8/8/8 workload erasure is 1.1718e-05 of the total heat (marks A3, A4)",
+  "id": "P12",
+  "licensed": true,
+  "procedure": "Budget reads and writes, not deletes: that is where the heat is."
+ },
+ {
+  "because": "the round is a permutation of order three, so round_forward applied three times is the identity and the carrier returns exactly to the codeword it started from -- the 12-bit normalisation is a bill you pay only by stopping in the wrong place",
+  "figure": "95.90% of 512 codewords leave the code after one round, and 0 of 512 after 3; the round cubed is the identity: True (mark N3)",
+  "id": "P13",
+  "licensed": true,
+  "procedure": "Checkpoint the carrier at multiples of the gate round's period, which is 3."
+ }
+]

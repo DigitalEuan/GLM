@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 30 December 2026 (Phase 514): the intake pins follow the ledger after the supplied `landauer_thermal_study` package is adopted at received (67 records, 18 ToDo, never-run 3); the phrase-opening pin follows the live toolbox (245); the reasoning census pins follow the live census (398 modules, 311 reached, 87 declared measurement-only after the eleven new modules are declared).*
 *Last altered 29 December 2026 (T12 batch 12): the reasoning census rises from 385 to 386 modules and from 309 to 310 reached after `reasoning/typed_turns.py` is added (T9 Stage 1); the pins follow the live census.*
 *Last altered 28 December 2026 (T12 bookkeeping): the study-manifest census rises from 362 to 363 after the new study manifest is added; the pins follow the live census.*
 *Last altered 23 December 2026 (Phase 487): the study-manifest census rises from 361 to 362 after COLOUR_CONVERSATION_FULL_STUDY.yaml is added (335 with resolvable names, 27 with none); no tool, opening or intake count changes.*
@@ -321,7 +322,7 @@ def test_availability_census_and_tool_route():
     assert tools_report["study_refs"] == 91
     assert tools_report["study_refs_exist"] == 91
     assert tools_report["study_refs_missing"] == []
-    assert tools_report["phrase_openings"] == 241
+    assert tools_report["phrase_openings"] == 245
     assert tools_report["tools_with_opening"] == 85
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
@@ -330,19 +331,20 @@ def test_availability_census_and_tool_route():
     assert studies["no_dotted_name"] == 28
     assert studies["unresolved"] == []
     intake = report["intake"]
-    assert intake["records"] == 66
+    assert intake["records"] == 67
     assert intake["stages"] == {"absorbed": 35, "closed": 14,
-                               "lean_written": 5, "study_drafted": 4,
-                               "tested": 5, "triaged": 3}
+                               "lean_written": 5, "received": 1,
+                               "study_drafted": 4, "tested": 5, "triaged": 3}
     assert intake["glm_use_pass"] == 27
-    assert intake["glm_use_none"] == 39
+    assert intake["glm_use_none"] == 40
     assert intake["glm_use_fail"] == 0
-    assert intake["todo"] == 17
-    assert intake["todo_never_run"] == ["lean_recovery", "lean_to_add"]
+    assert intake["todo"] == 18
+    assert intake["todo_never_run"] == ["landauer_thermal_study",
+                                        "lean_recovery", "lean_to_add"]
     reasoning = report["reasoning"]
-    assert reasoning["reasoning"] == 386
-    assert reasoning["reached"] == 310
-    assert len(reasoning["declared"]) == 76
+    assert reasoning["reasoning"] == 398
+    assert reasoning["reached"] == 311
+    assert len(reasoning["declared"]) == 87
     assert reasoning["undeclared"] == []
     assert reasoning["stale_declarations"] == []
     assert _has_float(report) is False

@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 514: eleven reasoning modules added since
+Phase 507 -- compute_thermo, compute_thermo_report, lorentzian_plurality,
+source_standing, lorentzian_holes, lorentzian_standing_measure,
+lorentzian_hole_geometry, lorentzian_query, lorentzian_address_census,
+lorentzian_tie_hints and rule_induction_demos -- are declared in
+MEASUREMENT_ONLY, so the wiring census is clean again).
+
 Last altered 30 December 2026 (T12(a) continued: the phrase reader also
 accepts `which module defines X`, `in which module is X defined`, `what module
 is X in` and `where does X live`, so Python names reach the program register).
@@ -2970,6 +2977,36 @@ MEASUREMENT_ONLY: Mapping[str, str] = {
     # native_parity ("the measuring half of `tool native parity`, whose
     # operation lives in native_ledger"), native_words ("the measuring half
     # of `tool native words`, whose operation lives in golay_words"),
+    "compute_thermo": "the exact five-operation cost and temperature model of "
+                      "Phase 507; read by its own tests and the report module, "
+                      "reached by no tool or query kind",
+    "compute_thermo_report": "the read-only heat-cost report of Phase 508; a "
+                             "command-line report, reached by no tool or query kind",
+    "lorentzian_plurality": "the plurality rule of T16; a cold rule read by "
+                            "its own tests and the standing measure, reached by "
+                            "no tool or query kind",
+    "source_standing": "the declared source-tier weights of T17; read by its "
+                       "own tests and the standing measure, reached by no tool "
+                       "or query kind",
+    "lorentzian_holes": "the lift and evidence-space rules of T18; read by its "
+                        "own tests, the geometry and census modules and the "
+                        "query, reached by no tool or query kind",
+    "lorentzian_standing_measure": "the standing-weight benchmark of T19; a "
+                                   "measurement module, reached by no tool or "
+                                   "query kind",
+    "lorentzian_hole_geometry": "the actual-geometry check of T20; it reads "
+                                "stored measurements and is reached by no tool "
+                                "or query kind",
+    "lorentzian_query": "the read-only address-tie and deep-hole query of T21; "
+                        "it has its own command line and no toolbox query kind",
+    "lorentzian_address_census": "the read-only whole-address-book tie census "
+                                 "of T22; reached by its tests and no tool or "
+                                 "query kind",
+    "lorentzian_tie_hints": "the hint-settling rule of T23; read by its own "
+                            "tests, reached by no tool or query kind",
+    "rule_induction_demos": "the demonstration rule reader of Phase 513; a cold "
+                            "module read by its own tests, reached by no tool "
+                            "or query kind yet",
     # now_receipt ("an audit of a supplied study's claims"),
     # now_float_control ("the float control of the now-receipt audit"),
     # operation_escalation, second_reading and typed_plans ("measurements of

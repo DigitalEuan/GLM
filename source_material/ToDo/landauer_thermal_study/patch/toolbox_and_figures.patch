@@ -1,0 +1,377 @@
+diff --git a/DIGEST.md b/DIGEST.md
+index e051124..758d473 100644
+--- a/DIGEST.md
++++ b/DIGEST.md
+@@ -25,7 +25,7 @@ The contract this file relies on is the delta-sigma contract the substrate keeps
+ | [`CAPABILITY_MAP.md`](CAPABILITY_MAP.md) | Where does the GLM's derivation and planning stack really live, and what does that mean for the aim? | Derivation is not missing — it is buried: the GLM's reasoning is a stack of capable, tested engines that are fragmented, sit behind fallbacks and the tool query kind, and are not counted as derive. | The 30-task benchmark passes: 6/6 solvable exact, 0 confident-wrong, 24/24 controls refused at their first precondition. | — (argument) |
+ | [`ENTRY.md`](ENTRY.md) | Which documents describe this system as it is now, and what may a session leave unread without missing anything? | These documents describe the system as it is; everything else is a record of a round, or a study detail reachable from them. | Every current-state document is reachable from here, no archive document is reachable through them, and every archive document is listed below. | `glm_universal.corpus.checks.reachability_report` |
+ | [`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md) | Where does each kind of file go, and which files are not there yet? | The tree has five faces — the machine, the knowledge, the supply, the record and the state — and one rule declares the face of a path; the rule is data in `glm_universal.layout`, and it fails on a top-level entry the table does not name. | Two documents at the root are records of rounds rather than state, and the map declares where each one goes; `tools layout` reports which have landed. | `glm_universal.layout.report` |
+-| [`ITERATE.md`](ITERATE.md) | How does a session pick this repository up, make a change that holds, and close the round without re-running everything? | Orient from four short reads, do the line's work, check the file you touched, and close the round by writing the finding down and committing. The standing checks are held, so the round runs none of them. | The suite is <!--figure:test-files-->480 test files<!--/figure--> and 7 instruments, each signed against a digest of everything it depended on, so a change re-runs what it touched rather than all of it. | `glm_universal.signoff.ledger.plan` |
++| [`ITERATE.md`](ITERATE.md) | How does a session pick this repository up, make a change that holds, and close the round without re-running everything? | Orient from four short reads, do the line's work, check the file you touched, and close the round by writing the finding down and committing. The standing checks are held, so the round runs none of them. | The suite is <!--figure:test-files-->481 test files<!--/figure--> and 7 instruments, each signed against a digest of everything it depended on, so a change re-runs what it touched rather than all of it. | `glm_universal.signoff.ledger.plan` |
+ | [`MASTER_PLAN.md`](MASTER_PLAN.md) | What has each phase of the wiring plan delivered, and what does the next round start from? | The plan holds one section per closed phase, from Phase 1 to Phase 325; each section names what was built, where it lives, and how to see it recompute itself. | Every closed phase names what was built, where it lives, and how to see it recompute itself. | — (argument) |
+ | [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) | What standing rules does work in this repository follow, and what enforces each? | A digest addresses integrity, never meaning. | 201 of the package's 203 non-test modules contain no float site at all. | `glm_universal.reasoning.directives.directives_report` |
+ | [`README.md`](README.md) | What is in this repository, and where should a reader start? | This repository holds the Geometric Language Machine system and many studies that came out of developing it so far. | <!--figure:registers-->8 registers<!--/figure--> of carriers, reached through <!--figure:query-kinds-->32 query kinds<!--/figure--> one of which dispatches <!--figure:report-subjects-->68 report subjects<!--/figure-->. | `glm_universal.figures.figures` |
+diff --git a/FIGURES.md b/FIGURES.md
+index b1ad724..bc1b1c4 100644
+--- a/FIGURES.md
++++ b/FIGURES.md
+@@ -14,7 +14,7 @@ Two rows are measured from outside the package and are marked as such: the colle
+ 
+ ## At a glance
+ 
+-**8 registers** holding 1143 carriers, reached through **32 query kinds** of which one dispatches **68 report subjects**; **118 elements** and **51 molecules**; **357 meanings** in the lexicon; **36 probes** of which 23 hold and 13 break; **245 cases** end to end; **480 test files**; **435 Lean files** carrying 0 sorries.
++**8 registers** holding 1143 carriers, reached through **32 query kinds** of which one dispatches **68 report subjects**; **118 elements** and **51 molecules**; **357 meanings** in the lexicon; **36 probes** of which 23 hold and 13 break; **245 cases** end to end; **481 test files**; **435 Lean files** carrying 0 sorries.
+ 
+ ## Sentences
+ 
+@@ -28,7 +28,7 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
+ | `query_kinds` | 32 query kinds | `\b\d+ query kinds\b` | how many query kinds |
+ | `registers` | 8 registers | `\b\d+ registers\b` | how many registers there are |
+ | `report_subjects` | 68 report subjects | `\b\d+ report subjects\b` | how many subjects |
+-| `test_files` | 480 test files | `\b\d+ test files\b` | how many test files |
++| `test_files` | 481 test files | `\b\d+ test files\b` | how many test files |
+ 
+ ## Package surface
+ 
+@@ -37,8 +37,8 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
+ | `version` | 1.23.0 |
+ | `subpackages` | substrate, data_objects, reasoning, semantics, recipe, language, runtime, migration, benchmarks, capabilities, evaluation |
+ | `subpackage_count` | 11 |
+-| `modules_by_subpackage` | substrate 17, data_objects 15, reasoning 385, semantics 6, recipe 4, language 7, runtime 85, migration 3, benchmarks 2, capabilities 4, evaluation 81 |
+-| `module_count` | 609 |
++| `modules_by_subpackage` | substrate 17, data_objects 15, reasoning 386, semantics 6, recipe 4, language 7, runtime 85, migration 3, benchmarks 2, capabilities 4, evaluation 81 |
++| `module_count` | 610 |
+ | `query_kinds` | verify, analogy, describe, nearest, product, cluster, spatial, project, trilinear, coherence, report, angle, task, pi_groups, meaning, real, compare, measure, comparative, derive, field, ordering, extremum, carrier, locate, hole, corpus, tool, study, sequence, dynamics, unknown |
+ | `query_kind_count` | 32 |
+ | `report_subjects` | relations, leech distribution, theta, subalgebra, information loss, golay decoding, superposition, leech construction, facets, monster stack, multiresolution, migration, state migration, concept store, fusion, benchmarks, semantics, infinite values, capabilities, analogies, conjugates, completion, vagueness, admission, transform decoder, deep holes, units, molecules, chemistry coverage, blueprint, reversible, mantissa, engine, noise, signature, drift, catalog, containers, companion, lattices, shells, llvq, harmony, economics, lean, directives, pipeline, escalation, measure, names, recipe, language, searchloop, retrieval, relay, anonymous, controller, generated, landscape, hole classifier, hole ladder, hole failures, hole configuration, cumulativity, query escalation, review sweep, routes, dynamics |
+@@ -180,6 +180,6 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
+ 
+ | figure | value |
+ |---|---|
+-| `test_files` | 480 |
++| `test_files` | 481 |
+ | `file_names` | test_address_read.py, test_admission.py, test_adversarial_dialogue.py, test_adversarial_guard.py, test_affine_output.py, test_agree_channel.py, test_analogy_models.py, test_anonymous.py, test_answer_dashboard.py, test_answering_question.py, test_apply_reorganisation.py, test_arc_agi.py, test_ast_index.py, test_axiom_graph.py, test_axiom_guard.py, test_benchmarks.py, test_bit_cost.py, test_blockers.py, test_blueprint.py, test_budget_reading.py, test_capabilities.py, test_carried_fork.py, test_carried_read.py, test_carrier_read.py, test_catalog.py, test_catenary_folder_one.py, test_catenary_hodge_item.py, test_cell_guard.py, test_celsius_register.py, test_cent_bridge.py, test_cent_certificate_gaps.py, test_cent_router.py, test_cent_scale_route.py, test_cent_sqrt_route.py, test_cent_union.py, test_cent_unread_folders.py, test_cent_wheels.py, test_citation_scope.py, test_coherence.py, test_cohn_elkies.py, test_colour_ask.py, test_colour_ask_pool.py, test_colour_ask_read.py, test_colour_... |
+-| `collected` | 9349 |
++| `collected` | 9438 |
+diff --git a/ITERATE.md b/ITERATE.md
+index d3d6594..dfdcf36 100644
+--- a/ITERATE.md
++++ b/ITERATE.md
+@@ -6,7 +6,7 @@
+ 
+ **Verdict.** Orient from four short reads, do the line's work, check the file you touched, and close the round by writing the finding down and committing. The standing checks are held, so the round runs none of them.
+ 
+-**Deciding figure.** The suite is <!--figure:test-files-->480 test files<!--/figure--> and 7 instruments, each signed against a digest of everything it depended on, so a change re-runs what it touched rather than all of it.
++**Deciding figure.** The suite is <!--figure:test-files-->481 test files<!--/figure--> and 7 instruments, each signed against a digest of everything it depended on, so a change re-runs what it touched rather than all of it.
+ 
+ **Recomputed by.** `glm_universal.signoff.ledger.plan`
+ 
+@@ -472,7 +472,7 @@ whole of the speed discipline; everything below is which gate that is.
+ | **documents, unchanged** | the same command | answers from the stored verdict in about three seconds when nothing it reads has moved; `--check --all` forces the full pass | picking the round up |
+ | **changed** | `python3 -m glm_universal.signoff --run-everything --jobs 8` | every test unit and instrument whose closure moved, and nothing else | after any code, data or Lean edit |
+ | **close** | `python3 -m glm_universal.signoff --close --jobs 8` | the release question -- every unit and instrument signed with the exhaustive cases on -- paying only what is owed: unsigned, changed, failed, or signed fast; then `--verify-release` | once, closing the round, and again if it was interrupted |
+-| **release, from scratch** | `python3 -m glm_universal.signoff --release --jobs 8` | all <!--figure:test-files-->480 test files<!--/figure--> and all 7 instruments, ledger ignored | only when the rule itself changed (`signoff/rules.py`), or on purpose; never as a routine close |
++| **release, from scratch** | `python3 -m glm_universal.signoff --release --jobs 8` | all <!--figure:test-files-->481 test files<!--/figure--> and all 7 instruments, ledger ignored | only when the rule itself changed (`signoff/rules.py`), or on purpose; never as a routine close |
+ 
+ All three are run from `` with `PYTHONPATH=src`.
+ 
+diff --git a/MASTER_PLAN.md b/MASTER_PLAN.md
+index 1747976..c53b4f6 100644
+--- a/MASTER_PLAN.md
++++ b/MASTER_PLAN.md
+@@ -55,7 +55,7 @@ recompute itself.
+ 
+ Everything below is reachable from the package's public API and from the query
+ runtime — **<!--figure:query-kinds-->32 query kinds<!--/figure-->**, **<!--figure:report-subjects-->68 report subjects<!--/figure-->** and **<!--figure:registers-->8 registers<!--/figure-->** — is
+-covered by the test suite (<!--figure:test-files-->480 test files<!--/figure-->),
++covered by the test suite (<!--figure:test-files-->481 test files<!--/figure-->),
+ and — where it is a report or a task — has a generated column-3 script that
+ recomputes the claim in a **fresh interpreter** and fails if anything differs.
+ 
+diff --git a/STATUS.md b/STATUS.md
+index 3692224..7d56750 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -13,7 +13,7 @@
+ 
+ *Last altered 24 December 2026 (repository tidy-up: the completed development notes that had stacked here through Phase 505, and the old "Just closed" history, were moved to [`archive/DEVELOPMENT_NOTES_ARCHIVE.md`](archive/DEVELOPMENT_NOTES_ARCHIVE.md); what is open stays in §2 and the register is [`WORK.yaml`](WORK.yaml).)*
+ 
+-*Last altered 24 December 2026 (repository tidy-up: the `test-files` inline figure in §2.0 now states the current 480 test files).*
++*Last altered 24 December 2026 (repository tidy-up: the `test-files` inline figure in §2.0 now states the current 481 test files).*
+ 
+ ## How to work in this repository
+ 
+@@ -221,7 +221,7 @@ to end and repaired. What that left:
+   `src/glm_universal/tests/README.md`, with no row marked lost; with the
+   provisional wheels' three test files and the migration script's test, the suite had
+   255 files at the repository check, and Phase 186 added five:
+-  <!--figure:test-files-->480 test files<!--/figure-->.
++  <!--figure:test-files-->481 test files<!--/figure-->.
+ * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
+   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
+   evaluation, corpus check, Lean tree check), each writing its log to
+diff --git a/SYSTEM.md b/SYSTEM.md
+index 9dc8fec..75d9bce 100644
+--- a/SYSTEM.md
++++ b/SYSTEM.md
+@@ -1936,7 +1936,7 @@ units reach `PROJECT_DIRECTIVES.md` (120 before Phase 78; see
+ [`studies/ITERATION_COST_STUDY.md`](studies/ITERATION_COST_STUDY.md) §5g).
+ 
+ The seven instruments in the ledger beside the
+-<!--figure:test-files-->480 test files<!--/figure--> are `lean-build`,
++<!--figure:test-files-->481 test files<!--/figure--> are `lean-build`,
+ `lean-sorry-free`, `capabilities`, `benchmarks`, `evaluation`, `replay` and
+ `figures`. `replay` (Phase 174) is the evaluation's replay gate of Phase 171,
+ column 3 run for every case expected answered, so the close runs it when what
+diff --git a/src/glm_universal/README.md b/src/glm_universal/README.md
+index 0d255ba..46c8445 100644
+--- a/src/glm_universal/README.md
++++ b/src/glm_universal/README.md
+@@ -92,7 +92,7 @@ is now is in [`../../SYSTEM.md`](../../SYSTEM.md). Open work is in
+ | `engineering/` | electrical and mechanical formula wheels, exact Smith chart, delta-sigma audio loop, and the question surface | — |
+ | `sandbox/` | occupants worth running but not yet worth relying on; no module that computes an answer imports them | [`sandbox/README.md`](sandbox/README.md) |
+ | `wheels/` | all wheels in one place: the engineering and domain wheels, their junctions and provision wheels | — |
+-| `tests/` | **<!--figure:test-files-->480 test files<!--/figure-->**, with per-file counts and what each file checks | [`tests/README.md`](tests/README.md) |
++| `tests/` | **<!--figure:test-files-->481 test files<!--/figure-->**, with per-file counts and what each file checks | [`tests/README.md`](tests/README.md) |
+ | `examples/` | six runnable demonstration scripts and a generated transcript | [`examples/README.md`](examples/README.md) |
+ 
+ ## Quick start
+@@ -205,7 +205,7 @@ capabilities and boundaries are in
+ 
+ ## Tests
+ 
+-The suite has <!--figure:test-files-->480 test files<!--/figure-->; per-file
++The suite has <!--figure:test-files-->481 test files<!--/figure-->; per-file
+ counts and what each file checks are in
+ [`tests/README.md`](tests/README.md). Every count quoted anywhere in the
+ documentation is recomputed in [`../../FIGURES.md`](../../FIGURES.md).
+diff --git a/src/glm_universal/reasoning/README.md b/src/glm_universal/reasoning/README.md
+index ff6e621..42072e7 100644
+--- a/src/glm_universal/reasoning/README.md
++++ b/src/glm_universal/reasoning/README.md
+@@ -7,7 +7,7 @@
+ 
+ **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
+ 
+-**Deciding figure.**<!--figure:reasoning-modules-->385<!--/figure--> modules, one frozen data file, and a runnable audit.
++**Deciding figure.**<!--figure:reasoning-modules-->386<!--/figure--> modules, one frozen data file, and a runnable audit.
+ 
+ **Recomputed by.** `glm_universal.reasoning.reasoning_report`
+ 
+@@ -141,7 +141,7 @@ with `yaml_tag_tasks` `YAML_MINIMUM` 535 and `STUDY_MINIMUM` 356 and
+ **Parent:** [`../README.md`](../README.md) · **Repository root:**
+ [`../../README.md`](../../../README.md)
+ 
+-**Status: implemented (GLM-3+ Step 3, extended since).** **385 modules**, one
++**Status: implemented (GLM-3+ Step 3, extended since).** **386 modules**, one
+ frozen data file,
+ and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
+ `F_2`; nothing here imports `random`; nothing here imports a third-party
+@@ -255,6 +255,7 @@ Sections 1–4 below describe these in detail.
+ | `register_mix.py` | the exact dial between the coordinatewise bundle and the hard selection, promoted out of the attention sandbox: the two-sided Cauchy-Schwarz scale that bounds every score in `[0, 2]`, the softmax at a declared rational temperature with its Taylor depth computed from the measured range and its remainder bounded, the cold end (uniform weights, depth 0), the cost instruments (depth, bits, effective support) and the refusal above a 96-term budget; the shipped selector's own answer printed beside each turn, because the dial is an instrument and not a selector | `tool mix <row> at <temperature>` |
+ | `dimension_ladder.py` | the record sphere packings in dimensions 1 to 24, exactly: the centre density and the gain over the grid as rationals (`delta²`, `g² = delta² 4ⁿ`), the two proved sets kept apart (packings `(1, 2, 3, 8, 24)`, lattices `(1..8, 24)`), the ties E8 = BW16 = Λ₁₇ and Leech = 16 × E8 in `delta`, the non-monotonicity at 12 and 13, and the plane-to-lattice bridge `D₃ = L × Z` verified both ways on an enumerated box with the `(111)/(001)` section ratio `4/3`; three perturbation controls, and no float or square root anywhere | `tools dimension-ladder` |
+ | `shell_sigma.py` | delta-sigma with a *large* alphabet — a Leech shell rather than a bit or a codeword: the matched rule and the separating certificate, each with its law in `ShellSigma.lean`, and a temperature read off a deterministic loop with no randomness anywhere | `report shells` |
++| `landauer_thermal.py` | whether reversible bit operations reduce computational temperature: the bits each operation erases measured by enumerating its whole domain, the Landauer heat and the CMOS switching heat in exact rationals, the temperature rise both produce, the break-even switching energy solved exactly, the Gray/binary correction that a flip is not an erasure, and the 12-bit normalisation tax a carrier held in the Golay code cannot avoid | `tool landauer` |
+ | `lean_address.py` | a deterministic Leech address for every declaration of the Lean development: the 24-coordinate feature map, the scale sweep, exact read-back, and the three-scheme separation measurement that says how much of "nearby address" is meaning and how much is arithmetic. It **builds** the address book, which means reading every source of the development | `report lean` |
+ | `lean_book.py` | the other half: it **answers** from the book `lean_address.py` writes, opening one generated file and naming no source of the development, so a reader that only needs what the book records does not depend on the tree it came from | — |
+ | `directives.py` | `PROJECT_DIRECTIVES.md` read as a live document: each standing rule paired with the instrument that would fail if the rule were broken, and the instrument's presence checked rather than asserted | `report directives` |
+@@ -297,7 +298,7 @@ Sections 1–4 below describe these in detail.
+ 
+ | `formula_wheel_vna.py` | the three supplied calibrated VNA S11(f) Touchstone traces read exactly and read-only: byte sizes and SHA-256, option line, strict frequency order, exact `Fraction` values, exact squared magnitudes, `short.s1p` 201 of 201 points exactly `-1 + 0j`, `ring slot measured.s1p` 101 of 101 passive points, no float site and no RF-validation claim | `tool formula wheel vna` |
+ | `rgb_inputs.py` | the supplied MPEG-1 Layer III audio snapshot and puzzle CSV read exactly and read-only: 52 frames of 835 or 836 bytes, 59,904 frame samples, exact duration 1664/1225 s, 1,000 puzzle rows, 30,415 tokens checked against both stored Step 41 stream views (1,000/1,000 each), no PCM decode | `tool rgb working inputs` |
+-| `wiring_availability.py` | the availability census of the machine: 104 tools, 241 openings covering 85 tools, study `recomputed_by` names, intake records and `glm_use`, and the reasoning wiring census (385 modules, 309 reached, 76 declared, 0 undeclared, 0 stale) | `tool wiring availability` |
++| `wiring_availability.py` | the availability census of the machine: 104 tools, 241 openings covering 85 tools, study `recomputed_by` names, intake records and `glm_use`, and the reasoning wiring census (386 modules, 310 reached, 76 declared, 0 undeclared, 0 stale) | `tool wiring availability` |
+ 
+ ---
+ 
+diff --git a/src/glm_universal/runtime/toolbox.py b/src/glm_universal/runtime/toolbox.py
+index fd7b4bf..2848bd7 100644
+--- a/src/glm_universal/runtime/toolbox.py
++++ b/src/glm_universal/runtime/toolbox.py
+@@ -6442,6 +6442,119 @@ def _bit_cost(arg: str) -> ToolResult:
+     return ToolResult(True, text, figures)
+ 
+ 
++def _landauer(arg: str) -> ToolResult:
++    """``tool landauer [optimal]`` -- erasure, Landauer heat and computational
++    temperature for reversible against irreversible bit operations, and the
++    optimal operational procedure derived from them.
++
++    The six marks of ``LANDAUER_THERMAL_STUDY``, each declared before the
++    instrument was run and each recomputed here from the substrate's own gates,
++    the package's own physical cost layer and the Golay code.  With ``optimal``
++    it returns the nine optimal operational procedures, each with the
++    measurement that licenses it.  About 1 s.
++    """
++    from fractions import Fraction as _F
++    from ..reasoning import landauer_thermal as lt
++    word = arg.strip().lower()
++    if word and word != "optimal":
++        return ToolResult(False, "refused: 'tool landauer' takes no argument, or "
++                          "'optimal' for the derived operational procedure; "
++                          "it measures the reversible and irreversible "
++                          "operations the substrate already has, e.g. "
++                          "tool landauer or tool landauer optimal", {})
++    if word == "optimal":
++        report = lt.optimality_report()
++        lines = "; ".join(f"{p['id']} {p['procedure'].rstrip('.')} "
++                           f"({p['figure']})" for p in report["procedures"])
++        reach = report["target_reach"]
++        decoders = report["decoders"]
++        text = (f"landauer optimal: minimise operations + bits erased / R, "
++                f"where R = E_switch / (k_B T ln 2) = "
++                f"{report['exchange_rate_rendered']}, so one gate operation "
++                f"costs the heat of erasing "
++                f"{lt.decimal_string(report['bits_worth_of_one_operation'], 2)} "
++                f"bits; {report['procedures_licensed']} of "
++                f"{report['procedure_count']} procedures licensed; {lines}; "
++                f"reaching a target is reversible-optimal only below "
++                f"{reach['threshold_rendered']} moves and this pair's least "
++                f"sequence is {reach['least_reversible_moves']}; and refusing "
++                f"rather than snapping costs "
++                f"{decoders['complete_decoder_popcount_calls']} popcount "
++                f"against {decoders['legacy_snap_popcount_calls']} and erases "
++                f"{decoders['complete_decoder_erases_bits']} bits against "
++                f"{decoders['legacy_snap_erases_bits']}")
++        figures = {
++            "R": str(report["exchange_rate"]["R"]),
++            "bits_worth_of_one_operation":
++                str(report["bits_worth_of_one_operation"]),
++            "procedure_count": report["procedure_count"],
++            "procedures_licensed": report["procedures_licensed"],
++            "all_procedures_licensed": report["all_procedures_licensed"],
++            "reversible_optimal_for_the_same_work":
++                report["same_work_decision"]["reversible_is_optimal"],
++            "refusal_dominates_on_both_axes":
++                decoders["refusal_dominates_on_both_axes"],
++            "target_reach_threshold_moves": reach["threshold_rendered"],
++        }
++        return ToolResult(True, text, figures)
++    report = lt.landauer_thermal_report()
++    same = report["same_work"]
++    counter = report["counter"]
++    normalisation = report["normalisation"]
++    break_even = report["break_even"]
++    per_bit = lt.scientific_string(report["landauer_per_bit_J_lower"])
++    switching = lt.scientific_string(report["constants"]["switching_per_op_J"])
++    text = (
++        f"landauer: k_B T ln 2 at "
++        f"{report['constants']['temperature_K']} K is {per_bit} J per bit "
++        f"erased; one CMOS switching event is {switching} J, "
++        f"{lt.decimal_string(_F(report['constants']['switching_per_op_J']) / _F(report['landauer_per_bit_J_lower']), 2)} "
++        f"times larger; of {report['mark_count']} declared marks "
++        f"{report['marks_holding']} hold; reversible gates erase exactly 0 bits "
++        f"and so force 0 J of Landauer heat, while the same work done "
++        f"irreversibly erases {same['irreversible']['bits_erased']} bits "
++        f"({lt.scientific_string(same['irreversible']['landauer_J_lower'])} J); "
++        f"but the reversible route needs {same['reversible']['operations']} "
++        f"operations against {same['irreversible']['operations']}, so its "
++        f"total heat is "
++        f"{'lower' if same['reversible_route_is_cooler_on_total_heat'] else 'HIGHER'} "
++        f"-- break even needs the switching energy per operation below "
++        f"{lt.scientific_string(break_even['switching_energy_per_op_that_would_break_even_J_lower'])} J, "
++        f"a factor of "
++        f"{lt.decimal_string(_F(break_even['stated_over_break_even_lower']), 2)} "
++        f"away; Gray and binary counting both erase 0 bits "
++        f"({counter['gray_flips']} flips against {counter['binary_flips']} "
++        f"over {counter['states']} states), so a flip is not an erasure; and "
++        f"holding a carrier in the Golay code costs "
++        f"{normalisation['syndrome_erases_bits']} bits of erasure at every "
++        f"normalisation, which the complete decoder avoids by refusing on "
++        f"{normalisation['syndromes_where_complete_decoder_refuses']} of "
++        f"{normalisation['syndromes_total']} syndromes")
++    figures = {
++        "marks_holding": report["marks_holding"],
++        "mark_count": report["mark_count"],
++        "landauer_per_bit_J": str(report["landauer_per_bit_J_lower"]),
++        "switching_per_op_J": str(report["constants"]["switching_per_op_J"]),
++        "reversible_bits_erased": same["reversible"]["bits_erased"],
++        "irreversible_bits_erased": same["irreversible"]["bits_erased"],
++        "landauer_ratio_reversible_over_irreversible":
++            str(same["landauer_ratio_reversible_over_irreversible"]),
++        "total_ratio_reversible_over_irreversible":
++            str(same["total_ratio_reversible_over_irreversible_lower"]),
++        "reversible_route_is_cooler_on_total_heat":
++            same["reversible_route_is_cooler_on_total_heat"],
++        "reversible_route_is_cooler_on_landauer_alone":
++            same["reversible_route_is_cooler_on_landauer_alone"],
++        "break_even_switching_J":
++            str(break_even["switching_energy_per_op_that_would_break_even_J_lower"]),
++        "flips_are_not_erasure": counter["flips_are_not_erasure"],
++        "normalisation_erases_bits": normalisation["syndrome_erases_bits"],
++        "gate_round_conserves_syndrome":
++            normalisation["gate_round_conserves_syndrome"],
++    }
++    return ToolResult(True, text, figures)
++
++
+ def _layer_escalation(arg: str) -> ToolResult:
+     """``tool layer escalation A B`` -- the layer-escalation instrument.
+ 
+@@ -7344,6 +7457,14 @@ TOOLS: Tuple[Tool, ...] = (
+     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
+     # instrument -- three declared questions about a 24-bit ordering, with the
+     # three check values read exactly.
++    Tool("landauer", "reasoning.landauer_thermal", "whether reversible bit "
++         "operations reduce computational temperature: the bits erased, the "
++         "Landauer heat and the CMOS switching heat of every gate, the "
++         "break-even regime solved exactly, the Gray/binary correction and "
++         "the Golay normalisation tax, and with 'optimal' the nine optimal "
++         "operational procedures derived from them", "derive, refuse", (),
++         "studies/LANDAUER_THERMAL_STUDY.md", _landauer,
++         takes="no argument, or 'optimal'"),
+     Tool("bit cost", "reasoning.bit_cost", "the wobble study's bit-cost "
+          "instrument: mean flips per step, the largest single step and the "
+          "Gray ordering's cost on 24-bit addresses, with the three check "
+diff --git a/src/glm_universal/tests/README.md b/src/glm_universal/tests/README.md
+index 4c3f50f..19bf02d 100644
+--- a/src/glm_universal/tests/README.md
++++ b/src/glm_universal/tests/README.md
+@@ -13,7 +13,7 @@
+ 
+ *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+ 
+-*Last altered 24 December 2026 (repository tidy-up: the header count and the `test-files` inline marker now state the current 480 test files, and the sixteen test files that had no row were added to the table).*
++*Last altered 24 December 2026 (repository tidy-up: the header count and the `test-files` inline marker now state the current 481 test files, and the sixteen test files that had no row were added to the table).*
+ 
+ *Last altered 24 December 2026 (Phase 505, `COLOUR_INDUCTION_STUDY.md` §28): updated the `test_colour_induction.py` row from 33 to 34 tests (one test added: `governed_shipping` in `__all__` and the stored block, both `half_logic_zero` and `readable_fitted_probe` shipped with `FITTED` 10 and `FITTED_LEGACY` 9, the shipped solver 1,188 right, 0 wrong, 162 refused, the full shipped ask 1,350 right, 0 wrong, 0 refused in 164 asks, outside 0/0/450 in 91 asks, the fixed controls and the old §18–§27 blocks at legacy controls); live pins in `test_colour_induction.py`, `test_colour_route.py` (live `_ask_loop` 162/0/164), `test_colour_conversation_full.py` (live conversation 1,350 right, 0 wrong, 0 refused, 164 replies) and `test_colour_conversation.py` (untested read question) move to the shipped machine while the stored reports stay; focused tests 109 (77 across six colour, ARC and wiring files, 34 in `test_colour_induction.py`; 32 across the three ask files).*
+ 
+@@ -73,7 +73,7 @@ the `test_nl_composition.py` row to the live 1,870-record harvest (45 prose,
+ records), added the `test_wiring_round.py` row (8 tests), and leveled the
+ 12 language test pins and stored reports to 1,870 / 535 / 356; the new
+ VNA, RGB-inputs and wiring-availability modules are added with their tools
+-and English openings, and the wiring census reads 385 modules, 309
++and English openings, and the wiring census read 385 modules, 309
+ reached, 76 declared, 0 undeclared and 0 stale.*
+ 
+ *Last altered 22 December 2026 (Phase 478, LANGUAGE_PIN_LEVEL_STUDY): the 12 language test files are leveled to the live 1,869-record harvest (45 prose, 534 YAML including 355 study manifests, 87 derivations, 1,290 structured records) and pass 298 of 298 tests (baseline 27 failed, 245 passed over the 11 language files); their stored language reports are re-taken by their own writers and fresh at 8 of 8 and 6 of 6 marks, with no runtime or evaluation change.*
+@@ -593,6 +593,7 @@ if this README drifts from them.
+ | `test_construction_ladder.py` | 47 | The Golay–Paley block and the construction ladder it climbs: the note's own claims recomputed, every rung's minimum norm and kissing number checked against its *generated* theta series, the scaled rungs checked to be their base rungs scaled, the derived containments tried on generated points of the lower rung, the two witnesses that make the ladder a diamond, the quantisers (each landing on its own rung, a scaled quantiser being its base quantiser scaled, and the distances ordered by containment), and the stored measurement — the eleven-rung escalation against the five-rung ladder it replaces, and the length sweep that finds where the rungs stop agreeing | v1.5.0 |
+ | `test_containers.py` | 52 | The three containers of a constant: exact generators and the integer comparison that decides precision, the stream statistics against their closed forms, the certified period (decided from the target's denominator, so the 169-place near-repeat of `sqrt(2)`'s stream is not mistaken for one), and the hull census with both verdicts checked against all 196,560 minimal vectors | v1.4.0 |
+ | `test_companion.py` | 27 | The two companion preprints as a live claim ledger: the transcribed tables, that both studies are covered and every claim settled by a computation, that the hull verdicts are the census's rather than the ledger's, and `report companion` end to end | v1.4.0 |
++| `test_landauer_thermal.py` | 62 | The Landauer thermal instrument (`reasoning/landauer_thermal`): whether reversible bit operations reduce computational temperature. The erasure of every operation measured by enumerating its whole domain (a bijection erases exactly 0, a constant map erases the window, a non-power-of-two collapse is bracketed rather than rounded and an impossible map refused); the Landauer bracket proved to contain the true `k_B T ln 2` and tighter than a part in a thousand; the six declared marks L1-L6, of which three confirm the expected answer and three qualify or refute it -- reversible gates force 0 J of Landauer heat against a positive figure for the same work done irreversibly, but the reversible route's total heat is *higher* at the package's own CMOS constants, the Gray successor checked to move one bit at every state while both counting orders are bijections erasing nothing, and the syndrome map's rank over F2 giving the 12-bit normalisation tax a carrier in the Golay code cannot avoid; the workspace reclamation that defers rather than escapes the erasure; the break-even switching energy solved exactly; exact rendering with no float; and `tool landauer` reachable through the GLM's own toolbox and refusing an argument it does not take; then the derived optimal operational procedure -- the exchange rate R = E_switch/(k_B T ln 2) proved to be switching over Landauer, heat priced in operation equivalents, the exact route comparison with the mutation check that the verdict inverts once the erasure avoided per extra operation exceeds R, the two decoders' popcount calls counted by measurement (1 against 4,096) with the decoder restored afterwards, the target-reach threshold m < 1 + 24/R with an unreachable pair reported rather than priced, the nine procedures P1-P9 each licensed, and `tool landauer optimal` | 29 December 2026 |
+ | `test_lattice_high.py` | 30 | The two rungs above the Leech lattice: the nested Reed–Muller pair and the three-case minimum certificate that makes the 32-dimensional Construction D lattice extremal, its unimodularity and its 146,880 minimal vectors counted by shape; the binary route in 48 dimensions stopping at minimum 2 and the ternary Pless code `C(23)` reaching 6, with the weight enumerator summing to `3^24`; the numerical inputs the `HigherLattices.lean` theorems assume, checked to hold; the exhaustive searches opt-in | v1.5.0 |
+ | `test_shell_sigma.py` | 26 | Delta-sigma with a Leech shell as its alphabet: the matched rule against a covering alphabet at `rho/N`, the separating rule against a finite non-covering one at `B/N` given a hull margin, the closed-form support function agreed against a full sweep of all 196,560 shell vectors, the Gibbs weights and their deterministic realisation with no randomness, each recurrence run in exact `Fraction` arithmetic and matched to its `ShellSigma.lean` bound | v1.5.0 |
+ | `test_lean_deliveries.py` | 9 | The census of a supplied Lean delivery against the build tree (`glm_universal.corpus.lean_deliveries`): every supplied file is classified as identical, same-named or new, a byte-identical copy names the tree file it duplicates, the import count never resolves more imports than it counted, the per-item counts add up to the rows, the tree read is the build tree, and taking the census twice writes nothing into `source_material/` — the numbers themselves are left to the study, because they move when an item is absorbed or filed | Phase 189 |
+@@ -1033,7 +1034,7 @@ agrees with `glm_universal/__init__.py`.
+ 
+ The headline row — how many test files, how many tests, how many subtests —
+ is measured by running the suite over all
+-<!--figure:test-file-count-->480<!--/figure--> files of this directory — <!--figure:test-files-->480 test files<!--/figure--> — and the suite contains `test_figures.py`,
++<!--figure:test-file-count-->481<!--/figure--> files of this directory — <!--figure:test-files-->481 test files<!--/figure--> — and the suite contains `test_figures.py`,
+ which checks the documents that quote that row. While the row counted that
+ file, the figure counted a test file whose own size depended on what the
+ documents said, so two different things got called drift and only one of them
+diff --git a/studies/ITERATION_COST_STUDY.md b/studies/ITERATION_COST_STUDY.md
+index 8e561a1..fb4060a 100644
+--- a/studies/ITERATION_COST_STUDY.md
++++ b/studies/ITERATION_COST_STUDY.md
+@@ -137,7 +137,7 @@ works for tables and not for a sentence, and the sentences were where the drift
+ lived. The block mechanism is now available at the size of a phrase:
+ 
+ ```markdown
+-the suite is <!--figure:test-files-->480 test files<!--/figure--> today
++the suite is <!--figure:test-files-->481 test files<!--/figure--> today
+ ```
+ 
+ The markers are HTML comments, so a reader sees only the number. `--refresh`

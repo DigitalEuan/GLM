@@ -1,0 +1,101 @@
+{
+ "codewords_tested": 512,
+ "correction": "this corrects the earlier claim that a carrier under these gates must be normalised and that reversible gates do not touch the bill: the round has order 3, so at a checkpoint divisible by 3 the carrier is back in the code and the bill is zero",
+ "every_codeword_returns_at_multiples_of_the_period": true,
+ "expected_bits_erased_per_round_if_checkpointing_every_round": {
+  "decimal": 11.5078125,
+  "fraction": "1473/128"
+ },
+ "expected_bits_erased_per_round_with_a_chosen_checkpoint": {
+  "decimal": 0.0,
+  "fraction": "0"
+ },
+ "gate_round_period": 3,
+ "maintenance_is_avoidable_by_checkpoint_choice": true,
+ "maintenance_operation_equivalents_per_round_worst_case": {
+  "decimal": 0.00013485178245283675,
+  "fraction": "2049535659603445955069903022852511249107104733972956743/15198432103188947971318862833018739461125360844800000000000"
+ },
+ "normalisation_bits_each": 12,
+ "per_round": [
+  {
+   "after_rounds": 1,
+   "codewords_tested": 512,
+   "left_the_code": 491,
+   "returned_exactly_to_the_start": 21,
+   "round_count_divisible_by_period": false,
+   "share": {
+    "decimal": 0.958984375,
+    "fraction": "491/512"
+   }
+  },
+  {
+   "after_rounds": 2,
+   "codewords_tested": 512,
+   "left_the_code": 491,
+   "returned_exactly_to_the_start": 21,
+   "round_count_divisible_by_period": false,
+   "share": {
+    "decimal": 0.958984375,
+    "fraction": "491/512"
+   }
+  },
+  {
+   "after_rounds": 3,
+   "codewords_tested": 512,
+   "left_the_code": 0,
+   "returned_exactly_to_the_start": 512,
+   "round_count_divisible_by_period": true,
+   "share": {
+    "decimal": 0.0,
+    "fraction": "0"
+   }
+  },
+  {
+   "after_rounds": 4,
+   "codewords_tested": 512,
+   "left_the_code": 491,
+   "returned_exactly_to_the_start": 21,
+   "round_count_divisible_by_period": false,
+   "share": {
+    "decimal": 0.958984375,
+    "fraction": "491/512"
+   }
+  },
+  {
+   "after_rounds": 5,
+   "codewords_tested": 512,
+   "left_the_code": 491,
+   "returned_exactly_to_the_start": 21,
+   "round_count_divisible_by_period": false,
+   "share": {
+    "decimal": 0.958984375,
+    "fraction": "491/512"
+   }
+  },
+  {
+   "after_rounds": 6,
+   "codewords_tested": 512,
+   "left_the_code": 0,
+   "returned_exactly_to_the_start": 512,
+   "round_count_divisible_by_period": true,
+   "share": {
+    "decimal": 0.0,
+    "fraction": "0"
+   }
+  }
+ ],
+ "rendered": "1.3485e-04",
+ "round_cubed_is_the_identity": true,
+ "rounds_measured": 6,
+ "share_leaving_after_one_round": {
+  "decimal": 0.958984375,
+  "fraction": "491/512"
+ },
+ "share_leaving_after_one_round_rendered": "95.90%",
+ "share_leaving_at_multiples_of_the_period": {
+  "decimal": 0.0,
+  "fraction": "0"
+ },
+ "what_it_means": "holding a carrier deterministic is a real bill at a badly chosen checkpoint and no bill at all at a well chosen one"
+}
