@@ -2,6 +2,11 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 518): an ambiguous read now asks for the
+missing demonstration that settles the tie -- `ask_for` names a separating input
+pair and exactly what each tied rule gives on it, so the caller can supply one
+more worked demonstration instead of guessing.*
+
 What it does
 ------------
 It reads one rule from several worked demonstrations of a binary operation on
@@ -56,7 +61,28 @@ def _refusal(precondition: str, text: str, witness: str = "",
              rule: str = "") -> Dict[str, object]:
     return {"ok": False, "answer": "", "value": "", "rule": rule,
             "says": _SAYS.get(rule, ""), "tied": [], "precondition": precondition,
-            "witness": witness, "text": text}
+            "witness": witness, "ask_for": {}, "text": text}
+
+
+def _probe(tied: Sequence[str]) -> Dict[str, object]:
+    """A demonstration input that separates every tied rule, with each answer.
+
+    Scans positive integer pairs in a fixed order and takes the first input on
+    which the tied operations are all defined and do not all agree.  Exact
+    throughout; the answer map names each tied rule's value as a rational.
+    """
+    for a in range(1, 10):
+        for b in range(1, 10):
+            values = {name: apply_rule(name, Fraction(a), Fraction(b))
+                      for name in tied}
+            if any(v is None for v in values.values()):
+                continue
+            if len({str(v) for v in values.values()}) > 1:
+                return {
+                    "input": f"{a}, {b}",
+                    "answers": {name: render(v) for name, v in values.items()},
+                }
+    return {}
 
 
 def _number(text: str) -> Optional[Fraction]:
@@ -152,15 +178,23 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
                         "demonstration, so no rule is read",
                         "none of the declared operations")
     if len(tied) > 1:
+        probe = _probe(tied)
+        ask = ""
+        if probe:
+            answers = ", ".join(f"{name} gives {value}"
+                                 for name, value in probe["answers"].items())
+            ask = (f"; ask for a demonstration with input {probe['input']} "
+                   f"({answers}) to settle the tie")
         return {**_refusal("ambiguity",
                            "refused: more than one declared operation fits "
-                           "every demonstration: " + ", ".join(tied),
+                           "every demonstration: " + ", ".join(tied) + ask,
                            ", ".join(tied)),
-                "tied": tied}
+                "tied": tied, "ask_for": probe}
     name = tied[0]
     return {"ok": True, "answer": "", "value": "", "rule": name,
             "says": _SAYS[name], "tied": [name], "precondition": "",
-            "witness": "", "text": f"the rule is {name}: {_SAYS[name]}"}
+            "witness": "", "ask_for": {},
+            "text": f"the rule is {name}: {_SAYS[name]}"}
 
 
 def work_out(demonstrations: Sequence[str],
@@ -185,7 +219,7 @@ def work_out(demonstrations: Sequence[str],
     described = _DESCRIBED[name].format(a=render(a), b=render(b))
     return {"ok": True, "answer": rendered, "value": rendered, "rule": name,
             "says": _SAYS[name], "tied": [name], "precondition": "",
-            "witness": "", "described": described,
+            "witness": "", "ask_for": {}, "described": described,
             "text": f"{described} = {rendered}"}
 
 

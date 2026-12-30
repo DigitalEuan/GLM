@@ -6,6 +6,10 @@ no rule or more than one rule fits).
 
 *Last altered 30 December 2026 (Phase 517): `tool rule demos` and its five
 English phrase openings are tested in `TestToolSurface`.*
+
+*Last altered 30 December 2026 (Phase 518): the ambiguity refusal's `ask_for`
+probe -- a demonstration input that separates the tied rules -- is tested, and
+feeding that demonstration settles the tie; `tool rule demos` reports the probe.*
 """
 
 from fractions import Fraction
@@ -109,6 +113,30 @@ class TestHelpers:
         assert rid.parse_inputs("3, 5") == (Fraction(3), Fraction(5))
         assert rid.parse_inputs("3, 5, 7") is None
 
+    def test_an_ambiguous_read_asks_for_a_separating_demonstration(self):
+        got = rid.work_out(["2, 2 -> 4"], "3, 3")
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        ask = got["ask_for"]
+        assert ask["input"] == "1, 1"
+        assert ask["answers"] == {"add": "2", "multiply": "1"}
+        assert "ask for a demonstration with input 1, 1" in got["text"]
+        assert got["tied"] == ["add", "multiply"]
+
+    def test_feeding_the_asked_demonstration_settles_the_tie(self):
+        asked = rid.work_out(["2, 2 -> 4"], "3, 3")
+        probe = asked["ask_for"]
+        for name, value in probe["answers"].items():
+            settled = rid.work_out(
+                ["2, 2 -> 4", f"{probe['input']} -> {value}"], "3, 3")
+            assert settled["ok"]
+            assert settled["rule"] == name
+            assert settled["ask_for"] == {}
+
+    def test_a_clean_refusal_and_an_answer_carry_no_probe(self):
+        assert rid.work_out(["2, 3 -> 100"], "1, 2")["ask_for"] == {}
+        assert rid.work_out(["2, 3 -> 6", "4, 5 -> 20"], "3, 5")["ask_for"] == {}
+        assert rid.work_out([], "1, 2")["ask_for"] == {}
+
     def test_apply_rule_refuses_a_zero_divisor(self):
         assert rid.apply_rule("divide", Fraction(1), Fraction(0)) is None
         assert rid.apply_rule("add", Fraction(1), Fraction(2)) == Fraction(3)
@@ -165,6 +193,16 @@ class TestToolSurface:
         missing = tb.run_tool("tool rule demos 1, 2 -> 3")
         assert not missing.ok and missing.figures["precondition"] == "data"
         assert "refused" in missing.text
+
+    def test_the_tool_reports_the_missing_demonstration_on_ambiguity(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 2, 2 -> 4 ? 3, 3")
+        assert not result.ok
+        assert result.figures["precondition"] == "ambiguity"
+        assert result.figures["ask_for_input"] == "1, 1"
+        assert result.figures["ask_for_answers"] == {"add": "2",
+                                                      "multiply": "1"}
+        assert "ask for a demonstration" in result.text
 
     def test_english_openings_reach_the_tool(self):
         from glm_universal.runtime import toolbox as tb

@@ -4,9 +4,9 @@
 
 **Question.** Can the GLM read one exact binary rule from several worked demonstrations of an arithmetic operation, apply it to a new pair of inputs, and refuse when the demonstrations fit no rule, more than one rule, or bad data?
 
-**Verdict.** Yes. The demonstration reader `reasoning/rule_induction_demos.py` reads one declared operation (add, subtract, reverse subtract, multiply, divide, reverse divide, average) that reproduces every worked demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity` (naming every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a, b>` and through English phrase openings. All five marks hold: R1 the unique fit is read and applied exactly, R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad data is a `data` refusal, R4 all seven declared operations are covered with exact rationals and no float, R5 the tool and phrase openings reach the reader with no old answer moved.
+**Verdict.** Yes. The demonstration reader `reasoning/rule_induction_demos.py` reads one declared operation (add, subtract, reverse subtract, multiply, divide, reverse divide, average) that reproduces every worked demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity` (naming every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a, b>` and through English phrase openings. All six marks hold: R1 the unique fit is read and applied exactly, R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad data is a `data` refusal, R4 all seven declared operations are covered with exact rationals and no float, R5 the tool and phrase openings reach the reader with no old answer moved, R6 an ambiguous refusal asks for the missing demonstration that settles the tie (`ask_for`: a separating input pair and each tied rule's answer) and feeding either answer settles it.
 
-**Deciding figure.** 5 of 5 marks R1-R5 met: 7 declared operations, 22 tests pass in `test_rule_induction_demos.py`, 3 refusal classes (`data`, `law`, `ambiguity`), 0 float sites in the module, 0 old answers moved.
+**Deciding figure.** 6 of 6 marks R1-R6 met: 7 declared operations, 26 tests pass in `test_rule_induction_demos.py`, 3 refusal classes (`data`, `law`, `ambiguity`), 1 separating probe asked on a tie, 0 float sites in the module, 0 old answers moved.
 
 **Recomputed by.** `glm_universal.reasoning.rule_induction_demos.work_out`
 
@@ -14,7 +14,7 @@
 
 *Created 30 December 2026 (Phase 517: the cold rule-induction demonstration reader of Phase 513 is made reachable as `tool rule demos`, with English phrase openings and this study; marks R1-R5 fixed here).*
 
-*Last altered 30 December 2026 (Phase 517).*
+*Last altered 30 December 2026 (Phase 518: mark R6 is added -- an ambiguous read asks for the missing demonstration that settles the tie, with `ask_for` naming a separating input pair and each tied rule's answer; `tool rule demos` reports the probe; 4 tests are added, 26 in all).*
 
 ## 1. The reader
 
@@ -22,7 +22,9 @@
 
 The module refuses rather than guesses: `data` for no demonstration, a hole or a value that is not a rational, a malformed new pair, or a chosen operation that divides by zero; `law` when no declared operation fits every demonstration; `ambiguity` when more than one declared operation fits, with every tied rule named. All values are exact `Fraction`s and the module has no float site (D7).
 
-The demonstration reader `reasoning/rule_induction_demos.py` reads one declared operation (add, subtract, reverse subtract, multiply, divide, reverse divide, average) that reproduces every worked demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity` (naming every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a, b>` and through English phrase openings. All five marks hold: R1 the unique fit is read and applied exactly, R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad data is a `data` refusal, R4 all seven declared operations are covered with exact rationals and no float, R5 the tool and phrase openings reach the reader with no old answer moved.
+When more than one declared operation fits every demonstration, the refusal names every tied rule and also carries `ask_for`: a positive integer input pair on which the tied rules disagree, with the exact answer each tied rule gives on it (`input` and `answers`). The caller can ask for that one missing worked demonstration, and whichever answer it gives leaves only the rules that give it; feeding either answer settles the tie. When no rule is tied (a clean answer or a `data` or `law` refusal), `ask_for` is empty.
+
+The demonstration reader `reasoning/rule_induction_demos.py` reads one declared operation (add, subtract, reverse subtract, multiply, divide, reverse divide, average) that reproduces every worked demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity` (naming every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a, b>` and through English phrase openings. All six marks hold: R1 the unique fit is read and applied exactly, R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad data is a `data` refusal, R4 all seven declared operations are covered with exact rationals and no float, R5 the tool and phrase openings reach the reader with no old answer moved, R6 an ambiguous refusal asks for the missing demonstration that settles the tie (`ask_for`: a separating input pair and each tied rule's answer) and feeding either answer settles it.
 
 ## 2. The marks
 
@@ -33,14 +35,15 @@ The demonstration reader `reasoning/rule_induction_demos.py` reads one declared 
 | **R3** | no fitting rule is a `law` refusal and bad data or a missing new pair is a `data` refusal | `TestRefusals` and the tool's refusal tests |
 | **R4** | all seven declared operations are covered, values are exact rationals, and the module has no float site | `OPERATIONS` and `apply_rule` tests; `exactness.module_float_sites` is empty |
 | **R5** | the reader is reached as `tool rule demos` and through English phrase openings, with no old answer moved | toolbox registration, the five phrase openings, and the tool tests |
+| **R6** | an ambiguous refusal asks for the missing demonstration that settles the tie (`ask_for`: a separating input pair and each tied rule's answer) and feeding either answer settles it | `ask_for` on `work_out(["2, 2 -> 4"], "3, 3")`, the refusals with an empty probe, and the tool's `ask_for_input` and `ask_for_answers` |
 
-All five marks hold: R1-R5 met. Yes: the reader answers exact arithmetic demonstrations on rationals only.
+All six marks hold: R1-R6 met. Yes: the reader answers exact arithmetic demonstrations on rationals only.
 
-The figures are 7 declared operations, 22 tests in `test_rule_induction_demos.py` (17 supplied by Phase 513 plus 5 for the wider tool surface), 3 refusal classes (`data`, `law`, `ambiguity`), 0 float sites in the module, and 0 old answers moved: the tool is a new entry in the toolbox and its phrase openings are new patterns, so no existing tool route or answer changes.
+The figures are 6 of 6 marks R1-R6 met, 7 declared operations, 26 tests in `test_rule_induction_demos.py` (17 supplied by Phase 513, 5 for the Phase 517 tool surface, 4 for the Phase 518 missing-input probe), 3 refusal classes (`data`, `law`, `ambiguity`), 1 separating probe asked on a tie (`1, 1` for `add` against `multiply`: `add` gives 2, `multiply` gives 1), 0 float sites in the module, and 0 old answers moved: the tool is a new entry in the toolbox and its phrase openings are new patterns, so no existing tool route or answer changes.
 
 ## 3. The tool and the phrase openings
 
-`tool rule demos a, b -> answer ; ... ? a, b` hands the demonstrations and the new pair to `work_out`, and reports the rule, the worked relation and the exact answer; on a refusal it reports the precondition and every tied rule. With no argument it lists the 7 declared operations and the usage.
+`tool rule demos a, b -> answer ; ... ? a, b` hands the demonstrations and the new pair to `work_out`, and reports the rule, the worked relation and the exact answer; on a refusal it reports the precondition and every tied rule, and on an ambiguous read it also reports the asked-for missing demonstration (`ask_for_input` and `ask_for_answers`). With no argument it lists the 7 declared operations and the usage.
 
 The English phrase openings route a question to the tool:
 
@@ -53,12 +56,12 @@ The reader answers only arithmetic demonstrations on exact rationals. It does no
 
 ## 4. Files and checks
 
-* The reader: `src/glm_universal/reasoning/rule_induction_demos.py` (unchanged from Phase 513).
+* The reader: `src/glm_universal/reasoning/rule_induction_demos.py` (Phase 513; the Phase 518 `ask_for` probe added).
 * The tool and phrase openings: `src/glm_universal/runtime/toolbox.py`.
-* The tests: `src/glm_universal/tests/test_rule_induction_demos.py` (22 tests).
+* The tests: `src/glm_universal/tests/test_rule_induction_demos.py` (26 tests).
 * This study: `studies/RULE_INDUCTION_DEMOS_STUDY.md` and `studies/RULE_INDUCTION_DEMOS_STUDY.yaml`.
 * Prior work: Phase 513 `reasoning/rule_induction_demos.py`; `reasoning/README.md` row.
 
 Focused checks: `pytest src/glm_universal/tests/test_rule_induction_demos.py -q`, `pytest src/glm_universal/tests/test_wiring_round.py -k "availability or reasoning_wiring_census" -q`, `study_manifest --show RULE_INDUCTION_DEMOS_STUDY`, `tools dates`, `tools brief --check`, `git diff --check`.
 
-*Last altered 30 December 2026 (Phase 517).*
+*Last altered 30 December 2026 (Phase 518).*

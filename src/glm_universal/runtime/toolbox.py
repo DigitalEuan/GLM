@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 518: `tool rule demos` reports the missing
+demonstration an ambiguous read asks for (`ask_for_input` and
+`ask_for_answers`), from the new `ask_for` field of
+`reasoning/rule_induction_demos.py`; feeding that demonstration settles the
+tie).
+
 Last altered 30 December 2026 (Phase 517: the cold rule-induction demonstration
 reader `reasoning/rule_induction_demos.py` is wired as `tool rule demos a, b ->
 answer ; ... ? a, b` -- the unique declared operation that fits every worked
@@ -6736,7 +6742,8 @@ def _rule_demos(arg: str) -> ToolResult:
     operations (add, subtract, reverse subtract, multiply, divide, reverse
     divide, average), exact ``Fraction`` values throughout, no float.  A refusal
     names its precondition (``data``, ``law`` or ``ambiguity``) and, for
-    ambiguity, every tied rule.  About 1 ms.
+    ambiguity, every tied rule and the separating demonstration input it asks
+    for (what each tied rule would give on it).  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
@@ -6759,6 +6766,7 @@ def _rule_demos(arg: str) -> ToolResult:
     left, right = text.rsplit("?", 1)
     demonstrations = [part.strip() for part in left.split(";") if part.strip()]
     got = rid.work_out(demonstrations, right.strip())
+    ask = got.get("ask_for") or {}
     figures = {
         "ok": bool(got["ok"]),
         "rule": str(got["rule"]),
@@ -6768,6 +6776,9 @@ def _rule_demos(arg: str) -> ToolResult:
         "tied": [str(name) for name in got["tied"]],
         "precondition": str(got["precondition"]),
         "witness": str(got["witness"]),
+        "ask_for_input": str(ask.get("input", "")),
+        "ask_for_answers": {str(name): str(value)
+                            for name, value in (ask.get("answers") or {}).items()},
         "demonstrations": len(demonstrations),
     }
     if not got["ok"]:
