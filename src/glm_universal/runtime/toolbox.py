@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 529: `tool rule demos` closes the ask
+loop -- a request may supply answers after `!` (`tool rule demos 2, 2 -> 4 ?
+3, 3 ! 1`), and the reader feeds the asked separating demonstration back in and
+reads again until the rule is unique or the supplied answers (the budget) run
+out; figures report `rounds`, `asked`, `fed`, `budget`, `stopped` and
+`budget_exhausted`).
+
 Last altered 30 December 2026 (Phase 528: `rule_induction_demos.py` gains an
 eighth declared operation, `harmonic mean` (`2 * a * b / (a + b)`), so
 `tool rule demos` lists 8 operations and reads, solves, checks, names and
@@ -6881,12 +6888,19 @@ def _rule_demos(arg: str) -> ToolResult:
     and `other_relations` every other declared operation that gives the stated
     answer on those inputs, or says none does, and asks in `separating` for
     the missing demonstration that separates the unique rule from each such
-    operation (an input pair and the exact answer each rule gives on it).
+    operation (an input pair and the exact answer each rule gives on it).  A
+    request may also close the ask loop by supplying answers after `!`
+    (`tool rule demos 2, 2 -> 4 ? 3, 3 ! 1`, several answers separated by
+    `;`), with the number of supplied answers as the budget: the reader feeds
+    the asked separating demonstration back in and reads again until the rule
+    is unique or the budget runs out, reporting `rounds`, `asked`, `fed`,
+    `budget`, `stopped` and `budget_exhausted`.
     About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
     solve_usage = "tool rule demos a, b -> answer ; ... ? ?, b -> answer"
+    ask_usage = "tool rule demos a, b -> answer ; ... ? a, b ! answer ; ..."
     text = arg.strip()
     if not text:
         names = ", ".join(f"{name} ({says})" for name, says, _d in rid.OPERATIONS)
@@ -6896,10 +6910,19 @@ def _rule_demos(arg: str) -> ToolResult:
             f"give worked demonstrations and a new pair, e.g. "
             f"`{usage}` or `tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5`; "
             f"or solve a missing input operand with `{solve_usage}`, e.g. "
-            f"`tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? ?, 5 -> 15`",
+            f"`tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? ?, 5 -> 15`; "
+            f"closure of the ask loop with supplied answers, e.g. "
+            f"`{ask_usage}`",
+            # figures below keep the declared operation count and names
             {"operations": len(rid.OPERATIONS),
              "operation_names": [name for name, _s, _d in rid.OPERATIONS],
              "takes": usage})
+    supplied_answers: Optional[List[str]] = None
+    if "!" in text:
+        before_ask, after_ask = text.split("!", 1)
+        text = before_ask.strip()
+        supplied_answers = [part.strip() for part in after_ask.split(";")
+                            if part.strip()]
     if "?" not in text:
         return ToolResult(
             False,
@@ -6913,7 +6936,13 @@ def _rule_demos(arg: str) -> ToolResult:
             f"{usage}", {"precondition": "data", "usage": usage})
     left, right = split
     demonstrations = [part.strip() for part in left.split(";") if part.strip()]
-    got = rid.work_out(demonstrations, right)
+    if supplied_answers is None:
+        got = rid.work_out(demonstrations, right)
+    else:
+        remaining = iter(supplied_answers)
+        got = rid.ask_until_unique(
+            demonstrations, right, lambda _ask: next(remaining),
+            budget=len(supplied_answers))
     ask = got.get("ask_for") or {}
     outlier = got.get("outlier") or {}
     outliers = got.get("outlier_candidates") or []
@@ -6961,6 +6990,14 @@ def _rule_demos(arg: str) -> ToolResult:
         "failed": int(got.get("failed", 0)),
         "missing": str(got.get("missing", "")),
         "relation": str(got.get("relation", "")),
+        "rounds": int(got.get("rounds", 0)),
+        "asked": [
+            f"{item['input']} -> {item['answer']}"
+            for item in (got.get("asked") or [])],
+        "fed": [str(line) for line in (got.get("fed") or [])],
+        "budget": int(got.get("budget", 0)),
+        "stopped": str(got.get("stopped", "")),
+        "budget_exhausted": bool(got.get("budget_exhausted", False)),
         "demonstrations": len(demonstrations),
     }
     if not got["ok"]:
@@ -6974,6 +7011,12 @@ def _rule_demos(arg: str) -> ToolResult:
         extra = "; filled " + "; ".join(
             f"{item['demonstration']} as {item['line']} "
             f"({item['described']} = {item['answer']})" for item in filled)
+    asked_items = got.get("asked") or []
+    total = len(demonstrations) + len(asked_items)
+    if asked_items:
+        extra += ("; asked " + "; ".join(
+            f"{item['input']} -> {item['answer']}" for item in asked_items)
+            + " and fed in")
     missing = str(got.get("missing", ""))
     if missing:
         label = "first" if missing == "a" else "second"
@@ -6982,11 +7025,11 @@ def _rule_demos(arg: str) -> ToolResult:
             True,
             f"rule demos: the rule is {got['rule']}: {got['says']}; the missing "
             f"{label} operand {missing} is {got['answer']}: {relation} "
-            f"(from {len(demonstrations)} demonstrations){extra}", figures)
+            f"(from {total} demonstrations){extra}", figures)
     return ToolResult(
         True,
         f"rule demos: the rule is {got['rule']}: {got['says']}; "
-        f"{described} = {got['answer']} (from {len(demonstrations)} "
+        f"{described} = {got['answer']} (from {total} "
         f"demonstrations){extra}", figures)
 
 
@@ -7920,7 +7963,8 @@ TOOLS: Tuple[Tool, ...] = (
          "derive, refusal", (), "studies/RULE_INDUCTION_DEMOS_STUDY.md",
          _rule_demos, takes="a, b -> answer ; ... ? a, b, or a, b -> answer ; "
          "c, d -> answer to check several proposals, or ? ?, b -> answer to "
-         "solve a missing operand, or nothing for the declared operations"),
+         "solve a missing operand, or ! answer ; ... to close the ask loop, "
+         "or nothing for the declared operations"),
     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
     # instrument -- three declared questions about a 24-bit ordering, with the
     # three check values read exactly.

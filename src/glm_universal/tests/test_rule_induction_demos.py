@@ -72,6 +72,14 @@ rule demos` reports `separating`.*
 read, applied, solved for either missing operand, checked, named in
 `other_rules` with its exact relation, and given a separating demonstration
 like the other declared operations; `tool rule demos` lists eight operations.
+
+*Last altered 30 December 2026 (Phase 529): `ask_until_unique` closes the ask
+loop -- on an ambiguous read it calls the caller's oracle for the answer on the
+asked separating input, feeds that worked demonstration back in and reads again
+until the rule is unique, the oracle declines, another refusal arises or the
+budget runs out; the result carries `asked`, `rounds`, `budget`, `stopped`,
+`budget_exhausted` and `fed`; `tool rule demos ... ! answers` closes the loop
+with supplied answers as the budget.
 """
 
 from fractions import Fraction
@@ -267,7 +275,7 @@ class TestHelpers:
         assert rid.__all__ == ["OPERATIONS", "parse_demonstration",
                                "parse_inputs", "fits", "apply_rule",
                                "solve_for", "check_answer", "induce_rule",
-                               "work_out"]
+                               "work_out", "ask_until_unique"]
 
 
 class TestMissingOperand:
@@ -893,6 +901,178 @@ class TestCheckSeveralAnswers:
             "separating": []}
 
 
+class TestAskLoop:
+    def test_ask_loop_settles_add_with_the_asked_answer(self):
+        seen = []
+
+        def oracle(probe):
+            seen.append(probe)
+            return probe["answers"]["add"]
+
+        got = rid.ask_until_unique(["2, 2 -> 4"], "3, 3", oracle)
+        assert got["ok"] and got["rule"] == "add" and got["answer"] == "6"
+        assert seen == [{"input": "1, 1",
+                         "answers": {"add": "2", "multiply": "1"}}]
+        assert got["rounds"] == 1
+        assert got["asked"] == [{"input": "1, 1",
+                                 "tied": ["add", "multiply"],
+                                 "answer": "2",
+                                 "demonstration": "1, 1 -> 2"}]
+        assert got["fed"] == ["1, 1 -> 2"]
+        assert got["budget"] == 8 and got["stopped"] == "unique"
+        assert got["budget_exhausted"] is False
+        assert "asked 1, 1 -> 2 and read the unique rule add" in got["text"]
+
+    def test_ask_loop_settles_multiply_with_the_other_answer(self):
+        got = rid.ask_until_unique(
+            ["2, 2 -> 4"], "3, 3",
+            lambda probe: probe["answers"]["multiply"])
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["answer"] == "9"
+        assert got["fed"] == ["1, 1 -> 1"]
+        assert got["rounds"] == 1 and got["stopped"] == "unique"
+        assert "asked 1, 1 -> 1 and read the unique rule multiply" in got["text"]
+
+    def test_ask_loop_takes_two_rounds_to_reach_average(self):
+        replies = iter(["1", "3/2"])
+        probes = []
+
+        def oracle(probe):
+            probes.append(probe)
+            return next(replies)
+
+        got = rid.ask_until_unique(["0, 0 -> 0"], "5, 5", oracle)
+        assert got["ok"] and got["rule"] == "average" and got["answer"] == "5"
+        assert [probe["input"] for probe in probes] == ["1, 1", "1, 2"]
+        assert probes[0]["answers"]["add"] == "2"
+        assert probes[1]["answers"] == {"multiply": "2", "average": "3/2"}
+        assert got["rounds"] == 2
+        assert [item["tied"] for item in got["asked"]] == [
+            ["add", "subtract", "reverse subtract", "multiply", "average"],
+            ["multiply", "average"]]
+        assert got["fed"] == ["1, 1 -> 1", "1, 2 -> 3/2"]
+        assert ("asked 1, 1 -> 1; 1, 2 -> 3/2 and read the unique rule "
+                "average") in got["text"]
+
+    def test_ask_loop_with_zero_budget_asks_nothing(self):
+        def oracle(_probe):
+            raise AssertionError("oracle must not be called")
+
+        got = rid.ask_until_unique(["2, 2 -> 4"], "3, 3", oracle,
+                                   budget=0)
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["tied"] == ["add", "multiply"]
+        assert got["rounds"] == 0 and got["asked"] == [] and got["fed"] == []
+        assert got["budget"] == 0 and got["stopped"] == "budget"
+        assert got["budget_exhausted"] is True
+        assert "budget of 0 runs out with the rule still not unique" in got["text"]
+
+    def test_ask_loop_stops_when_the_budget_runs_out(self):
+        got = rid.ask_until_unique(["0, 0 -> 0"], "5, 5",
+                                   lambda _probe: "1", budget=1)
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["tied"] == ["multiply", "average"]
+        assert got["rounds"] == 1 and got["fed"] == ["1, 1 -> 1"]
+        assert got["budget"] == 1 and got["stopped"] == "budget"
+        assert got["budget_exhausted"] is True
+        assert "budget of 1 runs out with the rule still not unique" in got["text"]
+        assert "ask for a demonstration with input 1, 2" in got["text"]
+
+    def test_ask_loop_stops_when_the_oracle_declines(self):
+        calls = []
+
+        def oracle(probe):
+            calls.append(probe["input"])
+            return None
+
+        got = rid.ask_until_unique(["2, 2 -> 4"], "3, 3", oracle)
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["tied"] == ["add", "multiply"]
+        assert calls == ["1, 1"]
+        assert got["rounds"] == 0 and got["stopped"] == "declined"
+        assert got["budget_exhausted"] is False
+        assert "the oracle gives no answer" in got["text"]
+
+    def test_ask_loop_refuses_a_non_rational_oracle_answer(self):
+        got = rid.ask_until_unique(["2, 2 -> 4"], "3, 3",
+                                   lambda _probe: "abc")
+        assert not got["ok"] and got["precondition"] == "data"
+        assert got["witness"] == "abc" and got["tied"] == ["add", "multiply"]
+        assert got["rounds"] == 0 and got["stopped"] == "refused"
+        assert "is not a rational" in got["text"]
+
+    def test_ask_loop_refuses_a_bad_budget_or_oracle(self):
+        for budget in (-1, "2", 1.5):
+            got = rid.ask_until_unique(["2, 2 -> 4"], "3, 3",
+                                       lambda _probe: "2", budget=budget)
+            assert not got["ok"] and got["precondition"] == "data", budget
+            assert "non-negative whole number" in got["text"], budget
+        not_callable = rid.ask_until_unique(["2, 2 -> 4"], "3, 3", "2")
+        assert not not_callable["ok"]
+        assert not_callable["precondition"] == "data"
+        assert "not callable" in not_callable["text"]
+
+    def test_ask_loop_returns_an_already_unique_rule_without_asking(self):
+        def oracle(_probe):
+            raise AssertionError("oracle must not be called")
+
+        got = rid.ask_until_unique(["2, 3 -> 6", "4, 5 -> 20"], "3, 5",
+                                   oracle)
+        assert got["ok"] and got["rule"] == "multiply" and got["answer"] == "15"
+        assert got["rounds"] == 0 and got["asked"] == [] and got["fed"] == []
+        assert got["stopped"] == "unique"
+        assert got["budget_exhausted"] is False
+        assert got["text"] == "3 * 5 = 15"
+
+    def test_ask_loop_stops_on_a_law_refusal(self):
+        got = rid.ask_until_unique(["2, 3 -> 100"], "1, 2",
+                                   lambda _probe: "1")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["rounds"] == 0 and got["asked"] == []
+        assert got["stopped"] == "refused"
+
+    def test_ask_loop_off_list_answer_ends_in_a_law_refusal(self):
+        got = rid.ask_until_unique(["2, 2 -> 4"], "3, 3",
+                                   lambda _probe: "5")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["rule"] == "" and got["answer"] == ""
+        assert got["rounds"] == 1 and got["fed"] == ["1, 1 -> 5"]
+        assert got["stopped"] == "refused" and got["budget_exhausted"] is False
+        assert "asked 1, 1 -> 5" in got["text"]
+
+    def test_ask_loop_settles_harmonic_mean_against_average(self):
+        probes = []
+
+        def oracle(probe):
+            probes.append(probe)
+            return probe["answers"]["harmonic mean"]
+
+        got = rid.ask_until_unique(["2, 2 -> 2"], "3, 5", oracle)
+        assert got["ok"] and got["rule"] == "harmonic mean"
+        assert got["answer"] == "15/4"
+        assert probes == [{"input": "1, 2",
+                           "answers": {"average": "3/2",
+                                       "harmonic mean": "4/3"}}]
+        assert got["fed"] == ["1, 2 -> 4/3"]
+        assert got["rounds"] == 1 and got["stopped"] == "unique"
+
+    def test_ask_loop_checks_a_new_pair_after_settling(self):
+        got = rid.ask_until_unique(["2, 2 -> 4"], "3, 3 -> 6",
+                                   lambda _probe: "2")
+        assert got["ok"] and got["rule"] == "add"
+        assert got["holds"] is True and got["stated"] == "6"
+        assert got["answer"] == "6" and got["rounds"] == 1
+        assert "asked 1, 1 -> 2 and read the unique rule add" in got["text"]
+
+    def test_ask_loop_renders_a_fractional_oracle_answer(self):
+        got = rid.ask_until_unique(
+            ["0, 0 -> 0"], "5, 5",
+            lambda probe: Fraction(3, 2) if probe["input"] == "1, 2" else 1)
+        assert got["ok"] and got["rule"] == "average" and got["answer"] == "5"
+        assert got["asked"][1]["answer"] == "3/2"
+        assert got["fed"] == ["1, 1 -> 1", "1, 2 -> 3/2"]
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -1251,3 +1431,52 @@ class TestToolSurface:
                 f"apply the rule from the demonstrations {arg}",
                 f"rule demos {arg}"):
             assert tb.phrase_tool(phrase) == f"tool rule demos {arg}"
+
+    def test_the_tool_closes_the_ask_loop_with_supplied_answers(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 2, 2 -> 4 ? 3, 3 ! 1")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "multiply"
+        assert result.figures["answer"] == "9"
+        assert result.figures["rounds"] == 1
+        assert result.figures["asked"] == ["1, 1 -> 1"]
+        assert result.figures["fed"] == ["1, 1 -> 1"]
+        assert result.figures["budget"] == 1
+        assert result.figures["stopped"] == "unique"
+        assert result.figures["budget_exhausted"] is False
+        assert "asked 1, 1 -> 1 and fed in" in result.text
+        assert "(from 2 demonstrations)" in result.text
+
+    def test_the_tool_closes_a_two_round_ask_loop(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 0, 0 -> 0 ? 5, 5 ! 1 ; 3/2")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "average"
+        assert result.figures["answer"] == "5"
+        assert result.figures["rounds"] == 2
+        assert result.figures["asked"] == ["1, 1 -> 1", "1, 2 -> 3/2"]
+        assert result.figures["fed"] == ["1, 1 -> 1", "1, 2 -> 3/2"]
+        assert result.figures["budget"] == 2
+        assert result.figures["stopped"] == "unique"
+        assert "asked 1, 1 -> 1; 1, 2 -> 3/2 and fed in" in result.text
+
+    def test_the_tool_reports_an_exhausted_ask_budget(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 0, 0 -> 0 ? 5, 5 ! 1")
+        assert not result.ok
+        assert result.figures["precondition"] == "ambiguity"
+        assert result.figures["tied"] == ["multiply", "average"]
+        assert result.figures["rounds"] == 1
+        assert result.figures["asked"] == ["1, 1 -> 1"]
+        assert result.figures["budget"] == 1
+        assert result.figures["stopped"] == "budget"
+        assert result.figures["budget_exhausted"] is True
+        assert "budget of 1 runs out with the rule still not unique" in result.text
+        assert "ask for a demonstration with input 1, 2" in result.text
+
+    def test_english_opening_reaches_the_ask_loop(self):
+        from glm_universal.runtime import toolbox as tb
+        arg = "2, 2 -> 4 ? 3, 3 ! 1"
+        assert tb.phrase_tool(
+            f"read the rule from the worked demonstrations {arg}"
+        ) == f"tool rule demos {arg}"

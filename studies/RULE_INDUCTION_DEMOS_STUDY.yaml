@@ -1,5 +1,5 @@
 controls: []
-deciding_figure: '16 of 16 marks R1-R16 met: 8 declared operations, 113 tests pass in `test_rule_induction_demos.py`,
+deciding_figure: '17 of 17 marks R1-R17 met: 8 declared operations, 131 tests pass in `test_rule_induction_demos.py`,
   3 refusal classes (`data`, `law`, `ambiguity`), 1 separating probe asked on a tie, 1 missing worked
   answer filled from the unique rule, 1 missing input operand solved from a stated answer, 1 missing input
   operand filled in a demonstration, 1 conflict diagnosis (single outlier named; 2 candidates listed and
@@ -11,8 +11,10 @@ deciding_figure: '16 of 16 marks R1-R16 met: 8 declared operations, 113 tests pa
   named for `2, 2 -> 1`), 1 separating demonstration asked for a false answer (a false `3, 5 -> 8` under
   `multiply` asks for input `1, 1`: `multiply` gives 1, `add` gives 2), 1 eighth declared operation (`harmonic
   mean` read from `1, 2 -> 4/3 ; 2, 3 -> 12/5`: `3, 5` answers `15/4`, `?, 3 -> 12/5` solves to `2`, a
-  false `1, 2 -> 3/2` names `average` and asks for input `1, 2`), 0 float sites in the module, 0 old answers
-  moved.'
+  false `1, 2 -> 3/2` names `average` and asks for input `1, 2`), 1 ask loop closed (`2, 2 -> 4` asks
+  for `1, 1`; answer `1` gives `multiply` in one round; `0, 0 -> 0` with answers `1` then `3/2` gives
+  `average` in two rounds; budget 1 with answer `1` stops ambiguous and names `multiply` and `average`),
+  0 float sites in the module, 0 old answers moved.'
 directives:
 - D7
 evidence: []
@@ -59,6 +61,7 @@ marks:
   - R15
   - R14
   - R16
+  - R17
   met:
   - R1
   - R2
@@ -76,6 +79,7 @@ marks:
   - R15
   - R14
   - R16
+  - R17
   missed: []
 perturbations: []
 phase: 0
@@ -108,7 +112,7 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   (add, subtract, reverse subtract, multiply, divide, reverse divide, average, harmonic mean) that reproduces
   every worked demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity`
   (naming every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a,
-  b>` and through English phrase openings. All sixteen marks hold: R1 the unique fit is read and applied
+  b>` and through English phrase openings. All seventeen marks hold: R1 the unique fit is read and applied
   exactly, R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad
   data is a `data` refusal, R4 all eight declared operations are covered with exact rationals and no float,
   R5 the tool and phrase openings reach the reader with no old answer moved, R6 an ambiguous refusal asks
@@ -142,5 +146,10 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   missing demonstration that separates the unique rule from that operation (`separating`: an input pair
   and the exact answer each rule gives on it, or empty when none fits or the answer holds), R16 an eighth
   declared operation, `harmonic mean` (`2 * a * b / (a + b)`), is read, applied, solved for either missing
-  operand, checked, and named with its separating demonstration.'
+  operand, checked, and named with its separating demonstration, R17 `ask_until_unique` closes the ask
+  loop: on an ambiguous read it takes the separating demonstration the reader asks for, calls the caller''s
+  oracle for its answer, feeds that worked demonstration back in and reads again until the rule is unique,
+  the oracle declines, another refusal arises or the budget runs out, recording `asked`, `rounds`, `budget`,
+  `stopped`, `budget_exhausted` and `fed`, while an off-list answer stays a `law` refusal; `tool rule
+  demos ... ! answers` closes the loop with the supplied answers as the budget.'
 wobble_deps: []

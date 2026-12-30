@@ -2,6 +2,14 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 529): the ask loop is closed by
+`ask_until_unique`: the reader takes the separating demonstration it asks for on
+an ambiguous read, calls the caller's oracle for the answer on that input, feeds
+the worked demonstration back in, and reads again until the rule is unique or a
+budget of asks runs out (or the oracle declines).  The result records `asked`,
+`rounds`, `budget`, `stopped` and `budget_exhausted`; a fed answer that fits no
+tied rule stays a `law` refusal rather than a guess.*
+
 *Last altered 30 December 2026 (Phase 528): an eighth declared operation,
 `harmonic mean` (`2 * a * b / (a + b)`, undefined when `a + b` is zero), joins
 `OPERATIONS`; it is applied exactly, solved for either missing operand when a
@@ -88,6 +96,11 @@ that separates the unique rule from it (an input pair and the exact answer
 each gives on it).  `check_answer` is the public entry point for one proposed
 worked demonstration.
 
+`ask_until_unique` closes the ask loop: on an ambiguous read it takes the
+separating demonstration the reader asks for, calls the caller's oracle for
+the answer on that input, feeds the worked demonstration back in and reads
+again, until the rule is unique or the budget of asks runs out.
+
 It refuses rather than guesses:
 
 * no demonstration is given, or a value is not a rational or an unfillable
@@ -112,11 +125,14 @@ score in it.
 from __future__ import annotations
 
 from fractions import Fraction
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 __all__ = ["OPERATIONS", "parse_demonstration", "parse_inputs", "fits",
            "apply_rule", "solve_for", "check_answer", "induce_rule",
-           "work_out"]
+           "work_out", "ask_until_unique"]
+
+#: The default number of separating demonstrations the ask loop asks for.
+_ASK_BUDGET = 8
 
 #: The declared operations, each as ``(name, says, described)``.
 OPERATIONS: Tuple[Tuple[str, str, str], ...] = (
@@ -783,6 +799,106 @@ def work_out(demonstrations: Sequence[str],
             "says": _SAYS[name], "tied": [name], "precondition": "",
             "witness": "", "ask_for": {}, "described": described,
             "filled": filled, "text": f"{described} = {rendered}{extra}"}
+
+
+def _loop_fields(asked: Sequence[Dict[str, object]], budget: int,
+                 stopped: str, budget_exhausted: bool) -> Dict[str, object]:
+    """The ask-loop record carried by every result of ``ask_until_unique``."""
+    return {"rounds": len(asked), "asked": list(asked), "budget": budget,
+            "stopped": stopped, "budget_exhausted": budget_exhausted,
+            "fed": [str(item["demonstration"]) for item in asked]}
+
+
+def _asked_phrase(asked: Sequence[Dict[str, object]]) -> str:
+    """The words naming the separating demonstrations that were asked for."""
+    if not asked:
+        return "no separating demonstration was asked"
+    return "asked " + "; ".join(
+        f"{item['input']} -> {item['answer']}" for item in asked)
+
+
+def ask_until_unique(demonstrations: Sequence[str], new_input: str,
+                     oracle: Callable[[Dict[str, object]], Optional[str]],
+                     budget: int = _ASK_BUDGET) -> Dict[str, object]:
+    """Close the ask loop: feed separating demonstrations back until unique.
+
+    Reads the rule from the demonstrations and the new pair through
+    ``work_out``.  When the read is ambiguous and asks for a separating
+    demonstration (``ask_for``), the caller's ``oracle`` is called with that
+    probe (``{"input": ..., "answers": {rule: value, ...}}``) and returns the
+    answer on that input; the demonstration ``input -> answer`` is fed back in
+    and the rule is read again.  The loop stops when the rule is unique, when
+    the oracle declines (returns ``None``), when the read is a refusal other
+    than ambiguity (for example a ``law`` refusal after an off-list answer), or
+    when the budget of asks runs out with the rule still not unique.
+
+    Every result carries ``asked`` (each asked input, the tied rules before the
+    ask, the rendered answer and the fed demonstration), ``rounds``, ``budget``,
+    ``stopped`` (``unique``, ``budget``, ``declined`` or ``refused``),
+    ``budget_exhausted`` and ``fed`` (the fed demonstration lines).  A budget
+    that is not a non-negative whole number, a non-callable oracle or an
+    oracle answer that is not a rational is a ``data`` refusal.
+    """
+    if (not isinstance(budget, int) or isinstance(budget, bool)
+            or budget < 0):
+        safe = budget if isinstance(budget, int) and not isinstance(
+            budget, bool) else 0
+        return {**_refusal("data", "refused: the ask budget "
+                            f"{budget!r} is not a non-negative whole number",
+                            "bad budget"),
+                **_loop_fields([], safe, "refused", False)}
+    if not callable(oracle):
+        return {**_refusal("data", "refused: the ask oracle is not "
+                            "callable", getattr(oracle, "__name__", "oracle")),
+                **_loop_fields([], budget, "refused", False)}
+    demos = list(demonstrations)
+    asked: List[Dict[str, object]] = []
+    while True:
+        read = work_out(demos, new_input)
+        if read["ok"]:
+            if asked:
+                read = {**read, "text": (
+                    f"{read['text']}; {_asked_phrase(asked)} and read the "
+                    f"unique rule {read['rule']}")}
+            return {**read, **_loop_fields(asked, budget, "unique", False)}
+        if str(read.get("precondition")) != "ambiguity":
+            if asked:
+                read = {**read, "text": (
+                    f"{read['text']}; {_asked_phrase(asked)}")}
+            return {**read, **_loop_fields(asked, budget, "refused", False)}
+        probe_obj = read.get("ask_for")
+        probe = probe_obj if isinstance(probe_obj, dict) else {}
+        if not probe:
+            if asked:
+                read = {**read, "text": (
+                    f"{read['text']}; {_asked_phrase(asked)}")}
+            return {**read, **_loop_fields(asked, budget, "refused", False)}
+        if len(asked) >= budget:
+            read = {**read, "text": (
+                f"{read['text']}; {_asked_phrase(asked)}, and the budget of "
+                f"{budget} runs out with the rule still not unique")}
+            return {**read, **_loop_fields(asked, budget, "budget", True)}
+        answer = oracle(probe)
+        if answer is None:
+            read = {**read, "text": (
+                f"{read['text']}; {_asked_phrase(asked)}, and the oracle "
+                "gives no answer")}
+            return {**read, **_loop_fields(asked, budget, "declined", False)}
+        value = _number(str(answer))
+        probe_input = str(probe.get("input", ""))
+        if value is None:
+            refusal = _refusal(
+                "data", "refused: the oracle answer "
+                f"{answer!r} to the asked demonstration with input "
+                f"{probe_input} is not a rational", str(answer))
+            refusal["tied"] = list(read.get("tied") or [])
+            return {**refusal, **_loop_fields(asked, budget, "refused", False)}
+        rendered = render(value)
+        fed = f"{probe_input} -> {rendered}"
+        asked.append({"input": probe_input,
+                      "tied": list(read.get("tied") or []),
+                      "answer": rendered, "demonstration": fed})
+        demos.append(fed)
 
 
 def check_answer(demonstrations: Sequence[str],
