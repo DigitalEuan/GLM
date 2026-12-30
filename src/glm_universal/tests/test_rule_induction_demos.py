@@ -3,6 +3,9 @@
 Created 30 December 2026 (Phase 513: reading one exact binary rule from
 several worked demonstrations, applying it to a new pair, and refusing when
 no rule or more than one rule fits).
+
+*Last altered 30 December 2026 (Phase 517): `tool rule demos` and its five
+English phrase openings are tested in `TestToolSurface`.*
 """
 
 from fractions import Fraction
@@ -119,3 +122,56 @@ class TestHelpers:
         assert rid.__all__ == ["OPERATIONS", "parse_demonstration",
                                "parse_inputs", "fits", "apply_rule",
                                "induce_rule", "work_out"]
+
+
+class TestToolSurface:
+    """The reader is reachable through the GLM's own toolbox."""
+
+    def test_the_tool_is_registered_and_lists_its_operations(self):
+        from glm_universal.runtime import toolbox as tb
+        assert "rule demos" in [tool.name for tool in tb.TOOLS]
+        result = tb.run_tool("tool rule demos")
+        assert result.ok, result.text
+        assert result.figures["operations"] == 7
+        assert result.figures["operation_names"] == [
+            "add", "subtract", "reverse subtract", "multiply", "divide",
+            "reverse divide", "average"]
+
+    def test_the_tool_reads_the_rule_and_answers_the_new_pair(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "multiply"
+        assert result.figures["answer"] == "15"
+        assert result.figures["demonstrations"] == 2
+        assert result.figures["tied"] == ["multiply"]
+        assert isinstance(result.figures["answer"], str)
+
+    def test_the_tool_refuses_ambiguity_and_names_every_tied_rule(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 2, 2 -> 4 ? 3, 3")
+        assert not result.ok
+        assert result.figures["precondition"] == "ambiguity"
+        assert result.figures["tied"] == ["add", "multiply"]
+        assert result.figures["answer"] == ""
+        assert "add" in result.text and "multiply" in result.text
+
+    def test_the_tool_refuses_no_fit_and_bad_arguments(self):
+        from glm_universal.runtime import toolbox as tb
+        law = tb.run_tool("tool rule demos 2, 3 -> 100 ? 1, 2")
+        assert not law.ok and law.figures["precondition"] == "law"
+        data = tb.run_tool("tool rule demos 2, hole -> 6 ? 1, 2")
+        assert not data.ok and data.figures["precondition"] == "data"
+        missing = tb.run_tool("tool rule demos 1, 2 -> 3")
+        assert not missing.ok and missing.figures["precondition"] == "data"
+        assert "refused" in missing.text
+
+    def test_english_openings_reach_the_tool(self):
+        from glm_universal.runtime import toolbox as tb
+        arg = "2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5"
+        for phrase in (
+                f"read the rule from the worked demonstrations {arg}",
+                f"what is the rule of the worked demonstrations {arg}",
+                f"apply the rule from the demonstrations {arg}",
+                f"rule demos {arg}"):
+            assert tb.phrase_tool(phrase) == f"tool rule demos {arg}"

@@ -21,6 +21,15 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 517: the cold rule-induction demonstration
+reader `reasoning/rule_induction_demos.py` is wired as `tool rule demos a, b ->
+answer ; ... ? a, b` -- the unique declared operation that fits every worked
+demonstration is applied to the new pair, and the tool refuses `data`, `law` or
+`ambiguity` (naming every tied rule) rather than guess -- with five English
+phrase openings, so the module is reached by the answering path and its
+measurement-only declaration is removed; study
+`studies/RULE_INDUCTION_DEMOS_STUDY.md`).
+
 Last altered 30 December 2026 (Phase 516: `tool landauer` also takes `access`
 and `noise` and English phrase openings reach all three forms: the access model
 of reads, writes and deletes (marks A1–A4) and the noise-native report (marks
@@ -3015,9 +3024,6 @@ MEASUREMENT_ONLY: Mapping[str, str] = {
                                  "query kind",
     "lorentzian_tie_hints": "the hint-settling rule of T23; read by its own "
                             "tests, reached by no tool or query kind",
-    "rule_induction_demos": "the demonstration rule reader of Phase 513; a cold "
-                            "module read by its own tests, reached by no tool "
-                            "or query kind yet",
     # now_receipt ("an audit of a supplied study's claims"),
     # now_float_control ("the float control of the now-receipt audit"),
     # operation_escalation, second_reading and typed_plans ("measurements of
@@ -6720,6 +6726,60 @@ def _landauer(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _rule_demos(arg: str) -> ToolResult:
+    """``tool rule demos a, b -> answer ; ... ? a, b`` -- read one exact binary
+    rule from worked demonstrations of an arithmetic operation on rational
+    numbers, apply the unique fitting operation to a new pair, and refuse
+    rather than guess when no rule fits or more than one rule fits.
+
+    The reader is ``reasoning/rule_induction_demos.py``: seven declared
+    operations (add, subtract, reverse subtract, multiply, divide, reverse
+    divide, average), exact ``Fraction`` values throughout, no float.  A refusal
+    names its precondition (``data``, ``law`` or ``ambiguity``) and, for
+    ambiguity, every tied rule.  About 1 ms.
+    """
+    from ..reasoning import rule_induction_demos as rid
+    usage = "tool rule demos a, b -> answer ; ... ? a, b"
+    text = arg.strip()
+    if not text:
+        names = ", ".join(f"{name} ({says})" for name, says, _d in rid.OPERATIONS)
+        return ToolResult(
+            True,
+            f"rule demos: {len(rid.OPERATIONS)} declared operations: {names}; "
+            f"give worked demonstrations and a new pair, e.g. "
+            f"`{usage}` or `tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5`",
+            {"operations": len(rid.OPERATIONS),
+             "operation_names": [name for name, _s, _d in rid.OPERATIONS],
+             "takes": usage})
+    if "?" not in text:
+        return ToolResult(
+            False,
+            "refused: give demonstrations, then '?' and the new pair, e.g. "
+            f"{usage}", {"precondition": "data", "usage": usage})
+    left, right = text.rsplit("?", 1)
+    demonstrations = [part.strip() for part in left.split(";") if part.strip()]
+    got = rid.work_out(demonstrations, right.strip())
+    figures = {
+        "ok": bool(got["ok"]),
+        "rule": str(got["rule"]),
+        "says": str(got["says"]),
+        "answer": str(got["answer"]),
+        "value": str(got["value"]),
+        "tied": [str(name) for name in got["tied"]],
+        "precondition": str(got["precondition"]),
+        "witness": str(got["witness"]),
+        "demonstrations": len(demonstrations),
+    }
+    if not got["ok"]:
+        return ToolResult(False, "rule demos: " + str(got["text"]), figures)
+    described = str(got.get("described", ""))
+    return ToolResult(
+        True,
+        f"rule demos: the rule is {got['rule']}: {got['says']}; "
+        f"{described} = {got['answer']} (from {len(demonstrations)} "
+        f"demonstrations)", figures)
+
+
 def _layer_escalation(arg: str) -> ToolResult:
     """``tool layer escalation A B`` -- the layer-escalation instrument.
 
@@ -7631,6 +7691,15 @@ TOOLS: Tuple[Tool, ...] = (
          "and with 'noise' the noise-native report", "derive, refuse", (),
          "studies/LANDAUER_THERMAL_STUDY.md", _landauer,
          takes="no argument, or 'optimal', 'access' or 'noise'"),
+    # 30 December 2026 (Phase 517): the rule-induction demonstration reader.
+    Tool("rule demos", "reasoning.rule_induction_demos", "read one exact "
+         "binary rule from several worked demonstrations of an operation on "
+         "rational numbers (`a, b -> answer`), apply the unique fitting "
+         "operation to a new pair, and refuse `data`, `law` or `ambiguity` "
+         "(naming every tied rule) rather than guess; no float",
+         "derive, refusal", (), "studies/RULE_INDUCTION_DEMOS_STUDY.md",
+         _rule_demos, takes="a, b -> answer ; ... ? a, b, or nothing for the "
+         "declared operations"),
     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
     # instrument -- three declared questions about a 24-bit ordering, with the
     # three check values read exactly.
@@ -8263,6 +8332,14 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"computational temperature)", "tool landauer"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?landauer"
      r"(?: thermal)?(?: study| report| instrument| heat)?", "tool landauer"),
+    # 30 December 2026 (Phase 517): the rule-induction demonstration reader.
+    (r"(?:read|work out) the rule from (?:the )?(?:worked )?demonstrations? "
+     r"(.+\?.+)", "tool rule demos {1}"),
+    (r"(?:what is|what's) the rule (?:from|of|in) (?:the )?(?:worked )?"
+     r"demonstrations? (.+\?.+)", "tool rule demos {1}"),
+    (r"(?:apply|use) the rule (?:from|of|in) (?:the )?(?:worked )?"
+     r"demonstrations? (.+\?.+)", "tool rule demos {1}"),
+    (r"rule demos (.+\?.+)", "tool rule demos {1}"),
 )
 
 

@@ -1,0 +1,81 @@
+controls: []
+deciding_figure: '5 of 5 marks R1-R5 met: 7 declared operations, 22 tests pass in `test_rule_induction_demos.py`,
+  3 refusal classes (`data`, `law`, `ambiguity`), 0 float sites in the module, 0 old answers moved.'
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/rule_induction_demos.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: RULE_INDUCTION_DEMOS_STUDY.md
+  test:
+  - test_rule_induction_demos.py
+  - test_wiring_round.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: RULE_INDUCTION_DEMOS_STUDY
+junctions: []
+last_altered: 30 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the GLM read one exact binary rule from several worked demonstrations of an arithmetic operation,
+  apply it to a new pair of inputs, and refuse when the demonstrations fit no rule, more than one rule,
+  or bad data?
+recomputed_by: '`glm_universal.reasoning.rule_induction_demos.work_out`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-reader
+  heading: 1. The reader
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-the-tool-and-the-phrase-openings
+  heading: 3. The tool and the phrase openings
+- anchor: 4-files-and-checks
+  heading: 4. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Reading one exact rule from worked demonstrations (`tool rule demos`)
+verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` reads one declared operation
+  (add, subtract, reverse subtract, multiply, divide, reverse divide, average) that reproduces every worked
+  demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity` (naming
+  every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a, b>` and
+  through English phrase openings. All five marks hold: R1 the unique fit is read and applied exactly,
+  R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad data is
+  a `data` refusal, R4 all seven declared operations are covered with exact rationals and no float, R5
+  the tool and phrase openings reach the reader with no old answer moved.'
+wobble_deps: []
