@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 520: `tool rule demos` also solves for a
+missing input operand on a new pair when the pair states a worked answer --
+`?, 5 -> 15` or `3, ? -> 15` -- through `solve_for` in
+`reasoning/rule_induction_demos.py`, and refuses `data` when no unique rational
+operand gives that answer).
+
 Last altered 30 December 2026 (Phase 519: `tool rule demos` fills a worked
 answer given as a hole (`2, 3 -> ?` or `2, 3 -> hole`) from the unique rule
 that the complete demonstrations determine, and reports the filled lines in the
@@ -6737,6 +6743,41 @@ def _landauer(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _split_rule_demos(text: str) -> Optional[Tuple[str, str]]:
+    """Split demonstrations from the new pair at the separator ``?``.
+
+    The last demonstration's worked answer may be a hole and the new pair may
+    name a missing operand, so the separator cannot be found as the first or
+    the last ``?``.  Parse the last demonstration's answer token and find the
+    next ``?`` after it.  Returns ``(demonstrations, new_input)`` or ``None``.
+    """
+    if ";" in text:
+        head, _sep, tail = text.rpartition(";")
+    else:
+        head, tail = "", text
+    segment = tail.strip()
+    arrow = segment.find("->")
+    if arrow == -1:
+        return None
+    i = arrow + 2
+    while i < len(segment) and segment[i].isspace():
+        i += 1
+    if i < len(segment) and segment[i] == "?":
+        i += 1
+    else:
+        while (i < len(segment) and not segment[i].isspace()
+               and segment[i] != "?"):
+            i += 1
+    while i < len(segment) and segment[i].isspace():
+        i += 1
+    if i >= len(segment) or segment[i] != "?":
+        return None
+    demonstration = segment[:i].rstrip()
+    new_input = segment[i + 1:].strip()
+    left = (head.strip() + " ; " if head.strip() else "") + demonstration
+    return left, new_input
+
+
 def _rule_demos(arg: str) -> ToolResult:
     """``tool rule demos a, b -> answer ; ... ? a, b`` -- read one exact binary
     rule from worked demonstrations of an arithmetic operation on rational
@@ -6749,10 +6790,14 @@ def _rule_demos(arg: str) -> ToolResult:
     names its precondition (``data``, ``law`` or ``ambiguity``) and, for
     ambiguity, every tied rule and the separating demonstration input it asks
     for (what each tied rule would give on it).  A worked answer given as a hole
-    (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule.  About 1 ms.
+    (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule.  A new pair
+    may also state a missing input operand and a worked answer (`?, 5 -> 15` or
+    `3, ? -> 15`); the unique rational operand is solved for, and a pair with no
+    unique rational operand is a `data` refusal.  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
+    solve_usage = "tool rule demos a, b -> answer ; ... ? ?, b -> answer"
     text = arg.strip()
     if not text:
         names = ", ".join(f"{name} ({says})" for name, says, _d in rid.OPERATIONS)
@@ -6760,7 +6805,9 @@ def _rule_demos(arg: str) -> ToolResult:
             True,
             f"rule demos: {len(rid.OPERATIONS)} declared operations: {names}; "
             f"give worked demonstrations and a new pair, e.g. "
-            f"`{usage}` or `tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5`",
+            f"`{usage}` or `tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5`; "
+            f"or solve a missing input operand with `{solve_usage}`, e.g. "
+            f"`tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? ?, 5 -> 15`",
             {"operations": len(rid.OPERATIONS),
              "operation_names": [name for name, _s, _d in rid.OPERATIONS],
              "takes": usage})
@@ -6769,9 +6816,15 @@ def _rule_demos(arg: str) -> ToolResult:
             False,
             "refused: give demonstrations, then '?' and the new pair, e.g. "
             f"{usage}", {"precondition": "data", "usage": usage})
-    left, right = text.rsplit("?", 1)
+    split = _split_rule_demos(text)
+    if split is None:
+        return ToolResult(
+            False,
+            "refused: give demonstrations, then '?' and the new pair, e.g. "
+            f"{usage}", {"precondition": "data", "usage": usage})
+    left, right = split
     demonstrations = [part.strip() for part in left.split(";") if part.strip()]
-    got = rid.work_out(demonstrations, right.strip())
+    got = rid.work_out(demonstrations, right)
     ask = got.get("ask_for") or {}
     figures = {
         "ok": bool(got["ok"]),
@@ -6786,6 +6839,8 @@ def _rule_demos(arg: str) -> ToolResult:
         "ask_for_answers": {str(name): str(value)
                             for name, value in (ask.get("answers") or {}).items()},
         "filled": [str(item["line"]) for item in (got.get("filled") or [])],
+        "missing": str(got.get("missing", "")),
+        "relation": str(got.get("relation", "")),
         "demonstrations": len(demonstrations),
     }
     if not got["ok"]:
@@ -6797,6 +6852,15 @@ def _rule_demos(arg: str) -> ToolResult:
         extra = "; filled " + "; ".join(
             f"{item['demonstration']} as {item['line']} "
             f"({item['described']} = {item['answer']})" for item in filled)
+    missing = str(got.get("missing", ""))
+    if missing:
+        label = "first" if missing == "a" else "second"
+        relation = str(got.get("relation", described))
+        return ToolResult(
+            True,
+            f"rule demos: the rule is {got['rule']}: {got['says']}; the missing "
+            f"{label} operand {missing} is {got['answer']}: {relation} "
+            f"(from {len(demonstrations)} demonstrations){extra}", figures)
     return ToolResult(
         True,
         f"rule demos: the rule is {got['rule']}: {got['says']}; "
@@ -7719,11 +7783,12 @@ TOOLS: Tuple[Tool, ...] = (
     Tool("rule demos", "reasoning.rule_induction_demos", "read one exact "
          "binary rule from several worked demonstrations of an operation on "
          "rational numbers (`a, b -> answer`), apply the unique fitting "
-         "operation to a new pair, and refuse `data`, `law` or `ambiguity` "
-         "(naming every tied rule) rather than guess; no float",
+         "operation to a new pair, solve a missing input operand that gives a "
+         "stated answer, and refuse `data`, `law` or `ambiguity` (naming every "
+         "tied rule) rather than guess; no float",
          "derive, refusal", (), "studies/RULE_INDUCTION_DEMOS_STUDY.md",
-         _rule_demos, takes="a, b -> answer ; ... ? a, b, or nothing for the "
-         "declared operations"),
+         _rule_demos, takes="a, b -> answer ; ... ? a, b (or ? ?, b -> answer "
+         "to solve a missing operand), or nothing for the declared operations"),
     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
     # instrument -- three declared questions about a 24-bit ordering, with the
     # three check values read exactly.

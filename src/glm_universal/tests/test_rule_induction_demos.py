@@ -15,9 +15,17 @@ feeding that demonstration settles the tie; `tool rule demos` reports the probe.
 filled from the unique rule (`filled`), ambiguity with a holed answer still asks
 for a separating demonstration, a hole in an input stays a `data` refusal, and
 `tool rule demos` reports the filled line.*
+
+*Last altered 30 December 2026 (Phase 520): a new pair that names one missing
+input operand and states an answer (`?, 5 -> 15` or `3, ? -> 15`) is solved for
+the exact rational operand under the unique rule (`solve_for`, `missing`,
+`relation`); a pair with no unique rational operand is a `data` refusal;
+`tool rule demos` reports `missing` and `relation`.*
 """
 
 from fractions import Fraction
+
+import pytest
 
 from glm_universal.reasoning import rule_induction_demos as rid
 
@@ -188,7 +196,88 @@ class TestHelpers:
             "reverse divide", "average"]
         assert rid.__all__ == ["OPERATIONS", "parse_demonstration",
                                "parse_inputs", "fits", "apply_rule",
-                               "induce_rule", "work_out"]
+                               "solve_for", "induce_rule", "work_out"]
+
+
+class TestMissingOperand:
+    def test_solve_missing_first_operand_for_multiply(self):
+        got = rid.work_out(["2, 3 -> 6", "4, 5 -> 20"], "?, 5 -> 15")
+        assert got["ok"]
+        assert got["rule"] == "multiply"
+        assert got["answer"] == "3"
+        assert got["value"] == "3"
+        assert got["missing"] == "a"
+        assert got["described"] == "3 * 5"
+        assert got["relation"] == "3 * 5 = 15"
+        assert got["text"] == "the missing first operand a is 3: 3 * 5 = 15"
+
+    def test_solve_missing_second_operand_for_add(self):
+        got = rid.work_out(["1, 2 -> 3", "5, 4 -> 9"], "7, ? -> 15")
+        assert got["ok"] and got["rule"] == "add"
+        assert got["answer"] == "8" and got["missing"] == "b"
+        assert got["relation"] == "7 + 8 = 15"
+        assert got["text"] == "the missing second operand b is 8: 7 + 8 = 15"
+
+    def test_solve_a_fractional_operand(self):
+        got = rid.work_out(["2, 3 -> 6", "4, 5 -> 20"], "?, 4 -> 3/2")
+        assert got["ok"] and got["answer"] == "3/8"
+        assert got["relation"] == "3/8 * 4 = 3/2"
+
+    def test_solve_every_declared_operation_on_both_sides(self):
+        for name, _says, _text in rid.OPERATIONS:
+            target = rid.apply_rule(name, Fraction(3), Fraction(5))
+            assert target is not None
+            a = rid.solve_for(name, None, Fraction(5), target)
+            b = rid.solve_for(name, Fraction(3), None, target)
+            assert a == Fraction(3), name
+            assert b == Fraction(5), name
+
+    def test_solve_accepts_hole_words_and_a_filled_demonstration(self):
+        for marker in ("hole", "x", "?"):
+            got = rid.work_out([f"2, 3 -> {marker}", "4, 5 -> 20"],
+                               f"{marker}, 5 -> 15")
+            assert got["ok"] and got["answer"] == "3"
+            assert got["filled"][0]["line"] == "2, 3 -> 6"
+            assert f"filled 2, 3 -> {marker} as 2, 3 -> 6" in got["text"]
+
+    def test_solve_has_no_rational_operand_when_a_zero_blocks_it(self):
+        cases = [
+            (["2, 3 -> 6", "4, 5 -> 20"], "?, 0 -> 5"),
+            (["2, 3 -> 6", "4, 5 -> 20"], "?, 0 -> 0"),
+            (["2, 4 -> 1/2", "6, 12 -> 1/2"], "?, 0 -> 2"),
+            (["2, 4 -> 1/2", "6, 12 -> 1/2"], "6, ? -> 0"),
+            (["2, 4 -> 1/2", "6, 12 -> 1/2"], "0, ? -> 0"),
+            (["4, 2 -> 1/2", "6, 3 -> 1/2"], "?, 0 -> 1"),
+            (["4, 2 -> 1/2", "6, 3 -> 1/2"], "?, 0 -> 0"),
+            (["4, 2 -> 1/2", "6, 3 -> 1/2"], "0, ? -> 1"),
+        ]
+        for demos, new_pair in cases:
+            got = rid.work_out(demos, new_pair)
+            assert not got["ok"], new_pair
+            assert got["precondition"] == "data", new_pair
+            assert "no unique rational operand" in got["text"], new_pair
+            assert got["ask_for"] == {}, new_pair
+
+    def test_solve_reverse_divide_allows_a_zero_numerator(self):
+        got = rid.work_out(["4, 2 -> 1/2", "6, 3 -> 1/2"], "4, ? -> 0")
+        assert got["ok"] and got["rule"] == "reverse divide"
+        assert got["answer"] == "0" and got["described"] == "0 / 4"
+
+    def test_solve_requires_exactly_one_missing_operand_and_a_rational_answer(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        for new_pair in ("?, ? -> 15", "3, 5 -> 15", "?, 5 -> abc",
+                         "three, 5 -> 15", "?, 5 -> hole", "?, 5"):
+            got = rid.work_out(demos, new_pair)
+            assert not got["ok"], new_pair
+            assert got["precondition"] == "data", new_pair
+            assert got["rule"] == "multiply", new_pair
+
+    def test_solve_for_refuses_both_or_neither_missing_and_unknown_rule(self):
+        assert rid.solve_for("add", None, None, Fraction(3)) is None
+        assert rid.solve_for("add", Fraction(1), Fraction(2),
+                             Fraction(3)) is None
+        with pytest.raises(ValueError):
+            rid.solve_for("unknown", None, Fraction(2), Fraction(3))
 
 
 class TestToolSurface:
@@ -251,6 +340,35 @@ class TestToolSurface:
         assert result.figures["ask_for_answers"] == {"add": "2",
                                                       "multiply": "1"}
         assert "ask for a demonstration" in result.text
+
+    def test_the_tool_solves_a_missing_input_operand(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? ?, 5 -> 15")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "multiply"
+        assert result.figures["missing"] == "a"
+        assert result.figures["answer"] == "3"
+        assert result.figures["value"] == "3"
+        assert result.figures["relation"] == "3 * 5 = 15"
+        assert "missing first operand a is 3: 3 * 5 = 15" in result.text
+
+    def test_the_tool_refuses_a_missing_operand_with_no_rational_value(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? ?, 0 -> 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "data"
+        assert result.figures["rule"] == "multiply"
+        assert result.figures["missing"] == ""
+        assert "no unique rational operand" in result.text
+
+    def test_english_opening_reaches_a_missing_operand_question(self):
+        from glm_universal.runtime import toolbox as tb
+        arg = "2, 3 -> 6 ; 4, 5 -> 20 ? ?, 5 -> 15"
+        assert tb.phrase_tool(
+            f"read the rule from the worked demonstrations {arg}"
+        ) == f"tool rule demos {arg}"
 
     def test_english_openings_reach_the_tool(self):
         from glm_universal.runtime import toolbox as tb

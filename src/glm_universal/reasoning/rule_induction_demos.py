@@ -7,6 +7,11 @@ missing demonstration that settles the tie -- `ask_for` names a separating input
 pair and exactly what each tied rule gives on it, so the caller can supply one
 more worked demonstration instead of guessing.*
 
+*Last altered 30 December 2026 (Phase 520): a new pair may state a missing
+input operand and a worked answer (`?, 5 -> 15` or `3, ? -> 15`); the unique
+rule is solved for the exact rational operand that gives that answer
+(`solve_for`), and a pair with no unique rational operand is a `data` refusal.
+
 *Last altered 30 December 2026 (Phase 519): a demonstration whose worked answer
 is a hole (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule that
 the complete demonstrations determine; the filled lines are returned in
@@ -28,7 +33,9 @@ It refuses rather than guesses:
 * more than one declared operation fits every demonstration: the read is
   ambiguous and every tied operation is named (ambiguity);
 * the new input is not two rationals (data), or the chosen operation divides
-  by zero (data).
+  by zero (data);
+* a new pair asks for a missing input operand and states an answer, but no
+  unique rational operand gives that answer under the rule (data).
 
 Every value is an exact :class:`fractions.Fraction` (D7); no float is used.
 This is a reusable rule-induction mechanism on the ``rule-induction`` row: it
@@ -42,7 +49,7 @@ from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
 __all__ = ["OPERATIONS", "parse_demonstration", "parse_inputs", "fits",
-           "apply_rule", "induce_rule", "work_out"]
+           "apply_rule", "solve_for", "induce_rule", "work_out"]
 
 #: The declared operations, each as ``(name, says, described)``.
 OPERATIONS: Tuple[Tuple[str, str, str], ...] = (
@@ -149,6 +156,57 @@ def apply_rule(name: str, a: Fraction, b: Fraction) -> Optional[Fraction]:
     raise ValueError(f"unknown operation {name!r}")
 
 
+def solve_for(name: str, a: Optional[Fraction], b: Optional[Fraction],
+              target: Fraction) -> Optional[Fraction]:
+    """Solve one missing operand of one declared operation for a target.
+
+    Exactly one of ``a`` and ``b`` is ``None`` (the missing operand).  Returns
+    the unique exact rational value of that operand that makes the operation
+    give ``target``, or ``None`` when no such rational exists or the value is
+    not unique (for example ``? * 0 = 0``).
+    """
+    if (a is None) == (b is None):
+        return None
+    known = b if a is None else a
+    if name == "add":
+        solved = target - known
+    elif name == "subtract":
+        solved = target + b if a is None else a - target
+    elif name == "reverse subtract":
+        solved = b - target if a is None else target + a
+    elif name == "multiply":
+        if known == 0:
+            return None
+        solved = target / known
+    elif name == "divide":
+        if a is None:
+            if b == 0:
+                return None
+            solved = target * b
+        else:
+            if a == 0 or target == 0:
+                return None
+            solved = a / target
+    elif name == "reverse divide":
+        if a is None:
+            if b == 0 or target == 0:
+                return None
+            solved = b / target
+        else:
+            if a == 0:
+                return None
+            solved = target * a
+    elif name == "average":
+        solved = 2 * target - known
+    else:
+        raise ValueError(f"unknown operation {name!r}")
+    check_a = solved if a is None else a
+    check_b = solved if b is None else b
+    if apply_rule(name, check_a, check_b) != target:
+        return None
+    return solved
+
+
 def fits(name: str, demonstrations: Sequence[Tuple[Fraction, Fraction, Fraction]]) -> bool:
     """Whether one operation reproduces every worked answer exactly."""
     for a, b, answer in demonstrations:
@@ -202,9 +260,49 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
             "text": f"the rule is {name}: {_SAYS[name]}"}
 
 
-def _missing_answer(text: str) -> bool:
-    """Whether a worked answer is a hole (empty, ``?``, ``hole`` or ``x``)."""
+def _is_hole(text: str) -> bool:
+    """Whether a slot is a hole (empty, ``?``, ``hole`` or ``x``)."""
     return text.strip().lower() in ("", "hole", "?", "x")
+
+
+def _read_solve(line: str) -> Tuple[str, Optional[Fraction], Optional[Fraction],
+                                      Optional[Fraction]]:
+    """Read ``a, b -> answer`` with a hole for exactly one operand.
+
+    Returns ``(error, a, b, target)``; ``error`` is empty on success and one of
+    ``a`` and ``b`` is ``None`` (the missing operand).
+    """
+    parts = line.split("->")
+    if len(parts) != 2:
+        return (f"the new pair {line!r} is not 'a, b -> answer'",
+                None, None, None)
+    left = parts[0].split(",")
+    if len(left) != 2:
+        return (f"the new pair {line!r} is not two operands and a stated answer",
+                None, None, None)
+    holes = 0
+    values: List[Optional[Fraction]] = []
+    for slot in left:
+        if _is_hole(slot):
+            holes += 1
+            values.append(None)
+        else:
+            value = _number(slot)
+            if value is None:
+                return (f"the new pair {line!r} has an operand that is not a "
+                        "rational", None, None, None)
+            values.append(value)
+    if _is_hole(parts[1]):
+        return (f"the new pair {line!r} has no stated rational answer",
+                None, None, None)
+    target = _number(parts[1])
+    if target is None:
+        return (f"the new pair {line!r} has a stated answer that is not a "
+                "rational", None, None, None)
+    if holes != 1:
+        return (f"the new pair {line!r} must have exactly one missing input "
+                f"operand, not {holes}", None, None, None)
+    return "", values[0], values[1], target
 
 
 def work_out(demonstrations: Sequence[str],
@@ -215,12 +313,17 @@ def work_out(demonstrations: Sequence[str],
     ``2, 3 -> hole``) is filled from the unique rule that the complete
     demonstrations determine; the filled lines are returned in ``filled``.  A
     hole in an input remains a ``data`` refusal.
+
+    The new pair is either two rationals (``3, 5``), which asks for the
+    answer, or two slots with exactly one hole and a stated answer
+    (``?, 5 -> 15`` or ``3, ? -> 15``), which solves for the missing input
+    operand; a pair with no unique rational operand is a ``data`` refusal.
     """
     complete: List[str] = []
     holed: List[Tuple[Fraction, Fraction, str]] = []
     for line in demonstrations:
         parts = line.split("->")
-        if len(parts) == 2 and _missing_answer(parts[1]):
+        if len(parts) == 2 and _is_hole(parts[1]):
             left = parts[0].split(",")
             a = _number(left[0]) if len(left) == 2 else None
             b = _number(left[1]) if len(left) == 2 else None
@@ -251,6 +354,35 @@ def work_out(demonstrations: Sequence[str],
                        "line": f"{render(a)}, {render(b)} -> {rendered}",
                        "described": described_line, "answer": rendered,
                        "rule": name})
+    extra = ""
+    if filled:
+        extra = "; filled " + "; ".join(
+            f"{f['demonstration']} as {f['line']} ({f['described']} = "
+            f"{f['answer']})" for f in filled)
+    if "->" in new_input:
+        error, first, second, target = _read_solve(new_input)
+        if error:
+            return _refusal("data", f"refused: {error}", new_input, name)
+        solved = solve_for(name, first, second, target)
+        if solved is None:
+            return _refusal("data", "refused: no unique rational operand "
+                            f"exists on the new pair {new_input!r} that gives "
+                            f"{render(target)} under {name}", new_input, name)
+        first_value = first if first is not None else solved
+        second_value = second if second is not None else solved
+        missing = "a" if first is None else "b"
+        label = "first" if missing == "a" else "second"
+        described = _DESCRIBED[name].format(a=render(first_value),
+                                            b=render(second_value))
+        relation = f"{described} = {render(target)}"
+        rendered = render(solved)
+        return {"ok": True, "answer": rendered, "value": rendered,
+                "rule": name, "says": _SAYS[name], "tied": [name],
+                "precondition": "", "witness": "", "ask_for": {},
+                "described": described, "missing": missing,
+                "relation": relation, "filled": filled,
+                "text": f"the missing {label} operand {missing} is {rendered}: "
+                        f"{relation}{extra}"}
     pair = parse_inputs(new_input)
     if pair is None:
         return _refusal("data", f"refused: the new input {new_input!r} is "
@@ -261,14 +393,8 @@ def work_out(demonstrations: Sequence[str],
         return _refusal("data", "refused: the chosen operation divides by "
                         "zero on the new input, so no answer is defined",
                         new_input, name)
-    rendered = (str(got.numerator) if got.denominator == 1
-                else f"{got.numerator}/{got.denominator}")
+    rendered = render(got)
     described = _DESCRIBED[name].format(a=render(a), b=render(b))
-    extra = ""
-    if filled:
-        extra = "; filled " + "; ".join(
-            f"{f['demonstration']} as {f['line']} ({f['described']} = "
-            f"{f['answer']})" for f in filled)
     return {"ok": True, "answer": rendered, "value": rendered, "rule": name,
             "says": _SAYS[name], "tied": [name], "precondition": "",
             "witness": "", "ask_for": {}, "described": described,
