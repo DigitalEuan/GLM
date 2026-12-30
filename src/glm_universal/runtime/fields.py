@@ -66,6 +66,11 @@ rendered as ``n/d``, and beside it as an exact decimal *only* when the
 denominator is a product of twos and fives, so a terminating expansion exists
 and no rounding is performed.  No float is constructed anywhere in this
 module.
+
+*Last altered 30 December 2026 (T12(a): a row key that starts or ends with an
+underscore keeps that underscore in its alias, and a lookup tries the exact
+lower-case form before the folded form, so the python table keeps ``fit`` and
+``_fit`` apart).*
 """
 
 from __future__ import annotations
@@ -277,11 +282,20 @@ def _row_aliases(key: str, fields: Mapping[str, object]) -> Tuple[str, ...]:
     ``name`` or a ``symbol`` field that is a string -- those too.  Nothing is
     invented: an alias is always a name the row itself holds.
     """
-    out: List[str] = [normalise(key), key.lower()]
+    #  A key that starts or ends with an underscore keeps that underscore: a
+    #  folded alias would let ``_fit`` claim ``fit`` and hide the row that
+    #  really has that name (T12(a), 30 December 2026).
+    out: List[str] = []
+    if not (key.startswith("_") or key.endswith("_")):
+        out.append(normalise(key))
+    out.append(key.lower())
     for label in ("name", "symbol", "formula", "identifier"):
         value = fields.get(label)
         if isinstance(value, str) and value:
-            out.append(normalise(value))
+            if value.startswith("_") or value.endswith("_"):
+                out.append(value.strip().lower())
+            else:
+                out.append(normalise(value))
     return tuple(dict.fromkeys(a for a in out if a))
 
 
@@ -525,16 +539,29 @@ class FieldSurface:
 
     # -- resolution ------------------------------------------------------
 
+    @staticmethod
+    def _key_in(table: FieldTable, row: str) -> Optional[str]:
+        """The table's row key for ``row``, exact lower-case form first.
+
+        The exact form is tried before the folded form, so ``_fit`` resolves
+        to its own row and ``fit`` resolves to the row ``fit`` (T12(a),
+        30 December 2026).
+        """
+        aliases = table.aliases()
+        key = aliases.get(row.strip().lower())
+        if key is not None:
+            return key
+        return aliases.get(normalise(row))
+
     def matches(self, row: str) -> Tuple[Tuple[FieldTable, str], ...]:
         """Every ``(table, row key)`` the surface form resolves to.
 
         In table priority order, so the first element is what a lookup that
         does not name a field will use.
         """
-        wanted = normalise(row)
         out: List[Tuple[FieldTable, str]] = []
         for table in self.tables():
-            key = table.aliases().get(wanted)
+            key = self._key_in(table, row)
             if key is not None:
                 out.append((table, key))
         return tuple(out)
@@ -592,10 +619,9 @@ class FieldSurface:
         it.
         """
         wanted = name.strip()
-        surface_form = normalise(row)
         held = False
         for table in self.tables():
-            row_key = table.aliases().get(surface_form)
+            row_key = self._key_in(table, row)
             if row_key is None:
                 continue
             held = True
