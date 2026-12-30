@@ -1,12 +1,14 @@
 controls: []
-deciding_figure: '13 of 13 marks R1-R13 met: 7 declared operations, 88 tests pass in `test_rule_induction_demos.py`,
+deciding_figure: '14 of 14 marks R1-R14 met: 7 declared operations, 97 tests pass in `test_rule_induction_demos.py`,
   3 refusal classes (`data`, `law`, `ambiguity`), 1 separating probe asked on a tie, 1 missing worked
   answer filled from the unique rule, 1 missing input operand solved from a stated answer, 1 missing input
   operand filled in a demonstration, 1 conflict diagnosis (single outlier named; 2 candidates listed and
   not narrowed), 1 conflict paired with filled demonstrations (single conflict names the rule and fills
   pending holes; 2 candidates fill nothing), 1 proposed answer check (a matching answer holds; a false
   answer reports the exact rule answer), 1 multi-answer check (3 proposals under one rule: 2 hold, 1 fails
-  and reports 18 for a stated 17), 0 float sites in the module, 0 old answers moved.'
+  and reports 18 for a stated 17), 1 other-operation diagnosis (a false answer `3, 5 -> 8` under `multiply`
+  names `add` gives `3 + 5 = 8`; `3, 5 -> 14` says no other declared operation gives it; 2 alternatives
+  named for `2, 2 -> 1`), 0 float sites in the module, 0 old answers moved.'
 directives:
 - D7
 evidence: []
@@ -50,6 +52,7 @@ marks:
   - R11
   - R12
   - R13
+  - R14
   met:
   - R1
   - R2
@@ -64,6 +67,7 @@ marks:
   - R11
   - R12
   - R13
+  - R14
   missed: []
 perturbations: []
 phase: 0
@@ -96,7 +100,7 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   (add, subtract, reverse subtract, multiply, divide, reverse divide, average) that reproduces every worked
   demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity` (naming
   every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a, b>` and
-  through English phrase openings. All thirteen marks hold: R1 the unique fit is read and applied exactly,
+  through English phrase openings. All fourteen marks hold: R1 the unique fit is read and applied exactly,
   R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad data is
   a `data` refusal, R4 all seven declared operations are covered with exact rationals and no float, R5
   the tool and phrase openings reach the reader with no old answer moved, R6 an ambiguous refusal asks
@@ -122,5 +126,9 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   may list several proposed worked answers separated by `;` (`3, 5 -> 15 ; 3, 6 -> 17`); each is checked
   against the same unique rule and returned in `checks` with `proposed`, `holds`, `stated`, `answer`,
   `value`, `described` and `relation`, with `checked`, `held` and `failed` counts and top-level `holds`
-  true only when every proposal holds, while a malformed, incomplete or dividing proposal refuses.'
+  true only when every proposal holds, while a malformed, incomplete or dividing proposal refuses, R14
+  when a proposed answer does not hold under the unique rule, every other declared operation that gives
+  the stated answer on those inputs is named in `other_rules` with its exact `relation`, or `other_rules`
+  is empty and the text says no other declared operation gives the stated answer; a held answer reports
+  no other operation.'
 wobble_deps: []

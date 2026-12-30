@@ -2,6 +2,12 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 526): when a proposed answer does not
+hold under the unique rule, every other declared operation that gives the
+stated answer on those inputs is named in `other_rules` with its exact
+`relation`, or `other_rules` is empty and the text says no other declared
+operation gives the stated answer; a held answer reports no other operation.*
+
 *Last altered 30 December 2026 (Phase 525): a new request may list several
 proposed worked answers separated by `;` (`3, 5 -> 15 ; 3, 6 -> 17`); each is
 checked against the same unique rule and returned in `checks`, with `checked`,
@@ -60,8 +66,11 @@ answer.  When exactly one operation fits, it applies that operation to a new
 pair of inputs and returns the exact answer, solves one missing input operand
 for a stated answer, or checks a proposed worked answer (`3, 5 -> 15`) and reports whether it holds
 with the exact rule answer; several proposed answers may be listed with `;`
-and are checked against the same rule in `checks`.  `check_answer` is the
-public entry point for one proposed worked demonstration.
+and are checked against the same rule in `checks`.  When a proposed answer does
+not hold, any other declared operation that would give the stated answer on
+those inputs is named with its exact relation, or the text says none does.
+`check_answer` is the public entry point for one proposed worked
+demonstration.
 
 It refuses rather than guesses:
 
@@ -438,6 +447,35 @@ def _filled_extra(filled: Sequence[Dict[str, str]]) -> str:
         f"{f['answer']})" for f in filled)
 
 
+def _other_fits(name: str, first: Fraction, second: Fraction,
+                target: Fraction) -> List[Dict[str, str]]:
+    """Other declared operations that give the stated answer on these inputs."""
+    found: List[Dict[str, str]] = []
+    for other, says, _text in OPERATIONS:
+        if other == name:
+            continue
+        value = apply_rule(other, first, second)
+        if value is None or value != target:
+            continue
+        described = _DESCRIBED[other].format(a=render(first),
+                                            b=render(second))
+        found.append({"rule": other, "says": says,
+                      "relation": f"{described} = {render(value)}"})
+    return found
+
+
+def _other_phrase(other_rules: Sequence[Dict[str, str]]) -> str:
+    """Name other operations that give the stated answer, or say none does."""
+    if not other_rules:
+        return ("no other declared operation gives the stated answer for "
+                "those inputs")
+    listed = "; ".join(f"{item['rule']} gives {item['relation']}"
+                       for item in other_rules)
+    if len(other_rules) == 1:
+        return f"another declared operation gives the stated answer: {listed}"
+    return f"other declared operations give the stated answer: {listed}"
+
+
 def _checked(name: str, line: str
              ) -> Tuple[Optional[Dict[str, object]],
                         Optional[Dict[str, object]]]:
@@ -461,14 +499,17 @@ def _checked(name: str, line: str
     rendered = render(got)
     stated = render(target)
     described = _DESCRIBED[name].format(a=render(first), b=render(second))
+    holds = got == target
+    others = [] if holds else _other_fits(name, first, second, target)
     return {
         "proposed": line,
-        "holds": got == target,
+        "holds": holds,
         "stated": stated,
         "answer": rendered,
         "value": rendered,
         "described": described,
         "relation": f"{described} = {rendered}",
+        "other_rules": others,
     }, None
 
 
@@ -490,8 +531,11 @@ def work_out(demonstrations: Sequence[str],
     whether that answer holds under the unique rule and reports ``holds``,
     ``stated`` and the exact rule answer.  Several proposed answers separated
     by ``;`` (``3, 5 -> 15 ; 3, 6 -> 17``) are checked against the same rule
-    and returned in ``checks``.  A pair with no unique rational operand or a
-    check that divides by zero is a ``data`` refusal.
+    and returned in ``checks``.  A proposed answer that does not hold carries
+    ``other_rules``: every other declared operation that gives the stated
+    answer on those inputs, with its exact relation, or an empty list when
+    none does.  A pair with no unique rational operand or a check that divides
+    by zero is a ``data`` refusal.
     """
     complete: List[str] = []
     pending: List[Tuple[str, Optional[Fraction], Optional[Fraction],
@@ -588,10 +632,13 @@ def work_out(demonstrations: Sequence[str],
                 if item["holds"]:
                     details.append(f"{item['proposed']} holds ({relation})")
                 else:
+                    others_obj = item.get("other_rules")
+                    others = (others_obj if isinstance(others_obj, list)
+                              else [])
                     details.append(
                         f"{item['proposed']} does not hold ({relation}, the "
                         f"rule gives {item['answer']}; stated "
-                        f"{item['stated']})")
+                        f"{item['stated']}; {_other_phrase(others)})")
             words = (f"under {name}, {held} of {len(checks)} proposed answers "
                      f"hold: " + "; ".join(details))
             return {"ok": True, "answer": "", "value": "", "rule": name,
@@ -600,7 +647,7 @@ def work_out(demonstrations: Sequence[str],
                     "relation": "", "holds": held == len(checks),
                     "stated": "", "checks": checks, "checked": len(checks),
                     "held": held, "failed": failed, "filled": filled,
-                    "text": f"{words}{extra}"}
+                    "other_rules": [], "text": f"{words}{extra}"}
         error, mode, first, second, target = _read_new_pair(new_input)
         if error:
             return _refusal("data", f"refused: {error}", new_input, name)
@@ -636,18 +683,21 @@ def work_out(demonstrations: Sequence[str],
         stated = str(checked["stated"])
         described = str(checked["described"])
         relation = str(checked["relation"])
+        others_obj = checked.get("other_rules")
+        others = others_obj if isinstance(others_obj, list) else []
         if holds:
             words = (f"{relation} holds under {name}: the stated worked "
                      f"answer {stated} is correct")
         else:
             words = (f"{relation} under {name}: the stated worked answer "
-                     f"{stated} does not hold; the rule gives {rendered}")
+                     f"{stated} does not hold; the rule gives {rendered}; "
+                     f"{_other_phrase(others)}")
         return {"ok": True, "answer": rendered, "value": rendered,
                 "rule": name, "says": _SAYS[name], "tied": [name],
                 "precondition": "", "witness": "", "ask_for": {},
                 "described": described, "relation": relation,
                 "holds": holds, "stated": stated, "filled": filled,
-                "text": f"{words}{extra}"}
+                "other_rules": others, "text": f"{words}{extra}"}
     pair = parse_inputs(new_input)
     if pair is None:
         return _refusal("data", f"refused: the new input {new_input!r} is "
@@ -673,8 +723,10 @@ def check_answer(demonstrations: Sequence[str],
     ``proposed`` is one complete worked demonstration (``3, 5 -> 15``).  The
     result carries ``holds`` (whether the stated answer matches the unique
     rule), ``stated`` (the stated answer), and ``answer``/``value`` (the exact
-    answer the rule gives), together with the rule and the refusal when the
-    demonstrations or the proposal cannot be read.  This is the public entry
+    answer the rule gives), ``other_rules`` (for a false answer, every other
+    declared operation that gives the stated answer on those inputs, or an
+    empty list when none does), together with the rule and the refusal when
+    the demonstrations or the proposal cannot be read.  This is the public entry
     point for callers that check one answer; ``work_out`` accepts the same
     proposal as its new pair.
     """

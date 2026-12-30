@@ -52,6 +52,13 @@ separated by `;` are checked against the same unique rule (`checks`, `checked`,
 `held`, `failed`, top-level `holds`); a malformed, incomplete or dividing
 proposal refuses; `tool rule demos` splits a request containing semicolons
 from the demonstrations and reports the check list.*
+
+*Last altered 30 December 2026 (Phase 526): a proposed answer that does not
+hold names in `other_rules` every other declared operation that gives the
+stated answer on those inputs, with its exact `relation`, or an empty list and
+the words that none does; a held answer reports no other operation; each
+failed record in a multi-answer check carries its own `other_rules`; `tool
+rule demos` reports `other_rules` and `other_relations`.*
 """
 
 from fractions import Fraction
@@ -599,6 +606,60 @@ class TestCheckAnswer:
             assert got["precondition"] == "data", new_pair
             assert got["rule"] == "multiply", new_pair
 
+    def test_a_false_answer_names_another_declared_operation(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        got = rid.work_out(demos, "3, 5 -> 8")
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["holds"] is False
+        assert got["answer"] == "15" and got["stated"] == "8"
+        assert got["other_rules"] == [
+            {"rule": "add", "says": "a + b", "relation": "3 + 5 = 8"}]
+        assert ("another declared operation gives the stated answer: "
+                "add gives 3 + 5 = 8") in got["text"]
+
+    def test_a_false_answer_with_no_other_operation_says_none(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        got = rid.work_out(demos, "3, 5 -> 14")
+        assert got["ok"] and got["holds"] is False
+        assert got["other_rules"] == []
+        assert ("no other declared operation gives the stated answer for "
+                "those inputs") in got["text"]
+
+    def test_a_false_answer_can_fit_more_than_one_other_operation(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        got = rid.work_out(demos, "2, 2 -> 1")
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["holds"] is False and got["answer"] == "4"
+        assert [item["rule"] for item in got["other_rules"]] == [
+            "divide", "reverse divide"]
+        assert all(item["relation"] == "2 / 2 = 1"
+                   for item in got["other_rules"])
+        assert ("other declared operations give the stated answer: "
+                "divide gives 2 / 2 = 1; reverse divide gives 2 / 2 = 1") in got["text"]
+
+    def test_a_held_answer_reports_no_other_operations(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        got = rid.work_out(demos, "2, 2 -> 4")
+        assert got["ok"] and got["holds"] is True
+        assert got["other_rules"] == []
+        assert "another declared operation" not in got["text"]
+        assert "no other declared operation" not in got["text"]
+
+    def test_other_operations_that_divide_by_zero_are_skipped(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        got = rid.work_out(demos, "2, 0 -> 2")
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["holds"] is False and got["answer"] == "0"
+        assert [item["rule"] for item in got["other_rules"]] == [
+            "add", "subtract"]
+        assert "divide gives" not in got["text"]
+
+    def test_public_check_answer_reports_other_operations(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        got = rid.check_answer(demos, "3, 5 -> 8")
+        assert got["ok"] and got["holds"] is False
+        assert [item["rule"] for item in got["other_rules"]] == ["add"]
+
 
 class TestCheckSeveralAnswers:
     def test_several_proposals_against_one_rule(self):
@@ -611,17 +672,34 @@ class TestCheckSeveralAnswers:
         assert got["checks"] == [
             {"proposed": "3, 5 -> 15", "holds": True, "stated": "15",
              "answer": "15", "value": "15", "described": "3 * 5",
-             "relation": "3 * 5 = 15"},
+             "relation": "3 * 5 = 15", "other_rules": []},
             {"proposed": "3, 6 -> 17", "holds": False, "stated": "17",
              "answer": "18", "value": "18", "described": "3 * 6",
-             "relation": "3 * 6 = 18"},
+             "relation": "3 * 6 = 18", "other_rules": []},
             {"proposed": "4, 5 -> 20", "holds": True, "stated": "20",
              "answer": "20", "value": "20", "described": "4 * 5",
-             "relation": "4 * 5 = 20"}]
+             "relation": "4 * 5 = 20", "other_rules": []}]
         assert "under multiply, 2 of 3 proposed answers hold" in got["text"]
         assert "3, 5 -> 15 holds (3 * 5 = 15)" in got["text"]
         assert ("3, 6 -> 17 does not hold (3 * 6 = 18, the rule gives 18; "
-                "stated 17)") in got["text"]
+                "stated 17; no other declared operation gives the stated "
+                "answer for those inputs)") in got["text"]
+
+    def test_several_checks_report_other_operations_for_each_failure(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20"],
+            "3, 5 -> 8 ; 3, 5 -> 14 ; 3, 5 -> 15")
+        assert got["ok"] and got["checked"] == 3
+        assert got["held"] == 1 and got["failed"] == 2
+        assert got["other_rules"] == []
+        assert [item["holds"] for item in got["checks"]] == [
+            False, False, True]
+        assert [item["other_rules"] for item in got["checks"]] == [
+            [{"rule": "add", "says": "a + b", "relation": "3 + 5 = 8"}],
+            [], []]
+        assert "add gives 3 + 5 = 8" in got["text"]
+        assert ("no other declared operation gives the stated answer for "
+                "those inputs") in got["text"]
 
     def test_all_proposals_hold(self):
         got = rid.work_out(
@@ -672,7 +750,7 @@ class TestCheckSeveralAnswers:
         assert got["checks"][1] == {
             "proposed": "6, 12 -> 3/4", "holds": False, "stated": "3/4",
             "answer": "1/2", "value": "1/2", "described": "6 / 12",
-            "relation": "6 / 12 = 1/2"}
+            "relation": "6 / 12 = 1/2", "other_rules": []}
 
 
 class TestToolSurface:
@@ -876,8 +954,37 @@ class TestToolSurface:
         assert bad.figures["holds"] is False
         assert bad.figures["stated"] == "14"
         assert bad.figures["answer"] == "15"
+        assert bad.figures["other_rules"] == []
+        assert bad.figures["other_relations"] == []
         assert "does not hold" in bad.text
         assert "the rule gives 15" in bad.text
+        assert ("no other declared operation gives the stated answer for "
+                "those inputs") in bad.text
+
+    def test_the_tool_names_other_operations_for_a_false_answer(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5 -> 8")
+        assert result.ok, result.text
+        assert result.figures["holds"] is False
+        assert result.figures["other_rules"] == ["add"]
+        assert result.figures["other_relations"] == ["3 + 5 = 8"]
+        assert "add gives 3 + 5 = 8" in result.text
+
+    def test_the_tool_reports_other_operations_in_a_multi_check_call(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? "
+            "3, 5 -> 8 ; 3, 5 -> 14 ; 3, 5 -> 15")
+        assert result.ok, result.text
+        assert result.figures["checked"] == 3
+        assert result.figures["failed"] == 2
+        assert result.figures["other_rules"] == []
+        assert [item["other_rules"] for item in result.figures["checks"]] == [
+            ["add"], [], []]
+        assert [item["other_relations"]
+                for item in result.figures["checks"]] == [["3 + 5 = 8"], [], []]
+        assert "add gives 3 + 5 = 8" in result.text
 
     def test_english_opening_reaches_a_check_question(self):
         from glm_universal.runtime import toolbox as tb
@@ -899,11 +1006,14 @@ class TestToolSurface:
         assert result.figures["failed"] == 1
         assert result.figures["checks"] == [
             {"proposed": "3, 5 -> 15", "holds": True, "stated": "15",
-             "answer": "15", "relation": "3 * 5 = 15"},
+             "answer": "15", "relation": "3 * 5 = 15",
+             "other_rules": [], "other_relations": []},
             {"proposed": "3, 6 -> 17", "holds": False, "stated": "17",
-             "answer": "18", "relation": "3 * 6 = 18"},
+             "answer": "18", "relation": "3 * 6 = 18",
+             "other_rules": [], "other_relations": []},
             {"proposed": "2, 3 -> 6", "holds": True, "stated": "6",
-             "answer": "6", "relation": "2 * 3 = 6"}]
+             "answer": "6", "relation": "2 * 3 = 6",
+             "other_rules": [], "other_relations": []}]
         assert result.figures["filled"] == ["2, 3 -> 6"]
         assert ("under multiply, 2 of 3 proposed answers hold") in result.text
         assert "does not hold" in result.text

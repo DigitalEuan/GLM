@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 526: for a proposed worked answer that
+does not hold, `tool rule demos` names any other declared operation that gives
+the stated answer on those inputs, in `other_rules` and `other_relations` and
+in the text, or says that none does; each failed record in `checks` carries
+its own `other_rules` and `other_relations`).
+
 Last altered 30 December 2026 (Phase 525: `tool rule demos` checks several
 proposed worked answers separated by `;` against the same unique rule in one
 call and reports `checks`, `checked`, `held` and `failed`, splitting the
@@ -6842,7 +6848,9 @@ def _rule_demos(arg: str) -> ToolResult:
     stated answer (`3, 5 -> 15`) is checked against the rule and reported with
     `holds`, `stated` and the exact rule answer; several proposed answers
     separated by `;` are checked in one call and reported in `checks`, with
-    `checked`, `held` and `failed`.  About 1 ms.
+    `checked`, `held` and `failed`; a false answer also names in `other_rules`
+    and `other_relations` every other declared operation that gives the stated
+    answer on those inputs, or says none does.  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
@@ -6899,12 +6907,20 @@ def _rule_demos(arg: str) -> ToolResult:
             for item in (got.get("filled") or []) if "missing" in item],
         "holds": bool(got["holds"]) if "holds" in got else None,
         "stated": str(got.get("stated", "")),
+        "other_rules": [str(item["rule"])
+                        for item in (got.get("other_rules") or [])],
+        "other_relations": [str(item["relation"])
+                            for item in (got.get("other_rules") or [])],
         "checks": [
             {"proposed": str(item["proposed"]),
              "holds": bool(item["holds"]),
              "stated": str(item["stated"]),
              "answer": str(item["answer"]),
-             "relation": str(item["relation"])}
+             "relation": str(item["relation"]),
+             "other_rules": [str(other["rule"])
+                             for other in (item.get("other_rules") or [])],
+             "other_relations": [str(other["relation"])
+                                 for other in (item.get("other_rules") or [])]}
             for item in (got.get("checks") or [])],
         "checked": int(got.get("checked", 0)),
         "held": int(got.get("held", 0)),
@@ -7858,7 +7874,9 @@ TOOLS: Tuple[Tool, ...] = (
          "operation to a new pair, solve a missing input operand that gives a "
          "stated answer, check one or several proposed worked answers against "
          "the same rule and report whether each holds with the exact rule "
-         "answer, fill a missing worked answer or input operand in a "
+         "answer (for a false answer, name any other declared operation that "
+         "gives the stated answer, or say none does), fill a missing worked "
+         "answer or input operand in a "
          "demonstration, name the one conflicting "
          "demonstration when a `law` refusal has a single removal that leaves "
          "a unique rule and fill the pending holed demonstrations under that "
