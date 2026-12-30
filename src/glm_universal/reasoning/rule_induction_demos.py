@@ -2,6 +2,13 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 527): when a false proposed answer fits
+another declared operation, the reader also asks for the missing
+demonstration that separates the unique rule from that operation:
+`separating` names an input pair and the exact answer the unique rule and
+that operation each give on it, or is empty when no other operation fits or
+the answer holds.*
+
 *Last altered 30 December 2026 (Phase 526): when a proposed answer does not
 hold under the unique rule, every other declared operation that gives the
 stated answer on those inputs is named in `other_rules` with its exact
@@ -68,9 +75,11 @@ for a stated answer, or checks a proposed worked answer (`3, 5 -> 15`) and repor
 with the exact rule answer; several proposed answers may be listed with `;`
 and are checked against the same rule in `checks`.  When a proposed answer does
 not hold, any other declared operation that would give the stated answer on
-those inputs is named with its exact relation, or the text says none does.
-`check_answer` is the public entry point for one proposed worked
-demonstration.
+those inputs is named with its exact relation, or the text says none does;
+when an alternative is named, `separating` asks for the missing demonstration
+that separates the unique rule from it (an input pair and the exact answer
+each gives on it).  `check_answer` is the public entry point for one proposed
+worked demonstration.
 
 It refuses rather than guesses:
 
@@ -476,6 +485,33 @@ def _other_phrase(other_rules: Sequence[Dict[str, str]]) -> str:
     return f"other declared operations give the stated answer: {listed}"
 
 
+def _separating(name: str,
+                other_rules: Sequence[Dict[str, str]]) -> List[Dict[str, object]]:
+    """A separating demonstration input for the rule against each alternative."""
+    found: List[Dict[str, object]] = []
+    for item in other_rules:
+        other = str(item["rule"])
+        probe = _probe([name, other])
+        if not probe:
+            continue
+        found.append({"rule": other, "input": str(probe["input"]),
+                      "answers": dict(probe["answers"])})
+    return found
+
+
+def _separating_phrase(name: str,
+                       separating: Sequence[Dict[str, object]]) -> str:
+    """Ask for a demonstration that separates the rule from each alternative."""
+    parts: List[str] = []
+    for item in separating:
+        answers_obj = item.get("answers") or {}
+        answers = ", ".join(f"{rule} gives {value}"
+                            for rule, value in answers_obj.items())
+        parts.append(f"ask for a demonstration with input {item['input']} "
+                     f"({answers}) to separate {name} from {item['rule']}")
+    return "; ".join(parts)
+
+
 def _checked(name: str, line: str
              ) -> Tuple[Optional[Dict[str, object]],
                         Optional[Dict[str, object]]]:
@@ -501,6 +537,7 @@ def _checked(name: str, line: str
     described = _DESCRIBED[name].format(a=render(first), b=render(second))
     holds = got == target
     others = [] if holds else _other_fits(name, first, second, target)
+    separating = [] if holds else _separating(name, others)
     return {
         "proposed": line,
         "holds": holds,
@@ -510,6 +547,7 @@ def _checked(name: str, line: str
         "described": described,
         "relation": f"{described} = {rendered}",
         "other_rules": others,
+        "separating": separating,
     }, None
 
 
@@ -534,8 +572,10 @@ def work_out(demonstrations: Sequence[str],
     and returned in ``checks``.  A proposed answer that does not hold carries
     ``other_rules``: every other declared operation that gives the stated
     answer on those inputs, with its exact relation, or an empty list when
-    none does.  A pair with no unique rational operand or a check that divides
-    by zero is a ``data`` refusal.
+    none does, and ``separating`` asks for the missing demonstration that
+    separates the unique rule from each such operation (an input pair and the
+    exact answer each rule gives on it).  A pair with no unique rational
+    operand or a check that divides by zero is a ``data`` refusal.
     """
     complete: List[str] = []
     pending: List[Tuple[str, Optional[Fraction], Optional[Fraction],
@@ -635,10 +675,16 @@ def work_out(demonstrations: Sequence[str],
                     others_obj = item.get("other_rules")
                     others = (others_obj if isinstance(others_obj, list)
                               else [])
+                    sep_obj = item.get("separating")
+                    sep_list = (sep_obj if isinstance(sep_obj, list)
+                                else [])
+                    sep = _separating_phrase(name, sep_list)
+                    sep_phrase = f"; {sep}" if sep else ""
                     details.append(
                         f"{item['proposed']} does not hold ({relation}, the "
                         f"rule gives {item['answer']}; stated "
-                        f"{item['stated']}; {_other_phrase(others)})")
+                        f"{item['stated']}; {_other_phrase(others)}"
+                        f"{sep_phrase})")
             words = (f"under {name}, {held} of {len(checks)} proposed answers "
                      f"hold: " + "; ".join(details))
             return {"ok": True, "answer": "", "value": "", "rule": name,
@@ -647,7 +693,8 @@ def work_out(demonstrations: Sequence[str],
                     "relation": "", "holds": held == len(checks),
                     "stated": "", "checks": checks, "checked": len(checks),
                     "held": held, "failed": failed, "filled": filled,
-                    "other_rules": [], "text": f"{words}{extra}"}
+                    "other_rules": [], "separating": [],
+                    "text": f"{words}{extra}"}
         error, mode, first, second, target = _read_new_pair(new_input)
         if error:
             return _refusal("data", f"refused: {error}", new_input, name)
@@ -685,19 +732,24 @@ def work_out(demonstrations: Sequence[str],
         relation = str(checked["relation"])
         others_obj = checked.get("other_rules")
         others = others_obj if isinstance(others_obj, list) else []
+        sep_obj = checked.get("separating")
+        separating = sep_obj if isinstance(sep_obj, list) else []
         if holds:
             words = (f"{relation} holds under {name}: the stated worked "
                      f"answer {stated} is correct")
         else:
+            sep = _separating_phrase(name, separating)
+            sep_phrase = f"; {sep}" if sep else ""
             words = (f"{relation} under {name}: the stated worked answer "
                      f"{stated} does not hold; the rule gives {rendered}; "
-                     f"{_other_phrase(others)}")
+                     f"{_other_phrase(others)}{sep_phrase}")
         return {"ok": True, "answer": rendered, "value": rendered,
                 "rule": name, "says": _SAYS[name], "tied": [name],
                 "precondition": "", "witness": "", "ask_for": {},
                 "described": described, "relation": relation,
                 "holds": holds, "stated": stated, "filled": filled,
-                "other_rules": others, "text": f"{words}{extra}"}
+                "other_rules": others, "separating": separating,
+                "text": f"{words}{extra}"}
     pair = parse_inputs(new_input)
     if pair is None:
         return _refusal("data", f"refused: the new input {new_input!r} is "
@@ -725,7 +777,10 @@ def check_answer(demonstrations: Sequence[str],
     rule), ``stated`` (the stated answer), and ``answer``/``value`` (the exact
     answer the rule gives), ``other_rules`` (for a false answer, every other
     declared operation that gives the stated answer on those inputs, or an
-    empty list when none does), together with the rule and the refusal when
+    empty list when none does) and ``separating`` (for each such other
+    operation, an input pair and the exact answer the unique rule and that
+    operation each give on it, or an empty list), together with the rule and
+    the refusal when
     the demonstrations or the proposal cannot be read.  This is the public entry
     point for callers that check one answer; ``work_out`` accepts the same
     proposal as its new pair.

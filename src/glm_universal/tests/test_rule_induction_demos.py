@@ -59,6 +59,13 @@ stated answer on those inputs, with its exact `relation`, or an empty list and
 the words that none does; a held answer reports no other operation; each
 failed record in a multi-answer check carries its own `other_rules`; `tool
 rule demos` reports `other_rules` and `other_relations`.*
+
+*Last altered 30 December 2026 (Phase 527): when a false answer fits another
+declared operation, the reader asks in `separating` for a demonstration input
+that separates the unique rule from that operation, with the exact answer
+each rule gives on it; a held answer or no fitting alternative asks nothing;
+each failed record in a multi-answer check carries its own `separating`; `tool
+rule demos` reports `separating`.*
 """
 
 from fractions import Fraction
@@ -660,6 +667,51 @@ class TestCheckAnswer:
         assert got["ok"] and got["holds"] is False
         assert [item["rule"] for item in got["other_rules"]] == ["add"]
 
+    def test_a_false_answer_asks_for_a_separating_demonstration(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        got = rid.work_out(demos, "3, 5 -> 8")
+        assert got["ok"] and got["holds"] is False
+        assert got["separating"] == [
+            {"rule": "add", "input": "1, 1",
+             "answers": {"multiply": "1", "add": "2"}}]
+        assert ("ask for a demonstration with input 1, 1 (multiply gives 1, "
+                "add gives 2) to separate multiply from add") in got["text"]
+
+    def test_each_other_operation_gets_its_own_separating_demonstration(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        got = rid.work_out(demos, "2, 2 -> 1")
+        assert got["ok"] and got["holds"] is False
+        assert got["separating"] == [
+            {"rule": "divide", "input": "1, 2",
+             "answers": {"multiply": "2", "divide": "1/2"}},
+            {"rule": "reverse divide", "input": "2, 1",
+             "answers": {"multiply": "2", "reverse divide": "1/2"}}]
+        assert ("ask for a demonstration with input 1, 2 (multiply gives 2, "
+                "divide gives 1/2) to separate multiply from divide") \
+            in got["text"]
+        assert ("ask for a demonstration with input 2, 1 (multiply gives 2, "
+                "reverse divide gives 1/2) to separate multiply from "
+                "reverse divide") in got["text"]
+
+    def test_no_other_operation_or_a_held_answer_asks_no_separating_probe(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        none = rid.work_out(demos, "3, 5 -> 14")
+        assert none["ok"] and none["holds"] is False
+        assert none["separating"] == []
+        assert "ask for a demonstration" not in none["text"]
+        held = rid.work_out(demos, "2, 2 -> 4")
+        assert held["ok"] and held["holds"] is True
+        assert held["separating"] == []
+        assert "ask for a demonstration" not in held["text"]
+
+    def test_public_check_answer_reports_the_separating_demonstration(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        got = rid.check_answer(demos, "3, 5 -> 8")
+        assert got["ok"] and got["holds"] is False
+        assert got["separating"] == [
+            {"rule": "add", "input": "1, 1",
+             "answers": {"multiply": "1", "add": "2"}}]
+
 
 class TestCheckSeveralAnswers:
     def test_several_proposals_against_one_rule(self):
@@ -672,13 +724,16 @@ class TestCheckSeveralAnswers:
         assert got["checks"] == [
             {"proposed": "3, 5 -> 15", "holds": True, "stated": "15",
              "answer": "15", "value": "15", "described": "3 * 5",
-             "relation": "3 * 5 = 15", "other_rules": []},
+             "relation": "3 * 5 = 15", "other_rules": [],
+             "separating": []},
             {"proposed": "3, 6 -> 17", "holds": False, "stated": "17",
              "answer": "18", "value": "18", "described": "3 * 6",
-             "relation": "3 * 6 = 18", "other_rules": []},
+             "relation": "3 * 6 = 18", "other_rules": [],
+             "separating": []},
             {"proposed": "4, 5 -> 20", "holds": True, "stated": "20",
              "answer": "20", "value": "20", "described": "4 * 5",
-             "relation": "4 * 5 = 20", "other_rules": []}]
+             "relation": "4 * 5 = 20", "other_rules": [],
+             "separating": []}]
         assert "under multiply, 2 of 3 proposed answers hold" in got["text"]
         assert "3, 5 -> 15 holds (3 * 5 = 15)" in got["text"]
         assert ("3, 6 -> 17 does not hold (3 * 6 = 18, the rule gives 18; "
@@ -700,6 +755,19 @@ class TestCheckSeveralAnswers:
         assert "add gives 3 + 5 = 8" in got["text"]
         assert ("no other declared operation gives the stated answer for "
                 "those inputs") in got["text"]
+
+    def test_several_checks_report_a_separating_probe_for_each_failure(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20"],
+            "3, 5 -> 8 ; 3, 5 -> 14 ; 3, 5 -> 15")
+        assert got["ok"] and got["checked"] == 3
+        assert got["separating"] == []
+        assert [item["separating"] for item in got["checks"]] == [
+            [{"rule": "add", "input": "1, 1",
+              "answers": {"multiply": "1", "add": "2"}}],
+            [], []]
+        assert got["text"].count(
+            "ask for a demonstration with input 1, 1") == 1
 
     def test_all_proposals_hold(self):
         got = rid.work_out(
@@ -750,7 +818,8 @@ class TestCheckSeveralAnswers:
         assert got["checks"][1] == {
             "proposed": "6, 12 -> 3/4", "holds": False, "stated": "3/4",
             "answer": "1/2", "value": "1/2", "described": "6 / 12",
-            "relation": "6 / 12 = 1/2", "other_rules": []}
+            "relation": "6 / 12 = 1/2", "other_rules": [],
+            "separating": []}
 
 
 class TestToolSurface:
@@ -971,6 +1040,38 @@ class TestToolSurface:
         assert result.figures["other_relations"] == ["3 + 5 = 8"]
         assert "add gives 3 + 5 = 8" in result.text
 
+    def test_the_tool_asks_for_a_separating_demonstration_for_a_false_answer(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5 -> 8")
+        assert result.ok, result.text
+        assert result.figures["holds"] is False
+        assert result.figures["separating"] == [
+            "add: 1, 1 (multiply gives 1, add gives 2)"]
+        assert ("ask for a demonstration with input 1, 1 (multiply gives 1, "
+                "add gives 2) to separate multiply from add") in result.text
+
+    def test_the_tool_reports_separating_probes_in_a_multi_check_call(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? "
+            "3, 5 -> 8 ; 3, 5 -> 14 ; 3, 5 -> 15")
+        assert result.ok, result.text
+        assert result.figures["separating"] == []
+        assert [item["separating"] for item in result.figures["checks"]] == [
+            ["add: 1, 1 (multiply gives 1, add gives 2)"], [], []]
+        assert result.text.count(
+            "ask for a demonstration with input 1, 1") == 1
+
+    def test_the_tool_has_no_separating_probe_when_no_other_fits(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5 -> 14")
+        assert result.ok, result.text
+        assert result.figures["holds"] is False
+        assert result.figures["separating"] == []
+        assert "ask for a demonstration" not in result.text
+
     def test_the_tool_reports_other_operations_in_a_multi_check_call(self):
         from glm_universal.runtime import toolbox as tb
         result = tb.run_tool(
@@ -1007,13 +1108,16 @@ class TestToolSurface:
         assert result.figures["checks"] == [
             {"proposed": "3, 5 -> 15", "holds": True, "stated": "15",
              "answer": "15", "relation": "3 * 5 = 15",
-             "other_rules": [], "other_relations": []},
+             "other_rules": [], "other_relations": [],
+             "separating": []},
             {"proposed": "3, 6 -> 17", "holds": False, "stated": "17",
              "answer": "18", "relation": "3 * 6 = 18",
-             "other_rules": [], "other_relations": []},
+             "other_rules": [], "other_relations": [],
+             "separating": []},
             {"proposed": "2, 3 -> 6", "holds": True, "stated": "6",
              "answer": "6", "relation": "2 * 3 = 6",
-             "other_rules": [], "other_relations": []}]
+             "other_rules": [], "other_relations": [],
+             "separating": []}]
         assert result.figures["filled"] == ["2, 3 -> 6"]
         assert ("under multiply, 2 of 3 proposed answers hold") in result.text
         assert "does not hold" in result.text

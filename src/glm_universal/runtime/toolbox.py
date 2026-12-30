@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 527: when a false proposed answer fits
+another declared operation, `tool rule demos` also asks for the missing
+demonstration that separates the unique rule from that operation, in
+`separating` and in the text, with a separating input pair and the exact
+answer each rule gives on it; each failed record in `checks` carries its own
+`separating`).
+
 Last altered 30 December 2026 (Phase 526: for a proposed worked answer that
 does not hold, `tool rule demos` names any other declared operation that gives
 the stated answer on those inputs, in `other_rules` and `other_relations` and
@@ -6822,6 +6829,22 @@ def _split_rule_demos(text: str) -> Optional[Tuple[str, str]]:
         return " ; ".join(demonstrations), text[pos + 1:].strip()
 
 
+def _separating_words(records: object) -> List[str]:
+    """Format separating-demonstration records as short tool figure lines."""
+    if not isinstance(records, list):
+        return []
+    lines: List[str] = []
+    for item in records:
+        if not isinstance(item, dict):
+            continue
+        answers = item.get("answers") or {}
+        named = ", ".join(f"{rule} gives {value}"
+                           for rule, value in answers.items())
+        lines.append(f"{item.get('rule', '')}: {item.get('input', '')} "
+                     f"({named})")
+    return lines
+
+
 def _rule_demos(arg: str) -> ToolResult:
     """``tool rule demos a, b -> answer ; ... ? a, b`` -- read one exact binary
     rule from worked demonstrations of an arithmetic operation on rational
@@ -6850,7 +6873,10 @@ def _rule_demos(arg: str) -> ToolResult:
     separated by `;` are checked in one call and reported in `checks`, with
     `checked`, `held` and `failed`; a false answer also names in `other_rules`
     and `other_relations` every other declared operation that gives the stated
-    answer on those inputs, or says none does.  About 1 ms.
+    answer on those inputs, or says none does, and asks in `separating` for
+    the missing demonstration that separates the unique rule from each such
+    operation (an input pair and the exact answer each rule gives on it).
+    About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
@@ -6911,6 +6937,7 @@ def _rule_demos(arg: str) -> ToolResult:
                         for item in (got.get("other_rules") or [])],
         "other_relations": [str(item["relation"])
                             for item in (got.get("other_rules") or [])],
+        "separating": _separating_words(got.get("separating")),
         "checks": [
             {"proposed": str(item["proposed"]),
              "holds": bool(item["holds"]),
@@ -6920,7 +6947,8 @@ def _rule_demos(arg: str) -> ToolResult:
              "other_rules": [str(other["rule"])
                              for other in (item.get("other_rules") or [])],
              "other_relations": [str(other["relation"])
-                                 for other in (item.get("other_rules") or [])]}
+                                 for other in (item.get("other_rules") or [])],
+             "separating": _separating_words(item.get("separating"))}
             for item in (got.get("checks") or [])],
         "checked": int(got.get("checked", 0)),
         "held": int(got.get("held", 0)),
