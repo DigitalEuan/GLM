@@ -73,6 +73,13 @@ read, applied, solved for either missing operand, checked, named in
 `other_rules` with its exact relation, and given a separating demonstration
 like the other declared operations; `tool rule demos` lists eight operations.
 
+*Last altered 30 December 2026 (Phase 531): compound rules of two declared
+operations (`COMPOUNDS`, 64 ordered pairs such as `multiply then add`) join the
+reader when no single operation fits every demonstration; they are applied,
+described, checked, named in ambiguity ties and trees and close the ask loop
+like single operations, and solve for the first operand by composing two
+inverse steps while refusing the second operand.
+
 *Last altered 30 December 2026 (Phase 530): `decision_tree` builds the
 minimal decision tree of separating demonstrations for any tie (shortest
 worst-case depth, then fewest total questions), every ambiguous read carries
@@ -186,7 +193,7 @@ class TestRefusals:
         assert got["rule"] == "multiply"
 
     def test_a_single_demonstration_no_operation_fits_is_not_guessed(self):
-        got = rid.induce_rule(["1, 1 -> 3"])
+        got = rid.induce_rule(["1, 1 -> 100"])
         assert not got["ok"]
         assert got["precondition"] == "law"
 
@@ -278,10 +285,10 @@ class TestHelpers:
         assert [n for n, _s, _t in rid.OPERATIONS] == [
             "add", "subtract", "reverse subtract", "multiply", "divide",
             "reverse divide", "average", "harmonic mean"]
-        assert rid.__all__ == ["OPERATIONS", "parse_demonstration",
-                               "parse_inputs", "fits", "apply_rule",
-                               "solve_for", "check_answer", "induce_rule",
-                               "work_out", "ask_until_unique",
+        assert rid.__all__ == ["OPERATIONS", "COMPOUNDS",
+                               "parse_demonstration", "parse_inputs", "fits",
+                               "apply_rule", "solve_for", "check_answer",
+                               "induce_rule", "work_out", "ask_until_unique",
                                "decision_tree"]
 
 
@@ -405,20 +412,20 @@ class TestConflictDiagnosis:
         assert worked["answer"] == ""
 
     def test_two_possible_conflicts_are_not_narrowed_to_one(self):
-        demos = ["1, 2 -> 3", "2, 2 -> 4", "3, 3 -> 9"]
+        demos = ["2, 3 -> 5", "2, 2 -> 4", "1, 1 -> 1"]
         got = rid.induce_rule(demos)
         assert not got["ok"] and got["precondition"] == "law"
         assert got["outlier"] == {}
         assert got["outlier_candidates"] == [
-            {"demonstration": "1, 2 -> 3", "rule": "multiply",
+            {"demonstration": "2, 3 -> 5", "rule": "multiply",
              "says": "a * b"},
-            {"demonstration": "3, 3 -> 9", "rule": "add",
+            {"demonstration": "1, 1 -> 1", "rule": "add",
              "says": "a + b"}]
         assert "more than one demonstration could be the conflict" in got["text"]
         assert "so none is named" in got["text"]
 
     def test_no_candidate_is_named_when_no_removal_leaves_a_unique_rule(self):
-        for demos in (["1, 1 -> 3"], ["2, 3 -> 100", "4, 5 -> 200"]):
+        for demos in (["1, 1 -> 100"], ["2, 3 -> 100", "4, 5 -> 200"]):
             got = rid.induce_rule(demos)
             assert not got["ok"] and got["precondition"] == "law"
             assert got["outlier"] == {}
@@ -474,7 +481,7 @@ class TestConflictWithFill:
 
     def test_multiple_conflicts_fill_nothing(self):
         got = rid.work_out(
-            ["1, 2 -> 3", "2, 2 -> 4", "3, 3 -> 9", "?, 5 -> 15"],
+            ["2, 3 -> 5", "2, 2 -> 4", "1, 1 -> 1", "?, 5 -> 15"],
             "3, 5")
         assert not got["ok"] and got["precondition"] == "law"
         assert got["outlier"] == {}
@@ -1193,6 +1200,154 @@ class TestDecisionTree:
         assert single["ok"] and single["depth"] == 0
 
 
+class TestCompoundRules:
+    def test_compound_rules_are_declared_in_one_place(self):
+        assert len(rid.COMPOUNDS) == 64
+        assert len(set(rid.COMPOUND_NAMES)) == 64
+        assert rid.COMPOUNDS[0] == ("add then add", "add", "add")
+        assert ("multiply then add", "multiply", "add") in rid.COMPOUNDS
+        assert rid.COMPOUNDS[-1][0] == "harmonic mean then harmonic mean"
+
+    def test_multiply_then_add_is_read_and_applied(self):
+        demos = ["2, 3 -> 9", "4, 5 -> 25"]
+        got = rid.work_out(demos, "6, 7")
+        assert got["ok"] and got["rule"] == "multiply then add"
+        assert got["says"] == "(a * b) + b"
+        assert got["answer"] == "49" and got["value"] == "49"
+        assert got["described"] == "(6 * 7) + 7"
+        assert got["text"] == "(6 * 7) + 7 = 49"
+
+    def test_add_then_multiply_is_read_and_applied(self):
+        got = rid.work_out(["2, 3 -> 15", "4, 5 -> 45"], "6, 7")
+        assert got["ok"] and got["rule"] == "add then multiply"
+        assert got["says"] == "(a + b) * b"
+        assert got["answer"] == "91"
+        assert got["described"] == "(6 + 7) * 7"
+
+    def test_apply_rule_compound_is_exact_and_undefined_on_a_zero_divisor(self):
+        assert rid.apply_rule("multiply then add", Fraction(2),
+                              Fraction(3)) == Fraction(9)
+        assert rid.apply_rule("add then multiply", Fraction(2),
+                              Fraction(3)) == Fraction(15)
+        assert rid.apply_rule("add then harmonic mean", Fraction(2),
+                              Fraction(2)) == Fraction(8, 3)
+        assert rid.apply_rule("subtract then add", Fraction(5),
+                              Fraction(2)) == Fraction(5)
+        assert rid.apply_rule("divide then add", Fraction(2),
+                              Fraction(0)) is None
+        assert rid.apply_rule("add then divide", Fraction(2),
+                              Fraction(0)) is None
+        with pytest.raises(ValueError):
+            rid.apply_rule("unknown then add", Fraction(1), Fraction(2))
+
+    def test_a_single_operation_still_wins_when_it_fits(self):
+        got = rid.work_out(["2, 2 -> 4"], "3, 3")
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["tied"] == ["add", "multiply"]
+        unique = rid.work_out(["2, 3 -> 6", "4, 5 -> 20"], "3, 5")
+        assert unique["ok"] and unique["rule"] == "multiply"
+
+    def test_compound_rule_solves_the_first_operand(self):
+        demos = ["2, 3 -> 9", "4, 5 -> 25"]
+        got = rid.work_out(demos, "?, 3 -> 9")
+        assert got["ok"] and got["rule"] == "multiply then add"
+        assert got["answer"] == "2" and got["missing"] == "a"
+        assert got["described"] == "(2 * 3) + 3"
+        assert got["relation"] == "(2 * 3) + 3 = 9"
+        filled = rid.work_out(demos + ["?, 3 -> 9"], "6, 7")
+        assert filled["ok"] and filled["rule"] == "multiply then add"
+        assert filled["filled"] == [{
+            "demonstration": "?, 3 -> 9",
+            "line": "2, 3 -> 9",
+            "described": "(2 * 3) + 3",
+            "answer": "9",
+            "rule": "multiply then add",
+            "missing": "a",
+            "solved": "2"}]
+        assert rid.solve_for("multiply then add", None, Fraction(3),
+                             Fraction(9)) == Fraction(2)
+
+    def test_compound_rule_refuses_the_second_operand(self):
+        demos = ["2, 3 -> 9", "4, 5 -> 25"]
+        got = rid.work_out(demos, "2, ? -> 9")
+        assert not got["ok"] and got["precondition"] == "data"
+        assert got["rule"] == "multiply then add"
+        assert "does not solve for the second operand" in got["text"]
+        assert rid.solve_for("multiply then add", Fraction(2), None,
+                             Fraction(9)) is None
+        filled = rid.work_out(demos + ["2, ? -> 9"], "6, 7")
+        assert not filled["ok"] and filled["precondition"] == "data"
+        assert filled["rule"] == "multiply then add"
+        assert "does not fill a missing second input operand" in filled["text"]
+
+    def test_compound_check_holds_and_a_false_answer_names_another_rule(self):
+        demos = ["2, 3 -> 9", "4, 5 -> 25"]
+        held = rid.work_out(demos, "6, 7 -> 49")
+        assert held["ok"] and held["holds"] is True
+        assert held["stated"] == "49" and held["answer"] == "49"
+        assert held["relation"] == "(6 * 7) + 7 = 49"
+        false = rid.work_out(demos, "6, 7 -> 13")
+        assert false["ok"] and false["holds"] is False
+        assert false["answer"] == "49" and false["stated"] == "13"
+        assert false["other_rules"] == [
+            {"rule": "add", "says": "a + b", "relation": "6 + 7 = 13"}]
+        assert false["separating"] == [
+            {"rule": "add", "input": "1, 2",
+             "answers": {"multiply then add": "4", "add": "3"}}]
+        assert "separate multiply then add from add" in false["text"]
+
+    def test_compound_ambiguity_is_named_with_its_tree(self):
+        demos = ["2, 3 -> 3/5", "4, 5 -> 5/9"]
+        got = rid.work_out(demos, "1, 2")
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["tied"] == ["add then reverse divide",
+                               "harmonic mean then reverse subtract"]
+        assert got["ask_for"] == {
+            "input": "1, 1",
+            "answers": {"add then reverse divide": "1/2",
+                        "harmonic mean then reverse subtract": "0"}}
+        assert got["tree_depth"] == 1 and got["tree_questions"] == 1
+        assert got["tree"]["input"] == "1, 1"
+        assert "more than one declared rule fits every demonstration" in got["text"]
+        assert "minimal decision tree settles the tie in at most 1" in got["text"]
+
+    def test_compound_ambiguity_closes_the_ask_loop(self):
+        demos = ["2, 3 -> 3/5", "4, 5 -> 5/9"]
+        got = rid.ask_until_unique(
+            demos, "1, 2",
+            lambda probe: probe["answers"]["harmonic mean then reverse subtract"])
+        assert got["ok"] and got["rule"] == "harmonic mean then reverse subtract"
+        assert got["answer"] == "2/3"
+        assert got["described"] == "2 - (2 * 1 * 2 / (1 + 2))"
+        assert got["rounds"] == 1 and got["fed"] == ["1, 1 -> 0"]
+        assert "asked 1, 1 -> 0 and read the unique rule" in got["text"]
+
+    def test_equivalent_compounds_cannot_be_separated(self):
+        got = rid.work_out(["2, 3 -> 2", "4, 5 -> 4"], "6, 7")
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["tied"] == [
+            "add then subtract", "subtract then add",
+            "reverse subtract then reverse subtract", "multiply then divide",
+            "divide then multiply", "reverse divide then reverse divide"]
+        assert got["ask_for"] == {}
+        assert "tree" not in got
+        assert "ask for a demonstration" not in got["text"]
+        tree = rid.decision_tree(got["tied"])
+        assert not tree["ok"] and tree["precondition"] == "data"
+        assert "separates" in tree["text"]
+
+    def test_public_fits_and_check_answer_accept_a_compound(self):
+        parsed = [rid.parse_demonstration(line)
+                  for line in ("2, 3 -> 9", "4, 5 -> 25")]
+        assert rid.fits("multiply then add", parsed)
+        assert not rid.fits("add", parsed)
+        assert rid.check_answer(["2, 3 -> 9", "4, 5 -> 25"],
+                                "6, 7 -> 49")["holds"] is True
+        false = rid.check_answer(["2, 3 -> 9", "4, 5 -> 25"], "6, 7 -> 13")
+        assert false["holds"] is False
+        assert [item["rule"] for item in false["other_rules"]] == ["add"]
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -1331,13 +1486,13 @@ class TestToolSurface:
     def test_the_tool_reports_two_possible_conflicts_without_naming_one(self):
         from glm_universal.runtime import toolbox as tb
         result = tb.run_tool(
-            "tool rule demos 1, 2 -> 3 ; 2, 2 -> 4 ; 3, 3 -> 9 ? 4, 5")
+            "tool rule demos 2, 3 -> 5 ; 2, 2 -> 4 ; 1, 1 -> 1 ? 4, 5")
         assert not result.ok
         assert result.figures["precondition"] == "law"
         assert result.figures["outlier"] == ""
         assert result.figures["outlier_rule"] == ""
         assert result.figures["outlier_candidates"] == [
-            "1, 2 -> 3 (multiply)", "3, 3 -> 9 (add)"]
+            "2, 3 -> 5 (multiply)", "1, 1 -> 1 (add)"]
         assert "more than one demonstration could be the conflict" in result.text
 
     def test_the_tool_fills_a_missing_input_operand_in_a_demonstration(self):
@@ -1396,7 +1551,7 @@ class TestToolSurface:
     def test_the_tool_fills_nothing_when_two_conflicts_are_possible(self):
         from glm_universal.runtime import toolbox as tb
         result = tb.run_tool(
-            "tool rule demos 1, 2 -> 3 ; 2, 2 -> 4 ; 3, 3 -> 9 ; "
+            "tool rule demos 2, 3 -> 5 ; 2, 2 -> 4 ; 1, 1 -> 1 ; "
             "?, 5 -> 15 ? 3, 5")
         assert not result.ok
         assert result.figures["precondition"] == "law"
@@ -1628,3 +1783,60 @@ class TestToolSurface:
         assert result.figures["tree_depth"] == 0
         assert result.figures["tree_questions"] == 0
         assert result.figures["tree"] == []
+
+    def test_the_tool_reads_a_compound_rule(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 9 ; 4, 5 -> 25 ? 6, 7")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "multiply then add"
+        assert result.figures["says"] == "(a * b) + b"
+        assert result.figures["answer"] == "49"
+        assert "(6 * 7) + 7 = 49" in result.text
+
+    def test_the_tool_checks_and_solves_a_compound_rule(self):
+        from glm_universal.runtime import toolbox as tb
+        checked = tb.run_tool(
+            "tool rule demos 2, 3 -> 9 ; 4, 5 -> 25 ? 6, 7 -> 49")
+        assert checked.ok, checked.text
+        assert checked.figures["rule"] == "multiply then add"
+        assert checked.figures["holds"] is True
+        solved = tb.run_tool(
+            "tool rule demos 2, 3 -> 9 ; 4, 5 -> 25 ? ?, 3 -> 9")
+        assert solved.ok, solved.text
+        assert solved.figures["missing"] == "a"
+        assert solved.figures["answer"] == "2"
+        assert solved.figures["relation"] == "(2 * 3) + 3 = 9"
+        refused = tb.run_tool(
+            "tool rule demos 2, 3 -> 9 ; 4, 5 -> 25 ? 2, ? -> 9")
+        assert not refused.ok
+        assert refused.figures["precondition"] == "data"
+        assert refused.figures["rule"] == "multiply then add"
+        assert "does not solve for the second operand" in refused.text
+
+    def test_the_tool_reports_compound_ambiguity_and_its_tree(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 3/5 ; 4, 5 -> 5/9 ? 1, 2")
+        assert not result.ok
+        assert result.figures["precondition"] == "ambiguity"
+        assert result.figures["tied"] == [
+            "add then reverse divide", "harmonic mean then reverse subtract"]
+        assert result.figures["ask_for_input"] == "1, 1"
+        assert result.figures["tree_depth"] == 1
+        assert result.figures["tree"] == [
+            "1, 1: add then reverse divide gives 1/2, "
+            "harmonic mean then reverse subtract gives 0"]
+        assert "more than one declared rule fits" in result.text
+
+    def test_the_tool_names_other_operation_for_a_false_compound_answer(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 9 ; 4, 5 -> 25 ? 6, 7 -> 13")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "multiply then add"
+        assert result.figures["holds"] is False
+        assert result.figures["other_rules"] == ["add"]
+        assert result.figures["separating"] == [
+            "add: 1, 2 (multiply then add gives 4, add gives 3)"]
+        assert "add gives 6 + 7 = 13" in result.text

@@ -2,6 +2,15 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 531): compound rules of two declared
+operations (`"multiply then add"` and the other 63 ordered pairs) join the
+reader: the first operation combines the two inputs and the second combines
+that result (first operand) with the second input.  Compounds are tried only
+when no single declared operation fits every demonstration; they are applied,
+described, checked and given separating demonstrations like the single
+operations, and solve for the first operand by composing the two inverse
+steps (the second operand is not solved; it is a `data` refusal).*
+
 *Last altered 30 December 2026 (Phase 530): `decision_tree` builds the minimal
 decision tree of separating demonstrations for any tie of declared operations --
 shortest worst-case depth, then fewest total questions -- and every ambiguous
@@ -88,7 +97,11 @@ the complete demonstrations determine; the filled lines are returned in
 What it does
 ------------
 It reads one rule from several worked demonstrations of a binary operation on
-exact rational numbers.  Each demonstration gives two inputs and the worked
+exact rational numbers.  When no single declared operation fits every
+demonstration, the reader tries the 64 compound rules of two declared
+operations (for example `multiply then add`: `a * b + b`); a compound is read,
+applied, described and checked like a single operation, and solves for the
+first operand by composing the two inverse steps.  Each demonstration gives two inputs and the worked
 answer (``2, 3 -> 6``).  The module tries each declared operation on the
 demonstration inputs and keeps the operations that reproduce every worked
 answer.  When exactly one operation fits, it applies that operation to a new
@@ -139,8 +152,8 @@ from __future__ import annotations
 from fractions import Fraction
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
-__all__ = ["OPERATIONS", "parse_demonstration", "parse_inputs", "fits",
-           "apply_rule", "solve_for", "check_answer", "induce_rule",
+__all__ = ["OPERATIONS", "COMPOUNDS", "parse_demonstration", "parse_inputs",
+           "fits", "apply_rule", "solve_for", "check_answer", "induce_rule",
            "work_out", "ask_until_unique", "decision_tree"]
 
 #: The default number of separating demonstrations the ask loop asks for.
@@ -163,6 +176,27 @@ _NAMES: Tuple[str, ...] = tuple(name for name, _says, _text in OPERATIONS)
 _SAYS: Dict[str, str] = {name: says for name, says, _text in OPERATIONS}
 
 _DESCRIBED: Dict[str, str] = {name: text for name, _says, text in OPERATIONS}
+
+#: Ordered pairs of declared operations, ``(name, first, second)``, where the
+#: name is ``"<first> then <second>"``.  The first operation combines the two
+#: inputs; the second combines that result (first operand) with the second
+#: input.
+COMPOUNDS: Tuple[Tuple[str, str, str], ...] = tuple(
+    (f"{first} then {second}", first, second)
+    for first in _NAMES for second in _NAMES)
+
+_COMPOUND_PARTS: Dict[str, Tuple[str, str]] = {
+    name: (first, second) for name, first, second in COMPOUNDS}
+
+COMPOUND_NAMES: Tuple[str, ...] = tuple(name for name, _f, _s in COMPOUNDS)
+
+for _compound, _first, _second in COMPOUNDS:
+    _inner = _DESCRIBED[_first]
+    _outer = _DESCRIBED[_second]
+    _SAYS[_compound] = _outer.format(a="(" + _SAYS[_first] + ")", b="b")
+    _DESCRIBED[_compound] = _outer.format(a="(" + _inner + ")", b="{b}")
+
+_ALL_NAMES: Tuple[str, ...] = _NAMES + COMPOUND_NAMES
 
 
 def _refusal(precondition: str, text: str, witness: str = "",
@@ -295,7 +329,7 @@ def decision_tree(tied: Sequence[str], limit: int = 9) -> Dict[str, object]:
     if not names:
         return _refusal("data", "refused: no tied rule is given, so no "
                         "demonstration is needed", "no tied rule")
-    ordered = [name for name in _NAMES if name in names]
+    ordered = [name for name in _ALL_NAMES if name in names]
     if len(ordered) == 1:
         name = ordered[0]
         return {"ok": True, "depth": 0, "questions": 0, "leaves": 1,
@@ -380,6 +414,13 @@ def apply_rule(name: str, a: Fraction, b: Fraction) -> Optional[Fraction]:
         if a + b == 0:
             return None
         return 2 * a * b / (a + b)
+    parts = _COMPOUND_PARTS.get(name)
+    if parts is not None:
+        first, second = parts
+        middle = apply_rule(first, a, b)
+        if middle is None:
+            return None
+        return apply_rule(second, middle, b)
     raise ValueError(f"unknown operation {name!r}")
 
 
@@ -394,6 +435,18 @@ def solve_for(name: str, a: Optional[Fraction], b: Optional[Fraction],
     """
     if (a is None) == (b is None):
         return None
+    parts = _COMPOUND_PARTS.get(name)
+    if parts is not None:
+        if b is None:
+            return None
+        first, second = parts
+        middle = solve_for(second, None, b, target)
+        if middle is None:
+            return None
+        solved = solve_for(first, None, b, middle)
+        if solved is None or apply_rule(name, solved, b) != target:
+            return None
+        return solved
     known = b if a is None else a
     if name == "add":
         solved = target - known
@@ -486,6 +539,8 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
         parsed.append(got)
     tied = [name for name in _NAMES if fits(name, parsed)]
     if not tied:
+        tied = [name for name in COMPOUND_NAMES if fits(name, parsed)]
+    if not tied:
         conflicts = _conflicts(demonstrations, parsed)
         text = ("refused: no declared operation fits every demonstration, "
                 "so no rule is read")
@@ -506,6 +561,8 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
                 "outlier": outlier, "outlier_candidates": conflicts}
     if len(tied) > 1:
         probe = _probe(tied)
+        kind = ("rule" if any(name in _COMPOUND_PARTS for name in tied)
+                else "operation")
         ask = ""
         if probe:
             answers = ", ".join(f"{name} gives {value}"
@@ -525,7 +582,7 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
             tree_phrase = ("; a minimal decision tree settles the tie in at "
                            f"most {depth} {plural} ({questions} in all)")
         return {**_refusal("ambiguity",
-                           "refused: more than one declared operation fits "
+                           f"refused: more than one declared {kind} fits "
                            "every demonstration: " + ", ".join(tied) + ask
                            + tree_phrase,
                            ", ".join(tied)),
@@ -613,6 +670,11 @@ def _fill_pending(name: str, pending: Sequence[_Pending]
             assert target is not None
             solved = solve_for(name, a, b, target)
             if solved is None:
+                if name in _COMPOUND_PARTS and b is None:
+                    return [], _refusal(
+                        "data", "refused: a compound rule does not fill a "
+                        f"missing second input operand in demonstration "
+                        f"{line!r}", line, name)
                 return [], _refusal(
                     "data", "refused: no unique rational operand exists on the "
                     f"missing input of demonstration {line!r}, so it cannot be "
@@ -887,6 +949,11 @@ def work_out(demonstrations: Sequence[str],
         if mode == "solve":
             solved = solve_for(name, first, second, target)
             if solved is None:
+                if name in _COMPOUND_PARTS and second is None:
+                    return _refusal(
+                        "data", "refused: a compound rule does not solve for "
+                        f"the second operand on the new pair {new_input!r}; "
+                        "give both operands", new_input, name)
                 return _refusal("data", "refused: no unique rational operand "
                                 f"exists on the new pair {new_input!r} that "
                                 f"gives {render(target)} under {name}",

@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 531: `rule_induction_demos.py` gains 64
+compound rules of two declared operations (for example `multiply then add`,
+`a * b + b`), tried when no single operation fits every demonstration; `tool
+rule demos` reads, applies, checks, solves the first operand of, and reports
+compound ambiguities and their trees like single operations).
+
 Last altered 30 December 2026 (Phase 530: an ambiguous `tool rule demos` read
 reports the minimal decision tree of separating demonstrations for the tie --
 `tree_depth` (fewest worst-case demonstrations), `tree_questions` (all probe
@@ -6890,7 +6896,10 @@ def _rule_demos(arg: str) -> ToolResult:
     The reader is ``reasoning/rule_induction_demos.py``: eight declared
     operations (add, subtract, reverse subtract, multiply, divide, reverse
     divide, average, harmonic mean), exact ``Fraction`` values throughout, no
-    float.  A refusal
+    float.  When no single operation fits every demonstration, the 64 compound
+    rules of two declared operations are tried (for example `multiply then
+    add`: `(a * b) + b`); a compound is applied, described, checked and solved
+    for its first operand like a single operation.  A refusal
     names its precondition (``data``, ``law`` or ``ambiguity``) and, for
     ambiguity, every tied rule and the separating demonstration input it asks
     for (what each tied rule would give on it).  A worked answer given as a hole
@@ -7993,7 +8002,8 @@ TOOLS: Tuple[Tool, ...] = (
          _rule_demos, takes="a, b -> answer ; ... ? a, b, or a, b -> answer ; "
          "c, d -> answer to check several proposals, or ? ?, b -> answer to "
          "solve a missing operand, or ! answer ; ... to close the ask loop, "
-         "or nothing for the declared operations; an ambiguous read reports "
+         "or nothing for the declared operations (single operations, then "
+         "compound rules such as multiply then add); an ambiguous read reports "
          "the minimal decision tree for the tie"),
     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
     # instrument -- three declared questions about a 24-bit ordering, with the
