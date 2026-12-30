@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (T12(a) continued: the phrase reader also
+accepts `which module defines X`, `in which module is X defined`, `what module
+is X in` and `where does X live`, so Python names reach the program register).
+
 Last altered 30 December 2026 (T12(a): the phrase reader for `where is X`
 now accepts `proved` and `stated` as well as `written`, `defined` and
 `declared`, so Python names reach the program register).
@@ -7682,6 +7686,11 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"is (.+) externally (?:supported|validated|consistent)", "tool world {1}"),
     (r"where is ((?:\w+\.)*\w+) (?:written|defined|declared|proved|stated)",
      "tool source {1}"),
+    (r"(?:which|what) module (?:defines|contains) (?:the function )?"
+     r"((?:\w+\.)*\w+)", "tool source {1}"),
+    (r"(?:in )?(?:which|what) module is (?:the function )?"
+     r"((?:\w+\.)*\w+)(?: defined)?(?: in)?", "tool source {1}"),
+    (r"where does ((?:\w+\.)*\w+) live", "tool source {1}"),
     (r"which file (?:defines|holds|writes) ((?:\w+\.)*\w+)", "tool source {1}"),
     # 13 December 2026: the three supplied readings, asked in English.  Each
     # pattern names the supplied item, so no declared question of another

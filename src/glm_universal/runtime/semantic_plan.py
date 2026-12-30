@@ -1,5 +1,10 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 30 December 2026 (T12(a) continued: the module phrasings
+``which module defines X``, ``in which module is X defined`` and ``where does
+X live`` are left to the program register too, so a Python name reaches
+``tool source`` and its files match the register's answer).*
+
 *Last altered 30 December 2026 (T12(a): ``where is X written|declared|proved|
 stated`` is read by the field reader only when X is a Lean declaration, so a
 Python name reaches the program register (``tool source``) and its files, or
@@ -2004,11 +2009,6 @@ def frame_field(t: str, g: Grounder) -> List[Plan]:
         (r"(?:which|what) file is (.+?) (?:declared|written|proved|stated) "
          r"in", "file", 1),
         (r"what file (?:declares|contains|holds) (.+)", "file", 1),
-        (r"(?:which|what) module (?:defines|contains) (?:the function )?"
-         r"(.+)", "module", 1),
-        (r"(?:in )?(?:which|what) module is (?:the function )?(.+?)"
-         r"(?: defined)?(?: in)?", "module", 1),
-        (r"where does (.+?) live", "module", 1),
     )
     for pattern, fwords, irow in specific:
         m = re.fullmatch(pattern, t)
