@@ -1,0 +1,149 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.
+# Last altered 30 December 2026 (Phase 515, intake: derived from the supplied
+# study document brought level with the supplied instrument).
+
+controls: []
+deciding_figure: '14 of 14 declared marks hold (L1–L6, A1–A4, N1–N4): 6 of the first six confirm the expected
+  answer and 3 of them qualify or refute it, the 4 access marks hold, and the 4 noise-native marks hold;
+  `k_B T ln 2` at 300 K is bracketed to `[2.8710e-21, 2.8710e-21] J` with relative width `3.4544e-42`,
+  the switching-to-Landauer ratio per operation is exactly `85336.75`, erasure is `1.1718e-05` of the
+  heat of a mixed workload, and 13 of 13 procedures are licensed.'
+directives:
+- D7
+- D21
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/landauer_thermal.py
+  - reasoning/pcgs.py
+  - reasoning/reversible.py
+  - reasoning/substrate_cognition.py
+  - runtime/toolbox.py
+  - substrate/golay_decode.py
+  - substrate/mog.py
+  lean:
+  - PCGS
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: LANDAUER_THERMAL_STUDY.md
+  test:
+  - test_landauer_thermal.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: LANDAUER_THERMAL_STUDY
+junctions: []
+last_altered: 30 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  - L6
+  - A1
+  - A2
+  - A3
+  - A4
+  - N1
+  - N2
+  - N3
+  - N4
+  met:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  - L6
+  - A1
+  - A2
+  - A3
+  - A4
+  - N1
+  - N2
+  - N3
+  - N4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can reversible bit operations reduce computational temperature — Landauer's principle — when
+  the question is put to the GLM's own substrate rather than argued?
+recomputed_by: '`glm_universal.reasoning.landauer_thermal.landauer_thermal_report`'
+related:
+- THERMO_FRICTION_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-was-used-and-what-was-not-substituted
+  heading: 1. What was used, and what was not substituted
+- anchor: 2-the-definition-of-erasure-fixed-before-measuring
+  heading: 2. The definition of erasure, fixed before measuring
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-the-questions
+  heading: 5. The questions
+- anchor: 6-what-this-round-does-not-do-and-the-lean-obligations
+  heading: 6. What this round does not do, and the Lean obligations
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+- anchor: 9-what-was-run-and-what-was-not
+  heading: 9. What was run, and what was not
+- anchor: 10-what-the-answer-means
+  heading: 10. What the answer means
+- anchor: 11-the-optimal-operational-procedure
+  heading: 11. The optimal operational procedure
+- anchor: 12-read-write-and-delete-the-access-model-a1a4
+  heading: 12. Read, write and delete — the access model (A1–A4)
+- anchor: 13-computing-from-noise-and-the-checkpoint-correction-n1n4
+  heading: 13. Computing from noise, and the checkpoint correction (N1–N4)
+- anchor: 14-the-intake-record
+  heading: 14. The intake record
+- anchor: 15-limits-what-this-study-does-not-claim
+  heading: 15. Limits — what this study does not claim
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Landauer thermal: whether reversible bit operations reduce computational temperature'
+verdict: 'Yes on the Landauer component and no on the total, and the two halves separate cleanly. Every
+  reversible operation the substrate carries — the identity, the bit flip, Toffoli, Fredkin, the gate
+  round, and masking into an ancilla — erases **exactly 0 bits** over its whole enumerated domain and
+  therefore forces **exactly 0 J** of Landauer heat, where the same work done irreversibly erases 8 bits
+  and forces at least `2.2968e-20 J` (marks L1, L2, L3 met). But at the CMOS constants this package already
+  states — `C V²/2 = 2.4500e-16 J` per switching event — one switching event costs **85,336.75 times**
+  the Landauer price of erasing a bit, so the reversible route, which needs 16 operations where the irreversible
+  route needs 8, dissipates *more*: `3.9200e-15 J` against `1.9600e-15 J` (L4). Three further findings
+  qualify the claim: a bit flip is not an erasure, so binary and Gray counting both erase nothing (L5);
+  the Golay syndrome map erases 12 bits at a normalisation, but the gate round has order 3, so the normalisation
+  is avoidable by checkpointing (L6, N3, correcting an earlier stronger claim); and erasure is deferred,
+  not escaped, when ancilla bits are reclaimed. Extended to reads, writes and deletes: a clean non-destructive
+  read erases nothing, an overwrite erases the whole window where an XOR write erases nothing at the same
+  operation count, and a delete is the cheapest access — in a mixed workload erasure is `1.1718e-05` of
+  the total heat (A1–A4). Computing from noise is not cheaper at these constants: it saves 23 bits and
+  spends 768 extra operations (N1–N4). From the exchange rate `R = E_switch / (k_B T ln 2) = 85,336.75`
+  thirteen optimal procedures are derived, each licensed by a measurement, and all thirteen hold.'
+wobble_deps: []

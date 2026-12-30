@@ -10592,7 +10592,7 @@ items:
   - reasoning/derive_facade
   last_action: '17 December 2026: advanced to absorbed'
 - id: landauer_thermal_study
-  path: ToDo/landauer_thermal_study
+  path: done/landauer_thermal_study
   kind: full study
   offers: 'a measured exact study of Landauer''s principle on the GLM''s own substrate: reversible
     bit operations erase 0 bits and force 0 J of Landauer heat while one switching event costs 85,336.75
@@ -10600,21 +10600,88 @@ items:
     23 exact data files, six figures, a paper, an instrument (code/landauer_thermal.py, 85 tests),
     a study document with its manifest, and a GLM patch for tool landauer and figures'
   glm_gain:
-    gives: 'an exact measured account of Landauer heat and switching energy on the GLM''s own substrate:
+    gives: 'an exact measured account of Landauer heat and switching energy on the GLM own substrate:
       reversible gates erase 0 bits and force 0 J of Landauer heat, a switching event costs 85,336.75
-      times the Landauer price of erasing a bit, and the optimal read/write/delete procedure follows
-      from that ratio'
-    reaches: the supplied instrument code/landauer_thermal.py and its tool landauer patch, and the
-      supplied study LANDAUER_THERMAL_STUDY; not yet absorbed into the package
-    shows: the package reports 6 of 6 declared marks met, k_B T ln 2 at 300 K bracketed, the ratio
-      85336.75, and 12 derived procedures holding; the intake has still to run the instrument and
-      its 85 tests here
-  stage: received
+      times the Landauer price of erasing a bit, and thirteen optimal read/write/delete procedures
+      follow from that one exchange rate'
+    reaches: tool landauer [optimal] in runtime/toolbox.py, from reasoning/landauer_thermal.py, and
+      the study LANDAUER_THERMAL_STUDY with its manifest
+    shows: 14 of 14 declared marks hold (L1-L6, A1-A4, N1-N4); 13 of 13 procedures licensed; all 23
+      supplied data reports recompute byte-identical on this tree; 85 tests pass
+  disposition:
+    decision: helps
+    basis: 'read to a decision on 30 December 2026: the supplied instrument installs on this tree
+      and its 23 supplied data files recompute byte-identical; its 85 tests pass once `tool landauer`
+      is wired; 14 of 14 declared marks hold on the tree''s own constants and gates; taken into the
+      package for GLM use'
+    date: 30 December 2026
+  stage: absorbed
+  studies:
+  - LANDAUER_THERMAL_STUDY
+  tests:
+  - tests/test_landauer_thermal.py
+  test_results:
+  - test: tests/test_landauer_thermal.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 85 passed'
+    date: 30 December 2026
+    fingerprint: sha256:600eb0bbab27ca0fb157ac9146a7dea685a585d8474f0a71061f206f8ab393d5
+  - test: tests/test_landauer_thermal.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 85 passed'
+    date: 30 December 2026
+    fingerprint: sha256:600eb0bbab27ca0fb157ac9146a7dea685a585d8474f0a71061f206f8ab393d5
+  lean_check: '30 December 2026: OK'
+  lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
+    their import closure match scripts/logs/lean_build_evidence.json (log not named)'
+  lean_not_owed:
+    study: LANDAUER_THERMAL_STUDY
+    why: 'the study adds measurement by exhaustive enumeration only: the physical layer''s claims
+      were already proved in GLM.PCGS (bitsErased_reversible, landauerEnergy_mono, landauerEnergy_le_of_le_log_two,
+      ln2Fast_le_log_two, ln2Lower_100_le_log_two) and the study states no finite claim lacking a
+      proof (LANDAUER_THERMAL_STUDY section 6)'
+    date: 30 December 2026
+  measured: 'LANDAUER_THERMAL_STUDY: 14 of 14 declared marks hold (L1–L6, A1–A4, N1–N4)'
+  glm_use:
+    command: PYTHONPATH=src .venv/bin/python src/GLM.py -a "tool landauer optimal" --no-banner
+    date: 30 December 2026
+    shows: 'tool landauer optimal answers from the measured exchange rate: R = E_switch/(k_B T ln
+      2) = 85336.747432, one gate operation costs the heat of erasing 85336.75 bits, and 13 of 13
+      optimal procedures are licensed'
+    status: pass
+    output: 'ANSWER  landauer optimal: minimise operations + bits erased / R, where R = E_switch /
+      (k_B T ln 2) = 85336.747432, so one gate operation costs the heat of erasing 85336.75 bits;
+      13 of 13 procedures licensed; P1 Optimise the operation count, not the erasure (R = 85336.75
+      bits per operation); P2 Never spend an operation to avoid fewer than R bits of erasure (reversible
+      route avoids 8 bits for 8 extr'
+  acceptance:
+    study: LANDAUER_THERMAL_STUDY
+    criterion: every declared mark holds when the instrument is run on this tree's own constants and
+      gates, and the deciding figure is recomputed from the tree
+    result: 14 of 14 declared marks hold (L1–L6, A1–A4, N1–N4)
+    marks:
+    - L1
+    - L2
+    - L3
+    - L4
+    - L5
+    - L6
+    - A1
+    - A2
+    - A3
+    - A4
+    - N1
+    - N2
+    - N3
+    - N4
+    decision: accept
+    date: 30 December 2026
+  absorbed_into:
+  - reasoning/landauer_thermal
+  - runtime/toolbox
   last_action: '30 December 2026: GLM gain: an exact measured account of Landauer heat and switching
-    energy on the GLM''s own substrate: reversible gates erase 0 bits and force 0 J of Landauer heat,
-    a switching event costs 85,336.75 times the Landauer price of erasing a bit, and the optimal read/write/delete
-    procedure follows from that ratio -- reached by the supplied instrument code/landauer_thermal.py
-    and its tool landauer patch, and the supplied study LANDAUER_THERMAL_STUDY; not yet absorbed into
-    the package'
-  next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
-    landauer_thermal_study triaged`'
+    energy on the GLM own substrate: reversible gates erase 0 bits and force 0 J of Landauer heat,
+    a switching event costs 85,336.75 times the Landauer price of erasing a bit, and thirteen optimal
+    read/write/delete procedures follow from that one exchange rate -- reached by tool landauer [optimal]
+    in runtime/toolbox.py, from reasoning/landauer_thermal.py, and the study LANDAUER_THERMAL_STUDY
+    with its manifest'

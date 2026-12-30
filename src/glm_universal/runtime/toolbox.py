@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 515: `tool landauer [optimal]` is wired
+from the supplied Landauer thermal study: erasure, Landauer heat and
+computational temperature for reversible against irreversible operations, and
+the thirteen optimal procedures).
+
 Last altered 30 December 2026 (Phase 514: eleven reasoning modules added since
 Phase 507 -- compute_thermo, compute_thermo_report, lorentzian_plurality,
 source_standing, lorentzian_holes, lorentzian_standing_measure,
@@ -6540,6 +6545,119 @@ def _bit_cost(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _landauer(arg: str) -> ToolResult:
+    """``tool landauer [optimal]`` -- erasure, Landauer heat and computational
+    temperature for reversible against irreversible bit operations, and the
+    optimal operational procedure derived from them.
+
+    The marks of ``LANDAUER_THERMAL_STUDY``, each declared before the
+    instrument was run and each recomputed here from the substrate's own gates,
+    the package's own physical cost layer and the Golay code.  With ``optimal``
+    it returns the thirteen optimal operational procedures, each with the
+    measurement that licenses it.  About 1 s.
+    """
+    from fractions import Fraction as _F
+    from ..reasoning import landauer_thermal as lt
+    word = arg.strip().lower()
+    if word and word != "optimal":
+        return ToolResult(False, "refused: 'tool landauer' takes no argument, or "
+                          "'optimal' for the derived operational procedure; "
+                          "it measures the reversible and irreversible "
+                          "operations the substrate already has, e.g. "
+                          "tool landauer or tool landauer optimal", {})
+    if word == "optimal":
+        report = lt.optimality_report()
+        lines = "; ".join(f"{p['id']} {p['procedure'].rstrip('.')} "
+                           f"({p['figure']})" for p in report["procedures"])
+        reach = report["target_reach"]
+        decoders = report["decoders"]
+        text = (f"landauer optimal: minimise operations + bits erased / R, "
+                f"where R = E_switch / (k_B T ln 2) = "
+                f"{report['exchange_rate_rendered']}, so one gate operation "
+                f"costs the heat of erasing "
+                f"{lt.decimal_string(report['bits_worth_of_one_operation'], 2)} "
+                f"bits; {report['procedures_licensed']} of "
+                f"{report['procedure_count']} procedures licensed; {lines}; "
+                f"reaching a target is reversible-optimal only below "
+                f"{reach['threshold_rendered']} moves and this pair's least "
+                f"sequence is {reach['least_reversible_moves']}; and refusing "
+                f"rather than snapping costs "
+                f"{decoders['complete_decoder_popcount_calls']} popcount "
+                f"against {decoders['legacy_snap_popcount_calls']} and erases "
+                f"{decoders['complete_decoder_erases_bits']} bits against "
+                f"{decoders['legacy_snap_erases_bits']}")
+        figures = {
+            "R": str(report["exchange_rate"]["R"]),
+            "bits_worth_of_one_operation":
+                str(report["bits_worth_of_one_operation"]),
+            "procedure_count": report["procedure_count"],
+            "procedures_licensed": report["procedures_licensed"],
+            "all_procedures_licensed": report["all_procedures_licensed"],
+            "reversible_optimal_for_the_same_work":
+                report["same_work_decision"]["reversible_is_optimal"],
+            "refusal_dominates_on_both_axes":
+                decoders["refusal_dominates_on_both_axes"],
+            "target_reach_threshold_moves": reach["threshold_rendered"],
+        }
+        return ToolResult(True, text, figures)
+    report = lt.landauer_thermal_report()
+    same = report["same_work"]
+    counter = report["counter"]
+    normalisation = report["normalisation"]
+    break_even = report["break_even"]
+    per_bit = lt.scientific_string(report["landauer_per_bit_J_lower"])
+    switching = lt.scientific_string(report["constants"]["switching_per_op_J"])
+    text = (
+        f"landauer: k_B T ln 2 at "
+        f"{report['constants']['temperature_K']} K is {per_bit} J per bit "
+        f"erased; one CMOS switching event is {switching} J, "
+        f"{lt.decimal_string(_F(report['constants']['switching_per_op_J']) / _F(report['landauer_per_bit_J_lower']), 2)} "
+        f"times larger; of {report['mark_count']} declared marks "
+        f"{report['marks_holding']} hold; reversible gates erase exactly 0 bits "
+        f"and so force 0 J of Landauer heat, while the same work done "
+        f"irreversibly erases {same['irreversible']['bits_erased']} bits "
+        f"({lt.scientific_string(same['irreversible']['landauer_J_lower'])} J); "
+        f"but the reversible route needs {same['reversible']['operations']} "
+        f"operations against {same['irreversible']['operations']}, so its "
+        f"total heat is "
+        f"{'lower' if same['reversible_route_is_cooler_on_total_heat'] else 'HIGHER'} "
+        f"-- break even needs the switching energy per operation below "
+        f"{lt.scientific_string(break_even['switching_energy_per_op_that_would_break_even_J_lower'])} J, "
+        f"a factor of "
+        f"{lt.decimal_string(_F(break_even['stated_over_break_even_lower']), 2)} "
+        f"away; Gray and binary counting both erase 0 bits "
+        f"({counter['gray_flips']} flips against {counter['binary_flips']} "
+        f"over {counter['states']} states), so a flip is not an erasure; and "
+        f"holding a carrier in the Golay code costs "
+        f"{normalisation['syndrome_erases_bits']} bits of erasure at every "
+        f"normalisation, which the complete decoder avoids by refusing on "
+        f"{normalisation['syndromes_where_complete_decoder_refuses']} of "
+        f"{normalisation['syndromes_total']} syndromes")
+    figures = {
+        "marks_holding": report["marks_holding"],
+        "mark_count": report["mark_count"],
+        "landauer_per_bit_J": str(report["landauer_per_bit_J_lower"]),
+        "switching_per_op_J": str(report["constants"]["switching_per_op_J"]),
+        "reversible_bits_erased": same["reversible"]["bits_erased"],
+        "irreversible_bits_erased": same["irreversible"]["bits_erased"],
+        "landauer_ratio_reversible_over_irreversible":
+            str(same["landauer_ratio_reversible_over_irreversible"]),
+        "total_ratio_reversible_over_irreversible":
+            str(same["total_ratio_reversible_over_irreversible_lower"]),
+        "reversible_route_is_cooler_on_total_heat":
+            same["reversible_route_is_cooler_on_total_heat"],
+        "reversible_route_is_cooler_on_landauer_alone":
+            same["reversible_route_is_cooler_on_landauer_alone"],
+        "break_even_switching_J":
+            str(break_even["switching_energy_per_op_that_would_break_even_J_lower"]),
+        "flips_are_not_erasure": counter["flips_are_not_erasure"],
+        "normalisation_erases_bits": normalisation["syndrome_erases_bits"],
+        "gate_round_conserves_syndrome":
+            normalisation["gate_round_conserves_syndrome"],
+    }
+    return ToolResult(True, text, figures)
+
+
 def _layer_escalation(arg: str) -> ToolResult:
     """``tool layer escalation A B`` -- the layer-escalation instrument.
 
@@ -7439,6 +7557,17 @@ TOOLS: Tuple[Tool, ...] = (
           "RequestProject/GLM/Escalation.lean"),
          "studies/ESCALATION_STUDY.md", _layer_escalation,
          takes="two carriers: physics names or bracketed exact coordinates"),
+    # 30 December 2026 (Phase 515): `tool landauer`, the supplied Landauer
+    # thermal study -- erasure, Landauer heat and computational temperature
+    # for reversible against irreversible operations, and the 13 procedures.
+    Tool("landauer", "reasoning.landauer_thermal", "whether reversible bit "
+         "operations reduce computational temperature: the bits erased, the "
+         "Landauer heat and the CMOS switching heat of every gate, the "
+         "break-even regime solved exactly, the Gray/binary correction and "
+         "the Golay normalisation tax, and with 'optimal' the thirteen optimal "
+         "operational procedures derived from them", "derive, refuse", (),
+         "studies/LANDAUER_THERMAL_STUDY.md", _landauer,
+         takes="no argument, or 'optimal'"),
     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
     # instrument -- three declared questions about a 24-bit ordering, with the
     # three check values read exactly.
