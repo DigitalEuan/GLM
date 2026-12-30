@@ -2,6 +2,13 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 528): an eighth declared operation,
+`harmonic mean` (`2 * a * b / (a + b)`, undefined when `a + b` is zero), joins
+`OPERATIONS`; it is applied exactly, solved for either missing operand when a
+unique rational gives the stated answer, checked in a proposed answer and
+named with its relation and separating demonstration like every other declared
+operation.*
+
 *Last altered 30 December 2026 (Phase 527): when a false proposed answer fits
 another declared operation, the reader also asks for the missing
 demonstration that separates the unique rule from that operation:
@@ -120,6 +127,7 @@ OPERATIONS: Tuple[Tuple[str, str, str], ...] = (
     ("divide", "a / b", "{a} / {b}"),
     ("reverse divide", "b / a", "{b} / {a}"),
     ("average", "(a + b) / 2", "({a} + {b}) / 2"),
+    ("harmonic mean", "2ab / (a + b)", "2 * {a} * {b} / ({a} + {b})"),
 )
 
 _NAMES: Tuple[str, ...] = tuple(name for name, _says, _text in OPERATIONS)
@@ -213,6 +221,10 @@ def apply_rule(name: str, a: Fraction, b: Fraction) -> Optional[Fraction]:
         return b / a
     if name == "average":
         return (a + b) / 2
+    if name == "harmonic mean":
+        if a + b == 0:
+            return None
+        return 2 * a * b / (a + b)
     raise ValueError(f"unknown operation {name!r}")
 
 
@@ -258,6 +270,11 @@ def solve_for(name: str, a: Optional[Fraction], b: Optional[Fraction],
             solved = target * a
     elif name == "average":
         solved = 2 * target - known
+    elif name == "harmonic mean":
+        denominator = 2 * known - target
+        if denominator == 0:
+            return None
+        solved = target * known / denominator
     else:
         raise ValueError(f"unknown operation {name!r}")
     check_a = solved if a is None else a

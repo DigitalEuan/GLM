@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 528: `rule_induction_demos.py` gains an
+eighth declared operation, `harmonic mean` (`2 * a * b / (a + b)`), so
+`tool rule demos` lists 8 operations and reads, solves, checks, names and
+separates the harmonic mean exactly like the other operations).
+
 Last altered 30 December 2026 (Phase 527: when a false proposed answer fits
 another declared operation, `tool rule demos` also asks for the missing
 demonstration that separates the unique rule from that operation, in
@@ -6851,9 +6856,10 @@ def _rule_demos(arg: str) -> ToolResult:
     numbers, apply the unique fitting operation to a new pair, and refuse
     rather than guess when no rule fits or more than one rule fits.
 
-    The reader is ``reasoning/rule_induction_demos.py``: seven declared
+    The reader is ``reasoning/rule_induction_demos.py``: eight declared
     operations (add, subtract, reverse subtract, multiply, divide, reverse
-    divide, average), exact ``Fraction`` values throughout, no float.  A refusal
+    divide, average, harmonic mean), exact ``Fraction`` values throughout, no
+    float.  A refusal
     names its precondition (``data``, ``law`` or ``ambiguity``) and, for
     ambiguity, every tied rule and the separating demonstration input it asks
     for (what each tied rule would give on it).  A worked answer given as a hole

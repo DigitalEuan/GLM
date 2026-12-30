@@ -66,6 +66,12 @@ that separates the unique rule from that operation, with the exact answer
 each rule gives on it; a held answer or no fitting alternative asks nothing;
 each failed record in a multi-answer check carries its own `separating`; `tool
 rule demos` reports `separating`.*
+
+*Last altered 30 December 2026 (Phase 528): an eighth declared operation,
+`harmonic mean` (`2 * a * b / (a + b)`, undefined when `a + b` is zero), is
+read, applied, solved for either missing operand, checked, named in
+`other_rules` with its exact relation, and given a separating demonstration
+like the other declared operations; `tool rule demos` lists eight operations.
 """
 
 from fractions import Fraction
@@ -111,6 +117,15 @@ class TestReadingOneRule:
         got = rid.work_out(["1, 2 -> 3", "5, 4 -> 9"], "7, 8")
         assert got["described"] == "7 + 8"
         assert got["text"] == "7 + 8 = 15"
+
+
+    def test_harmonic_mean_is_read_from_demonstrations(self):
+        got = rid.work_out(["1, 2 -> 4/3", "2, 3 -> 12/5"], "3, 5")
+        assert got["ok"] and got["rule"] == "harmonic mean"
+        assert got["says"] == "2ab / (a + b)"
+        assert got["answer"] == "15/4"
+        assert got["described"] == "2 * 3 * 5 / (3 + 5)"
+        assert got["text"] == "2 * 3 * 5 / (3 + 5) = 15/4"
 
 
 class TestRefusals:
@@ -234,11 +249,21 @@ class TestHelpers:
         assert rid.apply_rule("add", Fraction(1), Fraction(2)) == Fraction(3)
         assert rid.apply_rule("average", Fraction(1), Fraction(2)) == Fraction(3, 2)
 
+    def test_harmonic_mean_is_exact_and_undefined_on_a_zero_sum(self):
+        assert rid.apply_rule("harmonic mean", Fraction(1),
+                              Fraction(2)) == Fraction(4, 3)
+        assert rid.apply_rule("harmonic mean", Fraction(3),
+                              Fraction(5)) == Fraction(15, 4)
+        assert rid.apply_rule("harmonic mean", Fraction(1),
+                              Fraction(-1)) is None
+        assert rid.apply_rule("harmonic mean", Fraction(0),
+                              Fraction(0)) is None
+
     def test_the_declared_operations_are_named_in_one_place(self):
-        assert len(rid.OPERATIONS) == 7
+        assert len(rid.OPERATIONS) == 8
         assert [n for n, _s, _t in rid.OPERATIONS] == [
             "add", "subtract", "reverse subtract", "multiply", "divide",
-            "reverse divide", "average"]
+            "reverse divide", "average", "harmonic mean"]
         assert rid.__all__ == ["OPERATIONS", "parse_demonstration",
                                "parse_inputs", "fits", "apply_rule",
                                "solve_for", "check_answer", "induce_rule",
@@ -324,6 +349,27 @@ class TestMissingOperand:
                              Fraction(3)) is None
         with pytest.raises(ValueError):
             rid.solve_for("unknown", None, Fraction(2), Fraction(3))
+
+
+    def test_solve_harmonic_mean_on_both_sides(self):
+        demos = ["1, 2 -> 4/3", "2, 3 -> 12/5"]
+        first = rid.work_out(demos, "?, 3 -> 12/5")
+        assert first["ok"] and first["rule"] == "harmonic mean"
+        assert first["answer"] == "2" and first["missing"] == "a"
+        assert first["relation"] == "2 * 2 * 3 / (2 + 3) = 12/5"
+        second = rid.work_out(demos, "3, ? -> 15/4")
+        assert second["ok"] and second["rule"] == "harmonic mean"
+        assert second["answer"] == "5" and second["missing"] == "b"
+        assert second["relation"] == "2 * 3 * 5 / (3 + 5) = 15/4"
+
+    def test_solve_harmonic_mean_has_no_unique_operand_at_double_the_known(self):
+        demos = ["1, 2 -> 4/3", "2, 3 -> 12/5"]
+        for new_pair in ("?, 5 -> 10", "5, ? -> 10", "0, ? -> 0"):
+            got = rid.work_out(demos, new_pair)
+            assert not got["ok"], new_pair
+            assert got["precondition"] == "data", new_pair
+            assert got["rule"] == "harmonic mean", new_pair
+            assert "no unique rational operand" in got["text"], new_pair
 
 
 class TestConflictDiagnosis:
@@ -713,6 +759,31 @@ class TestCheckAnswer:
              "answers": {"multiply": "1", "add": "2"}}]
 
 
+    def test_harmonic_mean_check_names_average_and_asks_for_separating(self):
+        demos = ["1, 2 -> 4/3", "2, 3 -> 12/5"]
+        got = rid.work_out(demos, "1, 2 -> 3/2")
+        assert got["ok"] and got["rule"] == "harmonic mean"
+        assert got["holds"] is False
+        assert got["answer"] == "4/3" and got["stated"] == "3/2"
+        assert got["other_rules"] == [
+            {"rule": "average", "says": "(a + b) / 2",
+             "relation": "(1 + 2) / 2 = 3/2"}]
+        assert got["separating"] == [
+            {"rule": "average", "input": "1, 2",
+             "answers": {"harmonic mean": "4/3", "average": "3/2"}}]
+        assert ("ask for a demonstration with input 1, 2 (harmonic mean "
+                "gives 4/3, average gives 3/2) to separate harmonic mean "
+                "from average") in got["text"]
+
+    def test_harmonic_mean_check_holds_without_other_operations(self):
+        demos = ["1, 2 -> 4/3", "2, 3 -> 12/5"]
+        got = rid.work_out(demos, "2, 2 -> 2")
+        assert got["ok"] and got["rule"] == "harmonic mean"
+        assert got["holds"] is True
+        assert got["answer"] == "2" and got["stated"] == "2"
+        assert got["other_rules"] == [] and got["separating"] == []
+
+
 class TestCheckSeveralAnswers:
     def test_several_proposals_against_one_rule(self):
         got = rid.work_out(
@@ -830,10 +901,40 @@ class TestToolSurface:
         assert "rule demos" in [tool.name for tool in tb.TOOLS]
         result = tb.run_tool("tool rule demos")
         assert result.ok, result.text
-        assert result.figures["operations"] == 7
+        assert result.figures["operations"] == 8
         assert result.figures["operation_names"] == [
             "add", "subtract", "reverse subtract", "multiply", "divide",
-            "reverse divide", "average"]
+            "reverse divide", "average", "harmonic mean"]
+
+    def test_the_tool_reads_and_solves_harmonic_mean(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 1, 2 -> 4/3 ; 2, 3 -> 12/5 ? 3, 5")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "harmonic mean"
+        assert result.figures["says"] == "2ab / (a + b)"
+        assert result.figures["answer"] == "15/4"
+        assert "2 * 3 * 5 / (3 + 5) = 15/4" in result.text
+        solved = tb.run_tool(
+            "tool rule demos 1, 2 -> 4/3 ; 2, 3 -> 12/5 ? ?, 3 -> 12/5")
+        assert solved.ok, solved.text
+        assert solved.figures["rule"] == "harmonic mean"
+        assert solved.figures["missing"] == "a"
+        assert solved.figures["answer"] == "2"
+        assert solved.figures["relation"] == "2 * 2 * 3 / (2 + 3) = 12/5"
+
+    def test_the_tool_names_harmonic_mean_for_a_false_answer(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 2, 2 -> 2")
+        assert result.ok, result.text
+        assert result.figures["holds"] is False
+        assert result.figures["other_rules"] == ["average", "harmonic mean"]
+        assert result.figures["other_relations"] == [
+            "(2 + 2) / 2 = 2", "2 * 2 * 2 / (2 + 2) = 2"]
+        assert result.figures["separating"] == [
+            "average: 1, 2 (multiply gives 2, average gives 3/2)",
+            "harmonic mean: 1, 2 (multiply gives 2, harmonic mean gives 4/3)"]
 
     def test_the_tool_reads_the_rule_and_answers_the_new_pair(self):
         from glm_universal.runtime import toolbox as tb
