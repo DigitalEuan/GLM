@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 30 December 2026 (Phase 512, T8 Stage 1 batch 48: the potential
+energy law ``potential energy = mass x gravity x height`` and the elastic
+energy law ``elastic energy = 1/2 spring constant x extension^2`` are tested
+under the same four preconditions, changed inputs moving the answer, and the
+named laws read).*
+
 *Last altered 30 December 2026 (Phase 511, T8 Stage 1 batch 47: the efficiency
 ceiling law ``efficiency ceiling = 1 - cold temperature / hot temperature`` is
 tested under the same four preconditions, a zero or negative hot temperature
@@ -3975,3 +3981,136 @@ class TestTheEfficiencyCeilingLaw:
             "efficiency ceiling using the law efficiency ceiling = 1 - cold "
             "temperature / hot temperature")
         assert got["ok"] and got["law"] == "efficiency ceiling"
+
+
+class TestThePotentialEnergyLaw:
+    def test_a_declared_potential_energy_answers_exactly(self):
+        got = dp.plan_declared(
+            "mass=2 kg; gravity=10 m/s^2; height=3 m at what is its potential "
+            "energy")
+        assert got["ok"]
+        assert got["answer"] == "60 J"
+        assert got["value"] == "60"
+        assert got["law"] == "potential energy"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "mass=1/2 kg; gravity=10 m/s^2; height=1/3 m at what is its "
+            "potential energy")
+        assert got["ok"]
+        assert got["answer"] == "5/3 J"
+        assert got["value"] == "5/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared(
+            "mass=2 kg; gravity=10 m/s^2 at what is its potential energy")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "mass=hole kg; gravity=10 m/s^2; height=3 m at what is its "
+            "potential energy")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_mass = dp.plan_declared(
+            "mass=2 g; gravity=10 m/s^2; height=3 m at what is its potential "
+            "energy")
+        assert not unit_mass["ok"]
+        assert unit_mass["precondition"] == "unit"
+        assert unit_mass["witness"] == "g"
+        unit_gravity = dp.plan_declared(
+            "mass=2 kg; gravity=10 m/s; height=3 m at what is its potential "
+            "energy")
+        assert not unit_gravity["ok"]
+        assert unit_gravity["precondition"] == "unit"
+        assert unit_gravity["witness"] == "m/s"
+        unit_height = dp.plan_declared(
+            "mass=2 kg; gravity=10 m/s^2; height=3 cm at what is its potential "
+            "energy")
+        assert not unit_height["ok"]
+        assert unit_height["precondition"] == "unit"
+        assert unit_height["witness"] == "cm"
+        unknowns = dp.plan_declared(
+            "mass=? kg; gravity=10 m/s^2; height=3 m at what is its potential "
+            "energy")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_changed_height_or_gravity_moves_the_answer(self):
+        first = dp.plan_declared(
+            "mass=2 kg; gravity=10 m/s^2; height=3 m at what is its potential "
+            "energy")
+        more_height = dp.plan_declared(
+            "mass=2 kg; gravity=10 m/s^2; height=5 m at what is its potential "
+            "energy")
+        more_gravity = dp.plan_declared(
+            "mass=2 kg; gravity=12 m/s^2; height=3 m at what is its potential "
+            "energy")
+        assert first["answer"] == "60 J"
+        assert more_height["answer"] == "100 J"
+        assert more_gravity["answer"] == "72 J"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "mass=2 kg; gravity=10 m/s^2; height=3 m at what is its potential "
+            "energy using the law potential energy = mass x gravity x height")
+        assert got["ok"] and got["law"] == "potential energy"
+
+
+class TestTheElasticEnergyLaw:
+    def test_a_declared_elastic_energy_answers_exactly(self):
+        got = dp.plan_declared(
+            "spring constant=200 N/m; extension=1/2 m at what is its elastic "
+            "energy")
+        assert got["ok"]
+        assert got["answer"] == "25 J"
+        assert got["value"] == "25"
+        assert got["law"] == "elastic energy"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "spring constant=3 N/m; extension=1/3 m at what is its elastic "
+            "energy")
+        assert got["ok"]
+        assert got["answer"] == "1/6 J"
+        assert got["value"] == "1/6"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared(
+            "spring constant=200 N/m at what is its elastic energy")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "spring constant=200 N/m; extension=hole m at what is its "
+            "elastic energy")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_constant = dp.plan_declared(
+            "spring constant=200 N; extension=1/2 m at what is its elastic "
+            "energy")
+        assert not unit_constant["ok"]
+        assert unit_constant["precondition"] == "unit"
+        assert unit_constant["witness"] == "N"
+        unit_extension = dp.plan_declared(
+            "spring constant=200 N/m; extension=1/2 cm at what is its elastic "
+            "energy")
+        assert not unit_extension["ok"]
+        assert unit_extension["precondition"] == "unit"
+        assert unit_extension["witness"] == "cm"
+        unknowns = dp.plan_declared(
+            "spring constant=200 N/m; extension=? m at what is its elastic "
+            "energy")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_changed_extension_moves_the_answer(self):
+        first = dp.plan_declared(
+            "spring constant=200 N/m; extension=1/2 m at what is its elastic "
+            "energy")
+        second = dp.plan_declared(
+            "spring constant=200 N/m; extension=1/4 m at what is its elastic "
+            "energy")
+        assert first["answer"] == "25 J"
+        assert second["answer"] == "6.25 J"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "spring constant=200 N/m; extension=1/2 m at what is its elastic "
+            "energy using the law elastic energy = 1/2 spring constant x "
+            "extension^2")
+        assert got["ok"] and got["law"] == "elastic energy"

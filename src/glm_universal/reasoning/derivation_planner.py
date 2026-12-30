@@ -22,6 +22,13 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 30 December 2026 (Phase 512, T8 Stage 1 batch 48: the potential
+energy law -- ``potential energy = mass x gravity x height`` -- and the elastic
+energy law -- ``elastic energy = 1/2 spring constant x extension^2`` -- added in
+this cold module under the same four preconditions, with units kg, m/s^2, m,
+N/m and m, exact rational arithmetic, and no division; their tests are in
+``test_derivation_planner.py``).*
+
 *Last altered 30 December 2026 (Phase 511, T8 Stage 1 batch 47: the efficiency
 ceiling law -- ``efficiency ceiling = 1 - cold temperature / hot temperature``
 -- added in this cold module under the same four preconditions, with units K on
@@ -491,6 +498,12 @@ LAWS: Dict[str, Law] = {
     "kinetic energy": Law(
         "kinetic energy", "kinetic energy = 1/2 mass x velocity^2",
         ("a mass", "a velocity")),
+    "potential energy": Law(
+        "potential energy", "potential energy = mass x gravity x height",
+        ("a mass", "a gravity", "a height")),
+    "elastic energy": Law(
+        "elastic energy", "elastic energy = 1/2 spring constant x extension^2",
+        ("a spring constant", "an extension")),
     "impulse": Law("impulse", "impulse = force x time",
                    ("a force", "a time")),
     "acceleration": Law("acceleration", "acceleration = velocity / time",
@@ -689,6 +702,10 @@ def _asked_law(question: str) -> Optional[str]:
         return "prefix code"
     if "amount" in text:
         return "amount"
+    if "potential energy" in text:
+        return "potential energy"
+    if "elastic energy" in text:
+        return "elastic energy"
     if "mechanical advantage" in text:
         return "mechanical advantage"
     if "spring constant" in text:
@@ -838,6 +855,10 @@ def _named_law(question: str) -> Optional[str]:
         return "velocity"
     if "kinetic energy = 1/2 mass x velocity^2" in tail:
         return "kinetic energy"
+    if "potential energy = mass x gravity x height" in tail:
+        return "potential energy"
+    if "elastic energy = 1/2 spring constant x extension^2" in tail:
+        return "elastic energy"
     if "impulse = force x time" in tail:
         return "impulse"
     if "acceleration = velocity / time" in tail:
@@ -1236,6 +1257,17 @@ def plan_task(task: Task) -> Dict[str, object]:
                                       or "velocity" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a mass and a "
                         "velocity, and one is not declared", law.says, plan)
+    if asked == "potential energy" and ("mass" not in by_name
+                                        or "gravity" not in by_name
+                                        or "height" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass, a gravity "
+                        "and a height, and one is not declared", law.says,
+                        plan)
+    if asked == "elastic energy" and ("spring constant" not in by_name
+                                      or "extension" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a spring constant "
+                        "and an extension, and one is not declared",
+                        law.says, plan)
     if asked == "impulse" and ("force" not in by_name
                                or "time" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a force and a "
@@ -1783,6 +1815,28 @@ def _unit_check(asked: str,
         if unit_of("velocity") not in ("m/s", "?"):
             return unit_of("velocity"), (
                 f"velocity is in {unit_of('velocity')} where m/s is required, "
+                "and no conversion is licensed")
+    if asked == "potential energy":
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("gravity") not in ("m/s^2", "?"):
+            return unit_of("gravity"), (
+                f"gravity is in {unit_of('gravity')} where m/s^2 is required, "
+                "and no conversion is licensed")
+        if unit_of("height") not in ("m", "?"):
+            return unit_of("height"), (
+                f"height is in {unit_of('height')} where m is required, and no "
+                "conversion is licensed")
+    if asked == "elastic energy":
+        if unit_of("spring constant") not in ("N/m", "?"):
+            return unit_of("spring constant"), (
+                f"spring constant is in {unit_of('spring constant')} where "
+                "N/m is required, and no conversion is licensed")
+        if unit_of("extension") not in ("m", "?"):
+            return unit_of("extension"), (
+                f"extension is in {unit_of('extension')} where m is required, "
                 "and no conversion is licensed")
     if asked == "velocity":
         if unit_of("momentum") not in ("kg*m/s", "?"):
@@ -3001,6 +3055,21 @@ def _compute(asked: str,
         if mass is None or velocity is None:
             return None
         energy = mass * velocity * velocity / 2
+        return f"{render(energy)} J", render(energy)
+    if asked == "potential energy":
+        mass = value_of("mass")
+        gravity = value_of("gravity")
+        height = value_of("height")
+        if mass is None or gravity is None or height is None:
+            return None
+        energy = mass * gravity * height
+        return f"{render(energy)} J", render(energy)
+    if asked == "elastic energy":
+        constant = value_of("spring constant")
+        extension = value_of("extension")
+        if constant is None or extension is None:
+            return None
+        energy = constant * extension * extension / 2
         return f"{render(energy)} J", render(energy)
     if asked == "impulse":
         force, time = value_of("force"), value_of("time")
