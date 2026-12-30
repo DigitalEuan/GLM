@@ -5,6 +5,11 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 30 December 2026 (T8, Stage 1 batch 41: the latent heat law
+``latent heat = mass x specific latent heat`` is tested under the same four
+preconditions, a changed mass or specific latent heat moving the answer, and
+the named law read).*
+
 *Last altered 30 December 2026 (T8, Stage 1 batch 40: the heat law
 ``heat = mass x specific heat x temperature change`` is tested under the same
 four preconditions, a changed temperature moving the answer, and the named
@@ -3243,6 +3248,72 @@ class TestTheHeatLaw:
             "what is its heat using the law heat = mass x specific heat x "
             "temperature change")
         assert got["ok"] and got["law"] == "heat"
+
+
+class TestTheLatentHeatLaw:
+    def test_a_declared_latent_heat_answers_exactly(self):
+        got = dp.plan_declared(
+            "mass=2 kg; specific latent heat=100 J/kg at what is its "
+            "latent heat")
+        assert got["ok"]
+        assert got["answer"] == "200 J"
+        assert got["value"] == "200"
+        assert got["law"] == "latent heat"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "mass=1/2 kg; specific latent heat=6 J/kg at what is its "
+            "latent heat")
+        assert got["ok"]
+        assert got["answer"] == "3 J"
+        assert got["value"] == "3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared(
+            "mass=2 kg at what is its latent heat")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "mass=hole kg; specific latent heat=100 J/kg at what is its "
+            "latent heat")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_mass = dp.plan_declared(
+            "mass=2 g; specific latent heat=100 J/kg at what is its "
+            "latent heat")
+        assert not unit_mass["ok"]
+        assert unit_mass["precondition"] == "unit"
+        assert unit_mass["witness"] == "g"
+        unit_specific = dp.plan_declared(
+            "mass=2 kg; specific latent heat=100 J/g at what is its "
+            "latent heat")
+        assert not unit_specific["ok"]
+        assert unit_specific["precondition"] == "unit"
+        assert unit_specific["witness"] == "J/g"
+        unknowns = dp.plan_declared(
+            "mass=? kg; specific latent heat=100 J/kg at what is its "
+            "latent heat")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_changed_mass_or_specific_latent_heat_moves_the_answer(self):
+        first = dp.plan_declared(
+            "mass=2 kg; specific latent heat=100 J/kg at what is its "
+            "latent heat")
+        more_mass = dp.plan_declared(
+            "mass=3 kg; specific latent heat=100 J/kg at what is its "
+            "latent heat")
+        more_specific = dp.plan_declared(
+            "mass=2 kg; specific latent heat=150 J/kg at what is its "
+            "latent heat")
+        assert first["answer"] == "200 J"
+        assert more_mass["answer"] == "300 J"
+        assert more_specific["answer"] == "300 J"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "mass=2 kg; specific latent heat=100 J/kg at what is its "
+            "latent heat using the law latent heat = mass x specific "
+            "latent heat")
+        assert got["ok"] and got["law"] == "latent heat"
 
 
 class TestTheAnalogyPilot:
