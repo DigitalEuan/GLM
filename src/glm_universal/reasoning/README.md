@@ -7,7 +7,7 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.**<!--figure:reasoning-modules-->395<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->396<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
@@ -20,6 +20,8 @@
 *Last altered 24 December 2026 (Phase 505, `COLOUR_INDUCTION_STUDY.md` §28): both measured candidates ship. `colour_induction.py` exports `FITTED_LEGACY` (9 families), grows `FITTED` to 10 by `CANDIDATE_HALF` (`half_logic_zero`), and makes the §27 readable fitted probe the `untested` path of `ask_choice`, `ask_text` and `ask_loop` (`governed_probes=True` default, `fitted=None`; `governed_probes=False` with `FITTED_LEGACY` keeps Phase 503); `induce_colour_text` adds the ask sentence and `fig["ask"]` with `ask_separates` false on `untested`; `colour_induction_study.py` exports `governed_shipping()` and stores the `governed_shipping` block (`shipped`: `half_logic_zero` and `readable_fitted_probe`, `not_shipped`: `[]`), while the §18–§27 blocks keep legacy controls (`FITTED_LEGACY`, `governed_probes=False`, `count_probes=False`) and stay unchanged; shipped solver 1,188 right, 0 wrong, 162 refused of 1,350 in vocabulary, outside 0/0/450, ARC 10/0/40 seen; full shipped ask 1,350 right, 0 wrong, 0 refused in 164 asks, outside 0/0/450 in 91 asks; report fresh at digest 6725041b…e4b8, 11 of 12 marks with only L missed; `operators()` 35 and `chain_steps()` 11 unchanged; no module is added and the module count stays 385).*
 
 *Last altered 30 December 2026 (T24, lorentzian-rest closed): the eight cold Lorentzian follow-up modules are recorded here with their table rows — `lorentzian_plurality.py`, `source_standing.py`, `lorentzian_holes.py`, `lorentzian_standing_measure.py`, `lorentzian_hole_geometry.py`, `lorentzian_query.py`, `lorentzian_address_census.py` and `lorentzian_tie_hints.py` — and the module count is leveled to the tree's 395.*
+
+*Last altered 30 December 2026 (Phase 507, temperature and computing cost): `compute_thermo.py` is recorded here with its table row — an exact thermodynamic model of Read, Write, Erase, XOR and Refuse, with the Landauer floor rising with temperature, a linear dynamic switch-energy coefficient, temperature feedback through the heat capacity, and calibration of switch energy from a measured heat; the module count is leveled to the tree's 396.*
 
 *Last altered 24 December 2026 (Phase 504, `COLOUR_INDUCTION_STUDY.md` §27): `colour_induction.py` adds the measured candidate family `CANDIDATE_HALF` (`half_logic_zero`: odd width ≥3, one-colour middle column any colour including background, fixed logical off colour 0) and the readable fitted probe helpers `governed_probe_pool`, `governed_ask_choice` and `governed_ask_loop`, all in `__all__`; `colour_induction_study.py` adds `governed_refusals()`, recorded in the stored report under `governed_refusals` (`shipped: false`): the 20 governed in-vocabulary refusals (15 `untested`, 5 `unsolved`) are diagnosed; candidate alone 5 right in 0 asks, probe alone 15 right in 15 asks, together 20 right, 0 wrong, 0 refused in 15 asks (5 in 0 asks; combined in vocabulary 1,203 right, 0 wrong, 147 refused of 1,350; outside 0 right, 0 wrong, 450 refused with 90 asks); candidate-only ARC 10 right, 0 wrong, 40 refused; `FITTED` 9 families, `operators()` 35 and `chain_steps()` 11 unchanged, the shipped ask and §18–§26 blocks unchanged, report fresh (`source_digest 2b024af8…5767`), 11 of 12 marks with only L missed; no module is added and the module count stays 385).*
 
@@ -145,7 +147,7 @@ with `yaml_tag_tasks` `YAML_MINIMUM` 535 and `STUDY_MINIMUM` 356 and
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **395 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **396 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party
@@ -309,6 +311,7 @@ Sections 1–4 below describe these in detail.
 | `lorentzian_hole_geometry.py` | the actual geometry of all 23 deep-hole types, read from the stored certified centres and vertex sets: Leech vertices at raw distance 16, certified diagrams, marks summing to `h`, consensus at the centre, and the lift score 0 | (library) |
 | `lorentzian_query.py` | a read-only query: `address NAME` reports the Leech-level tie certificate of that address feature vector, and `type ROOT_SYSTEM` reports the evidence figures of that deep-hole type | `python3 -m glm_universal.reasoning.lorentzian_query address NAME` |
 | `lorentzian_address_census.py` | a read-only census of the address tie certificates over the whole address book: tie-size histogram, unique and tied declarations, largest class, worst squared distance and the equal-score check on every distinct feature vector | (library) |
+| `compute_thermo.py` | exact cost and temperature-change model of computing operations: Read, Write, Erase, XOR and Refuse each have a positive switching cost, Write and Erase also pay the Landauer floor at the current temperature, the hardware's switch energy rises linearly with temperature and each operation raises the temperature by heat / heat capacity, and calibration solves for the base switch energy from a measured heat while refusing a measurement below the Landauer floor; all values are exact `Fraction`, no float | `python3 -m pytest src/glm_universal/tests/test_compute_thermo.py`; cold module |
 | `lorentzian_tie_hints.py` | settling a Leech-level address tie with several address hints: summed Lorentzian scores over the hints return `settled`, `tied`, `conflicting` above a dispersion budget, `unique` or `uncut`, and refuse without picking a candidate | (library) |
 
 ---
