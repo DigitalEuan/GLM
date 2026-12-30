@@ -1,12 +1,12 @@
 """Tests for the read-only thermodynamic cost report on the PCGS example.
 
 Created 30 December 2026 (Phase 508, temperature and computing cost).
-Last altered 30 December 2026 (Phase 509): the ranking test separates the
-model mapping effect from the calibration effect.  These
-tests check the five-operation cost table, the temperature trajectory of the
-NTT(17,4) forward example, calibration of the switch energy, the model
-mapping effect on the PCGS physical ranking, and the calibration effect on
-the thermo ranking.
+Last altered 30 December 2026 (Phase 510): adds operation-specific
+calibration, the per-operation cost table and the third ranking effect.  These
+tests check the five-operation cost table, operation-specific calibration,
+the temperature trajectory of the NTT(17,4) forward example, calibration of
+the switch energy, the model mapping effect on the PCGS physical ranking, and
+the single-factor and operation calibration effects on the thermo ranking.
 """
 
 from fractions import Fraction
@@ -126,6 +126,61 @@ class TestThePcgsExampleReport:
             previous - Fraction(trajectory["initial_temperature_K"])
         )
 
+    def test_operation_calibration_solves_each_operation_from_its_own_heat(self, got):
+        block = got["operation_calibration"]
+        assert block["bits_per_measurement"] == 1
+        assert block["single_energy_equal_across_operations"] is False
+        assert block["recovered_factor_matches_declared"] is True
+        assert block["differs_from_single_factor_calibration"] is True
+        assert "stated model inputs" in block["note"]
+        baseline = Fraction(pcgs.PhysicalCostLayer.cmos_per_op())
+        energies = {
+            name: Fraction(value)
+            for name, value in block["calibrated_switch_energies_J"].items()
+        }
+        assert set(energies) == set(ct.OPERATIONS)
+        assert set(block["factors"]) == set(ct.OPERATIONS)
+        assert set(block["measured_heat_J"]) == set(ct.OPERATIONS)
+        reference = ctr.baseline_hardware()
+        for name in ct.OPERATIONS:
+            factor = Fraction(block["factors"][name])
+            assert energies[name] == factor * baseline
+            cost = ct.operation_cost(reference, name, bits=1)
+            measured = Fraction(block["measured_heat_J"][name])
+            assert measured == cost["landauer_heat"] + factor * cost["switch_heat"]
+            assert measured > cost["landauer_heat"]
+        assert energies[ct.REFUSE] < energies[ct.READ]
+        assert energies[ct.WRITE] > energies[ct.READ]
+        assert energies[ct.ERASE] > energies[ct.WRITE]
+        assert ctr.operation_calibrated_hardware().switch_energy_for(
+            ct.ERASE) == energies[ct.ERASE]
+
+    def test_the_operation_calibrated_table_scales_each_operation_heat(self, got):
+        base = {
+            row["operation"]: row
+            for row in got["operation_costs"]["baseline"]
+        }
+        operation = {
+            row["operation"]: row
+            for row in got["operation_costs"]["operation_calibrated"]
+        }
+        assert list(operation) == list(ct.OPERATIONS)
+        factors = got["operation_calibration"]["factors"]
+        for name in ct.OPERATIONS:
+            factor = Fraction(factors[name])
+            assert operation[name]["erased_bits"] == base[name]["erased_bits"]
+            assert operation[name]["switch_units"] == base[name]["switch_units"]
+            assert Fraction(operation[name]["landauer_heat_J"]) == Fraction(
+                base[name]["landauer_heat_J"])
+            assert Fraction(operation[name]["switch_heat_J"]) == (
+                factor * Fraction(base[name]["switch_heat_J"]))
+            assert Fraction(operation[name]["heat_J"]) == (
+                Fraction(operation[name]["landauer_heat_J"])
+                + Fraction(operation[name]["switch_heat_J"]))
+            assert Fraction(operation[name]["temperature_rise_K"]) == (
+                Fraction(operation[name]["heat_J"])
+                / ctr.HEAT_CAPACITY_J_PER_K)
+
     def test_the_model_mapping_changes_the_pcgs_ranking_and_calibration_does_not(self, got):
         ranking = got["ranking"]
         mapping_order = [
@@ -147,6 +202,22 @@ class TestThePcgsExampleReport:
         assert "calibrated_changes_pcgs_ranking" not in ranking
         assert "mapping" in ranking["note"].lower()
         assert "calibration" in ranking["note"].lower()
+        assert "operation calibration" in ranking["note"].lower()
+        operation_order = ranking["thermo_operation_calibrated_ranking"]
+        assert operation_order == [
+            "NTT(17,4) forward",
+            "NTT(17,4) inverse",
+            "RM(1,4) encode",
+            "sparse stencil n=8",
+        ]
+        assert sorted(operation_order) == sorted(mapping_order)
+        assert ranking["operation_calibration_changes_thermo_ranking"] is True
+        assert "changes the thermo ranking to" in ranking["note"]
+        assert all(Fraction(row["thermo_operation_calibrated_J"]) > 0
+                   for row in ranking["rows"])
+        for row in ranking["rows"]:
+            assert Fraction(row["thermo_operation_calibrated_J"]) > Fraction(
+                row["thermo_baseline_J"])
         rows = {row["example"]: row for row in ranking["rows"]}
         assert Fraction(rows["RM(1,4) encode"]["pcgs_physical_J"]) < Fraction(
             rows["NTT(17,4) forward"]["pcgs_physical_J"])

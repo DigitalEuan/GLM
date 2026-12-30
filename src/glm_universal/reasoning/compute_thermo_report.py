@@ -1,29 +1,40 @@
 """A read-only thermodynamic cost report for one PCGS example.
 
 Created 30 December 2026 (Phase 508, temperature and computing cost).
-Last altered 30 December 2026 (Phase 509): the ranking output separates the
-model mapping effect from the calibration effect.  This
-module uses ``reasoning.compute_thermo`` on the existing PCGS example that
-``pcgs.physical_report`` also prices: the forward number-theoretic transform
-over Z/17Z at length 4, whose declared ledger has 8 multiplications, 4
-additions, 4 subtractions and 17 information bits.
+Last altered 30 December 2026 (Phase 510): adds operation-specific
+calibration, one base switch energy per operation from separate measured
+operation heats, beside the single-factor calibration and the separation of
+the model mapping effect from the calibration effects.
 
-The report has four parts, all exact :class:`fractions.Fraction` arithmetic:
+This module uses ``reasoning.compute_thermo`` on the existing PCGS example
+that ``pcgs.physical_report`` also prices: the forward number-theoretic
+transform over Z/17Z at length 4, whose declared ledger has 8
+multiplications, 4 additions, 4 subtractions and 17 information bits.
+
+The report has five parts, all exact :class:`fractions.Fraction` arithmetic:
 
 * an operation cost table for Read, Write, Erase, XOR and Refuse, at the
   starting hardware state;
-* the same table after a declared calibration measurement, solved with
-  ``compute_thermo.calibrate_hardware``;
+* the same table after a declared single-factor calibration measurement,
+  solved with ``compute_thermo.calibrate_hardware``;
+* operation-specific calibration: one declared measured heat per operation
+  solves one base switch energy for each operation through
+  ``compute_thermo.calibrate_hardware_operations``, with its own operation
+  cost table;
 * the temperature trajectory of the NTT forward ledger under the calibrated
   dynamic hardware;
-* a ranking of the PCGS costed examples by energy that separates two
+* a ranking of the PCGS costed examples by energy that separates three
   effects: the model mapping effect (PCGS physical layer against the computed
-  thermo baseline, at the same base switch energy) and the calibration effect
-  (thermo baseline against the computed thermo calibrated costs).
+  thermo baseline, at the same base switch energy), the single-factor
+  calibration effect (thermo baseline against the thermo single-factor
+  calibrated costs) and the operation calibration effect (thermo
+  single-factor calibrated against the thermo operation-calibrated costs).
 
-The calibration measurement (10 fJ to erase 8 bits at 300 K), the heat
-capacity (1 mJ/K) and the linear dynamic coefficient (0.001 per K) are stated
-model inputs, not measurements of a named machine.  The report writes nothing.
+The calibration measurement (10 fJ to erase 8 bits at 300 K), the
+declared operation factors (Read 1, Write 2, Erase 3, XOR 1 and Refuse 1/2
+of the baseline switch heat), the heat capacity (1 mJ/K) and the linear
+dynamic coefficient (0.001 per K) are stated model inputs, not measurements
+of a named machine.  The report writes nothing.
 
 Run it with::
 
@@ -47,7 +58,14 @@ DYNAMIC_PER_KELVIN = Fraction(1, 1000)
 CALIBRATION_OPERATION = ct.ERASE
 CALIBRATION_BITS = 8
 CALIBRATION_MEASURED_HEAT_J = Fraction(1, 10**14)
-
+OPERATION_CALIBRATION_BITS = 1
+OPERATION_CALIBRATION_FACTORS = {
+    ct.READ: Fraction(1),
+    ct.WRITE: Fraction(2),
+    ct.ERASE: Fraction(3),
+    ct.XOR: Fraction(1),
+    ct.REFUSE: Fraction(1, 2),
+}
 
 def _hardware(switch_energy: Fraction) -> ct.Hardware:
     return ct.Hardware(
@@ -80,6 +98,74 @@ def calibrated_hardware() -> ct.Hardware:
     """The declared hardware after calibrating its base switch energy."""
     return _hardware(calibrated_switch_energy())
 
+
+def operation_calibration_measurements() -> Dict[str, Fraction]:
+    """Declared measured heat for one bit of each operation.
+
+    Each is the Landauer floor at the start temperature plus a declared
+    operation factor times the baseline switch heat of one bit.  These are
+    stated model inputs, not measurements of a named machine.
+    """
+    hardware = baseline_hardware()
+    measurements: Dict[str, Fraction] = {}
+    for name in ct.OPERATIONS:
+        cost = ct.operation_cost(hardware, name, bits=OPERATION_CALIBRATION_BITS)
+        measurements[name] = (
+            cost["landauer_heat"]
+            + OPERATION_CALIBRATION_FACTORS[name] * cost["switch_heat"]
+        )
+    return measurements
+
+
+def operation_calibrated_hardware() -> ct.Hardware:
+    """The declared hardware with one calibrated switch energy per operation."""
+    return ct.calibrate_hardware_operations(
+        baseline_hardware(),
+        operation_calibration_measurements(),
+        bits=OPERATION_CALIBRATION_BITS,
+    )
+
+
+def _operation_calibration() -> Dict[str, Any]:
+    measurements = operation_calibration_measurements()
+    hardware = operation_calibrated_hardware()
+    energies = {
+        name: hardware.switch_energy_for(name) for name in ct.OPERATIONS
+    }
+    baseline_energy = PhysicalCostLayer.cmos_per_op()
+    single = calibrated_switch_energy()
+    return {
+        "bits_per_measurement": OPERATION_CALIBRATION_BITS,
+        "temperature_K": str(START_TEMPERATURE_K),
+        "factors": {
+            name: str(OPERATION_CALIBRATION_FACTORS[name])
+            for name in ct.OPERATIONS
+        },
+        "measured_heat_J": {
+            name: str(measurements[name]) for name in ct.OPERATIONS
+        },
+        "baseline_switch_energy_J": str(baseline_energy),
+        "calibrated_switch_energies_J": {
+            name: str(energies[name]) for name in ct.OPERATIONS
+        },
+        "single_energy_equal_across_operations": (
+            len(set(energies.values())) == 1
+        ),
+        "recovered_factor_matches_declared": all(
+            energies[name]
+            == OPERATION_CALIBRATION_FACTORS[name] * baseline_energy
+            for name in ct.OPERATIONS
+        ),
+        "differs_from_single_factor_calibration": any(
+            energies[name] != single for name in ct.OPERATIONS
+        ),
+        "note": (
+            "each operation solves its own base switch energy from its own "
+            "measured heat; the measured heats, the operation factors, the "
+            "heat capacity and the dynamic coefficient are stated model "
+            "inputs for this report, not measurements of a named machine"
+        ),
+    }
 
 def _pcgs_example() -> Dict[str, Any]:
     ntt = pcgs.NumberTheoreticTransform(17, 4)
@@ -145,6 +231,7 @@ def _operation_table(hardware: ct.Hardware) -> List[Dict[str, Any]]:
             "bits": 1,
             "erased_bits": cost["erased_bits"],
             "switch_units": cost["switch_units"],
+            "switch_energy_J": str(cost["switch_energy"]),
             "landauer_heat_J": str(cost["landauer_heat"]),
             "switch_heat_J": str(cost["switch_heat"]),
             "heat_J": str(cost["heat"]),
@@ -201,6 +288,7 @@ def _ranking() -> Dict[str, Any]:
     ]
     baseline = baseline_hardware()
     calibrated = calibrated_hardware()
+    operation_calibrated = operation_calibrated_hardware()
     rows: List[Dict[str, Any]] = []
     for name, ledger in candidates:
         schedule = pcgs_schedule(ledger)
@@ -210,11 +298,13 @@ def _ranking() -> Dict[str, Any]:
         )
         thermo_baseline = ct.run_operations(baseline, schedule)["heat"]
         thermo_calibrated = ct.run_operations(calibrated, schedule)["heat"]
+        thermo_operation = ct.run_operations(operation_calibrated, schedule)["heat"]
         rows.append({
             "example": name,
             "pcgs_physical_J": pcgs_energy,
             "thermo_baseline_J": thermo_baseline,
             "thermo_calibrated_J": thermo_calibrated,
+            "thermo_operation_calibrated_J": thermo_operation,
             "schedule": _schedule_summary(schedule),
         })
     pcgs_order = [
@@ -229,6 +319,11 @@ def _ranking() -> Dict[str, Any]:
         row["example"] for row in
         sorted(rows, key=lambda row: (row["thermo_calibrated_J"], row["example"]))
     ]
+    operation_order = [
+        row["example"] for row in
+        sorted(rows, key=lambda row: (
+            row["thermo_operation_calibrated_J"], row["example"]))
+    ]
     out_rows = []
     for row in rows:
         out_rows.append({
@@ -236,17 +331,22 @@ def _ranking() -> Dict[str, Any]:
             "pcgs_physical_J": str(row["pcgs_physical_J"]),
             "thermo_baseline_J": str(row["thermo_baseline_J"]),
             "thermo_calibrated_J": str(row["thermo_calibrated_J"]),
+            "thermo_operation_calibrated_J": str(
+                row["thermo_operation_calibrated_J"]),
             "schedule": row["schedule"],
         })
+    same_operation_order = calibrated_order == operation_order
     return {
         "pcgs_physical_ranking": pcgs_order,
         "thermo_baseline_ranking": baseline_order,
         "thermo_calibrated_ranking": calibrated_order,
+        "thermo_operation_calibrated_ranking": operation_order,
         "model_mapping_changes_pcgs_ranking": pcgs_order != baseline_order,
         "calibration_changes_thermo_ranking": baseline_order != calibrated_order,
+        "operation_calibration_changes_thermo_ranking": not same_operation_order,
         "rows": out_rows,
         "note": (
-            "ranking is ascending total energy. Two effects are reported "
+            "ranking is ascending total energy. Three effects are reported "
             "apart. The model mapping effect compares the PCGS physical "
             "ranking with the thermo baseline ranking at the same base "
             "switch energy. It comes from the schedule mapping: each non-XOR "
@@ -257,11 +357,23 @@ def _ranking() -> Dict[str, Any]:
             "prices switching on algebraic_total and the Landauer floor on "
             "info_bits, with no switching cost for erasure. The calibration "
             "effect compares the thermo baseline ranking with the thermo "
-            "calibrated ranking; calibration rescales every switch cost by "
-            "one factor, so it changes the table magnitudes but does not "
-            "change the thermo ranking. In this report the mapping swaps "
-            "RM(1,4) encode and NTT(17,4) forward, and calibration leaves "
-            "the thermo ranking unchanged."
+            "single-factor calibrated ranking; one measurement rescales every "
+            "switch cost by one factor, so it changes the table magnitudes "
+            "but does not change the thermo ranking. The operation calibration "
+            "effect compares the thermo single-factor calibrated ranking with "
+            "the thermo operation-calibrated ranking; each operation solves "
+            "its own base switch energy from its own measured heat, so an "
+            "operation whose measured heat is larger rises in cost against "
+            "the others. In this report the declared operation factors are "
+            "Read 1, Write 2, Erase 3, XOR 1 and Refuse 1/2 of the baseline "
+            "switch heat, so they are stated model inputs, not measurements "
+            "of a named machine. The mapping swaps RM(1,4) encode and "
+            "NTT(17,4) forward; single-factor calibration leaves the thermo "
+            "ranking unchanged; operation calibration "
+            + ("leaves the thermo ranking unchanged."
+               if same_operation_order else
+               "changes the thermo ranking to "
+               + "; ".join(operation_order) + ".")
         ),
     }
 
@@ -290,14 +402,17 @@ def report(
             "named machine"
         ),
     }
+    operation_calibrated = operation_calibrated_hardware()
     schedule = pcgs_schedule(example["ledger"])
     return {
         "read_only": True,
         "example": example,
         "calibration": calibration,
+        "operation_calibration": _operation_calibration(),
         "operation_costs": {
             "baseline": _operation_table(baseline),
             "calibrated": _operation_table(calibrated),
+            "operation_calibrated": _operation_table(operation_calibrated),
         },
         "temperature_trajectory": _trajectory(calibrated, schedule),
         "ranking": _ranking(),

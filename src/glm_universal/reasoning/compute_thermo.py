@@ -6,6 +6,10 @@ model at a fixed room temperature with one switch energy and one erased-bit
 count.  This module prices the operations themselves and lets the hardware
 warm up as it runs.
 
+Last altered 30 December 2026 (Phase 510): the hardware can hold one base
+switch energy per operation, and calibration can solve each operation's switch
+energy from its own measured heat.
+
 The model has four declared parts, all exact :class:`fractions.Fraction`:
 
 * The temperature-change law ``heat = mass x specific heat x temperature
@@ -26,7 +30,10 @@ The model has four declared parts, all exact :class:`fractions.Fraction`:
   a named chip.
 * Calibration compares a measured heat with the Landauer floor and solves for
   the switch energy per switch unit, so a measured machine can be brought
-  onto the model.  A measurement below the Landauer floor is refused.
+  onto the model.  One measurement can solve a single shared switch energy,
+  or one measurement per operation can solve one switch energy for each
+  operation when measured operation costs differ.  A measurement below the
+  Landauer floor is refused.
 
 No float is built anywhere.  The constants reused from ``pcgs`` are exact
 choices, and the hardware parameters are stated model inputs.
@@ -105,6 +112,34 @@ def _op_name(operation: str) -> str:
     return name
 
 
+def _operation_energies(value: Any) -> Tuple[Tuple[str, Fraction], ...]:
+    """Normalise declared per-operation base switch energies to a sorted tuple."""
+    if value is None:
+        return ()
+    if isinstance(value, dict):
+        items = list(value.items())
+    elif isinstance(value, (tuple, list)):
+        items = list(value)
+    else:
+        raise TypeError(
+            "operation_switch_energies must be a mapping or a sequence "
+            "of pairs")
+    seen: Dict[str, Fraction] = {}
+    for item in items:
+        if not isinstance(item, (tuple, list)) or len(item) != 2:
+            raise ValueError(
+                "each operation switch energy must be an (operation, energy) "
+                "pair")
+        name = _op_name(item[0])
+        energy = _exact(item[1], f"switch energy for {name}")
+        if energy <= 0:
+            raise ValueError(f"the switch energy for {name} must be positive")
+        if name in seen:
+            raise ValueError(f"the switch energy for {name} is declared twice")
+        seen[name] = energy
+    return tuple(sorted(seen.items()))
+
+
 def erased_bits(operation: str, bits: int = 1,
                 changed_bits: int | None = None) -> int:
     """Return the bits erased by one operation.
@@ -159,6 +194,7 @@ class Hardware:
     switch_energy: Fraction = PhysicalCostLayer.cmos_per_op()
     dynamic_per_kelvin: Fraction = Fraction(0)
     reference_temperature: Fraction = PhysicalCostLayer.ROOM_TEMP_T
+    operation_switch_energies: Any = ()
 
     def __post_init__(self) -> None:
         temperature = _exact(self.temperature, "temperature")
@@ -184,19 +220,36 @@ class Hardware:
         object.__setattr__(self, "switch_energy", switch)
         object.__setattr__(self, "dynamic_per_kelvin", dynamic)
         object.__setattr__(self, "reference_temperature", reference)
+        object.__setattr__(self, "operation_switch_energies",
+                           _operation_energies(self.operation_switch_energies))
 
-    def switch_energy_at(self, temperature: Any) -> Fraction:
-        """Return the switch energy in J at a given temperature."""
+    def switch_energy_for(self, operation: str) -> Fraction:
+        """Return this hardware's base switch energy per unit for an operation."""
+        name = _op_name(operation)
+        for op, energy in self.operation_switch_energies:
+            if op == name:
+                return energy
+        return self.switch_energy
+
+    def switch_energy_at(self, temperature: Any,
+                         operation: str | None = None) -> Fraction:
+        """Return the switch energy in J at a given temperature.
+
+        With an operation, a declared per-operation base energy is used;
+        otherwise the shared base switch energy is used.
+        """
         temperature_q = _exact(temperature, "temperature")
         if temperature_q <= 0:
             raise ValueError("temperature must be positive")
+        base = (self.switch_energy if operation is None
+                else self.switch_energy_for(operation))
         factor = (Fraction(1)
                   + self.dynamic_per_kelvin
                   * (temperature_q - self.reference_temperature))
         if factor <= 0:
             raise ValueError(
                 "the dynamic factor is not positive at this temperature")
-        return self.switch_energy * factor
+        return base * factor
 
 
 def operation_cost(hardware: Hardware, operation: str, bits: int = 1,
@@ -208,14 +261,16 @@ def operation_cost(hardware: Hardware, operation: str, bits: int = 1,
     erased = erased_bits(name, bits, changed_bits)
     units = switch_units(name, bits)
     temperature = hardware.temperature
+    switch_energy = hardware.switch_energy_at(temperature, name)
     landauer = erased * landauer_per_bit(temperature)
-    switch = units * hardware.switch_energy_at(temperature)
+    switch = units * switch_energy
     return {
         "operation": name,
         "bits": bits,
         "erased_bits": erased,
         "switch_units": units,
         "temperature": temperature,
+        "switch_energy": switch_energy,
         "landauer_heat": landauer,
         "switch_heat": switch,
         "heat": landauer + switch,
@@ -356,7 +411,7 @@ def calibrate_hardware(
     bits: int = 1,
     changed_bits: int | None = None,
 ) -> Fraction:
-    """Calibrate a hardware's base switch energy from one measured operation."""
+    """Calibrate one base switch energy from one measured operation."""
     if not isinstance(hardware, Hardware):
         raise TypeError("hardware must be a Hardware")
     name = _op_name(operation)
@@ -369,3 +424,58 @@ def calibrate_hardware(
         hardware.dynamic_per_kelvin,
         hardware.reference_temperature,
     )
+
+
+def calibrate_operation_switch_energy(
+    operation: str,
+    measured_heat: Any,
+    bits: int = 1,
+    changed_bits: int | None = None,
+    temperature: Any = PhysicalCostLayer.ROOM_TEMP_T,
+    dynamic_per_kelvin: Any = Fraction(0),
+    reference_temperature: Any = PhysicalCostLayer.ROOM_TEMP_T,
+) -> Fraction:
+    """Solve one operation's base switch energy from its own measured heat."""
+    name = _op_name(operation)
+    erased = erased_bits(name, bits, changed_bits)
+    units = switch_units(name, bits)
+    return calibrate_switch_energy(
+        measured_heat,
+        erased,
+        units,
+        temperature,
+        dynamic_per_kelvin,
+        reference_temperature,
+    )
+
+
+def calibrate_hardware_operations(
+    hardware: Hardware,
+    measured_heats: Dict[str, Any],
+    bits: int = 1,
+) -> Hardware:
+    """Return a copy of the hardware with one calibrated energy per operation.
+
+    ``measured_heats`` maps each measured operation to its measured heat for
+    ``bits`` bits.  An operation measured here gets its own base switch
+    energy; every other operation keeps the shared ``switch_energy``.  An
+    empty mapping is refused, and so is any measurement below the Landauer
+    floor of its operation.
+    """
+    if not isinstance(hardware, Hardware):
+        raise TypeError("hardware must be a Hardware")
+    if not isinstance(measured_heats, dict) or not measured_heats:
+        raise ValueError("at least one measured operation is needed")
+    energies = dict(hardware.operation_switch_energies)
+    for operation, measured in measured_heats.items():
+        name = _op_name(operation)
+        cost = operation_cost(hardware, name, bits, None)
+        energies[name] = calibrate_switch_energy(
+            measured,
+            cost["erased_bits"],
+            cost["switch_units"],
+            hardware.temperature,
+            hardware.dynamic_per_kelvin,
+            hardware.reference_temperature,
+        )
+    return replace(hardware, operation_switch_energies=energies)

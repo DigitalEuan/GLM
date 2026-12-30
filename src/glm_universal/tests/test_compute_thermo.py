@@ -1,9 +1,11 @@
 """Tests for the exact thermodynamic cost model of computing operations.
 
-Created 30 December 2026 (Phase 507, temperature and computing cost).  These
-tests check the temperature-change law, the Landauer floor as temperature
-changes, a positive cost for Read, Write, Erase, XOR and Refuse, the dynamic
-switch-energy feedback, and calibration against a measured heat.
+Created 30 December 2026 (Phase 507, temperature and computing cost).
+Last altered 30 December 2026 (Phase 510): adds operation-specific switch
+energies and per-operation calibration.  These tests check the
+temperature-change law, the Landauer floor as temperature changes, a positive
+cost for Read, Write, Erase, XOR and Refuse, the dynamic switch-energy
+feedback, and calibration against a measured heat.
 """
 
 from fractions import Fraction
@@ -220,3 +222,113 @@ class TestCalibration:
                 Fraction(1), erased_bits_count=0, switch_units_count=1,
                 temperature=Fraction(300), dynamic_per_kelvin=Fraction(1, 100),
                 reference_temperature=Fraction(400))
+
+
+class TestOperationSpecificEnergies:
+    def test_operation_energies_price_each_operation_apart(self):
+        hardware = simple_hardware(
+            dynamic_per_kelvin=Fraction(0),
+            operation_switch_energies={
+                ct.READ: Fraction(1, 20),
+                ct.ERASE: Fraction(3, 10),
+            },
+        )
+        assert hardware.switch_energy_for(ct.READ) == Fraction(1, 20)
+        assert hardware.switch_energy_for(ct.ERASE) == Fraction(3, 10)
+        assert hardware.switch_energy_for(ct.WRITE) == Fraction(1, 10)
+        table = ct.cost_table(hardware, bits=1)
+        assert table[ct.READ]["switch_heat"] == Fraction(1, 20)
+        assert table[ct.ERASE]["switch_heat"] == Fraction(3, 10)
+        assert table[ct.WRITE]["switch_heat"] == Fraction(1, 10)
+        assert table[ct.REFUSE]["switch_heat"] == Fraction(1, 10)
+        assert table[ct.READ]["switch_energy"] == Fraction(1, 20)
+        assert table[ct.ERASE]["switch_energy"] == Fraction(3, 10)
+
+    def test_operation_energy_rises_with_temperature(self):
+        hardware = simple_hardware(
+            operation_switch_energies={ct.READ: Fraction(1, 20)})
+        assert hardware.switch_energy_at(300, ct.READ) == Fraction(1, 20)
+        assert hardware.switch_energy_at(310, ct.READ) == (
+            Fraction(1, 20) * Fraction(11, 10))
+        assert hardware.switch_energy_at(310) == Fraction(11, 100)
+
+    def test_operation_energies_do_not_change_heat_feedback(self):
+        hardware = simple_hardware(
+            operation_switch_energies={ct.READ: Fraction(1, 20)})
+        after, row = ct.apply_operation(hardware, ct.READ, bits=1)
+        assert row["switch_heat"] == Fraction(1, 20)
+        assert row["heat"] == Fraction(1, 20)
+        assert row["temperature_rise"] == Fraction(5)
+        assert after.temperature == Fraction(305)
+
+    def test_calibrate_hardware_operations_recovers_each_operation_energy(self):
+        wanted = {
+            ct.READ: Fraction(1, 20),
+            ct.WRITE: Fraction(1, 5),
+            ct.ERASE: Fraction(3, 10),
+            ct.XOR: Fraction(1, 20),
+            ct.REFUSE: Fraction(1, 40),
+        }
+        hardware = simple_hardware(
+            temperature=Fraction(320),
+            operation_switch_energies=wanted,
+        )
+        measured = {
+            name: ct.operation_cost(hardware, name, bits=1)["heat"]
+            for name in ct.OPERATIONS
+        }
+        plain = simple_hardware(temperature=Fraction(320))
+        calibrated = ct.calibrate_hardware_operations(plain, measured, bits=1)
+        for name, energy in wanted.items():
+            assert calibrated.switch_energy_for(name) == energy
+        assert calibrated.temperature == plain.temperature
+        assert calibrated.switch_energy == plain.switch_energy
+        assert len(calibrated.operation_switch_energies) == 5
+        assert len(set(value for _, value in
+                       calibrated.operation_switch_energies)) == 4
+
+    def test_calibrate_operation_switch_energy_solves_one_operation(self):
+        plain = simple_hardware(temperature=Fraction(320))
+        measured = ct.operation_cost(
+            simple_hardware(
+                temperature=Fraction(320),
+                operation_switch_energies={ct.XOR: Fraction(1, 20)}),
+            ct.XOR, bits=4,
+        )["heat"]
+        solved = ct.calibrate_operation_switch_energy(
+            ct.XOR, measured, bits=4, temperature=Fraction(320),
+            dynamic_per_kelvin=plain.dynamic_per_kelvin,
+            reference_temperature=plain.reference_temperature)
+        assert solved == Fraction(1, 20)
+
+    def test_unmeasured_operations_keep_the_shared_energy(self):
+        hardware = simple_hardware(temperature=Fraction(320))
+        measured = ct.operation_cost(hardware, ct.READ, bits=1)["heat"]
+        calibrated = ct.calibrate_hardware_operations(
+            hardware, {ct.READ: measured}, bits=1)
+        assert calibrated.switch_energy_for(ct.READ) == hardware.switch_energy
+        assert calibrated.switch_energy_for(ct.WRITE) == hardware.switch_energy
+        assert calibrated.switch_energy_for(ct.REFUSE) == hardware.switch_energy
+
+    def test_bad_operation_energies_and_measurements_are_refused(self):
+        with pytest.raises(ValueError):
+            ct.Hardware(operation_switch_energies={ct.READ: Fraction(0)})
+        with pytest.raises(ValueError):
+            ct.Hardware(operation_switch_energies={ct.READ: Fraction(-1)})
+        with pytest.raises(ValueError):
+            ct.Hardware(operation_switch_energies={"bogus": Fraction(1)})
+        with pytest.raises(ValueError):
+            ct.Hardware(operation_switch_energies=(
+                (ct.READ, Fraction(1)), (ct.READ, Fraction(2))))
+        with pytest.raises(TypeError):
+            ct.Hardware(operation_switch_energies=Fraction(1))
+        with pytest.raises(TypeError):
+            ct.Hardware(operation_switch_energies={ct.READ: 0.5})
+        with pytest.raises(ValueError):
+            ct.calibrate_hardware_operations(ct.Hardware(), {})
+        with pytest.raises(ValueError):
+            ct.calibrate_hardware_operations(ct.Hardware(), [], bits=1)
+        with pytest.raises(ValueError, match="Landauer floor"):
+            ct.calibrate_hardware_operations(
+                simple_hardware(dynamic_per_kelvin=Fraction(0)),
+                {ct.WRITE: Fraction(0)}, bits=1)
