@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 524: `tool rule demos` also checks a new
+pair with two rational operands and a stated answer (`3, 5 -> 15`) against the
+unique rule and reports `holds`, `stated` and the exact rule answer, through
+the new public `check_answer` in `reasoning/rule_induction_demos.py`).
+
 Last altered 30 December 2026 (Phase 523: when a `law` refusal names a single
 conflicting demonstration and the remaining rule, `tool rule demos` also fills
 the pending holed demonstrations from that remaining rule and reports them in
@@ -6816,7 +6821,9 @@ def _rule_demos(arg: str) -> ToolResult:
     unique operation is reported as `outlier` with `outlier_rule`, every
     possible conflict is listed in `outlier_candidates`, and the pending holed
     demonstrations are filled under that remaining rule and reported in
-    `filled` and `filled_missing`.  About 1 ms.
+    `filled` and `filled_missing`.  A new pair with two rational operands and a
+    stated answer (`3, 5 -> 15`) is checked against the rule and reported with
+    `holds`, `stated` and the exact rule answer.  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
@@ -6871,12 +6878,16 @@ def _rule_demos(arg: str) -> ToolResult:
         "filled_missing": [
             f"{item['demonstration']} ({item['missing']} = {item['solved']})"
             for item in (got.get("filled") or []) if "missing" in item],
+        "holds": bool(got["holds"]) if "holds" in got else None,
+        "stated": str(got.get("stated", "")),
         "missing": str(got.get("missing", "")),
         "relation": str(got.get("relation", "")),
         "demonstrations": len(demonstrations),
     }
     if not got["ok"]:
         return ToolResult(False, "rule demos: " + str(got["text"]), figures)
+    if "holds" in got:
+        return ToolResult(True, "rule demos: " + str(got["text"]), figures)
     described = str(got.get("described", ""))
     filled = got.get("filled") or []
     extra = ""
@@ -7816,10 +7827,12 @@ TOOLS: Tuple[Tool, ...] = (
          "binary rule from several worked demonstrations of an operation on "
          "rational numbers (`a, b -> answer`), apply the unique fitting "
          "operation to a new pair, solve a missing input operand that gives a "
-         "stated answer, fill a missing worked answer or input operand in a "
-         "demonstration, name the one conflicting demonstration when a `law` "
-         "refusal has a single removal that leaves a unique rule and fill the "
-         "pending holed demonstrations under that remaining rule, and refuse "
+         "stated answer, check a proposed worked answer and report whether it "
+         "holds with the exact rule answer, fill a missing worked answer or "
+         "input operand in a demonstration, name the one conflicting "
+         "demonstration when a `law` refusal has a single removal that leaves "
+         "a unique rule and fill the pending holed demonstrations under that "
+         "remaining rule, and refuse "
          "`data`, `law` or `ambiguity` (naming every tied rule) rather than "
          "guess; no float",
          "derive, refusal", (), "studies/RULE_INDUCTION_DEMOS_STUDY.md",

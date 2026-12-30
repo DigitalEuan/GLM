@@ -40,6 +40,12 @@ holed demonstrations (missing answers and missing inputs) under that remaining
 rule in `filled`; the refusal stays `law` and answers nothing, several or no
 conflicts fill nothing, and a pending hole unfillable under that rule is a
 `data` refusal that keeps the conflict; `tool rule demos` reports them.*
+
+*Last altered 30 December 2026 (Phase 524): a new pair with two rational
+operands and a stated answer is checked against the unique rule (`holds`,
+`stated`, exact `answer`/`value`); `check_answer` is the public entry point
+for one proposed worked demonstration; `tool rule demos` reports `holds` and
+`stated`.*
 """
 
 from fractions import Fraction
@@ -215,7 +221,8 @@ class TestHelpers:
             "reverse divide", "average"]
         assert rid.__all__ == ["OPERATIONS", "parse_demonstration",
                                "parse_inputs", "fits", "apply_rule",
-                               "solve_for", "induce_rule", "work_out"]
+                               "solve_for", "check_answer", "induce_rule",
+                               "work_out"]
 
 
 class TestMissingOperand:
@@ -284,7 +291,7 @@ class TestMissingOperand:
 
     def test_solve_requires_exactly_one_missing_operand_and_a_rational_answer(self):
         demos = ["2, 3 -> 6", "4, 5 -> 20"]
-        for new_pair in ("?, ? -> 15", "3, 5 -> 15", "?, 5 -> abc",
+        for new_pair in ("?, ? -> 15", "?, 5 -> abc",
                          "three, 5 -> 15", "?, 5 -> hole", "?, 5"):
             got = rid.work_out(demos, new_pair)
             assert not got["ok"], new_pair
@@ -514,6 +521,79 @@ class TestMissingInputDemonstration:
         assert "filled ?, 5 -> 15 as 3, 5 -> 15" in got["text"]
 
 
+class TestCheckAnswer:
+    def test_a_stated_answer_that_matches_holds(self):
+        got = rid.work_out(["2, 3 -> 6", "4, 5 -> 20"], "3, 5 -> 15")
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["holds"] is True
+        assert got["stated"] == "15"
+        assert got["answer"] == "15" and got["value"] == "15"
+        assert got["described"] == "3 * 5"
+        assert got["relation"] == "3 * 5 = 15"
+        assert "3 * 5 = 15 holds under multiply" in got["text"]
+        assert "the stated worked answer 15 is correct" in got["text"]
+        assert got["filled"] == []
+
+    def test_a_stated_answer_that_disagrees_reports_the_rule_answer(self):
+        got = rid.work_out(["2, 3 -> 6", "4, 5 -> 20"], "3, 5 -> 14")
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["holds"] is False
+        assert got["stated"] == "14"
+        assert got["answer"] == "15" and got["value"] == "15"
+        assert got["relation"] == "3 * 5 = 15"
+        assert "the stated worked answer 14 does not hold" in got["text"]
+        assert "the rule gives 15" in got["text"]
+
+    def test_check_works_with_exact_fraction_answers(self):
+        demos = ["2, 4 -> 1/2", "6, 12 -> 1/2"]
+        good = rid.work_out(demos, "3, 9 -> 1/3")
+        assert good["ok"] and good["rule"] == "divide"
+        assert good["holds"] is True and good["stated"] == "1/3"
+        bad = rid.work_out(demos, "3, 9 -> 3/10")
+        assert bad["ok"] and bad["holds"] is False
+        assert bad["answer"] == "1/3" and bad["stated"] == "3/10"
+        assert bad["relation"] == "3 / 9 = 1/3"
+
+    def test_a_check_that_divides_by_zero_is_a_data_refusal(self):
+        got = rid.work_out(["2, 4 -> 1/2", "6, 12 -> 1/2"], "5, 0 -> 0")
+        assert not got["ok"] and got["precondition"] == "data"
+        assert got["rule"] == "divide"
+        assert "divides by zero" in got["text"]
+
+    def test_a_check_reports_filled_demonstrations_in_the_same_call(self):
+        got = rid.work_out(["2, 3 -> ?", "4, 5 -> 20"], "3, 5 -> 15")
+        assert got["ok"] and got["holds"] is True
+        assert got["filled"][0]["line"] == "2, 3 -> 6"
+        assert "filled 2, 3 -> ? as 2, 3 -> 6" in got["text"]
+
+    def test_a_check_on_an_ambiguous_rule_refuses_ambiguity(self):
+        got = rid.work_out(["2, 2 -> 4"], "3, 3 -> 9")
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["tied"] == ["add", "multiply"]
+        assert "holds" not in got
+
+    def test_check_answer_is_a_public_entry_point_for_one_proposal(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        got = rid.check_answer(demos, "3, 5 -> 14")
+        assert got["ok"] and got["holds"] is False
+        assert got["answer"] == "15" and got["stated"] == "14"
+        good = rid.check_answer(demos, "3, 5 -> 15")
+        assert good["ok"] and good["holds"] is True
+        incomplete = rid.check_answer(demos, "?, 5 -> 15")
+        assert not incomplete["ok"]
+        assert incomplete["precondition"] == "data"
+        assert "proposed worked answer" in incomplete["text"]
+
+    def test_a_bad_proposed_answer_is_a_data_refusal(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20"]
+        for new_pair in ("3, 5 -> abc", "3, 5 -> hole", "three, 5 -> 15",
+                         "?, ? -> 15"):
+            got = rid.work_out(demos, new_pair)
+            assert not got["ok"], new_pair
+            assert got["precondition"] == "data", new_pair
+            assert got["rule"] == "multiply", new_pair
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -697,6 +777,33 @@ class TestToolSurface:
         assert result.figures["filled"] == []
         assert result.figures["filled_missing"] == []
         assert "more than one demonstration could be the conflict" in result.text
+
+    def test_the_tool_checks_a_proposed_worked_answer(self):
+        from glm_universal.runtime import toolbox as tb
+        good = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5 -> 15")
+        assert good.ok, good.text
+        assert good.figures["rule"] == "multiply"
+        assert good.figures["holds"] is True
+        assert good.figures["stated"] == "15"
+        assert good.figures["answer"] == "15"
+        assert good.figures["relation"] == "3 * 5 = 15"
+        assert "holds under multiply" in good.text
+        bad = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5 -> 14")
+        assert bad.ok, bad.text
+        assert bad.figures["holds"] is False
+        assert bad.figures["stated"] == "14"
+        assert bad.figures["answer"] == "15"
+        assert "does not hold" in bad.text
+        assert "the rule gives 15" in bad.text
+
+    def test_english_opening_reaches_a_check_question(self):
+        from glm_universal.runtime import toolbox as tb
+        arg = "2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5 -> 15"
+        assert tb.phrase_tool(
+            f"read the rule from the worked demonstrations {arg}"
+        ) == f"tool rule demos {arg}"
 
     def test_english_openings_reach_the_tool(self):
         from glm_universal.runtime import toolbox as tb
