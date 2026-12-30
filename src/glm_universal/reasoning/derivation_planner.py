@@ -22,6 +22,12 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 30 December 2026 (T8, Stage 1 batch 40: the heat law --
+``heat = mass x specific heat x temperature change`` -- added in this cold
+module under the same four preconditions, with units kg, J/kg/K and K, exact
+rational arithmetic, and no division; its tests are in
+``test_derivation_planner.py``).*
+
 *Last altered 30 December 2026 (T8, Stage 1 batch 39: the flow rate law --
 ``flow rate = volume / time`` -- added in this cold module under the same four
 preconditions, with units m^3 and s, exact rational arithmetic, and a zero
@@ -409,6 +415,9 @@ LAWS: Dict[str, Law] = {
                     ("a force", "a spring constant")),
     "flow rate": Law("flow rate", "flow rate = volume / time",
                      ("a volume", "a time")),
+    "heat": Law("heat",
+                 "heat = mass x specific heat x temperature change",
+                 ("a mass", "a specific heat", "a temperature change")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
     "height": Law("height", "height = area / width",
@@ -644,6 +653,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "extension"
     if "flow rate" in text:
         return "flow rate"
+    if "heat" in text:
+        return "heat"
     if "efficiency" in text:
         return "efficiency"
     if "molar mass" in text:
@@ -743,6 +754,8 @@ def _named_law(question: str) -> Optional[str]:
         return "extension"
     if "flow rate = volume / time" in tail:
         return "flow rate"
+    if "heat = mass x specific heat x temperature change" in tail:
+        return "heat"
     if "maximum over a column" in tail:
         return "maximum"
     if "pressure = force / area" in tail:
@@ -1225,6 +1238,12 @@ def plan_task(task: Task) -> Dict[str, object]:
                                   or "time" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a volume and a "
                         "time, and one is not declared", law.says, plan)
+    if asked == "heat" and ("mass" not in by_name
+                             or "specific heat" not in by_name
+                             or "temperature change" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass, a specific "
+                        "heat and a temperature change, and one is not "
+                        "declared", law.says, plan)
     if asked == "efficiency" and ("useful energy" not in by_name
                                   or "total energy" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a useful energy "
@@ -1552,6 +1571,19 @@ def _unit_check(asked: str,
             return unit_of("time"), (
                 f"time is in {unit_of('time')} where s is required, and no "
                 "conversion is licensed")
+    if asked == "heat":
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("specific heat") not in ("J/kg/K", "?"):
+            return unit_of("specific heat"), (
+                f"specific heat is in {unit_of('specific heat')} where J/kg/K "
+                "is required, and no conversion is licensed")
+        if unit_of("temperature change") not in ("K", "?"):
+            return unit_of("temperature change"), (
+                f"temperature change is in {unit_of('temperature change')} "
+                "where K is required, and no conversion is licensed")
     if asked == "efficiency":
         if unit_of("useful energy") not in ("J", "?"):
             return unit_of("useful energy"), (
@@ -3018,6 +3050,14 @@ def _compute(asked: str,
             raise LawRefusal("the time is zero, so no flow rate is defined")
         flow = volume / time
         return f"{render(flow)} m^3/s", render(flow)
+    if asked == "heat":
+        mass = value_of("mass")
+        specific = value_of("specific heat")
+        change = value_of("temperature change")
+        if mass is None or specific is None or change is None:
+            return None
+        heat = mass * specific * change
+        return f"{render(heat)} J", render(heat)
     if asked == "efficiency":
         useful, total = value_of("useful energy"), value_of("total energy")
         if useful is None or total is None:
