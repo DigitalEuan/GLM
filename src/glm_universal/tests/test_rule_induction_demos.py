@@ -33,6 +33,13 @@ input operand and a rational answer is set aside while the unique rule is read
 from the complete demonstrations, then filled from that rule (`filled`, with
 `missing` and `solved`); an unfillable input hole stays a `data` refusal;
 `tool rule demos` reports the filled input operand in `filled_missing`.*
+
+*Last altered 30 December 2026 (Phase 523): a `law` refusal that names one
+conflicting demonstration and the rule of the rest also fills the pending
+holed demonstrations (missing answers and missing inputs) under that remaining
+rule in `filled`; the refusal stays `law` and answers nothing, several or no
+conflicts fill nothing, and a pending hole unfillable under that rule is a
+`data` refusal that keeps the conflict; `tool rule demos` reports them.*
 """
 
 from fractions import Fraction
@@ -331,13 +338,79 @@ class TestConflictDiagnosis:
             assert "removing the demonstration" not in got["text"]
             assert "more than one demonstration" not in got["text"]
 
-    def test_conflict_diagnosis_sets_holed_answers_aside(self):
+    def test_conflict_diagnosis_fills_holed_answers_under_the_remaining_rule(self):
         got = rid.work_out(
             ["2, 3 -> 6", "4, 5 -> 20", "2, 2 -> 5", "3, 3 -> ?"], "1, 2")
         assert not got["ok"] and got["precondition"] == "law"
+        assert got["answer"] == ""
         assert got["outlier"]["demonstration"] == "2, 2 -> 5"
         assert got["outlier"]["rule"] == "multiply"
+        assert got["filled"] == [{
+            "demonstration": "3, 3 -> ?",
+            "line": "3, 3 -> 9",
+            "described": "3 * 3",
+            "answer": "9",
+            "rule": "multiply"}]
+        assert "under multiply; filled 3, 3 -> ? as 3, 3 -> 9 (3 * 3 = 9)" in got["text"]
+
+
+class TestConflictWithFill:
+    def test_conflict_diagnosis_fills_a_missing_input_under_the_remaining_rule(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20", "2, 2 -> 5", "?, 5 -> 15"],
+            "3, 5")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["answer"] == ""
+        assert got["outlier"]["demonstration"] == "2, 2 -> 5"
+        assert got["filled"] == [{
+            "demonstration": "?, 5 -> 15",
+            "line": "3, 5 -> 15",
+            "described": "3 * 5",
+            "answer": "15",
+            "rule": "multiply",
+            "missing": "a",
+            "solved": "3"}]
+        assert "under multiply; filled ?, 5 -> 15 as 3, 5 -> 15 (3 * 5 = 15)" in got["text"]
+
+    def test_conflict_diagnosis_fills_both_kinds_in_order(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20", "2, 2 -> 5", "3, 3 -> ?",
+             "?, 5 -> 15"], "3, 5")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert [item["line"] for item in got["filled"]] == [
+            "3, 3 -> 9", "3, 5 -> 15"]
+        assert got["filled"][1]["missing"] == "a"
+        assert got["filled"][1]["solved"] == "3"
+        assert ("filled 3, 3 -> ? as 3, 3 -> 9 (3 * 3 = 9); "
+                "?, 5 -> 15 as 3, 5 -> 15 (3 * 5 = 15)") in got["text"]
+
+    def test_multiple_conflicts_fill_nothing(self):
+        got = rid.work_out(
+            ["1, 2 -> 3", "2, 2 -> 4", "3, 3 -> 9", "?, 5 -> 15"],
+            "3, 5")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["outlier"] == {}
+        assert len(got["outlier_candidates"]) == 2
         assert "filled" not in got
+
+    def test_no_conflict_named_fills_nothing(self):
+        got = rid.work_out(["2, 3 -> 100", "?, 5 -> 15"], "3, 5")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["outlier"] == {}
+        assert got["outlier_candidates"] == []
+        assert "filled" not in got
+
+    def test_a_pending_hole_unfillable_under_the_conflict_rule_is_a_data_refusal(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20", "2, 2 -> 5", "?, 0 -> 5"],
+            "3, 5")
+        assert not got["ok"] and got["precondition"] == "data"
+        assert got["rule"] == "multiply"
+        assert got["outlier"]["demonstration"] == "2, 2 -> 5"
+        assert len(got["outlier_candidates"]) == 1
+        assert "no unique rational operand" in got["text"]
+        assert ("the law refusal named '2, 2 -> 5' as the one conflict, "
+                "leaving multiply") in got["text"]
 
 
 class TestMissingInputDemonstration:
@@ -583,6 +656,47 @@ class TestToolSurface:
         assert not two.ok
         assert two.figures["precondition"] == "data"
         assert "two missing input operands" in two.text
+
+    def test_the_tool_pairs_conflict_diagnosis_with_filled_answers(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ; 2, 2 -> 5 ; "
+            "3, 3 -> ? ? 3, 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "law"
+        assert result.figures["answer"] == ""
+        assert result.figures["outlier"] == "2, 2 -> 5"
+        assert result.figures["outlier_rule"] == "multiply"
+        assert result.figures["filled"] == ["3, 3 -> 9"]
+        assert "under multiply; filled 3, 3 -> ? as 3, 3 -> 9 (3 * 3 = 9)" in result.text
+
+    def test_the_tool_pairs_conflict_diagnosis_with_filled_inputs(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ; 2, 2 -> 5 ; "
+            "?, 5 -> 15 ? 3, 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "law"
+        assert result.figures["outlier"] == "2, 2 -> 5"
+        assert result.figures["outlier_rule"] == "multiply"
+        assert result.figures["filled"] == ["3, 5 -> 15"]
+        assert result.figures["filled_missing"] == ["?, 5 -> 15 (a = 3)"]
+        assert ("under multiply; filled ?, 5 -> 15 as 3, 5 -> 15 "
+                "(3 * 5 = 15)") in result.text
+
+    def test_the_tool_fills_nothing_when_two_conflicts_are_possible(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 1, 2 -> 3 ; 2, 2 -> 4 ; 3, 3 -> 9 ; "
+            "?, 5 -> 15 ? 3, 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "law"
+        assert result.figures["outlier"] == ""
+        assert result.figures["outlier_rule"] == ""
+        assert len(result.figures["outlier_candidates"]) == 2
+        assert result.figures["filled"] == []
+        assert result.figures["filled_missing"] == []
+        assert "more than one demonstration could be the conflict" in result.text
 
     def test_english_openings_reach_the_tool(self):
         from glm_universal.runtime import toolbox as tb

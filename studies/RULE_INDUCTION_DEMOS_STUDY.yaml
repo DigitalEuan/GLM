@@ -1,9 +1,10 @@
 controls: []
-deciding_figure: '10 of 10 marks R1-R10 met: 7 declared operations, 60 tests pass in `test_rule_induction_demos.py`,
+deciding_figure: '11 of 11 marks R1-R11 met: 7 declared operations, 68 tests pass in `test_rule_induction_demos.py`,
   3 refusal classes (`data`, `law`, `ambiguity`), 1 separating probe asked on a tie, 1 missing worked
   answer filled from the unique rule, 1 missing input operand solved from a stated answer, 1 missing input
   operand filled in a demonstration, 1 conflict diagnosis (single outlier named; 2 candidates listed and
-  not narrowed), 0 float sites in the module, 0 old answers moved.'
+  not narrowed), 1 conflict paired with filled demonstrations (single conflict names the rule and fills
+  pending holes; 2 candidates fill nothing), 0 float sites in the module, 0 old answers moved.'
 directives:
 - D7
 evidence: []
@@ -44,6 +45,7 @@ marks:
   - R8
   - R9
   - R10
+  - R11
   met:
   - R1
   - R2
@@ -55,6 +57,7 @@ marks:
   - R8
   - R9
   - R10
+  - R11
   missed: []
 perturbations: []
 phase: 0
@@ -87,7 +90,7 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   (add, subtract, reverse subtract, multiply, divide, reverse divide, average) that reproduces every worked
   demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity` (naming
   every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a, b>` and
-  through English phrase openings. All ten marks hold: R1 the unique fit is read and applied exactly,
+  through English phrase openings. All eleven marks hold: R1 the unique fit is read and applied exactly,
   R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad data is
   a `data` refusal, R4 all seven declared operations are covered with exact rationals and no float, R5
   the tool and phrase openings reach the reader with no old answer moved, R6 an ambiguous refusal asks
@@ -102,5 +105,8 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   and none is named, R10 a demonstration with one missing input operand and a rational worked answer (`?,
   5 -> 15` or `3, ? -> 15`) is set aside while the unique rule is read from the complete demonstrations,
   then filled from that rule through `solve_for` and returned in `filled` with `missing` and `solved`,
-  while a hole that cannot be filled stays a `data` refusal.'
+  while a hole that cannot be filled stays a `data` refusal, R11 when a `law` refusal names a single conflicting
+  demonstration and the remaining rule, the pending holed demonstrations are filled from that remaining
+  rule and returned in `filled` (the tool reports them in `filled` and `filled_missing`), while the read
+  stays a `law` refusal and gives no answer to the new pair, and several or no conflicts fill nothing.'
 wobble_deps: []

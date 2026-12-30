@@ -2,6 +2,14 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 523): when a `law` refusal names one
+conflicting demonstration and the rule of the rest, the pending holed
+demonstrations (a missing worked answer or a missing input operand) are filled
+from that remaining rule and returned in `filled`; the read stays a `law`
+refusal with no answer to the new pair, several or no conflicts fill nothing,
+and a pending hole unfillable under that rule is a `data` refusal that keeps
+the conflict.*
+
 *Last altered 30 December 2026 (Phase 522): a demonstration with one missing
 input operand and a rational worked answer (`?, 5 -> 15` or `3, ? -> 15`) is
 set aside while the unique rule is read from the complete demonstrations, then
@@ -353,6 +361,62 @@ def _read_solve(line: str) -> Tuple[str, Optional[Fraction], Optional[Fraction],
     return "", values[0], values[1], target
 
 
+_Pending = Tuple[str, Optional[Fraction], Optional[Fraction],
+                 Optional[Fraction], str]
+
+
+def _fill_pending(name: str, pending: Sequence[_Pending]
+                  ) -> Tuple[List[Dict[str, str]],
+                             Optional[Dict[str, object]]]:
+    """Fill set-aside demonstrations under one rule, or return a refusal."""
+    filled: List[Dict[str, str]] = []
+    for kind, a, b, target, line in pending:
+        if kind == "answer":
+            assert a is not None and b is not None
+            value = apply_rule(name, a, b)
+            if value is None:
+                return [], _refusal(
+                    "data", "refused: the chosen operation divides by zero on "
+                    f"the missing worked answer {line!r}, so no answer is "
+                    "defined", line, name)
+            rendered = render(value)
+            described_line = _DESCRIBED[name].format(a=render(a), b=render(b))
+            filled.append({"demonstration": line,
+                           "line": f"{render(a)}, {render(b)} -> {rendered}",
+                           "described": described_line, "answer": rendered,
+                           "rule": name})
+        else:
+            assert target is not None
+            solved = solve_for(name, a, b, target)
+            if solved is None:
+                return [], _refusal(
+                    "data", "refused: no unique rational operand exists on the "
+                    f"missing input of demonstration {line!r}, so it cannot be "
+                    "filled", line, name)
+            first = a if a is not None else solved
+            second = b if b is not None else solved
+            missing = "a" if a is None else "b"
+            rendered_answer = render(target)
+            described_line = _DESCRIBED[name].format(a=render(first),
+                                                     b=render(second))
+            filled.append({"demonstration": line,
+                           "line": f"{render(first)}, {render(second)} -> "
+                                   f"{rendered_answer}",
+                           "described": described_line,
+                           "answer": rendered_answer, "rule": name,
+                           "missing": missing, "solved": render(solved)})
+    return filled, None
+
+
+def _filled_extra(filled: Sequence[Dict[str, str]]) -> str:
+    """The ``; filled ...`` words for a list of filled demonstrations."""
+    if not filled:
+        return ""
+    return "; filled " + "; ".join(
+        f"{f['demonstration']} as {f['line']} ({f['described']} = "
+        f"{f['answer']})" for f in filled)
+
+
 def work_out(demonstrations: Sequence[str],
              new_input: str) -> Dict[str, object]:
     """Read the rule from the demonstrations and apply it to one new pair.
@@ -418,47 +482,29 @@ def work_out(demonstrations: Sequence[str],
                         "so no rule can be read", "no complete demonstration")
     read = induce_rule(complete)
     if not read["ok"]:
+        if str(read.get("precondition")) == "law" and pending:
+            outlier_obj = read.get("outlier")
+            outlier = outlier_obj if isinstance(outlier_obj, dict) else {}
+            candidate = str(outlier.get("rule", ""))
+            if candidate:
+                filled, refusal = _fill_pending(candidate, pending)
+                if refusal is not None:
+                    return {**refusal, "outlier": outlier,
+                            "outlier_candidates":
+                                read.get("outlier_candidates") or [],
+                            "text": (
+                                f"{refusal['text']}; the law refusal named "
+                                f"{outlier.get('demonstration', '')!r} as the "
+                                f"one conflict, leaving {candidate}")}
+                return {**read, "filled": filled,
+                        "text": (f"{read['text']}; under {candidate}"
+                                 f"{_filled_extra(filled)}")}
         return read
     name = str(read["rule"])
-    filled: List[Dict[str, str]] = []
-    for kind, a, b, target, line in pending:
-        if kind == "answer":
-            assert a is not None and b is not None
-            value = apply_rule(name, a, b)
-            if value is None:
-                return _refusal("data", "refused: the chosen operation divides "
-                                f"by zero on the missing worked answer "
-                                f"{line!r}, so no answer is defined", line, name)
-            rendered = render(value)
-            described_line = _DESCRIBED[name].format(a=render(a), b=render(b))
-            filled.append({"demonstration": line,
-                           "line": f"{render(a)}, {render(b)} -> {rendered}",
-                           "described": described_line, "answer": rendered,
-                           "rule": name})
-        else:
-            assert target is not None
-            solved = solve_for(name, a, b, target)
-            if solved is None:
-                return _refusal("data", "refused: no unique rational operand "
-                                "exists on the missing input of demonstration "
-                                f"{line!r}, so it cannot be filled", line, name)
-            first = a if a is not None else solved
-            second = b if b is not None else solved
-            missing = "a" if a is None else "b"
-            rendered_answer = render(target)
-            described_line = _DESCRIBED[name].format(a=render(first),
-                                                     b=render(second))
-            filled.append({"demonstration": line,
-                           "line": f"{render(first)}, {render(second)} -> "
-                                   f"{rendered_answer}",
-                           "described": described_line,
-                           "answer": rendered_answer, "rule": name,
-                           "missing": missing, "solved": render(solved)})
-    extra = ""
-    if filled:
-        extra = "; filled " + "; ".join(
-            f"{f['demonstration']} as {f['line']} ({f['described']} = "
-            f"{f['answer']})" for f in filled)
+    filled, refusal = _fill_pending(name, pending)
+    if refusal is not None:
+        return refusal
+    extra = _filled_extra(filled)
     if "->" in new_input:
         error, first, second, target = _read_solve(new_input)
         if error:

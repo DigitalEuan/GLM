@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 523: when a `law` refusal names a single
+conflicting demonstration and the remaining rule, `tool rule demos` also fills
+the pending holed demonstrations from that remaining rule and reports them in
+`filled` and `filled_missing`, while the refusal stays `law` and gives no
+answer to the new pair).
+
 Last altered 30 December 2026 (Phase 522: `tool rule demos` fills a
 demonstration with one missing input operand and a rational worked answer
 (`?, 5 -> 15`) from the unique rule, reports it in `filled` and
@@ -6807,8 +6813,10 @@ def _rule_demos(arg: str) -> ToolResult:
     `3, ? -> 15`); the unique rational operand is solved for, and a pair with no
     unique rational operand is a `data` refusal.  When no declared operation
     fits every demonstration, a single demonstration whose removal leaves a
-    unique operation is reported as `outlier` with `outlier_rule`, and every
-    possible conflict is listed in `outlier_candidates`.  About 1 ms.
+    unique operation is reported as `outlier` with `outlier_rule`, every
+    possible conflict is listed in `outlier_candidates`, and the pending holed
+    demonstrations are filled under that remaining rule and reported in
+    `filled` and `filled_missing`.  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
@@ -7810,7 +7818,8 @@ TOOLS: Tuple[Tool, ...] = (
          "operation to a new pair, solve a missing input operand that gives a "
          "stated answer, fill a missing worked answer or input operand in a "
          "demonstration, name the one conflicting demonstration when a `law` "
-         "refusal has a single removal that leaves a unique rule, and refuse "
+         "refusal has a single removal that leaves a unique rule and fill the "
+         "pending holed demonstrations under that remaining rule, and refuse "
          "`data`, `law` or `ambiguity` (naming every tied rule) rather than "
          "guess; no float",
          "derive, refusal", (), "studies/RULE_INDUCTION_DEMOS_STUDY.md",
