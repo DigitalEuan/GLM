@@ -1,7 +1,7 @@
 controls: []
-deciding_figure: '6 of 6 marks R1-R6 met: 7 declared operations, 26 tests pass in `test_rule_induction_demos.py`,
-  3 refusal classes (`data`, `law`, `ambiguity`), 1 separating probe asked on a tie, 0 float sites in
-  the module, 0 old answers moved.'
+deciding_figure: '7 of 7 marks R1-R7 met: 7 declared operations, 32 tests pass in `test_rule_induction_demos.py`,
+  3 refusal classes (`data`, `law`, `ambiguity`), 1 separating probe asked on a tie, 1 missing worked
+  answer filled from the unique rule, 0 float sites in the module, 0 old answers moved.'
 directives:
 - D7
 evidence: []
@@ -38,6 +38,7 @@ marks:
   - R4
   - R5
   - R6
+  - R7
   met:
   - R1
   - R2
@@ -45,6 +46,7 @@ marks:
   - R4
   - R5
   - R6
+  - R7
   missed: []
 perturbations: []
 phase: 0
@@ -77,10 +79,12 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   (add, subtract, reverse subtract, multiply, divide, reverse divide, average) that reproduces every worked
   demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity` (naming
   every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a, b>` and
-  through English phrase openings. All six marks hold: R1 the unique fit is read and applied exactly,
+  through English phrase openings. All seven marks hold: R1 the unique fit is read and applied exactly,
   R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad data is
   a `data` refusal, R4 all seven declared operations are covered with exact rationals and no float, R5
   the tool and phrase openings reach the reader with no old answer moved, R6 an ambiguous refusal asks
   for the missing demonstration that settles the tie (`ask_for`: a separating input pair and each tied
-  rule''s answer) and feeding either answer settles it.'
+  rule''s answer) and feeding either answer settles it, R7 a worked answer given as a hole (`2, 3 -> ?`
+  or `2, 3 -> hole`) is filled from the unique rule (`filled`), while a hole in an input stays a `data`
+  refusal.'
 wobble_deps: []

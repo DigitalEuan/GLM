@@ -10,6 +10,11 @@ English phrase openings are tested in `TestToolSurface`.*
 *Last altered 30 December 2026 (Phase 518): the ambiguity refusal's `ask_for`
 probe -- a demonstration input that separates the tied rules -- is tested, and
 feeding that demonstration settles the tie; `tool rule demos` reports the probe.*
+
+*Last altered 30 December 2026 (Phase 519): a worked answer given as a hole is
+filled from the unique rule (`filled`), ambiguity with a holed answer still asks
+for a separating demonstration, a hole in an input stays a `data` refusal, and
+`tool rule demos` reports the filled line.*
 """
 
 from fractions import Fraction
@@ -137,6 +142,40 @@ class TestHelpers:
         assert rid.work_out(["2, 3 -> 6", "4, 5 -> 20"], "3, 5")["ask_for"] == {}
         assert rid.work_out([], "1, 2")["ask_for"] == {}
 
+    def test_a_missing_worked_answer_is_filled_from_the_unique_rule(self):
+        got = rid.work_out(["2, 3 -> ?", "4, 5 -> 20"], "3, 5")
+        assert got["ok"]
+        assert got["rule"] == "multiply"
+        assert got["answer"] == "15"
+        assert got["filled"] == [{"demonstration": "2, 3 -> ?",
+                                  "line": "2, 3 -> 6",
+                                  "described": "2 * 3",
+                                  "answer": "6",
+                                  "rule": "multiply"}]
+        assert "filled 2, 3 -> ? as 2, 3 -> 6 (2 * 3 = 6)" in got["text"]
+
+    def test_a_missing_answer_may_be_written_as_hole_or_empty(self):
+        for marker in ("hole", "", "x", "?"):
+            got = rid.work_out([f"2, 3 -> {marker}", "4, 5 -> 20"], "3, 5")
+            assert got["ok"] and got["filled"][0]["answer"] == "6"
+
+    def test_ambiguity_with_a_holed_answer_still_asks_for_a_demonstration(self):
+        got = rid.work_out(["2, 2 -> 4", "1, 1 -> ?"], "3, 3")
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["ask_for"]["input"] == "1, 1"
+        assert "filled" not in got
+
+    def test_a_missing_answer_that_divides_by_zero_is_a_data_refusal(self):
+        got = rid.work_out(["1, 2 -> 1/2", "2, 4 -> 1/2", "1, 0 -> ?"], "3, 9")
+        assert got["rule"] == "divide"
+        assert not got["ok"] and got["precondition"] == "data"
+        assert "divides by zero" in got["text"]
+
+    def test_no_complete_demonstration_is_a_data_refusal(self):
+        got = rid.work_out(["2, 3 -> ?"], "1, 2")
+        assert not got["ok"] and got["precondition"] == "data"
+        assert "no complete demonstration" in got["text"]
+
     def test_apply_rule_refuses_a_zero_divisor(self):
         assert rid.apply_rule("divide", Fraction(1), Fraction(0)) is None
         assert rid.apply_rule("add", Fraction(1), Fraction(2)) == Fraction(3)
@@ -193,6 +232,15 @@ class TestToolSurface:
         missing = tb.run_tool("tool rule demos 1, 2 -> 3")
         assert not missing.ok and missing.figures["precondition"] == "data"
         assert "refused" in missing.text
+
+    def test_the_tool_fills_a_missing_worked_answer(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 2, 3 -> ? ; 4, 5 -> 20 ? 3, 5")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "multiply"
+        assert result.figures["answer"] == "15"
+        assert result.figures["filled"] == ["2, 3 -> 6"]
+        assert "filled 2, 3 -> ? as 2, 3 -> 6" in result.text
 
     def test_the_tool_reports_the_missing_demonstration_on_ambiguity(self):
         from glm_universal.runtime import toolbox as tb

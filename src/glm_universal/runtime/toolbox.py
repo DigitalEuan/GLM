@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 519: `tool rule demos` fills a worked
+answer given as a hole (`2, 3 -> ?` or `2, 3 -> hole`) from the unique rule
+that the complete demonstrations determine, and reports the filled lines in the
+`filled` figure; a hole in an input is still refused as `data`).
+
 Last altered 30 December 2026 (Phase 518: `tool rule demos` reports the missing
 demonstration an ambiguous read asks for (`ask_for_input` and
 `ask_for_answers`), from the new `ask_for` field of
@@ -6743,7 +6748,8 @@ def _rule_demos(arg: str) -> ToolResult:
     divide, average), exact ``Fraction`` values throughout, no float.  A refusal
     names its precondition (``data``, ``law`` or ``ambiguity``) and, for
     ambiguity, every tied rule and the separating demonstration input it asks
-    for (what each tied rule would give on it).  About 1 ms.
+    for (what each tied rule would give on it).  A worked answer given as a hole
+    (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule.  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
@@ -6779,16 +6785,23 @@ def _rule_demos(arg: str) -> ToolResult:
         "ask_for_input": str(ask.get("input", "")),
         "ask_for_answers": {str(name): str(value)
                             for name, value in (ask.get("answers") or {}).items()},
+        "filled": [str(item["line"]) for item in (got.get("filled") or [])],
         "demonstrations": len(demonstrations),
     }
     if not got["ok"]:
         return ToolResult(False, "rule demos: " + str(got["text"]), figures)
     described = str(got.get("described", ""))
+    filled = got.get("filled") or []
+    extra = ""
+    if filled:
+        extra = "; filled " + "; ".join(
+            f"{item['demonstration']} as {item['line']} "
+            f"({item['described']} = {item['answer']})" for item in filled)
     return ToolResult(
         True,
         f"rule demos: the rule is {got['rule']}: {got['says']}; "
         f"{described} = {got['answer']} (from {len(demonstrations)} "
-        f"demonstrations)", figures)
+        f"demonstrations){extra}", figures)
 
 
 def _layer_escalation(arg: str) -> ToolResult:

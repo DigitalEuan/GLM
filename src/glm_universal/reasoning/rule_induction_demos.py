@@ -7,6 +7,11 @@ missing demonstration that settles the tie -- `ask_for` names a separating input
 pair and exactly what each tied rule gives on it, so the caller can supply one
 more worked demonstration instead of guessing.*
 
+*Last altered 30 December 2026 (Phase 519): a demonstration whose worked answer
+is a hole (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule that
+the complete demonstrations determine; the filled lines are returned in
+`filled`, and a hole in an input is still a `data` refusal.*
+
 What it does
 ------------
 It reads one rule from several worked demonstrations of a binary operation on
@@ -197,13 +202,55 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
             "text": f"the rule is {name}: {_SAYS[name]}"}
 
 
+def _missing_answer(text: str) -> bool:
+    """Whether a worked answer is a hole (empty, ``?``, ``hole`` or ``x``)."""
+    return text.strip().lower() in ("", "hole", "?", "x")
+
+
 def work_out(demonstrations: Sequence[str],
              new_input: str) -> Dict[str, object]:
-    """Read the rule from the demonstrations and apply it to one new pair."""
-    read = induce_rule(demonstrations)
+    """Read the rule from the demonstrations and apply it to one new pair.
+
+    A demonstration whose worked answer is a hole (``2, 3 -> ?`` or
+    ``2, 3 -> hole``) is filled from the unique rule that the complete
+    demonstrations determine; the filled lines are returned in ``filled``.  A
+    hole in an input remains a ``data`` refusal.
+    """
+    complete: List[str] = []
+    holed: List[Tuple[Fraction, Fraction, str]] = []
+    for line in demonstrations:
+        parts = line.split("->")
+        if len(parts) == 2 and _missing_answer(parts[1]):
+            left = parts[0].split(",")
+            a = _number(left[0]) if len(left) == 2 else None
+            b = _number(left[1]) if len(left) == 2 else None
+            if a is None or b is None:
+                return _refusal("data", f"refused: the demonstration {line!r} "
+                                "is not two rationals and a missing worked "
+                                "answer", line)
+            holed.append((a, b, line))
+        else:
+            complete.append(line)
+    if holed and not complete:
+        return _refusal("data", "refused: no complete demonstration is given, "
+                        "so no rule can be read", "no complete demonstration")
+    read = induce_rule(complete)
     if not read["ok"]:
         return read
     name = str(read["rule"])
+    filled: List[Dict[str, str]] = []
+    for a, b, line in holed:
+        value = apply_rule(name, a, b)
+        if value is None:
+            return _refusal("data", "refused: the chosen operation divides by "
+                            f"zero on the missing worked answer {line!r}, so "
+                            "no answer is defined", line, name)
+        rendered = render(value)
+        described_line = _DESCRIBED[name].format(a=render(a), b=render(b))
+        filled.append({"demonstration": line,
+                       "line": f"{render(a)}, {render(b)} -> {rendered}",
+                       "described": described_line, "answer": rendered,
+                       "rule": name})
     pair = parse_inputs(new_input)
     if pair is None:
         return _refusal("data", f"refused: the new input {new_input!r} is "
@@ -217,10 +264,15 @@ def work_out(demonstrations: Sequence[str],
     rendered = (str(got.numerator) if got.denominator == 1
                 else f"{got.numerator}/{got.denominator}")
     described = _DESCRIBED[name].format(a=render(a), b=render(b))
+    extra = ""
+    if filled:
+        extra = "; filled " + "; ".join(
+            f"{f['demonstration']} as {f['line']} ({f['described']} = "
+            f"{f['answer']})" for f in filled)
     return {"ok": True, "answer": rendered, "value": rendered, "rule": name,
             "says": _SAYS[name], "tied": [name], "precondition": "",
             "witness": "", "ask_for": {}, "described": described,
-            "text": f"{described} = {rendered}"}
+            "filled": filled, "text": f"{described} = {rendered}{extra}"}
 
 
 def render(value: Fraction) -> str:
