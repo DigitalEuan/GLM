@@ -22,6 +22,14 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 30 December 2026 (Phase 511, T8 Stage 1 batch 47: the efficiency
+ceiling law -- ``efficiency ceiling = 1 - cold temperature / hot temperature``
+-- added in this cold module under the same four preconditions, with units K on
+both temperatures, exact rational arithmetic, and a zero or negative hot
+temperature, a cold temperature below absolute zero, or a cold temperature not
+below the hot temperature refused; its tests are in
+``test_derivation_planner.py``).*
+
 *Last altered 30 December 2026 (T8, Stage 1 batch 41: the latent heat law --
 ``latent heat = mass x specific latent heat`` -- added in this cold module
 under the same four preconditions, with units kg and J/kg, exact rational
@@ -450,6 +458,10 @@ LAWS: Dict[str, Law] = {
         "specific heat",
         "specific heat = heat / (mass x temperature change)",
         ("a heat", "a mass", "a temperature change")),
+    "efficiency ceiling": Law(
+        "efficiency ceiling",
+        "efficiency ceiling = 1 - cold temperature / hot temperature",
+        ("a cold temperature", "a hot temperature")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
     "height": Law("height", "height = area / width",
@@ -693,6 +705,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "specific heat"
     if "latent heat" in text:
         return "latent heat"
+    if "efficiency ceiling" in text:
+        return "efficiency ceiling"
     if "heat" in text:
         return "heat"
     if "efficiency" in text:
@@ -784,6 +798,8 @@ def _named_law(question: str) -> Optional[str]:
         return "molar mass"
     if "amount = mass / molar mass" in tail:
         return "amount"
+    if "efficiency ceiling = 1 - cold temperature / hot temperature" in tail:
+        return "efficiency ceiling"
     if "efficiency = useful energy / total energy" in tail:
         return "efficiency"
     if "mechanical advantage = load / effort" in tail:
@@ -1314,6 +1330,12 @@ def plan_task(task: Task) -> Dict[str, object]:
         return _refusal("law", f"refused: {law.says} needs a heat, a mass and "
                         "a temperature change, and one is not declared",
                         law.says, plan)
+    if asked == "efficiency ceiling" and (
+            "cold temperature" not in by_name
+            or "hot temperature" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a cold temperature "
+                        "and a hot temperature, and one is not declared",
+                        law.says, plan)
     if asked == "efficiency" and ("useful energy" not in by_name
                                   or "total energy" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a useful energy "
@@ -1699,6 +1721,15 @@ def _unit_check(asked: str,
             return unit_of("temperature change"), (
                 f"temperature change is in {unit_of('temperature change')} "
                 "where K is required, and no conversion is licensed")
+    if asked == "efficiency ceiling":
+        if unit_of("cold temperature") not in ("K", "?"):
+            return unit_of("cold temperature"), (
+                f"cold temperature is in {unit_of('cold temperature')} where K "
+                "is required, and no conversion is licensed")
+        if unit_of("hot temperature") not in ("K", "?"):
+            return unit_of("hot temperature"), (
+                f"hot temperature is in {unit_of('hot temperature')} where K "
+                "is required, and no conversion is licensed")
     if asked == "efficiency":
         if unit_of("useful energy") not in ("J", "?"):
             return unit_of("useful energy"), (
@@ -3211,6 +3242,23 @@ def _compute(asked: str,
                              "no specific heat is defined")
         specific = heat / capacity
         return f"{render(specific)} J/kg/K", render(specific)
+    if asked == "efficiency ceiling":
+        cold = value_of("cold temperature")
+        hot = value_of("hot temperature")
+        if cold is None or hot is None:
+            return None
+        if hot <= 0:
+            raise LawRefusal("the hot temperature is zero or negative, so no "
+                             "efficiency ceiling is defined")
+        if cold < 0:
+            raise LawRefusal("the cold temperature is below absolute zero, so "
+                             "no efficiency ceiling is defined")
+        if cold >= hot:
+            raise LawRefusal("the cold temperature is not below the hot "
+                             "temperature, so no engine efficiency ceiling is "
+                             "defined")
+        ceiling = 1 - cold / hot
+        return render(ceiling), render(ceiling)
     if asked == "efficiency":
         useful, total = value_of("useful energy"), value_of("total energy")
         if useful is None or total is None:

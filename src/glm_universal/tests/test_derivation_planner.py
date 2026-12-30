@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 30 December 2026 (Phase 511, T8 Stage 1 batch 47: the efficiency
+ceiling law ``efficiency ceiling = 1 - cold temperature / hot temperature`` is
+tested under the same four preconditions, a zero or negative hot temperature
+refused, a cold temperature not below the hot temperature refused, changed
+inputs moving the answer, and the named law read).*
+
 *Last altered 30 December 2026 (T8, Stage 1 batch 43: the heat capacity law
 ``heat capacity = mass x specific heat`` and the specific heat law
 ``specific heat = heat / (mass x temperature change)`` are tested under the
@@ -3881,3 +3887,91 @@ class TestTheControlWithoutThePlanner:
         assert report["answered_ids"] == ["S3"]
         assert report["exact"] == 0
         assert report["solvable_exact"] == 0
+
+
+class TestTheEfficiencyCeilingLaw:
+    def test_a_declared_efficiency_ceiling_answers_exactly(self):
+        got = dp.plan_declared(
+            "cold temperature=300 K; hot temperature=500 K at what is its "
+            "efficiency ceiling")
+        assert got["ok"]
+        assert got["answer"] == "0.4"
+        assert got["value"] == "0.4"
+        assert got["law"] == "efficiency ceiling"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "cold temperature=100 K; hot temperature=300 K at what is its "
+            "efficiency ceiling")
+        assert got["ok"]
+        assert got["answer"] == "2/3"
+        assert got["value"] == "2/3"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared(
+            "cold temperature=300 K at what is its efficiency ceiling")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "cold temperature=hole K; hot temperature=500 K at what is its "
+            "efficiency ceiling")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_cold = dp.plan_declared(
+            "cold temperature=300 C; hot temperature=500 K at what is its "
+            "efficiency ceiling")
+        assert not unit_cold["ok"]
+        assert unit_cold["precondition"] == "unit"
+        assert unit_cold["witness"] == "C"
+        unit_hot = dp.plan_declared(
+            "cold temperature=300 K; hot temperature=500 C at what is its "
+            "efficiency ceiling")
+        assert not unit_hot["ok"]
+        assert unit_hot["precondition"] == "unit"
+        assert unit_hot["witness"] == "C"
+        unknowns = dp.plan_declared(
+            "cold temperature=? K; hot temperature=500 K at what is its "
+            "efficiency ceiling")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_or_negative_hot_temperature_is_refused(self):
+        zero = dp.plan_declared(
+            "cold temperature=0 K; hot temperature=0 K at what is its "
+            "efficiency ceiling")
+        assert not zero["ok"]
+        assert zero["precondition"] == "data"
+        assert "zero" in zero["text"]
+        negative = dp.plan_declared(
+            "cold temperature=-10 K; hot temperature=-5 K at what is its "
+            "efficiency ceiling")
+        assert not negative["ok"]
+        assert negative["precondition"] == "data"
+
+    def test_a_cold_temperature_not_below_hot_is_refused(self):
+        equal = dp.plan_declared(
+            "cold temperature=500 K; hot temperature=500 K at what is its "
+            "efficiency ceiling")
+        assert not equal["ok"]
+        assert equal["precondition"] == "data"
+        assert "not below" in equal["text"]
+        hotter = dp.plan_declared(
+            "cold temperature=600 K; hot temperature=500 K at what is its "
+            "efficiency ceiling")
+        assert not hotter["ok"]
+        assert hotter["precondition"] == "data"
+
+    def test_a_changed_hot_temperature_moves_the_answer(self):
+        first = dp.plan_declared(
+            "cold temperature=300 K; hot temperature=600 K at what is its "
+            "efficiency ceiling")
+        second = dp.plan_declared(
+            "cold temperature=300 K; hot temperature=400 K at what is its "
+            "efficiency ceiling")
+        assert first["answer"] == "0.5"
+        assert second["answer"] == "0.25"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "cold temperature=300 K; hot temperature=500 K at what is its "
+            "efficiency ceiling using the law efficiency ceiling = 1 - cold "
+            "temperature / hot temperature")
+        assert got["ok"] and got["law"] == "efficiency ceiling"
