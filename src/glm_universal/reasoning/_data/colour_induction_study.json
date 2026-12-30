@@ -6910,6 +6910,2442 @@
   "diagonal_line",
   "recolour_by_exact_size"
  ],
+ "outside_candidates": {
+  "base": {
+   "arc": {
+    "refused": 40,
+    "right": 10,
+    "tasks": 50,
+    "wrong": 0
+   },
+   "in_vocab": {
+    "queries": 1350,
+    "refused": 162,
+    "right": 1188,
+    "wrong": 0
+   },
+   "outside": {
+    "queries": 450,
+    "refused": 450,
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "candidates": 2,
+  "chain_steps": 11,
+  "controls": {
+   "fit": {
+    "carry_refuses_mismatch": true,
+    "carry_right_fits": true,
+    "carry_right_loo": true,
+    "shift_refuses_mismatch": true,
+    "shift_right_fits": true,
+    "shift_right_loo": true
+   },
+   "fixed_tasks": {
+    "enclosed_fill_2017": {
+     "candidate": "ambiguous",
+     "demos": 2,
+     "family": "enclosed_fill",
+     "grade": "refused",
+     "query": "06660/06060/06660/00000/00000",
+     "seed": 2017,
+     "shipped": "answered",
+     "survivors": [
+      "enclosed_fill",
+      "enclosed_fill_by_size",
+      "carry_right"
+     ],
+     "truth": "06660/06660/06660/00000/00000"
+    },
+    "extend_right_2000": {
+     "candidate": "answered",
+     "demos": 2,
+     "family": "extend_right",
+     "grade": "right",
+     "query": "00000/00080/30000/00000/00020",
+     "seed": 2000,
+     "shipped": "unsolved",
+     "survivors": [
+      "carry_right"
+     ],
+     "truth": "00000/00088/33333/00000/00022"
+    },
+    "translate_right_2000": {
+     "candidate": "answered",
+     "demos": 2,
+     "family": "translate_right",
+     "grade": "right",
+     "query": "0500/0000/0740",
+     "seed": 2000,
+     "shipped": "unsolved",
+     "survivors": [
+      "shift_right"
+     ],
+     "truth": "0050/0000/0074"
+    },
+    "translate_right_2007": {
+     "candidate": "ambiguous",
+     "demos": 2,
+     "family": "translate_right",
+     "grade": "refused",
+     "query": "0000/0000/0500/0700",
+     "seed": 2007,
+     "shipped": "ambiguous",
+     "survivors": [
+      "gravity_right",
+      "flip_h then gravity_right",
+      "gravity_down then gravity_right",
+      "gravity_left then flip_h",
+      "gravity_left then gravity_right",
+      "gravity_right then gravity_down",
+      "gravity_right then gravity_right",
+      "gravity_right then scale_by_distinct",
+      "scale_by_distinct then gravity_right",
+      "shift_right"
+     ],
+     "truth": "0000/0000/0050/0070"
+    }
+   },
+   "inventory": {
+    "carry_right_in_fitted": false,
+    "chain_steps": 11,
+    "fitted_families": 10,
+    "fitted_legacy": 9,
+    "half_logic_zero_in_fitted": true,
+    "operators": 35,
+    "shift_right_in_fitted": false
+   },
+   "rules": {
+    "carry_right_0202/3000": "0222/3333",
+    "shift_right_120/034": "012/003"
+   }
+  },
+  "decisions": {
+   "carry_right": {
+    "arc": {
+     "changed": [],
+     "refused": 40,
+     "right": 10,
+     "tasks": 50,
+     "wrong": 0
+    },
+    "changed_rows": [
+     {
+      "after": "ambiguous",
+      "answers": [
+       "06660/06660/06660/00000/00000",
+       "06666/06666/06666/00000/00000"
+      ],
+      "before": "answered",
+      "demos": 2,
+      "family": "enclosed_fill",
+      "grade": "refused",
+      "query": 17,
+      "seed": 2017,
+      "survivors": [
+       "enclosed_fill",
+       "enclosed_fill_by_size",
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 0,
+      "seed": 2000,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 1,
+      "seed": 2001,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 2,
+      "seed": 2002,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 3,
+      "seed": 2003,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 4,
+      "seed": 2004,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 5,
+      "seed": 2005,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 6,
+      "seed": 2006,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 7,
+      "seed": 2007,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 8,
+      "seed": 2008,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 9,
+      "seed": 2009,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 10,
+      "seed": 2010,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 11,
+      "seed": 2011,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 12,
+      "seed": 2012,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 13,
+      "seed": 2013,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 14,
+      "seed": 2014,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 15,
+      "seed": 2015,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 16,
+      "seed": 2016,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 17,
+      "seed": 2017,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 18,
+      "seed": 2018,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 19,
+      "seed": 2019,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 20,
+      "seed": 2020,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 21,
+      "seed": 2021,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 22,
+      "seed": 2022,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 23,
+      "seed": 2023,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 24,
+      "seed": 2024,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 25,
+      "seed": 2025,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 26,
+      "seed": 2026,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 27,
+      "seed": 2027,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 28,
+      "seed": 2028,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 29,
+      "seed": 2029,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 0,
+      "seed": 3000,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 1,
+      "seed": 3001,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 2,
+      "seed": 3002,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 3,
+      "seed": 3003,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 4,
+      "seed": 3004,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 5,
+      "seed": 3005,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 6,
+      "seed": 3006,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 7,
+      "seed": 3007,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 8,
+      "seed": 3008,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 9,
+      "seed": 3009,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 10,
+      "seed": 3010,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 11,
+      "seed": 3011,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 12,
+      "seed": 3012,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 13,
+      "seed": 3013,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 14,
+      "seed": 3014,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 15,
+      "seed": 3015,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 16,
+      "seed": 3016,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 17,
+      "seed": 3017,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 18,
+      "seed": 3018,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 19,
+      "seed": 3019,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 20,
+      "seed": 3020,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 21,
+      "seed": 3021,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 22,
+      "seed": 3022,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 23,
+      "seed": 3023,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 24,
+      "seed": 3024,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 25,
+      "seed": 3025,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 26,
+      "seed": 3026,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 27,
+      "seed": 3027,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 28,
+      "seed": 3028,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 29,
+      "seed": 3029,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 0,
+      "seed": 4000,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 1,
+      "seed": 4001,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 2,
+      "seed": 4002,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 3,
+      "seed": 4003,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 4,
+      "seed": 4004,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 5,
+      "seed": 4005,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 6,
+      "seed": 4006,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 7,
+      "seed": 4007,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 8,
+      "seed": 4008,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 9,
+      "seed": 4009,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 10,
+      "seed": 4010,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 11,
+      "seed": 4011,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 12,
+      "seed": 4012,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 13,
+      "seed": 4013,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 14,
+      "seed": 4014,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 15,
+      "seed": 4015,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 16,
+      "seed": 4016,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 17,
+      "seed": 4017,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 18,
+      "seed": 4018,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 19,
+      "seed": 4019,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 20,
+      "seed": 4020,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 21,
+      "seed": 4021,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 22,
+      "seed": 4022,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 23,
+      "seed": 4023,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 24,
+      "seed": 4024,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 25,
+      "seed": 4025,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 26,
+      "seed": 4026,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 27,
+      "seed": 4027,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 28,
+      "seed": 4028,
+      "survivors": [
+       "carry_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "extend_right",
+      "grade": "right",
+      "query": 29,
+      "seed": 4029,
+      "survivors": [
+       "carry_right"
+      ]
+     }
+    ],
+    "changed_rows_count": 91,
+    "family": "carry_right",
+    "in_vocab": {
+     "queries": 1350,
+     "refused": 163,
+     "right": 1187,
+     "wrong": 0
+    },
+    "no_span_rule": {
+     "in": {
+      "queries": 1350,
+      "refused": 148,
+      "right": 1202,
+      "wrong": 0
+     },
+     "out": {
+      "queries": 450,
+      "refused": 270,
+      "right": 90,
+      "wrong": 90
+     }
+    },
+    "outside": {
+     "queries": 450,
+     "refused": 360,
+     "right": 90,
+     "wrong": 0
+    },
+    "outside_by_family": {
+     "diagonal_line": {
+      "queries": 90,
+      "refused": 90,
+      "right": 0,
+      "wrong": 0
+     },
+     "extend_right": {
+      "queries": 90,
+      "refused": 0,
+      "right": 90,
+      "wrong": 0
+     },
+     "hollow": {
+      "queries": 90,
+      "refused": 90,
+      "right": 0,
+      "wrong": 0
+     },
+     "recolour_by_exact_size": {
+      "queries": 90,
+      "refused": 90,
+      "right": 0,
+      "wrong": 0
+     },
+     "translate_right": {
+      "queries": 90,
+      "refused": 90,
+      "right": 0,
+      "wrong": 0
+     }
+    },
+    "shipped": false,
+    "why": "answers all 90 extend_right outside queries right with 0 wrong but loses one in-vocabulary right at two demonstrations (enclosed_fill/2/17 becomes ambiguous with enclosed_fill and enclosed_fill_by_size), so it fails the no-loss clause; not shipped"
+   },
+   "shift_right": {
+    "arc": {
+     "changed": [],
+     "refused": 40,
+     "right": 10,
+     "tasks": 50,
+     "wrong": 0
+    },
+    "changed_rows": [
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 0,
+      "seed": 2000,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 1,
+      "seed": 2001,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 2,
+      "seed": 2002,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 3,
+      "seed": 2003,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 4,
+      "seed": 2004,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 5,
+      "seed": 2005,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 6,
+      "seed": 2006,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 8,
+      "seed": 2008,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 9,
+      "seed": 2009,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 10,
+      "seed": 2010,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 11,
+      "seed": 2011,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 12,
+      "seed": 2012,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 13,
+      "seed": 2013,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 14,
+      "seed": 2014,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 15,
+      "seed": 2015,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 16,
+      "seed": 2016,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 17,
+      "seed": 2017,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 18,
+      "seed": 2018,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 19,
+      "seed": 2019,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 20,
+      "seed": 2020,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 21,
+      "seed": 2021,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 22,
+      "seed": 2022,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 23,
+      "seed": 2023,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 24,
+      "seed": 2024,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 25,
+      "seed": 2025,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 26,
+      "seed": 2026,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 27,
+      "seed": 2027,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 28,
+      "seed": 2028,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 2,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 29,
+      "seed": 2029,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 0,
+      "seed": 3000,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 1,
+      "seed": 3001,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 2,
+      "seed": 3002,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 3,
+      "seed": 3003,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 4,
+      "seed": 3004,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 5,
+      "seed": 3005,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 6,
+      "seed": 3006,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 7,
+      "seed": 3007,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 8,
+      "seed": 3008,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 9,
+      "seed": 3009,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 10,
+      "seed": 3010,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 11,
+      "seed": 3011,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 12,
+      "seed": 3012,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 13,
+      "seed": 3013,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 14,
+      "seed": 3014,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 15,
+      "seed": 3015,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 16,
+      "seed": 3016,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 17,
+      "seed": 3017,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 18,
+      "seed": 3018,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 19,
+      "seed": 3019,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 20,
+      "seed": 3020,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 21,
+      "seed": 3021,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 22,
+      "seed": 3022,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 23,
+      "seed": 3023,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 24,
+      "seed": 3024,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 25,
+      "seed": 3025,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 26,
+      "seed": 3026,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 27,
+      "seed": 3027,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 28,
+      "seed": 3028,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 3,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 29,
+      "seed": 3029,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 0,
+      "seed": 4000,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 1,
+      "seed": 4001,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 2,
+      "seed": 4002,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 3,
+      "seed": 4003,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 4,
+      "seed": 4004,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 5,
+      "seed": 4005,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 6,
+      "seed": 4006,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 7,
+      "seed": 4007,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 8,
+      "seed": 4008,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 9,
+      "seed": 4009,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 10,
+      "seed": 4010,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 11,
+      "seed": 4011,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 12,
+      "seed": 4012,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 13,
+      "seed": 4013,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 14,
+      "seed": 4014,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 15,
+      "seed": 4015,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 16,
+      "seed": 4016,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 17,
+      "seed": 4017,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 18,
+      "seed": 4018,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 19,
+      "seed": 4019,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 20,
+      "seed": 4020,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 21,
+      "seed": 4021,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 22,
+      "seed": 4022,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 23,
+      "seed": 4023,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 24,
+      "seed": 4024,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 25,
+      "seed": 4025,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 26,
+      "seed": 4026,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 27,
+      "seed": 4027,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 28,
+      "seed": 4028,
+      "survivors": [
+       "shift_right"
+      ]
+     },
+     {
+      "after": "answered",
+      "before": "unsolved",
+      "demos": 4,
+      "family": "translate_right",
+      "grade": "right",
+      "query": 29,
+      "seed": 4029,
+      "survivors": [
+       "shift_right"
+      ]
+     }
+    ],
+    "changed_rows_count": 89,
+    "family": "shift_right",
+    "in_vocab": {
+     "queries": 1350,
+     "refused": 162,
+     "right": 1188,
+     "wrong": 0
+    },
+    "no_span_rule": {
+     "in": {
+      "queries": 1350,
+      "refused": 147,
+      "right": 1203,
+      "wrong": 0
+     },
+     "out": {
+      "queries": 450,
+      "refused": 271,
+      "right": 89,
+      "wrong": 90
+     }
+    },
+    "outside": {
+     "queries": 450,
+     "refused": 361,
+     "right": 89,
+     "wrong": 0
+    },
+    "outside_by_family": {
+     "diagonal_line": {
+      "queries": 90,
+      "refused": 90,
+      "right": 0,
+      "wrong": 0
+     },
+     "extend_right": {
+      "queries": 90,
+      "refused": 90,
+      "right": 0,
+      "wrong": 0
+     },
+     "hollow": {
+      "queries": 90,
+      "refused": 90,
+      "right": 0,
+      "wrong": 0
+     },
+     "recolour_by_exact_size": {
+      "queries": 90,
+      "refused": 90,
+      "right": 0,
+      "wrong": 0
+     },
+     "translate_right": {
+      "queries": 90,
+      "refused": 1,
+      "right": 89,
+      "wrong": 0
+     }
+    },
+    "shipped": false,
+    "why": "answers 89 of the 90 translate_right outside queries right with 0 wrong and loses no in-vocabulary right (1,188 right, 0 wrong, 162 refused); the one refused row translate_right/2/7 is ambiguous before and after; measured only, no shipping decision this round"
+   }
+  },
+  "fitted_families": 10,
+  "fitted_legacy": 9,
+  "not_shipped": [
+   "shift_right",
+   "carry_right"
+  ],
+  "operators": 35,
+  "rule": "measured each candidate family alone as FITTED + candidate on the 1,800 synthetic queries and the 50 seen stored ARC tasks; nothing ships this round; a candidate that loses a right answer fails the no-loss bar; the shipped solver, sets and old blocks stay unchanged",
+  "shipped": [],
+  "taken": "2026-12-30"
+ },
  "queries": 30,
  "shipping_decision": {
   "candidates": 7,
@@ -7668,7 +10104,7 @@
   },
   "taken": "2026-12-24"
  },
- "source_digest": "6725041bbfea9e25f626f203d3d5400b2a1a0c54b5232ee55cfdea22a88ae4b8",
+ "source_digest": "e3bacbba6be88efdc750eb122b26abf1f7f3e0ee7163a901c7b9538e04e0e776",
  "synthetic": {
   "by_demos": {
    "2": {

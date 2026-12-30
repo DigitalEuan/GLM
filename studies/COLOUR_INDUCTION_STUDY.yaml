@@ -80,7 +80,7 @@ deciding_figure: 'Part A 8 of 12 marks (C2, C4, R2, R3 missed): 683 right, 0 wro
   alone 15 right in 15 asks, together 20 right, 0 wrong, 15 asks (5 in 0 asks); combined in vocabulary
   1,203 right, 0 wrong, 147 refused of 1,350; outside combined 0 right, 0 wrong, 450 refused with 90 asks;
   candidate-only ARC 10 right, 0 wrong, 40 refused; nothing shipped; report 11 of 12 marks (only L missed);
-  6 of 6 study marks met; focused tests 108, 33 in `test_colour_induction.py`.'
+  6 of 6 study marks met; focused tests 108, 33 in `test_colour_induction.py`. A Phase 506 development measurement on the seen tasks measures two candidate families for the outside families `translate_right` and `extend_right`: `shift_right` (each row shifted right with background fill) gives in vocabulary 1,188 right, 0 wrong, 162 refused and outside 89 right, 0 wrong, 361 refused (89 changed rows; `translate_right` 89 of 90 right; ARC 10 right, 0 wrong, 40 refused); `carry_right` (each row carries its last non-background colour right) gives in vocabulary 1,187 right, 0 wrong, 163 refused (one loss `enclosed_fill` 2/17) and outside 90 right, 0 wrong, 360 refused (91 changed rows; ARC 10 right, 0 wrong, 40 refused); nothing is shipped (marks H1–H5 and E1 all 6 met; stored report fresh at digest `e3bacbba…e776`, 11 of 12 marks with only L missed; focused `test_colour_induction.py` 35 tests pass).'
 directives:
 - D13
 evidence: []
@@ -121,7 +121,7 @@ hand_fields:
 - marks
 id: COLOUR_INDUCTION_STUDY
 junctions: []
-last_altered: 24 December 2026
+last_altered: 30 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -261,6 +261,8 @@ sections:
 - anchor: 28-rule-induction-ship-the-zero-off-half-family-and-the-readable-fitted-probe-decide-whether-both-can-ship-phase-505
   heading: '28. Rule induction: ship the zero-off half family and the readable fitted probe — decide whether
     both can ship (Phase 505)'
+- anchor: 29-rule-induction-two-candidate-families-against-the-outside-of-vocabulary-set-phase-506
+  heading: '29. Rule induction: two candidate families against the outside-of-vocabulary set (Phase 506)'
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed
@@ -361,5 +363,5 @@ verdict: 'Partly. On colour grids the gate gives 0 wrong answers in its vocabula
   0 refused in 15 asks (5 in 0 asks); nothing is shipped (shipped solver 1,183 right, 0 wrong, 167 refused;
   shipped ask coverage 1,330 right, 20 refused; report 11 of 12 marks with only L missed; marks H1–H5
   and E1 all 6 met; combined in vocabulary 1,203 right, 0 wrong, 147 refused; outside combined 0 right,
-  0 wrong, 450 refused with 90 asks; candidate-only ARC 10 right, 0 wrong, 40 refused; focused tests 108).'
+  0 wrong, 450 refused with 90 asks; candidate-only ARC 10 right, 0 wrong, 40 refused; focused tests 108). A Phase 506 development measurement on the seen tasks measures two candidate families for the outside families `translate_right` and `extend_right`: `shift_right` (each row shifted right with background fill) gives in vocabulary 1,188 right, 0 wrong, 162 refused and outside 89 right, 0 wrong, 361 refused (89 changed rows; `translate_right` 89 of 90 right; ARC 10 right, 0 wrong, 40 refused); `carry_right` (each row carries its last non-background colour right) gives in vocabulary 1,187 right, 0 wrong, 163 refused (one loss `enclosed_fill` 2/17) and outside 90 right, 0 wrong, 360 refused (91 changed rows; ARC 10 right, 0 wrong, 40 refused); nothing is shipped (marks H1–H5 and E1 all 6 met; stored report fresh at digest `e3bacbba…e776`, 11 of 12 marks with only L missed; focused `test_colour_induction.py` 35 tests pass).'
 wobble_deps: []

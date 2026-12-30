@@ -3912,6 +3912,134 @@ seen).
 | **H5** | met | stored report retaken fresh at digest `6725041b…e4b8` with `governed_shipping`, new top `synthetic` figures and old blocks unchanged; 11 of 12 report marks with only L missed; `test_colour_induction.py` 34 tests and focused tests 109; route and conversation live pins moved; docs and tests dated |
 | **E1** | met | 0 float sites and 0 certain float divisions in changed code modules; `source_material/` bytes unchanged; no label edited; iron catch test unchanged (`55.84` against `55.845`, D-021); calibration gates G1–G3 unchanged; no held check run; no Lean claim; no held-out claim |
 
+## 29. Rule induction: two candidate families against the outside-of-vocabulary set (Phase 506)
+
+*Added 30 December 2026 (Phase 506). The measurement was declared from
+read-only probes before the code edit; the probes are disclosed below.*
+
+**The row and the hold-out.** `WORK.yaml` row `rule-induction` (`STATUS.md`
+§2.1 item 9). The next open step of the row is a wider vocabulary. No fresh
+held-out ARC set is in the tree; the 50 stored tasks were seen before, so
+every figure here is a **development measurement on seen tasks**, not a
+held-out result, and no held-out claim is made.
+
+**What the round tests.** Two out-of-vocabulary generator families,
+`translate_right` and `extend_right`, were not answered by the shipped solver
+(0 right, 0 wrong, 90 refused each). This round measures one candidate
+fitted family for each:
+
+| id | candidate family | rule | outside family | expected |
+|---|---|---|---|---|
+| `shift_right` | `CANDIDATE_SHIFT` | each row shifts one cell right; the first cell becomes the background | `translate_right` | answers the outside family right; no in-vocabulary loss |
+| `carry_right` | `CANDIDATE_CARRY` | each row carries its last non-background colour to the right; cells before the first non-background cell stay the background | `extend_right` | answers the outside family right; may lose an in-vocabulary answer where the two rules agree on the demonstrations and differ on the query |
+
+Both candidate families are exported and measured with `FITTED + candidate`
+on the 1,800 synthetic queries and the 50 stored ARC tasks. This is a
+**measurement-only** round: neither candidate joins `FITTED`, `operators()`
+or `chain_steps()`, and no stored block of §18–§28 changes.
+
+**The declared bar, fixed now.** A candidate that loses an in-vocabulary
+right answer fails the no-loss bar and is not shipped. A candidate that
+passes the no-loss bar is recorded as measured and not shipped this round,
+because moving its outside family into the vocabulary changes every stored
+§18–§28 block value and needs its own shipping round. The round keeps
+`FITTED` at 10 families, `operators()` at 35, `chain_steps()` at 11, and
+changes no task family, label, calibration gate G1–G3, hold, iron catch test
+(`55.84` against `55.845`, D-021) or stored `_derived` report.
+
+**Probes disclosed.** The probes used the shipped synthetic generator and
+`ci.verdict(ci.read_task(pairs, qx, fitted=ci.FITTED + (cand,)))` before the
+code edit. They gave: `shift_right` in vocabulary 1,188 right, 0 wrong, 162
+refused and outside 89 right, 0 wrong, 361 refused (only `translate_right`
+answered: 89 of 90 right, 1 refused; the refused row is `translate_right`
+2/7 seed 2007, which is `ambiguous` before and after); `carry_right` outside
+90 right, 0 wrong, 360 refused (all 90 `extend_right` right) and in
+vocabulary 1,187 right, 0 wrong, 163 refused (one loss: `enclosed_fill` 2/17
+seed 2017 becomes `ambiguous` among `enclosed_fill`, `enclosed_fill_by_size`
+and `carry_right`); ARC 10 right, 0 wrong, 40 refused for both.
+
+**Marks.** H1: code and exports (two candidate families, not in `FITTED`,
+operators 35, chain steps 11, rule/fit/loo/mismatch controls). H2:
+`outside_candidates` block exported and stored with tallies, by-family
+outside counts, changed rows, the no-span-rule tally on the shipped solver
+and the candidate, and the ARC tally. H3: fixed rows and controls as declared
+above. H4: shipped
+tallies, sets and all §18–§28 stored blocks unchanged; report marks still 11
+of 12 with only L missed. H5: stored report retaken fresh at digest
+`e3bacbba6be88efdc750eb122b26abf1f7f3e0ee7163a901c7b9538e04e0e776`; one test added and focused `test_colour_induction.py` tests
+pass. E1: no float site or certain float division in changed code modules;
+`source_material/` unchanged; no label, gate, hold or iron catch test
+changed; no held check run; no Lean claim; no held-out claim.
+
+### Measured (30 December 2026)
+
+**Code and exports.** `reasoning/colour_induction.py` adds `shift_right` and
+`carry_right`, the helpers `_direct_fit` and `_direct_apply`, and the
+exported candidate families `CANDIDATE_SHIFT` (`shift_right`) and
+`CANDIDATE_CARRY` (`carry_right`), all in `__all__`; neither is in `FITTED`
+(10 families, `FITTED_LEGACY` 9), `operators()` (35) or `chain_steps()`
+(11). `reasoning/colour_induction_study.py` adds `outside_candidates()`,
+exported and called by `compute()`; the stored report holds the
+`outside_candidates` block (`taken` `"2026-12-30"`, `candidates` 2,
+`shipped` `[]`, `not_shipped` `["shift_right", "carry_right"]`).
+
+**Candidate `shift_right` (measured, not shipped).** In vocabulary with
+`FITTED + CANDIDATE_SHIFT`: **1,188 right, 0 wrong, 162 refused of 1,350**
+(unchanged); outside: **89 right, 0 wrong, 361 refused of 450** (by family:
+`translate_right` 89 right, 0 wrong, 1 refused; the other four outside
+families 0 right, 0 wrong, 90 refused each); 89 changed rows, all
+`translate_right` rows that were `unsolved` and become `answered` right; 0
+wrong. No-span-rule control: in vocabulary 1,203
+right, 0 wrong, 147 refused; outside 89 right, 90 wrong, 271 refused. On the
+50 seen stored ARC tasks: **10 right, 0 wrong, 40 refused**, 0 changed. It
+meets the no-loss bar and is recorded as measured only; shipping it needs a
+later round that moves `translate_right` into the vocabulary and adds a
+fresh outside family.
+
+**Candidate `carry_right` (measured, not shipped).** In vocabulary with
+`FITTED + CANDIDATE_CARRY`: **1,187 right, 0 wrong, 163 refused of 1,350**
+(one loss); outside: **90 right, 0 wrong, 360 refused of 450** (by family:
+`extend_right` 90 right, 0 wrong, 0 refused; the other four outside families
+0 right, 0 wrong, 90 refused each); 91 changed rows: 90 `extend_right` rows
+become `answered` right and one in-vocabulary row `enclosed_fill` 2/17 seed
+2017 becomes `ambiguous` (before `answered`) among `enclosed_fill`,
+`enclosed_fill_by_size` and `carry_right`. By demonstrations in vocabulary:
+2: 340 right, 3: 416, 4: 431. On the 50 seen stored ARC tasks:
+**10 right, 0 wrong, 40 refused**, 0 changed. It fails the no-loss bar (one
+in-vocabulary right lost at two demonstrations), so it is not shipped.
+
+**Fixed rows and controls.** Direct rules: `shift_right` on `120/034` gives
+`012/003`; `carry_right` on `0202/3000` gives `0222/3333`. Candidate fit and
+leave-one-out are tested on their fitting tasks; both refuse a mismatching
+pair. Fixed rows (shipped status -> candidate status): `translate_right`
+2000 `unsolved` -> `answered` right (survivor `shift_right`);
+`translate_right` 2007 `ambiguous` -> `ambiguous` (the one refused
+`translate_right` row); `extend_right` 2000 `unsolved` -> `answered` right
+(survivor `carry_right`); `enclosed_fill` 2017 `answered` -> `ambiguous`
+(survivors `enclosed_fill`, `enclosed_fill_by_size`, `carry_right`).
+
+**Old blocks and report.** The shipped top tallies stay 1,188 right, 0
+wrong, 162 refused in vocabulary, 0 right, 0 wrong, 450 refused outside and
+ARC 10 right, 0 wrong, 40 refused; `governed_shipping` still ships
+`half_logic_zero` and `readable_fitted_probe`; all §18–§28 stored blocks
+pass their legacy controls and stay numerically unchanged. The stored report
+is retaken by its own writer and fresh at source digest `e3bacbba6be88efdc750eb122b26abf1f7f3e0ee7163a901c7b9538e04e0e776`; it
+holds 11 of 12 marks with only L missed. `test_colour_induction.py` holds 35
+tests (one added for §29) and the focused test file passes. The float checks
+on the changed modules are zero; `source_material/` bytes, labels,
+calibration gates G1–G3, holds and the iron catch test (`55.84` against
+`55.845`, D-021) are unchanged; no held check was run and no Lean or
+held-out claim is made.
+
+| mark | outcome | evidence |
+|---|---|---|
+| **H1** | met | `shift_right`, `carry_right`, `CANDIDATE_SHIFT`, `CANDIDATE_CARRY` exported; neither candidate in `FITTED` (10 families), operators 35, chain steps 11; direct rules, fit, leave-one-out and mismatch controls hold |
+| **H2** | met | `outside_candidates` exported and stored; `shift_right` 1,188/0/162 in and 89/0/361 out, 89 changed rows, ARC 10/0/40, no-span 1,203/0/147 in and 89/90/271 out; `carry_right` 1,187/0/163 in, 90/0/360 out, 91 changed rows, ARC 10/0/40, the lost row `enclosed_fill` 2/17 |
+| **H3** | met | fixed rows `translate_right` 2000 `unsolved` -> `answered` right, 2007 `ambiguous` -> `ambiguous`, `extend_right` 2000 `unsolved` -> `answered` right, `enclosed_fill` 2017 `answered` -> `ambiguous` with `enclosed_fill`, `enclosed_fill_by_size` and `carry_right`; rule outputs `012/003` and `0222/3333` |
+| **H4** | met | shipped tallies 1,188/0/162 in, 0/0/450 out, ARC 10/0/40; `governed_shipping` still ships both §28 candidates; §18–§28 stored blocks unchanged at legacy controls; report 11 of 12 marks with only L missed; stored `_derived` reports unchanged |
+| **H5** | met | stored report retaken fresh at source digest `e3bacbba6be88efdc750eb122b26abf1f7f3e0ee7163a901c7b9538e04e0e776` with the `outside_candidates` block; `test_colour_induction.py` 35 tests pass; docs and tests dated 30 December 2026 |
+| **E1** | met | 0 float sites and 0 certain float divisions in changed code modules; `source_material/` unchanged; no label, gate, hold or iron catch test changed; no held check run; no Lean claim; no held-out claim |
+
 ## In one paragraph
 
 Phase 178 carries the agreement gate of `tool induce` from 0/1 grids to colour
