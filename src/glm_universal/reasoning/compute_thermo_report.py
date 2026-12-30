@@ -1,6 +1,8 @@
 """A read-only thermodynamic cost report for one PCGS example.
 
-Created 30 December 2026 (Phase 508, temperature and computing cost).  This
+Created 30 December 2026 (Phase 508, temperature and computing cost).
+Last altered 30 December 2026 (Phase 509): the ranking output separates the
+model mapping effect from the calibration effect.  This
 module uses ``reasoning.compute_thermo`` on the existing PCGS example that
 ``pcgs.physical_report`` also prices: the forward number-theoretic transform
 over Z/17Z at length 4, whose declared ledger has 8 multiplications, 4
@@ -14,8 +16,10 @@ The report has four parts, all exact :class:`fractions.Fraction` arithmetic:
   ``compute_thermo.calibrate_hardware``;
 * the temperature trajectory of the NTT forward ledger under the calibrated
   dynamic hardware;
-* a ranking of the PCGS costed examples by energy, comparing the PCGS
-  physical layer with the computed thermo baseline and calibrated costs.
+* a ranking of the PCGS costed examples by energy that separates two
+  effects: the model mapping effect (PCGS physical layer against the computed
+  thermo baseline, at the same base switch energy) and the calibration effect
+  (thermo baseline against the computed thermo calibrated costs).
 
 The calibration measurement (10 fJ to erase 8 bits at 300 K), the heat
 capacity (1 mJ/K) and the linear dynamic coefficient (0.001 per K) are stated
@@ -238,16 +242,26 @@ def _ranking() -> Dict[str, Any]:
         "pcgs_physical_ranking": pcgs_order,
         "thermo_baseline_ranking": baseline_order,
         "thermo_calibrated_ranking": calibrated_order,
-        "calibrated_changes_pcgs_ranking": pcgs_order != calibrated_order,
+        "model_mapping_changes_pcgs_ranking": pcgs_order != baseline_order,
         "calibration_changes_thermo_ranking": baseline_order != calibrated_order,
         "rows": out_rows,
         "note": (
-            "ranking is ascending total energy. PCGS prices switching on "
-            "algebraic_total and the Landauer floor on info_bits. The thermo "
-            "model prices each non-XOR operation as a one-bit Write with a "
-            "switch cost and an erased bit, each XOR as a one-bit XOR, and "
-            "any information bits beyond those writes as one Erase operation "
-            "with a switch cost for every erased bit."
+            "ranking is ascending total energy. Two effects are reported "
+            "apart. The model mapping effect compares the PCGS physical "
+            "ranking with the thermo baseline ranking at the same base "
+            "switch energy. It comes from the schedule mapping: each non-XOR "
+            "algebraic operation becomes a one-bit Write with a switch cost "
+            "and an erased bit, each XOR becomes a one-bit XOR, and "
+            "information bits beyond those writes become one Erase operation "
+            "that pays a switch cost for every erased bit. PCGS instead "
+            "prices switching on algebraic_total and the Landauer floor on "
+            "info_bits, with no switching cost for erasure. The calibration "
+            "effect compares the thermo baseline ranking with the thermo "
+            "calibrated ranking; calibration rescales every switch cost by "
+            "one factor, so it changes the table magnitudes but does not "
+            "change the thermo ranking. In this report the mapping swaps "
+            "RM(1,4) encode and NTT(17,4) forward, and calibration leaves "
+            "the thermo ranking unchanged."
         ),
     }
 

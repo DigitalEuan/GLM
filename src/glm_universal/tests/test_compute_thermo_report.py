@@ -1,9 +1,12 @@
 """Tests for the read-only thermodynamic cost report on the PCGS example.
 
-Created 30 December 2026 (Phase 508, temperature and computing cost).  These
+Created 30 December 2026 (Phase 508, temperature and computing cost).
+Last altered 30 December 2026 (Phase 509): the ranking test separates the
+model mapping effect from the calibration effect.  These
 tests check the five-operation cost table, the temperature trajectory of the
-NTT(17,4) forward example, calibration of the switch energy, and whether the
-calibrated thermo costs change the PCGS physical ranking.
+NTT(17,4) forward example, calibration of the switch energy, the model
+mapping effect on the PCGS physical ranking, and the calibration effect on
+the thermo ranking.
 """
 
 from fractions import Fraction
@@ -123,30 +126,44 @@ class TestThePcgsExampleReport:
             previous - Fraction(trajectory["initial_temperature_K"])
         )
 
-    def test_the_calibrated_thermo_costs_change_the_pcgs_ranking(self, got):
+    def test_the_model_mapping_changes_the_pcgs_ranking_and_calibration_does_not(self, got):
         ranking = got["ranking"]
+        mapping_order = [
+            "NTT(17,4) forward",
+            "RM(1,4) encode",
+            "NTT(17,4) inverse",
+            "sparse stencil n=8",
+        ]
         assert ranking["pcgs_physical_ranking"] == [
             "RM(1,4) encode",
             "NTT(17,4) forward",
             "NTT(17,4) inverse",
             "sparse stencil n=8",
         ]
-        assert ranking["thermo_calibrated_ranking"] == [
-            "NTT(17,4) forward",
-            "RM(1,4) encode",
-            "NTT(17,4) inverse",
-            "sparse stencil n=8",
-        ]
-        assert ranking["calibrated_changes_pcgs_ranking"] is True
+        assert ranking["thermo_baseline_ranking"] == mapping_order
+        assert ranking["thermo_calibrated_ranking"] == mapping_order
+        assert ranking["model_mapping_changes_pcgs_ranking"] is True
         assert ranking["calibration_changes_thermo_ranking"] is False
+        assert "calibrated_changes_pcgs_ranking" not in ranking
+        assert "mapping" in ranking["note"].lower()
+        assert "calibration" in ranking["note"].lower()
         rows = {row["example"]: row for row in ranking["rows"]}
         assert Fraction(rows["RM(1,4) encode"]["pcgs_physical_J"]) < Fraction(
             rows["NTT(17,4) forward"]["pcgs_physical_J"])
+        assert Fraction(rows["NTT(17,4) forward"]["thermo_baseline_J"]) < Fraction(
+            rows["RM(1,4) encode"]["thermo_baseline_J"])
         assert Fraction(rows["NTT(17,4) forward"]["thermo_calibrated_J"]) < Fraction(
             rows["RM(1,4) encode"]["thermo_calibrated_J"])
         assert Fraction(rows["NTT(17,4) forward"]["thermo_calibrated_J"]) > Fraction(
             rows["NTT(17,4) forward"]["thermo_baseline_J"])
+        assert all(Fraction(row["thermo_baseline_J"]) > 0 for row in rows.values())
         assert all(Fraction(row["thermo_calibrated_J"]) > 0 for row in rows.values())
+        rm_ops = {item["operation"]: item for item in rows["RM(1,4) encode"]["schedule"]}
+        ntt_ops = {item["operation"]: item for item in rows["NTT(17,4) forward"]["schedule"]}
+        assert rm_ops["erase"] == {"operation": "erase", "operations": 1, "bits": 16}
+        assert rm_ops["xor"] == {"operation": "xor", "operations": 5, "bits": 5}
+        assert ntt_ops["write"] == {"operation": "write", "operations": 16, "bits": 16}
+        assert ntt_ops["erase"] == {"operation": "erase", "operations": 1, "bits": 1}
 
     def test_the_report_is_json_ready_and_uses_only_exact_values(self, got):
         import json
