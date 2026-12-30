@@ -2,6 +2,16 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 532): a rational-parameter affine rule
+family `p * a + q * b` joins the reader, tried only when no single declared
+operation and no compound rule fits every demonstration.  Two demonstrations
+with input pairs that are not proportional fix one exact rational pair
+`(p, q)`; a system that is inconsistent or leaves `p` and `q` undetermined
+(one demonstration, or proportional input pairs) stays a `law` refusal.  An
+affine rule is named `affine(p, q)`, applied, described, checked, solved for
+either operand and given separating demonstrations like a declared operation,
+and `fit_affine` reads the parameters directly.*
+
 *Last altered 30 December 2026 (Phase 531): compound rules of two declared
 operations (`"multiply then add"` and the other 63 ordered pairs) join the
 reader: the first operation combines the two inputs and the second combines
@@ -101,7 +111,13 @@ exact rational numbers.  When no single declared operation fits every
 demonstration, the reader tries the 64 compound rules of two declared
 operations (for example `multiply then add`: `a * b + b`); a compound is read,
 applied, described and checked like a single operation, and solves for the
-first operand by composing the two inverse steps.  Each demonstration gives two inputs and the worked
+first operand by composing the two inverse steps.  When neither a single
+operation nor a compound fits, the reader tries the rational-parameter affine
+family `p * a + q * b`: two demonstrations with input pairs that are not
+proportional fix one exact rational pair `(p, q)`, the rule is named
+`affine(p, q)`, applies and solves for either operand exactly, and is checked
+and separated like a declared operation.  `fit_affine` reads `p` and `q`
+directly.  Each demonstration gives two inputs and the worked
 answer (``2, 3 -> 6``).  The module tries each declared operation on the
 demonstration inputs and keeps the operations that reproduce every worked
 answer.  When exactly one operation fits, it applies that operation to a new
@@ -152,7 +168,8 @@ from __future__ import annotations
 from fractions import Fraction
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
-__all__ = ["OPERATIONS", "COMPOUNDS", "parse_demonstration", "parse_inputs",
+__all__ = ["OPERATIONS", "COMPOUNDS", "AFFINE_FAMILY", "fit_affine",
+           "parse_demonstration", "parse_inputs",
            "fits", "apply_rule", "solve_for", "check_answer", "induce_rule",
            "work_out", "ask_until_unique", "decision_tree"]
 
@@ -198,11 +215,63 @@ for _compound, _first, _second in COMPOUNDS:
 
 _ALL_NAMES: Tuple[str, ...] = _NAMES + COMPOUND_NAMES
 
+#: The declared affine rule family: a rational parameter ``p`` times the first
+#: input plus a rational parameter ``q`` times the second input.
+AFFINE_FAMILY = "p * a + q * b"
+
+
+def _affine_name(p: Fraction, q: Fraction) -> str:
+    """The rule name of one affine rule: ``affine(p, q)``."""
+    return f"affine({render(p)}, {render(q)})"
+
+
+def _affine_parts(name: str) -> Optional[Tuple[Fraction, Fraction]]:
+    """The exact ``(p, q)`` of an affine rule name, or ``None``."""
+    if not (name.startswith("affine(") and name.endswith(")")):
+        return None
+    pieces = name[len("affine("):-1].split(",")
+    if len(pieces) != 2:
+        return None
+    p, q = _number(pieces[0]), _number(pieces[1])
+    if p is None or q is None:
+        return None
+    return p, q
+
+
+def _affine_says(p: Fraction, q: Fraction) -> str:
+    """The symbolic words of one affine rule: ``p * a + q * b``."""
+    if q >= 0:
+        return f"{render(p)} * a + {render(q)} * b"
+    return f"{render(p)} * a - {render(-q)} * b"
+
+
+def _says_of(name: str) -> str:
+    """The symbolic words of one rule name, declared or affine."""
+    if name in _SAYS:
+        return _SAYS[name]
+    parts = _affine_parts(name)
+    if parts is not None:
+        return _affine_says(*parts)
+    return ""
+
+
+def _described_of(name: str, a: str, b: str) -> str:
+    """The described template of one rule name with both inputs rendered."""
+    if name in _DESCRIBED:
+        return _DESCRIBED[name].format(a=a, b=b)
+    parts = _affine_parts(name)
+    if parts is not None:
+        p, q = parts
+        if q >= 0:
+            return f"{render(p)} * {a} + {render(q)} * {b}"
+        return f"{render(p)} * {a} - {render(-q)} * {b}"
+    raise ValueError(f"unknown rule {name!r}")
+
 
 def _refusal(precondition: str, text: str, witness: str = "",
              rule: str = "") -> Dict[str, object]:
     return {"ok": False, "answer": "", "value": "", "rule": rule,
-            "says": _SAYS.get(rule, ""), "tied": [], "precondition": precondition,
+            "says": _says_of(rule), "tied": [], "precondition": precondition,
             "witness": witness, "ask_for": {}, "text": text}
 
 
@@ -414,6 +483,10 @@ def apply_rule(name: str, a: Fraction, b: Fraction) -> Optional[Fraction]:
         if a + b == 0:
             return None
         return 2 * a * b / (a + b)
+    affine = _affine_parts(name)
+    if affine is not None:
+        p, q = affine
+        return p * a + q * b
     parts = _COMPOUND_PARTS.get(name)
     if parts is not None:
         first, second = parts
@@ -435,6 +508,22 @@ def solve_for(name: str, a: Optional[Fraction], b: Optional[Fraction],
     """
     if (a is None) == (b is None):
         return None
+    affine = _affine_parts(name)
+    if affine is not None:
+        p, q = affine
+        if a is None:
+            if p == 0:
+                return None
+            solved = (target - q * b) / p
+        else:
+            if q == 0:
+                return None
+            solved = (target - p * a) / q
+        check_a = solved if a is None else a
+        check_b = solved if b is None else b
+        if apply_rule(name, check_a, check_b) != target:
+            return None
+        return solved
     parts = _COMPOUND_PARTS.get(name)
     if parts is not None:
         if b is None:
@@ -492,6 +581,92 @@ def solve_for(name: str, a: Optional[Fraction], b: Optional[Fraction],
     return solved
 
 
+def _affine_status(parsed: Sequence[Tuple[Fraction, Fraction, Fraction]]
+                   ) -> Tuple[str, Optional[Tuple[Fraction, Fraction]]]:
+    """Whether the demonstrations fix one affine rule ``p * a + q * b``.
+
+    Returns ``("unique", (p, q))`` when exactly one rational pair satisfies
+    every demonstration, ``("underdetermined", None)`` when the system is
+    consistent but the input pairs do not pin ``p`` and ``q`` (fewer than two
+    non-proportional inputs), and ``("none", None)`` when no pair satisfies
+    every demonstration.  Exact throughout.
+    """
+    rows = list(parsed)
+    for i in range(len(rows)):
+        a1, b1, c1 = rows[i]
+        for j in range(i + 1, len(rows)):
+            a2, b2, c2 = rows[j]
+            det = a1 * b2 - a2 * b1
+            if det == 0:
+                continue
+            p = (c1 * b2 - c2 * b1) / det
+            q = (a1 * c2 - a2 * c1) / det
+            if all(p * a + q * b == answer for a, b, answer in rows):
+                return "unique", (p, q)
+            return "none", None
+    anchor: Optional[Tuple[Fraction, Fraction, Fraction]] = None
+    for a, b, answer in rows:
+        if a != 0 or b != 0:
+            anchor = (a, b, answer)
+            break
+    if anchor is None:
+        if all(answer == 0 for _a, _b, answer in rows):
+            return "underdetermined", None
+        return "none", None
+    a0, b0, c0 = anchor
+    for a, b, answer in rows:
+        scale = a / a0 if a0 != 0 else b / b0
+        if a != scale * a0 or b != scale * b0 or answer != scale * c0:
+            return "none", None
+    return "underdetermined", None
+
+
+def fit_affine(demonstrations: Sequence[str]) -> Dict[str, object]:
+    """Read the rational parameters ``p`` and ``q`` of ``p * a + q * b``.
+
+    Returns ``ok: True`` with ``p``, ``q`` (rendered rationals), ``rule``
+    (``affine(p, q)``) and ``says`` when two demonstrations with
+    non-proportional input pairs fix one exact rational pair; every other
+    demonstration must then agree with that pair.  No demonstration or a bad
+    line is a ``data`` refusal; an inconsistent system, or one where ``p`` and
+    ``q`` are not unique (one demonstration, or proportional input pairs), is
+    a ``law`` refusal.
+    """
+    if not demonstrations:
+        return {**_refusal("data", "refused: no demonstration is given, so "
+                           "no affine rule can be read", "no demonstration"),
+                "p": "", "q": ""}
+    parsed: List[Tuple[Fraction, Fraction, Fraction]] = []
+    for line in demonstrations:
+        got = parse_demonstration(line)
+        if got is None:
+            return {**_refusal("data", f"refused: the demonstration "
+                               f"{line!r} is not two rationals and a worked "
+                               "rational answer", line),
+                    "p": "", "q": ""}
+        parsed.append(got)
+    status, pair = _affine_status(parsed)
+    if status == "unique" and pair is not None:
+        p, q = pair
+        name = _affine_name(p, q)
+        says = _affine_says(p, q)
+        return {"ok": True, "answer": "", "value": "", "rule": name,
+                "says": says, "tied": [name], "precondition": "",
+                "witness": "", "ask_for": {}, "p": render(p),
+                "q": render(q),
+                "text": f"the affine rule is {name}: {says}"}
+    if status == "underdetermined":
+        return {**_refusal("law", "refused: the demonstrations do not "
+                           f"determine a unique affine rule {AFFINE_FAMILY}: "
+                           "p and q have more than one solution, so none is "
+                           "named", ", ".join(demonstrations)),
+                "p": "", "q": ""}
+    return {**_refusal("law", f"refused: no affine rule {AFFINE_FAMILY} "
+                       "fits every demonstration",
+                       ", ".join(demonstrations)),
+            "p": "", "q": ""}
+
+
 def fits(name: str, demonstrations: Sequence[Tuple[Fraction, Fraction, Fraction]]) -> bool:
     """Whether one operation reproduces every worked answer exactly."""
     for a, b, answer in demonstrations:
@@ -517,14 +692,19 @@ def _conflicts(lines: Sequence[str],
 
 
 def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
-    """Read the unique declared operation that fits every demonstration.
+    """Read the unique declared rule that fits every demonstration.
 
-    Returns ``ok: True`` with the rule name and its words, or a refusal naming
-    the precondition that failed: ``data`` for no demonstration or a value that
-    is not a rational, ``law`` when no operation fits (naming a single
+    A single declared operation is tried first, then the 64 compound rules,
+    then the rational-parameter affine family ``p * a + q * b`` (named
+    ``affine(p, q)``, with ``p`` and ``q`` in the result).  Returns ``ok:
+    True`` with the rule name and its words, or a refusal naming the
+    precondition that failed: ``data`` for no demonstration or a value that is
+    not a rational, ``law`` when no declared rule fits (naming a single
     conflicting demonstration in ``outlier`` when removing it leaves a unique
-    rule, and listing ``outlier_candidates`` when several removals could), and
-    ``ambiguity`` when more than one fits (with every tied rule named).
+    rule, and listing ``outlier_candidates`` when several removals could; an
+    affine system left undetermined by proportional inputs is a ``law``
+    refusal and says so), and ``ambiguity`` when more than one fits (with
+    every tied rule named).
     """
     if not demonstrations:
         return _refusal("data", "refused: no demonstration is given, so no "
@@ -541,9 +721,23 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
     if not tied:
         tied = [name for name in COMPOUND_NAMES if fits(name, parsed)]
     if not tied:
+        affine_state, affine_pair = _affine_status(parsed)
+        if affine_state == "unique" and affine_pair is not None:
+            p, q = affine_pair
+            name = _affine_name(p, q)
+            says = _affine_says(p, q)
+            return {"ok": True, "answer": "", "value": "", "rule": name,
+                    "says": says, "tied": [name], "precondition": "",
+                    "witness": "", "ask_for": {}, "p": render(p),
+                    "q": render(q),
+                    "text": f"the rule is {name}: {says}"}
+    if not tied:
         conflicts = _conflicts(demonstrations, parsed)
         text = ("refused: no declared operation fits every demonstration, "
                 "so no rule is read")
+        if affine_state == "underdetermined":
+            text += (f"; an affine rule {AFFINE_FAMILY} is not determined "
+                     "uniquely by these demonstrations, so none is named")
         if len(conflicts) == 1:
             one = conflicts[0]
             text += (f"; removing the demonstration "
@@ -589,9 +783,9 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
                 "tied": tied, "ask_for": probe, **tree_fields}
     name = tied[0]
     return {"ok": True, "answer": "", "value": "", "rule": name,
-            "says": _SAYS[name], "tied": [name], "precondition": "",
+            "says": _says_of(name), "tied": [name], "precondition": "",
             "witness": "", "ask_for": {},
-            "text": f"the rule is {name}: {_SAYS[name]}"}
+            "text": f"the rule is {name}: {_says_of(name)}"}
 
 
 def _is_hole(text: str) -> bool:
@@ -661,7 +855,7 @@ def _fill_pending(name: str, pending: Sequence[_Pending]
                     f"the missing worked answer {line!r}, so no answer is "
                     "defined", line, name)
             rendered = render(value)
-            described_line = _DESCRIBED[name].format(a=render(a), b=render(b))
+            described_line = _described_of(name, render(a), render(b))
             filled.append({"demonstration": line,
                            "line": f"{render(a)}, {render(b)} -> {rendered}",
                            "described": described_line, "answer": rendered,
@@ -683,8 +877,8 @@ def _fill_pending(name: str, pending: Sequence[_Pending]
             second = b if b is not None else solved
             missing = "a" if a is None else "b"
             rendered_answer = render(target)
-            described_line = _DESCRIBED[name].format(a=render(first),
-                                                     b=render(second))
+            described_line = _described_of(name, render(first),
+                                           render(second))
             filled.append({"demonstration": line,
                            "line": f"{render(first)}, {render(second)} -> "
                                    f"{rendered_answer}",
@@ -713,8 +907,7 @@ def _other_fits(name: str, first: Fraction, second: Fraction,
         value = apply_rule(other, first, second)
         if value is None or value != target:
             continue
-        described = _DESCRIBED[other].format(a=render(first),
-                                            b=render(second))
+        described = _described_of(other, render(first), render(second))
         found.append({"rule": other, "says": says,
                       "relation": f"{described} = {render(value)}"})
     return found
@@ -781,7 +974,7 @@ def _checked(name: str, line: str
             f"proposed answer {line!r}, so no answer is defined", line, name)
     rendered = render(got)
     stated = render(target)
-    described = _DESCRIBED[name].format(a=render(first), b=render(second))
+    described = _described_of(name, render(first), render(second))
     holds = got == target
     others = [] if holds else _other_fits(name, first, second, target)
     separating = [] if holds else _separating(name, others)
@@ -892,6 +1085,8 @@ def work_out(demonstrations: Sequence[str],
                                  f"{_filled_extra(filled)}")}
         return read
     name = str(read["rule"])
+    affine_p = str(read.get("p", ""))
+    affine_q = str(read.get("q", ""))
     filled, refusal = _fill_pending(name, pending)
     if refusal is not None:
         return refusal
@@ -935,7 +1130,8 @@ def work_out(demonstrations: Sequence[str],
             words = (f"under {name}, {held} of {len(checks)} proposed answers "
                      f"hold: " + "; ".join(details))
             return {"ok": True, "answer": "", "value": "", "rule": name,
-                    "says": _SAYS[name], "tied": [name], "precondition": "",
+                    "says": _says_of(name), "p": affine_p, "q": affine_q,
+                    "tied": [name], "precondition": "",
                     "witness": "", "ask_for": {}, "described": "",
                     "relation": "", "holds": held == len(checks),
                     "stated": "", "checks": checks, "checked": len(checks),
@@ -962,12 +1158,13 @@ def work_out(demonstrations: Sequence[str],
             second_value = second if second is not None else solved
             missing = "a" if first is None else "b"
             label = "first" if missing == "a" else "second"
-            described = _DESCRIBED[name].format(a=render(first_value),
-                                                b=render(second_value))
+            described = _described_of(name, render(first_value),
+                                      render(second_value))
             relation = f"{described} = {render(target)}"
             rendered = render(solved)
             return {"ok": True, "answer": rendered, "value": rendered,
-                    "rule": name, "says": _SAYS[name], "tied": [name],
+                    "rule": name, "says": _says_of(name), "p": affine_p,
+                    "q": affine_q, "tied": [name],
                     "precondition": "", "witness": "", "ask_for": {},
                     "described": described, "missing": missing,
                     "relation": relation, "filled": filled,
@@ -996,7 +1193,8 @@ def work_out(demonstrations: Sequence[str],
                      f"{stated} does not hold; the rule gives {rendered}; "
                      f"{_other_phrase(others)}{sep_phrase}")
         return {"ok": True, "answer": rendered, "value": rendered,
-                "rule": name, "says": _SAYS[name], "tied": [name],
+                "rule": name, "says": _says_of(name), "p": affine_p,
+                "q": affine_q, "tied": [name],
                 "precondition": "", "witness": "", "ask_for": {},
                 "described": described, "relation": relation,
                 "holds": holds, "stated": stated, "filled": filled,
@@ -1013,9 +1211,10 @@ def work_out(demonstrations: Sequence[str],
                         "zero on the new input, so no answer is defined",
                         new_input, name)
     rendered = render(got)
-    described = _DESCRIBED[name].format(a=render(a), b=render(b))
+    described = _described_of(name, render(a), render(b))
     return {"ok": True, "answer": rendered, "value": rendered, "rule": name,
-            "says": _SAYS[name], "tied": [name], "precondition": "",
+            "says": _says_of(name), "p": affine_p, "q": affine_q,
+            "tied": [name], "precondition": "",
             "witness": "", "ask_for": {}, "described": described,
             "filled": filled, "text": f"{described} = {rendered}{extra}"}
 

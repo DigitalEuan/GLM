@@ -4,6 +4,15 @@ Created 30 December 2026 (Phase 513: reading one exact binary rule from
 several worked demonstrations, applying it to a new pair, and refusing when
 no rule or more than one rule fits).
 
+*Last altered 30 December 2026 (Phase 532): the rational-parameter affine rule
+family `p * a + q * b` (`fit_affine`, rule name `affine(p, q)`) is tested:
+two demonstrations with non-proportional inputs fix exact rational `p` and `q`,
+a single operation or compound still takes priority, an affine rule is
+applied, described, checked, solved for either operand and separated, and an
+inconsistent or underdetermined affine system stays a `law` refusal; `tool
+rule demos` reads, solves, checks and refuses an affine rule and reports `p`
+and `q`.*
+
 *Last altered 30 December 2026 (Phase 517): `tool rule demos` and its five
 English phrase openings are tested in `TestToolSurface`.*
 
@@ -285,10 +294,11 @@ class TestHelpers:
         assert [n for n, _s, _t in rid.OPERATIONS] == [
             "add", "subtract", "reverse subtract", "multiply", "divide",
             "reverse divide", "average", "harmonic mean"]
-        assert rid.__all__ == ["OPERATIONS", "COMPOUNDS",
-                               "parse_demonstration", "parse_inputs", "fits",
-                               "apply_rule", "solve_for", "check_answer",
-                               "induce_rule", "work_out", "ask_until_unique",
+        assert rid.__all__ == ["OPERATIONS", "COMPOUNDS", "AFFINE_FAMILY",
+                               "fit_affine", "parse_demonstration",
+                               "parse_inputs", "fits", "apply_rule",
+                               "solve_for", "check_answer", "induce_rule",
+                               "work_out", "ask_until_unique",
                                "decision_tree"]
 
 
@@ -425,7 +435,7 @@ class TestConflictDiagnosis:
         assert "so none is named" in got["text"]
 
     def test_no_candidate_is_named_when_no_removal_leaves_a_unique_rule(self):
-        for demos in (["1, 1 -> 100"], ["2, 3 -> 100", "4, 5 -> 200"]):
+        for demos in (["1, 1 -> 100"], ["2, 3 -> 100", "4, 6 -> 200"]):
             got = rid.induce_rule(demos)
             assert not got["ok"] and got["precondition"] == "law"
             assert got["outlier"] == {}
@@ -1348,6 +1358,159 @@ class TestCompoundRules:
         assert [item["rule"] for item in false["other_rules"]] == ["add"]
 
 
+class TestAffineFamily:
+    def test_affine_family_is_declared_and_read_from_two_demonstrations(self):
+        assert rid.AFFINE_FAMILY == "p * a + q * b"
+        got = rid.work_out(["2, 3 -> 7", "4, 5 -> 13"], "6, 7")
+        assert got["ok"] and got["rule"] == "affine(2, 1)"
+        assert got["says"] == "2 * a + 1 * b"
+        assert got["p"] == "2" and got["q"] == "1"
+        assert got["answer"] == "19" and got["value"] == "19"
+        assert got["described"] == "2 * 6 + 1 * 7"
+        assert got["text"] == "2 * 6 + 1 * 7 = 19"
+        fit = rid.fit_affine(["2, 3 -> 7", "4, 5 -> 13"])
+        assert fit["ok"] and fit["p"] == "2" and fit["q"] == "1"
+        assert fit["rule"] == "affine(2, 1)"
+        assert fit["says"] == "2 * a + 1 * b"
+        assert fit["text"] == ("the affine rule is affine(2, 1): "
+                               "2 * a + 1 * b")
+
+    def test_affine_with_a_negative_and_a_rational_parameter(self):
+        negative = rid.work_out(["2, 3 -> 3", "4, 5 -> 7"], "5, 2")
+        assert negative["ok"] and negative["rule"] == "affine(3, -1)"
+        assert negative["says"] == "3 * a - 1 * b"
+        assert negative["answer"] == "13"
+        assert negative["described"] == "3 * 5 - 1 * 2"
+        rational = rid.work_out(["6, 3 -> 4", "4, 6 -> 4"], "2, 6")
+        assert rational["ok"] and rational["rule"] == "affine(1/2, 1/3)"
+        assert rational["says"] == "1/2 * a + 1/3 * b"
+        assert rational["answer"] == "3"
+        assert rational["described"] == "1/2 * 2 + 1/3 * 6"
+
+    def test_affine_rule_solves_both_operands(self):
+        demos = ["2, 3 -> 7", "4, 5 -> 13"]
+        first = rid.work_out(demos, "?, 5 -> 17")
+        assert first["ok"] and first["missing"] == "a"
+        assert first["answer"] == "6"
+        assert first["relation"] == "2 * 6 + 1 * 5 = 17"
+        second = rid.work_out(demos, "2, ? -> 17")
+        assert second["ok"] and second["missing"] == "b"
+        assert second["answer"] == "13"
+        assert second["relation"] == "2 * 2 + 1 * 13 = 17"
+        assert rid.solve_for("affine(2, 1)", None, Fraction(5),
+                             Fraction(17)) == Fraction(6)
+        assert rid.solve_for("affine(2, 1)", Fraction(2), None,
+                             Fraction(17)) == Fraction(13)
+
+    def test_affine_rule_fills_a_missing_answer_and_a_missing_input(self):
+        filled = rid.work_out(
+            ["2, 3 -> 7", "4, 5 -> 13", "6, 7 -> ?"], "1, 2")
+        assert filled["ok"] and filled["rule"] == "affine(2, 1)"
+        assert filled["filled"] == [{
+            "demonstration": "6, 7 -> ?",
+            "line": "6, 7 -> 19",
+            "described": "2 * 6 + 1 * 7",
+            "answer": "19",
+            "rule": "affine(2, 1)"}]
+        input_filled = rid.work_out(
+            ["2, 3 -> 7", "4, 5 -> 13", "?, 5 -> 17"], "1, 2")
+        assert input_filled["ok"] and input_filled["rule"] == "affine(2, 1)"
+        assert input_filled["filled"] == [{
+            "demonstration": "?, 5 -> 17",
+            "line": "6, 5 -> 17",
+            "described": "2 * 6 + 1 * 5",
+            "answer": "17",
+            "rule": "affine(2, 1)",
+            "missing": "a",
+            "solved": "6"}]
+
+    def test_affine_rule_checks_answers_and_names_another_operation(self):
+        demos = ["2, 3 -> 7", "4, 5 -> 13"]
+        held = rid.work_out(demos, "6, 7 -> 19")
+        assert held["ok"] and held["holds"] is True
+        assert held["stated"] == "19" and held["answer"] == "19"
+        assert held["relation"] == "2 * 6 + 1 * 7 = 19"
+        assert rid.check_answer(demos, "6, 7 -> 19")["holds"] is True
+        parsed = [rid.parse_demonstration(line) for line in demos]
+        assert rid.fits("affine(2, 1)", parsed)
+        assert not rid.fits("affine(1, 1)", parsed)
+        false = rid.work_out(demos, "6, 7 -> 13")
+        assert false["ok"] and false["holds"] is False
+        assert false["answer"] == "19" and false["stated"] == "13"
+        assert false["other_rules"] == [
+            {"rule": "add", "says": "a + b", "relation": "6 + 7 = 13"}]
+        assert false["separating"] == [
+            {"rule": "add", "input": "1, 1",
+             "answers": {"affine(2, 1)": "3", "add": "2"}}]
+        assert "separate affine(2, 1) from add" in false["text"]
+
+    def test_a_single_operation_or_compound_takes_priority_over_affine(self):
+        single = rid.work_out(["2, 3 -> 5", "4, 6 -> 10"], "3, 5")
+        assert single["ok"] and single["rule"] == "add"
+        compound = rid.work_out(["2, 3 -> 4", "4, 5 -> 8"], "6, 7")
+        assert compound["ok"]
+        assert compound["rule"] == "multiply then harmonic mean"
+
+    def test_affine_rule_needs_two_non_proportional_demonstrations(self):
+        law = rid.work_out(["2, 3 -> 20", "4, 6 -> 40"], "1, 2")
+        assert not law["ok"] and law["precondition"] == "law"
+        assert "not determined uniquely" in law["text"]
+        assert "p * a + q * b" in law["text"]
+        one = rid.induce_rule(["1, 1 -> 100"])
+        assert not one["ok"] and one["precondition"] == "law"
+        assert "not determined uniquely" in one["text"]
+        zero = rid.work_out(["0, 0 -> 1"], "1, 2")
+        assert not zero["ok"] and zero["precondition"] == "law"
+
+    def test_no_affine_rule_fits_an_inconsistent_system(self):
+        got = rid.fit_affine(["2, 3 -> 7", "4, 6 -> 15"])
+        assert not got["ok"] and got["precondition"] == "law"
+        assert "no affine rule p * a + q * b fits" in got["text"]
+        assert got["p"] == "" and got["q"] == ""
+        three = rid.fit_affine(["2, 3 -> 7", "4, 5 -> 13", "6, 7 -> 100"])
+        assert not three["ok"] and three["precondition"] == "law"
+
+    def test_fit_affine_refuses_empty_and_bad_demonstrations(self):
+        empty = rid.fit_affine([])
+        assert not empty["ok"] and empty["precondition"] == "data"
+        assert "no demonstration" in empty["text"]
+        bad = rid.fit_affine(["2, hole -> 7"])
+        assert not bad["ok"] and bad["precondition"] == "data"
+        assert bad["p"] == "" and bad["q"] == ""
+
+    def test_affine_zero_parameter_and_refused_solve(self):
+        only_b = rid.work_out(["2, 3 -> 6", "4, 5 -> 10"], "2, 7")
+        assert only_b["ok"] and only_b["rule"] == "affine(0, 2)"
+        assert only_b["says"] == "0 * a + 2 * b"
+        assert only_b["answer"] == "14"
+        assert rid.solve_for("affine(0, 2)", Fraction(2), None,
+                             Fraction(14)) == Fraction(7)
+        assert rid.solve_for("affine(0, 2)", None, Fraction(7),
+                             Fraction(14)) is None
+        refused = rid.work_out(["2, 3 -> 6", "4, 5 -> 10"], "?, 7 -> 14")
+        assert not refused["ok"] and refused["precondition"] == "data"
+        assert refused["rule"] == "affine(0, 2)"
+        assert "no unique rational operand" in refused["text"]
+        only_a = rid.work_out(["3, 2 -> 6", "5, 4 -> 10"], "7, 1")
+        assert only_a["ok"] and only_a["rule"] == "affine(2, 0)"
+        assert only_a["answer"] == "14"
+        assert rid.solve_for("affine(2, 0)", Fraction(7), None,
+                             Fraction(14)) is None
+        refused_b = rid.work_out(["3, 2 -> 6", "5, 4 -> 10"],
+                                 "7, ? -> 14")
+        assert not refused_b["ok"] and refused_b["precondition"] == "data"
+        assert "no unique rational operand" in refused_b["text"]
+
+    def test_affine_rule_is_already_unique_for_the_ask_loop(self):
+        def oracle(_probe):
+            raise AssertionError("oracle must not be called")
+
+        got = rid.ask_until_unique(["2, 3 -> 7", "4, 5 -> 13"], "6, 7",
+                                   oracle)
+        assert got["ok"] and got["rule"] == "affine(2, 1)"
+        assert got["rounds"] == 0 and got["stopped"] == "unique"
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -1840,3 +2003,50 @@ class TestToolSurface:
         assert result.figures["separating"] == [
             "add: 1, 2 (multiply then add gives 4, add gives 3)"]
         assert "add gives 6 + 7 = 13" in result.text
+
+    def test_the_tool_reads_an_affine_rule(self):
+        from glm_universal.runtime import toolbox as tb
+        usage = tb.run_tool("tool rule demos")
+        assert usage.ok and "p * a + q * b" in usage.text
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 7 ; 4, 5 -> 13 ? 6, 7")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "affine(2, 1)"
+        assert result.figures["says"] == "2 * a + 1 * b"
+        assert result.figures["p"] == "2" and result.figures["q"] == "1"
+        assert result.figures["answer"] == "19"
+        assert "2 * 6 + 1 * 7 = 19" in result.text
+
+    def test_the_tool_solves_and_checks_an_affine_rule(self):
+        from glm_universal.runtime import toolbox as tb
+        checked = tb.run_tool(
+            "tool rule demos 2, 3 -> 7 ; 4, 5 -> 13 ? 6, 7 -> 19")
+        assert checked.ok, checked.text
+        assert checked.figures["rule"] == "affine(2, 1)"
+        assert checked.figures["holds"] is True
+        solved = tb.run_tool(
+            "tool rule demos 2, 3 -> 7 ; 4, 5 -> 13 ? ?, 5 -> 17")
+        assert solved.ok, solved.text
+        assert solved.figures["missing"] == "a"
+        assert solved.figures["answer"] == "6"
+        assert solved.figures["relation"] == "2 * 6 + 1 * 5 = 17"
+
+    def test_the_tool_names_add_for_a_false_affine_answer(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 7 ; 4, 5 -> 13 ? 6, 7 -> 13")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "affine(2, 1)"
+        assert result.figures["holds"] is False
+        assert result.figures["other_rules"] == ["add"]
+        assert result.figures["separating"] == [
+            "add: 1, 1 (affine(2, 1) gives 3, add gives 2)"]
+
+    def test_the_tool_refuses_an_undetermined_affine_rule(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 20 ; 4, 6 -> 40 ? 1, 2")
+        assert not result.ok
+        assert result.figures["precondition"] == "law"
+        assert result.figures["p"] == "" and result.figures["q"] == ""
+        assert "not determined uniquely" in result.text

@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 532: `rule_induction_demos.py` gains the
+rational-parameter affine rule family `p * a + q * b`, tried when neither a
+single operation nor a compound fits every demonstration; two demonstrations
+with non-proportional inputs fix exact rational `p` and `q`, the rule is named
+`affine(p, q)`, and `tool rule demos` reports `p`, `q`, applies, solves and
+checks it like a single operation).
+
 Last altered 30 December 2026 (Phase 531: `rule_induction_demos.py` gains 64
 compound rules of two declared operations (for example `multiply then add`,
 `a * b + b`), tried when no single operation fits every demonstration; `tool
@@ -6899,7 +6906,13 @@ def _rule_demos(arg: str) -> ToolResult:
     float.  When no single operation fits every demonstration, the 64 compound
     rules of two declared operations are tried (for example `multiply then
     add`: `(a * b) + b`); a compound is applied, described, checked and solved
-    for its first operand like a single operation.  A refusal
+    for its first operand like a single operation.  When neither fits, the
+    rational-parameter affine family `p * a + q * b` is tried: two
+    demonstrations with non-proportional inputs fix exact rational `p` and
+    `q`, the rule is named `affine(p, q)` and reported with `p` and `q`, and
+    is applied, solved for either operand and checked like a declared
+    operation; an inconsistent or undetermined affine system stays a `law`
+    refusal.  A refusal
     names its precondition (``data``, ``law`` or ``ambiguity``) and, for
     ambiguity, every tied rule and the separating demonstration input it asks
     for (what each tied rule would give on it).  A worked answer given as a hole
@@ -6947,7 +6960,9 @@ def _rule_demos(arg: str) -> ToolResult:
             f"or solve a missing input operand with `{solve_usage}`, e.g. "
             f"`tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? ?, 5 -> 15`; "
             f"closure of the ask loop with supplied answers, e.g. "
-            f"`{ask_usage}`",
+            f"`{ask_usage}`; or read an affine rule p * a + q * b from two "
+            f"demonstrations with non-proportional inputs, e.g. "
+            f"`tool rule demos 2, 3 -> 7 ; 4, 5 -> 13 ? 6, 7`",
             # figures below keep the declared operation count and names
             {"operations": len(rid.OPERATIONS),
              "operation_names": [name for name, _s, _d in rid.OPERATIONS],
@@ -6985,6 +7000,8 @@ def _rule_demos(arg: str) -> ToolResult:
         "ok": bool(got["ok"]),
         "rule": str(got["rule"]),
         "says": str(got["says"]),
+        "p": str(got.get("p", "")),
+        "q": str(got.get("q", "")),
         "answer": str(got["answer"]),
         "value": str(got["value"]),
         "tied": [str(name) for name in got["tied"]],
