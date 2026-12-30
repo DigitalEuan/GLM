@@ -7,7 +7,7 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.**<!--figure:reasoning-modules-->397<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->398<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
@@ -20,6 +20,8 @@
 *Last altered 24 December 2026 (Phase 505, `COLOUR_INDUCTION_STUDY.md` §28): both measured candidates ship. `colour_induction.py` exports `FITTED_LEGACY` (9 families), grows `FITTED` to 10 by `CANDIDATE_HALF` (`half_logic_zero`), and makes the §27 readable fitted probe the `untested` path of `ask_choice`, `ask_text` and `ask_loop` (`governed_probes=True` default, `fitted=None`; `governed_probes=False` with `FITTED_LEGACY` keeps Phase 503); `induce_colour_text` adds the ask sentence and `fig["ask"]` with `ask_separates` false on `untested`; `colour_induction_study.py` exports `governed_shipping()` and stores the `governed_shipping` block (`shipped`: `half_logic_zero` and `readable_fitted_probe`, `not_shipped`: `[]`), while the §18–§27 blocks keep legacy controls (`FITTED_LEGACY`, `governed_probes=False`, `count_probes=False`) and stay unchanged; shipped solver 1,188 right, 0 wrong, 162 refused of 1,350 in vocabulary, outside 0/0/450, ARC 10/0/40 seen; full shipped ask 1,350 right, 0 wrong, 0 refused in 164 asks, outside 0/0/450 in 91 asks; report fresh at digest 6725041b…e4b8, 11 of 12 marks with only L missed; `operators()` 35 and `chain_steps()` 11 unchanged; no module is added and the module count stays 385).*
 
 *Last altered 30 December 2026 (T24, lorentzian-rest closed): the eight cold Lorentzian follow-up modules are recorded here with their table rows — `lorentzian_plurality.py`, `source_standing.py`, `lorentzian_holes.py`, `lorentzian_standing_measure.py`, `lorentzian_hole_geometry.py`, `lorentzian_query.py`, `lorentzian_address_census.py` and `lorentzian_tie_hints.py` — and the module count is leveled to the tree's 395.*
+
+*Last altered 30 December 2026 (Phase 513, rule-induction reusable mechanism): new cold `rule_induction_demos.py` reads one exact binary rule from several worked demonstrations, applies it to a new pair, and refuses when no rule fits (law), more than one rule fits (ambiguity, every tied rule named) or the data is bad; tests in `test_rule_induction_demos.py`; T8 is parked on the owner's instruction (D-026); the module count is leveled to the tree's 398.*
 
 *Last altered 30 December 2026 (Phase 512, T8 batch 48): the potential energy law `potential energy = mass x gravity x height` and the elastic energy law `elastic energy = 1/2 spring constant x extension^2` are added to the cold `derivation_planner.py` with `TestThePotentialEnergyLaw` and `TestTheElasticEnergyLaw` in `test_derivation_planner.py`; the module count stays 397.*
 
@@ -157,7 +159,7 @@ with `yaml_tag_tasks` `YAML_MINIMUM` 535 and `STUDY_MINIMUM` 356 and
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **397 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **398 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party
@@ -323,6 +325,7 @@ Sections 1–4 below describe these in detail.
 | `lorentzian_address_census.py` | a read-only census of the address tie certificates over the whole address book: tie-size histogram, unique and tied declarations, largest class, worst squared distance and the equal-score check on every distinct feature vector | (library) |
 | `compute_thermo.py` | exact cost and temperature-change model of computing operations: Read, Write, Erase, XOR and Refuse each have a positive switching cost, Write and Erase also pay the Landauer floor at the current temperature, the hardware's switch energy rises linearly with temperature and each operation raises the temperature by heat / heat capacity, the hardware can hold one base switch energy per operation (`operation_switch_energies`, `switch_energy_for`), calibration solves for a shared base switch energy or one base switch energy per operation from measured heats while refusing a measurement below the Landauer floor, and all values are exact `Fraction`, no float | `python3 -m pytest src/glm_universal/tests/test_compute_thermo.py`; cold module |
 | `compute_thermo_report.py` | a read-only report using `compute_thermo.py` on one existing PCGS example, NTT(17,4) forward: exact baseline, calibrated and operation-calibrated operation cost tables for Read, Write, Erase, XOR and Refuse, a declared operation-specific calibration block (`operation_calibration`: factors Read 1, Write 2, Erase 3, XOR 1 and Refuse 1/2, all stated model inputs), the 17-step temperature trajectory with exact heat and temperature rise at each step, and a ranking check of four PCGS costed examples that separates three effects: model mapping (`model_mapping_changes_pcgs_ranking`: PCGS physical ranking against thermo baseline ranking, true because the thermo schedule charges one switching unit per erased bit and swaps RM(1,4) encode and NTT(17,4) forward), single-factor calibration (`calibration_changes_thermo_ranking`: thermo baseline against thermo calibrated ranking, false because one measurement rescales switch costs but leaves the thermo ranking unchanged), and operation calibration (`operation_calibration_changes_thermo_ranking`: thermo calibrated against thermo operation-calibrated ranking, true because RM(1,4) encode moves behind NTT(17,4) inverse); all values exact `Fraction` strings, no float, no writes | `python3 -m pytest src/glm_universal/tests/test_compute_thermo_report.py`; `PYTHONPATH=src python3 -m glm_universal.reasoning.compute_thermo_report`; cold module |
+| `rule_induction_demos.py` | read one exact binary rule from several worked demonstrations (`a, b -> answer`): tries seven declared operations (add, subtract, reverse subtract, multiply, divide, reverse divide, average), keeps the ones that fit every demonstration, applies the unique fit to a new pair, and refuses `data` (no demonstration or bad value), `law` (no operation fits) or `ambiguity` (more than one fits, every tied rule named); all values exact `Fraction`, no float | `python3 -m pytest src/glm_universal/tests/test_rule_induction_demos.py`; cold module |
 | `lorentzian_tie_hints.py` | settling a Leech-level address tie with several address hints: summed Lorentzian scores over the hints return `settled`, `tied`, `conflicting` above a dispersion budget, `unique` or `uncut`, and refuse without picking a candidate | (library) |
 
 ---
