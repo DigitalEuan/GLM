@@ -10,6 +10,11 @@ on 9 December and is not touched here.
 preconditions, a changed mass or specific latent heat moving the answer, and
 the named law read).*
 
+*Last altered 30 December 2026 (T8, Stage 1 batch 42: the temperature change
+law ``temperature change = heat / (mass x specific heat)`` is tested under the
+same four preconditions, a zero heat capacity refused, a changed heat, mass or
+specific heat moving the answer, and the named law read).*
+
 *Last altered 30 December 2026 (T8, Stage 1 batch 40: the heat law
 ``heat = mass x specific heat x temperature change`` is tested under the same
 four preconditions, a changed temperature moving the answer, and the named
@@ -3314,6 +3319,89 @@ class TestTheLatentHeatLaw:
             "latent heat using the law latent heat = mass x specific "
             "latent heat")
         assert got["ok"] and got["law"] == "latent heat"
+
+
+class TestTheTemperatureChangeLaw:
+    def test_a_declared_temperature_change_answers_exactly(self):
+        got = dp.plan_declared(
+            "heat=300 J; mass=2 kg; specific heat=10 J/kg/K at what is its "
+            "temperature change")
+        assert got["ok"]
+        assert got["answer"] == "15 K"
+        assert got["value"] == "15"
+        assert got["law"] == "temperature change"
+
+    def test_a_fraction_value_is_kept_exact(self):
+        got = dp.plan_declared(
+            "heat=1 J; mass=2 kg; specific heat=3 J/kg/K at what is its "
+            "temperature change")
+        assert got["ok"]
+        assert got["answer"] == "1/6 K"
+        assert got["value"] == "1/6"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        law = dp.plan_declared("heat=300 J at what is its temperature change")
+        assert not law["ok"] and law["precondition"] == "law"
+        data = dp.plan_declared(
+            "heat=hole J; mass=2 kg; specific heat=10 J/kg/K at what is its "
+            "temperature change")
+        assert not data["ok"] and data["precondition"] == "data"
+        unit_heat = dp.plan_declared(
+            "heat=300 kJ; mass=2 kg; specific heat=10 J/kg/K at what is its "
+            "temperature change")
+        assert not unit_heat["ok"]
+        assert unit_heat["precondition"] == "unit"
+        assert unit_heat["witness"] == "kJ"
+        unit_mass = dp.plan_declared(
+            "heat=300 J; mass=2 g; specific heat=10 J/kg/K at what is its "
+            "temperature change")
+        assert not unit_mass["ok"]
+        assert unit_mass["precondition"] == "unit"
+        assert unit_mass["witness"] == "g"
+        unit_specific = dp.plan_declared(
+            "heat=300 J; mass=2 kg; specific heat=10 J/g/K at what is its "
+            "temperature change")
+        assert not unit_specific["ok"]
+        assert unit_specific["precondition"] == "unit"
+        assert unit_specific["witness"] == "J/g/K"
+        unknowns = dp.plan_declared(
+            "heat=? J; mass=2 kg; specific heat=10 J/kg/K at what is its "
+            "temperature change")
+        assert not unknowns["ok"]
+        assert unknowns["precondition"] == "unknowns"
+
+    def test_a_zero_heat_capacity_is_refused_not_divided(self):
+        got = dp.plan_declared(
+            "heat=300 J; mass=0 kg; specific heat=10 J/kg/K at what is its "
+            "temperature change")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert "zero" in got["text"]
+
+    def test_a_changed_heat_mass_or_specific_heat_moves_the_answer(self):
+        first = dp.plan_declared(
+            "heat=300 J; mass=2 kg; specific heat=10 J/kg/K at what is its "
+            "temperature change")
+        more_heat = dp.plan_declared(
+            "heat=600 J; mass=2 kg; specific heat=10 J/kg/K at what is its "
+            "temperature change")
+        more_mass = dp.plan_declared(
+            "heat=300 J; mass=3 kg; specific heat=10 J/kg/K at what is its "
+            "temperature change")
+        more_specific = dp.plan_declared(
+            "heat=300 J; mass=2 kg; specific heat=15 J/kg/K at what is its "
+            "temperature change")
+        assert first["answer"] == "15 K"
+        assert more_heat["answer"] == "30 K"
+        assert more_mass["answer"] == "10 K"
+        assert more_specific["answer"] == "10 K"
+
+    def test_the_named_law_is_read(self):
+        got = dp.plan_declared(
+            "heat=300 J; mass=2 kg; specific heat=10 J/kg/K at what is its "
+            "temperature change using the law temperature change = heat / "
+            "(mass x specific heat)")
+        assert got["ok"] and got["law"] == "temperature change"
 
 
 class TestTheAnalogyPilot:

@@ -27,6 +27,12 @@ the arithmetic is Fraction arithmetic, and the answer is rendered by
 under the same four preconditions, with units kg and J/kg, exact rational
 arithmetic, and no division; its tests are in ``test_derivation_planner.py``).*
 
+*Last altered 30 December 2026 (T8, Stage 1 batch 42: the temperature change
+law -- ``temperature change = heat / (mass x specific heat)`` -- added in this
+cold module under the same four preconditions, with units J, kg and J/kg/K,
+exact rational arithmetic, and a zero heat capacity refused; its tests are in
+``test_derivation_planner.py``).*
+
 *Last altered 30 December 2026 (T8, Stage 1 batch 40: the heat law --
 ``heat = mass x specific heat x temperature change`` -- added in this cold
 module under the same four preconditions, with units kg, J/kg/K and K, exact
@@ -426,6 +432,10 @@ LAWS: Dict[str, Law] = {
     "latent heat": Law("latent heat",
                         "latent heat = mass x specific latent heat",
                         ("a mass", "a specific latent heat")),
+    "temperature change": Law(
+        "temperature change",
+        "temperature change = heat / (mass x specific heat)",
+        ("a heat", "a mass", "a specific heat")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
     "height": Law("height", "height = area / width",
@@ -661,6 +671,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "extension"
     if "flow rate" in text:
         return "flow rate"
+    if "temperature change" in text:
+        return "temperature change"
     if "latent heat" in text:
         return "latent heat"
     if "heat" in text:
@@ -766,6 +778,8 @@ def _named_law(question: str) -> Optional[str]:
         return "flow rate"
     if "latent heat = mass x specific latent heat" in tail:
         return "latent heat"
+    if "temperature change = heat / (mass x specific heat)" in tail:
+        return "temperature change"
     if "heat = mass x specific heat x temperature change" in tail:
         return "heat"
     if "maximum over a column" in tail:
@@ -1261,6 +1275,12 @@ def plan_task(task: Task) -> Dict[str, object]:
         return _refusal("law", f"refused: {law.says} needs a mass and a "
                         "specific latent heat, and one is not declared",
                         law.says, plan)
+    if asked == "temperature change" and ("heat" not in by_name
+                                          or "mass" not in by_name
+                                          or "specific heat" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a heat, a mass and "
+                        "a specific heat, and one is not declared",
+                        law.says, plan)
     if asked == "efficiency" and ("useful energy" not in by_name
                                   or "total energy" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a useful energy "
@@ -1611,6 +1631,19 @@ def _unit_check(asked: str,
                 f"specific latent heat is in "
                 f"{unit_of('specific latent heat')} where J/kg is required, "
                 "and no conversion is licensed")
+    if asked == "temperature change":
+        if unit_of("heat") not in ("J", "?"):
+            return unit_of("heat"), (
+                f"heat is in {unit_of('heat')} where J is required, and no "
+                "conversion is licensed")
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("specific heat") not in ("J/kg/K", "?"):
+            return unit_of("specific heat"), (
+                f"specific heat is in {unit_of('specific heat')} where J/kg/K "
+                "is required, and no conversion is licensed")
     if asked == "efficiency":
         if unit_of("useful energy") not in ("J", "?"):
             return unit_of("useful energy"), (
@@ -3092,6 +3125,18 @@ def _compute(asked: str,
             return None
         latent = mass * specific
         return f"{render(latent)} J", render(latent)
+    if asked == "temperature change":
+        heat = value_of("heat")
+        mass = value_of("mass")
+        specific = value_of("specific heat")
+        if heat is None or mass is None or specific is None:
+            return None
+        capacity = mass * specific
+        if capacity == 0:
+            raise LawRefusal("the heat capacity is zero, so no temperature "
+                             "change is defined")
+        change = heat / capacity
+        return f"{render(change)} K", render(change)
     if asked == "efficiency":
         useful, total = value_of("useful energy"), value_of("total energy")
         if useful is None or total is None:
