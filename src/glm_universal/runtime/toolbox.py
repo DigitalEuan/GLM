@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 522: `tool rule demos` fills a
+demonstration with one missing input operand and a rational worked answer
+(`?, 5 -> 15`) from the unique rule, reports it in `filled` and
+`filled_missing`, and refuses `data` for an unfillable input hole).
+
 Last altered 30 December 2026 (Phase 521: `tool rule demos` reports the one
 conflicting demonstration a `law` refusal names (`outlier` and `outlier_rule`)
 and lists every possible conflict in `outlier_candidates` when more than one
@@ -6795,8 +6800,10 @@ def _rule_demos(arg: str) -> ToolResult:
     names its precondition (``data``, ``law`` or ``ambiguity``) and, for
     ambiguity, every tied rule and the separating demonstration input it asks
     for (what each tied rule would give on it).  A worked answer given as a hole
-    (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule.  A new pair
-    may also state a missing input operand and a worked answer (`?, 5 -> 15` or
+    (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule, and so is a
+    demonstration with one missing input operand (`?, 5 -> 15`); the tool
+    reports `filled_missing` for the filled input operands.  A new pair may
+    also state a missing input operand and a worked answer (`?, 5 -> 15` or
     `3, ? -> 15`); the unique rational operand is solved for, and a pair with no
     unique rational operand is a `data` refusal.  When no declared operation
     fits every demonstration, a single demonstration whose removal leaves a
@@ -6853,6 +6860,9 @@ def _rule_demos(arg: str) -> ToolResult:
         "outlier_candidates": [
             f"{item['demonstration']} ({item['rule']})" for item in outliers],
         "filled": [str(item["line"]) for item in (got.get("filled") or [])],
+        "filled_missing": [
+            f"{item['demonstration']} ({item['missing']} = {item['solved']})"
+            for item in (got.get("filled") or []) if "missing" in item],
         "missing": str(got.get("missing", "")),
         "relation": str(got.get("relation", "")),
         "demonstrations": len(demonstrations),
@@ -7798,7 +7808,8 @@ TOOLS: Tuple[Tool, ...] = (
          "binary rule from several worked demonstrations of an operation on "
          "rational numbers (`a, b -> answer`), apply the unique fitting "
          "operation to a new pair, solve a missing input operand that gives a "
-         "stated answer, name the one conflicting demonstration when a `law` "
+         "stated answer, fill a missing worked answer or input operand in a "
+         "demonstration, name the one conflicting demonstration when a `law` "
          "refusal has a single removal that leaves a unique rule, and refuse "
          "`data`, `law` or `ambiguity` (naming every tied rule) rather than "
          "guess; no float",

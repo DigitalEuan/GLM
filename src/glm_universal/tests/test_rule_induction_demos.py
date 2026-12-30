@@ -27,6 +27,12 @@ every demonstration, a single demonstration whose removal leaves a unique
 rule is named in `outlier` with that rule, while several possible conflicts
 are listed in `outlier_candidates` and none is named; `tool rule demos`
 reports `outlier`, `outlier_rule` and `outlier_candidates`.*
+
+*Last altered 30 December 2026 (Phase 522): a demonstration with one missing
+input operand and a rational answer is set aside while the unique rule is read
+from the complete demonstrations, then filled from that rule (`filled`, with
+`missing` and `solved`); an unfillable input hole stays a `data` refusal;
+`tool rule demos` reports the filled input operand in `filled_missing`.*
 """
 
 from fractions import Fraction
@@ -334,6 +340,107 @@ class TestConflictDiagnosis:
         assert "filled" not in got
 
 
+class TestMissingInputDemonstration:
+    def test_a_missing_input_operand_in_a_demonstration_is_filled(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20", "?, 5 -> 15"], "3, 5")
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["answer"] == "15"
+        assert got["filled"] == [{
+            "demonstration": "?, 5 -> 15",
+            "line": "3, 5 -> 15",
+            "described": "3 * 5",
+            "answer": "15",
+            "rule": "multiply",
+            "missing": "a",
+            "solved": "3"}]
+        assert "filled ?, 5 -> 15 as 3, 5 -> 15 (3 * 5 = 15)" in got["text"]
+
+    def test_a_missing_second_input_operand_in_a_demonstration_is_filled(self):
+        got = rid.work_out(
+            ["1, 2 -> 3", "5, 4 -> 9", "7, ? -> 15"], "7, 8")
+        assert got["ok"] and got["rule"] == "add" and got["answer"] == "15"
+        assert got["filled"] == [{
+            "demonstration": "7, ? -> 15",
+            "line": "7, 8 -> 15",
+            "described": "7 + 8",
+            "answer": "15",
+            "rule": "add",
+            "missing": "b",
+            "solved": "8"}]
+        assert "filled 7, ? -> 15 as 7, 8 -> 15 (7 + 8 = 15)" in got["text"]
+
+    def test_hole_words_are_accepted_for_a_missing_input_demonstration(self):
+        for marker in ("hole", "x", "?"):
+            first = rid.work_out(
+                [f"{marker}, 5 -> 15", "2, 3 -> 6", "4, 5 -> 20"], "3, 5")
+            assert first["ok"] and first["filled"][0]["missing"] == "a"
+            assert first["filled"][0]["line"] == "3, 5 -> 15"
+            second = rid.work_out(
+                ["1, 2 -> 3", "5, 4 -> 9", f"7, {marker} -> 15"], "7, 8")
+            assert second["ok"] and second["filled"][0]["missing"] == "b"
+            assert second["filled"][0]["line"] == "7, 8 -> 15"
+
+    def test_missing_input_fill_needs_a_unique_rational_operand(self):
+        cases = [
+            (["2, 3 -> 6", "4, 5 -> 20"], "?, 0 -> 5"),
+            (["2, 3 -> 6", "4, 5 -> 20"], "?, 0 -> 0"),
+            (["2, 4 -> 1/2", "6, 12 -> 1/2"], "?, 0 -> 2"),
+            (["2, 4 -> 1/2", "6, 12 -> 1/2"], "7, ? -> 0"),
+        ]
+        for demos, line in cases:
+            got = rid.work_out(demos + [line], "3, 5")
+            assert not got["ok"], line
+            assert got["precondition"] == "data", line
+            assert "no unique rational operand" in got["text"], line
+            assert "missing input" in got["text"], line
+
+    def test_unfillable_holes_in_demonstrations_stay_data_refusals(self):
+        cases = [
+            (["2, 3 -> 6", "?, ? -> 15"], "two missing input operands"),
+            (["2, 3 -> 6", "?, 5 -> ?"],
+             "hole in a worked answer and in an input"),
+            (["?, 5 -> 15"], "no complete demonstration"),
+            (["2, 3 -> 6", "?, three -> 15"], "one rational input"),
+            (["2, 3 -> 6", "?, 5 -> abc"], "one rational input"),
+            (["2, 3 -> 6", "?, 5"],
+             "not two rationals and a worked rational answer"),
+        ]
+        for demos, words in cases:
+            got = rid.work_out(demos, "1, 2")
+            assert not got["ok"], demos
+            assert got["precondition"] == "data", demos
+            assert words in got["text"], (demos, got["text"])
+
+    def test_ambiguity_still_refuses_before_filling_a_missing_input(self):
+        got = rid.work_out(["2, 2 -> 4", "?, 5 -> 15"], "3, 3")
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["ask_for"]["input"] == "1, 1"
+        assert "filled" not in got
+
+    def test_missing_answer_and_missing_input_fill_together_in_order(self):
+        got = rid.work_out(
+            ["2, 3 -> ?", "?, 5 -> 15", "4, 5 -> 20"], "3, 5")
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["answer"] == "15"
+        assert [item["line"] for item in got["filled"]] == [
+            "2, 3 -> 6", "3, 5 -> 15"]
+        assert got["filled"][0]["answer"] == "6"
+        assert got["filled"][1]["missing"] == "a"
+        assert got["filled"][1]["solved"] == "3"
+        assert ("filled 2, 3 -> ? as 2, 3 -> 6 (2 * 3 = 6); "
+                "?, 5 -> 15 as 3, 5 -> 15 (3 * 5 = 15)") in got["text"]
+
+    def test_missing_input_fill_and_missing_operand_solve_work_together(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20", "?, 5 -> 15"], "?, 4 -> 12")
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["answer"] == "3" and got["missing"] == "a"
+        assert got["relation"] == "3 * 4 = 12"
+        assert got["filled"][0]["line"] == "3, 5 -> 15"
+        assert "filled ?, 5 -> 15 as 3, 5 -> 15" in got["text"]
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -450,6 +557,32 @@ class TestToolSurface:
         assert result.figures["outlier_candidates"] == [
             "1, 2 -> 3 (multiply)", "3, 3 -> 9 (add)"]
         assert "more than one demonstration could be the conflict" in result.text
+
+    def test_the_tool_fills_a_missing_input_operand_in_a_demonstration(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ; ?, 5 -> 15 ? 3, 5")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "multiply"
+        assert result.figures["answer"] == "15"
+        assert result.figures["filled"] == ["3, 5 -> 15"]
+        assert result.figures["filled_missing"] == ["?, 5 -> 15 (a = 3)"]
+        assert "filled ?, 5 -> 15 as 3, 5 -> 15 (3 * 5 = 15)" in result.text
+
+    def test_the_tool_refuses_an_unfillable_hole_in_a_demonstration(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; ?, 0 -> 5 ? 3, 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "data"
+        assert result.figures["rule"] == "multiply"
+        assert "no unique rational operand" in result.text
+        assert "missing input" in result.text
+        two = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; ?, ? -> 15 ? 3, 5")
+        assert not two.ok
+        assert two.figures["precondition"] == "data"
+        assert "two missing input operands" in two.text
 
     def test_english_openings_reach_the_tool(self):
         from glm_universal.runtime import toolbox as tb

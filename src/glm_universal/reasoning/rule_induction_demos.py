@@ -2,6 +2,12 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 522): a demonstration with one missing
+input operand and a rational worked answer (`?, 5 -> 15` or `3, ? -> 15`) is
+set aside while the unique rule is read from the complete demonstrations, then
+filled from that rule through `solve_for` and returned in `filled` with
+`missing` and `solved`; an unfillable input hole stays a `data` refusal.*
+
 *Last altered 30 December 2026 (Phase 521): when no declared operation fits every
 demonstration, a single demonstration whose removal leaves a unique declared
 operation is named in `outlier` with that remaining rule; when two or more
@@ -34,7 +40,8 @@ pair of inputs and returns the exact answer.
 
 It refuses rather than guesses:
 
-* no demonstration is given, or a value is a hole or not a rational (data);
+* no demonstration is given, or a value is not a rational or an unfillable
+  hole (data);
 * no declared operation fits every demonstration (law); when removing one
   demonstration leaves a unique declared operation, that demonstration is
   named as the conflict, and when two or more removals could do so, none is
@@ -350,10 +357,12 @@ def work_out(demonstrations: Sequence[str],
              new_input: str) -> Dict[str, object]:
     """Read the rule from the demonstrations and apply it to one new pair.
 
-    A demonstration whose worked answer is a hole (``2, 3 -> ?`` or
-    ``2, 3 -> hole``) is filled from the unique rule that the complete
-    demonstrations determine; the filled lines are returned in ``filled``.  A
-    hole in an input remains a ``data`` refusal.
+    A demonstration with one hole -- a missing worked answer (``2, 3 -> ?``)
+    or one missing input operand with a rational answer (``?, 5 -> 15``) -- is
+    set aside while the unique rule is read from the complete demonstrations,
+    then filled from that rule and returned in ``filled``.  An unfillable hole
+    (two holes, no complete demonstration, or no unique rational operand) is a
+    ``data`` refusal.
 
     The new pair is either two rationals (``3, 5``), which asks for the
     answer, or two slots with exactly one hole and a stated answer
@@ -361,21 +370,50 @@ def work_out(demonstrations: Sequence[str],
     operand; a pair with no unique rational operand is a ``data`` refusal.
     """
     complete: List[str] = []
-    holed: List[Tuple[Fraction, Fraction, str]] = []
+    pending: List[Tuple[str, Optional[Fraction], Optional[Fraction],
+                        Optional[Fraction], str]] = []
     for line in demonstrations:
         parts = line.split("->")
-        if len(parts) == 2 and _is_hole(parts[1]):
+        if len(parts) == 2:
             left = parts[0].split(",")
-            a = _number(left[0]) if len(left) == 2 else None
-            b = _number(left[1]) if len(left) == 2 else None
-            if a is None or b is None:
-                return _refusal("data", f"refused: the demonstration {line!r} "
-                                "is not two rationals and a missing worked "
-                                "answer", line)
-            holed.append((a, b, line))
-        else:
-            complete.append(line)
-    if holed and not complete:
+            if len(left) == 2:
+                a_text, b_text = left
+                answer_text = parts[1]
+                a_hole = _is_hole(a_text)
+                b_hole = _is_hole(b_text)
+                answer_hole = _is_hole(answer_text)
+                if answer_hole and (a_hole or b_hole):
+                    return _refusal("data", f"refused: the demonstration "
+                                    f"{line!r} has a hole in a worked answer "
+                                    "and in an input, so it cannot be filled",
+                                    line)
+                if answer_hole:
+                    a, b = _number(a_text), _number(b_text)
+                    if a is None or b is None:
+                        return _refusal("data", f"refused: the demonstration "
+                                        f"{line!r} is not two rationals and a "
+                                        "missing worked answer", line)
+                    pending.append(("answer", a, b, None, line))
+                    continue
+                if a_hole or b_hole:
+                    if a_hole and b_hole:
+                        return _refusal("data", f"refused: the demonstration "
+                                        f"{line!r} has two missing input "
+                                        "operands, so it cannot be filled", line)
+                    known = _number(b_text) if a_hole else _number(a_text)
+                    answer = _number(answer_text)
+                    if known is None or answer is None:
+                        return _refusal("data", f"refused: the demonstration "
+                                        f"{line!r} is not one rational input, "
+                                        "one missing input and a rational "
+                                        "answer", line)
+                    pending.append(("input",
+                                    None if a_hole else known,
+                                    None if b_hole else known,
+                                    answer, line))
+                    continue
+        complete.append(line)
+    if pending and not complete:
         return _refusal("data", "refused: no complete demonstration is given, "
                         "so no rule can be read", "no complete demonstration")
     read = induce_rule(complete)
@@ -383,18 +421,39 @@ def work_out(demonstrations: Sequence[str],
         return read
     name = str(read["rule"])
     filled: List[Dict[str, str]] = []
-    for a, b, line in holed:
-        value = apply_rule(name, a, b)
-        if value is None:
-            return _refusal("data", "refused: the chosen operation divides by "
-                            f"zero on the missing worked answer {line!r}, so "
-                            "no answer is defined", line, name)
-        rendered = render(value)
-        described_line = _DESCRIBED[name].format(a=render(a), b=render(b))
-        filled.append({"demonstration": line,
-                       "line": f"{render(a)}, {render(b)} -> {rendered}",
-                       "described": described_line, "answer": rendered,
-                       "rule": name})
+    for kind, a, b, target, line in pending:
+        if kind == "answer":
+            assert a is not None and b is not None
+            value = apply_rule(name, a, b)
+            if value is None:
+                return _refusal("data", "refused: the chosen operation divides "
+                                f"by zero on the missing worked answer "
+                                f"{line!r}, so no answer is defined", line, name)
+            rendered = render(value)
+            described_line = _DESCRIBED[name].format(a=render(a), b=render(b))
+            filled.append({"demonstration": line,
+                           "line": f"{render(a)}, {render(b)} -> {rendered}",
+                           "described": described_line, "answer": rendered,
+                           "rule": name})
+        else:
+            assert target is not None
+            solved = solve_for(name, a, b, target)
+            if solved is None:
+                return _refusal("data", "refused: no unique rational operand "
+                                "exists on the missing input of demonstration "
+                                f"{line!r}, so it cannot be filled", line, name)
+            first = a if a is not None else solved
+            second = b if b is not None else solved
+            missing = "a" if a is None else "b"
+            rendered_answer = render(target)
+            described_line = _DESCRIBED[name].format(a=render(first),
+                                                     b=render(second))
+            filled.append({"demonstration": line,
+                           "line": f"{render(first)}, {render(second)} -> "
+                                   f"{rendered_answer}",
+                           "described": described_line,
+                           "answer": rendered_answer, "rule": name,
+                           "missing": missing, "solved": render(solved)})
     extra = ""
     if filled:
         extra = "; filled " + "; ".join(
