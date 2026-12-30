@@ -1,5 +1,5 @@
 controls: []
-deciding_figure: '17 of 17 marks R1-R17 met: 8 declared operations, 131 tests pass in `test_rule_induction_demos.py`,
+deciding_figure: '18 of 18 marks R1-R18 met: 8 declared operations, 144 tests pass in `test_rule_induction_demos.py`,
   3 refusal classes (`data`, `law`, `ambiguity`), 1 separating probe asked on a tie, 1 missing worked
   answer filled from the unique rule, 1 missing input operand solved from a stated answer, 1 missing input
   operand filled in a demonstration, 1 conflict diagnosis (single outlier named; 2 candidates listed and
@@ -14,6 +14,9 @@ deciding_figure: '17 of 17 marks R1-R17 met: 8 declared operations, 131 tests pa
   false `1, 2 -> 3/2` names `average` and asks for input `1, 2`), 1 ask loop closed (`2, 2 -> 4` asks
   for `1, 1`; answer `1` gives `multiply` in one round; `0, 0 -> 0` with answers `1` then `3/2` gives
   `average` in two rounds; budget 1 with answer `1` stops ambiguous and names `multiply` and `average`),
+  1 minimal decision tree of separating demonstrations (for the tie left by `0, 0 -> 0`, depth 1 with
+  root input `1, 2` while the first probe `1, 1` leaves a tie; with operands limited to 1..2 the full
+  eight-rule tie needs depth 2 and 2 questions; every pair of declared operations separates in 1 question),
   0 float sites in the module, 0 old answers moved.'
 directives:
 - D7
@@ -62,6 +65,7 @@ marks:
   - R14
   - R16
   - R17
+  - R18
   met:
   - R1
   - R2
@@ -80,6 +84,7 @@ marks:
   - R14
   - R16
   - R17
+  - R18
   missed: []
 perturbations: []
 phase: 0
@@ -112,7 +117,7 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   (add, subtract, reverse subtract, multiply, divide, reverse divide, average, harmonic mean) that reproduces
   every worked demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity`
   (naming every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a,
-  b>` and through English phrase openings. All seventeen marks hold: R1 the unique fit is read and applied
+  b>` and through English phrase openings. All eighteen marks hold: R1 the unique fit is read and applied
   exactly, R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad
   data is a `data` refusal, R4 all eight declared operations are covered with exact rationals and no float,
   R5 the tool and phrase openings reach the reader with no old answer moved, R6 an ambiguous refusal asks
@@ -151,5 +156,9 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   oracle for its answer, feeds that worked demonstration back in and reads again until the rule is unique,
   the oracle declines, another refusal arises or the budget runs out, recording `asked`, `rounds`, `budget`,
   `stopped`, `budget_exhausted` and `fed`, while an off-list answer stays a `law` refusal; `tool rule
-  demos ... ! answers` closes the loop with the supplied answers as the budget.'
+  demos ... ! answers` closes the loop with the supplied answers as the budget. R18 `decision_tree` builds
+  the minimal decision tree of separating demonstrations for any tie -- shortest worst-case depth, then
+  fewest total questions -- and every ambiguous read carries it in `tree` with `tree_depth` and `tree_questions`;
+  its root is the best first demonstration, for example input `1, 2` for the tie left by `0, 0 -> 0` where
+  the first separating probe `1, 1` would leave a tie.'
 wobble_deps: []

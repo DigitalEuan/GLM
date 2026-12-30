@@ -73,6 +73,12 @@ read, applied, solved for either missing operand, checked, named in
 `other_rules` with its exact relation, and given a separating demonstration
 like the other declared operations; `tool rule demos` lists eight operations.
 
+*Last altered 30 December 2026 (Phase 530): `decision_tree` builds the
+minimal decision tree of separating demonstrations for any tie (shortest
+worst-case depth, then fewest total questions), every ambiguous read carries
+`tree`, `tree_depth` and `tree_questions`, and `tool rule demos` reports the
+tree lines for a tie.
+
 *Last altered 30 December 2026 (Phase 529): `ask_until_unique` closes the ask
 loop -- on an ambiguous read it calls the caller's oracle for the answer on the
 asked separating input, feeds that worked demonstration back in and reads again
@@ -275,7 +281,8 @@ class TestHelpers:
         assert rid.__all__ == ["OPERATIONS", "parse_demonstration",
                                "parse_inputs", "fits", "apply_rule",
                                "solve_for", "check_answer", "induce_rule",
-                               "work_out", "ask_until_unique"]
+                               "work_out", "ask_until_unique",
+                               "decision_tree"]
 
 
 class TestMissingOperand:
@@ -1073,6 +1080,119 @@ class TestAskLoop:
         assert got["fed"] == ["1, 1 -> 1", "1, 2 -> 3/2"]
 
 
+class TestDecisionTree:
+    def test_a_single_tied_rule_needs_no_question(self):
+        got = rid.decision_tree(["add"])
+        assert got["ok"] and got["depth"] == 0 and got["questions"] == 0
+        assert got["leaves"] == 1
+        assert got["tree"] == {"rule": "add", "rules": ["add"]}
+        assert "already unique" in got["text"]
+
+    def test_two_rules_are_separated_by_one_question(self):
+        got = rid.decision_tree(["add", "multiply"])
+        assert got["ok"] and got["depth"] == 1 and got["questions"] == 1
+        assert got["leaves"] == 2
+        tree = got["tree"]
+        assert tree["input"] == "1, 1"
+        assert tree["answers"] == {"add": "2", "multiply": "1"}
+        assert tree["rules"] == ["add", "multiply"]
+        assert tree["branches"] == {"2": {"rule": "add", "rules": ["add"]},
+                                    "1": {"rule": "multiply",
+                                          "rules": ["multiply"]}}
+        assert "settles the tie in at most 1 demonstration (1 in all)" in got["text"]
+
+    def test_the_tree_root_is_optimal_for_the_zero_tie(self):
+        got = rid.decision_tree(["add", "subtract", "reverse subtract",
+                                 "multiply", "average"])
+        assert got["ok"] and got["depth"] == 1 and got["questions"] == 1
+        assert got["leaves"] == 5
+        tree = got["tree"]
+        assert tree["input"] == "1, 2"
+        assert tree["answers"] == {"add": "3", "subtract": "-1",
+                                   "reverse subtract": "1", "multiply": "2",
+                                   "average": "3/2"}
+        assert sorted(tree["branches"]) == ["-1", "1", "2", "3", "3/2"]
+        settled = rid.work_out(["0, 0 -> 0", "1, 2 -> 3/2"], "5, 5")
+        assert settled["ok"] and settled["rule"] == "average"
+
+    def test_harmonic_mean_tie_has_a_one_question_tree(self):
+        got = rid.decision_tree(["average", "harmonic mean"])
+        assert got["ok"] and got["depth"] == 1 and got["questions"] == 1
+        assert got["tree"]["input"] == "1, 2"
+        assert got["tree"]["answers"] == {"average": "3/2",
+                                          "harmonic mean": "4/3"}
+
+    def test_every_pair_of_declared_operations_separates_in_one_question(self):
+        names = [name for name, _s, _t in rid.OPERATIONS]
+        for i in range(len(names)):
+            for j in range(i + 1, len(names)):
+                got = rid.decision_tree([names[i], names[j]])
+                assert got["ok"], (names[i], names[j])
+                assert got["depth"] == 1, (names[i], names[j])
+                assert got["questions"] == 1, (names[i], names[j])
+                answers = got["tree"]["answers"]
+                assert answers[names[i]] != answers[names[j]], (names[i],
+                                                                names[j])
+
+    def test_all_eight_operations_separate_in_one_question(self):
+        got = rid.decision_tree([name for name, _s, _t in rid.OPERATIONS])
+        assert got["ok"] and got["depth"] == 1 and got["questions"] == 1
+        assert got["leaves"] == 8 and len(got["tree"]["answers"]) == 8
+        assert len(set(got["tree"]["answers"].values())) == 8
+        assert got["tree"]["input"] == "2, 3"
+
+    def test_a_small_probe_limit_needs_a_deeper_minimal_tree(self):
+        got = rid.decision_tree([name for name, _s, _t in rid.OPERATIONS],
+                                limit=2)
+        assert got["ok"] and got["depth"] == 2 and got["questions"] == 2
+        tree = got["tree"]
+        assert tree["input"] == "1, 2"
+        branch = tree["branches"]["2"]
+        assert branch["input"] == "2, 1"
+        assert branch["rules"] == ["multiply", "reverse divide"]
+        assert branch["answers"] == {"multiply": "2",
+                                     "reverse divide": "1/2"}
+        assert ("settles the tie in at most 2 demonstrations (2 in all)"
+                in got["text"])
+
+    def test_an_ambiguous_read_carries_its_minimal_tree(self):
+        got = rid.work_out(["0, 0 -> 0"], "5, 5")
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["ask_for"]["input"] == "1, 1"
+        assert got["tree_depth"] == 1 and got["tree_questions"] == 1
+        assert got["tree"]["input"] == "1, 2"
+        assert got["tree"]["rules"] == ["add", "subtract",
+                                         "reverse subtract", "multiply",
+                                         "average"]
+        assert ("a minimal decision tree settles the tie in at most 1 "
+                "demonstration (1 in all)") in got["text"]
+        harmonic = rid.work_out(["2, 2 -> 2"], "3, 5")
+        assert harmonic["precondition"] == "ambiguity"
+        assert harmonic["tree"]["input"] == "1, 2"
+        assert harmonic["tree_depth"] == 1
+
+    def test_a_clean_result_carries_no_tree(self):
+        assert "tree" not in rid.work_out(["2, 3 -> 6", "4, 5 -> 20"],
+                                           "3, 5")
+        assert "tree" not in rid.work_out([], "1, 2")
+        assert "tree" not in rid.work_out(["2, 3 -> 100"], "1, 2")
+        assert "tree" not in rid.work_out(["2, 3 -> 6"], "1, 2")
+
+    def test_decision_tree_refuses_bad_input_or_an_impossible_limit(self):
+        for bad in ([], ["add", "add"], ["unknown"]):
+            got = rid.decision_tree(bad)
+            assert not got["ok"] and got["precondition"] == "data", bad
+        for limit in (0, -1, "2", True):
+            got = rid.decision_tree(["add", "multiply"], limit=limit)
+            assert not got["ok"] and got["precondition"] == "data", limit
+            assert "positive whole number" in got["text"], limit
+        stuck = rid.decision_tree(["multiply", "divide"], limit=1)
+        assert not stuck["ok"] and stuck["precondition"] == "data"
+        assert "separates" in stuck["text"]
+        single = rid.decision_tree(["add"], limit=1)
+        assert single["ok"] and single["depth"] == 0
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -1480,3 +1600,31 @@ class TestToolSurface:
         assert tb.phrase_tool(
             f"read the rule from the worked demonstrations {arg}"
         ) == f"tool rule demos {arg}"
+
+    def test_the_tool_reports_a_minimal_tree_for_a_tie(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 0, 0 -> 0 ? 5, 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "ambiguity"
+        assert result.figures["ask_for_input"] == "1, 1"
+        assert result.figures["tree_depth"] == 1
+        assert result.figures["tree_questions"] == 1
+        assert result.figures["tree"] == [
+            "1, 2: add gives 3, subtract gives -1, reverse subtract gives 1, "
+            "multiply gives 2, average gives 3/2"]
+        assert "a minimal decision tree settles the tie in at most 1" in result.text
+
+    def test_the_tool_reports_the_tree_for_a_two_rule_tie(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 2, 2 -> 4 ? 3, 3")
+        assert not result.ok
+        assert result.figures["tree_depth"] == 1
+        assert result.figures["tree"] == ["1, 1: add gives 2, multiply gives 1"]
+
+    def test_the_tool_reports_no_tree_when_the_rule_is_unique(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5")
+        assert result.ok
+        assert result.figures["tree_depth"] == 0
+        assert result.figures["tree_questions"] == 0
+        assert result.figures["tree"] == []

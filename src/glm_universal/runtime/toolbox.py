@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 530: an ambiguous `tool rule demos` read
+reports the minimal decision tree of separating demonstrations for the tie --
+`tree_depth` (fewest worst-case demonstrations), `tree_questions` (all probe
+nodes) and `tree` (one line per probe input with each tied rule's answer), for
+example `1, 2: add gives 3, subtract gives -1, ...` for the tie left by
+`0, 0 -> 0`).
+
 Last altered 30 December 2026 (Phase 529: `tool rule demos` closes the ask
 loop -- a request may supply answers after `!` (`tool rule demos 2, 2 -> 4 ?
 3, 3 ! 1`), and the reader feeds the asked separating demonstration back in and
@@ -6857,6 +6864,23 @@ def _separating_words(records: object) -> List[str]:
     return lines
 
 
+def _tree_words(node: object) -> List[str]:
+    """Flatten a decision tree into probe lines for tool figures."""
+    if not isinstance(node, dict):
+        return []
+    lines: List[str] = []
+    if "input" in node:
+        answers = node.get("answers") or {}
+        named = ", ".join(f"{rule} gives {value}"
+                           for rule, value in answers.items())
+        lines.append(f"{node.get('input', '')}: {named}")
+        branches = node.get("branches") or {}
+        if isinstance(branches, dict):
+            for branch in branches.values():
+                lines.extend(_tree_words(branch))
+    return lines
+
+
 def _rule_demos(arg: str) -> ToolResult:
     """``tool rule demos a, b -> answer ; ... ? a, b`` -- read one exact binary
     rule from worked demonstrations of an arithmetic operation on rational
@@ -6894,7 +6918,9 @@ def _rule_demos(arg: str) -> ToolResult:
     `;`), with the number of supplied answers as the budget: the reader feeds
     the asked separating demonstration back in and reads again until the rule
     is unique or the budget runs out, reporting `rounds`, `asked`, `fed`,
-    `budget`, `stopped` and `budget_exhausted`.
+    `budget`, `stopped` and `budget_exhausted`.  On an ambiguous read the tool
+    also reports the minimal decision tree of separating demonstrations in
+    `tree_depth`, `tree_questions` and `tree` (one line per probe input).
     About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
@@ -6973,6 +6999,9 @@ def _rule_demos(arg: str) -> ToolResult:
         "other_relations": [str(item["relation"])
                             for item in (got.get("other_rules") or [])],
         "separating": _separating_words(got.get("separating")),
+        "tree_depth": int(got.get("tree_depth", 0)),
+        "tree_questions": int(got.get("tree_questions", 0)),
+        "tree": _tree_words(got.get("tree")),
         "checks": [
             {"proposed": str(item["proposed"]),
              "holds": bool(item["holds"]),
@@ -7964,7 +7993,8 @@ TOOLS: Tuple[Tool, ...] = (
          _rule_demos, takes="a, b -> answer ; ... ? a, b, or a, b -> answer ; "
          "c, d -> answer to check several proposals, or ? ?, b -> answer to "
          "solve a missing operand, or ! answer ; ... to close the ask loop, "
-         "or nothing for the declared operations"),
+         "or nothing for the declared operations; an ambiguous read reports "
+         "the minimal decision tree for the tie"),
     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
     # instrument -- three declared questions about a 24-bit ordering, with the
     # three check values read exactly.

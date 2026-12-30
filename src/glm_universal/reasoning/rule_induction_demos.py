@@ -2,6 +2,13 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 530): `decision_tree` builds the minimal
+decision tree of separating demonstrations for any tie of declared operations --
+shortest worst-case depth, then fewest total questions -- and every ambiguous
+read carries it in `tree` with `tree_depth` and `tree_questions`; the tree root
+is the best first demonstration (for example `1, 2` for the tie left by
+`0, 0 -> 0`, where the first separating probe `1, 1` would leave a tie).*
+
 *Last altered 30 December 2026 (Phase 529): the ask loop is closed by
 `ask_until_unique`: the reader takes the separating demonstration it asks for on
 an ambiguous read, calls the caller's oracle for the answer on that input, feeds
@@ -101,6 +108,11 @@ separating demonstration the reader asks for, calls the caller's oracle for
 the answer on that input, feeds the worked demonstration back in and reads
 again, until the rule is unique or the budget of asks runs out.
 
+`decision_tree` gives the minimal decision tree of separating demonstrations
+for any tie: the shortest worst-case depth, then the fewest total questions.
+Every ambiguous read carries it in `tree` with `tree_depth` and
+`tree_questions`, and its root is the best first demonstration to ask for.
+
 It refuses rather than guesses:
 
 * no demonstration is given, or a value is not a rational or an unfillable
@@ -129,7 +141,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 __all__ = ["OPERATIONS", "parse_demonstration", "parse_inputs", "fits",
            "apply_rule", "solve_for", "check_answer", "induce_rule",
-           "work_out", "ask_until_unique"]
+           "work_out", "ask_until_unique", "decision_tree"]
 
 #: The default number of separating demonstrations the ask loop asks for.
 _ASK_BUDGET = 8
@@ -179,6 +191,133 @@ def _probe(tied: Sequence[str]) -> Dict[str, object]:
                     "answers": {name: render(v) for name, v in values.items()},
                 }
     return {}
+
+
+def _tree_leaf(name: str) -> Dict[str, object]:
+    """One leaf of a decision tree: a single remaining rule."""
+    return {"rule": name, "rules": [name]}
+
+
+def _tree_probe(tied: Sequence[str], limit: int,
+                memo: Dict[Tuple[str, ...], Optional[
+                    Tuple[int, int, Dict[str, object]]]]
+                ) -> Optional[Tuple[int, int, Dict[str, object]]]:
+    """The minimal tree for one tied set: (depth, questions, node), or None.
+
+    Dynamic programming over subsets.  A probe is an input pair ``a, b`` with
+    ``1 <= a, b <= limit`` on which every rule of the set is defined and the
+    answers fall into at least two groups; branches group rules with the same
+    rendered answer.  Cost is the worst-case depth first, then the total number
+    of questions, scanning input pairs in a fixed order so ties keep the
+    earliest pair.  ``None`` means no probe within the limit separates the set.
+    """
+    key = tuple(tied)
+    if key in memo:
+        return memo[key]
+    if len(tied) == 1:
+        result: Optional[Tuple[int, int, Dict[str, object]]] = (
+            0, 0, _tree_leaf(tied[0]))
+        memo[key] = result
+        return result
+    best: Optional[Tuple[int, int, Dict[str, object]]] = None
+    for a in range(1, limit + 1):
+        for b in range(1, limit + 1):
+            values: Dict[str, Optional[Fraction]] = {
+                name: apply_rule(name, Fraction(a), Fraction(b))
+                for name in tied}
+            if any(v is None for v in values.values()):
+                continue
+            groups: Dict[str, List[str]] = {}
+            rendered_values: Dict[str, str] = {}
+            for name in tied:
+                value = values[name]
+                assert value is not None
+                rendered_values[name] = render(value)
+                groups.setdefault(rendered_values[name], []).append(name)
+            if len(groups) < 2:
+                continue
+            branches: Dict[str, object] = {}
+            worst = 0
+            questions = 0
+            solvable = True
+            for rendered, members in groups.items():
+                found = _tree_probe(members, limit, memo)
+                if found is None:
+                    solvable = False
+                    break
+                depth, count, subtree = found
+                branches[rendered] = subtree
+                if depth > worst:
+                    worst = depth
+                questions += count
+            if not solvable:
+                continue
+            cost = (1 + worst, 1 + questions)
+            if best is None or cost < (best[0], best[1]):
+                best = (cost[0], cost[1], {
+                    "input": f"{a}, {b}",
+                    "answers": {name: rendered_values[name]
+                                for name in tied},
+                    "branches": branches,
+                    "rules": list(tied),
+                })
+    memo[key] = best
+    return best
+
+
+def decision_tree(tied: Sequence[str], limit: int = 9) -> Dict[str, object]:
+    """The minimal decision tree of separating demonstrations for one tie.
+
+    ``tied`` is one or more distinct declared operation names.  Returns ``ok:
+    True`` with ``tree`` (a leaf ``{"rule", "rules"}`` or a probe
+    ``{"input", "answers", "branches", "rules"}``), ``depth`` (the fewest
+    demonstrations needed in the worst case), ``questions`` (all probe nodes in
+    the tree) and ``leaves``.  Probes are input pairs with operands from 1 to
+    ``limit``; a tie whose rules no such input separates, an empty or repeated
+    tie, an unknown rule name or a limit that is not a positive whole number
+    is a ``data`` refusal.
+    """
+    if (not isinstance(limit, int) or isinstance(limit, bool)
+            or limit < 1):
+        return _refusal("data", "refused: the probe limit "
+                        f"{limit!r} is not a positive whole number",
+                        "bad limit")
+    names: List[str] = []
+    for raw in tied:
+        name = str(raw)
+        if name not in _SAYS:
+            return _refusal("data", f"refused: {name!r} is not a declared "
+                            "operation", name)
+        if name in names:
+            return _refusal("data", f"refused: {name!r} is tied more than "
+                            "once", name)
+        names.append(name)
+    if not names:
+        return _refusal("data", "refused: no tied rule is given, so no "
+                        "demonstration is needed", "no tied rule")
+    ordered = [name for name in _NAMES if name in names]
+    if len(ordered) == 1:
+        name = ordered[0]
+        return {"ok": True, "depth": 0, "questions": 0, "leaves": 1,
+                "tree": _tree_leaf(name),
+                "text": f"the rule {name} is already unique, so no "
+                        "separating demonstration is needed"}
+    found = _tree_probe(ordered, limit, {})
+    if found is None:
+        return _refusal("data", "refused: no demonstration with operands "
+                        f"from 1 to {limit} separates " + ", ".join(ordered),
+                        ", ".join(ordered))
+    depth, questions, tree = found
+    plural = "demonstration" if depth == 1 else "demonstrations"
+    root_answers = tree.get("answers") or {}
+    shown = ", ".join(f"{rule} gives {value}"
+                       for rule, value in root_answers.items())
+    return {"ok": True, "depth": depth, "questions": questions,
+            "leaves": len(ordered), "tree": tree,
+            "text": (f"a minimal decision tree for {', '.join(ordered)} "
+                     f"settles the tie in at most {depth} {plural} "
+                     f"({questions} in all): the first asks input "
+                     f"{tree.get('input', '')} ({shown})")}
 
 
 def _number(text: str) -> Optional[Fraction]:
@@ -373,11 +512,24 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
                                  for name, value in probe["answers"].items())
             ask = (f"; ask for a demonstration with input {probe['input']} "
                    f"({answers}) to settle the tie")
+        tree_result = decision_tree(tied)
+        tree_fields: Dict[str, object] = {}
+        tree_phrase = ""
+        if tree_result.get("ok"):
+            depth = int(tree_result["depth"])
+            questions = int(tree_result["questions"])
+            tree_fields = {"tree": tree_result["tree"],
+                           "tree_depth": depth,
+                           "tree_questions": questions}
+            plural = "demonstration" if depth == 1 else "demonstrations"
+            tree_phrase = ("; a minimal decision tree settles the tie in at "
+                           f"most {depth} {plural} ({questions} in all)")
         return {**_refusal("ambiguity",
                            "refused: more than one declared operation fits "
-                           "every demonstration: " + ", ".join(tied) + ask,
+                           "every demonstration: " + ", ".join(tied) + ask
+                           + tree_phrase,
                            ", ".join(tied)),
-                "tied": tied, "ask_for": probe}
+                "tied": tied, "ask_for": probe, **tree_fields}
     name = tied[0]
     return {"ok": True, "answer": "", "value": "", "rule": name,
             "says": _SAYS[name], "tied": [name], "precondition": "",
