@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 533: `rule_induction_demos.py` detects
+contradictions directly: two complete demonstrations with the same input pair
+and different stated answers give a `contradiction` refusal before any rule is
+tried, naming the input and every answer; `tool rule demos` reports
+`contradiction_input`, `contradiction_answers` and `contradictions`).
+
 Last altered 30 December 2026 (Phase 532: `rule_induction_demos.py` gains the
 rational-parameter affine rule family `p * a + q * b`, tried when neither a
 single operation nor a compound fits every demonstration; two demonstrations
@@ -6912,7 +6918,11 @@ def _rule_demos(arg: str) -> ToolResult:
     `q`, the rule is named `affine(p, q)` and reported with `p` and `q`, and
     is applied, solved for either operand and checked like a declared
     operation; an inconsistent or undetermined affine system stays a `law`
-    refusal.  A refusal
+    refusal.  When two complete demonstrations give the same input pair with
+    different stated answers, the read is a `contradiction` refusal before any
+    rule is tried, reporting the input in `contradiction_input`, its answers
+    in `contradiction_answers` and every contradicted input in
+    `contradictions`.  A refusal
     names its precondition (``data``, ``law`` or ``ambiguity``) and, for
     ambiguity, every tied rule and the separating demonstration input it asks
     for (what each tied rule would give on it).  A worked answer given as a hole
@@ -6996,6 +7006,8 @@ def _rule_demos(arg: str) -> ToolResult:
     ask = got.get("ask_for") or {}
     outlier = got.get("outlier") or {}
     outliers = got.get("outlier_candidates") or []
+    contradiction = got.get("contradiction") or {}
+    contradictions = got.get("contradictions") or []
     figures = {
         "ok": bool(got["ok"]),
         "rule": str(got["rule"]),
@@ -7014,6 +7026,12 @@ def _rule_demos(arg: str) -> ToolResult:
         "outlier_rule": str(outlier.get("rule", "")),
         "outlier_candidates": [
             f"{item['demonstration']} ({item['rule']})" for item in outliers],
+        "contradiction_input": str(contradiction.get("input", "")),
+        "contradiction_answers": [str(value)
+                                  for value in contradiction.get("answers", [])],
+        "contradictions": [
+            f"{item['input']}: " + ", ".join(str(value) for value in item["answers"])
+            for item in contradictions],
         "filled": [str(item["line"]) for item in (got.get("filled") or [])],
         "filled_missing": [
             f"{item['demonstration']} ({item['missing']} = {item['solved']})"

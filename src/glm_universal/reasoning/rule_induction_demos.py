@@ -2,6 +2,14 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 533): direct contradiction detection
+joins the reader: when two complete demonstrations give the same input pair
+with different stated answers, the read is a `contradiction` refusal before
+any rule is tried.  `contradiction` holds the first such input with its exact
+answers and demonstration lines, `contradictions` lists every such input, and
+the text names the contradiction plainly; repeated inputs with the same answer
+are not contradictions.*
+
 *Last altered 30 December 2026 (Phase 532): a rational-parameter affine rule
 family `p * a + q * b` joins the reader, tried only when no single declared
 operation and no compound rule fits every demonstration.  Two demonstrations
@@ -146,6 +154,9 @@ It refuses rather than guesses:
 
 * no demonstration is given, or a value is not a rational or an unfillable
   hole (data);
+* two complete demonstrations give the same input pair with different stated
+  answers (contradiction), named in `contradiction` and `contradictions`
+  before any rule is tried;
 * no declared operation fits every demonstration (law); when removing one
   demonstration leaves a unique declared operation, that demonstration is
   named as the conflict, and when two or more removals could do so, none is
@@ -621,6 +632,61 @@ def _affine_status(parsed: Sequence[Tuple[Fraction, Fraction, Fraction]]
     return "underdetermined", None
 
 
+def _contradictions(lines: Sequence[str],
+                    parsed: Sequence[Tuple[Fraction, Fraction, Fraction]]
+                    ) -> List[Dict[str, object]]:
+    """Input pairs given different stated answers by the demonstrations.
+
+    Returns one record per input pair (in first-seen order) that has two or
+    more distinct stated answers: ``input`` (both operands rendered),
+    ``answers`` (each distinct answer rendered, in first-seen order) and
+    ``demonstrations`` (the first line that stated each answer).  Repeated
+    demonstrations with the same answer are not contradictions.  Exact
+    throughout.
+    """
+    order: List[Tuple[Fraction, Fraction]] = []
+    seen: Dict[Tuple[Fraction, Fraction], List[Tuple[Fraction, str]]] = {}
+    for line, (a, b, answer) in zip(lines, parsed):
+        key = (a, b)
+        if key not in seen:
+            seen[key] = []
+            order.append(key)
+        if all(value != answer for value, _line in seen[key]):
+            seen[key].append((answer, line))
+    found: List[Dict[str, object]] = []
+    for key in order:
+        entries = seen[key]
+        if len(entries) > 1:
+            found.append({
+                "input": f"{render(key[0])}, {render(key[1])}",
+                "answers": [render(value) for value, _line in entries],
+                "demonstrations": [line for _value, line in entries],
+            })
+    return found
+
+
+def _contradiction_refusal(found: Sequence[Dict[str, object]]) -> Dict[str, object]:
+    """The ``contradiction`` refusal for one or more contradicted inputs."""
+    def one(item: Dict[str, object]) -> str:
+        answers = [str(value) for value in item["answers"]]  # type: ignore[union-attr]
+        lines = [str(line) for line in item["demonstrations"]]  # type: ignore[union-attr]
+        shown = ", ".join(answers)
+        listed = " and ".join(repr(line) for line in lines)
+        return (f"input {item['input']} has {len(answers)} different stated "
+                f"answers, {shown} ({listed})")
+    if len(found) == 1:
+        text = ("refused: the demonstrations contradict each other: "
+                + one(found[0]) + ", so no rule is read")
+    else:
+        text = ("refused: the demonstrations contradict each other at "
+                f"{len(found)} inputs: "
+                + "; ".join(one(item) for item in found)
+                + ", so no rule is read")
+    witness = ", ".join(str(item["input"]) for item in found)
+    return {**_refusal("contradiction", text, witness),
+            "contradiction": found[0], "contradictions": list(found)}
+
+
 def fit_affine(demonstrations: Sequence[str]) -> Dict[str, object]:
     """Read the rational parameters ``p`` and ``q`` of ``p * a + q * b``.
 
@@ -628,7 +694,8 @@ def fit_affine(demonstrations: Sequence[str]) -> Dict[str, object]:
     (``affine(p, q)``) and ``says`` when two demonstrations with
     non-proportional input pairs fix one exact rational pair; every other
     demonstration must then agree with that pair.  No demonstration or a bad
-    line is a ``data`` refusal; an inconsistent system, or one where ``p`` and
+    line is a ``data`` refusal; the same input with different stated answers is
+    a ``contradiction`` refusal; an inconsistent system, or one where ``p`` and
     ``q`` are not unique (one demonstration, or proportional input pairs), is
     a ``law`` refusal.
     """
@@ -645,6 +712,9 @@ def fit_affine(demonstrations: Sequence[str]) -> Dict[str, object]:
                                "rational answer", line),
                     "p": "", "q": ""}
         parsed.append(got)
+    contradicted = _contradictions(demonstrations, parsed)
+    if contradicted:
+        return {**_contradiction_refusal(contradicted), "p": "", "q": ""}
     status, pair = _affine_status(parsed)
     if status == "unique" and pair is not None:
         p, q = pair
@@ -699,12 +769,14 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
     ``affine(p, q)``, with ``p`` and ``q`` in the result).  Returns ``ok:
     True`` with the rule name and its words, or a refusal naming the
     precondition that failed: ``data`` for no demonstration or a value that is
-    not a rational, ``law`` when no declared rule fits (naming a single
-    conflicting demonstration in ``outlier`` when removing it leaves a unique
-    rule, and listing ``outlier_candidates`` when several removals could; an
-    affine system left undetermined by proportional inputs is a ``law``
-    refusal and says so), and ``ambiguity`` when more than one fits (with
-    every tied rule named).
+    not a rational, ``contradiction`` when two demonstrations give the same
+    input with different stated answers (before any rule is tried, with
+    ``contradiction`` and ``contradictions``), ``law`` when no declared rule
+    fits (naming a single conflicting demonstration in ``outlier`` when
+    removing it leaves a unique rule, and listing ``outlier_candidates`` when
+    several removals could; an affine system left undetermined by proportional
+    inputs is a ``law`` refusal and says so), and ``ambiguity`` when more than
+    one fits (with every tied rule named).
     """
     if not demonstrations:
         return _refusal("data", "refused: no demonstration is given, so no "
@@ -717,6 +789,9 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
                             "not two rationals and a worked rational answer",
                             line)
         parsed.append(got)
+    contradicted = _contradictions(demonstrations, parsed)
+    if contradicted:
+        return _contradiction_refusal(contradicted)
     tied = [name for name in _NAMES if fits(name, parsed)]
     if not tied:
         tied = [name for name in COMPOUND_NAMES if fits(name, parsed)]
@@ -1015,7 +1090,11 @@ def work_out(demonstrations: Sequence[str],
     none does, and ``separating`` asks for the missing demonstration that
     separates the unique rule from each such operation (an input pair and the
     exact answer each rule gives on it).  A pair with no unique rational
-    operand or a check that divides by zero is a ``data`` refusal.
+    operand or a check that divides by zero is a ``data`` refusal.  When two
+    complete demonstrations give the same input with different stated answers,
+    the read is a ``contradiction`` refusal carrying the input, answers and
+    demonstration lines in ``contradiction`` and ``contradictions``, and
+    nothing is filled.
     """
     complete: List[str] = []
     pending: List[Tuple[str, Optional[Fraction], Optional[Fraction],

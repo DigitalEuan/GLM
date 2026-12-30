@@ -4,6 +4,14 @@ Created 30 December 2026 (Phase 513: reading one exact binary rule from
 several worked demonstrations, applying it to a new pair, and refusing when
 no rule or more than one rule fits).
 
+*Last altered 30 December 2026 (Phase 533): direct contradiction detection is
+tested in `TestContradiction`: two complete demonstrations with the same input
+pair and different stated answers give a `contradiction` refusal before any
+rule is tried, naming the input, every answer and the demonstration lines in
+`contradiction` and `contradictions`; repeated inputs with the same answer
+are not contradictions, contradictions win over conflict diagnosis, and
+`fit_affine`, the ask loop and `tool rule demos` report them.*
+
 *Last altered 30 December 2026 (Phase 532): the rational-parameter affine rule
 family `p * a + q * b` (`fit_affine`, rule name `affine(p, q)`) is tested:
 two demonstrations with non-proportional inputs fix exact rational `p` and `q`,
@@ -1511,6 +1519,109 @@ class TestAffineFamily:
         assert got["rounds"] == 0 and got["stopped"] == "unique"
 
 
+class TestContradiction:
+    def test_same_input_two_answers_is_a_contradiction_refusal(self):
+        got = rid.work_out(["2, 3 -> 6", "2, 3 -> 7"], "1, 2")
+        assert not got["ok"] and got["precondition"] == "contradiction"
+        record = {
+            "input": "2, 3",
+            "answers": ["6", "7"],
+            "demonstrations": ["2, 3 -> 6", "2, 3 -> 7"]}
+        assert got["contradiction"] == record
+        assert got["contradictions"] == [record]
+        assert got["rule"] == "" and got["answer"] == ""
+        assert got["says"] == "" and got["tied"] == []
+        assert got["ask_for"] == {}
+        assert "tree" not in got
+        assert "the demonstrations contradict each other" in got["text"]
+        assert "input 2, 3 has 2 different stated answers, 6, 7" in got["text"]
+        assert "'2, 3 -> 6' and '2, 3 -> 7'" in got["text"]
+        assert "so no rule is read" in got["text"]
+
+    def test_contradiction_names_all_answers_for_one_input(self):
+        demos = ["2, 3 -> 6", "2, 3 -> 7", "2, 3 -> 9"]
+        got = rid.induce_rule(demos)
+        assert not got["ok"] and got["precondition"] == "contradiction"
+        assert got["contradiction"] == {
+            "input": "2, 3",
+            "answers": ["6", "7", "9"],
+            "demonstrations": demos}
+        assert ("input 2, 3 has 3 different stated answers, 6, 7, 9"
+                in got["text"])
+
+    def test_repeated_identical_demonstration_is_not_a_contradiction(self):
+        got = rid.work_out(["2, 3 -> 6", "2, 3 -> 6"], "3, 5")
+        assert got["ok"] and got["rule"] == "multiply"
+        assert got["answer"] == "15"
+        same_value = rid.induce_rule(["2, 3 -> 6", "4/2, 3 -> 6"])
+        assert same_value["ok"] and same_value["rule"] == "multiply"
+
+    def test_contradictions_at_two_inputs_are_listed(self):
+        demos = ["2, 3 -> 6", "2, 3 -> 7", "4, 5 -> 20", "4, 5 -> 21"]
+        got = rid.induce_rule(demos)
+        assert not got["ok"] and got["precondition"] == "contradiction"
+        assert got["contradictions"] == [
+            {"input": "2, 3", "answers": ["6", "7"],
+             "demonstrations": ["2, 3 -> 6", "2, 3 -> 7"]},
+            {"input": "4, 5", "answers": ["20", "21"],
+             "demonstrations": ["4, 5 -> 20", "4, 5 -> 21"]}]
+        assert got["contradiction"] == got["contradictions"][0]
+        assert got["witness"] == "2, 3, 4, 5"
+        assert "contradict each other at 2 inputs" in got["text"]
+        assert "input 2, 3" in got["text"] and "input 4, 5" in got["text"]
+
+    def test_contradiction_uses_exact_rational_inputs(self):
+        got = rid.induce_rule(["1/2, 3 -> 3/2", "2/4, 3 -> 5/2"])
+        assert not got["ok"] and got["precondition"] == "contradiction"
+        assert got["contradiction"] == {
+            "input": "1/2, 3",
+            "answers": ["3/2", "5/2"],
+            "demonstrations": ["1/2, 3 -> 3/2", "2/4, 3 -> 5/2"]}
+        assert "input 1/2, 3 has 2 different stated answers, 3/2, 5/2" in got["text"]
+
+    def test_contradiction_beats_a_conflict_diagnosis(self):
+        got = rid.induce_rule(["2, 3 -> 6", "4, 5 -> 20", "2, 3 -> 7"])
+        assert not got["ok"] and got["precondition"] == "contradiction"
+        assert got["contradiction"]["input"] == "2, 3"
+        assert got["contradiction"]["answers"] == ["6", "7"]
+        assert "outlier" not in got and "outlier_candidates" not in got
+        assert "removing the demonstration" not in got["text"]
+
+    def test_a_holed_demonstration_does_not_hide_or_join_a_contradiction(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "2, 3 -> 7", "3, 3 -> ?"], "1, 2")
+        assert not got["ok"] and got["precondition"] == "contradiction"
+        assert "filled" not in got
+        filled = rid.work_out(["2, 3 -> 6", "2, 3 -> ?"], "3, 5")
+        assert filled["ok"] and filled["rule"] == "multiply"
+        assert filled["filled"] == [{
+            "demonstration": "2, 3 -> ?",
+            "line": "2, 3 -> 6",
+            "described": "2 * 3",
+            "answer": "6",
+            "rule": "multiply"}]
+
+    def test_ask_loop_stops_on_a_contradiction_refusal(self):
+        def oracle(_probe):
+            raise AssertionError("oracle must not be called")
+
+        got = rid.ask_until_unique(["2, 3 -> 6", "2, 3 -> 7"], "1, 2",
+                                   oracle)
+        assert not got["ok"] and got["precondition"] == "contradiction"
+        assert got["rounds"] == 0 and got["asked"] == []
+        assert got["stopped"] == "refused"
+        assert got["budget_exhausted"] is False
+        assert "contradict each other" in got["text"]
+
+    def test_fit_affine_reports_a_contradiction(self):
+        got = rid.fit_affine(["2, 3 -> 7", "2, 3 -> 13"])
+        assert not got["ok"] and got["precondition"] == "contradiction"
+        assert got["p"] == "" and got["q"] == ""
+        assert got["contradiction"]["input"] == "2, 3"
+        assert got["contradiction"]["answers"] == ["7", "13"]
+        assert "contradict each other" in got["text"]
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -2050,3 +2161,52 @@ class TestToolSurface:
         assert result.figures["precondition"] == "law"
         assert result.figures["p"] == "" and result.figures["q"] == ""
         assert "not determined uniquely" in result.text
+
+    def test_the_tool_reports_a_contradiction(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 2, 3 -> 7 ? 1, 2")
+        assert not result.ok
+        assert result.figures["precondition"] == "contradiction"
+        assert result.figures["rule"] == "" and result.figures["answer"] == ""
+        assert result.figures["contradiction_input"] == "2, 3"
+        assert result.figures["contradiction_answers"] == ["6", "7"]
+        assert result.figures["contradictions"] == ["2, 3: 6, 7"]
+        assert "contradict each other" in result.text
+        assert "input 2, 3 has 2 different stated answers" in result.text
+        assert "no rule is read" in result.text
+
+    def test_the_tool_reports_two_contradictions(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 2, 3 -> 7 ; 4, 5 -> 20 ; "
+            "4, 5 -> 21 ? 1, 2")
+        assert not result.ok
+        assert result.figures["precondition"] == "contradiction"
+        assert result.figures["contradiction_input"] == "2, 3"
+        assert result.figures["contradiction_answers"] == ["6", "7"]
+        assert result.figures["contradictions"] == [
+            "2, 3: 6, 7", "4, 5: 20, 21"]
+        assert "contradict each other at 2 inputs" in result.text
+        assert "input 4, 5 has 2 different stated answers, 20, 21" in result.text
+
+    def test_the_tool_accepts_repeated_identical_demonstrations(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 2, 3 -> 6 ? 3, 5")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "multiply"
+        assert result.figures["answer"] == "15"
+        assert result.figures["contradiction_input"] == ""
+        assert result.figures["contradiction_answers"] == []
+        assert result.figures["contradictions"] == []
+
+    def test_the_tool_reports_a_contradiction_before_reading_a_rule(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 7 ; 2, 3 -> 13 ? 1, 2")
+        assert not result.ok
+        assert result.figures["precondition"] == "contradiction"
+        assert result.figures["rule"] == ""
+        assert result.figures["contradiction_answers"] == ["7", "13"]
+        assert "contradict each other" in result.text
