@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 521: `tool rule demos` reports the one
+conflicting demonstration a `law` refusal names (`outlier` and `outlier_rule`)
+and lists every possible conflict in `outlier_candidates` when more than one
+removal leaves a unique rule; the refusal never guesses a rule).
+
 Last altered 30 December 2026 (Phase 520: `tool rule demos` also solves for a
 missing input operand on a new pair when the pair states a worked answer --
 `?, 5 -> 15` or `3, ? -> 15` -- through `solve_for` in
@@ -6793,7 +6798,10 @@ def _rule_demos(arg: str) -> ToolResult:
     (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule.  A new pair
     may also state a missing input operand and a worked answer (`?, 5 -> 15` or
     `3, ? -> 15`); the unique rational operand is solved for, and a pair with no
-    unique rational operand is a `data` refusal.  About 1 ms.
+    unique rational operand is a `data` refusal.  When no declared operation
+    fits every demonstration, a single demonstration whose removal leaves a
+    unique operation is reported as `outlier` with `outlier_rule`, and every
+    possible conflict is listed in `outlier_candidates`.  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
@@ -6826,6 +6834,8 @@ def _rule_demos(arg: str) -> ToolResult:
     demonstrations = [part.strip() for part in left.split(";") if part.strip()]
     got = rid.work_out(demonstrations, right)
     ask = got.get("ask_for") or {}
+    outlier = got.get("outlier") or {}
+    outliers = got.get("outlier_candidates") or []
     figures = {
         "ok": bool(got["ok"]),
         "rule": str(got["rule"]),
@@ -6838,6 +6848,10 @@ def _rule_demos(arg: str) -> ToolResult:
         "ask_for_input": str(ask.get("input", "")),
         "ask_for_answers": {str(name): str(value)
                             for name, value in (ask.get("answers") or {}).items()},
+        "outlier": str(outlier.get("demonstration", "")),
+        "outlier_rule": str(outlier.get("rule", "")),
+        "outlier_candidates": [
+            f"{item['demonstration']} ({item['rule']})" for item in outliers],
         "filled": [str(item["line"]) for item in (got.get("filled") or [])],
         "missing": str(got.get("missing", "")),
         "relation": str(got.get("relation", "")),
@@ -7784,8 +7798,10 @@ TOOLS: Tuple[Tool, ...] = (
          "binary rule from several worked demonstrations of an operation on "
          "rational numbers (`a, b -> answer`), apply the unique fitting "
          "operation to a new pair, solve a missing input operand that gives a "
-         "stated answer, and refuse `data`, `law` or `ambiguity` (naming every "
-         "tied rule) rather than guess; no float",
+         "stated answer, name the one conflicting demonstration when a `law` "
+         "refusal has a single removal that leaves a unique rule, and refuse "
+         "`data`, `law` or `ambiguity` (naming every tied rule) rather than "
+         "guess; no float",
          "derive, refusal", (), "studies/RULE_INDUCTION_DEMOS_STUDY.md",
          _rule_demos, takes="a, b -> answer ; ... ? a, b (or ? ?, b -> answer "
          "to solve a missing operand), or nothing for the declared operations"),

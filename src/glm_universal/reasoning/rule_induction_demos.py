@@ -2,15 +2,21 @@
 
 Created 30 December 2026 (Phase 513).
 
-*Last altered 30 December 2026 (Phase 518): an ambiguous read now asks for the
-missing demonstration that settles the tie -- `ask_for` names a separating input
-pair and exactly what each tied rule gives on it, so the caller can supply one
-more worked demonstration instead of guessing.*
+*Last altered 30 December 2026 (Phase 521): when no declared operation fits every
+demonstration, a single demonstration whose removal leaves a unique declared
+operation is named in `outlier` with that remaining rule; when two or more
+removals each leave a unique rule, they are listed in `outlier_candidates` and
+none is named.  The refusal stays `law` and no rule is guessed.
 
 *Last altered 30 December 2026 (Phase 520): a new pair may state a missing
 input operand and a worked answer (`?, 5 -> 15` or `3, ? -> 15`); the unique
 rule is solved for the exact rational operand that gives that answer
 (`solve_for`), and a pair with no unique rational operand is a `data` refusal.
+
+*Last altered 30 December 2026 (Phase 518): an ambiguous read now asks for the
+missing demonstration that settles the tie -- `ask_for` names a separating input
+pair and exactly what each tied rule gives on it, so the caller can supply one
+more worked demonstration instead of guessing.*
 
 *Last altered 30 December 2026 (Phase 519): a demonstration whose worked answer
 is a hole (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule that
@@ -29,7 +35,10 @@ pair of inputs and returns the exact answer.
 It refuses rather than guesses:
 
 * no demonstration is given, or a value is a hole or not a rational (data);
-* no declared operation fits every demonstration (law);
+* no declared operation fits every demonstration (law); when removing one
+  demonstration leaves a unique declared operation, that demonstration is
+  named as the conflict, and when two or more removals could do so, none is
+  named;
 * more than one declared operation fits every demonstration: the read is
   ambiguous and every tied operation is named (ambiguity);
 * the new input is not two rationals (data), or the chosen operation divides
@@ -216,13 +225,30 @@ def fits(name: str, demonstrations: Sequence[Tuple[Fraction, Fraction, Fraction]
     return True
 
 
+def _conflicts(lines: Sequence[str],
+               parsed: Sequence[Tuple[Fraction, Fraction, Fraction]]) -> List[Dict[str, str]]:
+    """Demonstrations whose removal leaves exactly one fitting operation."""
+    found: List[Dict[str, str]] = []
+    for index, line in enumerate(lines):
+        rest = list(parsed[:index]) + list(parsed[index + 1:])
+        if not rest:
+            continue
+        tied = [name for name in _NAMES if fits(name, rest)]
+        if len(tied) == 1:
+            found.append({"demonstration": line, "rule": tied[0],
+                          "says": _SAYS[tied[0]]})
+    return found
+
+
 def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
     """Read the unique declared operation that fits every demonstration.
 
     Returns ``ok: True`` with the rule name and its words, or a refusal naming
     the precondition that failed: ``data`` for no demonstration or a value that
-    is not a rational, ``law`` when no operation fits, and ``ambiguity`` when
-    more than one fits (with every tied rule named).
+    is not a rational, ``law`` when no operation fits (naming a single
+    conflicting demonstration in ``outlier`` when removing it leaves a unique
+    rule, and listing ``outlier_candidates`` when several removals could), and
+    ``ambiguity`` when more than one fits (with every tied rule named).
     """
     if not demonstrations:
         return _refusal("data", "refused: no demonstration is given, so no "
@@ -237,9 +263,24 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
         parsed.append(got)
     tied = [name for name in _NAMES if fits(name, parsed)]
     if not tied:
-        return _refusal("law", "refused: no declared operation fits every "
-                        "demonstration, so no rule is read",
-                        "none of the declared operations")
+        conflicts = _conflicts(demonstrations, parsed)
+        text = ("refused: no declared operation fits every demonstration, "
+                "so no rule is read")
+        if len(conflicts) == 1:
+            one = conflicts[0]
+            text += (f"; removing the demonstration "
+                     f"{one['demonstration']!r} leaves {one['rule']} "
+                     f"({one['says']}), so that demonstration is the one "
+                     "conflict")
+        elif len(conflicts) > 1:
+            listed = ", ".join(
+                f"{item['demonstration']!r} leaves {item['rule']}"
+                for item in conflicts)
+            text += (f"; more than one demonstration could be the conflict "
+                     f"({listed}), so none is named")
+        outlier = conflicts[0] if len(conflicts) == 1 else {}
+        return {**_refusal("law", text, "none of the declared operations"),
+                "outlier": outlier, "outlier_candidates": conflicts}
     if len(tied) > 1:
         probe = _probe(tied)
         ask = ""

@@ -21,6 +21,12 @@ input operand and states an answer (`?, 5 -> 15` or `3, ? -> 15`) is solved for
 the exact rational operand under the unique rule (`solve_for`, `missing`,
 `relation`); a pair with no unique rational operand is a `data` refusal;
 `tool rule demos` reports `missing` and `relation`.*
+
+*Last altered 30 December 2026 (Phase 521): when no declared operation fits
+every demonstration, a single demonstration whose removal leaves a unique
+rule is named in `outlier` with that rule, while several possible conflicts
+are listed in `outlier_candidates` and none is named; `tool rule demos`
+reports `outlier`, `outlier_rule` and `outlier_candidates`.*
 """
 
 from fractions import Fraction
@@ -280,6 +286,54 @@ class TestMissingOperand:
             rid.solve_for("unknown", None, Fraction(2), Fraction(3))
 
 
+class TestConflictDiagnosis:
+    def test_one_conflicting_demonstration_is_named_with_the_rule_of_the_rest(self):
+        demos = ["2, 3 -> 6", "4, 5 -> 20", "2, 2 -> 5"]
+        got = rid.induce_rule(demos)
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["rule"] == "" and got["answer"] == ""
+        assert got["outlier"] == {"demonstration": "2, 2 -> 5",
+                                  "rule": "multiply", "says": "a * b"}
+        assert got["outlier_candidates"] == [got["outlier"]]
+        assert "no declared operation" in got["text"]
+        assert "removing the demonstration '2, 2 -> 5' leaves multiply" in got["text"]
+        assert got["ask_for"] == {}
+        worked = rid.work_out(demos, "3, 5")
+        assert not worked["ok"] and worked["precondition"] == "law"
+        assert worked["outlier"]["demonstration"] == "2, 2 -> 5"
+        assert worked["answer"] == ""
+
+    def test_two_possible_conflicts_are_not_narrowed_to_one(self):
+        demos = ["1, 2 -> 3", "2, 2 -> 4", "3, 3 -> 9"]
+        got = rid.induce_rule(demos)
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["outlier"] == {}
+        assert got["outlier_candidates"] == [
+            {"demonstration": "1, 2 -> 3", "rule": "multiply",
+             "says": "a * b"},
+            {"demonstration": "3, 3 -> 9", "rule": "add",
+             "says": "a + b"}]
+        assert "more than one demonstration could be the conflict" in got["text"]
+        assert "so none is named" in got["text"]
+
+    def test_no_candidate_is_named_when_no_removal_leaves_a_unique_rule(self):
+        for demos in (["1, 1 -> 3"], ["2, 3 -> 100", "4, 5 -> 200"]):
+            got = rid.induce_rule(demos)
+            assert not got["ok"] and got["precondition"] == "law"
+            assert got["outlier"] == {}
+            assert got["outlier_candidates"] == []
+            assert "removing the demonstration" not in got["text"]
+            assert "more than one demonstration" not in got["text"]
+
+    def test_conflict_diagnosis_sets_holed_answers_aside(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20", "2, 2 -> 5", "3, 3 -> ?"], "1, 2")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["outlier"]["demonstration"] == "2, 2 -> 5"
+        assert got["outlier"]["rule"] == "multiply"
+        assert "filled" not in got
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -369,6 +423,33 @@ class TestToolSurface:
         assert tb.phrase_tool(
             f"read the rule from the worked demonstrations {arg}"
         ) == f"tool rule demos {arg}"
+
+    def test_the_tool_names_one_conflicting_demonstration(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ; 2, 2 -> 5 ? 3, 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "law"
+        assert result.figures["rule"] == ""
+        assert result.figures["answer"] == ""
+        assert result.figures["outlier"] == "2, 2 -> 5"
+        assert result.figures["outlier_rule"] == "multiply"
+        assert result.figures["outlier_candidates"] == [
+            "2, 2 -> 5 (multiply)"]
+        assert "removing the demonstration" in result.text
+        assert "multiply" in result.text
+
+    def test_the_tool_reports_two_possible_conflicts_without_naming_one(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 1, 2 -> 3 ; 2, 2 -> 4 ; 3, 3 -> 9 ? 4, 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "law"
+        assert result.figures["outlier"] == ""
+        assert result.figures["outlier_rule"] == ""
+        assert result.figures["outlier_candidates"] == [
+            "1, 2 -> 3 (multiply)", "3, 3 -> 9 (add)"]
+        assert "more than one demonstration could be the conflict" in result.text
 
     def test_english_openings_reach_the_tool(self):
         from glm_universal.runtime import toolbox as tb
