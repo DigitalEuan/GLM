@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 30 December 2026 (T24: §2.1 item 11, the Lorentzian evidence space, the rest, is closed and its register row removed; the eight cold modules are recorded in `reasoning/README.md`).*
+
 *Last altered 24 December 2026 (repository tidy-up: the completed development notes that had stacked here through Phase 505, and the old "Just closed" history, were moved to [`archive/DEVELOPMENT_NOTES_ARCHIVE.md`](archive/DEVELOPMENT_NOTES_ARCHIVE.md); what is open stays in §2 and the register is [`WORK.yaml`](WORK.yaml).)*
 
 *Last altered 24 December 2026 (repository tidy-up: the `test-files` inline figure in §2.0 now states the current 480 test files).*
@@ -933,24 +935,6 @@ that need deeper investigation and fixing/testing.
     which tabulated quantity κ names (`D0` or the 298 K bond energy) and
     whether the tick budget is `27` or `24 + 8Q`; both shift every output
     more than κ's digits do (§6).
-
-11. **The Lorentzian evidence space, the rest** (left by Phases 182,
-    183 and 184). The lift is an evidence space in any dimension, the certificate
-    guard and the settling question are in `tool lorentz`, and `tool
-    evidence` combines examples of a relation over the physics register
-    ([`LORENTZIAN_EVIDENCE_STUDY.md`](studies/LORENTZIAN_EVIDENCE_STUDY.md)
-    §8). Since Phase 184 the majority rule is declared and proved sound while
-    the honest examples hold at least half the weight (`tool majority`;
-    [`LORENTZIAN_MAJORITY_STUDY.md`](studies/LORENTZIAN_MAJORITY_STUDY.md)
-    §7): the condition is the caller's and cannot be read from the targets; a
-    plurality rule for sources whose wrong examples are independent (decoy4's
-    149 right answers) and weights from a source's standing are open. Left
-    too: the evidence space on Leech-level
-    address ties (`reasoning/tie_break.py`) and the other 22 deep-hole types;
-    holding `tool lorentz`'s five-bit question open across conversation turns
-    (as Phase 173 does); and the 27 decoy errors no reading-only rule can
-    remove, which need a record of which message a reading is of (Phase 133's
-    sender tag is the instrument of that kind).
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that
