@@ -4,6 +4,14 @@ Created 30 December 2026 (Phase 513: reading one exact binary rule from
 several worked demonstrations, applying it to a new pair, and refusing when
 no rule or more than one rule fits).
 
+*Last altered 30 December 2026 (Phase 535): the unary operation family is
+tested in `TestUnaryFamily`: eight one-input operations (double, halve,
+square, cube, negate, reciprocal, add one, subtract one) are applied exactly,
+read from one-input demonstrations (`2 -> 4 ; 3 -> 9`), checked, contradicted,
+refused for ambiguity or no fit, closed by the ask loop, and tested as named
+hypotheses; `tool rule demos 2 -> 4 ; 3 -> 9 ? 5` and `hypothesis <unary
+rule> : a -> answer ; ...` reach them.*
+
 *Last altered 30 December 2026 (Phase 534): the named rule hypothesis test
 is tested in `TestHypothesis`: a declared operation, a compound rule or an
 affine rule `affine(p, q)` is tested against the demonstrations and answers
@@ -312,12 +320,15 @@ class TestHelpers:
             "add", "subtract", "reverse subtract", "multiply", "divide",
             "reverse divide", "average", "harmonic mean"]
         assert rid.__all__ == ["OPERATIONS", "COMPOUNDS", "AFFINE_FAMILY",
-                               "fit_affine", "parse_demonstration",
-                               "parse_inputs", "fits", "apply_rule",
+                               "fit_affine", "UNARY_OPERATIONS",
+                               "parse_demonstration", "parse_inputs",
+                               "parse_unary_demonstration",
+                               "parse_unary_input", "fits", "apply_rule",
                                "solve_for", "check_answer",
                                "test_hypothesis", "induce_rule",
-                               "work_out", "ask_until_unique",
-                               "decision_tree"]
+                               "work_out", "fits_unary", "apply_unary",
+                               "induce_unary", "work_out_unary",
+                               "ask_until_unique", "decision_tree"]
 
 
 class TestMissingOperand:
@@ -1734,7 +1745,7 @@ class TestHypothesis:
         assert affine["hypothesis"] == "affine(2, 1)"
 
     def test_unknown_hypothesis_is_a_data_refusal(self):
-        for name in ("square", "", "affine", "affine(1)",
+        for name in ("double it", "", "affine", "affine(1)",
                      "affine(a, b)", "add then"):
             got = rid.test_hypothesis(["2, 3 -> 6"], name)
             assert not got["ok"], name
@@ -1743,8 +1754,13 @@ class TestHypothesis:
             assert got["witness"] == name
             assert got["holds"] is None
             assert got["checked"] == 0 and got["failure"] == {}
-            assert "is not a declared operation, a compound rule or an " \
-                "affine rule" in got["text"]
+            assert "is not a declared operation, a compound rule, an " \
+                "affine rule or a unary operation" in got["text"]
+
+    def test_unary_hypothesis_on_binary_demonstrations_is_a_data_refusal(self):
+        got = rid.test_hypothesis(["2, 3 -> 6"], "square")
+        assert not got["ok"] and got["precondition"] == "data"
+        assert "is a unary operation" in got["text"]
 
     def test_no_demonstration_is_a_data_refusal(self):
         got = rid.test_hypothesis([], "multiply")
@@ -1787,6 +1803,181 @@ class TestHypothesis:
             "demonstration")
         adding = rid.test_hypothesis(["1/2, 1/3 -> 5/6"], "add")
         assert adding["ok"] and adding["holds"] is True
+
+
+class TestUnaryFamily:
+    def test_declared_unary_operations_are_named_in_one_place(self):
+        assert len(rid.UNARY_OPERATIONS) == 8
+        assert [n for n, _s, _t in rid.UNARY_OPERATIONS] == [
+            "double", "halve", "square", "cube", "negate", "reciprocal",
+            "add one", "subtract one"]
+
+    def test_apply_unary_exactly(self):
+        assert rid.apply_unary("double", Fraction(3)) == Fraction(6)
+        assert rid.apply_unary("halve", Fraction(3)) == Fraction(3, 2)
+        assert rid.apply_unary("square", Fraction(-2)) == Fraction(4)
+        assert rid.apply_unary("cube", Fraction(1, 2)) == Fraction(1, 8)
+        assert rid.apply_unary("negate", Fraction(3)) == Fraction(-3)
+        assert rid.apply_unary("reciprocal", Fraction(2)) == Fraction(1, 2)
+        assert rid.apply_unary("reciprocal", Fraction(0)) is None
+        assert rid.apply_unary("add one", Fraction(2)) == Fraction(3)
+        assert rid.apply_unary("subtract one", Fraction(2)) == Fraction(1)
+
+    def test_parse_unary_demonstration_and_input(self):
+        assert rid.parse_unary_demonstration("2 -> 4") == (
+            Fraction(2), Fraction(4))
+        assert rid.parse_unary_demonstration("2, 3 -> 6") is None
+        assert rid.parse_unary_demonstration("2 -> ?") is None
+        assert rid.parse_unary_demonstration("two -> four") is None
+        assert rid.parse_unary_input("5") == Fraction(5)
+        assert rid.parse_unary_input(" -3/2 ") == Fraction(-3, 2)
+        assert rid.parse_unary_input("3, 5") is None
+        assert rid.parse_unary_input("?") is None
+        assert rid.parse_unary_input("3 -> 9") is None
+
+    def test_read_and_apply_double(self):
+        got = rid.work_out(["2 -> 4", "3 -> 6", "5 -> 10"], "7")
+        assert got["ok"]
+        assert got["rule"] == "double" and got["says"] == "2 * a"
+        assert got["family"] == "unary"
+        assert got["answer"] == "14" and got["value"] == "14"
+        assert got["described"] == "2 * 7"
+        assert got["text"] == "2 * 7 = 14"
+
+    def test_read_and_apply_square_with_exact_fractions(self):
+        got = rid.work_out(["2 -> 4", "3 -> 9", "4 -> 16"], "5")
+        assert got["ok"] and got["rule"] == "square"
+        assert got["says"] == "a * a"
+        assert got["answer"] == "25"
+        assert got["described"] == "5 * 5"
+        fractions = rid.work_out(["1/2 -> 1/4", "3/4 -> 9/16"], "2/3")
+        assert fractions["ok"] and fractions["rule"] == "square"
+        assert fractions["answer"] == "4/9"
+        assert fractions["described"] == "2/3 * 2/3"
+        cube = rid.work_out(["2 -> 8", "-1 -> -1"], "3")
+        assert cube["ok"] and cube["rule"] == "cube"
+        assert cube["answer"] == "27"
+
+    def test_read_reciprocal_and_refuse_zero_divisor(self):
+        got = rid.work_out(["2 -> 1/2", "4 -> 1/4"], "3")
+        assert got["ok"] and got["rule"] == "reciprocal"
+        assert got["says"] == "1 / a" and got["answer"] == "1/3"
+        zero = rid.work_out(["2 -> 1/2", "4 -> 1/4"], "0")
+        assert not zero["ok"] and zero["precondition"] == "data"
+        assert zero["rule"] == "reciprocal"
+        assert "divides by zero" in zero["text"]
+
+    def test_check_a_proposed_unary_answer(self):
+        got = rid.work_out(["2 -> 4", "3 -> 9"], "4 -> 16")
+        assert got["ok"] and got["holds"] is True
+        assert got["stated"] == "16" and got["answer"] == "16"
+        assert got["relation"] == "4 * 4 = 16"
+        assert "holds under square" in got["text"]
+        failed = rid.work_out(["2 -> 4", "3 -> 9"], "4 -> 17")
+        assert failed["ok"] and failed["holds"] is False
+        assert failed["stated"] == "17" and failed["answer"] == "16"
+        assert "does not hold; the rule gives 16" in failed["text"]
+        public = rid.check_answer(["2 -> 4", "3 -> 9"], "4 -> 17")
+        assert public["ok"] and public["holds"] is False
+        assert public["answer"] == "16"
+        bad = rid.check_answer(["2 -> 4", "3 -> 9"], "4, 5 -> 20")
+        assert not bad["ok"] and bad["precondition"] == "data"
+        assert "not one rational and a worked rational answer" in bad["text"]
+
+    def test_contradiction_and_repeated_inputs(self):
+        got = rid.work_out(["2 -> 4", "2 -> 9"], "3")
+        assert not got["ok"] and got["precondition"] == "contradiction"
+        assert got["family"] == "unary"
+        assert got["contradiction"]["input"] == "2"
+        assert got["contradiction"]["answers"] == ["4", "9"]
+        assert got["contradiction"]["demonstrations"] == [
+            "2 -> 4", "2 -> 9"]
+        assert "contradict each other" in got["text"]
+        repeated = rid.work_out(["2 -> 8", "2 -> 8", "3 -> 27"], "4")
+        assert repeated["ok"] and repeated["rule"] == "cube"
+        assert repeated["answer"] == "64"
+
+    def test_ambiguity_asks_for_a_separating_input(self):
+        got = rid.work_out(["0 -> 0"], "3")
+        assert not got["ok"] and got["precondition"] == "ambiguity"
+        assert got["rule"] == "" and got["family"] == "unary"
+        for name in ("double", "halve", "square", "cube", "negate"):
+            assert name in got["tied"]
+        assert got["ask_for"]["input"] == "1"
+        assert got["ask_for"]["answers"]["double"] == "2"
+        assert got["ask_for"]["answers"]["square"] == "1"
+        assert "ask for a demonstration with input 1" in got["text"]
+        settled = rid.work_out(["0 -> 0", "1 -> 2"], "5")
+        assert settled["ok"] and settled["rule"] == "double"
+        assert settled["answer"] == "10"
+
+    def test_the_ask_loop_closes_unary_ties(self):
+        answers = iter(["1", "8"])
+        got = rid.ask_until_unique(["0 -> 0"], "5",
+                                   lambda _probe: next(answers))
+        assert got["ok"] and got["rule"] == "cube"
+        assert got["answer"] == "125"
+        assert got["rounds"] == 2 and got["stopped"] == "unique"
+        assert got["fed"] == ["1 -> 1", "2 -> 8"]
+        assert "read the unique rule cube" in got["text"]
+
+    def test_no_fit_is_a_law_refusal_and_bad_data_is_data(self):
+        law = rid.work_out(["2 -> 5", "3 -> 8"], "4")
+        assert not law["ok"] and law["precondition"] == "law"
+        assert law["rule"] == "" and law["family"] == "unary"
+        assert "no declared unary operation fits" in law["text"]
+        assert rid.induce_unary(["2 -> 4", "3 -> 9"])["rule"] == "square"
+        assert rid.fits_unary("square", [(Fraction(2), Fraction(4))])
+        assert not rid.fits_unary("double", [(Fraction(2), Fraction(4)),
+                                             (Fraction(3), Fraction(9))])
+        empty = rid.work_out([], "5")
+        assert not empty["ok"] and empty["precondition"] == "data"
+        assert "no demonstration is given" in empty["text"]
+        bad = rid.work_out(["2 -> 4", "two -> four"], "5")
+        assert not bad["ok"] and bad["precondition"] == "data"
+        assert bad["witness"] == "two -> four"
+        assert "not one rational and a worked rational answer" in bad["text"]
+        pair = rid.work_out(["2 -> 4", "3 -> 9"], "4, 5")
+        assert not pair["ok"] and pair["precondition"] == "data"
+        assert "the new input '4, 5' is not one rational" in pair["text"]
+
+    def test_unary_hypothesis_holds_and_fails(self):
+        held = rid.test_hypothesis(["2 -> 4", "3 -> 9"], "square")
+        assert held["ok"] and held["holds"] is True
+        assert held["hypothesis"] == "square" and held["rule"] == "square"
+        assert held["says"] == "a * a" and held["family"] == "unary"
+        assert held["checked"] == 2 and held["held"] == 2
+        assert held["failed"] == 0 and held["failure"] == {}
+        failed = rid.test_hypothesis(["2 -> 4", "3 -> 10"], "square")
+        assert failed["ok"] and failed["holds"] is False
+        assert failed["rule"] == ""
+        assert failed["failure"] == {
+            "demonstration": "3 -> 10", "stated": "10",
+            "answer": "9", "described": "3 * 3",
+            "relation": "3 * 3 = 9"}
+        assert "first fails on '3 -> 10'" in failed["text"]
+        spaced = rid.test_hypothesis(["2 -> 4", "3 -> 6"], "  Double ")
+        assert spaced["holds"] is True and spaced["hypothesis"] == "double"
+
+    def test_unary_hypothesis_undefined_and_bad_demonstrations(self):
+        undefined = rid.test_hypothesis(["0 -> 0", "2 -> 1/2"], "reciprocal")
+        assert undefined["ok"] and undefined["holds"] is False
+        assert undefined["checked"] == 2 and undefined["held"] == 1
+        assert undefined["failure"] == {
+            "demonstration": "0 -> 0", "stated": "0", "answer": "",
+            "described": "1 / 0", "relation": "1 / 0 is undefined"}
+        binary = rid.test_hypothesis(["2 -> 4"], "multiply")
+        assert not binary["ok"] and binary["precondition"] == "data"
+        assert "is a binary rule" in binary["text"]
+        affine = rid.test_hypothesis(["2 -> 4"], "affine(2, 1)")
+        assert not affine["ok"] and affine["precondition"] == "data"
+        assert "is an affine binary rule" in affine["text"]
+        bad = rid.test_hypothesis(["2 -> 4", "two -> four"], "square")
+        assert not bad["ok"] and bad["precondition"] == "data"
+        assert bad["witness"] == "two -> four"
+        unknown = rid.test_hypothesis(["2 -> 4"], "square root")
+        assert not unknown["ok"] and unknown["precondition"] == "data"
+        assert "unary operation" in unknown["text"]
 
 
 class TestToolSurface:
@@ -2444,11 +2635,60 @@ class TestToolSurface:
         assert "give a named rule, then ':' and the demonstrations" \
             in no_colon.text
         unknown = tb.run_tool(
-            "tool rule demos hypothesis square : 2, 3 -> 6")
+            "tool rule demos hypothesis cube root : 2, 3 -> 6")
         assert not unknown.ok
         assert unknown.figures["precondition"] == "data"
-        assert unknown.figures["hypothesis"] == "square"
+        assert unknown.figures["hypothesis"] == "cube root"
         assert unknown.figures["holds"] is None
         assert unknown.figures["failure"] == ""
-        assert "is not a declared operation, a compound rule or an " \
-            "affine rule" in unknown.text
+        assert "is not a declared operation, a compound rule, an " \
+            "affine rule or a unary operation" in unknown.text
+
+    def test_the_tool_lists_and_reads_unary_operations(self):
+        from glm_universal.runtime import toolbox as tb
+        usage = tb.run_tool("tool rule demos")
+        assert usage.ok
+        assert usage.figures["unary_operations"] == 8
+        assert usage.figures["unary_names"] == [
+            "double", "halve", "square", "cube", "negate", "reciprocal",
+            "add one", "subtract one"]
+        assert "unary operations: 8" in usage.text
+        assert "2 -> 4 ; 3 -> 9 ? 5" in usage.text
+        reading = tb.run_tool("tool rule demos 2 -> 4 ; 3 -> 9 ? 5")
+        assert reading.ok, reading.text
+        assert reading.figures["rule"] == "square"
+        assert reading.figures["family"] == "unary"
+        assert reading.figures["answer"] == "25"
+        assert "5 * 5 = 25" in reading.text
+
+    def test_the_tool_checks_a_proposed_unary_answer(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 2 -> 4 ; 3 -> 9 ? 4 -> 17")
+        assert result.ok, result.text
+        assert result.figures["rule"] == "square"
+        assert result.figures["holds"] is False
+        assert result.figures["stated"] == "17"
+        assert result.figures["answer"] == "16"
+        assert "does not hold; the rule gives 16" in result.text
+
+    def test_the_tool_reports_a_unary_ambiguity(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 0 -> 0 ? 3")
+        assert not result.ok
+        assert result.figures["precondition"] == "ambiguity"
+        assert "square" in result.figures["tied"]
+        assert result.figures["ask_for_input"] == "1"
+
+    def test_the_tool_tests_a_unary_hypothesis(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos hypothesis square : 2 -> 4 ; 3 -> 10")
+        assert result.ok, result.text
+        assert result.figures["hypothesis"] == "square"
+        assert result.figures["family"] == "unary"
+        assert result.figures["holds"] is False
+        assert result.figures["checked"] == 2
+        assert result.figures["held"] == 1 and result.figures["failed"] == 1
+        assert result.figures["failure"] == "3 -> 10"
+        assert result.figures["failure_answer"] == "9"
+        assert result.figures["failure_relation"] == "3 * 3 = 9"

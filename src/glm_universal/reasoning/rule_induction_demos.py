@@ -2,6 +2,16 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 535): a unary operation family joins the
+reader: `UNARY_OPERATIONS` declares eight one-input operations (double, halve,
+square, cube, negate, reciprocal, add one, subtract one), demonstrations are
+written `a -> answer` with one input, and `induce_unary`, `work_out_unary`,
+`apply_unary` and `fits_unary` read, apply and check them exactly (a zero
+divisor, such as `reciprocal` on `0`, is undefined); the same contradiction,
+`law` and `ambiguity` refusals hold, an ambiguous unary read asks for a
+separating input, `ask_until_unique` closes the unary ask loop, and
+`test_hypothesis` accepts a unary name on one-input demonstrations.*
+
 *Last altered 30 December 2026 (Phase 534): `test_hypothesis` tests one named
 rule hypothesis -- a declared operation, a compound rule or an affine rule
 `affine(p, q)` -- against the demonstrations and answers whether it holds,
@@ -133,7 +143,11 @@ family `p * a + q * b`: two demonstrations with input pairs that are not
 proportional fix one exact rational pair `(p, q)`, the rule is named
 `affine(p, q)`, applies and solves for either operand exactly, and is checked
 and separated like a declared operation.  `fit_affine` reads `p` and `q`
-directly.  Each demonstration gives two inputs and the worked
+directly.  A one-input demonstration (``2 -> 4``) takes the unary path:
+`UNARY_OPERATIONS` declares eight one-input operations (double, halve,
+square, cube, negate, reciprocal, add one, subtract one), and
+`induce_unary`/`work_out_unary` read, apply and check them exactly with the
+same refusals and ask loop.  Each binary demonstration gives two inputs and the worked
 answer (``2, 3 -> 6``).  The module tries each declared operation on the
 demonstration inputs and keeps the operations that reproduce every worked
 answer.  When exactly one operation fits, it applies that operation to a new
@@ -188,10 +202,13 @@ from fractions import Fraction
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 __all__ = ["OPERATIONS", "COMPOUNDS", "AFFINE_FAMILY", "fit_affine",
-           "parse_demonstration", "parse_inputs",
+           "UNARY_OPERATIONS", "parse_demonstration", "parse_inputs",
+           "parse_unary_demonstration", "parse_unary_input",
            "fits", "apply_rule", "solve_for", "check_answer",
            "test_hypothesis", "induce_rule",
-           "work_out", "ask_until_unique", "decision_tree"]
+           "work_out", "fits_unary", "apply_unary", "induce_unary",
+           "work_out_unary",
+           "ask_until_unique", "decision_tree"]
 
 #: The default number of separating demonstrations the ask loop asks for.
 _ASK_BUDGET = 8
@@ -238,6 +255,28 @@ _ALL_NAMES: Tuple[str, ...] = _NAMES + COMPOUND_NAMES
 #: The declared affine rule family: a rational parameter ``p`` times the first
 #: input plus a rational parameter ``q`` times the second input.
 AFFINE_FAMILY = "p * a + q * b"
+
+#: The declared unary operations, each as ``(name, says, described)``: one
+#: input ``a`` and one answer.
+UNARY_OPERATIONS: Tuple[Tuple[str, str, str], ...] = (
+    ("double", "2 * a", "2 * {a}"),
+    ("halve", "a / 2", "{a} / 2"),
+    ("square", "a * a", "{a} * {a}"),
+    ("cube", "a * a * a", "{a} * {a} * {a}"),
+    ("negate", "-a", "-({a})"),
+    ("reciprocal", "1 / a", "1 / {a}"),
+    ("add one", "a + 1", "{a} + 1"),
+    ("subtract one", "a - 1", "{a} - 1"),
+)
+
+_UNARY_NAMES: Tuple[str, ...] = tuple(name for name, _s, _t
+                                      in UNARY_OPERATIONS)
+
+_UNARY_SAYS: Dict[str, str] = {name: says
+                               for name, says, _t in UNARY_OPERATIONS}
+
+_UNARY_DESCRIBED: Dict[str, str] = {name: text
+                                    for name, _s, text in UNARY_OPERATIONS}
 
 
 def _affine_name(p: Fraction, q: Fraction) -> str:
@@ -754,6 +793,238 @@ def fits(name: str, demonstrations: Sequence[Tuple[Fraction, Fraction, Fraction]
             return False
     return True
 
+def _all_unary(lines: Sequence[str]) -> bool:
+    """Whether every demonstration line has one input, not two."""
+    if not lines:
+        return False
+    for line in lines:
+        if not isinstance(line, str) or "->" not in line:
+            return False
+        if "," in line.split("->", 1)[0]:
+            return False
+    return True
+
+
+def parse_unary_demonstration(line: str) -> Optional[Tuple[Fraction, Fraction]]:
+    """Read ``a -> answer`` as two exact rationals; ``None`` if malformed."""
+    parts = line.split("->")
+    if len(parts) != 2 or "," in parts[0]:
+        return None
+    a, answer = _number(parts[0]), _number(parts[1])
+    if a is None or answer is None:
+        return None
+    return a, answer
+
+
+def parse_unary_input(line: str) -> Optional[Fraction]:
+    """Read ``a`` as one exact rational; ``None`` if malformed."""
+    if "," in line or "->" in line:
+        return None
+    return _number(line)
+
+
+def apply_unary(name: str, a: Fraction) -> Optional[Fraction]:
+    """Apply one declared unary operation exactly; ``None`` on a zero divisor."""
+    if name == "double":
+        return 2 * a
+    if name == "halve":
+        return a / 2
+    if name == "square":
+        return a * a
+    if name == "cube":
+        return a * a * a
+    if name == "negate":
+        return -a
+    if name == "reciprocal":
+        if a == 0:
+            return None
+        return 1 / a
+    if name == "add one":
+        return a + 1
+    if name == "subtract one":
+        return a - 1
+    raise ValueError(f"unknown unary operation {name!r}")
+
+
+def fits_unary(name: str, demonstrations: Sequence[Tuple[Fraction, Fraction]]) -> bool:
+    """Whether one unary operation reproduces every worked answer exactly."""
+    for a, answer in demonstrations:
+        got = apply_unary(name, a)
+        if got is None or got != answer:
+            return False
+    return True
+
+
+def _unary_refusal(precondition: str, text: str, witness: str = "",
+                   rule: str = "") -> Dict[str, object]:
+    return {"ok": False, "answer": "", "value": "", "rule": rule,
+            "says": _UNARY_SAYS.get(rule, ""), "tied": [],
+            "precondition": precondition, "witness": witness, "ask_for": {},
+            "family": "unary", "text": text}
+
+
+def _probe_unary(tied: Sequence[str]) -> Dict[str, object]:
+    """A unary demonstration input that separates the tied unary rules."""
+    for step in range(1, 10):
+        a = Fraction(step)
+        values = {name: apply_unary(name, a) for name in tied}
+        if any(v is None for v in values.values()):
+            continue
+        if len({str(v) for v in values.values()}) > 1:
+            return {"input": render(a),
+                    "answers": {name: render(v) for name, v in values.items()}}
+    return {}
+
+
+def _unary_contradictions(lines: Sequence[str],
+                          parsed: Sequence[Tuple[Fraction, Fraction]]
+                          ) -> List[Dict[str, object]]:
+    """Unary inputs given different stated answers by the demonstrations."""
+    order: List[Fraction] = []
+    seen: Dict[Fraction, List[Tuple[Fraction, str]]] = {}
+    for line, (a, answer) in zip(lines, parsed):
+        if a not in seen:
+            seen[a] = []
+            order.append(a)
+        if all(value != answer for value, _line in seen[a]):
+            seen[a].append((answer, line))
+    found: List[Dict[str, object]] = []
+    for a in order:
+        entries = seen[a]
+        if len(entries) > 1:
+            found.append({
+                "input": render(a),
+                "answers": [render(value) for value, _line in entries],
+                "demonstrations": [line for _value, line in entries],
+            })
+    return found
+
+
+def induce_unary(demonstrations: Sequence[str]) -> Dict[str, object]:
+    """Read the unique declared unary rule that fits every demonstration.
+
+    Each demonstration gives one input and its worked answer (``2 -> 4``).
+    Returns ``ok: True`` with the rule name, its words and ``family``
+    ``unary``, or a refusal naming the precondition that failed: ``data`` for
+    no demonstration or a value that is not a rational, ``contradiction`` when
+    the same input has different stated answers, ``law`` when no declared
+    unary operation fits every demonstration, and ``ambiguity`` when more than
+    one fits (with every tied rule and a separating input in ``ask_for``).
+    """
+    if not demonstrations:
+        return _unary_refusal(
+            "data", "refused: no demonstration is given, so no unary rule "
+            "can be read", "no demonstration")
+    parsed: List[Tuple[Fraction, Fraction]] = []
+    for line in demonstrations:
+        got = parse_unary_demonstration(line)
+        if got is None:
+            return _unary_refusal(
+                "data", f"refused: the demonstration {line!r} is not one "
+                "rational and a worked rational answer", line)
+        parsed.append(got)
+    contradicted = _unary_contradictions(demonstrations, parsed)
+    if contradicted:
+        return {**_contradiction_refusal(contradicted),
+                "family": "unary"}
+    tied = [name for name in _UNARY_NAMES if fits_unary(name, parsed)]
+    if not tied:
+        return _unary_refusal(
+            "law", "refused: no declared unary operation fits every "
+            "demonstration, so no unary rule is read",
+            "none of the declared unary operations")
+    if len(tied) > 1:
+        probe = _probe_unary(tied)
+        ask = ""
+        if probe:
+            answers = ", ".join(f"{name} gives {value}"
+                                 for name, value in probe["answers"].items())
+            ask = (f"; ask for a demonstration with input {probe['input']} "
+                   f"({answers}) to settle the tie")
+        return {**_unary_refusal(
+            "ambiguity",
+            "refused: more than one declared unary operation fits every "
+            "demonstration: " + ", ".join(tied) + ask,
+            ", ".join(tied)),
+            "tied": tied, "ask_for": probe}
+    name = tied[0]
+    says = _UNARY_SAYS[name]
+    return {"ok": True, "answer": "", "value": "", "rule": name,
+            "says": says, "tied": [name], "precondition": "",
+            "witness": "", "ask_for": {}, "family": "unary",
+            "text": f"the unary rule is {name}: {says}"}
+
+
+def work_out_unary(demonstrations: Sequence[str],
+                   new_input: str) -> Dict[str, object]:
+    """Read the unary rule and apply it to one new input or check an answer.
+
+    A new input is one rational (``5``), which asks for the answer, or one
+    rational and a stated answer (``4 -> 17``), which checks whether that
+    answer holds under the unique unary rule (``holds``, ``stated``, the
+    exact rule answer in ``answer``/``value``, ``described`` and
+    ``relation``).  A zero divisor is a ``data`` refusal.
+    """
+    read = induce_unary(demonstrations)
+    if not read["ok"]:
+        return read
+    name = str(read["rule"])
+    says = _UNARY_SAYS[name]
+    text_input = str(new_input).strip()
+    if "->" in text_input:
+        parts = text_input.split("->")
+        if len(parts) != 2 or "," in parts[0]:
+            return _unary_refusal(
+                "data", f"refused: the proposed unary answer "
+                f"{new_input!r} is not 'a -> answer'", new_input, name)
+        a = parse_unary_input(parts[0])
+        target = _number(parts[1])
+        if a is None or target is None:
+            return _unary_refusal(
+                "data", f"refused: the proposed unary answer "
+                f"{new_input!r} is not one rational and a stated rational "
+                "answer", new_input, name)
+        value = apply_unary(name, a)
+        if value is None:
+            return _unary_refusal(
+                "data", "refused: the chosen unary operation divides by "
+                "zero on the proposed answer, so no answer is defined",
+                new_input, name)
+        rendered = render(value)
+        stated = render(target)
+        described = _UNARY_DESCRIBED[name].format(a=render(a))
+        relation = f"{described} = {rendered}"
+        holds = value == target
+        if holds:
+            words = (f"{relation} holds under {name}: the stated worked "
+                     f"answer {stated} is correct")
+        else:
+            words = (f"{relation} under {name}: the stated worked answer "
+                     f"{stated} does not hold; the rule gives {rendered}")
+        return {"ok": True, "answer": rendered, "value": rendered,
+                "rule": name, "says": says, "tied": [name],
+                "precondition": "", "witness": "", "ask_for": {},
+                "family": "unary", "described": described,
+                "relation": relation, "holds": holds, "stated": stated,
+                "text": words}
+    a = parse_unary_input(text_input)
+    if a is None:
+        return _unary_refusal(
+            "data", f"refused: the new input {new_input!r} is not one "
+            "rational", new_input, name)
+    value = apply_unary(name, a)
+    if value is None:
+        return _unary_refusal(
+            "data", "refused: the chosen unary operation divides by zero "
+            "on the new input, so no answer is defined", new_input, name)
+    rendered = render(value)
+    described = _UNARY_DESCRIBED[name].format(a=render(a))
+    return {"ok": True, "answer": rendered, "value": rendered,
+            "rule": name, "says": says, "tied": [name],
+            "precondition": "", "witness": "", "ask_for": {},
+            "family": "unary", "described": described,
+            "text": f"{described} = {rendered}"}
+
 
 def _conflicts(lines: Sequence[str],
                parsed: Sequence[Tuple[Fraction, Fraction, Fraction]]) -> List[Dict[str, str]]:
@@ -1105,6 +1376,8 @@ def work_out(demonstrations: Sequence[str],
     demonstration lines in ``contradiction`` and ``contradictions``, and
     nothing is filled.
     """
+    if _all_unary(demonstrations):
+        return work_out_unary(demonstrations, new_input)
     complete: List[str] = []
     pending: List[Tuple[str, Optional[Fraction], Optional[Fraction],
                         Optional[Fraction], str]] = []
@@ -1424,6 +1697,12 @@ def check_answer(demonstrations: Sequence[str],
     point for callers that check one answer; ``work_out`` accepts the same
     proposal as its new pair.
     """
+    if _all_unary(demonstrations):
+        if parse_unary_demonstration(proposed) is None:
+            return _unary_refusal(
+                "data", f"refused: the proposed unary answer {proposed!r} "
+                "is not one rational and a worked rational answer", proposed)
+        return work_out_unary(demonstrations, proposed)
     if parse_demonstration(proposed) is None:
         return _refusal("data", "refused: the proposed worked answer "
                         f"{proposed!r} is not two rationals and a worked "
@@ -1437,6 +1716,73 @@ def _hypothesis_refusal(precondition: str, text: str, witness: str,
     return {**_refusal(precondition, text, witness),
             "hypothesis": hypothesis, "holds": None, "checked": 0,
             "held": 0, "failed": 0, "failure": {}, "p": "", "q": ""}
+
+
+def _test_unary_hypothesis(demonstrations: Sequence[str], lowered: str,
+                           clean: str) -> Dict[str, object]:
+    """Test one named unary hypothesis against one-input demonstrations."""
+    if lowered in _UNARY_SAYS:
+        name: Optional[str] = lowered
+    elif lowered in _SAYS:
+        return _hypothesis_refusal(
+            "data", f"refused: {clean!r} is a binary rule, but these "
+            "demonstrations each have one input; give a unary operation",
+            clean, clean)
+    elif _affine_parts(lowered) is not None:
+        return _hypothesis_refusal(
+            "data", f"refused: {clean!r} is an affine binary rule, but these "
+            "demonstrations each have one input; give a unary operation",
+            clean, clean)
+    else:
+        return _hypothesis_refusal(
+            "data", f"refused: {clean!r} is not a declared operation, a "
+            "compound rule, an affine rule or a unary operation, so it "
+            "cannot be tested", clean, clean)
+    parsed: List[Tuple[Fraction, Fraction]] = []
+    for line in demonstrations:
+        got = parse_unary_demonstration(line)
+        if got is None:
+            return _hypothesis_refusal(
+                "data", f"refused: the demonstration {line!r} is not one "
+                "rational and a worked rational answer", line, name)
+        parsed.append(got)
+    held = 0
+    failure: Dict[str, str] = {}
+    for line, (a, answer) in zip(demonstrations, parsed):
+        value = apply_unary(name, a)
+        described = _UNARY_DESCRIBED[name].format(a=render(a))
+        if value is not None and value == answer:
+            held += 1
+            continue
+        if not failure:
+            if value is None:
+                failure = {"demonstration": line, "stated": render(answer),
+                           "answer": "", "described": described,
+                           "relation": f"{described} is undefined"}
+            else:
+                failure = {"demonstration": line,
+                           "stated": render(answer),
+                           "answer": render(value),
+                           "described": described,
+                           "relation": f"{described} = {render(value)}"}
+    failed = len(parsed) - held
+    holds = failed == 0
+    says = _UNARY_SAYS[name]
+    plural = "demonstration" if len(parsed) == 1 else "demonstrations"
+    if holds:
+        words = (f"the hypothesis {name} ({says}) holds on every one of "
+                 f"the {len(parsed)} {plural}")
+    else:
+        words = (f"the hypothesis {name} ({says}) does not hold: it first "
+                 f"fails on {failure['demonstration']!r} "
+                 f"({failure['relation']}, stated {failure['stated']}); it "
+                 f"fails on {failed} of {len(parsed)} {plural}")
+    return {"ok": True, "answer": "", "value": "",
+            "rule": name if holds else "", "says": says,
+            "hypothesis": name, "holds": holds, "checked": len(parsed),
+            "held": held, "failed": failed, "failure": failure,
+            "precondition": "", "witness": "", "tied": [], "ask_for": {},
+            "p": "", "q": "", "family": "unary", "text": words}
 
 
 def test_hypothesis(demonstrations: Sequence[str],
@@ -1466,6 +1812,13 @@ def test_hypothesis(demonstrations: Sequence[str],
             "can be tested", "no demonstration")
     clean = str(hypothesis)
     lowered = clean.strip().lower()
+    if _all_unary(demonstrations):
+        return _test_unary_hypothesis(demonstrations, lowered, clean)
+    if lowered in _UNARY_SAYS:
+        return _hypothesis_refusal(
+            "data", f"refused: {clean!r} is a unary operation, but these "
+            "demonstrations each have two inputs; give one input per "
+            "demonstration", clean, lowered)
     affine = _affine_parts(lowered)
     if lowered in _SAYS:
         name: Optional[str] = lowered
@@ -1474,8 +1827,8 @@ def test_hypothesis(demonstrations: Sequence[str],
     else:
         return _hypothesis_refusal(
             "data", f"refused: {clean!r} is not a declared operation, a "
-            "compound rule or an affine rule, so it cannot be tested",
-            clean, clean)
+            "compound rule, an affine rule or a unary operation, so it "
+            "cannot be tested", clean, clean)
     parsed: List[Tuple[Fraction, Fraction, Fraction]] = []
     for line in demonstrations:
         got = parse_demonstration(line)

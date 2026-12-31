@@ -21,6 +21,15 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 535: `rule_induction_demos.py` gains a
+unary operation family `UNARY_OPERATIONS` -- eight one-input operations
+(double, halve, square, cube, negate, reciprocal, add one, subtract one) --
+read from one-input demonstrations (`2 -> 4 ; 3 -> 9 ? 5`), with exact answers,
+a proposed-answer check, a zero-divisor refusal, contradiction, `law` and
+`ambiguity` refusals, a separating input probe, the ask loop and unary
+hypotheses in `test_hypothesis`; `tool rule demos 2 -> 4 ; 3 -> 9 ? 5` reaches
+them and the usage lists the eight unary operations).
+
 Last altered 30 December 2026 (Phase 534: `rule_induction_demos.py` gains
 `test_hypothesis`, which tests one named rule hypothesis -- a declared
 operation, a compound rule or an affine rule `affine(p, q)` -- against the
@@ -6965,16 +6974,23 @@ def _rule_demos(arg: str) -> ToolResult:
     `affine(p, q)`) against the demonstrations and reports `hypothesis`,
     `holds`, `checked`, `held`, `failed` and the first failed demonstration in
     `failure`, `failure_stated`, `failure_answer` and `failure_relation`.
-    About 1 ms.
+    One-input demonstrations (`a -> answer`, for example `2 -> 4 ; 3 -> 9 ?
+    5`) reach the declared unary operation family (`UNARY_OPERATIONS`:
+    double, halve, square, cube, negate, reciprocal, add one, subtract one),
+    which reads, applies and checks a unary rule, and `hypothesis <unary
+    rule> : a -> answer ; ...` tests a unary hypothesis.  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
+    unary_usage = "tool rule demos a -> answer ; ... ? a"
     solve_usage = "tool rule demos a, b -> answer ; ... ? ?, b -> answer"
     ask_usage = "tool rule demos a, b -> answer ; ... ? a, b ! answer ; ..."
     hypothesis_usage = ("tool rule demos hypothesis <rule> : a, b -> answer ; ...")
     text = arg.strip()
     if not text:
         names = ", ".join(f"{name} ({says})" for name, says, _d in rid.OPERATIONS)
+        unary_names = ", ".join(f"{name} ({says})"
+                                for name, says, _d in rid.UNARY_OPERATIONS)
         return ToolResult(
             True,
             f"rule demos: {len(rid.OPERATIONS)} declared operations: {names}; "
@@ -6985,12 +7001,17 @@ def _rule_demos(arg: str) -> ToolResult:
             f"closure of the ask loop with supplied answers, e.g. "
             f"`{ask_usage}`; or read an affine rule p * a + q * b from two "
             f"demonstrations with non-proportional inputs, e.g. "
-            f"`tool rule demos 2, 3 -> 7 ; 4, 5 -> 13 ? 6, 7`; or test a named "
+            f"`tool rule demos 2, 3 -> 7 ; 4, 5 -> 13 ? 6, 7`; or read one "
+            f"unary rule with `{unary_usage}`, e.g. "
+            f"`tool rule demos 2 -> 4 ; 3 -> 9 ? 5`; or test a named "
             f"rule hypothesis with `{hypothesis_usage}`, e.g. "
-            f"`tool rule demos hypothesis multiply : 2, 3 -> 6 ; 4, 5 -> 21`",
+            f"`tool rule demos hypothesis multiply : 2, 3 -> 6 ; 4, 5 -> 21`; "
+            f"unary operations: {len(rid.UNARY_OPERATIONS)}: {unary_names}",
             # figures below keep the declared operation count and names
             {"operations": len(rid.OPERATIONS),
              "operation_names": [name for name, _s, _d in rid.OPERATIONS],
+             "unary_operations": len(rid.UNARY_OPERATIONS),
+             "unary_names": [name for name, _s, _d in rid.UNARY_OPERATIONS],
              "takes": usage})
     supplied_answers: Optional[List[str]] = None
     if text.lower().startswith("hypothesis "):
@@ -7068,6 +7089,7 @@ def _rule_demos(arg: str) -> ToolResult:
             for item in (got.get("filled") or []) if "missing" in item],
         "holds": (bool(got["holds"]) if got.get("holds") is not None
                   else None),
+        "family": str(got.get("family", "")),
         "hypothesis": str(got.get("hypothesis", "")),
         "failure": str(failure.get("demonstration", "")),
         "failure_stated": str(failure.get("stated", "")),
@@ -8055,8 +8077,9 @@ TOOLS: Tuple[Tool, ...] = (
          takes="no argument, or 'optimal', 'access' or 'noise'"),
     # 30 December 2026 (Phase 517): the rule-induction demonstration reader.
     Tool("rule demos", "reasoning.rule_induction_demos", "read one exact "
-         "binary rule from several worked demonstrations of an operation on "
-         "rational numbers (`a, b -> answer`), apply the unique fitting "
+         "rule from several worked demonstrations of an operation on rational "
+         "numbers (`a, b -> answer`, or one input `a -> answer` for the unary "
+         "operation family), apply the unique fitting "
          "operation to a new pair, solve a missing input operand that gives a "
          "stated answer, check one or several proposed worked answers against "
          "the same rule and report whether each holds with the exact rule "
@@ -8073,8 +8096,9 @@ TOOLS: Tuple[Tool, ...] = (
          _rule_demos, takes="a, b -> answer ; ... ? a, b, or a, b -> answer ; "
          "c, d -> answer to check several proposals, or ? ?, b -> answer to "
          "solve a missing operand, or ! answer ; ... to close the ask loop, "
-         "or hypothesis <rule> : a, b -> answer ; ... to test a named rule "
-         "hypothesis (a declared operation, a compound rule or an affine rule), "
+         "or a -> answer ; ... ? a to read a unary rule, or hypothesis <rule> : "
+         "a, b -> answer ; ... to test a named rule hypothesis (a declared "
+         "operation, a compound rule, an affine rule or a unary operation), "
          "or nothing for the declared operations (single operations, then "
          "compound rules such as multiply then add); an ambiguous read reports "
          "the minimal decision tree for the tie"),
