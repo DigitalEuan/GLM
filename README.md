@@ -90,7 +90,7 @@ through <!--figure:query-kinds-->32 query kinds<!--/figure-->, one of which
 dispatches <!--figure:report-subjects-->68 report subjects<!--/figure-->.
 The formal development is
 [`src/lean/RequestProject/GLM/`](src/lean/RequestProject/GLM/README.md),
-<!--figure:lean-files-->435 Lean files<!--/figure--> with no `sorry`, built
+<!--figure:lean-files-->439 Lean files<!--/figure--> with no `sorry`, built
 from the repository root with `lake build` (or `scripts/rebuild_lean.sh`, which
 also writes the axiom audit log).
 

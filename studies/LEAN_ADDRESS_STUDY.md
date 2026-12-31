@@ -120,9 +120,9 @@ not written down here; it is emitted:
 
 Written into a sentence, so that a reader who stops here has the size of what
 follows: the reader addresses
-<!--figure:lean-declarations-->9,859<!--/figure--> declarations over
-<!--figure:lean-declaration-files-->429<!--/figure--> files, which is every
-file of <!--figure:lean-files-->435 Lean files<!--/figure--> the development
+<!--figure:lean-declarations-->9,961<!--/figure--> declarations over
+<!--figure:lean-declaration-files-->433<!--/figure--> files, which is every
+file of <!--figure:lean-files-->439 Lean files<!--/figure--> the development
 holds — no Lean file of this repository is outside the corpus this study
 measures.
 

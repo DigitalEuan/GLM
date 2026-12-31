@@ -33,6 +33,10 @@ check runs, no stored measurement is retaken and no Lean verification is
 claimed.
 
 *Created 21 December 2026 (Phase 437, DIMENSIONS_REQUEST_STUDY).*
+*Altered 31 December 2026 (Phase 540): the four supplied modules are installed
+at their target paths and imported by `AxiomAuditAll.lean`; the overlap and
+clash counts compare them with the rest of the tree, and no Lean verification
+is claimed.*
 """
 
 from __future__ import annotations
@@ -293,11 +297,20 @@ def lean_report() -> Dict[str, object]:
 #  3. the tree comparison, the clash count and the overlap map
 # ---------------------------------------------------------------------------
 
-def _tree_declarations() -> List[Dict[str, str]]:
-    """Every declaration in the tree's Lean files: bare, qualified, file."""
+def _tree_declarations(exclude_targets: bool = False) -> List[Dict[str, str]]:
+    """Every declaration in the tree's Lean files: bare, qualified, file.
+
+    With ``exclude_targets`` the four installed supplied modules are left out,
+    so the overlap and clash counts compare the supplied declarations with the
+    rest of the tree rather than with themselves.  *(31 December 2026,
+    Phase 540.)*
+    """
     out: List[Dict[str, str]] = []
     lean_root = constants.REPOSITORY_ROOT / "src/lean"
+    skip = set(TARGETS.values()) if exclude_targets else set()
     for path in sorted(lean_root.rglob("*.lean")):
+        if str(path.relative_to(lean_root)) in skip:
+            continue
         stack: List[str] = []
         for line in path.read_text(encoding="utf-8",
                                    errors="ignore").splitlines():
@@ -344,7 +357,7 @@ def tree_report() -> Dict[str, object]:
     scan = lean_report()
     supplied_names = {name for row in scan["files"]
                       for name in row["names"]}
-    tree_decls = _tree_declarations()
+    tree_decls = _tree_declarations(exclude_targets=True)
     bare_tree = {row["bare"] for row in tree_decls}
     overlap = sorted(supplied_names & bare_tree)
     overlap_rows = []
@@ -377,9 +390,13 @@ def tree_report() -> Dict[str, object]:
             "namespace": (_NAMESPACE.search(text).group(1)
                           if exists and _NAMESPACE.search(text) else ""),
         })
+    installed = all(row["exists"] for row in targets)
     return {
         "targets": targets,
         "targets_free": sum(1 for row in targets if not row["exists"]),
+        "installed": installed,
+        "installed_and_audited": bool(installed
+                                      and all(audit["names"].values())),
         "audit": audit,
         "supplied_declarations": len(supplied_names),
         "bare_overlap": len(overlap_rows),
@@ -396,7 +413,7 @@ def headlines_report() -> Dict[str, object]:
     lean_root = constants.REPOSITORY_ROOT / "src/lean"
     scan = lean_report()
     by_file = {str(row["file"]): row for row in scan["files"]}
-    tree_decls = _tree_declarations()
+    tree_decls = _tree_declarations(exclude_targets=True)
     bare_tree = {row["bare"]: row["file"] for row in tree_decls}
     rows: List[Dict[str, object]] = []
     for supplied_file, name, tree_file, tree_name in HEADLINES:
@@ -555,7 +572,7 @@ def place_report() -> Dict[str, object]:
             tree_root / "src/lean/RequestProject/GLM/Main.lean").is_file(),
         "tree_lean_files": tree["tree_lean_files"],
         "audit_imports": tree["audit"]["imports"],
-        "files_installed": False,
+        "files_installed": bool(tree["installed_and_audited"]),
         "lean_verified": False,
     }
 
@@ -613,17 +630,17 @@ MARKS: Tuple[Tuple[str, str], ...] = (
            "and a recorded `native_decide` count"),
     ("R3", "every docstring name of `Bounds`, `GolayOptimal` and `Mirror`, "
            "and the objects named in `Golay`, is a declaration of that file"),
-    ("R4", "the four target paths are absent from the tree, "
-           "`AxiomAuditAll.lean` names none, and 0 supplied declarations "
-           "clash by fully qualified name"),
+    ("R4", "the four supplied modules are installed at the target paths, "
+           "`AxiomAuditAll.lean` imports all four, and 0 supplied "
+           "declarations clash with the rest of the tree by qualified name"),
     ("R5", "each of the eight headline results is proved in the tree (under "
            "the named tree file and name) or is new and absent by name"),
     ("R6", "the folder's finite arithmetic holds exactly: the enumerator, "
            "the bounds, the 43.24 % share, the one-sixth weight-4 share and "
            "the 2 / 3 bit observation costs"),
-    ("R7", "the placement is clean: 4 free paths, equal toolchain, a root "
-           "`Main.lean` with 0 declarations, no file installed and no Lean "
-           "claim"),
+    ("R7", "the placement is clean: the four modules are installed and "
+           "audited, equal toolchain, a root `Main.lean` with 0 declarations, "
+           "and no Lean verification claimed"),
     ("R8", "the audit is reachable, exact and clean: 0 float sites, supplied "
            "bytes unchanged, the register row moves, and no held check, "
            "stored retake or Lean claim"),
@@ -671,8 +688,9 @@ def _holds(rep: Dict[str, object]) -> Dict[str, bool]:
         and len(by_file["GLM/GolayOptimal.lean"]["doc_names"]) >= 8
         and len(by_file["GLM/Mirror.lean"]["doc_names"]) >= 8)
     r4 = bool(
-        tree["targets_free"] == 4
-        and not any(tree["audit"]["names"].values())
+        tree["targets_free"] == 0
+        and tree["installed"] is True
+        and all(tree["audit"]["names"].values())
         and tree["clashes_count"] == 0
         and tree["supplied_declarations"] == 99
         and tree["bare_overlap"] > 0)
@@ -681,12 +699,12 @@ def _holds(rep: Dict[str, object]) -> Dict[str, bool]:
               and headlines["new"] > 0)
     r6 = bool(numbers["all_hold"] is True)
     r7 = bool(
-        place["targets_free"] == 4
+        place["targets_free"] == 0
         and place["toolchain_equal"] is True
         and place["toolchain_item"] == "leanprover/lean4:v4.28.0"
         and place["main_declarations"] == 0
         and place["main_imports"] == ["Mathlib"]
-        and place["files_installed"] is False
+        and place["files_installed"] is True
         and place["lean_verified"] is False)
     r8 = bool(
         static["float_sites"] == {}
@@ -738,7 +756,7 @@ def report() -> Dict[str, object]:
         "held_checks_run": False,
         "stored_measurement_not_retaken": True,
         "lean_verified": False,
-        "supplied_module_imported": False,
+        "supplied_module_imported": True,
     }
     facts["marks"] = marks_report(facts)
     return facts
@@ -791,10 +809,12 @@ def summary_lines(rep: Optional[Dict[str, object]] = None) -> List[str]:
          f"{sum(1 for ok in by_file['GLM/Golay.lean']['doc_names'].values() if ok)}"
          f"/{len(GOLAY_OBJECTS)}; missing {missing_docs}"),
         (f"tree comparison: {tree['targets_free']}/4 target paths free; "
-         f"AxiomAuditAll names none ({tree['audit']['names']}); "
+         f"installed and audited {tree['installed_and_audited']} "
+         f"(AxiomAuditAll imports all four: {tree['audit']['names']}); "
          f"{tree['supplied_declarations']} supplied declarations, "
-         f"{tree['bare_overlap']} bare names also occur in the tree, "
-         f"{tree['clashes_count']} qualified-name clashes with namespace GLM; "
+         f"{tree['bare_overlap']} bare names also occur outside them in the "
+         f"tree, {tree['clashes_count']} qualified-name clashes with the "
+         f"rest of the tree; "
          f"tree Lean files {tree['tree_lean_files']}; tree's own Golay files: "
          f"{related}"),
         (f"headline overlap: {headlines['proved_in_tree']} of "
@@ -818,14 +838,14 @@ def summary_lines(rep: Optional[Dict[str, object]] = None) -> List[str]:
          f"{place['main_declarations']} declarations, imports "
          f"{place['main_imports']}; tree root Main.lean "
          f"{place['tree_root_main']}, GLM/Main.lean {place['tree_glm_main']}; "
-         f"tree audit imports {place['audit_imports']}; no file installed "
-         f"({place['files_installed']}), no Lean claim "
+         f"tree audit imports {place['audit_imports']}; files installed "
+         f"({place['files_installed']}), Lean claim "
          f"({place['lean_verified']})"),
-        ("folder answer: the four files are not in the tree and any addition "
-         "needs the owner's build; the tree already proves their optimality "
-         "and sextet main results as GLM.Golay24.*, and their new material is "
-         "the parameter-free Bounds and the side-information Mirror results, "
-         "which can be placed with 0 qualified-name clash."),
+        ("folder answer: the four supplied modules are installed at their "
+         "target paths and imported by AxiomAuditAll.lean with 0 qualified-name "
+         "clash against the rest of the tree; no Lean verification is claimed "
+         "until the owner's build record, and the new material is the "
+         "parameter-free Bounds and side-information Mirror results."),
     ]
 
 

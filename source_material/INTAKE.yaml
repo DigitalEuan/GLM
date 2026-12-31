@@ -5854,7 +5854,7 @@ items:
       the octad profile 15/384/360), and the 2^24 census and the two benchmarks re-run byte-identically;
       the Lean marks I1 to I6 are the debt.
     date: 10 December 2026
-  stage: tested
+  stage: lean_written
   studies:
   - DIMENSIONS_ARISTOTLE_STUDY
   - DIMENSIONS_CERTIFICATE_STUDY
@@ -5896,6 +5896,59 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
     date: 21 December 2026
     fingerprint: sha256:15ee9e0c3bfcea653c5e5f2eebb57c3bea7f9cf9c7d0af5f07adcd71e3140ba6
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 31 December 2026
+    fingerprint: sha256:a37aed42067c4594c50ccc727ac463b52ca7d2757066f7b79391bc08f615f934
+  - test: tests/test_dimensions_request.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:a37aed42067c4594c50ccc727ac463b52ca7d2757066f7b79391bc08f615f934
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 31 December 2026
+    fingerprint: sha256:a0e975cff1e49dc0bc992ade51f2efaac3190a795927db16e17707950a54710b
+  - test: tests/test_dimensions_request.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:a0e975cff1e49dc0bc992ade51f2efaac3190a795927db16e17707950a54710b
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 31 December 2026
+    fingerprint: sha256:59da98cc4f18410262389d6e0e556ea0c118ea33a475d69af2dc5a38c84f6162
+  - test: tests/test_dimensions_request.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:59da98cc4f18410262389d6e0e556ea0c118ea33a475d69af2dc5a38c84f6162
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 31 December 2026
+    fingerprint: sha256:ce28ff5a55cbc1f8c5b356c90788512d068a6443a260a55cbb654f6bf2cc2305
+  - test: tests/test_dimensions_request.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:ce28ff5a55cbc1f8c5b356c90788512d068a6443a260a55cbb654f6bf2cc2305
+  lean:
+  - Bounds
+  - Golay
+  - GolayOptimal
+  - Mirror
+  lean_deferred:
+    decision: 'The Lean build is the last check of the lane, not a toll gate on the way: owner''s
+      decision of 5 December 2026 (AGENTS.md section 5, ITERATE.md section 0.4).'
+    why: Lean is not installed in this workspace; the four supplied Lean modules Bounds, Golay, GolayOptimal
+      and Mirror are installed in the tree, imported by AxiomAuditAll.lean and pass the static check
+      here, and the owner's scripts/rebuild_lean.sh has no build record yet. The check stays outstanding
+      until the owner's build confirms it (confirm-build).
+    date: 31 December 2026
   glm_use:
     command: .venv/bin/python src/GLM.py -q "show the dimensions request"
     date: 21 December 2026
@@ -5995,11 +6048,7 @@ items:
     item root; tree has 438 Lean files. No file installed and no Lean verification claimed; folder
     RequestProject/ moves from named to taken; item stays tested; tool dimensions request (five topics),
     tools dimensions-request and 10 focused tests pass.'
-  last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the dimensions
-    request" -- the supplied dimensions_aristotle RequestProject Lean folder read against the tree:
-    marks R1-R8 met 8/8; 4 of 8 headline results already proved in the tree as GLM.Golay24.*, 4 new
-    (parameter-free Bounds and side-information Mirror); 0 qualified-name clash; exact arithmetic
-    holds'
+  last_action: '31 December 2026: tests run again: 2 of 2 passed'
   next_step: 'Phase 437 (21 December 2026) read folder `RequestProject/` in `DIMENSIONS_REQUEST_STUDY.md`:
     6 files (5 Lean and one empty .gitkeep, 66,396 bytes, digest 4e74555c...e79a); marks R1-R8 met
     8/8; 1,408 lines and 99 declarations in the chain Bounds -> Golay -> GolayOptimal -> Mirror under
@@ -6016,7 +6065,13 @@ items:
     results; item stays tested. Plan review in DIMENSIONS_REQUEST_STUDY §8.10: P0, P1 and P3 done;
     P2 blocked on the owner Lean build; P4 in progress with the last in-scope ToDo named folder cent_compiler_v12/tests;
     P5 open; P6 ongoing. No held check ran, no stored measurement was retaken and no Lean verification
-    is claimed.'
+    was claimed in Phase 437. Phase 540 (31 December 2026) installs the four supplied modules Bounds,
+    Golay, GolayOptimal and Mirror at src/lean/RequestProject/GLM/, imports all four in AxiomAuditAll.lean
+    (440 imports), passes the static lean_check, updates dimensions_request and its 10 focused tests
+    to the installed state (0 free target paths, installed and audited True, 15 bare-name overlaps
+    outside them, 0 qualified-name clashes against the rest of the tree, 442 tree Lean files), keeps
+    marks R1-R8 met 8/8, and advances the item from tested to Lean written. Owner build (scripts/rebuild_lean.sh,
+    intake confirm-build) remains outstanding; no Lean verification is claimed.'
 - id: exact_arithmetic_study
   path: ToDo/exact_arithmetic_study
   kind: full study
