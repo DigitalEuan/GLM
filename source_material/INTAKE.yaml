@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 30 December 2026
+last_altered: 31 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: done/GLM_IMPROVEMENT_ROADMAP.md
@@ -541,7 +541,7 @@ items:
       shows the loop reads the carrier, not the wording (marks Q1-Q6 missed, Q7 and Q8 met); no Lean
       verification is claimed.'
     date: 21 December 2026
-  stage: study_drafted
+  stage: tested
   studies:
   - NOWMOMENT_V4_STUDY
   - NOWMOMENT_V4_PARTS_STUDY
@@ -580,6 +580,46 @@ items:
     result: pass
     detail: 'passed: 11 tests (Phase 1 query loop audit, six rows, nonsense control)'
     date: 21 December 2026
+  - test: tests/test_nowmoment_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 13 passed'
+    date: 31 December 2026
+    fingerprint: sha256:5129cbaca3ac20a7ac53544b34acc0da872ff3bed91ba26efee47d6cc543a1e6
+  - test: tests/test_now_v4_parts.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:5129cbaca3ac20a7ac53544b34acc0da872ff3bed91ba26efee47d6cc543a1e6
+  - test: tests/test_nowmoment_escalation.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:5129cbaca3ac20a7ac53544b34acc0da872ff3bed91ba26efee47d6cc543a1e6
+  - test: tests/test_nowmoment_query.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 11 passed'
+    date: 31 December 2026
+    fingerprint: sha256:5129cbaca3ac20a7ac53544b34acc0da872ff3bed91ba26efee47d6cc543a1e6
+  - test: tests/test_nowmoment_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 13 passed'
+    date: 31 December 2026
+    fingerprint: sha256:d5b0d5c08b7718178d7aba4912d1b430d1417e94b9c772e9713bd0d35f012236
+  - test: tests/test_now_v4_parts.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:d5b0d5c08b7718178d7aba4912d1b430d1417e94b9c772e9713bd0d35f012236
+  - test: tests/test_nowmoment_escalation.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:d5b0d5c08b7718178d7aba4912d1b430d1417e94b9c772e9713bd0d35f012236
+  - test: tests/test_nowmoment_query.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 11 passed'
+    date: 31 December 2026
+    fingerprint: sha256:d5b0d5c08b7718178d7aba4912d1b430d1417e94b9c772e9713bd0d35f012236
   glm_use:
     command: .venv/bin/python src/GLM.py -q "show the nowmoment query loop"
     date: 21 December 2026
@@ -708,11 +748,7 @@ items:
     chemistry:Si does. Marks Q1-Q6 missed, Q7 and Q8 met (2 of 8); test_nowmoment_query.py has 11
     tests; tool nowmoment query, tools nowmoment-query and four English routes reach it; the supplied
     item bytes are unchanged; no held check ran and no Lean verification is claimed.'
-  last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the nowmoment
-    query loop" -- nowmoment query answers from reasoning/nowmoment_query.py: marks 2/8 met, missed
-    Q1-Q6; the loop names 125 of 142 declared carriers itself at Z with 0 wrong, 0 of 6 states in
-    [0,1), 0 of 6 TAX reproduced, 18 of 18 nonsense pairs trace identically, the six questions resolve
-    1 of 6'
+  last_action: '31 December 2026: tests run again: 4 of 4 passed'
   next_step: 'Phase 1 query loop closed as audited (21 December 2026, Phase 435, NOWMOMENT_QUERY_STUDY:
     marks Q7 and Q8 met, Q1-Q6 missed as findings; 11 tests; `tool nowmoment query`). The carrier
     loop works exactly over carriers (125 of 142 named themselves at Z, 0 wrong); the item six rows
