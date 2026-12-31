@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 31 December 2026 (Phase 548): the new study manifest `CONTEXT_ENERGY_STUDY.yaml` adds one manifest and one resolvable name, so the study pins follow the live census (366 manifests to 367, 338 resolvable names to 339); no tool, opening, intake or reasoning-module count changes.*
 *Last altered 31 December 2026 (Phase 547): `tool mog cube` wires the MOG cube 3D study `MOG_CUBE_3D_STUDY` with five English phrase openings; the pins follow the live census (107 tools, 94 study refs, 266 openings over 88 tools, 399 reasoning modules with 313 reached and 86 declared); the manifest and intake counts do not change.*
 *Last altered 31 December 2026 (Phase 546): the MOG cube 3D study `MOG_CUBE_3D_STUDY` adds one manifest and one resolvable name, so the study pins follow the live census (365 manifests to 366, 337 resolvable names to 338); the read-only `substrate/mog_cube.py` is not a reasoning module and the tool, opening and reasoning-module counts do not change.*
 *Last altered 31 December 2026 (Phase 545): `formula_wheel` advances from study drafted to tested after its four named tests pass (script, ranking 10, operators 21, adapter 5), so the intake stage pins follow the live ledger (study drafted 2, tested 1, Lean written 11); no tool, opening, study-manifest or reasoning-module count changes.*
@@ -339,8 +340,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 88
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 366
-    assert studies["with_resolvable_names"] == 338
+    assert studies["manifests"] == 367
+    assert studies["with_resolvable_names"] == 339
     assert studies["no_dotted_name"] == 28
     assert studies["unresolved"] == []
     intake = report["intake"]

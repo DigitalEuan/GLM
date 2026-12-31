@@ -3,7 +3,7 @@
 :mod:`glm_universal.engineering.context_frames` and
 :mod:`glm_universal.engineering.context_frames_study`.
 
-Fast: the eight declared contexts, the four declared refusals, the probes of
+Fast: the ten declared contexts, the four declared refusals, the probes of
 X3, X4, X5 and X8 (seconds of exact linear algebra), the pin census on a
 handful of names, and the report's shape.  The full pin census of X6 (a
 quarter of an hour) is not taken and nothing is written.
@@ -12,6 +12,9 @@ quarter of an hour) is not taken and nothing is written.
 tests/test_context_frames.py was lost in the October 2026 reorganisation;
 rebuilt from studies/CONTEXT_FRAMES_STUDY.md (§§1, 4, 7) and the
 reconstructed modules.*
+
+*Last altered 31 December 2026 (Phase 548: the ten declared contexts,
+including the two energy contexts).*
 
 *Last altered 18 December 2026 (Phase 338: the eight declared contexts;
 Phase 339 review adds this date line).*
@@ -31,11 +34,12 @@ def ask(text):
 
 class TestContexts(unittest.TestCase):
 
-    def test_eight_declared(self):
+    def test_ten_declared(self):
         self.assertEqual(set(cf.CONTEXTS), {
             "energy-delivered", "energy-stored-capacitor",
             "energy-stored-inductor", "oscillator-spring", "oscillator-lc",
-            "rotating-drive", "wave-drive", "generator-lc"})
+            "rotating-drive", "wave-drive", "generator-lc",
+            "energy-kinetic", "energy-thermal"})
         self.assertEqual(cf.CONTEXTS["energy-delivered"].pin, ("energy", "W15"))
         self.assertEqual(cf.CONTEXTS["energy-stored-capacitor"].pin,
                          ("energy", "W3"))
@@ -47,6 +51,12 @@ class TestContexts(unittest.TestCase):
                          (("W9", "W13"), ("angle",)))
         self.assertEqual(cf.CONTEXTS["generator-lc"].join,
                          (("W13", "W14"), ("angular_frequency",)))
+        self.assertEqual(cf.CONTEXTS["energy-kinetic"].pin, ("energy", "W5"))
+        self.assertEqual(cf.CONTEXTS["energy-thermal"].pin, ("energy", "W8"))
+        self.assertEqual(cf.CONTEXTS["energy-kinetic"].reading,
+                         cf.KINETIC_ENERGY_READING)
+        self.assertEqual(cf.CONTEXTS["energy-thermal"].reading,
+                         cf.THERMAL_ENERGY_READING)
 
     def test_read_where(self):
         got = cf.read_where("The energy is delivered over a time.")
@@ -149,7 +159,7 @@ class TestStudy(unittest.TestCase):
         self.assertIn(("energy", ("charge", "voltage")), resolved)
         per_name = len(cfs.pin_questions("energy", names))
         self.assertEqual(per_name, 10 + 5 * 4)
-        self.assertEqual(c["questions"], 3 * per_name + 2 * per_name)
+        self.assertEqual(c["questions"], 3 * per_name + 4 * per_name)
 
     def test_marks_without_the_lost_evidence(self):
         got = cfs.compute(census=False)

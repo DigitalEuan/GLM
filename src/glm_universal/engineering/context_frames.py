@@ -4,9 +4,10 @@ wave.
 
 Phase 170 (``studies/CONTEXT_FRAMES_STUDY.md`` §1).  A question may end
 *across domains where* followed by one or more declared context phrases
-(joined by *and* or a comma).  Eight contexts are declared (:data:`CONTEXTS`),
+(joined by *and* or a comma).  Ten contexts are declared (:data:`CONTEXTS`),
 each with its phrasing and its reason.  The first six are Phase 170's; the
-last two are Phase 338's ``CONTEXT_COUPLINGS_STUDY``:
+next two are Phase 338's ``CONTEXT_COUPLINGS_STUDY``; the last two are
+Phase 548's ``CONTEXT_ENERGY_STUDY``:
 
 =========================  =====================================  ==========================
 context                    phrasing                               what it does
@@ -19,6 +20,8 @@ oscillator-lc              the oscillator is an lc circuit        pins ``angular
 rotating-drive             a rotating body drives the wave        joins ``angle`` across W9/W13
 wave-drive                 a wave drives the oscillator           joins ``angle`` across W9/W13
 generator-lc               a generator drives the lc circuit      joins ``angular_frequency`` across W13/W14
+energy-kinetic             the energy is the kinetic energy of a moving body  pins ``energy`` to W5
+energy-thermal             the energy is the thermal energy of a heated body  pins ``energy`` to W8
 =========================  =====================================  ==========================
 
 The capacitor context also declares its stored-energy reading in words
@@ -44,6 +47,10 @@ the October 2026 reorganisation; rebuilt from studies/CONTEXT_FRAMES_STUDY.md
 engineering/domains.py (``derive_domains``'s ``pins`` and ``junctions``
 parameters), which it reads and does not modify.*
 
+*Last altered 31 December 2026 (Phase 548: adds the two energy contexts
+`energy-kinetic` and `energy-thermal` with their readings; the old eight
+contexts, pins and joins are unchanged).*
+
 *Last altered 18 December 2026 (Phase 344 review: :func:`tie_offer` offers
 all declared pin and join contexts, and each choice is a full across-domains
 follow-up question that answers to its formula).*
@@ -66,6 +73,7 @@ from ..wheels import ALIASES
 from . import domains as dmn
 
 __all__ = ["Context", "CONTEXTS", "PHRASES", "STORED_ENERGY_READING",
+           "KINETIC_ENERGY_READING", "THERMAL_ENERGY_READING",
            "ContextRefusal", "read_where", "frame_of", "derive_in_context",
            "tie_offer"]
 
@@ -98,8 +106,19 @@ STORED_ENERGY_READING: str = (
     "the energy after a steady current has charged the capacitor, "
     "with power taken at the final voltage")
 
-#: The eight declared contexts, keyed by name (the first six are §1 of
-#: CONTEXT_FRAMES_STUDY; the last two are §1 of CONTEXT_COUPLINGS_STUDY).
+#: The moving body's kinetic-energy reading in words (Phase 548).
+KINETIC_ENERGY_READING: str = (
+    "the kinetic energy of a moving body, one half of mass times "
+    "velocity squared")
+
+#: The heated body's thermal-energy reading in words (Phase 548).
+THERMAL_ENERGY_READING: str = (
+    "the thermal energy of a heated body, mass times specific heat "
+    "capacity times temperature")
+
+#: The ten declared contexts, keyed by name (the first six are §1 of
+#: CONTEXT_FRAMES_STUDY; the next two are §1 of CONTEXT_COUPLINGS_STUDY; the
+#: last two are §1 of CONTEXT_ENERGY_STUDY).
 CONTEXTS: Dict[str, Context] = {c.key: c for c in (
     Context("energy-delivered", ("the energy is delivered over a time",),
             "the energy meant is the energy delivered over a time (W15), "
@@ -129,6 +148,16 @@ CONTEXTS: Dict[str, Context] = {c.key: c for c in (
             "frequency, so the mechanical and electrical angular frequencies "
             "are one for this question (Phase 338)",
             join=(("W13", "W14"), ("angular_frequency",))),
+    Context("energy-kinetic",
+            ("the energy is the kinetic energy of a moving body",),
+            "the energy meant is the kinetic energy of a moving body (W5), "
+            "not a stored or thermal energy (Phase 548)",
+            pin=("energy", "W5"), reading=KINETIC_ENERGY_READING),
+    Context("energy-thermal",
+            ("the energy is the thermal energy of a heated body",),
+            "the energy meant is the thermal energy of a heated body (W8), "
+            "not a kinetic or stored energy (Phase 548)",
+            pin=("energy", "W8"), reading=THERMAL_ENERGY_READING),
 )}
 
 #: phrase -> context key.

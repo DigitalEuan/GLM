@@ -1,6 +1,9 @@
 """Tests for the stored-energy reading in words (``CONTEXT_READING_STUDY.md``).
 
 *Created 18 December 2026 (Phase 340).*
+
+*Last altered 31 December 2026 (Phase 548: the stored-energy reading stays
+only on the capacitor; the two new energy contexts have their own readings).*
 """
 from __future__ import annotations
 
@@ -19,8 +22,11 @@ def test_only_capacitor_declares_reading_in_words():
     assert cap.says() == f"energy pinned to W3; reading: {cr.READING}"
     for key, ctx in cf.CONTEXTS.items():
         if key != "energy-stored-capacitor":
-            assert ctx.reading is None, key
-            assert "reading:" not in ctx.says(), key
+            assert ctx.reading != cr.READING, key
+            assert f"reading: {cr.READING}" not in ctx.says(), key
+    assert cf.CONTEXTS["energy-kinetic"].reading == cf.KINETIC_ENERGY_READING
+    assert cf.CONTEXTS["energy-thermal"].reading == cf.THERMAL_ENERGY_READING
+    assert len({c.reading for c in cf.CONTEXTS.values() if c.reading}) == 3
     assert cr.reading_report()["checks"]["reading_ok"] is True
 
 

@@ -7,6 +7,10 @@ answers they give, with exact arithmetic and no float site.
 
 *Created 18 December 2026 (Phase 338).*
 
+*Last altered 31 December 2026 (Phase 548: K1 accepts later declared
+contexts beside the old eight; the old six and the two coupling joins are
+unchanged and K1-K5 stay met).*
+
 *Last altered 18 December 2026 (Phase 339 review: one summary helper replaces
 the two identical answer helpers; the marks are unchanged).*
 """
@@ -46,7 +50,7 @@ _OLD: Dict[str, Tuple[Tuple[str, ...], Any, Any]] = {
 
 #: Declared marks K1-K5.
 MARKS: Tuple[Tuple[str, str], ...] = (
-    ("K1", "eight declared contexts: the old six unchanged and the two new joins"),
+    ("K1", "the old six contexts unchanged and the two coupling joins present"),
     ("K2", "the wave-drive questions answer, and are refused without the context"),
     ("K3", "the generator-lc cross-wheel answer holds and the LC answer is unchanged"),
     ("K4", "the union table is untouched and the old Phase 170 probes keep their grades"),
@@ -80,7 +84,7 @@ def couplings_report() -> Dict[str, Any]:
         and gen_ctx.join == (("W13", "W14"), ("angular_frequency",))
         and wave_ctx.phrases == (_WAVE,)
         and gen_ctx.phrases == (_GENERATOR,))
-    k1 = set(contexts) == set(_OLD) | {"wave-drive", "generator-lc"} \
+    k1 = set(_OLD) | {"wave-drive", "generator-lc"} <= set(contexts) \
         and old_ok and new_ok
 
     before = dmn.union_junctions()

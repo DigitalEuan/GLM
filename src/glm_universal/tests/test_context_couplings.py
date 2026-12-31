@@ -1,6 +1,9 @@
 """Tests for the Phase 338 context couplings (``CONTEXT_COUPLINGS_STUDY.md``).
 
 *Created 18 December 2026 (Phase 338).*
+
+*Last altered 31 December 2026 (Phase 548: the ten declared contexts add the
+kinetic and thermal energy contexts; the old eight are unchanged).*
 """
 from __future__ import annotations
 
@@ -12,14 +15,14 @@ from glm_universal.engineering import domains as dmn
 from glm_universal.reasoning import exactness
 
 
-def test_eight_contexts_declared_with_the_two_new_joins():
+def test_ten_contexts_declared_with_the_two_new_joins():
     got = cc.couplings_report()
-    assert len(cf.CONTEXTS) == 8
-    assert set(cf.CONTEXTS) == {
+    assert len(cf.CONTEXTS) == 10
+    assert {
         "energy-delivered", "energy-stored-capacitor",
         "energy-stored-inductor", "oscillator-spring", "oscillator-lc",
         "rotating-drive", "wave-drive", "generator-lc",
-    }
+    } <= set(cf.CONTEXTS)
     assert cf.CONTEXTS["wave-drive"].join == (("W9", "W13"), ("angle",))
     assert cf.CONTEXTS["generator-lc"].join == (
         ("W13", "W14"), ("angular_frequency",))
