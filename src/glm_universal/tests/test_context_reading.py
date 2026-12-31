@@ -2,6 +2,11 @@
 
 *Created 18 December 2026 (Phase 340).*
 
+*Last altered 31 December 2026 (Phase 549: the two remaining energy pins,
+`energy-delivered` and `energy-stored-inductor`, now have their own readings,
+so five contexts carry a reading; the stored-energy reading stays only on the
+capacitor).*
+
 *Last altered 31 December 2026 (Phase 548: the stored-energy reading stays
 only on the capacitor; the two new energy contexts have their own readings).*
 """
@@ -26,7 +31,10 @@ def test_only_capacitor_declares_reading_in_words():
             assert f"reading: {cr.READING}" not in ctx.says(), key
     assert cf.CONTEXTS["energy-kinetic"].reading == cf.KINETIC_ENERGY_READING
     assert cf.CONTEXTS["energy-thermal"].reading == cf.THERMAL_ENERGY_READING
-    assert len({c.reading for c in cf.CONTEXTS.values() if c.reading}) == 3
+    assert cf.CONTEXTS["energy-delivered"].reading == cf.DELIVERED_ENERGY_READING
+    assert (cf.CONTEXTS["energy-stored-inductor"].reading
+            == cf.INDUCTOR_ENERGY_READING)
+    assert len({c.reading for c in cf.CONTEXTS.values() if c.reading}) == 5
     assert cr.reading_report()["checks"]["reading_ok"] is True
 
 

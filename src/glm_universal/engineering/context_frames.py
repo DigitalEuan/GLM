@@ -24,9 +24,14 @@ energy-kinetic             the energy is the kinetic energy of a moving body  pi
 energy-thermal             the energy is the thermal energy of a heated body  pins ``energy`` to W8
 =========================  =====================================  ==========================
 
-The capacitor context also declares its stored-energy reading in words
-(Phase 340): after a steady current has charged the capacitor, with power
-taken at the final voltage; :meth:`Context.says` includes it.
+All five energy pin contexts declare their readings in words (Phases 340,
+548 and 549): ``STORED_ENERGY_READING`` for ``energy-stored-capacitor``,
+``KINETIC_ENERGY_READING`` for ``energy-kinetic``,
+``THERMAL_ENERGY_READING`` for ``energy-thermal``,
+``DELIVERED_ENERGY_READING`` for ``energy-delivered`` and
+``INDUCTOR_ENERGY_READING`` for ``energy-stored-inductor``;
+:meth:`Context.says` includes each one. The two oscillator pins and the
+three joins carry no reading.
 
 A **pin** keeps only the copies of the named quantity whose junction class
 holds the named wheel; a **join** adds one junction to the union for this
@@ -46,6 +51,10 @@ the October 2026 reorganisation; rebuilt from studies/CONTEXT_FRAMES_STUDY.md
 (§§1, 4, 7), MASTER_PLAN.md Phase 170 and the domains frame of
 engineering/domains.py (``derive_domains``'s ``pins`` and ``junctions``
 parameters), which it reads and does not modify.*
+
+*Last altered 31 December 2026 (Phase 549: `energy-delivered` and
+`energy-stored-inductor` declare their readings in words, so all five energy
+pins are read; the contexts, pins and joins are unchanged).*
 
 *Last altered 31 December 2026 (Phase 548: adds the two energy contexts
 `energy-kinetic` and `energy-thermal` with their readings; the old eight
@@ -74,6 +83,7 @@ from . import domains as dmn
 
 __all__ = ["Context", "CONTEXTS", "PHRASES", "STORED_ENERGY_READING",
            "KINETIC_ENERGY_READING", "THERMAL_ENERGY_READING",
+           "DELIVERED_ENERGY_READING", "INDUCTOR_ENERGY_READING",
            "ContextRefusal", "read_where", "frame_of", "derive_in_context",
            "tie_offer"]
 
@@ -116,19 +126,30 @@ THERMAL_ENERGY_READING: str = (
     "the thermal energy of a heated body, mass times specific heat "
     "capacity times temperature")
 
+#: The delivered-energy reading in words (Phase 549).
+DELIVERED_ENERGY_READING: str = (
+    "the energy delivered over a time, power times that time, or charge "
+    "times voltage")
+
+#: The inductor's stored-energy reading in words (Phase 549).
+INDUCTOR_ENERGY_READING: str = (
+    "the energy stored in an inductor, one half of inductance times "
+    "current squared")
+
 #: The ten declared contexts, keyed by name (the first six are §1 of
 #: CONTEXT_FRAMES_STUDY; the next two are §1 of CONTEXT_COUPLINGS_STUDY; the
 #: last two are §1 of CONTEXT_ENERGY_STUDY).
 CONTEXTS: Dict[str, Context] = {c.key: c for c in (
     Context("energy-delivered", ("the energy is delivered over a time",),
             "the energy meant is the energy delivered over a time (W15), "
-            "not a stored energy", pin=("energy", "W15")),
+            "not a stored energy", pin=("energy", "W15"),
+            reading=DELIVERED_ENERGY_READING),
     Context("energy-stored-capacitor", ("the energy is stored in a capacitor",),
             "the energy meant is the capacitor's stored energy (W3)",
             pin=("energy", "W3"), reading=STORED_ENERGY_READING),
     Context("energy-stored-inductor", ("the energy is stored in an inductor",),
             "the energy meant is the inductor's stored energy (W14)",
-            pin=("energy", "W14")),
+            pin=("energy", "W14"), reading=INDUCTOR_ENERGY_READING),
     Context("oscillator-spring", ("the oscillator is a mass on a spring",),
             "the oscillator meant is the mass-spring oscillator (W13)",
             pin=("angular_frequency", "W13")),
