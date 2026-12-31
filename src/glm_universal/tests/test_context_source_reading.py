@@ -1,6 +1,10 @@
 """Tests for the delivered-energy and inductor-energy readings (Phase 549).
 
 *Created 31 December 2026 (Phase 549).*
+
+*Last altered 31 December 2026 (Phase 550: the two oscillator pins now have
+their own readings, so seven contexts carry a reading and only the three joins
+carry none).*
 """
 from __future__ import annotations
 
@@ -31,7 +35,7 @@ def test_delivered_and_inductor_contexts_declare_readings():
     for key in cs.NO_READING:
         assert cf.CONTEXTS[key].reading is None, key
         assert "reading:" not in cf.CONTEXTS[key].says(), key
-    assert len({c.reading for c in cf.CONTEXTS.values() if c.reading}) == 5
+    assert len({c.reading for c in cf.CONTEXTS.values() if c.reading}) == 7
     assert len(cf.CONTEXTS) == 10
     assert cs.source_reading_report()["checks"]["declared_ok"] is True
 

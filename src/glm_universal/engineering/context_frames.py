@@ -24,14 +24,15 @@ energy-kinetic             the energy is the kinetic energy of a moving body  pi
 energy-thermal             the energy is the thermal energy of a heated body  pins ``energy`` to W8
 =========================  =====================================  ==========================
 
-All five energy pin contexts declare their readings in words (Phases 340,
-548 and 549): ``STORED_ENERGY_READING`` for ``energy-stored-capacitor``,
+All seven pin contexts declare their readings in words (Phases 340, 548,
+549 and 550): ``STORED_ENERGY_READING`` for ``energy-stored-capacitor``,
 ``KINETIC_ENERGY_READING`` for ``energy-kinetic``,
 ``THERMAL_ENERGY_READING`` for ``energy-thermal``,
-``DELIVERED_ENERGY_READING`` for ``energy-delivered`` and
-``INDUCTOR_ENERGY_READING`` for ``energy-stored-inductor``;
-:meth:`Context.says` includes each one. The two oscillator pins and the
-three joins carry no reading.
+``DELIVERED_ENERGY_READING`` for ``energy-delivered``,
+``INDUCTOR_ENERGY_READING`` for ``energy-stored-inductor``,
+``OSCILLATOR_SPRING_READING`` for ``oscillator-spring`` and
+``OSCILLATOR_LC_READING`` for ``oscillator-lc``; :meth:`Context.says`
+includes each one. The three joins carry no reading.
 
 A **pin** keeps only the copies of the named quantity whose junction class
 holds the named wheel; a **join** adds one junction to the union for this
@@ -51,6 +52,10 @@ the October 2026 reorganisation; rebuilt from studies/CONTEXT_FRAMES_STUDY.md
 (§§1, 4, 7), MASTER_PLAN.md Phase 170 and the domains frame of
 engineering/domains.py (``derive_domains``'s ``pins`` and ``junctions``
 parameters), which it reads and does not modify.*
+
+*Last altered 31 December 2026 (Phase 550: `oscillator-spring` and
+`oscillator-lc` declare their readings in words, so all seven pin contexts
+are read; the contexts, pins and joins are unchanged).*
 
 *Last altered 31 December 2026 (Phase 549: `energy-delivered` and
 `energy-stored-inductor` declare their readings in words, so all five energy
@@ -84,6 +89,7 @@ from . import domains as dmn
 __all__ = ["Context", "CONTEXTS", "PHRASES", "STORED_ENERGY_READING",
            "KINETIC_ENERGY_READING", "THERMAL_ENERGY_READING",
            "DELIVERED_ENERGY_READING", "INDUCTOR_ENERGY_READING",
+           "OSCILLATOR_SPRING_READING", "OSCILLATOR_LC_READING",
            "ContextRefusal", "read_where", "frame_of", "derive_in_context",
            "tie_offer"]
 
@@ -136,6 +142,16 @@ INDUCTOR_ENERGY_READING: str = (
     "the energy stored in an inductor, one half of inductance times "
     "current squared")
 
+#: The mass-spring oscillator's angular-frequency reading in words (Phase 550).
+OSCILLATOR_SPRING_READING: str = (
+    "the angular frequency of a mass on a spring, the square root of "
+    "spring constant over mass")
+
+#: The LC circuit's angular-frequency reading in words (Phase 550).
+OSCILLATOR_LC_READING: str = (
+    "the angular frequency of an lc circuit, one over the square root of "
+    "inductance times capacitance, or reactance over inductance")
+
 #: The ten declared contexts, keyed by name (the first six are §1 of
 #: CONTEXT_FRAMES_STUDY; the next two are §1 of CONTEXT_COUPLINGS_STUDY; the
 #: last two are §1 of CONTEXT_ENERGY_STUDY).
@@ -152,10 +168,12 @@ CONTEXTS: Dict[str, Context] = {c.key: c for c in (
             pin=("energy", "W14"), reading=INDUCTOR_ENERGY_READING),
     Context("oscillator-spring", ("the oscillator is a mass on a spring",),
             "the oscillator meant is the mass-spring oscillator (W13)",
-            pin=("angular_frequency", "W13")),
+            pin=("angular_frequency", "W13"),
+            reading=OSCILLATOR_SPRING_READING),
     Context("oscillator-lc", ("the oscillator is an lc circuit",),
             "the oscillator meant is the LC circuit (W14)",
-            pin=("angular_frequency", "W14")),
+            pin=("angular_frequency", "W14"),
+            reading=OSCILLATOR_LC_READING),
     Context("rotating-drive", ("a rotating body drives the wave",),
             "the wave's source is a rotating body, so the oscillator's turn is "
             "the wave's turn for this question",

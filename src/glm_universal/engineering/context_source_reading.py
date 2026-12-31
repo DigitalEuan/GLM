@@ -9,6 +9,9 @@ read.  This module reads those declarations, the answers they give and the
 four marks S1-S4.  Exact and float-free (D7).
 
 *Created 31 December 2026 (Phase 549).*
+
+*Last altered 31 December 2026 (Phase 550: the two oscillator pins now
+declare their own readings, so only the three joins carry none).*
 """
 from __future__ import annotations
 
@@ -40,17 +43,17 @@ ENERGY_PINS: Tuple[str, ...] = (
     "energy-kinetic", "energy-thermal",
 )
 
-#: The two oscillator pins and the three joins; they carry no reading.
+#: The three joins; they carry no reading (the two oscillator pins were
+#: given their readings in Phase 550).
 NO_READING: Tuple[str, ...] = (
-    "oscillator-spring", "oscillator-lc",
     "rotating-drive", "wave-drive", "generator-lc",
 )
 
 #: Declared marks S1-S4.
 MARKS: Tuple[Tuple[str, str], ...] = (
     ("S1", "energy-delivered and energy-stored-inductor declare their "
-           "readings in words; the five energy pins read and the oscillator "
-           "pins and joins carry none; the union table is untouched"),
+           "readings in words; the five energy pins read and the three joins "
+           "carry none; the union table is untouched"),
     ("S2", "the delivered and inductor questions answer with their wheel and "
            "reading, and the cross-pin questions are refused"),
     ("S3", "the old probes, coupling marks, reading marks and energy marks "
