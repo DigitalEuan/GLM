@@ -6,6 +6,8 @@ the 31 December 2026 discussion record, the 3-cube read (18 faces, 36 edges),
 the face-parity localisation of errors, and the octad profile on the cubes.
 
 *Created 31 December 2026 (Phase 546: the MOG cube 3D study, marks M1-M5).*
+*Last altered 31 December 2026 (Phase 547): four focused tests for the GLM
+`tool mog cube` route, its direct I Ching and cube-face read and its refusals.*
 """
 
 import pathlib
@@ -205,6 +207,77 @@ class TestTextAndExactness(unittest.TestCase):
 
     def test_module_has_no_float(self):
         self.assertEqual(exactness.module_float_sites(MODULE), {})
+
+
+class TestToolRoute(unittest.TestCase):
+
+    def test_tool_catalogue_and_phrase_openings(self):
+        from glm_universal.runtime import toolbox as tb
+        tool = tb.tool_named("mog cube")
+        self.assertIsNotNone(tool)
+        self.assertEqual(tool.module, "substrate.mog_cube")
+        self.assertEqual(tool.study, "studies/MOG_CUBE_3D_STUDY.md")
+        self.assertEqual(tb.phrase_tool("show the mog cube"), "tool mog cube")
+        self.assertEqual(
+            tb.phrase_tool("read the i ching hexagrams of 0x100000"),
+            "tool mog cube 0x100000")
+        self.assertEqual(
+            tb.phrase_tool("show the cube face read of 0x100000"),
+            "tool mog cube 0x100000")
+        self.assertEqual(
+            tb.phrase_tool("what are the cube face parities of 0x100000"),
+            "tool mog cube 0x100000")
+        self.assertEqual(
+            tb.phrase_tool("show the face parities of 0x100000"),
+            "tool mog cube 0x100000")
+
+    def test_tool_reads_word_decimal_hex_and_hexagrams(self):
+        from glm_universal.runtime import toolbox as tb
+        mask = M.OCTAD_MASKS[0]
+        rows = C.hexagram_rows(mask)
+        expected = "mog cube: " + C.cube_text(mask)
+        for arg in (str(mask), f"0x{mask:06x}",
+                    ",".join(str(v) for v in rows)):
+            got = tb.run_tool("tool mog cube " + arg)
+            self.assertTrue(got.ok, got.text)
+            self.assertEqual(got.text, expected)
+            self.assertEqual(got.figures["mask"], mask)
+            self.assertEqual(got.figures["hexagrams"], list(rows))
+            self.assertTrue(got.figures["codeword"])
+            self.assertEqual(got.figures["face_parities"],
+                             list(C.face_parity_signature(mask)))
+        single = tb.run_tool("tool mog cube 1")
+        self.assertTrue(single.ok, single.text)
+        self.assertEqual(single.figures["mask"], 1)
+        self.assertFalse(single.figures["codeword"])
+        self.assertEqual(single.figures["single_bit_face"],
+                         C.single_bit_location(1))
+        self.assertIn("single-bit face", single.text)
+        binary = tb.run_tool("tool mog cube 0b1")
+        self.assertTrue(binary.ok, binary.text)
+        self.assertEqual(binary.figures["mask"], 1)
+
+    def test_tool_default_report_and_mark_count(self):
+        from glm_universal.runtime import toolbox as tb
+        got = tb.run_tool("tool mog cube")
+        self.assertTrue(got.ok, got.text)
+        self.assertIn("marks 5/5 met", got.text)
+        self.assertIn("18 faces", got.text)
+        self.assertIn("36 edges", got.text)
+        self.assertIn("24/24 distinct", got.text)
+        self.assertIn("usage: tool mog cube <word>", got.text)
+        self.assertEqual(got.figures["marks"]["met_count"], 5)
+        self.assertEqual(got.figures["faces"], 18)
+        self.assertEqual(got.figures["edges"], 36)
+        self.assertEqual(got.figures["octads"], 759)
+
+    def test_tool_refuses_bad_words(self):
+        from glm_universal.runtime import toolbox as tb
+        for arg in ("0x1000000", "hello", "1,2,3", "64,0,0,0", "1 2",
+                    "1,0,0,-1"):
+            got = tb.run_tool("tool mog cube " + arg)
+            self.assertFalse(got.ok, arg)
+            self.assertIn("refused", got.text)
 
 
 if __name__ == "__main__":

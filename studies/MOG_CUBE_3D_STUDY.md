@@ -15,6 +15,7 @@
 ---
 
 *Created 31 December 2026 (Phase 546: the MOG cube 3D study; the claims of the MOG CUBE + I CHING BINARY DISCUSSION RECORD of 31 December 2026 checked against the tree's own `substrate/mog.py` alignment; marks M1-M5 declared and measured in one round).*
+*Last altered 31 December 2026 (Phase 547: `tool mog cube` in `runtime/toolbox.py` makes the I Ching and cube-face read reachable from the GLM; the study's marks M1-M5 are unchanged and the focused tests now include the tool route).*
 
 ## 0. What this document is
 
@@ -145,7 +146,8 @@ All counts verify against the tree's own `substrate/mog.py`. Two record wordings
 * an **exact membership test from two geometric checks** — column parity equals top-row parity, and the six column labels form a hexacode word — with 4,096 accepted words equal to the code, and the record's weight-mod-4 check shown to be implied;
 * an **I Ching hexagram read** of any 24-bit word: four hexagrams, equal row parity on codewords, any three rows determining the codeword, and a read of `64 × 64 = 4,096` codewords as a 2-row information / 2-row parity structure at the level of counts;
 * a **cube-face blame** for any single-bit error: 24 distinct face signatures, naming the brick and vertex; and the octad profile on the three cubes (3 / 84 / 672) with the face-union counts (27 / 15);
-* a checked inventory of the unmentioned structures — sextet, trio, Steiner system, hexacode, the `4×4×4` and `PG(3,2)` counts — with the two record wording errors named.
+* a checked inventory of the unmentioned structures — sextet, trio, Steiner system, hexacode, the `4×4×4` and `PG(3,2)` counts — with the two record wording errors named;
+* a **GLM query**: `tool mog cube [word]` answers the I Ching and cube-face read directly from this module. No argument gives the marks and key counts; a 24-bit word as decimal, `0x` hex, `0b` binary or four comma-separated hexagram values (each 0–63, rows top to bottom) gives `cube_text` (hexagrams, three validity checks, brick profile, 18 face parities and single-bit face location). English openings route `show the mog cube`, `read the i ching hexagrams of <word>` and `show the cube face parities of <word>` to it.
 
 **What it does not give.**
 
@@ -172,7 +174,8 @@ Marks M1-M5 are met 5 of 5.
 |---|---|
 | the study | `studies/MOG_CUBE_3D_STUDY.md` and `studies/MOG_CUBE_3D_STUDY.yaml` |
 | the read-only module | `src/glm_universal/substrate/mog_cube.py` |
-| the focused tests (9) | `src/glm_universal/tests/test_mog_cube.py` |
+| the focused tests (18) | `src/glm_universal/tests/test_mog_cube.py` |
+| the GLM tool route | `src/glm_universal/runtime/toolbox.py` (`tool mog cube`) |
 | the tree's alignment and code | `src/glm_universal/substrate/mog.py` |
 | the exactness XOR inventory row | `src/glm_universal/reasoning/combiner.py` |
 | the existing Lean coverage | `src/lean/RequestProject/GLM/GolayMOG.lean`, `src/lean/RequestProject/GLM/Cube/Surface.lean` |
@@ -180,6 +183,9 @@ Marks M1-M5 are met 5 of 5.
 ```bash
 PYTHONPATH=src python3 -m pytest src/glm_universal/tests/test_mog_cube.py
 PYTHONPATH=src python3 -c "from glm_universal.substrate.mog_cube import cube_report; print(cube_report()['marks'])"
+PYTHONPATH=src python3 src/GLM.py -q "tool mog cube 0x000001"
+PYTHONPATH=src python3 src/GLM.py -q "tool mog cube 1, 0, 0, 0"
+PYTHONPATH=src python3 src/GLM.py -q "show the cube face parities of 0x000001"
 ```
 
 ## 10. What this round did not do
@@ -187,5 +193,5 @@ PYTHONPATH=src python3 -c "from glm_universal.substrate.mog_cube import cube_rep
 * No held check, corpus check, cache census, pinned take or sign-off gate ran (the owner holds them; Q-002).
 * No Lean build ran and no Lean verification is claimed (Q-003).
 * No supplied material was altered, moved or copied (D22); the discussion record is cited as context, not filed.
-* No GLM tool surface was added; the module is read-only and is reached by calling `cube_report` or `cube_text`. Wiring a `tool` question is a later, separate step.
+* Phase 546 added no GLM tool surface; the module was read-only and was reached by calling `cube_report` or `cube_text`. Phase 547 adds `tool mog cube` in `runtime/toolbox.py`, which calls `cube_report` and `cube_text` directly and keeps the module read-only.
 * No new decoding algorithm was claimed or shipped.

@@ -5,7 +5,6 @@
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
 # Last altered 31 December 2026 (Phase 546: the MOG cube 3D study).
-
 controls: []
 deciding_figure: '**4,096 accepted words from the record''s validity checks equals the 4,096-word Golay
   code; 24 of 24 single-bit errors have distinct cube-face signatures, while 63 of 276 weight-2 errors
@@ -20,6 +19,7 @@ file_refs:
   code:
   - lean_check.py
   - reasoning/combiner.py
+  - runtime/toolbox.py
   - substrate/golay_decode.py
   - substrate/mog.py
   - substrate/mog_cube.py

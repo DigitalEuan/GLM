@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 31 December 2026 (Phase 547: `tool mog cube` reaches the MOG
+cube 3D study `studies/MOG_CUBE_3D_STUDY.md` through `substrate/mog_cube.py`
+-- the I Ching hexagram read of a 24-bit word and the 18-face cube read --
+with five English phrase openings; the read-only module adds no reasoning
+module and no decoding gain).
+
 Last altered 31 December 2026 (Phase 537: more English openings and a
 question path reach `tool rule demos`; the arithmetic demonstration openings
 are placed before the colour `tool induce` opening, and `rule_demo_request`
@@ -6847,6 +6853,108 @@ def _landauer(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _mog_cube(arg: str) -> ToolResult:
+    """``tool mog cube [word]`` -- the MOG read as four I Ching hexagrams
+    and three cubes, from the read-only ``substrate/mog_cube.py``.
+
+    With no argument, report the five marks and key counts of
+    ``studies/MOG_CUBE_3D_STUDY.md``.  With a 24-bit word -- decimal, ``0x``
+    hex, ``0b`` binary, or four comma-separated I Ching hexagram values
+    (each 0-63, rows top to bottom) -- answer :func:`cube_text`: the four
+    hexagrams, the three validity checks, the brick profile, the 18 face
+    parities and the single-bit face location.  Exact integers only (D7).
+    """
+    from ..substrate import mog_cube as mc
+    raw = arg.strip()
+    if not raw:
+        report = mc.cube_report()
+        marks = report["marks"]
+        m1, m3, m4 = report["M1"], report["M3"], report["M4"]
+        text = (
+            f"mog cube: marks {marks['met_count']}/{marks['count']} met; "
+            f"3 cubes, {m3['faces']} faces, {m3['edges']} edges; "
+            f"hexagram rows uniform: {m1['row_values_each'][0]} values each; "
+            f"single-bit face signatures "
+            f"{m3['single_bit_distinct_signatures']}/24 distinct; "
+            f"weight-2 face signatures "
+            f"{m3['weight2_face_distinct']}/{m3['weight2_face_of']}; "
+            f"weight-3 face signatures "
+            f"{m3['weight3_face_distinct']}/{m3['weight3_face_of']}; "
+            f"syndrome distinct {m3['syndrome_distinct']['1']}/"
+            f"{m3['syndrome_distinct']['2']}/"
+            f"{m3['syndrome_distinct']['3']}; "
+            f"octads {m4['octads']} split {m4['brick_octads_800']}/"
+            f"{m4['split44_octads']}/{m4['mixed422_octads']}; "
+            "usage: tool mog cube <word>, where word is decimal, 0x hex, "
+            "0b binary, or h1,h2,h3,h4 (each 0-63)")
+        return ToolResult(True, text, {
+            "marks": marks,
+            "faces": m3["faces"],
+            "edges": m3["edges"],
+            "single_bit_distinct_signatures":
+                m3["single_bit_distinct_signatures"],
+            "weight2_face_distinct": m3["weight2_face_distinct"],
+            "weight3_face_distinct": m3["weight3_face_distinct"],
+            "octads": m4["octads"],
+        })
+    if "," in raw:
+        parts = [part.strip() for part in raw.split(",")]
+        if len(parts) != 4:
+            return ToolResult(False,
+                              "refused: an I Ching word needs four hexagram "
+                              "values h1,h2,h3,h4, each 0-63")
+        values: List[int] = []
+        for part in parts:
+            try:
+                value = int(part, 10)
+            except ValueError:
+                return ToolResult(False,
+                                  f"refused: '{part}' is not a hexagram "
+                                  "value 0-63")
+            if not 0 <= value < mc.HEXAGRAMS:
+                return ToolResult(False,
+                                  f"refused: hexagram value {value} is not "
+                                  "in 0-63")
+            values.append(value)
+        mask = mc.from_hexagram_rows(values)
+        label = f"hexagrams {values}"
+    else:
+        low = raw.lower()
+        try:
+            if low.startswith("0x"):
+                mask = int(low[2:], 16)
+            elif low.startswith("0b"):
+                mask = int(low[2:], 2)
+            elif low.startswith("0o"):
+                mask = int(low[2:], 8)
+            else:
+                mask = int(low, 10)
+        except ValueError:
+            return ToolResult(False,
+                              f"refused: '{raw}' is not a 24-bit word "
+                              "(decimal, 0x hex, 0b binary) or four "
+                              "hexagram values h1,h2,h3,h4")
+        if not 0 <= mask < (1 << mc.N):
+            return ToolResult(False,
+                              f"refused: word {mask} is outside 24 bits")
+        label = f"0x{mask:06x}"
+    check = mc.check_word(mask)
+    figures = {
+        "mask": mask,
+        "word": label,
+        "hexagrams": list(mc.hexagram_rows(mask)),
+        "row_parities": list(mc.row_parities(mask)),
+        "column_parities": list(mc.column_parities(mask)),
+        "codeword": check["accepted"],
+        "weight": check["weight"],
+        "hexacode_shadow": list(check["hexacode_shadow"]),
+        "brick_profile": list(mc.octad_profile(mask)),
+        "face_parities": list(mc.face_parity_signature(mask)),
+        "single_bit_face": mc.single_bit_location(mask),
+    }
+    return ToolResult(True, "mog cube: " + mc.cube_text(mask), figures)
+
+
 def _split_rule_demos(text: str) -> Optional[Tuple[str, str]]:
     """Split demonstrations from the new request at the separator ``?``.
 
@@ -8106,6 +8214,16 @@ TOOLS: Tuple[Tool, ...] = (
          "and with 'noise' the noise-native report", "derive, refuse", (),
          "studies/LANDAUER_THERMAL_STUDY.md", _landauer,
          takes="no argument, or 'optimal', 'access' or 'noise'"),
+    # 31 December 2026 (Phase 547): the MOG cube 3D study
+    # (`MOG_CUBE_3D_STUDY`) -- the I Ching hexagram read and the 18-face cube
+    # read reached directly from the read-only `substrate/mog_cube.py`.
+    Tool("mog cube", "substrate.mog_cube", "the Golay MOG read as four I "
+         "Ching hexagrams and three 2x2x2 cubes: the validity checks, the 18 "
+         "cube-face parities that locate a single-bit error, the octad "
+         "profiles and the five marks of the MOG cube 3D study",
+         "derive, refuse", (), "studies/MOG_CUBE_3D_STUDY.md", _mog_cube,
+         takes="no argument, or a 24-bit word as decimal, 0x hex, 0b "
+               "binary, or four comma-separated I Ching hexagram values 0-63"),
     # 30 December 2026 (Phase 517): the rule-induction demonstration reader.
     Tool("rule demos", "reasoning.rule_induction_demos", "read one exact "
          "rule from several worked demonstrations of an operation on rational "
@@ -8798,6 +8916,19 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"computational temperature)", "tool landauer"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?landauer"
      r"(?: thermal)?(?: study| report| instrument| heat)?", "tool landauer"),
+    # 31 December 2026 (Phase 547): the MOG cube 3D study -- the I Ching
+    # hexagram read and the cube-face read of a 24-bit word.
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?mog cube"
+     r"(?: study| read| report)?", "tool mog cube"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?mog cube "
+     r"(?:of|for) (.+)", "tool mog cube {1}"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?"
+     r"(?:i ching|iching) hexagrams? (?:of|for) (.+)", "tool mog cube {1}"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?"
+     r"(?:cube face read|cube face parities?|cube faces?) (?:of|for) (.+)",
+     "tool mog cube {1}"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?face parities "
+     r"(?:of|for) (.+)", "tool mog cube {1}"),
 )
 
 

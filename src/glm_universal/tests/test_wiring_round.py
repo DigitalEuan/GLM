@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 31 December 2026 (Phase 547): `tool mog cube` wires the MOG cube 3D study `MOG_CUBE_3D_STUDY` with five English phrase openings; the pins follow the live census (107 tools, 94 study refs, 266 openings over 88 tools, 399 reasoning modules with 313 reached and 86 declared); the manifest and intake counts do not change.*
 *Last altered 31 December 2026 (Phase 546): the MOG cube 3D study `MOG_CUBE_3D_STUDY` adds one manifest and one resolvable name, so the study pins follow the live census (365 manifests to 366, 337 resolvable names to 338); the read-only `substrate/mog_cube.py` is not a reasoning module and the tool, opening and reasoning-module counts do not change.*
 *Last altered 31 December 2026 (Phase 545): `formula_wheel` advances from study drafted to tested after its four named tests pass (script, ranking 10, operators 21, adapter 5), so the intake stage pins follow the live ledger (study drafted 2, tested 1, Lean written 11); no tool, opening, study-manifest or reasoning-module count changes.*
 *Last altered 31 December 2026 (Phase 544): `attention` and `hidden_memory` advance from tested to Lean written on their newly written audited Lean files (`Attention`, `HiddenMemory`), so the intake stage pins follow the live ledger (tested 0, Lean written 11); no tool, opening, study-manifest or reasoning-module count changes.*
@@ -327,15 +328,15 @@ def test_availability_census_and_tool_route():
     assert tb.phrase_tool("check the wiring availability") == "tool wiring availability"
     report = wa.measure()
     tools_report = report["tools"]
-    assert tools_report["count"] == 106
+    assert tools_report["count"] == 107
     assert tools_report["unique_names"] is True
-    assert tools_report["modules_import"] == 106
+    assert tools_report["modules_import"] == 107
     assert tools_report["import_failures"] == []
-    assert tools_report["study_refs"] == 93
-    assert tools_report["study_refs_exist"] == 93
+    assert tools_report["study_refs"] == 94
+    assert tools_report["study_refs_exist"] == 94
     assert tools_report["study_refs_missing"] == []
-    assert tools_report["phrase_openings"] == 261
-    assert tools_report["tools_with_opening"] == 87
+    assert tools_report["phrase_openings"] == 266
+    assert tools_report["tools_with_opening"] == 88
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
     assert studies["manifests"] == 366
@@ -361,7 +362,7 @@ def test_availability_census_and_tool_route():
     assert _has_float(report) is False
     got = tb.run_tool("tool wiring availability")
     assert got.ok, got.text
-    assert "tools 106" in got.text and "undeclared 0, stale 0" in got.text
+    assert "tools 107" in got.text and "undeclared 0, stale 0" in got.text
     refused = tb.run_tool("tool wiring availability extra")
     assert refused.ok is False and "refused" in refused.text
     path = ROOT / "src" / "glm_universal" / "reasoning" / "wiring_availability.py"
