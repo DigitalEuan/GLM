@@ -541,7 +541,7 @@ items:
       shows the loop reads the carrier, not the wording (marks Q1-Q6 missed, Q7 and Q8 met); no Lean
       verification is claimed.'
     date: 21 December 2026
-  stage: tested
+  stage: lean_written
   studies:
   - NOWMOMENT_V4_STUDY
   - NOWMOMENT_V4_PARTS_STUDY
@@ -620,6 +620,60 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 11 passed'
     date: 31 December 2026
     fingerprint: sha256:d5b0d5c08b7718178d7aba4912d1b430d1417e94b9c772e9713bd0d35f012236
+  - test: tests/test_nowmoment_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 13 passed'
+    date: 31 December 2026
+    fingerprint: sha256:e6e7531d91b67899983751f94a101ad3beaa6603520a71824bde47adda388a8a
+  - test: tests/test_now_v4_parts.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:e6e7531d91b67899983751f94a101ad3beaa6603520a71824bde47adda388a8a
+  - test: tests/test_nowmoment_escalation.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:e6e7531d91b67899983751f94a101ad3beaa6603520a71824bde47adda388a8a
+  - test: tests/test_nowmoment_query.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 11 passed'
+    date: 31 December 2026
+    fingerprint: sha256:e6e7531d91b67899983751f94a101ad3beaa6603520a71824bde47adda388a8a
+  - test: tests/test_nowmoment_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 13 passed'
+    date: 31 December 2026
+    fingerprint: sha256:39473c27f459fa08c0a3e02eeb6215e2fdae6eff1e09c187d3136c5d0ae4f70f
+  - test: tests/test_now_v4_parts.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:39473c27f459fa08c0a3e02eeb6215e2fdae6eff1e09c187d3136c5d0ae4f70f
+  - test: tests/test_nowmoment_escalation.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:39473c27f459fa08c0a3e02eeb6215e2fdae6eff1e09c187d3136c5d0ae4f70f
+  - test: tests/test_nowmoment_query.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 11 passed'
+    date: 31 December 2026
+    fingerprint: sha256:39473c27f459fa08c0a3e02eeb6215e2fdae6eff1e09c187d3136c5d0ae4f70f
+  lean:
+  - ConnectedMachine
+  - HigherLattices
+  - NowReceipt
+  - ZeroStorageV5
+  lean_deferred:
+    decision: 'The Lean build is the last check of the lane, not a toll gate on the way: owner''s
+      decision of 5 December 2026 (AGENTS.md section 5, ITERATE.md section 0.4).'
+    why: Lean is not installed in this workspace; the item''s finite claims are carried by the existing
+      audited Lean files ConnectedMachine, HigherLattices, NowReceipt and ZeroStorageV5, all in the
+      tree and imported by AxiomAuditAll.lean and passing the static check here, and the owner''s
+      scripts/rebuild_lean.sh has no build record yet. The check stays outstanding until the owner''s
+      build confirms it (confirm-build).
+    date: 31 December 2026
   glm_use:
     command: .venv/bin/python src/GLM.py -q "show the nowmoment query loop"
     date: 21 December 2026
@@ -748,14 +802,17 @@ items:
     chemistry:Si does. Marks Q1-Q6 missed, Q7 and Q8 met (2 of 8); test_nowmoment_query.py has 11
     tests; tool nowmoment query, tools nowmoment-query and four English routes reach it; the supplied
     item bytes are unchanged; no held check ran and no Lean verification is claimed.'
-  last_action: '31 December 2026: tests run again: 4 of 4 passed'
+  last_action: '31 December 2026: advanced to Lean written'
   next_step: 'Phase 1 query loop closed as audited (21 December 2026, Phase 435, NOWMOMENT_QUERY_STUDY:
     marks Q7 and Q8 met, Q1-Q6 missed as findings; 11 tests; `tool nowmoment query`). The carrier
     loop works exactly over carriers (125 of 142 named themselves at Z, 0 wrong); the item six rows
     do not stand as queries, and the nonsense control shows the loop reads the carrier, not the wording.
     A wording layer would be a new declared text-to-carrier step with its own control (the item supplies
-    none). All four open parts are now taken; the item stays at study drafted pending any owner decision
-    on a text-to-carrier advance; owner Lean build remains; no Lean verification is claimed; run no
+    none). All four open parts are now taken. Phase 541 (31 December 2026) advances the item from tested
+    to Lean written on its four existing audited Lean files (`ConnectedMachine`, `HigherLattices`,
+    `NowReceipt`, `ZeroStorageV5`), all in the tree and imported by `AxiomAuditAll.lean` and passing
+    the static check; its four named tests pass with current fingerprints; no new Lean file or module
+    is added; the owner build record remains outstanding and no Lean verification is claimed; run no
     held checks.'
 - id: R_Calculus
   path: done/R_Calculus
