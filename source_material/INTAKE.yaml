@@ -10915,3 +10915,36 @@ items:
     read/write/delete procedures follow from that one exchange rate -- reached by tool landauer [optimal|access|noise]
     in runtime/toolbox.py, from reasoning/landauer_thermal.py, and the study LANDAUER_THERMAL_STUDY
     with its manifest'
+- id: cliffordnet_2601_06793
+  path: ToDo/2601.06793v1.pdf
+  local_only: true
+  kind: full study
+  offers: 'arXiv:2601.06793v1 CliffordNet: geometric product uv = u·v + u∧v, sparse cyclic interaction,
+    differential context, no dense FFN; candidate source for an exact sparse cyclic wedge wheel.'
+  glm_gain:
+    gives: an exact scalar plus sparse cyclic wedge wheel on 24-D carriers, with antisymmetry checks
+      and a comparison against scalar-only and nearest selectors
+    reaches: the cold wheel module and its read-only report; no answering path is wired by this pre-registered
+      study
+    shows: 'study marks W1-W8: the 35 analogy items, giant-decoy control, exactness and antisymmetry
+      checks'
+  stage: triaged
+  glm_use:
+    command: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -c "from glm_universal.runtime.scalar_wedge_report
+      import scalar_wedge_report as r; x=r(); t=x['comparison']['totals']; print('scalar wedge', x['comparison']['verdict'],
+      'wheel', t['wheel']['correct'], '/35 refused', t['wheel']['refused'], 'nearest', t['nearest']['correct'],
+      'scalar_only', t['scalar_only']['correct'], 'W7', x['marks']['W7'])"
+    date: 31 December 2026
+    shows: the exact scalar plus sparse cyclic wedge wheel, its A1-A7 checks and controls, and the
+      35-item comparison are recomputed through the cold report; the result is a miss with W7 missed
+    status: pass
+    output: scalar wedge miss wheel 9 /35 refused 13 nearest 26 scalar_only 0 W7 False
+  last_action: '31 December 2026: GLM use pass: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python
+    -c "from glm_universal.runtime.scalar_wedge_report import scalar_wedge_report as r; x=r(); t=x[''comparison''][''totals''];
+    print(''scalar wedge'', x[''comparison''][''verdict''], ''wheel'', t[''wheel''][''correct''],
+    ''/35 refused'', t[''wheel''][''refused''], ''nearest'', t[''nearest''][''correct''], ''scalar_only'',
+    t[''scalar_only''][''correct''], ''W7'', x[''marks''][''W7''])" -- the exact scalar plus sparse
+    cyclic wedge wheel, its A1-A7 checks and controls, and the 35-item comparison are recomputed through
+    the cold report; the result is a miss with W7 missed'
+  next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
+    cliffordnet_2601_06793 triaged`'
