@@ -607,7 +607,8 @@ def from_routed(question: str, routed: Any,
       (Phase 551).
     * ``frames`` -- a frame verdict; column 3 is the reading's own script
       (Phase 551).
-    * ``engineering`` -- an engineering solution; no column 3.
+    * ``engineering`` -- an engineering solution; column 3 is the replay
+      script its payload carries (Phase 552).
     """
     surface = getattr(routed, "surface", "") or ""
     answered = getattr(routed, "answered", False)
@@ -634,7 +635,9 @@ def from_routed(question: str, routed: Any,
     evidence = ("tool",) if surface == "toolbox" else (
         _evidence_for_kind(getattr(payload, "kind", "")) if payload
         else _DEFAULT_EVIDENCE,)
-    has_column2, script = _payload_column3(surface, payload)
+    column_source = (payload if payload is not None
+                     else getattr(solution, "payload", None))
+    has_column2, script = _payload_column3(surface, column_source)
     has_column3 = bool(script)
     replayed: Optional[bool] = None
     if answered:
@@ -678,6 +681,12 @@ def from_routed(question: str, routed: Any,
     )
 
 
+# Last altered 31 December 2026 (Phase 552: the engineering surface's column
+# 3 is the replay script its solution payload carries; _payload_column3 reads
+# it from that payload and _replay_column3 runs it in a fresh interpreter, so
+# an engineering answer is checkable without replay and certified with
+# replay.)
+
 # Last altered 31 December 2026 (Phase 551: the frames, reverse and Python
 # surfaces carry their column 3 into the result model: _payload_column3 reads
 # the script a routed payload already carries, and _replay_column3 runs it
@@ -689,8 +698,10 @@ def _payload_column3(surface: str, payload: Any) -> Tuple[bool, str]:
 
     ``frames`` reads the reading's own ``script`` and ``column2`` text,
     ``python`` reads the speech payload's ``column3`` script and ``column2``
-    lines, and ``reverse`` renders the certificate script of an answered
-    reverse answer.  The other surfaces carry no column 3.
+    lines, ``reverse`` renders the certificate script of an answered reverse
+    answer, and ``engineering`` reads the column-2 working and column-3
+    script of its solution payload (Phase 552).  The other surfaces carry no
+    column 3.
     """
     if payload is None:
         return False, ""
@@ -710,6 +721,9 @@ def _payload_column3(surface: str, payload: Any) -> Tuple[bool, str]:
         except Exception:
             script = ""
         return bool(getattr(payload, "column2", ())), script or ""
+    if surface == "engineering" and isinstance(payload, Mapping):
+        return (bool(payload.get("column2")),
+                str(payload.get("column3") or ""))
     return False, ""
 
 

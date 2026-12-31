@@ -9,6 +9,10 @@ every other field do not move.  A refused verdict stays ``refused`` with
 float-free (D7).
 
 *Created 31 December 2026 (Phase 551).*
+
+*Last altered 31 December 2026 (Phase 552: the engineering surface is wired
+in `runtime/evidence_column3_engineering.py`; this module's three surfaces,
+pins and checks are unchanged).*
 """
 from __future__ import annotations
 
@@ -23,7 +27,8 @@ from ..reasoning import exactness
 __all__ = ["SURFACES", "PYTHON_QUESTION", "REVERSE_QUESTION", "MARKS",
            "marks", "marks_report", "column3_report"]
 
-#: The three surfaces Phase 551 wires; the engineering surface is still open.
+#: The three surfaces Phase 551 wires; the engineering surface follows in
+#: Phase 552 (`runtime/evidence_column3_engineering`).
 SURFACES: Tuple[str, ...] = ("frames", "python", "reverse")
 
 PYTHON_QUESTION = "2 + 2"
