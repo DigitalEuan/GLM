@@ -2357,7 +2357,7 @@ items:
       envelope schema were added on 17 December 2026; the open ranking part needs calibrated VNA traces
       the session does not have.
     date: 17 December 2026
-  stage: study_drafted
+  stage: tested
   studies:
   - ENGINEERING_LANGUAGE_STUDY
   - FORMULA_WHEEL_RANKING_STUDY
@@ -2387,6 +2387,26 @@ items:
     result: pass
     detail: 'passed: 5 tests (four exact layers and the eleven-field evidence schema)'
     date: 17 December 2026
+  - test: item:02_glm_formula_wheel_study_v2.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 31 December 2026
+    fingerprint: sha256:80b071b5ea88e417b575b39c4d45b3df850ab90417363c52013fd85de9247735
+  - test: tests/test_formula_wheel_ranking.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:80b071b5ea88e417b575b39c4d45b3df850ab90417363c52013fd85de9247735
+  - test: tests/test_operators.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 31 December 2026
+    fingerprint: sha256:80b071b5ea88e417b575b39c4d45b3df850ab90417363c52013fd85de9247735
+  - test: tests/test_formula_wheel_adapter.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 5 passed'
+    date: 31 December 2026
+    fingerprint: sha256:80b071b5ea88e417b575b39c4d45b3df850ab90417363c52013fd85de9247735
   glm_use:
     command: .venv/bin/python src/GLM.py -q "what do the supplied VNA traces show"
     date: 23 December 2026
@@ -2489,11 +2509,15 @@ items:
     `short.s1p` (14,037 bytes, SHA-256 b1b77b240976...9d78) and `delay_short.s1p` (18,331 bytes, SHA-256
     ddb0a75da787...8e67), from the scikit-rf data set, byte-identical to the attached files; the blind-ranking
     wiring waits on the queued development work and no measured RF validation is claimed.'
-  last_action: '23 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what do the supplied
-    VNA traces show" -- the GLM answers the three supplied VNA S11(f) traces exactly: 201 + 201 +
-    101 = 503 points over 75-110 GHz, short 201/201 exact -1+0j, ring slot 101/101 passive, bytes
-    and SHA-256 unchanged'
-  next_step: '23 December 2026 (Phase 479, WIRING_ROUND_STUDY): the three supplied VNA S11(f) traces
+  last_action: '31 December 2026: advanced to tested'
+  next_step: '31 December 2026 (Phase 545): at tested -- the tested gate passed with all four named
+    tests current: item:02_glm_formula_wheel_study_v2.py passes, tests/test_formula_wheel_ranking.py
+    10 passed, tests/test_operators.py 21 passed and tests/test_formula_wheel_adapter.py 5 passed.
+    The next gate Lean written lacks a named Lean file: the record names none at the top level, and
+    the open Priority 5 typed operators part says a Lean file is owed. The open parts stay open:
+    Priority 2 blind ranking waits on held-out frequencies and a filled `glm_score` column, and
+    Priority 5 typed operators stay deferred by the owner (D-008). No measured RF validation and no
+    Lean verification are claimed. Earlier (23 December 2026, Phase 479, WIRING_ROUND_STUDY): the three supplied VNA S11(f) traces
     are wired into the GLM read-only as `tool formula wheel vna` with exact rational reads (201 +
     201 + 101 = 503 points; short 201/201 exact -1+0j; ring slot 101/101 passive) and a passing `intake
     use`; the blind ranking itself stays open and still needs held-out frequencies and a filled `glm_score`
@@ -6582,9 +6606,14 @@ items:
     table''s tau is checked on every run.'
   last_action: '13 December 2026: GLM use pass: python3 src/GLM.py -q "read the ubp lexicon" -- the
     question reaches the fold through the toolbox: 1,838 entries, tau -708800/843183, marks 3/4'
-  next_step: if the vocabulary is to be used, it is used as a popcount with a sign and not as a score;
-    the open question the round leaves is whether the 1,838 tagged entries help retrieval at all,
-    which is a separate measurement and not this one
+  next_step: 'ON HOLD (owner decision D-023, 21 December 2026): do not work on this item until the
+    owner releases it. Checked 31 December 2026 (Phase 545): no GLM application of the table is
+    measured. The disposition is declined (10 December 2026) because the exact grade is a decreasing
+    function of the vector''s popcount, so the table adds a popcount with a sign that the package
+    already computes. What the GLM reaches is the fold reading `tool ubp lexicon` (1,838 entries,
+    1,792 ids, 45 repeated ids, tau -708800/843183, marks 3/4, U3 missed). If the vocabulary is to
+    be used, it is used as a popcount with a sign and not as a score; whether the 1,838 tagged
+    entries help retrieval at all is open and was not measured.'
 - id: ubp_system_kb
   path: ToDo/ubp_system_kb.json
   kind: data
