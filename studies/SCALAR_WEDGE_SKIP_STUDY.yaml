@@ -1,0 +1,128 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 31 December 2026 (pre-registration draft; no skip filter code).
+
+controls:
+- description: 'Exact zero-projected filter controls on synthetic 24-vectors: a mixed zero/nonzero pool,
+    an all-zero pool, and a nonzero candidate with zero scalar and zero sparse wedge.'
+  kind: perturbation
+  margin: The mixed pool matches the nonzero-only ranking exactly; an all-zero pool refuses; no zero-projected
+    candidate is selected; a nonzero zero-denominator candidate still refuses.
+- description: Fixed deterministic permutation of the candidate list order.
+  kind: reshuffle
+  margin: Winner or refusal unchanged on all 35 items; ties remain by label.
+- description: Fixed cyclic label-position picker, plus re-measured current wheel, nearest and scalar-only
+    selectors on the same 35 analogy items.
+  kind: chance_baseline
+  margin: All four baselines reported on the same 35 items; chance expected 1 of 35; inherited gain bar
+    27 of 35, tie 26, miss below 26.
+- description: 'Giant-decoy register: eight orthogonal semantic directions at radii 1, 8, 64 and 512,
+    with four giant decoys at radius 1,000,000.'
+  kind: perturbation
+  margin: At least 7 of 8 semantic top-1 and at most 1 of 8 giant capture, unchanged from the parent study.
+- description: Preservation check against the parent study and its unchanged wheel checks A1-A7.
+  kind: perturbation
+  margin: The 22 chemistry and lexicon rows keep the current wheel outcome exactly; the parent miss is
+    unchanged; A1-A7 still pass and the exactness scan is clean.
+deciding_figure: 'Pre-registered follow-up: skip only candidates whose projected 24-vector is exactly
+  zero before ranking with the unchanged readout `Q_S`; all 13 physics rows must no longer be refused
+  by a zero-projected candidate; the inherited bar stays 27 of 35 for a gain, 26 for a tie and below 26
+  for a miss; the 22 chemistry and lexicon rows must keep the current wheel outcome.'
+directives:
+- D7
+- D13
+- D21
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/metric.py
+  - runtime/scalar_wedge_report.py
+  - sandbox/aggregation_bench.py
+  - wheels/scalar_wedge.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: SCALAR_WEDGE_SKIP_STUDY.md
+  test: []
+  wheel: []
+follow_ups:
+- question: If the skip filter meets the inherited 27 of 35 gain bar, does the wheel then widen reach
+    or improve derive on the existing probing path?
+  status: open
+hand_fields: []
+id: SCALAR_WEDGE_SKIP_STUDY
+junctions: []
+last_altered: 31 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  met: []
+  missed: []
+perturbations:
+- declared_before: true
+  name: zero-projected candidate filter
+  pass_mark: Mixed pool equals nonzero-only ranking; all-zero pool refuses; no zero candidate selected;
+    nonzero zero-denominator still refuses.
+- declared_before: true
+  name: candidate order permutation
+  pass_mark: Winner or refusal unchanged on all 35 items.
+- declared_before: true
+  name: giant-decoy register
+  pass_mark: At least 7 of 8 semantic top-1 and at most 1 of 8 giant capture.
+phase: 0
+predecessors: []
+question: When the exact scalar-plus-sparse-cyclic-wedge wheel skips zero-projected candidates before
+  ranking, do the 13 refused physics rows become scored, and does the filtered wheel meet the original
+  27-of-35 gain bar without changing any non-physics row?
+recomputed_by: — (pre-registration; nothing to recompute yet)
+related:
+- AGGREGATION_BENCH_STUDY
+- SCALAR_WEDGE_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-declared-candidate-filter-and-ranking
+  heading: 2. Declared candidate filter and ranking
+- anchor: 3-controls
+  heading: 3. Controls
+- anchor: 4-comparison-on-the-same-35-analogy-items
+  heading: 4. Comparison on the same 35 analogy items
+- anchor: 5-marks-declared-before-code
+  heading: 5. Marks declared before code
+- anchor: 6-what-this-study-does-not-claim
+  heading: 6. What this study does not claim
+- anchor: 7-files-and-status
+  heading: 7. Files and status
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: Scalar wedge wheel — skip zero-projected candidates (pre-registration)
+verdict: Not measured. This document pre-registers a follow-up to `SCALAR_WEDGE_STUDY`; no skip filter,
+  filtered ranking or new score exists yet, and the current pre-registered miss is unchanged.
+wobble_deps: []
