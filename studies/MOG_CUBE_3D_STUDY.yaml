@@ -1,0 +1,123 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 31 December 2026 (Phase 546: the MOG cube 3D study).
+
+controls: []
+deciding_figure: '**4,096 accepted words from the record''s validity checks equals the 4,096-word Golay
+  code; 24 of 24 single-bit errors have distinct cube-face signatures, while 63 of 276 weight-2 errors
+  share a signature and the 12-bit syndrome has none.** All counts are exact integers, with no float on
+  the path (D7); marks M1-M5 are met 5 of 5.'
+directives:
+- D7
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - lean_check.py
+  - reasoning/combiner.py
+  - substrate/golay_decode.py
+  - substrate/mog.py
+  - substrate/mog_cube.py
+  lean:
+  - Cube/HexTiles
+  - Cube/Stabiliser
+  - Cube/Surface
+  - Cube/Tax
+  - Cube/Three
+  - GolayMOG
+  - GolayOptimal
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: MOG_CUBE_3D_STUDY.md
+  test:
+  - test_mog_cube.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: MOG_CUBE_3D_STUDY
+junctions: []
+last_altered: 31 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does reading the Golay MOG as a 3D structure — three `2×2×2` bricks of eight coordinates, their
+  18 faces and 36 edges, the four I Ching hexagrams of the `4×6` frame, the octads, sextets, trios and
+  hexacode — give the GLM something exact and useful that its flat 24-bit code does not already give it?
+recomputed_by: '`glm_universal.substrate.mog_cube.cube_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-records-claims-checked-on-the-trees-alignment
+  heading: 1. The record's claims, checked on the tree's alignment
+- anchor: 2-the-full-3d-structure
+  heading: 2. The full 3D structure
+- anchor: 3-the-i-ching-read-and-the-three-validity-checks-m1-m2
+  heading: 3. The I Ching read and the three validity checks (M1, M2)
+- anchor: 4-cube-face-localisation-of-errors-and-its-limit-m3
+  heading: 4. Cube-face localisation of errors, and its limit (M3)
+- anchor: 5-octads-on-the-three-cubes-m4
+  heading: 5. Octads on the three cubes (M4)
+- anchor: 6-the-unmentioned-structures-and-the-records-counts-m5
+  heading: 6. The unmentioned structures and the record's counts (M5)
+- anchor: 7-what-this-gives-the-glm-and-what-it-does-not
+  heading: 7. What this gives the GLM, and what it does not
+- anchor: 8-marks
+  heading: 8. Marks
+- anchor: 9-files-and-commands
+  heading: 9. Files and commands
+- anchor: 10-what-this-round-did-not-do
+  heading: 10. What this round did not do
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The Golay MOG in 3D — cubes, hexagrams, the full structure, and what it gives the GLM
+verdict: '**Yes as an exact read, and no as a decoder gain.** The three validity checks of the 31 December
+  2026 discussion record accept exactly the 4,096 Golay codewords, and check 1 is redundant: the pair
+  (column parity equals the parity of the top row, column labels form a hexacode word) already accepts
+  exactly the code. The I Ching read is exact: each MOG row is one of 64 hexagrams, each row shows every
+  hexagram exactly 64 times among the codewords, all four rows of a codeword have the same parity, any
+  three rows determine the codeword (4,096 distinct triples) while any two leave two candidates (2,048
+  distinct pairs). The 3D read is exact: three cubes have 18 faces and 36 edges; the 18 face parities
+  give 24 distinct signatures for the 24 single-bit errors and so locate any one-bit error by its three
+  cube faces. It does **not** improve correction: at weight 2 only 213 of 276 face signatures are distinct
+  (largest class 4) and at weight 3 only 872 of 2,024 (largest class 7), while the 12-bit syndrome is
+  injective at weights 1, 2 and 3 (24, 276 and 2,024 classes of one). The 759 octads split as 3 brick
+  octads, 84 of profile `(4,4,0)` and 672 of profile `(4,2,2)` on the three cubes; only 27 are unions
+  of two cube faces and 15 are unions of two MOG columns. The record''s counts of 759 octads, 1,771 sextets,
+  3,795 trios, 64 hexagrams, 64 hexacode words, 42,504 five-subsets and 35 octad split pairs all verify;
+  two of its wordings do not: a `4×4` square has 16 points, not the 15 of `PG(3,2)`, and "12 cube edges"
+  is the edge count of one cube, not of the three (36).'
+wobble_deps: []

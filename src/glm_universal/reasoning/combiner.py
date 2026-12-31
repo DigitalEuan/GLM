@@ -47,6 +47,9 @@ Rule 30 update, Berlekamp-Massey over GF(2) and the period scan.*  *Also
 classified -- its one ``^`` is the plain Rule 30 simulation the study checks
 ``tool rule30`` against.*  *Last altered 28 December 2026 (T12: the thirteen
 modules that had started using ``^`` without a row are classified).*
+*Last altered 31 December 2026 (Phase 546: ``substrate/mog_cube.py`` is
+classified -- the column labels accumulate GF(4) labels by XOR and the
+face-rank basis reduces F2 bitmasks by XOR).*
 """
 
 from __future__ import annotations
@@ -571,6 +574,9 @@ XOR_SITES: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
      "row reduction over F2"),
     ("substrate/mog.py", ("group-law", "metric"),
      "the Golay code's own operation, and the weight of a difference"),
+    ("substrate/mog_cube.py", ("group-law",),
+     "the column labels accumulate GF(4) labels by XOR and the face-rank "
+     "basis reduces F2 bitmasks by XOR (Phase 546)"),
     ("substrate/superposition.py", ("group-law", "retired"),
      "the coset group law, and bundle_f2 -- the retired lossy bundle, kept "
      "because its degeneracy is the reported result"),
