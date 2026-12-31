@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 534: `rule_induction_demos.py` gains
+`test_hypothesis`, which tests one named rule hypothesis -- a declared
+operation, a compound rule or an affine rule `affine(p, q)` -- against the
+demonstrations and answers whether it holds, with the first demonstration it
+fails; `tool rule demos hypothesis <name> : <demonstrations>` reports
+`hypothesis`, `holds`, `checked`, `held`, `failed` and the failure line).
+
 Last altered 30 December 2026 (Phase 533: `rule_induction_demos.py` detects
 contradictions directly: two complete demonstrations with the same input pair
 and different stated answers give a `contradiction` refusal before any rule is
@@ -6953,12 +6960,18 @@ def _rule_demos(arg: str) -> ToolResult:
     `budget`, `stopped` and `budget_exhausted`.  On an ambiguous read the tool
     also reports the minimal decision tree of separating demonstrations in
     `tree_depth`, `tree_questions` and `tree` (one line per probe input).
+    `tool rule demos hypothesis <name> : a, b -> answer ; ...` tests one named
+    rule hypothesis (a declared operation, a compound rule or an affine rule
+    `affine(p, q)`) against the demonstrations and reports `hypothesis`,
+    `holds`, `checked`, `held`, `failed` and the first failed demonstration in
+    `failure`, `failure_stated`, `failure_answer` and `failure_relation`.
     About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
     solve_usage = "tool rule demos a, b -> answer ; ... ? ?, b -> answer"
     ask_usage = "tool rule demos a, b -> answer ; ... ? a, b ! answer ; ..."
+    hypothesis_usage = ("tool rule demos hypothesis <rule> : a, b -> answer ; ...")
     text = arg.strip()
     if not text:
         names = ", ".join(f"{name} ({says})" for name, says, _d in rid.OPERATIONS)
@@ -6972,42 +6985,59 @@ def _rule_demos(arg: str) -> ToolResult:
             f"closure of the ask loop with supplied answers, e.g. "
             f"`{ask_usage}`; or read an affine rule p * a + q * b from two "
             f"demonstrations with non-proportional inputs, e.g. "
-            f"`tool rule demos 2, 3 -> 7 ; 4, 5 -> 13 ? 6, 7`",
+            f"`tool rule demos 2, 3 -> 7 ; 4, 5 -> 13 ? 6, 7`; or test a named "
+            f"rule hypothesis with `{hypothesis_usage}`, e.g. "
+            f"`tool rule demos hypothesis multiply : 2, 3 -> 6 ; 4, 5 -> 21`",
             # figures below keep the declared operation count and names
             {"operations": len(rid.OPERATIONS),
              "operation_names": [name for name, _s, _d in rid.OPERATIONS],
              "takes": usage})
     supplied_answers: Optional[List[str]] = None
-    if "!" in text:
-        before_ask, after_ask = text.split("!", 1)
-        text = before_ask.strip()
-        supplied_answers = [part.strip() for part in after_ask.split(";")
-                            if part.strip()]
-    if "?" not in text:
-        return ToolResult(
-            False,
-            "refused: give demonstrations, then '?' and the new pair, e.g. "
-            f"{usage}", {"precondition": "data", "usage": usage})
-    split = _split_rule_demos(text)
-    if split is None:
-        return ToolResult(
-            False,
-            "refused: give demonstrations, then '?' and the new pair, e.g. "
-            f"{usage}", {"precondition": "data", "usage": usage})
-    left, right = split
-    demonstrations = [part.strip() for part in left.split(";") if part.strip()]
-    if supplied_answers is None:
-        got = rid.work_out(demonstrations, right)
+    if text.lower().startswith("hypothesis "):
+        body = text[len("hypothesis "):]
+        if ":" not in body:
+            return ToolResult(
+                False,
+                "refused: give a named rule, then ':' and the demonstrations, "
+                f"e.g. `{hypothesis_usage}`",
+                {"precondition": "data", "usage": hypothesis_usage})
+        name, rest = body.split(":", 1)
+        demonstrations = [part.strip() for part in rest.split(";")
+                          if part.strip()]
+        got = rid.test_hypothesis(demonstrations, name.strip())
     else:
-        remaining = iter(supplied_answers)
-        got = rid.ask_until_unique(
-            demonstrations, right, lambda _ask: next(remaining),
-            budget=len(supplied_answers))
+        if "!" in text:
+            before_ask, after_ask = text.split("!", 1)
+            text = before_ask.strip()
+            supplied_answers = [part.strip() for part in after_ask.split(";")
+                                if part.strip()]
+        if "?" not in text:
+            return ToolResult(
+                False,
+                "refused: give demonstrations, then '?' and the new pair, e.g. "
+                f"{usage}", {"precondition": "data", "usage": usage})
+        split = _split_rule_demos(text)
+        if split is None:
+            return ToolResult(
+                False,
+                "refused: give demonstrations, then '?' and the new pair, e.g. "
+                f"{usage}", {"precondition": "data", "usage": usage})
+        left, right = split
+        demonstrations = [part.strip() for part in left.split(";")
+                          if part.strip()]
+        if supplied_answers is None:
+            got = rid.work_out(demonstrations, right)
+        else:
+            remaining = iter(supplied_answers)
+            got = rid.ask_until_unique(
+                demonstrations, right, lambda _ask: next(remaining),
+                budget=len(supplied_answers))
     ask = got.get("ask_for") or {}
     outlier = got.get("outlier") or {}
     outliers = got.get("outlier_candidates") or []
     contradiction = got.get("contradiction") or {}
     contradictions = got.get("contradictions") or []
+    failure = got.get("failure") or {}
     figures = {
         "ok": bool(got["ok"]),
         "rule": str(got["rule"]),
@@ -7036,7 +7066,13 @@ def _rule_demos(arg: str) -> ToolResult:
         "filled_missing": [
             f"{item['demonstration']} ({item['missing']} = {item['solved']})"
             for item in (got.get("filled") or []) if "missing" in item],
-        "holds": bool(got["holds"]) if "holds" in got else None,
+        "holds": (bool(got["holds"]) if got.get("holds") is not None
+                  else None),
+        "hypothesis": str(got.get("hypothesis", "")),
+        "failure": str(failure.get("demonstration", "")),
+        "failure_stated": str(failure.get("stated", "")),
+        "failure_answer": str(failure.get("answer", "")),
+        "failure_relation": str(failure.get("relation", "")),
         "stated": str(got.get("stated", "")),
         "other_rules": [str(item["rule"])
                         for item in (got.get("other_rules") or [])],
@@ -8037,6 +8073,8 @@ TOOLS: Tuple[Tool, ...] = (
          _rule_demos, takes="a, b -> answer ; ... ? a, b, or a, b -> answer ; "
          "c, d -> answer to check several proposals, or ? ?, b -> answer to "
          "solve a missing operand, or ! answer ; ... to close the ask loop, "
+         "or hypothesis <rule> : a, b -> answer ; ... to test a named rule "
+         "hypothesis (a declared operation, a compound rule or an affine rule), "
          "or nothing for the declared operations (single operations, then "
          "compound rules such as multiply then add); an ambiguous read reports "
          "the minimal decision tree for the tie"),

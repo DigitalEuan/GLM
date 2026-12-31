@@ -1,6 +1,6 @@
 controls: []
-deciding_figure: '21 of 21 marks R1-R21 met: 8 declared operations, 64 compound rules, 1 affine rule family
-  `p * a + q * b`, 188 tests pass in `test_rule_induction_demos.py`, 4 refusal classes (`data`, `contradiction`,
+deciding_figure: '22 of 22 marks R1-R22 met: 8 declared operations, 64 compound rules, 1 affine rule family
+  `p * a + q * b`, 208 tests pass in `test_rule_induction_demos.py`, 4 refusal classes (`data`, `contradiction`,
   `law`, `ambiguity`), 1 separating probe asked on a tie, 1 missing worked answer filled from the unique
   rule, 1 missing input operand solved from a stated answer, 1 missing input operand filled in a demonstration,
   1 conflict diagnosis (single outlier named; 2 candidates listed and not narrowed), 1 conflict paired
@@ -27,7 +27,10 @@ deciding_figure: '21 of 21 marks R1-R21 met: 8 declared operations, 64 compound 
   1/3)` and `2, 6` answers `3`; a single operation or compound still takes priority; an inconsistent or
   proportional system stays `law`), 1 contradiction detection (`2, 3 -> 6 ; 2, 3 -> 7` is a `contradiction`
   refusal naming input `2, 3` with answers `6` and `7`, while `2, 3 -> 6 ; 2, 3 -> 6` still reads `multiply`;
-  `fit_affine`, the ask loop and the tool report it), 0 float sites in the module, 0 old answers moved.'
+  `fit_affine`, the ask loop and the tool report it), 1 named hypothesis test (`multiply` on `2, 3 ->
+  6 ; 4, 5 -> 21` fails first at `4, 5 -> 21` with `4 * 5 = 20`, while `2, 3 -> 6 ; 4, 5 -> 20` holds;
+  a compound and an affine hypothesis are tested the same way), 0 float sites in the module, 0 old answers
+  moved.'
 directives:
 - D7
 evidence: []
@@ -79,6 +82,7 @@ marks:
   - R19
   - R20
   - R21
+  - R22
   met:
   - R1
   - R2
@@ -101,6 +105,7 @@ marks:
   - R19
   - R20
   - R21
+  - R22
   missed: []
 perturbations: []
 phase: 0
@@ -133,7 +138,7 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   (add, subtract, reverse subtract, multiply, divide, reverse divide, average, harmonic mean) that reproduces
   every worked demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity`
   (naming every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a,
-  b>` and through English phrase openings. All twenty-one marks hold: R1 the unique fit is read and applied
+  b>` and through English phrase openings. All twenty-two marks hold: R1 the unique fit is read and applied
   exactly, R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad
   data is a `data` refusal, R4 all eight declared operations are covered with exact rationals and no float,
   R5 the tool and phrase openings reach the reader with no old answer moved, R6 an ambiguous refusal asks
@@ -188,5 +193,9 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   two complete demonstrations give the same input pair with different stated answers, the read is a `contradiction`
   refusal before any rule is tried: `contradiction` names the first such input with its distinct exact
   answers and demonstration lines, `contradictions` lists every such input, and repeated inputs with the
-  same answer are not contradictions.'
+  same answer are not contradictions, R22 a named rule hypothesis (a declared operation, a compound rule
+  or an affine rule `affine(p, q)`) is tested against the demonstrations through `test_hypothesis` and
+  answers whether it holds, with the first demonstration it fails in `failure` (its line, its stated answer,
+  the rule''s exact answer or that it is undefined, and the relation), and `tool rule demos hypothesis
+  <rule> : <demonstrations>` reports the answer, the counts and the failure'
 wobble_deps: []

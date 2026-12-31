@@ -2,6 +2,14 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 534): `test_hypothesis` tests one named
+rule hypothesis -- a declared operation, a compound rule or an affine rule
+`affine(p, q)` -- against the demonstrations and answers whether it holds,
+with the first demonstration it fails in `failure` (the line, its stated
+answer, the rule's exact answer or that the rule is undefined, and the
+relation), plus `checked`, `held` and `failed` counts; it refuses `data` for
+no demonstration, a bad demonstration or an unknown rule name.*
+
 *Last altered 30 December 2026 (Phase 533): direct contradiction detection
 joins the reader: when two complete demonstrations give the same input pair
 with different stated answers, the read is a `contradiction` refusal before
@@ -181,7 +189,8 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 __all__ = ["OPERATIONS", "COMPOUNDS", "AFFINE_FAMILY", "fit_affine",
            "parse_demonstration", "parse_inputs",
-           "fits", "apply_rule", "solve_for", "check_answer", "induce_rule",
+           "fits", "apply_rule", "solve_for", "check_answer",
+           "test_hypothesis", "induce_rule",
            "work_out", "ask_until_unique", "decision_tree"]
 
 #: The default number of separating demonstrations the ask loop asks for.
@@ -1420,6 +1429,100 @@ def check_answer(demonstrations: Sequence[str],
                         f"{proposed!r} is not two rationals and a worked "
                         "rational answer", proposed)
     return work_out(demonstrations, proposed)
+
+
+def _hypothesis_refusal(precondition: str, text: str, witness: str,
+                        hypothesis: str = "") -> Dict[str, object]:
+    """The refusal shape of ``test_hypothesis``: no rule was tested."""
+    return {**_refusal(precondition, text, witness),
+            "hypothesis": hypothesis, "holds": None, "checked": 0,
+            "held": 0, "failed": 0, "failure": {}, "p": "", "q": ""}
+
+
+def test_hypothesis(demonstrations: Sequence[str],
+                    hypothesis: str) -> Dict[str, object]:
+    """Test one named rule hypothesis against the demonstrations.
+
+    ``hypothesis`` is one declared operation name (``multiply``), one compound
+    rule name (``multiply then add``) or one affine rule name
+    (``affine(2, 1)``), in any letter case and with surrounding space ignored.
+    Returns ``ok: True`` with ``hypothesis`` (the canonical name), ``holds``
+    (true only when the rule reproduces every stated answer), ``checked``,
+    ``held`` and ``failed`` counts, and ``failure``: the first demonstration
+    the rule fails, with ``demonstration``, ``stated``, ``answer``,
+    ``described`` and ``relation`` (empty when the rule holds).  ``rule`` is
+    the hypothesis name when it holds and empty when it fails; ``says`` is
+    always the hypothesis words, and ``p`` and ``q`` are given for an affine
+    hypothesis.  No demonstration, a malformed demonstration or a name that
+    is not a declared, compound or affine rule is a ``data`` refusal.  A
+    demonstration the rule cannot evaluate (a zero divisor) fails with an
+    empty ``answer`` and a relation that says it is undefined.  Contradicting
+    demonstrations do not block the test: the hypothesis fails on the first
+    demonstration that disagrees with it.
+    """
+    if not demonstrations:
+        return _hypothesis_refusal(
+            "data", "refused: no demonstration is given, so no hypothesis "
+            "can be tested", "no demonstration")
+    clean = str(hypothesis)
+    lowered = clean.strip().lower()
+    affine = _affine_parts(lowered)
+    if lowered in _SAYS:
+        name: Optional[str] = lowered
+    elif affine is not None:
+        name = _affine_name(*affine)
+    else:
+        return _hypothesis_refusal(
+            "data", f"refused: {clean!r} is not a declared operation, a "
+            "compound rule or an affine rule, so it cannot be tested",
+            clean, clean)
+    parsed: List[Tuple[Fraction, Fraction, Fraction]] = []
+    for line in demonstrations:
+        got = parse_demonstration(line)
+        if got is None:
+            return _hypothesis_refusal(
+                "data", f"refused: the demonstration {line!r} is not two "
+                "rationals and a worked rational answer", line, name)
+        parsed.append(got)
+    held = 0
+    failure: Dict[str, str] = {}
+    for line, (a, b, answer) in zip(demonstrations, parsed):
+        value = apply_rule(name, a, b)
+        described = _described_of(name, render(a), render(b))
+        if value is not None and value == answer:
+            held += 1
+            continue
+        if not failure:
+            if value is None:
+                failure = {"demonstration": line, "stated": render(answer),
+                           "answer": "", "described": described,
+                           "relation": f"{described} is undefined"}
+            else:
+                failure = {"demonstration": line,
+                           "stated": render(answer),
+                           "answer": render(value),
+                           "described": described,
+                           "relation": f"{described} = {render(value)}"}
+    failed = len(parsed) - held
+    holds = failed == 0
+    says = _says_of(name)
+    p_text = render(affine[0]) if affine is not None else ""
+    q_text = render(affine[1]) if affine is not None else ""
+    plural = "demonstration" if len(parsed) == 1 else "demonstrations"
+    if holds:
+        words = (f"the hypothesis {name} ({says}) holds on every one of "
+                 f"the {len(parsed)} {plural}")
+    else:
+        words = (f"the hypothesis {name} ({says}) does not hold: it first "
+                 f"fails on {failure['demonstration']!r} "
+                 f"({failure['relation']}, stated {failure['stated']}); it "
+                 f"fails on {failed} of {len(parsed)} {plural}")
+    return {"ok": True, "answer": "", "value": "",
+            "rule": name if holds else "", "says": says,
+            "hypothesis": name, "holds": holds, "checked": len(parsed),
+            "held": held, "failed": failed, "failure": failure,
+            "precondition": "", "witness": "", "tied": [], "ask_for": {},
+            "p": p_text, "q": q_text, "text": words}
 
 
 def render(value: Fraction) -> str:

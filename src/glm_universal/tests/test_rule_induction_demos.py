@@ -4,6 +4,15 @@ Created 30 December 2026 (Phase 513: reading one exact binary rule from
 several worked demonstrations, applying it to a new pair, and refusing when
 no rule or more than one rule fits).
 
+*Last altered 30 December 2026 (Phase 534): the named rule hypothesis test
+is tested in `TestHypothesis`: a declared operation, a compound rule or an
+affine rule `affine(p, q)` is tested against the demonstrations and answers
+whether it holds, with the first demonstration it fails (`failure`), the
+counts `checked`, `held` and `failed`, an undefined rule, rational
+parameters, case and space, and `data` refusals; `tool rule demos hypothesis
+<rule> : <demonstrations>` reports the answer, the counts and the failure
+line.*
+
 *Last altered 30 December 2026 (Phase 533): direct contradiction detection is
 tested in `TestContradiction`: two complete demonstrations with the same input
 pair and different stated answers give a `contradiction` refusal before any
@@ -305,7 +314,8 @@ class TestHelpers:
         assert rid.__all__ == ["OPERATIONS", "COMPOUNDS", "AFFINE_FAMILY",
                                "fit_affine", "parse_demonstration",
                                "parse_inputs", "fits", "apply_rule",
-                               "solve_for", "check_answer", "induce_rule",
+                               "solve_for", "check_answer",
+                               "test_hypothesis", "induce_rule",
                                "work_out", "ask_until_unique",
                                "decision_tree"]
 
@@ -1622,6 +1632,163 @@ class TestContradiction:
         assert "contradict each other" in got["text"]
 
 
+class TestHypothesis:
+    def test_declared_operation_holds(self):
+        got = rid.test_hypothesis(["2, 3 -> 6", "4, 5 -> 20"], "multiply")
+        assert got["ok"] and got["holds"] is True
+        assert got["hypothesis"] == "multiply" and got["rule"] == "multiply"
+        assert got["says"] == "a * b"
+        assert got["checked"] == 2 and got["held"] == 2
+        assert got["failed"] == 0 and got["failure"] == {}
+        assert got["p"] == "" and got["q"] == ""
+        assert got["text"] == (
+            "the hypothesis multiply (a * b) holds on every one of the 2 "
+            "demonstrations")
+
+    def test_declared_operation_fails_at_first_failure(self):
+        got = rid.test_hypothesis(["2, 3 -> 6", "4, 5 -> 21"], "multiply")
+        assert got["ok"] and got["holds"] is False
+        assert got["hypothesis"] == "multiply" and got["rule"] == ""
+        assert got["says"] == "a * b"
+        assert got["checked"] == 2 and got["held"] == 1
+        assert got["failed"] == 1
+        assert got["failure"] == {
+            "demonstration": "4, 5 -> 21", "stated": "21",
+            "answer": "20", "described": "4 * 5",
+            "relation": "4 * 5 = 20"}
+        assert got["text"] == (
+            "the hypothesis multiply (a * b) does not hold: it first fails "
+            "on '4, 5 -> 21' (4 * 5 = 20, stated 21); it fails on 1 of 2 "
+            "demonstrations")
+
+    def test_only_the_first_failure_is_named(self):
+        got = rid.test_hypothesis(
+            ["2, 3 -> 6", "4, 5 -> 21", "6, 7 -> 43"], "multiply")
+        assert got["holds"] is False
+        assert got["checked"] == 3 and got["held"] == 1
+        assert got["failed"] == 2
+        assert got["failure"]["demonstration"] == "4, 5 -> 21"
+        assert "it fails on 2 of 3 demonstrations" in got["text"]
+
+    def test_compound_hypothesis_holds(self):
+        got = rid.test_hypothesis(
+            ["2, 3 -> 9", "4, 5 -> 25"], "multiply then add")
+        assert got["ok"] and got["holds"] is True
+        assert got["hypothesis"] == "multiply then add"
+        assert got["says"] == "(a * b) + b"
+        assert got["held"] == 2 and got["failure"] == {}
+
+    def test_compound_hypothesis_fails(self):
+        got = rid.test_hypothesis(
+            ["2, 3 -> 9", "4, 5 -> 24"], "multiply then add")
+        assert got["ok"] and got["holds"] is False
+        assert got["rule"] == ""
+        assert got["failure"] == {
+            "demonstration": "4, 5 -> 24", "stated": "24",
+            "answer": "25", "described": "(4 * 5) + 5",
+            "relation": "(4 * 5) + 5 = 25"}
+        assert "first fails on '4, 5 -> 24'" in got["text"]
+
+    def test_affine_hypothesis_holds(self):
+        got = rid.test_hypothesis(["2, 3 -> 7", "4, 5 -> 13"],
+                                  "affine(2, 1)")
+        assert got["ok"] and got["holds"] is True
+        assert got["hypothesis"] == "affine(2, 1)"
+        assert got["rule"] == "affine(2, 1)"
+        assert got["says"] == "2 * a + 1 * b"
+        assert got["p"] == "2" and got["q"] == "1"
+        assert got["held"] == 2 and got["failure"] == {}
+
+    def test_affine_hypothesis_fails(self):
+        got = rid.test_hypothesis(["2, 3 -> 7", "4, 5 -> 14"],
+                                  "affine(2, 1)")
+        assert got["ok"] and got["holds"] is False
+        assert got["rule"] == ""
+        assert got["failure"] == {
+            "demonstration": "4, 5 -> 14", "stated": "14",
+            "answer": "13", "described": "2 * 4 + 1 * 5",
+            "relation": "2 * 4 + 1 * 5 = 13"}
+        assert got["failed"] == 1
+        assert "2 * 4 + 1 * 5 = 13, stated 14" in got["text"]
+
+    def test_affine_name_is_normalized_with_exact_rationals(self):
+        got = rid.test_hypothesis(["6, 3 -> 4", "4, 6 -> 4"],
+                                  "affine(2/4, 1/3)")
+        assert got["ok"] and got["holds"] is True
+        assert got["hypothesis"] == "affine(1/2, 1/3)"
+        assert got["p"] == "1/2" and got["q"] == "1/3"
+        assert got["says"] == "1/2 * a + 1/3 * b"
+        failed = rid.test_hypothesis(["6, 3 -> 4", "4, 6 -> 5"],
+                                     "affine(1/2, 1/3)")
+        assert failed["holds"] is False
+        assert failed["failure"]["answer"] == "4"
+        assert failed["failure"]["relation"] == "1/2 * 4 + 1/3 * 6 = 4"
+
+    def test_name_case_and_space_are_ignored(self):
+        got = rid.test_hypothesis(["2, 3 -> 6", "4, 5 -> 20"],
+                                  "  Multiply ")
+        assert got["ok"] and got["holds"] is True
+        assert got["hypothesis"] == "multiply"
+        affine = rid.test_hypothesis(["2, 3 -> 7"], " Affine(2, 1) ")
+        assert affine["ok"] and affine["holds"] is True
+        assert affine["hypothesis"] == "affine(2, 1)"
+
+    def test_unknown_hypothesis_is_a_data_refusal(self):
+        for name in ("square", "", "affine", "affine(1)",
+                     "affine(a, b)", "add then"):
+            got = rid.test_hypothesis(["2, 3 -> 6"], name)
+            assert not got["ok"], name
+            assert got["precondition"] == "data"
+            assert got["hypothesis"] == name
+            assert got["witness"] == name
+            assert got["holds"] is None
+            assert got["checked"] == 0 and got["failure"] == {}
+            assert "is not a declared operation, a compound rule or an " \
+                "affine rule" in got["text"]
+
+    def test_no_demonstration_is_a_data_refusal(self):
+        got = rid.test_hypothesis([], "multiply")
+        assert not got["ok"] and got["precondition"] == "data"
+        assert got["holds"] is None and got["failure"] == {}
+        assert "no demonstration is given" in got["text"]
+
+    def test_malformed_demonstration_is_a_data_refusal(self):
+        got = rid.test_hypothesis(["2, 3 -> 6", "four, five -> 20"],
+                                  "multiply")
+        assert not got["ok"] and got["precondition"] == "data"
+        assert got["witness"] == "four, five -> 20"
+        assert got["hypothesis"] == "multiply"
+        assert "is not two rationals and a worked rational answer" in got["text"]
+
+    def test_undefined_rule_fails_with_relation(self):
+        got = rid.test_hypothesis(["2, 0 -> 0", "6, 2 -> 3"], "divide")
+        assert got["ok"] and got["holds"] is False
+        assert got["checked"] == 2 and got["held"] == 1
+        assert got["failed"] == 1
+        assert got["failure"] == {
+            "demonstration": "2, 0 -> 0", "stated": "0", "answer": "",
+            "described": "2 / 0", "relation": "2 / 0 is undefined"}
+        assert "2 / 0 is undefined, stated 0" in got["text"]
+
+    def test_contradicting_demonstrations_fail_at_the_disagreeing_one(self):
+        got = rid.test_hypothesis(["2, 3 -> 6", "2, 3 -> 7"], "multiply")
+        assert got["ok"] and got["holds"] is False
+        assert got["failure"]["demonstration"] == "2, 3 -> 7"
+        assert got["failure"]["answer"] == "6"
+        assert got["failure"]["stated"] == "7"
+        assert got["held"] == 1 and got["failed"] == 1
+
+    def test_exact_rationals_are_checked(self):
+        got = rid.test_hypothesis(["1/2, 3 -> 1/6"], "divide")
+        assert got["ok"] and got["holds"] is True
+        assert got["checked"] == 1 and got["held"] == 1
+        assert got["text"] == (
+            "the hypothesis divide (a / b) holds on every one of the 1 "
+            "demonstration")
+        adding = rid.test_hypothesis(["1/2, 1/3 -> 5/6"], "add")
+        assert adding["ok"] and adding["holds"] is True
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -2210,3 +2377,78 @@ class TestToolSurface:
         assert result.figures["rule"] == ""
         assert result.figures["contradiction_answers"] == ["7", "13"]
         assert "contradict each other" in result.text
+
+    def test_the_tool_usage_lists_the_hypothesis_form(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos")
+        assert result.ok
+        assert "hypothesis" in result.text
+        assert "hypothesis multiply : 2, 3 -> 6 ; 4, 5 -> 21" in result.text
+
+    def test_the_tool_tests_a_holding_hypothesis(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos hypothesis multiply : 2, 3 -> 6 ; 4, 5 -> 20")
+        assert result.ok, result.text
+        assert result.figures["hypothesis"] == "multiply"
+        assert result.figures["rule"] == "multiply"
+        assert result.figures["says"] == "a * b"
+        assert result.figures["holds"] is True
+        assert result.figures["checked"] == 2
+        assert result.figures["held"] == 2 and result.figures["failed"] == 0
+        assert result.figures["failure"] == ""
+        assert result.figures["failure_answer"] == ""
+        assert "holds on every one of the 2 demonstrations" in result.text
+
+    def test_the_tool_tests_a_failing_hypothesis(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos hypothesis multiply : 2, 3 -> 6 ; 4, 5 -> 21")
+        assert result.ok, result.text
+        assert result.figures["hypothesis"] == "multiply"
+        assert result.figures["rule"] == ""
+        assert result.figures["holds"] is False
+        assert result.figures["checked"] == 2
+        assert result.figures["held"] == 1 and result.figures["failed"] == 1
+        assert result.figures["failure"] == "4, 5 -> 21"
+        assert result.figures["failure_stated"] == "21"
+        assert result.figures["failure_answer"] == "20"
+        assert result.figures["failure_relation"] == "4 * 5 = 20"
+        assert "does not hold" in result.text
+        assert "first fails on '4, 5 -> 21'" in result.text
+
+    def test_the_tool_tests_compound_and_affine_hypotheses(self):
+        from glm_universal.runtime import toolbox as tb
+        compound = tb.run_tool(
+            "tool rule demos hypothesis multiply then add : "
+            "2, 3 -> 9 ; 4, 5 -> 25")
+        assert compound.ok, compound.text
+        assert compound.figures["hypothesis"] == "multiply then add"
+        assert compound.figures["says"] == "(a * b) + b"
+        assert compound.figures["holds"] is True
+        affine = tb.run_tool(
+            "tool rule demos hypothesis affine(2, 1) : 2, 3 -> 7 ; 4, 5 -> 14")
+        assert affine.ok, affine.text
+        assert affine.figures["hypothesis"] == "affine(2, 1)"
+        assert affine.figures["p"] == "2" and affine.figures["q"] == "1"
+        assert affine.figures["holds"] is False
+        assert affine.figures["failure"] == "4, 5 -> 14"
+        assert affine.figures["failure_answer"] == "13"
+        assert affine.figures["failure_relation"] == "2 * 4 + 1 * 5 = 13"
+
+    def test_the_tool_refuses_a_bad_hypothesis_request(self):
+        from glm_universal.runtime import toolbox as tb
+        no_colon = tb.run_tool("tool rule demos hypothesis multiply")
+        assert not no_colon.ok
+        assert no_colon.figures["precondition"] == "data"
+        assert "give a named rule, then ':' and the demonstrations" \
+            in no_colon.text
+        unknown = tb.run_tool(
+            "tool rule demos hypothesis square : 2, 3 -> 6")
+        assert not unknown.ok
+        assert unknown.figures["precondition"] == "data"
+        assert unknown.figures["hypothesis"] == "square"
+        assert unknown.figures["holds"] is None
+        assert unknown.figures["failure"] == ""
+        assert "is not a declared operation, a compound rule or an " \
+            "affine rule" in unknown.text
