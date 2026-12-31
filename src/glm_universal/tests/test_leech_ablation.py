@@ -1,6 +1,9 @@
 """Tests for the pre-registered leechlean representation diagnostic (Phase 434).
 
 *Created 21 December 2026 (Phase 434).*
+*Altered 31 December 2026 (Phase 543): the corpus is the 442-file Lean tree after
+`dimensions_aristotle` installs its four modules; the split and all prediction
+counts are updated to the live report.*
 """
 
 from __future__ import annotations
@@ -31,18 +34,18 @@ class TestLeechAblation(unittest.TestCase):
         assert report["marks"]["met_count"] == 8
         assert report["marks"]["missed"] == []
         assert report["application_gain_claimed"] is False
-        assert "plain text 93743" in report["verdict"]
+        assert "plain text 95937" in report["verdict"]
 
     def test_split_training_and_hygiene(self):
         sp = self.report["split"]
-        assert sp["files"] == 438
-        assert sp["train_count"] == 365
-        assert sp["test_count"] == 73
+        assert sp["files"] == 442
+        assert sp["train_count"] == 368
+        assert sp["test_count"] == 74
         assert sp["disjoint"] is True and sp["complete"] is True
         tr = self.report["training"]
-        assert tr["transitions"] == 1273250
-        assert tr["lex_exact"] == 365
-        assert tr["train_files"] == 365
+        assert tr["transitions"] == 1289449
+        assert tr["lex_exact"] == 368
+        assert tr["train_files"] == 368
         ct = self.report["context"]
         assert ct["size"] == 1024
         assert ct["K"] == 5
@@ -54,7 +57,7 @@ class TestLeechAblation(unittest.TestCase):
         assert hy["no_cache"] is True
         assert hy["item_unchanged"] is True
         assert hy["cache_before"] == [] and hy["cache_after"] == []
-        assert self.report["evaluation"]["test_lex_exact"] == 73
+        assert self.report["evaluation"]["test_lex_exact"] == 74
 
     def test_raw_features_are_exact_and_training_only(self):
         fe = self.report["features"]
@@ -67,7 +70,7 @@ class TestLeechAblation(unittest.TestCase):
         assert fe["test_files_used"] == 0
         assert fe["all_integers"] is True
         assert fe["all_24"] is True
-        assert fe["structural_tokens"] == 720077
+        assert fe["structural_tokens"] == 729473
         assert len(fe["feature_digest"]) == 64
 
     def test_codebook_and_class_controls(self):
@@ -90,30 +93,30 @@ class TestLeechAblation(unittest.TestCase):
 
     def test_exact_prediction_counts_and_rates(self):
         ev = self.report["evaluation"]
-        assert ev["total"] == 228075
+        assert ev["total"] == 232997
         assert ev["hits"] == {
-            "plain_text": 93743,
-            "raw_features": 77656,
-            "current_codebook": 77147,
-            "current_class": 71392,
-            "unique_class": 71392,
-            "random_class": 74869,
+            "plain_text": 95937,
+            "raw_features": 79339,
+            "current_codebook": 78878,
+            "current_class": 73242,
+            "unique_class": 73242,
+            "random_class": 76516,
         }
-        assert ev["schemes"]["plain_text"]["rate"] == "93743/228075"
-        assert ev["schemes"]["plain_text"]["percent_1dp"] == "41.1"
-        assert ev["schemes"]["raw_features"]["percent_1dp"] == "34.0"
-        assert ev["schemes"]["current_codebook"]["percent_1dp"] == "33.8"
-        assert ev["schemes"]["current_class"]["percent_1dp"] == "31.3"
-        assert ev["schemes"]["unique_class"]["percent_1dp"] == "31.3"
+        assert ev["schemes"]["plain_text"]["rate"] == "95937/232997"
+        assert ev["schemes"]["plain_text"]["percent_1dp"] == "41.2"
+        assert ev["schemes"]["raw_features"]["percent_1dp"] == "34.1"
+        assert ev["schemes"]["current_codebook"]["percent_1dp"] == "33.9"
+        assert ev["schemes"]["current_class"]["percent_1dp"] == "31.4"
+        assert ev["schemes"]["unique_class"]["percent_1dp"] == "31.4"
         assert ev["schemes"]["random_class"]["percent_1dp"] == "32.8"
         d = ev["differences"]
-        assert d["raw_features_minus_plain_text"] == -16087
-        assert d["current_codebook_minus_plain_text"] == -16596
-        assert d["current_class_minus_plain_text"] == -22351
-        assert d["unique_class_minus_plain_text"] == -22351
-        assert d["random_class_minus_plain_text"] == -18874
+        assert d["raw_features_minus_plain_text"] == -16598
+        assert d["current_codebook_minus_plain_text"] == -17059
+        assert d["current_class_minus_plain_text"] == -22695
+        assert d["unique_class_minus_plain_text"] == -22695
+        assert d["random_class_minus_plain_text"] == -19421
         assert d["unique_class_minus_current_class"] == 0
-        assert d["random_class_minus_unique_class"] == 3477
+        assert d["random_class_minus_unique_class"] == 3274
         assert d["best"] == "plain_text"
 
     def test_perturbations_refusals_and_exactness(self):
@@ -156,8 +159,8 @@ class TestLeechAblation(unittest.TestCase):
         got = tb.run_tool("tool leech ablation result")
         assert got.ok, got.text
         assert "leech ablation: marks 8/8 met" in got.text
-        assert "plain_text 93743/228075 (41.1%)" in got.text
-        assert "random_class 74869/228075 (32.8%)" in got.text
+        assert "plain_text 95937/232997 (41.2%)" in got.text
+        assert "random_class 76516/232997 (32.8%)" in got.text
         assert got.figures["best"] == "plain_text"
         refused = tb.run_tool("tool leech ablation bogus")
         assert refused.ok is False
@@ -176,7 +179,7 @@ class TestLeechAblation(unittest.TestCase):
         out_json = io.StringIO()
         with contextlib.redirect_stdout(out_json):
             assert T._leech_ablation(args_json) == 0
-        assert '"plain_text": 93743' in out_json.getvalue()
+        assert '"plain_text": 95937' in out_json.getvalue()
         parsed = T._parser().parse_args(
             ["leech-ablation", "schemes", "--json"])
         assert parsed.what == "schemes" and parsed.json is True
@@ -185,7 +188,7 @@ class TestLeechAblation(unittest.TestCase):
     def test_tool_topics_and_bad_arguments_refused(self):
         for topic, needle in (
                 ("schemes", "K=5 nearest other context parts"),
-                ("diagnostic", "split 365 train / 73 test files"),
+                ("diagnostic", "split 368 train / 74 test files"),
                 ("refusals", "three perturbations refused True")):
             got = tb.run_tool(f"tool leech ablation {topic}")
             assert got.ok, got.text
@@ -193,7 +196,7 @@ class TestLeechAblation(unittest.TestCase):
         missing = tb.run_tool("tool leech ablation")
         assert missing.ok is True
         assert "classes" in missing.text
-        assert "plain text 93743" in missing.text
+        assert "plain text 95937" in missing.text
 
         class BadArgs:
             what = "bogus"

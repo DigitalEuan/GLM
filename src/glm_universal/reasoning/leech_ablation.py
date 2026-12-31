@@ -18,6 +18,8 @@ imported.  The supplied files are read only and no stored measurement is
 retaken.
 
 *Created 21 December 2026 (Phase 434).*
+*Altered 31 December 2026 (Phase 543): B1's file count follows the 442-file
+Lean tree after the four `dimensions_aristotle` modules are installed.*
 """
 
 from __future__ import annotations
@@ -731,7 +733,7 @@ def _marks(report: Dict[str, Any]) -> Tuple[Tuple[str, str, bool], ...]:
     ct, fe, ev = report["context"], report["features"], report["evaluation"]
     pe = report["perturbations"]
     b1 = (
-        sp["files"] == 438 and sp["disjoint"] and sp["complete"]
+        sp["files"] == 442 and sp["disjoint"] and sp["complete"]
         and hy["source_files_unchanged"]
         and hy["codebook_unchanged"] and hy["no_cache"])
     b2 = (
