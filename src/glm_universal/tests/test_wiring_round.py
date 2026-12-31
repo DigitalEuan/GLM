@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 31 December 2026 (pre-registration draft): the new study manifest `SCALAR_WEDGE_READOUT_STUDY.yaml` adds one manifest with no dotted report name, so the study pins follow the live census (374 manifests to 375, 346 resolvable names stays 346, 28 no-name manifests to 29); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 31 December 2026 (Phase 557): `SCALAR_WEDGE_SKIP_STUDY` gains a resolvable report name, so the study pins follow the live census (374 manifests with 346 resolvable names and 28 no-name manifests); the new `wheels/scalar_wedge_skip.py` and `runtime/scalar_wedge_skip_report.py` are not reasoning modules and the tool, opening, intake and reasoning-module counts do not change.*
 *Last altered 31 December 2026 (pre-registration draft): the new study manifest `SCALAR_WEDGE_SKIP_STUDY.yaml` adds one manifest with no dotted report name, so the study pins follow the live census (373 manifests to 374, 345 resolvable names stays 345, 28 no-name manifests to 29); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 31 December 2026 (Phase 555): `SCALAR_WEDGE_STUDY` gains a resolvable report name and the new intake item `cliffordnet_2601_06793` has a passing GLM use, so the pins follow the live census (373 manifests with 345 resolvable names and 28 no-name manifests; 68 intake records with 4 triaged, 29 GLM-use pass, 39 without use, 18 ToDo and the never-run backlog back to 2); the new `wheels/scalar_wedge.py` and `runtime/scalar_wedge_report.py` are not reasoning modules and the tool, opening and reasoning-module counts do not change.*
@@ -349,9 +350,9 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 88
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 374
+    assert studies["manifests"] == 375
     assert studies["with_resolvable_names"] == 346
-    assert studies["no_dotted_name"] == 28
+    assert studies["no_dotted_name"] == 29
     assert studies["unresolved"] == []
     intake = report["intake"]
     assert intake["records"] == 68
