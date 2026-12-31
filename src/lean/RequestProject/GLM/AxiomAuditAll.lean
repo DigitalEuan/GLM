@@ -9,6 +9,7 @@ import RequestProject.GLM.AlignmentPoints
 import RequestProject.GLM.Anonymous
 import RequestProject.GLM.AnsweringQuestion
 import RequestProject.GLM.AstIndex
+import RequestProject.GLM.Attention
 import RequestProject.GLM.Bounds
 import RequestProject.GLM.BudgetReading
 import RequestProject.GLM.Calibration
@@ -119,6 +120,7 @@ import RequestProject.GLM.Harmony
 import RequestProject.GLM.Heisenberg
 import RequestProject.GLM.HeldPrecision
 import RequestProject.GLM.HexRung
+import RequestProject.GLM.HiddenMemory
 import RequestProject.GLM.HigherLattices
 import RequestProject.GLM.HoleBounds
 import RequestProject.GLM.HoleReportsL5

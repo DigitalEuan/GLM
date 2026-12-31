@@ -4,13 +4,13 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 31 December 2026 (Phase 543: recomputed on the 442-file tree).
+# Last altered 31 December 2026 (Phase 544: recomputed on the 444-file tree after Attention.lean and HiddenMemory.lean were added).
 
 controls: []
-deciding_figure: 8/8 marks B1-B8 met; 442 files (74 held-out, 368 train); 1,289,449 training transitions;
-  232,997 evaluated held-out transitions; 1,024 context parts; plain text 95,937 (41.2 %), raw features
-  79,339 (34.1 %), current codebook 78,878 (33.9 %), current class 73,242 (31.4 %), unique class 73,242
-  (31.4 %), random class 76,516 (32.8 %).
+deciding_figure: 8/8 marks B1-B8 met; 444 files (74 held-out, 370 train); 1,290,706 training transitions;
+  232,995 evaluated held-out transitions; 1,024 context parts; plain text 95,931 (41.2 %), raw features
+  79,327 (34.0 %), current codebook 78,872 (33.9 %), current class 73,231 (31.4 %), unique class 73,231
+  (31.4 %), random class 76,510 (32.8 %).
 directives:
 - D7
 - D13
@@ -97,11 +97,11 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The leechlean representation diagnostic — a held-out next-part ablation
-verdict: 'Plain text has the most hits: 95,937 of 232,997 held-out transitions (41.2 %). Raw 24-integer
-  features score 79,339 (34.1 %), the current Leech codebook 78,878 (33.9 %), current class words 73,242
-  (31.4 %), the unique class assignment 73,242 (31.4 %), and the random-class control 76,516 (32.8 %).
-  The current codebook is 461 hits behind the raw features and 17,059 behind plain text. The class collisions
+verdict: 'Plain text has the most hits: 95,931 of 232,995 held-out transitions (41.2 %). Raw 24-integer
+  features score 79,327 (34.0 %), the current Leech codebook 78,872 (33.9 %), current class words 73,231
+  (31.4 %), the unique class assignment 73,231 (31.4 %), and the random-class control 76,510 (32.8 %).
+  The current codebook is 455 hits behind the raw features and 17,059 behind plain text. The class collisions
   are few: the unique repair changes 602 of 39,992 parts (7 in the context set) and no hit count. The
-  random permutation has 3,274 more hits than the current class words. All eight marks B1-B8 are met;
+  random permutation has 3,279 more hits than the current class words. All eight marks B1-B8 are met;
   no application gain is claimed.'
 wobble_deps: []

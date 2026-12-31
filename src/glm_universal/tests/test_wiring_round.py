@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 31 December 2026 (Phase 544): `attention` and `hidden_memory` advance from tested to Lean written on their newly written audited Lean files (`Attention`, `HiddenMemory`), so the intake stage pins follow the live ledger (tested 0, Lean written 11); no tool, opening, study-manifest or reasoning-module count changes.*
 *Last altered 31 December 2026 (Phase 542): `erdos_lefttosolve_study` advances from tested to Lean written as owed no Lean against the closed study `ERDOS_LANE_A_STUDY`, so the intake stage pins follow the live ledger (tested 2, Lean written 9); no tool, opening, study-manifest or reasoning-module count changes.*
 *Last altered 31 December 2026 (Phase 541): `HISTORY_RECORDED_NOW_V4_STUDY` advances from tested to Lean written on its four existing audited Lean files (`ConnectedMachine`, `HigherLattices`, `NowReceipt`, `ZeroStorageV5`), so the intake stage pins follow the live ledger (tested 3, Lean written 8); no tool, opening, study-manifest or reasoning-module count changes.*
 *Last altered 31 December 2026 (Phase 540): `dimensions_aristotle` advances from tested to Lean written after its four supplied Lean modules are installed in the tree and imported by `AxiomAuditAll.lean`, so the intake stage pins follow the live ledger (tested 4, Lean written 7); no tool, opening, study-manifest or reasoning-module count changes.*
@@ -342,8 +343,8 @@ def test_availability_census_and_tool_route():
     intake = report["intake"]
     assert intake["records"] == 67
     assert intake["stages"] == {"absorbed": 36, "closed": 14,
-                               "lean_written": 9, "study_drafted": 3,
-                               "tested": 2, "triaged": 3}
+                               "lean_written": 11, "study_drafted": 3,
+                               "triaged": 3}
     assert intake["glm_use_pass"] == 28
     assert intake["glm_use_none"] == 39
     assert intake["glm_use_fail"] == 0

@@ -7,9 +7,11 @@ placement reading.  The marks R1-R8 are declared in
 ``DIMENSIONS_REQUEST_STUDY`` section 3 before the module exists.
 
 *Created 21 December 2026 (Phase 437).*
+*Altered 31 December 2026 (Phase 544): `Attention.lean` and `HiddenMemory.lean`
+are added to the tree and imported by `AxiomAuditAll.lean`, so the checks read
+444 Lean files and 442 audit imports.*
 *Altered 31 December 2026 (Phase 540): the four supplied modules are now
-installed in the tree and imported by `AxiomAuditAll.lean`, so the tree and
-placement checks read the installed state and expect 442 Lean files.*
+installed in the tree and imported by `AxiomAuditAll.lean`.*
 """
 
 from __future__ import annotations
@@ -124,11 +126,11 @@ def test_tree_comparison_and_no_qualified_clash(report):
         "RequestProject/GLM/GolayOptimal.lean",
         "RequestProject/GLM/Mirror.lean"]
     assert all(value is True for value in tree["audit"]["names"].values())
-    assert tree["audit"]["imports"] == 440
+    assert tree["audit"]["imports"] == 442
     assert tree["supplied_declarations"] == 99
     assert tree["bare_overlap"] == 15
     assert tree["clashes_count"] == 0
-    assert tree["tree_lean_files"] == 442
+    assert tree["tree_lean_files"] == 444
     rows = {row["name"]: row for row in tree["overlap_rows"]}
     assert rows["golay_optimal"]["supplied_qualified"] == "GLM.golay_optimal"
     assert "GLM.Golay24.golay_optimal" in \
@@ -205,8 +207,8 @@ def test_placement_reading(report):
     assert place["main_imports"] == ["Mathlib"]
     assert place["tree_root_main"] is False
     assert place["tree_glm_main"] is False
-    assert place["tree_lean_files"] == 442
-    assert place["audit_imports"] == 440
+    assert place["tree_lean_files"] == 444
+    assert place["audit_imports"] == 442
     assert place["files_installed"] is True
     assert place["lean_verified"] is False
 

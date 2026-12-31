@@ -1076,7 +1076,7 @@ items:
       declared marks; the record stays at `tested` because no Lean toolchain is here for its finite
       claims, and the study measured that the dial does not beat the shipped selector.
     date: 10 December 2026
-  stage: tested
+  stage: lean_written
   studies:
   - ATTENTION_SIMULATOR_STUDY
   - AGGREGATION_BENCH_STUDY
@@ -1157,6 +1157,21 @@ items:
     detail: 'passed (exit 0): the function returned and no check in its result reads False'
     date: 1 November 2026
     fingerprint: sha256:8a7ff9ae2b432835da3912c6664884e96a696e72eb8467e7350511dbc9840f83
+  - test: call:glm_universal.sandbox.attention_simulator.attention_report
+    result: pass
+    detail: 'passed (exit 0): the function returned and no check in its result reads False'
+    date: 31 December 2026
+    fingerprint: sha256:d8cbd74f72fdd425cec48b303a7cb72649f1f7d4983f978108ad8fed6716e966
+  lean:
+  - Attention
+  lean_deferred:
+    decision: 'The Lean build is the last check of the lane, not a toll gate on the way: owner''s
+      decision of 5 December 2026 (AGENTS.md section 5, ITERATE.md section 0.4).'
+    why: Lean is not installed in this workspace; the item's finite claims are carried by the newly
+      written audited Lean file Attention, imported by AxiomAuditAll.lean and passing the static check
+      here, and the owner's scripts/rebuild_lean.sh has no build record yet. The check stays outstanding
+      until the owner's build confirms it (confirm-build).
+    date: 31 December 2026
   lean_obligations:
   - 'the construction''s head counts at d = 24: transpose 1, softmax 3, matrix product 19 (8 for 2x12
     by 12x2), inverse 6'
@@ -1194,11 +1209,11 @@ items:
     note: 'the exact dial only: scoring, computed-depth Taylor softmax, cold end, cost instruments
       and the depth refusal, with `tool mix` as its one question; the full `U`, the elementary operation
       ports and the fifteen-method bench stay in the sandbox as the studies'' record.'
-  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "mix energy at 4" --
-    the dial answers through the machine''s own surface: 149 rows, top row completeness at 0.006961,
-    depth 19, with the shipped nearest (energy) printed beside it'
-  next_step: Lean verification of the finite claims in lean_obligations (the studies cite only Constants.lean);
-    the promotion itself is done and measured.
+  last_action: '31 December 2026: advanced to Lean written'
+  next_step: 'Lean verification of the finite claims in lean_obligations is carried by `src/lean/RequestProject/GLM/Attention.lean`:
+    the file is written (31 December 2026, Phase 544), has no `sorry`, is imported by `AxiomAuditAll.lean`
+    and passes the static `lean_check`; the owner''s build record is outstanding under `lean_deferred`,
+    no Lean verification is claimed, and the promotion itself is done and measured.'
 - id: cent_compiler_v12
   path: ToDo/cent_compiler_v12
   kind: full study
@@ -3519,7 +3534,7 @@ items:
       at WALK = 4 loses 383/49152. The item now helps through the longer walk; it stays at tested
       because the owed Lean file and the owner build remain, and no Lean verification is claimed.'
     date: 20 December 2026
-  stage: tested
+  stage: lean_written
   studies:
   - HIDDEN_MEMORY_STUDY
   - HIDDEN_MEMORY_LONGER_STUDY
@@ -3589,6 +3604,26 @@ items:
     result: pass
     detail: 'passed: 10 tests (Phase 414 longer-walk and second-order follow-up)'
     date: 20 December 2026
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 27 passed'
+    date: 31 December 2026
+    fingerprint: sha256:c12b6345198a762fa5880c13d602a21aab87f59e74027b877c1586581f31d5e8
+  - test: tests/test_hidden_memory_longer.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:c12b6345198a762fa5880c13d602a21aab87f59e74027b877c1586581f31d5e8
+  lean:
+  - HiddenMemory
+  lean_deferred:
+    decision: 'The Lean build is the last check of the lane, not a toll gate on the way: owner''s
+      decision of 5 December 2026 (AGENTS.md section 5, ITERATE.md section 0.4).'
+    why: Lean is not installed in this workspace; the item's finite claims are carried by the newly
+      written audited Lean file HiddenMemory, imported by AxiomAuditAll.lean and passing the static
+      check here, and the owner's scripts/rebuild_lean.sh has no build record yet. The check stays
+      outstanding until the owner's build confirms it (confirm-build).
+    date: 31 December 2026
   glm_use:
     command: .venv/bin/python src/GLM.py -q "does a longer walk clear the hidden memory floor"
     date: 20 December 2026
@@ -3686,16 +3721,15 @@ items:
     in 15.13 s; the old 13 December frame and its eight questions are unchanged; the supplied item
     bytes are unchanged (12341 bytes, cc1e0598...311486); no held check ran and no Lean verification
     is claimed.'
-  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "does a longer walk
-    clear the hidden memory floor" -- hidden memory longer: at WALK = 6 the 7-bit register gains 10637/589824
-    and clears the floor 1/100 with control gain 0 and oracle 1; WALK = 5 gains 691/122880 under the
-    floor; the 14-bit second-order register at WALK = 4 loses 383/49152'
+  last_action: '31 December 2026: advanced to Lean written'
   next_step: 'The longer-walk follow-up is done (Phase 414, HIDDEN_MEMORY_LONGER_STUDY): at WALK =
     6 the 7-bit register gain 10637/589824 clears the floor 1/100 with control gain 0, oracle 1 and
     history beaten; WALK = 5 gain 691/122880 is under it; the 14-bit second-order register at WALK
-    = 4 loses 383/49152. The item now helps and stays at tested because I2 (`RequestProject/GLM/HiddenMemory.lean`
-    for L1 to L4 and the owner build) remains open; no claims are made for WALK > 6 or for a second-order
-    register at longer walks; no Lean verification is claimed; run no held checks.'
+    = 4 loses 383/49152. The item is at Lean written because I2''s Lean file `src/lean/RequestProject/GLM/HiddenMemory.lean`
+    for L1 to L4 is written (31 December 2026, Phase 544), has no `sorry`, is imported by `AxiomAuditAll.lean`
+    and passes the static `lean_check`; the owner build record remains outstanding under `lean_deferred`
+    and no Lean verification is claimed; no claims are made for WALK > 6 or for a second-order register
+    at longer walks; run no held checks.'
 - id: devops_ladder
   path: done/devops_ladder
   kind: concept note
@@ -5610,13 +5644,12 @@ items:
       upstream PR #902, universal '
   last_action: '31 December 2026: advanced to Lean written'
   next_step: 'Lane A done 17 December 2026 (Phase 330): ERDOS_LANE_A_STUDY holds 6 of 6 marks A1-A6
-    with 8 tests and tool erdos lane; the record was tested, the item stays in ToDo and no Lean
-    verification or open-math-agents submission is claimed. Phase 542 (31 December 2026) records
-    `lean_not_owed` against the closed study ERDOS_LANE_A_STUDY (its section 5 adds no Lean obligation:
-    the four surveyed targets are not formalized or verified here, 707, 672 and 1084 are solved
-    upstream and 723 remains open at order 10), retests the 8 named tests, passes the static lean_check,
-    and advances the item from tested to Lean written as owed no Lean. Any further lane choice is the
-    owner''s.'
+    with 8 tests and tool erdos lane; the record was tested, the item stays in ToDo and no Lean verification
+    or open-math-agents submission is claimed. Phase 542 (31 December 2026) records `lean_not_owed`
+    against the closed study ERDOS_LANE_A_STUDY (its section 5 adds no Lean obligation: the four surveyed
+    targets are not formalized or verified here, 707, 672 and 1084 are solved upstream and 723 remains
+    open at order 10), retests the 8 named tests, passes the static lean_check, and advances the item
+    from tested to Lean written as owed no Lean. Any further lane choice is the owner''s.'
 - id: catenary_hodge_package
   path: ToDo/catenary_hodge_package
   kind: full study

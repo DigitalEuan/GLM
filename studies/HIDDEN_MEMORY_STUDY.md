@@ -16,6 +16,7 @@
 
 *Last altered 25 December 2026 (repository check: the longer-walk follow-up in tier 0 is named in backticks, not as a relative link, so the generated digest carries no broken link).*
 
+*Last altered 31 December 2026 (Phase 544): §5, §7, §8 and §9 record that `HiddenMemory.lean` is written, imported by `AxiomAuditAll.lean` and passes the static Lean check; the owner's build record remains outstanding.*
 *Last altered 20 December 2026 (Phase 415: points at the longer-walk follow-up — `HIDDEN_MEMORY_LONGER_STUDY.md` and `tool hidden memory longer` — so the refusal names the follow-up instead of stopping at the older frame; §9 updated and §10 added).*
 
 *Last altered 13 December 2026 (§9: the benchmark in use — the frame, the tool line, the eight declared questions scored 6 / 2 / 0 — and the `glm_gain` written by `intake gain`, so the check's note is gone; the frame read again and trimmed).*
@@ -87,7 +88,7 @@ What the tree does not have is the note's object: a register updated from each t
 
 ## 5. Lean obligations
 
-One file, `RequestProject/GLM/HiddenMemory.lean`, four claims, each finite:
+One file, `RequestProject/GLM/HiddenMemory.lean` (written 31 December 2026, Phase 544, with no `sorry`), four claims, each finite; the file is imported by `AxiomAuditAll.lean` and passes the static Lean check, while the owner's build record is still outstanding:
 
 * **L1.** `memory_separates`: inside the declared family there are two configurations with the same `X` and different `Y` whose next `X` differs under one action — a witness, decided by evaluation, that hidden memory exists in the benchmark.
 * **L2.** `markov_sufficient`: where `X'` is a function of `X` and `a` alone, two configurations with the same `X` and the same action have the same next `X` — so no memory can help, which is why the control's gain must be zero.
@@ -106,7 +107,7 @@ One file, `RequestProject/GLM/HiddenMemory.lean`, four claims, each finite:
 * The item, `source_material/ToDo/hidden_memory`:
   * `hidden_memory_information_machine_1.txt` (section 1, the memory study; section 2, the Information Machine)
 * The intake record: `source_material/INTAKE.yaml`, id `hidden_memory`.
-* The round's own files: `src/glm_universal/reasoning/hidden_memory.py` and `src/glm_universal/tests/test_hidden_memory.py` (written 9 December 2026); `src/lean/RequestProject/GLM/HiddenMemory.lean` (to be written).
+* The round's own files: `src/glm_universal/reasoning/hidden_memory.py` and `src/glm_universal/tests/test_hidden_memory.py` (written 9 December 2026); `src/lean/RequestProject/GLM/HiddenMemory.lean` (written 31 December 2026, Phase 544; no `sorry`, imported by `AxiomAuditAll.lean`).
 
 ## 8. The measurement
 
@@ -160,7 +161,7 @@ Against it, **I3 is not met**: the 7-bit gain is `235/49152` = 0.0048. The two a
 
 Both ablations say the register is doing real work: emptying it costs 2.1 points and falsifying its history costs 8.6, far more than the 0.48 it wins. So the memory does carry hidden state — and the table built with it still does not beat the plain table by a point on rules it has never seen. That is the finding: **memory is load-bearing for its own predictor and not yet an advantage over the simple one** on this benchmark, and the round does not claim otherwise.
 
-Still open: I2's Lean file.
+Still open: I2's owner build (the Lean file `HiddenMemory.lean` is written, imported by `AxiomAuditAll.lean` and passes the static Lean check; no Lean verification is claimed).
 
 ## 9. The benchmark in use (13 December 2026)
 
@@ -213,7 +214,7 @@ declared set. The two refusal names are now built from `REFUSALS`, so each name
 is written once. `tests/test_hidden_memory.py` went from 31 to **26 passed** and
 the re-run is recorded against the code as it now stands.
 
-**Still open.** I2's Lean file is owed, and the owner's build is its gate.
+**Still open.** I2's owner build is the gate: `HiddenMemory.lean` is written, imported by `AxiomAuditAll.lean` and passes the static Lean check; no Lean verification is claimed.
 
 ## 10. The longer-walk follow-up (20 December 2026)
 
