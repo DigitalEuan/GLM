@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 31 December 2026 (pre-registration draft; no skip filter code).
+# Last altered 31 December 2026 (Phase 557: skip filter measured; F7 missed).
 
 controls:
 - description: 'Exact zero-projected filter controls on synthetic 24-vectors: a mixed zero/nonzero pool,
@@ -28,10 +28,11 @@ controls:
   kind: perturbation
   margin: The 22 chemistry and lexicon rows keep the current wheel outcome exactly; the parent miss is
     unchanged; A1-A7 still pass and the exactness scan is clean.
-deciding_figure: 'Pre-registered follow-up: skip only candidates whose projected 24-vector is exactly
-  zero before ranking with the unchanged readout `Q_S`; all 13 physics rows must no longer be refused
-  by a zero-projected candidate; the inherited bar stays 27 of 35 for a gain, 26 for a tie and below 26
-  for a miss; the 22 chemistry and lexicon rows must keep the current wheel outcome.'
+deciding_figure: 17 of 35 items for skip-wheel (chemistry 4/12, lexicon 5/10, physics 8/13 with 5 refusals
+  and 0 wrong), against current wheel 9 of 35, nearest 26 of 35, scalar-only 0 of 35 and chance 0 of 35;
+  all 13 physics rows skip 149 zero-projected candidates each (1,937 in total); 0 zero-caused refusals
+  remain and 5 physics rows still refuse for a nonzero zero denominator; all checks A1-A7 pass; 0 float
+  sites; 7 of 8 marks F1-F6 and F8 met, F7 missed.
 directives:
 - D7
 - D13
@@ -43,19 +44,22 @@ file_refs:
   code:
   - reasoning/metric.py
   - runtime/scalar_wedge_report.py
+  - runtime/scalar_wedge_skip_report.py
   - sandbox/aggregation_bench.py
   - wheels/scalar_wedge.py
+  - wheels/scalar_wedge_skip.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: SCALAR_WEDGE_SKIP_STUDY.md
-  test: []
+  test:
+  - test_scalar_wedge_skip.py
   wheel: []
 follow_ups:
 - question: If the skip filter meets the inherited 27 of 35 gain bar, does the wheel then widen reach
     or improve derive on the existing probing path?
-  status: open
+  status: dropped
 hand_fields: []
 id: SCALAR_WEDGE_SKIP_STUDY
 junctions: []
@@ -76,8 +80,16 @@ marks:
   - F6
   - F7
   - F8
-  met: []
-  missed: []
+  met:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F8
+  missed:
+  - F7
 perturbations:
 - declared_before: true
   name: zero-projected candidate filter
@@ -94,7 +106,7 @@ predecessors: []
 question: When the exact scalar-plus-sparse-cyclic-wedge wheel skips zero-projected candidates before
   ranking, do the 13 refused physics rows become scored, and does the filtered wheel meet the original
   27-of-35 gain bar without changing any non-physics row?
-recomputed_by: — (pre-registration; nothing to recompute yet)
+recomputed_by: '`glm_universal.runtime.scalar_wedge_skip_report.scalar_wedge_skip_report`'
 related:
 - AGGREGATION_BENCH_STUDY
 - SCALAR_WEDGE_STUDY
@@ -104,8 +116,8 @@ schema: glm-study-manifest/v1
 sections:
 - anchor: tier-0-the-coarse-read
   heading: Tier 0 — the coarse read
-- anchor: 1-what-this-study-pre-registers
-  heading: 1. What this study pre-registers
+- anchor: 1-what-this-study-pre-registers-and-what-followed
+  heading: 1. What this study pre-registers and what followed
 - anchor: 2-declared-candidate-filter-and-ranking
   heading: 2. Declared candidate filter and ranking
 - anchor: 3-controls
@@ -118,11 +130,13 @@ sections:
   heading: 6. What this study does not claim
 - anchor: 7-files-and-status
   heading: 7. Files and status
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
-title: Scalar wedge wheel — skip zero-projected candidates (pre-registration)
-verdict: Not measured. This document pre-registers a follow-up to `SCALAR_WEDGE_STUDY`; no skip filter,
-  filtered ranking or new score exists yet, and the current pre-registered miss is unchanged.
+title: 'Scalar wedge wheel — skip zero-projected candidates: measured result'
+verdict: Measured miss on the gain bar. Skipping zero-projected candidates resolves 8 of the 13 physics
+  rows and leaves 5 physics refusals caused by nonzero zero-denominator candidates. It changes no chemistry
+  or lexicon row. Skip-wheel answers 17 of 35 items, below the inherited 27-of-35 bar and below nearest
+  at 26. Marks F1-F6 and F8 are met; F7 is missed.
 wobble_deps: []

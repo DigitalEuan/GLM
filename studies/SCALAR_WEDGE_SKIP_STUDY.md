@@ -1,28 +1,28 @@
-# Scalar wedge wheel — skip zero-projected candidates (pre-registration)
+# Scalar wedge wheel — skip zero-projected candidates: measured result
 
 ## Tier 0 — the coarse read
 
 **Question.** When the exact scalar-plus-sparse-cyclic-wedge wheel skips zero-projected candidates before ranking, do the 13 refused physics rows become scored, and does the filtered wheel meet the original 27-of-35 gain bar without changing any non-physics row?
 
-**Verdict.** Not measured. This document pre-registers a follow-up to `SCALAR_WEDGE_STUDY`; no skip filter, filtered ranking or new score exists yet, and the current pre-registered miss is unchanged.
+**Verdict.** Measured miss on the gain bar. Skipping zero-projected candidates resolves 8 of the 13 physics rows and leaves 5 physics refusals caused by nonzero zero-denominator candidates. It changes no chemistry or lexicon row. Skip-wheel answers 17 of 35 items, below the inherited 27-of-35 bar and below nearest at 26. Marks F1-F6 and F8 are met; F7 is missed.
 
-**Deciding figure.** Pre-registered follow-up: skip only candidates whose projected 24-vector is exactly zero before ranking with the unchanged readout `Q_S`; all 13 physics rows must no longer be refused by a zero-projected candidate; the inherited bar stays 27 of 35 for a gain, 26 for a tie and below 26 for a miss; the 22 chemistry and lexicon rows must keep the current wheel outcome.
+**Deciding figure.** 17 of 35 items for skip-wheel (chemistry 4/12, lexicon 5/10, physics 8/13 with 5 refusals and 0 wrong), against current wheel 9 of 35, nearest 26 of 35, scalar-only 0 of 35 and chance 0 of 35; all 13 physics rows skip 149 zero-projected candidates each (1,937 in total); 0 zero-caused refusals remain and 5 physics rows still refuse for a nonzero zero denominator; all checks A1-A7 pass; 0 float sites; 7 of 8 marks F1-F6 and F8 met, F7 missed.
 
-**Recomputed by.** — (pre-registration; nothing to recompute yet)
+**Recomputed by.** `glm_universal.runtime.scalar_wedge_skip_report.scalar_wedge_skip_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Created 31 December 2026 (pre-registration before any skip filter or filtered ranking code; the existing `SCALAR_WEDGE_STUDY` miss is unchanged).*
+*Created 31 December 2026 (pre-registration before any skip filter or filtered ranking code, committed as bd421098). Last altered 31 December 2026 (Phase 557: skip filter, report and tests implemented; result measured and F7 missed).*
 
-## 1. What this study pre-registers
+## 1. What this study pre-registers and what followed
 
-This is a pre-registration (D13) for one follow-up to the measured miss in [SCALAR_WEDGE_STUDY.md](SCALAR_WEDGE_STUDY.md). That study remains a measured miss: the wheel answers 9 of 35 analogy items, with 13 physics rows refused and W7 missed. It is not edited, re-run or re-scored here.
+This study was pre-registered (D13) for one follow-up to the measured miss in [SCALAR_WEDGE_STUDY.md](SCALAR_WEDGE_STUDY.md), committed as `bd421098` before any skip filter code existed. That parent study remains a measured miss: the wheel answers 9 of 35 analogy items, with 13 physics rows refused and W7 missed. It is not edited, re-run or re-scored here.
 
 The follow-up tests one declared change in candidate treatment only. It asks whether the wheel ranking should skip candidates whose projected vector is exactly zero instead of refusing every physics row that contains one. It does not change the scalar, the sparse wedge, the shifts `S0 = {1, 2, 4, 8}`, the 96 components, the readout `Q_S` or the tie rule.
 
-The wheel is exact (D7). Every score and every filter test uses an integer or a `Fraction`, with no float on the path. The existing wheel is [scalar_wedge.py](../src/glm_universal/wheels/scalar_wedge.py) and the existing report is [scalar_wedge_report.py](../src/glm_universal/runtime/scalar_wedge_report.py). The comparison uses the same 35 analogy items and the same candidate pools as [SCALAR_WEDGE_STUDY.md](SCALAR_WEDGE_STUDY.md) and [AGGREGATION_BENCH_STUDY.md](AGGREGATION_BENCH_STUDY.md). Each declared constant keeps one definition (D21).
+The wheel is exact (D7). Every score and every filter test uses an integer or a `Fraction`, with no float on the path. The existing wheel is [scalar_wedge.py](../src/glm_universal/wheels/scalar_wedge.py) and the existing report is [scalar_wedge_report.py](../src/glm_universal/runtime/scalar_wedge_report.py). The new filter is [scalar_wedge_skip.py](../src/glm_universal/wheels/scalar_wedge_skip.py) and its report is [scalar_wedge_skip_report.py](../src/glm_universal/runtime/scalar_wedge_skip_report.py). The comparison uses the same 35 analogy items and the same candidate pools as [SCALAR_WEDGE_STUDY.md](SCALAR_WEDGE_STUDY.md) and [AGGREGATION_BENCH_STUDY.md](AGGREGATION_BENCH_STUDY.md). Each declared constant keeps one definition (D21).
 
-No skip filter or filtered ranking code exists at pre-registration. No new intake material is needed; the supplied paper of the parent study remains at `cliffordnet_2601_06793` under the intake gate (D22).
+No new intake material is needed; the supplied paper of the parent study remains at `cliffordnet_2601_06793` under the intake gate (D22).
 
 ## 2. Declared candidate filter and ranking
 
@@ -54,16 +54,12 @@ A skipped candidate is excluded before scoring. It is not given a low score, a z
 
 ## 3. Controls
 
-1. **Zero-filter controls.** On declared exact synthetic pools:
-   * a mixed pool of zero-projected and nonzero candidates gives the same winner as the nonzero-only pool;
-   * an all-zero pool refuses;
-   * a zero-projected candidate is never selected;
-   * a nonzero candidate with `s(q, x) = 0` and `N_S(q, x) = 0` still causes a refusal. For example, `q = e_0` and `x = e_6` have zero scalar and zero sparse wedge under `S0`, so the readout still refuses.
-2. **Preservation of the current result.** The parent study is not altered: `SCALAR_WEDGE_STUDY` keeps its recorded 9 of 35, 13 refusals and W7 missed. The skip-wheel outcomes on the 22 chemistry and lexicon rows must equal the current wheel outcomes exactly. The existing wheel and report have no answer-path caller.
-3. **Unchanged wheel checks.** The existing checks A1 to A7 keep their recorded pass on the unchanged wheel; the exactness scan still finds zero float sites and zero certain float divisions. The filter code and its report are added to the same exactness check.
-4. **Baselines on the same 35 items.** Current wheel, nearest, scalar-only and chance are reported on the same 35 items and the same candidate pools through the same harness. The old counts are context; the follow-up re-measures them.
-5. **Giant-decoy control.** The planted giant-decoy probe is unchanged: the skip-wheel selector must keep the semantic direction on at least 7 of 8 probes and capture at most 1 of 8 giant decoys, because the probe has no zero-projected candidate.
-6. **Order control.** A fixed deterministic permutation of the candidate list leaves the skip-wheel winner or refusal unchanged on all 35 items. Ties remain by label.
+1. **Zero-filter controls.** All pass on the declared exact synthetic pools: the mixed zero/nonzero pool gives the same ranking and winner as the nonzero-only pool, the all-zero pool refuses, no zero-projected candidate is selected, and the nonzero pair `q = e_0`, `x = e_6` still refuses because `s(q, x) = 0` and `N_S(q, x) = 0` with both outputs exact. The tie-by-label control passes.
+2. **Preservation of the current result.** The parent study is not altered: `SCALAR_WEDGE_STUDY` keeps its recorded 9 of 35, 13 refusals and W7 missed. The 22 chemistry and lexicon rows keep the current wheel outcome exactly, with 0 mismatches. The existing wheel and report have no answer-path caller.
+3. **Unchanged wheel checks.** Checks A1 to A7 keep their recorded pass on the unchanged wheel. The exactness scan on the existing wheel and report and the new filter and report finds 0 float sites and 0 certain float divisions.
+4. **Baselines on the same 35 items.** Current wheel, nearest, scalar-only and chance are re-measured on the same 35 items and the same candidate pools: wheel 9 of 35 with 13 refusals, nearest 26 of 35, scalar-only 0 of 35 and chance 0 of 35.
+5. **Giant-decoy control.** The planted giant-decoy probe has 0 zero-projected candidates. The skip-wheel selector keeps the semantic direction on 8 of 8 probes and captures 0 of 8 giant decoys, with 0 refusals.
+6. **Order control.** The fixed deterministic permutation of the candidate list leaves the skip-wheel winner or refusal unchanged on all 35 items, with 0 changes. Ties remain by label.
 
 ## 4. Comparison on the same 35 analogy items
 
@@ -85,43 +81,60 @@ The inherited bar is unchanged:
 * a result at 26 of 35 is a **tie** and is not claimed as a gain;
 * a result below 26 is a **miss**.
 
-The result also reports whether all 13 physics rows stopped refusing because of a zero-projected candidate. Resolving those refusals is not itself a claim of a gain. No result is run before this pre-registration is committed.
+The result also reports whether all 13 physics rows stopped refusing because of a zero-projected candidate. Resolving those refusals is not itself a claim of a gain. No result was run before this pre-registration was committed.
+
+**Measured result.** The skip-wheel selector is a **miss** on the inherited bar. It answers 17 of 35 items and does not meet the bar of 27; F7 is missed. All 13 physics rows skip 149 zero-projected candidates each (1,937 in total), and all 13 have a non-empty filtered pool. Eight physics rows now answer correctly, and 5 physics rows still refuse because a nonzero candidate has a zero denominator under the unchanged readout. No physics row refuses solely because of a zero-projected candidate. The 22 chemistry and lexicon rows keep the current wheel outcome exactly.
+
+| selector | chemistry correct/refused/wrong (12) | lexicon correct/refused/wrong (10) | physics correct/refused/wrong (13) | total correct/refused/wrong (35) |
+|---|---|---|---|---|
+| skip-wheel | 4/0/8 | 5/0/5 | 8/5/0 | 17/5/13 |
+| wheel | 4/0/8 | 5/0/5 | 0/13/0 | 9/13/13 |
+| nearest | 9/0/3 | 5/0/5 | 12/0/1 | 26/0/9 |
+| scalar-only | 0/0/12 | 0/0/10 | 0/0/13 | 0/0/35 |
+| chance | 0/0/12 | 0/0/10 | 0/0/13 | 0/0/35 |
+
+**Verdict.** Measured miss on the gain bar. Skipping zero-projected candidates resolves 8 of the 13 physics rows and leaves 5 physics refusals caused by nonzero zero-denominator candidates. It changes no chemistry or lexicon row. Skip-wheel answers 17 of 35 items, below the inherited 27-of-35 bar and below nearest at 26. Marks F1-F6 and F8 are met; F7 is missed.
+
+**Deciding figure.** 17 of 35 items for skip-wheel (chemistry 4/12, lexicon 5/10, physics 8/13 with 5 refusals and 0 wrong), against current wheel 9 of 35, nearest 26 of 35, scalar-only 0 of 35 and chance 0 of 35; all 13 physics rows skip 149 zero-projected candidates each (1,937 in total); 0 zero-caused refusals remain and 5 physics rows still refuse for a nonzero zero denominator; all checks A1-A7 pass; 0 float sites; 7 of 8 marks F1-F6 and F8 met, F7 missed.
 
 ## 5. Marks declared before code
 
-None of these marks is marked met before measurement.
+None of these marks was marked met before measurement. The measured result is 7 of 8 marks met: F1-F6 and F8 hold, F7 is missed.
 
-| mark | what must hold | met when |
-|---|---|---|
-| F1 | pre-registration before code | this document and its manifest are committed before any skip filter or filtered ranking code exists, and the parent `SCALAR_WEDGE_STUDY` miss is unchanged |
-| F2 | exact skip rule | only candidates whose projected 24-vector is exactly zero are skipped; nonzero candidates keep `Q_S`; ties are by label; an empty filtered pool refuses; a nonzero zero-denominator candidate still refuses; the path is exact |
-| F3 | filter controls | the mixed, all-zero and nonzero zero-denominator controls pass; no zero-projected candidate is selected; the mixed pool matches the nonzero-only ranking exactly |
-| F4 | preservation | the 22 chemistry and lexicon rows keep the current wheel outcome exactly; checks A1 to A7 still pass; the giant-decoy control keeps at least 7 of 8 semantic and at most 1 of 8 giant; candidate order does not change a winner or refusal |
-| F5 | physics refusal check | all 13 physics rows are reported with skipped-zero counts and pool sizes; none refuses solely because of a zero-projected candidate; each row either scores or names a nonzero refusal reason |
-| F6 | comparison recorded | skip-wheel, wheel, nearest, scalar-only and chance are reported on all 35 items with correct, refused and wrong counts by domain and total, and a verdict of gain, tie or miss under the inherited bar |
-| F7 | gain condition | skip-wheel answers at least 27 of 35 items and strictly beats both re-measured nearest and scalar-only controls |
-| F8 | scope and record | the parent miss is unchanged; no answer path is wired; no reach or derive claim is made; no held check, stored retake or Lean verification claim runs; no float enters the filter or report |
+| mark | what must hold | met when | result |
+|---|---|---|---|
+| F1 | pre-registration before code | this document and its manifest are committed before any skip filter or filtered ranking code exists, and the parent `SCALAR_WEDGE_STUDY` miss is unchanged | met: commit bd421098 precedes the filter; parent stays 9 of 35 with 13 refusals and W7 missed |
+| F2 | exact skip rule | only candidates whose projected 24-vector is exactly zero are skipped; nonzero candidates keep `Q_S`; ties are by label; an empty filtered pool refuses; a nonzero zero-denominator candidate still refuses; the path is exact | met: exact filter rule and tie check pass; empty pool and `e_0`/`e_6` zero-denominator refusal pass; 0 float sites |
+| F3 | filter controls | the mixed, all-zero and nonzero zero-denominator controls pass; no zero-projected candidate is selected; the mixed pool matches the nonzero-only ranking exactly | met: mixed ranking equals nonzero-only, all-zero refuses, zero never selected, nonzero zero-denominator still refuses |
+| F4 | preservation | the 22 chemistry and lexicon rows keep the current wheel outcome exactly; checks A1 to A7 still pass; the giant-decoy control keeps at least 7 of 8 semantic and at most 1 of 8 giant; candidate order does not change a winner or refusal | met: 22 rows have 0 mismatches; A1-A7 pass; giant semantic 8 of 8 and giant capture 0 of 8; order 0 changes |
+| F5 | physics refusal check | all 13 physics rows are reported with skipped-zero counts and pool sizes; none refuses solely because of a zero-projected candidate; each row either scores or names a nonzero refusal reason | met: 13 rows reported with 149 skipped each (1,937 total); 8 score, 5 name a nonzero zero-denominator refusal, 0 zero-caused refusals |
+| F6 | comparison recorded | skip-wheel, wheel, nearest, scalar-only and chance are reported on all 35 items with correct, refused and wrong counts by domain and total, and a verdict of gain, tie or miss under the inherited bar | met: all five selectors reported on all 35 items; verdict miss |
+| F7 | gain condition | skip-wheel answers at least 27 of 35 items and strictly beats both re-measured nearest and scalar-only controls | missed: skip-wheel 17 of 35, below 27 and below nearest 26 |
+| F8 | scope and record | the parent miss is unchanged; no answer path is wired; no reach or derive claim is made; no held check, stored retake or Lean verification claim runs; no float enters the filter or report | met: parent unchanged; cold filter and report; no reach/derive, held check, retake or Lean claim; 0 float sites |
 
 ## 6. What this study does not claim
 
-* It does not claim a gain or a refusal fix before measurement. It does not claim that skipping zero-projected candidates is adopted.
+* It does not claim a gain. F7 is missed, so skipping zero-projected candidates is not adopted as a gain.
 * It does not change the parent study, its recorded miss, its report or its stored result.
 * It does not change the scalar, the sparse shifts, the 96 wedge components, the readout `Q_S`, the analogy items or the expected labels.
 * It does not wire the wheel or the skip filter into any answer path. Both remain cold.
 * It does not build a full Clifford algebra or use learned projections, activations, normalisation layers, gates or dense feed-forward layers.
-* It does not claim Lean verification. The Lean specification owed for the parent wheel is unchanged by this pre-registration; no Lean toolchain is available here.
+* It does not claim Lean verification. The Lean specification owed for the parent wheel is unchanged by this follow-up; no Lean toolchain is available here.
 * It does not run a held check, a stored retake or a Lean build.
 
 ## 7. Files and status
 
-* This pre-registration: `studies/SCALAR_WEDGE_SKIP_STUDY.md` and `studies/SCALAR_WEDGE_SKIP_STUDY.yaml`.
+* This study: `studies/SCALAR_WEDGE_SKIP_STUDY.md` and `studies/SCALAR_WEDGE_SKIP_STUDY.yaml`.
 * Parent study, left unchanged: `studies/SCALAR_WEDGE_STUDY.md` and `studies/SCALAR_WEDGE_STUDY.yaml`.
-* Existing wheel: `src/glm_universal/wheels/scalar_wedge.py`.
-* Existing report and comparison: `src/glm_universal/runtime/scalar_wedge_report.py`.
+* Existing wheel, unchanged: `src/glm_universal/wheels/scalar_wedge.py`.
+* Existing report, unchanged: `src/glm_universal/runtime/scalar_wedge_report.py`.
+* New exact skip filter: `src/glm_universal/wheels/scalar_wedge_skip.py`.
+* New report and comparison: `src/glm_universal/runtime/scalar_wedge_skip_report.py`.
+* Tests: `src/glm_universal/tests/test_scalar_wedge_skip.py` (4 tests pass).
 * Existing exact form: `src/glm_universal/reasoning/metric.py`.
 * Existing benchmark and controls: `src/glm_universal/sandbox/aggregation_bench.py`.
 * Related studies: [SCALAR_WEDGE_STUDY.md](SCALAR_WEDGE_STUDY.md), [AGGREGATION_BENCH_STUDY.md](AGGREGATION_BENCH_STUDY.md).
 
-No skip filter code, test, report or stored measurement is created by this pre-registration.
+Focused checks: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_scalar_wedge_skip.py -q` (4 passed), `tools dates`, `git diff --check`.
 
 No held check, stored retake or Lean build ran (Q-002, Q-003); no Lean verification is claimed.
