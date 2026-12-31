@@ -1,0 +1,85 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 31 December 2026 (Phase 551: the frames, reverse and Python column 3).
+
+controls: []
+deciding_figure: '4 of 4 marks C1-C4 met: 3 surfaces carrying a column-3 script (frames, reverse, Python),
+  3 checkable plain results and 1 refused verdict, 3 replayed results verified and certified, 2 failing
+  mutant scripts, 0 moved answers, 0 float sites; 4 tests pass in `test_evidence_column3.py`.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - runtime/evidence.py
+  - runtime/evidence_column3.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: EVIDENCE_COLUMN3_STUDY.md
+  test:
+  - test_evidence_column3.py
+  - test_evidence_model.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: EVIDENCE_COLUMN3_STUDY
+junctions: []
+last_altered: 31 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - C1
+  - C2
+  - C3
+  - C4
+  met:
+  - C1
+  - C2
+  - C3
+  - C4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the evidence model replay the column-3 script that the frames, reverse and Python surfaces
+  already carry, so their answered results are checkable without replay and certified with replay, without
+  moving any answer?
+recomputed_by: '`glm_universal.runtime.evidence_column3.column3_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-wired
+  heading: 1. What was wired
+- anchor: 2-what-the-report-shows
+  heading: 2. What the report shows
+- anchor: 3-the-marks
+  heading: 3. The marks
+- anchor: 4-the-closing-read-files-and-checks
+  heading: 4. The closing read, files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Evidence column 3 — the frames, reverse and Python surfaces replay what their payloads carry
+verdict: Yes. `runtime/evidence.py` now reads the column-3 script from the routed payload of the frames,
+  reverse and Python surfaces. Without replay, their answered results are `checkable` with `replayed`
+  None; with replay, each script runs, verifies and the result is `certified` with `replayed` True. The
+  answer and every other field do not move, and a refused verdict stays `refused` with `replayed` None.
+  A mutated Python column-3 script fails replay, the old result-model check holds, and the path has no
+  float site.
+wobble_deps: []

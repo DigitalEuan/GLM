@@ -601,9 +601,12 @@ def from_routed(question: str, routed: Any,
 
     * ``planner`` / ``grammar`` -- delegates to :func:`from_solution`.
     * ``toolbox`` -- a tool verdict; evidence ``tool``, no column 3.
-    * ``reverse`` -- a reverse-TCT verdict; no column 3.
-    * ``python`` -- a python-speech payload; no column 3.
-    * ``frames`` -- a frame verdict; no column 3.
+    * ``reverse`` -- a reverse-TCT verdict; column 3 is its rendered
+      certificate script (Phase 551).
+    * ``python`` -- a python-speech payload; column 3 is its own script
+      (Phase 551).
+    * ``frames`` -- a frame verdict; column 3 is the reading's own script
+      (Phase 551).
     * ``engineering`` -- an engineering solution; no column 3.
     """
     surface = getattr(routed, "surface", "") or ""
@@ -631,13 +634,28 @@ def from_routed(question: str, routed: Any,
     evidence = ("tool",) if surface == "toolbox" else (
         _evidence_for_kind(getattr(payload, "kind", "")) if payload
         else _DEFAULT_EVIDENCE,)
+    has_column2, script = _payload_column3(surface, payload)
+    has_column3 = bool(script)
+    replayed: Optional[bool] = None
     if answered:
         status = "answered"
         refusal = ""
+        boundary = "checkable" if (has_column2 or has_column3) \
+            else "uncertified"
+        if replay and has_column3:
+            verdict = _replay_column3(surface, script)
+            if verdict is True:
+                replayed, boundary = True, "certified"
+            elif verdict is False:
+                replayed, boundary = False, "uncertified"
+            else:
+                replayed = None
+                boundary = "checkable" if has_column2 else "uncertified"
     else:
         status = "refused"
         refusal = (text if refused_in_words(text) else "") or \
             "the surface refused without naming a reason"
+        boundary = "refused"
     theorems, theorems_declared = cited_theorems(text) if answered else ((), ())
 
     return Result(
@@ -650,14 +668,70 @@ def from_routed(question: str, routed: Any,
         evidence=evidence,
         witness=(),
         theorems=theorems,
-        boundary="uncertified",  # no column 3 on these surfaces
+        boundary=boundary,
         budget={"steps": 1} if answered else {},
         ambiguity=(),
         refusal=refusal,
         history=(),
-        replayed=None,
+        replayed=replayed,
         theorems_declared=theorems_declared,
     )
+
+
+# Last altered 31 December 2026 (Phase 551: the frames, reverse and Python
+# surfaces carry their column 3 into the result model: _payload_column3 reads
+# the script a routed payload already carries, and _replay_column3 runs it
+# under an isolated interpreter.  The answer and every other field do not
+# move; a refused verdict keeps boundary ``refused`` and ``replayed=None``.)
+
+def _payload_column3(surface: str, payload: Any) -> Tuple[bool, str]:
+    """``(column 2 present, column-3 script)`` of a routed payload (Phase 551).
+
+    ``frames`` reads the reading's own ``script`` and ``column2`` text,
+    ``python`` reads the speech payload's ``column3`` script and ``column2``
+    lines, and ``reverse`` renders the certificate script of an answered
+    reverse answer.  The other surfaces carry no column 3.
+    """
+    if payload is None:
+        return False, ""
+    if surface == "frames":
+        return (bool(getattr(payload, "column2", "")),
+                getattr(payload, "script", "") or "")
+    if surface == "python":
+        return (bool(getattr(payload, "column2", ())),
+                getattr(payload, "column3", "") or "")
+    if surface == "reverse":
+        if not getattr(payload, "answered", False):
+            return False, ""
+        try:
+            from ..reasoning import reverse_tct_script as rs
+            from .tct_engine import package_root
+            script = rs.render_script(payload, str(package_root()))
+        except Exception:
+            script = ""
+        return bool(getattr(payload, "column2", ())), script or ""
+    return False, ""
+
+
+def _replay_column3(surface: str, script: str) -> Optional[bool]:
+    """Run a surface's column-3 script: True when it verifies, False when it
+    does not, None when it could not be run (Phase 551).
+
+    A frame script is run by the frames' own gate (:func:`run_gate`); the
+    Python and reverse scripts run in a fresh isolated interpreter.
+    """
+    if not script:
+        return None
+    try:
+        if surface == "frames":
+            from . import question_frames as qf
+            ok, _ = qf.run_gate(script)
+            return bool(ok)
+        from . import python_tct
+        got = python_tct.run_column3(script)
+        return bool(got.get("verified"))
+    except Exception:
+        return None
 
 
 def _override_surface(r: Result, surface: str, answered: bool) -> Result:
