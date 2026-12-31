@@ -4,6 +4,14 @@ Created 30 December 2026 (Phase 513: reading one exact binary rule from
 several worked demonstrations, applying it to a new pair, and refusing when
 no rule or more than one rule fits).
 
+*Last altered 30 December 2026 (Phase 536): near-miss ranking is tested in
+`TestNearMiss`: a `law` refusal ranks the declared operations by agreement
+count, names a single closest operation in `near_miss`, lists a tied top in
+declared order, ranks unary operations on one-input demonstrations, lists
+nothing when no operation agrees, and `rank_near_misses` exposes the ranking
+directly; `tool rule demos` reports `near_miss`, `near_miss_agrees`,
+`near_miss_disagrees` and `near_misses`.*
+
 *Last altered 30 December 2026 (Phase 535): the unary operation family is
 tested in `TestUnaryFamily`: eight one-input operations (double, halve,
 square, cube, negate, reciprocal, add one, subtract one) are applied exactly,
@@ -328,7 +336,8 @@ class TestHelpers:
                                "test_hypothesis", "induce_rule",
                                "work_out", "fits_unary", "apply_unary",
                                "induce_unary", "work_out_unary",
-                               "ask_until_unique", "decision_tree"]
+                               "ask_until_unique", "decision_tree",
+                               "rank_near_misses"]
 
 
 class TestMissingOperand:
@@ -1980,6 +1989,142 @@ class TestUnaryFamily:
         assert "unary operation" in unknown["text"]
 
 
+class TestNearMiss:
+    def test_the_public_ranking_orders_by_agreement_count(self):
+        got = rid.rank_near_misses(
+            ["2, 3 -> 6", "4, 5 -> 20", "2, 2 -> 5"])
+        assert got["ok"] and got["total"] == 3
+        assert got["near_misses"] == [{
+            "rule": "multiply", "says": "a * b", "agrees": 2,
+            "total": 3, "disagrees": ["2, 2 -> 5"]}]
+        assert got["near_miss"] == got["near_misses"][0]
+        assert got["text"] == (
+            "near-miss ranking over 3 demonstrations; the closest declared "
+            "operation is multiply: it agrees with 2 of 3 demonstrations and "
+            "disagrees on '2, 2 -> 5'")
+
+    def test_a_law_refusal_carries_the_ranking_and_single_closest(self):
+        got = rid.work_out(
+            ["2, 3 -> 6", "4, 5 -> 20", "2, 2 -> 5"], "3, 5")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["answer"] == ""
+        assert got["near_miss"] == {
+            "rule": "multiply", "says": "a * b", "agrees": 2,
+            "total": 3, "disagrees": ["2, 2 -> 5"]}
+        assert got["near_misses"] == [got["near_miss"]]
+        assert "the closest declared operation is multiply" in got["text"]
+        assert "disagrees on '2, 2 -> 5'" in got["text"]
+        assert "removing the demonstration" in got["text"]
+
+    def test_a_top_tie_lists_the_operations_in_declared_order(self):
+        got = rid.induce_rule(["2, 3 -> 5", "2, 2 -> 4", "1, 1 -> 1"])
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["near_miss"] == {}
+        ranked = got["near_misses"]
+        assert [item["rule"] for item in ranked] == [
+            "add", "multiply", "divide", "reverse divide", "average",
+            "harmonic mean"]
+        assert [item["agrees"] for item in ranked] == [2, 2, 1, 1, 1, 1]
+        assert ranked[0]["disagrees"] == ["1, 1 -> 1"]
+        assert ranked[1]["disagrees"] == ["2, 3 -> 5"]
+        assert ("the closest declared operations agree with 2 of 3 "
+                "demonstrations: add, multiply") in got["text"]
+
+    def test_no_agreement_lists_no_near_miss(self):
+        for demos in (["1, 1 -> 100"], ["2, 3 -> 100", "4, 6 -> 200"]):
+            got = rid.induce_rule(demos)
+            assert not got["ok"] and got["precondition"] == "law"
+            assert got["near_misses"] == [] and got["near_miss"] == {}
+            assert "no declared operation agrees with any demonstration" \
+                in got["text"]
+
+    def test_rank_near_misses_on_demonstrations_a_rule_fits(self):
+        got = rid.rank_near_misses(["2, 3 -> 6", "4, 5 -> 20"])
+        assert got["ok"] and got["near_miss"]["rule"] == "multiply"
+        assert got["near_miss"]["agrees"] == 2
+        assert "agrees with all 2 demonstrations" in got["text"]
+        tied = rid.rank_near_misses(["2, 2 -> 4"])
+        assert tied["ok"] and tied["near_miss"] == {}
+        assert [item["rule"] for item in tied["near_misses"]] == [
+            "add", "multiply"]
+        assert ("the closest declared operations agree with all 1 "
+                "demonstrations: add, multiply") in tied["text"]
+
+    def test_rank_near_misses_refuses_empty_bad_and_contradiction(self):
+        empty = rid.rank_near_misses([])
+        assert not empty["ok"] and empty["precondition"] == "data"
+        assert empty["near_misses"] == [] and empty["near_miss"] == {}
+        assert "no demonstration is given" in empty["text"]
+        bad = rid.rank_near_misses(["2, three -> 6"])
+        assert not bad["ok"] and bad["precondition"] == "data"
+        assert bad["witness"] == "2, three -> 6"
+        assert "not two rationals and a worked rational answer" in bad["text"]
+        conflict = rid.rank_near_misses(["2, 3 -> 6", "2, 3 -> 7"])
+        assert not conflict["ok"]
+        assert conflict["precondition"] == "contradiction"
+        assert conflict["near_misses"] == []
+        assert "contradict each other" in conflict["text"]
+
+    def test_unary_law_refusal_ranks_unary_operations(self):
+        got = rid.work_out(["2 -> 4", "3 -> 9", "4 -> 15"], "5")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["family"] == "unary"
+        assert got["near_miss"] == {
+            "rule": "square", "says": "a * a", "agrees": 2,
+            "total": 3, "disagrees": ["4 -> 15"]}
+        assert [(item["rule"], item["agrees"])
+                for item in got["near_misses"]] == [
+            ("square", 2), ("double", 1)]
+        assert got["near_misses"][1]["disagrees"] == [
+            "3 -> 9", "4 -> 15"]
+        assert ("the closest declared unary operation is square: it agrees "
+                "with 2 of 3 demonstrations and disagrees on '4 -> 15'") \
+            in got["text"]
+
+    def test_unary_top_tie_and_no_operation_agreeing(self):
+        tied = rid.work_out(["2 -> 4", "3 -> 10"], "5")
+        assert not tied["ok"] and tied["precondition"] == "law"
+        assert tied["family"] == "unary" and tied["near_miss"] == {}
+        assert [item["rule"] for item in tied["near_misses"]] == [
+            "double", "square"]
+        assert ("the closest declared unary operations agree with 1 of 2 "
+                "demonstrations: double, square") in tied["text"]
+        none = rid.induce_unary(["2 -> 5"])
+        assert not none["ok"] and none["precondition"] == "law"
+        assert none["near_misses"] == [] and none["near_miss"] == {}
+        assert ("no declared unary operation agrees with any "
+                "demonstration") in none["text"]
+
+    def test_rank_near_misses_routes_unary_demonstrations(self):
+        got = rid.rank_near_misses(["2 -> 4", "3 -> 9", "4 -> 15"])
+        assert got["ok"] and got["family"] == "unary" and got["total"] == 3
+        assert got["near_miss"]["rule"] == "square"
+        assert got["text"].startswith(
+            "near-miss ranking over 3 unary demonstrations")
+        fits = rid.rank_near_misses(["2 -> 4", "3 -> 9"])
+        assert fits["ok"] and fits["near_miss"]["rule"] == "square"
+        assert "agrees with all 2 demonstrations" in fits["text"]
+        conflict = rid.rank_near_misses(["2 -> 4", "2 -> 9"])
+        assert not conflict["ok"]
+        assert conflict["precondition"] == "contradiction"
+        assert conflict["family"] == "unary"
+        assert conflict["near_misses"] == []
+        bad = rid.rank_near_misses(["two -> four"])
+        assert not bad["ok"] and bad["precondition"] == "data"
+        assert bad["family"] == "unary"
+        assert bad["witness"] == "two -> four"
+
+    def test_exact_rationals_are_ranked_exactly(self):
+        got = rid.rank_near_misses(["1/2, 3 -> 1/6", "2, 3 -> 7"])
+        assert got["ok"]
+        assert got["near_miss"] == {
+            "rule": "divide", "says": "a / b", "agrees": 1,
+            "total": 2, "disagrees": ["2, 3 -> 7"]}
+        assert ("the closest declared operation is divide: it agrees with 1 "
+                "of 2 demonstrations and disagrees on '2, 3 -> 7'") \
+            in got["text"]
+
+
 class TestToolSurface:
     """The reader is reachable through the GLM's own toolbox."""
 
@@ -2692,3 +2837,55 @@ class TestToolSurface:
         assert result.figures["failure"] == "3 -> 10"
         assert result.figures["failure_answer"] == "9"
         assert result.figures["failure_relation"] == "3 * 3 = 9"
+
+    def test_the_tool_reports_near_miss_ranking_on_a_law_refusal(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ; 2, 2 -> 5 ? 3, 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "law"
+        assert result.figures["near_miss"] == "multiply"
+        assert result.figures["near_miss_agrees"] == 2
+        assert result.figures["near_miss_disagrees"] == ["2, 2 -> 5"]
+        assert result.figures["near_misses"] == ["multiply: 2 of 3"]
+        assert "the closest declared operation is multiply" in result.text
+
+    def test_the_tool_reports_a_near_miss_tie_without_naming_one(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool(
+            "tool rule demos 2, 3 -> 5 ; 2, 2 -> 4 ; 1, 1 -> 1 ? 4, 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "law"
+        assert result.figures["near_miss"] == ""
+        assert result.figures["near_miss_agrees"] == 0
+        assert result.figures["near_miss_disagrees"] == []
+        assert result.figures["near_misses"][:2] == [
+            "add: 2 of 3", "multiply: 2 of 3"]
+        assert ("the closest declared operations agree with 2 of 3 "
+                "demonstrations: add, multiply") in result.text
+
+    def test_the_tool_reports_a_unary_near_miss_ranking(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 2 -> 4 ; 3 -> 9 ; 4 -> 15 ? 5")
+        assert not result.ok
+        assert result.figures["precondition"] == "law"
+        assert result.figures["family"] == "unary"
+        assert result.figures["near_miss"] == "square"
+        assert result.figures["near_miss_agrees"] == 2
+        assert result.figures["near_miss_disagrees"] == ["4 -> 15"]
+        assert result.figures["near_misses"] == [
+            "square: 2 of 3", "double: 1 of 3"]
+        assert "the closest declared unary operation is square" in result.text
+
+    def test_the_tool_reports_no_near_miss_when_none_agrees(self):
+        from glm_universal.runtime import toolbox as tb
+        result = tb.run_tool("tool rule demos 1, 1 -> 100 ? 2, 2")
+        assert not result.ok
+        assert result.figures["precondition"] == "law"
+        assert result.figures["near_miss"] == ""
+        assert result.figures["near_miss_agrees"] == 0
+        assert result.figures["near_misses"] == []
+        assert "no declared operation agrees with any demonstration" \
+            in result.text
+        usage = tb.run_tool("tool rule demos")
+        assert "ranked by agreement count in `near_misses`" in usage.text

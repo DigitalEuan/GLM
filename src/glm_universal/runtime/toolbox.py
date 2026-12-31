@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 30 December 2026 (Phase 536: when no declared rule fits the
+demonstrations, `rule_induction_demos.rank_near_misses` and the `law` refusal
+rank the declared operations by agreement count; `tool rule demos` reports
+`near_miss`, `near_miss_agrees`, `near_miss_disagrees` and `near_misses`).
+
 Last altered 30 December 2026 (Phase 535: `rule_induction_demos.py` gains a
 unary operation family `UNARY_OPERATIONS` -- eight one-input operations
 (double, halve, square, cube, negate, reciprocal, add one, subtract one) --
@@ -6978,7 +6983,11 @@ def _rule_demos(arg: str) -> ToolResult:
     5`) reach the declared unary operation family (`UNARY_OPERATIONS`:
     double, halve, square, cube, negate, reciprocal, add one, subtract one),
     which reads, applies and checks a unary rule, and `hypothesis <unary
-    rule> : a -> answer ; ...` tests a unary hypothesis.  About 1 ms.
+    rule> : a -> answer ; ...` tests a unary hypothesis.  When no declared
+    rule fits every demonstration, the `law` refusal ranks the declared
+    operations of the family by agreement count and reports `near_miss`,
+    `near_miss_agrees`, `near_miss_disagrees` and `near_misses`; a single
+    closest operation is named when the top rank is not tied.  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
@@ -7006,7 +7015,9 @@ def _rule_demos(arg: str) -> ToolResult:
             f"`tool rule demos 2 -> 4 ; 3 -> 9 ? 5`; or test a named "
             f"rule hypothesis with `{hypothesis_usage}`, e.g. "
             f"`tool rule demos hypothesis multiply : 2, 3 -> 6 ; 4, 5 -> 21`; "
-            f"unary operations: {len(rid.UNARY_OPERATIONS)}: {unary_names}",
+            f"unary operations: {len(rid.UNARY_OPERATIONS)}: {unary_names}; "
+            "when no rule fits, the declared operations are ranked by "
+            "agreement count in `near_misses`",
             # figures below keep the declared operation count and names
             {"operations": len(rid.OPERATIONS),
              "operation_names": [name for name, _s, _d in rid.OPERATIONS],
@@ -7059,6 +7070,7 @@ def _rule_demos(arg: str) -> ToolResult:
     contradiction = got.get("contradiction") or {}
     contradictions = got.get("contradictions") or []
     failure = got.get("failure") or {}
+    near_miss = got.get("near_miss") or {}
     figures = {
         "ok": bool(got["ok"]),
         "rule": str(got["rule"]),
@@ -7095,6 +7107,13 @@ def _rule_demos(arg: str) -> ToolResult:
         "failure_stated": str(failure.get("stated", "")),
         "failure_answer": str(failure.get("answer", "")),
         "failure_relation": str(failure.get("relation", "")),
+        "near_miss": str(near_miss.get("rule", "")),
+        "near_miss_agrees": int(near_miss.get("agrees", 0) or 0),
+        "near_miss_disagrees": [str(line) for line in
+                                (near_miss.get("disagrees") or [])],
+        "near_misses": [
+            f"{item['rule']}: {item['agrees']} of {item['total']}"
+            for item in (got.get("near_misses") or [])],
         "stated": str(got.get("stated", "")),
         "other_rules": [str(item["rule"])
                         for item in (got.get("other_rules") or [])],

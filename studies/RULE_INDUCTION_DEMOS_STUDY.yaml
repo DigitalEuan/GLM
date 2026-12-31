@@ -1,8 +1,8 @@
 controls: []
-deciding_figure: '23 of 23 marks R1-R23 met: 8 declared operations, 64 compound rules, 1 affine rule family
+deciding_figure: '24 of 24 marks R1-R24 met: 8 declared operations, 64 compound rules, 1 affine rule family
   `p * a + q * b`, 1 unary operation family (8 one-input operations; `2 -> 4 ; 3 -> 9` reads `square`
   and `5` answers `25`, `4 -> 17` does not hold with `4 * 4 = 16`, and `0 -> 0` ties `double`, `halve`,
-  `square`, `cube` and `negate`, asking for input `1`), 226 tests pass in `test_rule_induction_demos.py`,
+  `square`, `cube` and `negate`, asking for input `1`), 240 tests pass in `test_rule_induction_demos.py`,
   4 refusal classes (`data`, `contradiction`, `law`, `ambiguity`), 1 separating probe asked on a tie,
   1 missing worked answer filled from the unique rule, 1 missing input operand solved from a stated answer,
   1 missing input operand filled in a demonstration, 1 conflict diagnosis (single outlier named; 2 candidates
@@ -32,7 +32,10 @@ deciding_figure: '23 of 23 marks R1-R23 met: 8 declared operations, 64 compound 
   and `7`, while `2, 3 -> 6 ; 2, 3 -> 6` still reads `multiply`; `fit_affine`, the ask loop and the tool
   report it), 1 named hypothesis test (`multiply` on `2, 3 -> 6 ; 4, 5 -> 21` fails first at `4, 5 ->
   21` with `4 * 5 = 20`, while `2, 3 -> 6 ; 4, 5 -> 20` holds; a compound and an affine hypothesis are
-  tested the same way), 0 float sites in the module, 0 old answers moved.'
+  tested the same way), 1 near-miss ranking (when no rule fits, `multiply` agrees with 2 of 3 demonstrations
+  on `2, 3 -> 6 ; 4, 5 -> 20 ; 2, 2 -> 5`, and `add` and `multiply` tie at 2 of 3 on `2, 3 -> 5 ; 2, 2
+  -> 4 ; 1, 1 -> 1`; unary `square` agrees with 2 of 3 on `2 -> 4 ; 3 -> 9 ; 4 -> 15`, and `double` and
+  `square` tie at 1 of 2 on `2 -> 4 ; 3 -> 10`), 0 float sites in the module, 0 old answers moved.'
 directives:
 - D7
 evidence: []
@@ -86,6 +89,7 @@ marks:
   - R21
   - R22
   - R23
+  - R24
   met:
   - R1
   - R2
@@ -110,6 +114,7 @@ marks:
   - R21
   - R22
   - R23
+  - R24
   missed: []
 perturbations: []
 phase: 0
@@ -142,18 +147,18 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   (add, subtract, reverse subtract, multiply, divide, reverse divide, average, harmonic mean) that reproduces
   every worked demonstration, applies the unique fit exactly, and refuses with `data`, `law` or `ambiguity`
   (naming every tied rule) otherwise. The GLM reaches it as `tool rule demos <a, b -> answer ; ... ? a,
-  b>` and through English phrase openings. All twenty-three marks hold: R1 the unique fit is read and
-  applied exactly, R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal
-  and bad data is a `data` refusal, R4 all eight declared operations are covered with exact rationals
-  and no float, R5 the tool and phrase openings reach the reader with no old answer moved, R6 an ambiguous
-  refusal asks for the missing demonstration that settles the tie (`ask_for`: a separating input pair
-  and each tied rule''s answer) and feeding either answer settles it, R7 a worked answer given as a hole
-  (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule (`filled`), while an unfillable input
-  hole remains a `data` refusal, R8 a new pair that names one missing input operand and states an answer
-  (`?, 5 -> 15` or `3, ? -> 15`) is solved for the exact rational operand that gives that answer (`solve_for`,
-  `missing`, `relation`), and a pair with no unique rational operand is a `data` refusal, R9 when no declared
-  operation fits every demonstration, a single demonstration whose removal leaves a unique declared operation
-  is named in `outlier` with that remaining rule, while two or more possible conflicts are listed in `outlier_candidates`
+  b>` and through English phrase openings. All twenty-four marks hold: R1 the unique fit is read and applied
+  exactly, R2 ambiguity names every tied rule and answers nothing, R3 no fit is a `law` refusal and bad
+  data is a `data` refusal, R4 all eight declared operations are covered with exact rationals and no float,
+  R5 the tool and phrase openings reach the reader with no old answer moved, R6 an ambiguous refusal asks
+  for the missing demonstration that settles the tie (`ask_for`: a separating input pair and each tied
+  rule''s answer) and feeding either answer settles it, R7 a worked answer given as a hole (`2, 3 -> ?`
+  or `2, 3 -> hole`) is filled from the unique rule (`filled`), while an unfillable input hole remains
+  a `data` refusal, R8 a new pair that names one missing input operand and states an answer (`?, 5 ->
+  15` or `3, ? -> 15`) is solved for the exact rational operand that gives that answer (`solve_for`, `missing`,
+  `relation`), and a pair with no unique rational operand is a `data` refusal, R9 when no declared operation
+  fits every demonstration, a single demonstration whose removal leaves a unique declared operation is
+  named in `outlier` with that remaining rule, while two or more possible conflicts are listed in `outlier_candidates`
   and none is named, R10 a demonstration with one missing input operand and a rational worked answer (`?,
   5 -> 15` or `3, ? -> 15`) is set aside while the unique rule is read from the complete demonstrations,
   then filled from that rule through `solve_for` and returned in `filled` with `missing` and `solved`,
@@ -206,5 +211,9 @@ verdict: 'Yes. The demonstration reader `reasoning/rule_induction_demos.py` read
   is read from one-input demonstrations (`a -> answer`), applied and checked exactly (`work_out_unary`,
   `apply_unary`, `fits_unary`, `induce_unary`), refuses a zero divisor, a contradiction, a `law` no-fit
   and an `ambiguity` tie that names every tied unary rule and asks for a separating input, closes the
-  ask loop, is tested as a named hypothesis, and `tool rule demos a -> answer ; ... ? a` reaches it'
+  ask loop, is tested as a named hypothesis, and `tool rule demos a -> answer ; ... ? a` reaches it, R24
+  when no declared rule fits every demonstration, the `law` refusal ranks the declared operations of the
+  family by agreement count (`near_misses`), names a single closest operation in `near_miss` when the
+  top rank is not tied, lists a tied top in declared order, and `rank_near_misses` exposes the ranking
+  directly'
 wobble_deps: []

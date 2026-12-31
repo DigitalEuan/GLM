@@ -2,6 +2,15 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 30 December 2026 (Phase 536): when no declared rule fits every
+demonstration, the `law` refusal ranks the declared operations of the family by
+agreement count: each record gives the operation, its words, how many
+demonstrations it agrees with, the total, and the demonstrations it disagrees
+with; the rank is ordered by agreement count (ties in declared order), a single
+closest operation is named in `near_miss` when the top rank is not tied, and
+`rank_near_misses` exposes the ranking directly for binary and unary
+demonstrations.*
+
 *Last altered 30 December 2026 (Phase 535): a unary operation family joins the
 reader: `UNARY_OPERATIONS` declares eight one-input operations (double, halve,
 square, cube, negate, reciprocal, add one, subtract one), demonstrations are
@@ -172,6 +181,12 @@ for any tie: the shortest worst-case depth, then the fewest total questions.
 Every ambiguous read carries it in `tree` with `tree_depth` and
 `tree_questions`, and its root is the best first demonstration to ask for.
 
+When no declared rule fits every demonstration, the `law` refusal ranks the
+declared operations of the family by agreement count: it lists how many
+demonstrations each operation agrees with, the total and the demonstrations it
+disagrees with, names the single closest operation in `near_miss` when the top
+rank is not tied, and `rank_near_misses` exposes the ranking directly.
+
 It refuses rather than guesses:
 
 * no demonstration is given, or a value is not a rational or an unfillable
@@ -208,7 +223,7 @@ __all__ = ["OPERATIONS", "COMPOUNDS", "AFFINE_FAMILY", "fit_affine",
            "test_hypothesis", "induce_rule",
            "work_out", "fits_unary", "apply_unary", "induce_unary",
            "work_out_unary",
-           "ask_until_unique", "decision_tree"]
+           "ask_until_unique", "decision_tree", "rank_near_misses"]
 
 #: The default number of separating demonstrations the ask loop asks for.
 _ASK_BUDGET = 8
@@ -353,6 +368,162 @@ def _probe(tied: Sequence[str]) -> Dict[str, object]:
                     "answers": {name: render(v) for name, v in values.items()},
                 }
     return {}
+
+
+def _single_near_miss(ranked: Sequence[Dict[str, object]]
+                      ) -> Dict[str, object]:
+    """The top-ranked operation when it is strictly ahead, else empty."""
+    if not ranked:
+        return {}
+    if (len(ranked) > 1
+            and int(ranked[1]["agrees"]) == int(ranked[0]["agrees"])):
+        return {}
+    return dict(ranked[0])
+
+
+def _binary_near_misses(demonstrations: Sequence[str],
+                        parsed: Sequence[Tuple[Fraction, Fraction, Fraction]]
+                        ) -> List[Dict[str, object]]:
+    """Declared binary operations ranked by how many demonstrations they fit."""
+    total = len(parsed)
+    order = {name: index for index, name in enumerate(_NAMES)}
+    ranked: List[Dict[str, object]] = []
+    for name in _NAMES:
+        agrees = 0
+        disagrees: List[str] = []
+        for line, (a, b, answer) in zip(demonstrations, parsed):
+            value = apply_rule(name, a, b)
+            if value is not None and value == answer:
+                agrees += 1
+            else:
+                disagrees.append(line)
+        if agrees:
+            ranked.append({"rule": name, "says": _SAYS[name],
+                           "agrees": agrees, "total": total,
+                           "disagrees": disagrees})
+    ranked.sort(key=lambda item: (-int(item["agrees"]),
+                                  order[str(item["rule"])]))
+    return ranked
+
+
+def _unary_near_misses(demonstrations: Sequence[str],
+                       parsed: Sequence[Tuple[Fraction, Fraction]]
+                       ) -> List[Dict[str, object]]:
+    """Declared unary operations ranked by how many demonstrations they fit."""
+    total = len(parsed)
+    order = {name: index for index, name in enumerate(_UNARY_NAMES)}
+    ranked: List[Dict[str, object]] = []
+    for name in _UNARY_NAMES:
+        agrees = 0
+        disagrees: List[str] = []
+        for line, (a, answer) in zip(demonstrations, parsed):
+            value = apply_unary(name, a)
+            if value is not None and value == answer:
+                agrees += 1
+            else:
+                disagrees.append(line)
+        if agrees:
+            ranked.append({"rule": name, "says": _UNARY_SAYS[name],
+                           "agrees": agrees, "total": total,
+                           "disagrees": disagrees})
+    ranked.sort(key=lambda item: (-int(item["agrees"]),
+                                  order[str(item["rule"])]))
+    return ranked
+
+
+def _near_miss_phrase(ranked: Sequence[Dict[str, object]],
+                      unary: bool = False) -> str:
+    """The words of a near-miss ranking, from the best operation down."""
+    kind = "declared unary operation" if unary else "declared operation"
+    if not ranked:
+        return f"; no {kind} agrees with any demonstration"
+    best = int(ranked[0]["agrees"])
+    total = int(ranked[0]["total"])
+    top = [item for item in ranked if int(item["agrees"]) == best]
+    if len(top) == 1:
+        item = top[0]
+        failed_obj = item.get("disagrees") or []
+        failed = [str(line) for line in failed_obj]
+        if not failed:
+            return (f"; the closest {kind} is {item['rule']}: it agrees "
+                    f"with all {total} demonstrations")
+        listed = ", ".join(repr(line) for line in failed)
+        return (f"; the closest {kind} is {item['rule']}: it agrees with "
+                f"{best} of {total} demonstrations and disagrees on {listed}")
+    names = ", ".join(str(item["rule"]) for item in top)
+    if best == total:
+        return (f"; the closest {kind}s agree with all {total} "
+                f"demonstrations: {names}")
+    return (f"; the closest {kind}s agree with {best} of {total} "
+            f"demonstrations: {names}")
+
+
+def rank_near_misses(demonstrations: Sequence[str]) -> Dict[str, object]:
+    """Rank the declared operations by agreement count on the demonstrations.
+
+    One-input demonstrations rank the declared unary operations and two-input
+    demonstrations rank the declared binary operations.  Returns ``ok: True``
+    with ``total`` (the number of demonstrations), ``near_misses`` (one record
+    per operation that agrees with at least one demonstration, ordered by
+    agreement count down and then declared order, each with ``rule``, ``says``,
+    ``agrees``, ``total`` and ``disagrees``) and ``near_miss`` (the top record
+    when it is strictly ahead of the next, else empty).  No demonstration or a
+    bad demonstration is a ``data`` refusal; two demonstrations that contradict
+    each other are a ``contradiction`` refusal.  Exact throughout.
+    """
+    if not demonstrations:
+        return {**_refusal("data", "refused: no demonstration is given, so no "
+                           "near-miss ranking can be made",
+                           "no demonstration"),
+                "total": 0, "near_misses": [], "near_miss": {}}
+    if _all_unary(demonstrations):
+        parsed_u: List[Tuple[Fraction, Fraction]] = []
+        for line in demonstrations:
+            got_u = parse_unary_demonstration(line)
+            if got_u is None:
+                return {**_unary_refusal(
+                    "data", f"refused: the demonstration {line!r} is not one "
+                    "rational and a worked rational answer", line),
+                    "total": len(demonstrations), "near_misses": [],
+                    "near_miss": {}}
+            parsed_u.append(got_u)
+        contradicted_u = _unary_contradictions(demonstrations, parsed_u)
+        if contradicted_u:
+            return {**_contradiction_refusal(contradicted_u),
+                    "family": "unary", "total": len(demonstrations),
+                    "near_misses": [], "near_miss": {}}
+        ranked_u = _unary_near_misses(demonstrations, parsed_u)
+        words_u = (f"near-miss ranking over {len(demonstrations)} unary "
+                   f"demonstrations"
+                   + _near_miss_phrase(ranked_u, unary=True))
+        return {"ok": True, "answer": "", "value": "", "rule": "",
+                "says": "", "tied": [], "precondition": "",
+                "witness": "", "ask_for": {}, "family": "unary",
+                "total": len(demonstrations), "near_misses": ranked_u,
+                "near_miss": _single_near_miss(ranked_u), "text": words_u}
+    parsed_b: List[Tuple[Fraction, Fraction, Fraction]] = []
+    for line in demonstrations:
+        got_b = parse_demonstration(line)
+        if got_b is None:
+            return {**_refusal(
+                "data", f"refused: the demonstration {line!r} is not two "
+                "rationals and a worked rational answer", line),
+                "total": len(demonstrations), "near_misses": [],
+                "near_miss": {}}
+        parsed_b.append(got_b)
+    contradicted_b = _contradictions(demonstrations, parsed_b)
+    if contradicted_b:
+        return {**_contradiction_refusal(contradicted_b),
+                "total": len(demonstrations), "near_misses": [],
+                "near_miss": {}}
+    ranked_b = _binary_near_misses(demonstrations, parsed_b)
+    words_b = (f"near-miss ranking over {len(demonstrations)} demonstrations"
+               + _near_miss_phrase(ranked_b))
+    return {"ok": True, "answer": "", "value": "", "rule": "",
+            "says": "", "tied": [], "precondition": "", "witness": "",
+            "ask_for": {}, "total": len(demonstrations),
+            "near_misses": ranked_b,
+            "near_miss": _single_near_miss(ranked_b), "text": words_b}
 
 
 def _tree_leaf(name: str) -> Dict[str, object]:
@@ -929,10 +1100,15 @@ def induce_unary(demonstrations: Sequence[str]) -> Dict[str, object]:
                 "family": "unary"}
     tied = [name for name in _UNARY_NAMES if fits_unary(name, parsed)]
     if not tied:
-        return _unary_refusal(
-            "law", "refused: no declared unary operation fits every "
-            "demonstration, so no unary rule is read",
-            "none of the declared unary operations")
+        ranked_u = _unary_near_misses(demonstrations, parsed)
+        return {**_unary_refusal(
+            "law",
+            "refused: no declared unary operation fits every demonstration, "
+            "so no unary rule is read"
+            + _near_miss_phrase(ranked_u, unary=True),
+            "none of the declared unary operations"),
+            "near_misses": ranked_u,
+            "near_miss": _single_near_miss(ranked_u)}
     if len(tied) > 1:
         probe = _probe_unary(tied)
         ask = ""
@@ -1106,8 +1282,12 @@ def induce_rule(demonstrations: Sequence[str]) -> Dict[str, object]:
             text += (f"; more than one demonstration could be the conflict "
                      f"({listed}), so none is named")
         outlier = conflicts[0] if len(conflicts) == 1 else {}
+        ranked = _binary_near_misses(demonstrations, parsed)
+        text += _near_miss_phrase(ranked)
         return {**_refusal("law", text, "none of the declared operations"),
-                "outlier": outlier, "outlier_candidates": conflicts}
+                "outlier": outlier, "outlier_candidates": conflicts,
+                "near_misses": ranked,
+                "near_miss": _single_near_miss(ranked)}
     if len(tied) > 1:
         probe = _probe(tied)
         kind = ("rule" if any(name in _COMPOUND_PARTS for name in tied)
