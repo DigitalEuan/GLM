@@ -1,6 +1,8 @@
 """The skip-zero scalar wedge follow-up, pinned.
 
 *Created 31 December 2026 (Phase 557: implementation of SCALAR_WEDGE_SKIP_STUDY).*
+*Last altered 31 December 2026 (review pass: key list follows the simplified
+filter rule report).*
 """
 
 from __future__ import annotations
@@ -44,7 +46,6 @@ def test_filter_rule_and_controls_pass():
     for key in (
             "zero_detected", "nonzero_not_zero",
             "filter_keeps_nonzero_only",
-            "mixed_winner_matches_nonzero_only",
             "mixed_ranking_matches_nonzero_only",
             "zero_not_selected", "all_zero_pool_refused",
             "empty_pool_refused", "ties_by_label",

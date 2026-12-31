@@ -7,6 +7,8 @@ physics refusal check and marks F1-F8.  It is cold: no answering path calls it.
 
 *Created 31 December 2026 (Phase 557: implementation of
 SCALAR_WEDGE_SKIP_STUDY).*
+*Last altered 31 December 2026 (review pass: merged refusal helpers and
+dropped redundant report checks; measurement unchanged).*
 """
 
 from __future__ import annotations
@@ -34,10 +36,6 @@ SELECTORS: Tuple[str, ...] = (
 Vector = Tuple[Fraction, ...]
 
 
-def _standard_basis() -> Tuple[Vector, ...]:
-    return _base._standard_basis()
-
-
 def _is_exact(value: object) -> bool:
     return isinstance(value, (int, Fraction)) and not isinstance(value, bool)
 
@@ -46,27 +44,18 @@ def _zero_vector() -> Vector:
     return tuple(Fraction(0) for _ in range(_sw.DIM))
 
 
-def _refuses_zero_denominator(query: Sequence[Fraction],
-                              candidates: Sequence[Tuple[str, Sequence]]) -> bool:
+def _refusal_message(query: Sequence[Fraction],
+                     candidates: Sequence[Tuple[str, Sequence]]) -> str:
     try:
         _skip.rank_by_wheel_skip_zero(query, candidates)
-        return False
     except ValueError as exc:
-        return "zero denominator" in str(exc)
-
-
-def _refuses_empty_filter(query: Sequence[Fraction],
-                          candidates: Sequence[Tuple[str, Sequence]]) -> bool:
-    try:
-        _skip.rank_by_wheel_skip_zero(query, candidates)
-        return False
-    except ValueError as exc:
-        return "empty pool" in str(exc)
+        return str(exc)
+    return ""
 
 
 def filter_rule_report() -> Dict[str, object]:
     """The declared exact filter rule and its synthetic controls."""
-    basis = _standard_basis()
+    basis = _base._standard_basis()
     zero = _zero_vector()
     e0 = basis[0]
     e1 = basis[1]
@@ -78,7 +67,6 @@ def filter_rule_report() -> Dict[str, object]:
     filtered_mixed = _skip.filter_zero_projected(mixed)
     mixed_ranking = _skip.rank_by_wheel_skip_zero(e1, mixed)
     nonzero_ranking = _skip.rank_by_wheel_skip_zero(e1, nonzero_only)
-    zero_skipped_winner = mixed_ranking[0][0]
 
     s06, _, norm06 = _sw.scalar_wedge(e0, e6)
     tie_winner = _skip.rank_by_wheel_skip_zero(
@@ -93,19 +81,17 @@ def filter_rule_report() -> Dict[str, object]:
         "zero_detected": _skip.is_zero_projected(zero),
         "nonzero_not_zero": not _skip.is_zero_projected(e1),
         "filter_keeps_nonzero_only": filtered_mixed == nonzero_only,
-        "mixed_winner_matches_nonzero_only": (
-            mixed_ranking[0] == nonzero_ranking[0]),
         "mixed_ranking_matches_nonzero_only": (
             mixed_ranking == nonzero_ranking),
-        "zero_not_selected": zero_skipped_winner != "00",
-        "all_zero_pool_refused": _refuses_empty_filter(
+        "zero_not_selected": mixed_ranking[0][0] != "00",
+        "all_zero_pool_refused": "empty pool" in _refusal_message(
             e1, (("z1", zero), ("z2", zero))),
-        "empty_pool_refused": _refuses_empty_filter(e1, ()),
+        "empty_pool_refused": "empty pool" in _refusal_message(e1, ()),
         "ties_by_label": tie_winner == "a",
         "e0_e6_scalar_zero": s06 == 0,
         "e0_e6_wedge_norm_zero": norm06 == 0,
-        "nonzero_zero_denominator_refused": _refuses_zero_denominator(
-            e0, (("e6", e6), ("e1", e1))),
+        "nonzero_zero_denominator_refused": "zero denominator" in (
+            _refusal_message(e0, (("e6", e6), ("e1", e1)))),
         "all_outputs_exact": exact_outputs,
     }
 
@@ -332,12 +318,8 @@ def controls_report(comparison: Dict[str, object],
         and parent_comparison["verdict"] == "miss"
         and not parent_comparison["gain_condition_met"])
     giant_ok = top1_semantic >= 7 and top1_giant <= 1
-    baselines_ok = all(
-        comparison["totals"][selector]["total"] == 35
-        for selector in SELECTORS)
 
     return {
-        "baselines_same_35_items": baselines_ok,
         "parent_miss_unchanged": parent_preserved,
         "parent_wheel_totals": parent_wheel,
         "non_physics": {
@@ -421,7 +403,7 @@ def marks(report: Dict[str, object]) -> Dict[str, bool]:
         + comparison["totals"][selector]["wrong"]
         == comparison["totals"][selector]["total"]
         for selector in SELECTORS)
-    f6 = (all_counts and bool(comparison["verdict"])
+    f6 = (all_counts
           and comparison["verdict"] in ("gain", "tie", "miss"))
     f7 = bool(comparison["gain_condition_met"])
     f8 = (

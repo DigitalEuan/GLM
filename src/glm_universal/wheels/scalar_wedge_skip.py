@@ -7,6 +7,8 @@ wheel itself and its readout are unchanged.
 
 *Created 31 December 2026 (Phase 557: implementation of
 SCALAR_WEDGE_SKIP_STUDY, declared before this module existed).*
+*Last altered 31 December 2026 (review pass: filter built by one
+comprehension; behaviour unchanged).*
 """
 
 from __future__ import annotations
@@ -31,11 +33,8 @@ def filter_zero_projected(
         candidates: Sequence[Tuple[str, Sequence]]
 ) -> Tuple[Tuple[str, Sequence], ...]:
     """Return the candidates whose projected vector is not zero."""
-    kept: List[Tuple[str, Sequence]] = []
-    for name, vector in candidates:
-        if not is_zero_projected(vector):
-            kept.append((name, vector))
-    return tuple(kept)
+    return tuple((name, vector) for name, vector in candidates
+                 if not is_zero_projected(vector))
 
 
 def rank_by_wheel_skip_zero(
