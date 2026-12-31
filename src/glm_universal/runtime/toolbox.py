@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 31 December 2026 (Phase 537: more English openings and a
+question path reach `tool rule demos`; the arithmetic demonstration openings
+are placed before the colour `tool induce` opening, and `rule_demo_request`
+lets a question that carries arithmetic demonstrations and a `?` request reach
+the rule reader with no phrase opening).
+
 Last altered 30 December 2026 (Phase 536: when no declared rule fits the
 demonstrations, `rule_induction_demos.rank_near_misses` and the `law` refusal
 rank the declared operations by agreement count; `tool rule demos` reports
@@ -544,8 +550,8 @@ from typing import Callable, Dict, List, Mapping, Optional, Tuple
 
 __all__ = ["Surface", "Tool", "ToolResult", "SURFACES", "TOOLS",
            "tool_named", "run_tool", "reads_tool", "catalogue_text",
-           "TOOL_PHRASES", "phrase_tool", "MEASUREMENT_ONLY",
-           "wiring_census"]
+           "TOOL_PHRASES", "phrase_tool", "rule_demo_request",
+           "MEASUREMENT_ONLY", "wiring_census"]
 
 
 @dataclass(frozen=True)
@@ -6987,7 +6993,12 @@ def _rule_demos(arg: str) -> ToolResult:
     rule fits every demonstration, the `law` refusal ranks the declared
     operations of the family by agreement count and reports `near_miss`,
     `near_miss_agrees`, `near_miss_disagrees` and `near_misses`; a single
-    closest operation is named when the top rank is not tied.  About 1 ms.
+    closest operation is named when the top rank is not tied.  English
+    openings reach the tool, including `find the rule from the demonstrations
+    ...`, `which rule fits the examples ...` and `what is 3, 5 if 2, 3 -> 6 ;
+    4, 5 -> 20`, and a question carrying arithmetic demonstrations and a `?`
+    request reaches it through `rule_demo_request` even when no opening
+    matches.  About 1 ms.
     """
     from ..reasoning import rule_induction_demos as rid
     usage = "tool rule demos a, b -> answer ; ... ? a, b"
@@ -7017,7 +7028,8 @@ def _rule_demos(arg: str) -> ToolResult:
             f"`tool rule demos hypothesis multiply : 2, 3 -> 6 ; 4, 5 -> 21`; "
             f"unary operations: {len(rid.UNARY_OPERATIONS)}: {unary_names}; "
             "when no rule fits, the declared operations are ranked by "
-            "agreement count in `near_misses`",
+            "agreement count in `near_misses`; or ask in English, e.g. "
+            "`what is 3, 5 if 2, 3 -> 6 ; 4, 5 -> 20`",
             # figures below keep the declared operation count and names
             {"operations": len(rid.OPERATIONS),
              "operation_names": [name for name, _s, _d in rid.OPERATIONS],
@@ -8168,6 +8180,14 @@ TOOLS: Tuple[Tool, ...] = (
 )
 
 
+#: The shape of arithmetic worked demonstrations: a binary pair `a, b -> c` or
+#: a unary `a -> c`, with no grid slash before the arrow unless a comma pair is
+#: present.  Grid strings such as `120/300 -> 340/500` keep `tool induce`.
+_RULE_DEMO_ARG = (r"((?=(?:[^?]*\d\s*,\s*-?\d[^?]*->|[^?/]*->))"
+                  r"[^?]*->[^?]*\?.*)")
+_RULE_DEMO_DEMOS = (r"((?=(?:[^?]*\d\s*,\s*-?\d[^?]*->|[^?/]*->))"
+                    r"[^?]*->[^?]+?)")
+
 #: English openings a tool answers when every surface has refused (Phase 136).
 #: Each is ``(pattern, template)``: a full-match pattern over the question
 #: with its courtesy and trailing punctuation stripped, and the ``tool ...``
@@ -8342,6 +8362,31 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"bind (\S+ \S+ \S+ in \S+)", "tool bind {1}"),
     (r"(?:what (?:is|was) the fate of|what became of|what happened to) "
      r"(law_\w+)", "tool law register {1}"),
+    # 30 December 2026 (Phase 517; 31 December 2026, Phase 537: more verbs,
+    # nouns and question shapes, placed before the colour `tool induce`
+    # opening so arithmetic demonstrations reach `tool rule demos`).
+    (r"(?:read|work out|find|guess|discover|induce|infer|learn|apply|use|make|"
+     r"explain|test|check|solve)\s+(?:me\s+)?(?:the\s+)?rule\s+"
+     r"(?:from|of|in|for)\s+(?:the\s+|these\s+|those\s+)?(?:worked\s+)?"
+     r"(?:demonstrations?|examples?|pairs?)\s+" + _RULE_DEMO_ARG,
+     "tool rule demos {1}"),
+    (r"(?:find|guess|induce|infer|read|work out|discover)\s+(?:me\s+)?"
+     r"(?:the\s+)?rule\s+(?:from|of|in)\s+" + _RULE_DEMO_ARG,
+     "tool rule demos {1}"),
+    (r"(?:what is|what's|which is)\s+(?:the\s+)?rule\s+"
+     r"(?:from|of|in|for)\s+(?:the\s+|these\s+|those\s+)?(?:worked\s+)?"
+     r"(?:demonstrations?|examples?|pairs?)\s+" + _RULE_DEMO_ARG,
+     "tool rule demos {1}"),
+    (r"(?:which|what)\s+(?:rule|operation)\s+fits?\s+(?:the\s+|these\s+|"
+     r"those\s+)?(?:worked\s+)?(?:demonstrations?|examples?|pairs?)\s+"
+     + _RULE_DEMO_ARG, "tool rule demos {1}"),
+    (r"(?:what is|what's|find|give|work out)\s+(.+?)\s+(?:if|given|when)\s+"
+     r"((?=(?:[^?]*\d\s*,\s*-?\d[^?]*->|[^?/]*->))[^?]*->[^?]+)$",
+     "tool rule demos {2} ? {1}"),
+    (r"(?:given|from|if|with)\s+" + _RULE_DEMO_DEMOS +
+     r",?\s+(?:what is|what's|find|give|work out)\s+(.+)$",
+     "tool rule demos {1} ? {2}"),
+    (r"(?:rule demos|rule reader)\s+(.+\?.+)", "tool rule demos {1}"),
     (r"(?:induce|infer|find) the rule (?:from|of|in) (.+\?.+)",
      "tool induce {1}"),
     (r"which reasoning modules (?:can a query reach|are reached|are wired)",
@@ -8753,14 +8798,6 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"computational temperature)", "tool landauer"),
     (r"(?:what is |what's |show |read |give me )?(?:the )?landauer"
      r"(?: thermal)?(?: study| report| instrument| heat)?", "tool landauer"),
-    # 30 December 2026 (Phase 517): the rule-induction demonstration reader.
-    (r"(?:read|work out) the rule from (?:the )?(?:worked )?demonstrations? "
-     r"(.+\?.+)", "tool rule demos {1}"),
-    (r"(?:what is|what's) the rule (?:from|of|in) (?:the )?(?:worked )?"
-     r"demonstrations? (.+\?.+)", "tool rule demos {1}"),
-    (r"(?:apply|use) the rule (?:from|of|in) (?:the )?(?:worked )?"
-     r"demonstrations? (.+\?.+)", "tool rule demos {1}"),
-    (r"rule demos (.+\?.+)", "tool rule demos {1}"),
 )
 
 
@@ -8778,6 +8815,28 @@ def phrase_tool(text: str) -> Optional[str]:
             for i, g in enumerate(m.groups(), 1):
                 out = out.replace("{" + str(i) + "}", g.strip())
             return out
+    return None
+
+
+def rule_demo_request(text: str) -> Optional[str]:
+    """``tool rule demos ...`` for text that carries arithmetic worked
+    demonstrations and a ``?`` request, or ``None`` (Phase 537).
+
+    A question that names the demonstrations directly
+    (`2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5`) reaches the rule reader even when no
+    phrase opening matches.  A grid string with a slash before the arrow
+    (`120/300 -> 340/500`) is not taken, so the colour `tool induce` surface
+    keeps it.
+    """
+    import re as _re
+    t = text.strip().rstrip("?.! ").strip()
+    for courtesy in ("please ", "could you ", "can you tell me "):
+        if t.lower().startswith(courtesy):
+            t = t[len(courtesy):]
+    if _re.fullmatch(
+            r"(?=(?:[^?]*\d\s*,\s*-?\d[^?]*->|[^?/]*->))[^?]*->[^?]*\?.*",
+            t, _re.IGNORECASE):
+        return "tool rule demos " + t
     return None
 
 

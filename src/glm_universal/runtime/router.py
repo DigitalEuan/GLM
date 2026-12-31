@@ -1,5 +1,10 @@
 """``glm_universal.runtime.router`` -- one question path to every surface.
 
+*Last altered 31 December 2026 (Phase 537: the phrased-tool path also consults
+`toolbox.rule_demo_request`, so a question that carries arithmetic worked
+demonstrations and a `?` request reaches `tool rule demos` with no phrase
+opening; kept only if the tool answers, so no earlier answer moves).*
+
 *Last altered 28 December 2026 (T9 Stage 2/3: the four declared follow-up
 shapes -- `describe them all`, `field X of each of them`, `which of them has
 the largest/smallest X`, `add the two answers` -- go to the session's typed
@@ -448,6 +453,10 @@ def _phrased_tool(text: str) -> Optional[Routed]:
     that names the files, so the refusal is kept for it and for nothing else.
     """
     asked = tb.phrase_tool(text)
+    if asked is None:
+        # Phase 537: a question that carries arithmetic worked demonstrations
+        # and a `?` request reaches the rule reader with no phrase opening.
+        asked = tb.rule_demo_request(text)
     if asked is None:
         # Phase 137: a question that is one number a tool computes ("the
         # fifth term of the continued fraction of e") is read by the tool

@@ -4,6 +4,15 @@ Created 30 December 2026 (Phase 513: reading one exact binary rule from
 several worked demonstrations, applying it to a new pair, and refusing when
 no rule or more than one rule fits).
 
+*Last altered 31 December 2026 (Phase 537): more English phrase openings and
+question paths to the rule reader are tested in `TestPhrasePaths`: rule
+openings with more verbs and nouns (`find`, `guess`, `induce`, `which rule
+fits`, `examples`), the colour `tool induce` opening still taking grid
+strings while arithmetic examples reach `tool rule demos`, `what is 3, 5 if
+2, 3 -> 6 ; 4, 5 -> 20` and `given ... what is ...` question shapes, the
+router reaching the rule reader, and `rule_demo_request` taking a raw
+demonstration request.
+
 *Last altered 30 December 2026 (Phase 536): near-miss ranking is tested in
 `TestNearMiss`: a `law` refusal ranks the declared operations by agreement
 count, names a single closest operation in `near_miss`, lists a tied top in
@@ -2889,3 +2898,103 @@ class TestToolSurface:
             in result.text
         usage = tb.run_tool("tool rule demos")
         assert "ranked by agreement count in `near_misses`" in usage.text
+
+
+class TestPhrasePaths:
+    """Phase 537: more English openings and GLM question paths to the reader."""
+
+    ARG = "2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5"
+    UARG = "2 -> 4 ; 3 -> 9 ? 5"
+    GRID = "120/300 -> 340/500 ; 210/003 -> 430/005 ? 210/030"
+
+    def test_more_rule_openings_name_examples_and_verbs(self):
+        from glm_universal.runtime import toolbox as tb
+        for phrase in (
+                f"find the rule from the demonstrations {self.ARG}",
+                f"find the rule from the examples {self.ARG}",
+                f"guess the rule from the examples {self.ARG}",
+                f"induce the rule from these examples {self.ARG}",
+                f"which rule fits the examples {self.ARG}",
+                f"what operation fits the demonstrations {self.ARG}",
+                f"what is the rule from these examples {self.ARG}",
+                f"use the rule from these examples {self.ARG}"):
+            assert tb.phrase_tool(phrase) == f"tool rule demos {self.ARG}"
+
+    def test_the_colour_induce_opening_keeps_grids(self):
+        from glm_universal.runtime import toolbox as tb
+        assert tb.phrase_tool(f"induce the rule from {self.GRID}") == \
+            f"tool induce {self.GRID}"
+        assert tb.phrase_tool(f"please infer the rule in {self.GRID}") == \
+            f"tool induce {self.GRID}"
+        assert tb.phrase_tool(
+            f"find the rule from the demonstrations {self.ARG}"
+        ) == f"tool rule demos {self.ARG}"
+
+    def test_rule_openings_reach_unary_examples(self):
+        from glm_universal.runtime import toolbox as tb
+        for phrase in (
+                f"what is the rule from the examples {self.UARG}",
+                f"guess the rule from the examples {self.UARG}"):
+            assert tb.phrase_tool(phrase) == f"tool rule demos {self.UARG}"
+
+    def test_if_given_when_questions_reach_the_rule_reader(self):
+        from glm_universal.runtime import toolbox as tb
+        for phrase in (
+                "what is 3, 5 if 2, 3 -> 6 ; 4, 5 -> 20",
+                "what is 3, 5 given 2, 3 -> 6 ; 4, 5 -> 20?",
+                "what is 3, 5 when 2, 3 -> 6 ; 4, 5 -> 20"):
+            assert tb.phrase_tool(phrase) == f"tool rule demos {self.ARG}"
+        assert tb.phrase_tool("what is 5 if 2 -> 4 ; 3 -> 9") == \
+            f"tool rule demos {self.UARG}"
+
+    def test_given_from_if_questions_reach_the_rule_reader(self):
+        from glm_universal.runtime import toolbox as tb
+        for phrase in (
+                "given 2, 3 -> 6 ; 4, 5 -> 20, what is 3, 5",
+                "from 2, 3 -> 6 ; 4, 5 -> 20 what is 3, 5",
+                "if 2, 3 -> 6 ; 4, 5 -> 20, what is 3, 5"):
+            assert tb.phrase_tool(phrase) == f"tool rule demos {self.ARG}"
+
+    def test_router_question_path_reaches_the_rule_reader(self):
+        from glm_universal.runtime import router
+        from glm_universal.runtime.session import GeometricSession
+        session = GeometricSession()
+        for phrase in (
+                f"find the rule from the demonstrations {self.ARG}",
+                f"what is the rule from these examples {self.ARG}",
+                "what is 3, 5 if 2, 3 -> 6 ; 4, 5 -> 20",
+                "given 2, 3 -> 6 ; 4, 5 -> 20, what is 3, 5"):
+            routed = router.route(session, phrase)
+            assert routed.answered, routed.text
+            assert routed.surface == "toolbox"
+            assert "the rule is multiply" in routed.text
+            assert "15" in routed.text
+
+    def test_router_question_path_reaches_a_unary_rule(self):
+        from glm_universal.runtime import router
+        from glm_universal.runtime.session import GeometricSession
+        routed = router.route(GeometricSession(),
+                              "what is 5 if 2 -> 4 ; 3 -> 9")
+        assert routed.answered, routed.text
+        assert routed.surface == "toolbox"
+        assert "the rule is square" in routed.text
+        assert "25" in routed.text
+
+    def test_router_fallback_takes_raw_arithmetic_demonstrations(self):
+        from glm_universal.runtime import router, toolbox as tb
+        from glm_universal.runtime.session import GeometricSession
+        assert tb.rule_demo_request(self.ARG) == \
+            f"tool rule demos {self.ARG}"
+        assert tb.rule_demo_request(self.UARG) == \
+            f"tool rule demos {self.UARG}"
+        routed = router.route(GeometricSession(), self.ARG)
+        assert routed.answered, routed.text
+        assert routed.surface == "toolbox"
+        assert "the rule is multiply" in routed.text
+
+    def test_rule_demo_request_keeps_grids_and_plain_text_refused(self):
+        from glm_universal.runtime import toolbox as tb
+        assert tb.rule_demo_request(self.GRID) is None
+        assert tb.rule_demo_request(
+            "read the rule from the demonstrations") is None
+        assert tb.rule_demo_request("move the 3, 1 cell to 4, 2") is None
