@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 31 December 2026 (Phase 539): `catenary_hodge_package` advances from tested to Lean written, so the intake stage pins follow the live ledger (tested 5, Lean written 6); no tool, opening, study-manifest or reasoning-module count changes.*
 *Last altered 31 December 2026 (Phase 538): `HISTORY_RECORDED_NOW_V4_STUDY` advances from study drafted to tested, so the intake stage pins follow the live ledger (study drafted 3, tested 6); no tool, opening, study-manifest or reasoning-module count changes.*
 *Last altered 31 December 2026 (Phase 537): more English phrase openings reach `tool rule demos` (261 openings over 87 tools); no tool, study, manifest or reasoning module count changes.*
 *Last altered 30 December 2026 (Phase 514): the intake pins follow the ledger after the supplied `landauer_thermal_study` package is adopted at received (67 records, 18 ToDo, never-run 3); the phrase-opening pin follows the live toolbox (245); the reasoning census pins follow the live census (398 modules, 311 reached, 87 declared measurement-only after the eleven new modules are declared).*
@@ -338,8 +339,8 @@ def test_availability_census_and_tool_route():
     intake = report["intake"]
     assert intake["records"] == 67
     assert intake["stages"] == {"absorbed": 36, "closed": 14,
-                               "lean_written": 5, "study_drafted": 3,
-                               "tested": 6, "triaged": 3}
+                               "lean_written": 6, "study_drafted": 3,
+                               "tested": 5, "triaged": 3}
     assert intake["glm_use_pass"] == 28
     assert intake["glm_use_none"] == 39
     assert intake["glm_use_fail"] == 0
