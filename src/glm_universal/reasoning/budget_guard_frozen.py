@@ -28,6 +28,10 @@ Exactness
 ---------
 Strings, booleans and ints only.
 
+*Last altered 31 December 2026 (Phase 553): the digest covers every
+per-study store the answers quote, by pattern; the stored measurement is
+unchanged.*
+
 *Last altered 9 December 2026 (the settling round): the nine causes every
 frozen path of the shared evaluation declares are read from
 ``reasoning.declared_causes`` instead of typed here (D21); the causes this
@@ -50,6 +54,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from .. import integrity
+from .. import quoted_measurements as qm
 from . import declared_causes as dc
 
 __all__ = [
@@ -106,6 +111,7 @@ _SOURCES: Tuple[str, ...] = (
     "runtime/parser.py",
     "runtime/reports/lattice_geometry.py",
     "evaluation/cases.py",
+    "quoted_measurements.py",
 )
 
 
@@ -188,9 +194,11 @@ def f1_frozen_path(session=None) -> Dict[str, object]:
 
 
 def module_digest() -> str:
+    """One digest over the sources and every per-study store the answers
+    quote (Phase 553)."""
     root = Path(__file__).resolve().parent.parent
-    return integrity.tree_digest([root / n for n in sorted(set(_SOURCES))],
-                                 root)
+    names = set(_SOURCES) | set(qm.store_digest(DATA_PATH))
+    return integrity.tree_digest([root / n for n in sorted(names)], root)
 
 
 def measure() -> Dict[str, object]:

@@ -24,6 +24,13 @@ recording wraps :func:`open` (and :func:`io.open`, through which
 the duration of a ``with`` block and restores them afterwards.  A file read
 before the block began -- at the import of a module imported earlier -- is not
 seen; the caches that use this start the recording before their imports.
+
+Nothing here interprets a file -- but the pattern guard below adds every
+per-study store to a record's digest without a recording, for a measurement
+whose answers are too slow or run elsewhere to record safely.
+
+*Last altered 31 December 2026 (Phase 553: the pattern store guard for the
+remaining stored measurements).*
 """
 
 from __future__ import annotations
@@ -32,9 +39,10 @@ import builtins
 import contextlib
 import io
 from pathlib import Path
-from typing import Iterable, Iterator, List, Optional, Set
+from typing import Dict, Iterable, Iterator, List, Optional, Set
 
-__all__ = ["PACKAGE_ROOT", "DATA_DIR", "recording", "quoted_paths", "existing"]
+__all__ = ["PACKAGE_ROOT", "DATA_DIR", "STORE_PATTERN", "ANSWER_RECORDS",
+           "recording", "quoted_paths", "existing", "store_digest"]
 
 #: The package whose stored measurements are recorded.
 PACKAGE_ROOT: Path = Path(__file__).resolve().parent
@@ -103,4 +111,61 @@ def existing(names: Optional[Iterable[str]]) -> List[Path]:
         p = PACKAGE_ROOT / n
         if p.is_file():
             out.append(p)
+    return out
+
+
+#: Every per-study store, by pattern rather than by a hand-kept list (D21).
+#: The same pattern and reason as
+#: :func:`glm_universal.reasoning.machine_reading_frozen.store_digest`: a
+#: recorded set can miss a read the recorder never saw and report a stale
+#: answer as current; the wider pattern can only report a false ``stale``,
+#: which is loud and names the store.
+STORE_PATTERN: str = "*/_data/*.json"
+
+#: The stored measurements that record the evaluation's answers, in the order
+#: they were taken, oldest first.  A guard includes the earlier records (the
+#: answers it reads) and excludes its own file and every later record, so two
+#: answer records can never make each other stale in a cycle.  The evidence
+#: censuses and the machine-reading baseline are later than these four and
+#: digest them, so every one of the four excludes those three.
+ANSWER_RECORDS: tuple = (
+    "reasoning/_data/query_escalation.json",
+    "reasoning/_data/lattice_frozen_path.json",
+    "reasoning/_data/budget_guard_frozen.json",
+    "reasoning/_data/ties_ladder_frozen.json",
+    "reasoning/_data/evidence_model_study.json",
+    "reasoning/_data/evidence_in_use_study.json",
+    "reasoning/_data/machine_reading_baseline.json",
+)
+
+
+def store_digest(own: Path, root: Optional[Path] = None) -> Dict[str, str]:
+    """Every per-study store this record quotes, its digest, by path.
+
+    Covers every ``*/_data/*.json`` by pattern, except the record's own file
+    and the answer records taken after it (which may digest this record; see
+    :data:`ANSWER_RECORDS`).
+    """
+    from . import integrity
+    base = Path(root) if root is not None else PACKAGE_ROOT
+    try:
+        own_rel = Path(own).resolve().relative_to(base.resolve()).as_posix()
+    except (OSError, ValueError):
+        own_rel = ""
+    if own_rel in ANSWER_RECORDS:
+        skip = set(ANSWER_RECORDS[ANSWER_RECORDS.index(own_rel):])
+    else:
+        skip = set(ANSWER_RECORDS)
+    skip.add(own_rel)
+    out: Dict[str, str] = {}
+    for path in sorted(base.glob(STORE_PATTERN)):
+        try:
+            if not path.is_file():
+                continue
+            rel = path.relative_to(base).as_posix()
+        except (OSError, ValueError):
+            continue
+        if rel in skip:
+            continue
+        out[rel] = integrity.file_digest(path)
     return out

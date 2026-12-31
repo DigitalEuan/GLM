@@ -1,0 +1,84 @@
+controls: []
+deciding_figure: '4 of 4 marks P1-P4 met: 4 records fresh, 110 non-answer stores covered by each guard,
+  111, 112 and 113 stores for the three later guards (one, two and three earlier answer records), 117
+  per-study stores in all, 0 mutual quotes, 4 stale on one probe store and 4 fresh again when it is removed,
+  0 floats; 4 tests pass in `test_quoted_guard.py`.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - quoted_measurements.py
+  - reasoning/budget_guard_frozen.py
+  - reasoning/frozen_path.py
+  - reasoning/query_escalation.py
+  - reasoning/ties_ladder_frozen.py
+  - runtime/quoted_guard.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: QUOTED_GUARD_STUDY.md
+  test:
+  - test_frozen_path.py
+  - test_quoted_guard.py
+  - test_quoted_measurements.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: QUOTED_GUARD_STUDY
+junctions: []
+last_altered: 31 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  met:
+  - P1
+  - P2
+  - P3
+  - P4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the four stored measurements that record the evaluation's answers and were still guarded
+  by their sources only — `query_escalation`, `frozen_path`, `budget_guard_frozen` and `ties_ladder_frozen`
+  — be guarded by the per-study stores their answers quote, without a cycle between answer records and
+  without re-taking any payload?
+recomputed_by: '`glm_universal.runtime.quoted_guard.quoted_guard_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-guarded
+  heading: 1. What was guarded
+- anchor: 2-what-the-report-shows
+  heading: 2. What the report shows
+- anchor: 3-the-marks
+  heading: 3. The marks
+- anchor: 4-the-closing-read-files-and-checks
+  heading: 4. The closing read, files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Quoted guard of the remaining stored measurements — the frozen paths and `queryesc`
+verdict: Yes. The digest of each of the four records now also covers every per-study `*/_data/*.json`
+  store, by the same pattern guard as the machine-reading baseline. The guard leaves out the record's
+  own file and every answer record taken after it, so no two answer records quote each other; the evidence
+  censuses and the machine-reading baseline are later than the four and are excluded for the same reason.
+  Writing a quoted store makes all four records stale, and removing it makes them fresh again; the four
+  stored payloads are unchanged, only the digest beside each moved.
+wobble_deps: []
