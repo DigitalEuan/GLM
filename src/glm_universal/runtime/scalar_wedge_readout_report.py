@@ -8,6 +8,9 @@ answering path calls it.
 
 *Created 31 December 2026 (Phase 560: implementation of
 SCALAR_WEDGE_READOUT_STUDY).*
+*Last altered 1 January 2027 (review pass: merged the candidate count loop,
+dropped a redundant refusal check, added the post-hoc wrong-answer
+diagnostic; measurement and marks unchanged).*
 """
 
 from __future__ import annotations
@@ -26,7 +29,7 @@ from . import scalar_wedge_skip_report as _skip_report
 
 __all__ = [
     "SELECTORS", "readout_rule_report", "exactness_report",
-    "comparison_report", "controls_report", "marks",
+    "comparison_report", "error_analysis_report", "controls_report", "marks",
     "scalar_wedge_readout_report",
 ]
 
@@ -171,13 +174,13 @@ def comparison_report() -> Dict[str, object]:
     records: List[Dict[str, object]] = []
     physics_rows: List[Dict[str, object]] = []
     for item_index, item in enumerate(items):
-        zero_skipped = sum(
-            1 for _, vector in item["candidates"]
-            if _skip.is_zero_projected(vector))
-        zero_denominator_scored = sum(
-            1 for _, vector in item["candidates"]
-            if not _skip.is_zero_projected(vector)
-            and _is_zero_denominator(item["query"], vector))
+        zero_skipped = 0
+        zero_denominator_scored = 0
+        for _, vector in item["candidates"]:
+            if _skip.is_zero_projected(vector):
+                zero_skipped += 1
+            elif _is_zero_denominator(item["query"], vector):
+                zero_denominator_scored += 1
         pool_size = len(item["candidates"])
         item_rec: Dict[str, object] = {
             "domain": item["domain"],
@@ -268,6 +271,69 @@ def comparison_report() -> Dict[str, object]:
         "verdict": verdict,
         "physics_rows": physics_rows,
         "items": records,
+    }
+
+
+def error_analysis_report(comparison: Dict[str, object]) -> Dict[str, object]:
+    """Post-hoc diagnostic of wrong readout rows; no mark depends on it."""
+    items = _base._suite_items()
+    rows: List[Dict[str, object]] = []
+    for item, record in zip(items, comparison["items"]):
+        readout = record["selectors"]["readout"]
+        if readout["passed"]:
+            continue
+        query = item["query"]
+        expected = item["expected"]
+        observed = readout["observed"]
+        pool_names = {name for name, _ in item["candidates"]}
+        ranked = _ro.rank_by_readout(query, item["candidates"])
+        names = [name for name, _ in ranked]
+        scores = dict(ranked)
+        expected_vec = item["expected_vector"]
+        expected_score = (
+            _ro.readout_qr(query, expected_vec)
+            if not _skip.is_zero_projected(expected_vec) else None)
+        top_score = ranked[0][1]
+        outranking = (sum(1 for _, score in ranked
+                          if expected_score is not None
+                          and score > expected_score)
+                      if expected_score is not None else None)
+        rows.append({
+            "domain": record["domain"],
+            "task": record["task"],
+            "expected": expected,
+            "observed": observed,
+            "expected_in_pool": expected in pool_names,
+            "expected_score": expected_score,
+            "observed_score": scores.get(observed),
+            "expected_rank": (names.index(expected) + 1
+                              if expected in names else None),
+            "outranking_count": outranking,
+            "expected_tied_at_top": (expected_score is not None
+                                     and expected_score == top_score),
+            "expected_score_negative": (expected_score is not None
+                                        and expected_score < 0),
+        })
+    tied = [row for row in rows if row["expected_tied_at_top"]]
+    outranked = [row for row in rows
+                 if row["outranking_count"] and row["outranking_count"] > 0]
+    return {
+        "post_hoc": True,
+        "note": "Diagnostic only; no pre-registered mark or verdict uses it.",
+        "rows": rows,
+        "wrong_total": len(rows),
+        "expected_tied_at_top": len(tied),
+        "expected_tied_at_top_lost_by_label": sum(
+            1 for row in tied if row["observed"] != row["expected"]),
+        "expected_outranked": len(outranked),
+        "expected_excluded_from_pool": sum(
+            1 for row in rows if not row["expected_in_pool"]),
+        "expected_score_negative": sum(
+            1 for row in rows if row["expected_score_negative"]),
+        "by_domain": {
+            domain: sum(1 for row in rows if row["domain"] == domain)
+            for domain in ("chemistry", "lexicon", "physics")
+        },
     }
 
 
@@ -410,16 +476,11 @@ def controls_report(comparison: Dict[str, object],
     readout_refusals = [
         row for row in physics_rows
         if row["readout"]["observed"] is None]
-    named_refusals = all(
-        row["readout"]["observed"] is not None
-        or bool(row["readout"].get("refusal"))
-        for row in physics_rows)
     physics_check_passed = (
         physics_all_reported
         and len(previously_refused) == 5
         and len(resolved) == 5
-        and len(readout_refusals) == 0
-        and named_refusals)
+        and len(readout_refusals) == 0)
 
     return {
         "parent_miss_unchanged": parent_preserved,
@@ -470,7 +531,6 @@ def controls_report(comparison: Dict[str, object],
             "previously_refused": len(previously_refused),
             "resolved": len(resolved),
             "readout_refusals": len(readout_refusals),
-            "named_refusals": named_refusals,
             "skipped_zero_total": sum(
                 row["zero_skipped"] for row in physics_rows),
             "zero_denominator_total": sum(
@@ -579,6 +639,7 @@ def scalar_wedge_readout_report() -> Dict[str, object]:
         "checks": parent_checks,
         "comparison": comparison,
         "controls": controls,
+        "error_analysis": error_analysis_report(comparison),
         "scope": {
             "cold_wheel": True,
             "answer_path_changed": False,

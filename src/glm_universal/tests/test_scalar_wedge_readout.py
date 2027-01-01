@@ -2,6 +2,8 @@
 
 *Created 31 December 2026 (Phase 560: implementation of
 SCALAR_WEDGE_READOUT_STUDY).*
+*Last altered 1 January 2027 (review pass: pin the post-hoc wrong-answer
+diagnostic; measurement and marks unchanged).*
 """
 
 from __future__ import annotations
@@ -116,6 +118,16 @@ def test_report_measures_declared_follow_up():
     assert report["marks"] == {
         "R1": True, "R2": True, "R3": True, "R4": True,
         "R5": True, "R6": True, "R7": False, "R8": True}
+    error = report["error_analysis"]
+    assert error["post_hoc"] is True
+    assert error["wrong_total"] == 17
+    assert error["by_domain"] == {
+        "chemistry": 8, "lexicon": 5, "physics": 4}
+    assert error["expected_tied_at_top"] == 8
+    assert error["expected_tied_at_top_lost_by_label"] == 8
+    assert error["expected_outranked"] == 9
+    assert error["expected_excluded_from_pool"] == 2
+    assert error["expected_score_negative"] == 1
 
 
 def test_exactness_instrument_is_clean_on_new_modules():

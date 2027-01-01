@@ -12,7 +12,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Created 31 December 2026 (pre-registration before any readout, filter combination, report or result code, committed as 3e8cdbc1). Last altered 31 December 2026 (Phase 560: zero-score readout, report and tests implemented; result measured and R7 missed).*
+*Created 31 December 2026 (pre-registration before any readout, filter combination, report or result code, committed as 3e8cdbc1). Last altered 1 January 2027 (review pass: simplified report, added post-hoc wrong-answer diagnostic; measurement and marks unchanged).*
 
 ## 1. What this study pre-registers and what followed
 
@@ -110,7 +110,20 @@ None of these marks was marked met before measurement. The measured result is 7 
 | R7 | gain condition | the readout selector answers at least 27 of 35 items and strictly beats both re-measured nearest and scalar-only controls | missed: readout 18 of 35, below 27 and below nearest 26 |
 | R8 | scope and record | the parent and skip-zero miss records are unchanged; no answer path is wired; no reach or derive claim is made; no held check, stored retake or Lean verification claim runs; no float enters the readout or report | met: parent and skip records unchanged; cold readout and report; no reach/derive, held check, retake or Lean claim; 0 float sites |
 
-## 6. What this study does not claim
+## 6. Why the 17 wrong answers happen (post-hoc diagnostic)
+
+This section is a post-hoc diagnostic on the recorded result. No pre-registered mark or verdict uses it, and it claims no gain. The report exposes it as `error_analysis_report`, which lists each wrong readout row with the expected and observed exact scores.
+
+Of the 17 wrong rows, none is a refusal and none has a zero-projected expected candidate. The wrong rows split into two causes:
+
+* **Top-score tie lost by label (8 of 17: 5 chemistry, 3 physics).** The expected candidate and the winner both have exact score `Q_R = 1`. The score saturates at `1` whenever `s > 0` and `N_S = 0` or `s = 0`, so many candidates share the top score, and the label tie-break picks the alphabetically earlier name. No candidate strictly outranks the expected one in these rows.
+* **Expected candidate outranked (9 of 17: 3 chemistry, 5 lexicon, 1 physics).** At least one candidate has a strictly greater `Q_R` than the expected one. In 1 physics row the expected candidate has negative `s`, so `Q_R = -1/193`, while the winner has `Q_R = 1`. In the 3 chemistry rows the expected score is below 1 (for example `2209/2273` or `73441/87841`), so near-parallel candidates beat it.
+
+Two further facts are recorded but overlap the two causes. In 2 rows the expected label is excluded from the pool by the declared input-exclusion rule, so no selector that reads only the pool can answer them. In 1 row the expected candidate has a negative score.
+
+The key is the tie-break, not the zero-score rule. The declared zero-score rule changed 5 refused physics rows into 1 correct and 4 wrong rows, and it never selected the expected row in those 4. The diagnostic says the next declared follow-up should either break top-score ties without a label rule or report a tie as a refusal, under its own pre-registration. This study does not test that rule.
+
+## 7. What this study does not claim
 
 * It does not claim a gain. R7 is missed, so the zero-score readout is not adopted as a gain.
 * It does not change the parent study, the skip-zero study, their recorded misses, their reports, their manifests or their stored results.
@@ -120,7 +133,7 @@ None of these marks was marked met before measurement. The measured result is 7 
 * It does not claim Lean verification. The Lean specification owed for the parent wheel is unchanged; no Lean toolchain is available here.
 * It does not run a held check, a stored retake or a Lean build.
 
-## 7. Files and status
+## 8. Files and status
 
 * This study: `studies/SCALAR_WEDGE_READOUT_STUDY.md` and `studies/SCALAR_WEDGE_READOUT_STUDY.yaml`.
 * Parent study, left unchanged: `studies/SCALAR_WEDGE_STUDY.md` and `studies/SCALAR_WEDGE_STUDY.yaml`.
