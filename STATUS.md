@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 598: §2.1 item 10 records `TAX_MEDIUM_ASSIGNMENT_STUDY` closed — cold `reasoning/tax_medium.py` applies rule R-M1 (Golay weight from the periodic-table valence-electron count, weights 8, 12, 16 and 24) and validates the 10-field material-data record, marks M1-M5 met, with no TAX reading and no real material record filled; what is left is to fill the first independent record and pre-register one reading).*
+
 *Last altered 1 January 2027 (Phase 597: §2.1 item 10 records `TAX_MEDIUM_ASSIGNMENT_STUDY` pre-registered — rule R-M1 assigns the Golay weight from the valence-electron count per neutral formula unit (only counts 8, 12, 16 and 24), with the 10-field material-data record fixed independently of the index and named refusals; no code written and no TAX reading run).*
 
 *Last altered 1 January 2027 (Phase 596: §2.1 item 10 records `TAX_INDEX_LAW_STUDY` closed — cold `reasoning/tax_index.py` gives the exact codeword-tax law, values, ceiling and refusals under D-028 and D-029, with no material reading; all left to do is the TAX-to-medium assignment and independent material data).*
@@ -946,13 +948,13 @@ that need deeper investigation and fixing/testing.
     `TAX_INDEX_LAW_STUDY` is closed (Phase 596): cold
     `reasoning/tax_index.py` gives the exact codeword-tax law, its values
     (`1`, `1.057479`, `1.114959`), ceiling (`1.229919`) and refusals, with no
-    material reading. `TAX_MEDIUM_ASSIGNMENT_STUDY` is pre-registered
-    (Phase 597): rule R-M1 assigns the Golay weight `w` from the
-    valence-electron count per neutral formula unit from the periodic table,
-    admitted only when `w in {8, 12, 16, 24}`, and a 10-field material-data
-    record fixed independently of the index is required. Left: implement the
-    rule and record, fill the first independent record, then pre-register one
-    reading; no TAX reading may run yet.
+    material reading.     `TAX_MEDIUM_ASSIGNMENT_STUDY` is closed (Phase 598): cold
+    `reasoning/tax_medium.py` applies rule R-M1 (Golay weight `w` from the
+    periodic-table valence-electron count per neutral formula unit, admitted
+    only when `w in {8, 12, 16, 24}`) and validates the 10-field material-data
+    record fixed independently of the index, with marks M1-M5 met. Left: fill
+    the first real material-data record from an independent source, then
+    pre-register one reading; no TAX reading may run yet.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that

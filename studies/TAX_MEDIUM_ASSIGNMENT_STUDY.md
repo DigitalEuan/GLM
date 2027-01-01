@@ -4,17 +4,17 @@
 
 **Question.** Under the settled codeword-tax spectrum (D-029: `T = wQ`, `w in {8, 12, 16, 24}`, denominator `24 + 8Q` of D-028), which rule assigns a TAX value to a real medium, and which material data fixed independently of the refractive index must exist before any TAX reading may run?
 
-**Verdict.** Pending measurement after pre-registration: the study declares assignment rule R-M1 — the Golay weight is the valence-electron count `v` per neutral formula unit from the periodic table, admitted only when `v in {8, 12, 16, 24}` and refused by name otherwise — declares the 10-field material-data record (formula unit, valence count, phase, conditions, probe frequency, provenance, measurement kind, uncertainty, fail line and non-circularity declaration), and carries the refusals for mixtures, elements without a group-number valence count, incomplete records and index-based assignment. No reading runs, no material record is filled and no code is written.
+**Verdict.** Yes, for the rule and the record on the declared cases. Cold `reasoning/tax_medium.py` applies rule R-M1 (Golay weight `w` = periodic-table valence-electron count per neutral formula unit, admitted only for `w in {8, 12, 16, 24}`), gives the exact predicted indices `1`, `1.057479`, `1.114959` and `1.229919` (w = 24 equals the ceiling), validates the 10-field material-data record including the A-F2 ceiling-only path, and refuses unadmitted counts, mixtures, d/f-block formula units, incomplete records and index-based assignment by name. No reading runs and no real material record is filled.
 
-**Deciding figure.** Pending measurement; 1 assignment rule R-M1; 6 declared cases R1-R6; 5 marks M1-M5; 10 required material-data fields; 0 readings run; 0 material records filled.
+**Deciding figure.** 5 of 5 marks M1-M5 met: 6 of 6 declared cases R1-R6 pass with 0 wrong; `H2O` gives `1`, `O2` `1.057479`, `CO2` `1.114959` and `SO3` `1.229919` (equal to the ceiling); 10 record fields checked; 0 float sites; 5 focused tests pass; 0 readings run and 0 real material records filled (one in-memory schema probe only).
 
-**Recomputed by.** `pending measurement`
+**Recomputed by.** `glm_universal.reasoning.tax_medium.medium_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
 
-*Created 1 January 2027 (pre-registration before any code, record or reading; Phase 597).*
+*Created 1 January 2027 (pre-registration before any code, record or reading; Phase 597). Last altered 1 January 2027 (Phase 598: measured result; marks M1-M5 met).*
 
 ## 1. What this study pre-registers
 
@@ -76,10 +76,14 @@ The printed values are the exact D-029 law values from `tax_index.py`, truncated
 
 **Declared before code.** Marks M1-M5 and cases R1-R6 were declared before any rule code, data record or reading exists.
 
+**Yes.** All 5 marks hold: M1-M5 met.
+
+**Result (measured 1 January 2027).** `medium_report()` gives `wrong = 0` and marks M1-M5 all true. Cases R1-R4: `H2O` (`v = 8`), `O2` (`v = 12`), `CO2` (`v = 16`) and `SO3` (`v = 24`) give weights `8, 12, 16, 24`, taxes `wQ` and predicted indices `1`, `1.057479`, `1.114959` and `1.229919` (equal to the ceiling). Case R5 refuses `N2` and `C` with `no_codeword_weight`, the mixture `N2+O2` with `no_formula_unit` and `Fe2O3` with `no_valence_rule`. Case R6 refuses an assignment given a measured index with `circular_assignment`, a record missing a field with `material_data_missing`, and a record carrying an index key with `circular_assignment`. The record validator accepts the A-T1 and A-F2 schema probes, requires the nine fields F1 and F3-F10 for A-F2, and refuses wide uncertainty, a wrong fail line, a false non-circularity declaration and a valence mismatch. The exactness scan finds 0 float sites; the 5 focused tests pass; 0 readings run and 0 real material records are filled.
+
 ## 5. What this study does not claim
 
 * It does not claim R-M1 is the true physical assignment, and it does not fit the rule to any known index. It declares a candidate rule so that a reading can fail it.
-* It does not claim a real medium has a codeword weight; it fills no material record and quotes no measured index.
+* It does not claim a real medium has a codeword weight; it fills no real material record and quotes no measured index. The record validator is tested with one in-memory schema probe that is not material data.
 * It does not run a reading, edit `reasoning/tax_index.py`, add a tool, re-take a stored measurement, run a held check or claim Lean verification (Q-002, Q-003).
 * It does not change the settled definitions of D-027, D-028 or D-029, or the fail lines of `SCALE_CALIBRATION_STUDY`.
 
@@ -87,5 +91,7 @@ The printed values are the exact D-029 law values from `tax_index.py`, truncated
 
 * Prior studies: `studies/SCALE_CALIBRATION_STUDY.md` §2, §4.3 and §5; `studies/TAX_INDEX_LAW_STUDY.md` §1.
 * Law: `src/glm_universal/reasoning/tax_index.py`; tests: `test_tax_index.py`.
+* Code: `src/glm_universal/reasoning/tax_medium.py`, declared measurement-only in `runtime/toolbox.py`.
+* Test: `src/glm_universal/tests/test_tax_medium.py` (5 tests pass).
 * This study: `studies/TAX_MEDIUM_ASSIGNMENT_STUDY.md` and `studies/TAX_MEDIUM_ASSIGNMENT_STUDY.yaml`.
-* Status: open, pre-registration only; no reading run and no code written.
+* Status: closed, measured; no TAX reading run, no real material record filled and no stored measurement re-taken.

@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 1 January 2027 (Phase 598: `reasoning/tax_medium.py` is declared
+measurement-only in :data:`MEASUREMENT_ONLY` -- the cold helper for rule R-M1
+and the 10-field material-data record of `TAX_MEDIUM_ASSIGNMENT_STUDY`, read
+by its tests and study; no query asks it and no tool is added).
+
 Last altered 1 January 2027 (Phase 596: `reasoning/tax_index.py` is declared
 measurement-only in :data:`MEASUREMENT_ONLY` -- the cold helper for the
 settled codeword-tax index law, read by its tests and
@@ -2902,6 +2907,12 @@ def _source(arg: str) -> ToolResult:
 
 
 MEASUREMENT_ONLY: Mapping[str, str] = {
+    "tax_medium": "the cold helper of TAX_MEDIUM_ASSIGNMENT_STUDY (Phase "
+                  "598): rule R-M1 (Golay weight from the periodic-table "
+                  "valence-electron count per neutral formula unit, weights "
+                  "8, 12, 16 and 24) and the 10-field material-data record, "
+                  "read by its tests and study; no query asks it and no "
+                  "TAX reading runs",
     "tax_index": "the cold helper of TAX_INDEX_LAW_STUDY (Phase 596): the "
                  "settled codeword-tax spectrum, anchor-free index values, "
                  "ceiling and refusals under D-028 and D-029, read by its "

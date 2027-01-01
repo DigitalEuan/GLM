@@ -4,12 +4,13 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 January 2027 (Phase 597: pre-registration written by hand;
-# no sync).
+# Last altered 1 January 2027 (Phase 598: closed result by hand; no sync).
 
 controls: []
-deciding_figure: 'Pending measurement; 1 assignment rule R-M1; 6 declared cases R1-R6; 5 marks M1-M5;
-  10 required material-data fields; 0 readings run; 0 material records filled.'
+deciding_figure: '5 of 5 marks M1-M5 met: 6 of 6 declared cases R1-R6 pass with 0 wrong; `H2O` gives
+  `1`, `O2` `1.057479`, `CO2` `1.114959` and `SO3` `1.229919` (equal to the ceiling); 10 record fields
+  checked; 0 float sites; 5 focused tests pass; 0 readings run and 0 real material records filled (one
+  in-memory schema probe only).'
 directives:
 - D7
 - D13
@@ -18,6 +19,7 @@ faculty: unknown
 file_refs:
   code:
   - reasoning/tax_index.py
+  - reasoning/tax_medium.py
   lean: []
   lean_held: []
   lean_missing: []
@@ -25,6 +27,7 @@ file_refs:
   prose: TAX_MEDIUM_ASSIGNMENT_STUDY.md
   test:
   - test_tax_index.py
+  - test_tax_medium.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -44,17 +47,22 @@ marks:
   - M3
   - M4
   - M5
-  met: []
+  met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
   missed: []
 perturbations: []
-phase: 597
+phase: 598
 predecessors:
 - SCALE_CALIBRATION_STUDY
 - TAX_INDEX_LAW_STUDY
 question: 'Under the settled codeword-tax spectrum (D-029: `T = wQ`, `w in {8, 12, 16, 24}`, denominator
   `24 + 8Q` of D-028), which rule assigns a TAX value to a real medium, and which material data fixed
   independently of the refractive index must exist before any TAX reading may run?'
-recomputed_by: 'pending measurement'
+recomputed_by: '`glm_universal.reasoning.tax_medium.medium_report`'
 related: []
 reversibility:
   class: unknown
@@ -74,16 +82,15 @@ sections:
   heading: 5. What this study does not claim
 - anchor: 6-files-and-status
   heading: 6. Files and status
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'The TAX-to-medium assignment rule and the independent material data needed before any TAX reading'
-verdict: 'Pending measurement after pre-registration: the study declares assignment rule R-M1 — the
-  Golay weight is the valence-electron count `v` per neutral formula unit from the periodic table, admitted
-  only when `v in {8, 12, 16, 24}` and refused by name otherwise — declares the 10-field material-data
-  record (formula unit, valence count, phase, conditions, probe frequency, provenance, measurement kind,
-  uncertainty, fail line and non-circularity declaration), and carries the refusals for mixtures, elements
-  without a group-number valence count, incomplete records and index-based assignment. No reading runs,
-  no material record is filled and no code is written.'
+verdict: 'Yes, for the rule and the record on the declared cases. Cold `reasoning/tax_medium.py` applies
+  rule R-M1 (Golay weight `w` = periodic-table valence-electron count per neutral formula unit, admitted
+  only for `w in {8, 12, 16, 24}`), gives the exact predicted indices `1`, `1.057479`, `1.114959` and
+  `1.229919` (w = 24 equals the ceiling), validates the 10-field material-data record including the A-F2
+  ceiling-only path, and refuses unadmitted counts, mixtures, d/f-block formula units, incomplete records
+  and index-based assignment by name. No reading runs and no real material record is filled.'
 wobble_deps: []

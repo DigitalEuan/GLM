@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 1 January 2027 (Phase 598): `TAX_MEDIUM_ASSIGNMENT_STUDY` gains a resolvable report name and the new cold `reasoning/tax_medium.py` is declared measurement-only, so the pins follow the live census (386 manifests with 357 resolvable names and 29 no-name manifests; 403 reasoning modules with 315 reached and 88 declared); the changed `runtime/toolbox.py` is not a reasoning module or tool, so the tool, opening, intake and study-ref counts do not change.*
 *Last altered 1 January 2027 (pre-registration draft): the new study manifest `TAX_MEDIUM_ASSIGNMENT_STUDY.yaml` adds one manifest with no dotted report name, so the study pins follow the live census (385 manifests to 386, 356 resolvable names stays 356, 29 no-name manifests to 30); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 1 January 2027 (Phase 596): `TAX_INDEX_LAW_STUDY` gains a resolvable report name and the new cold `reasoning/tax_index.py` is declared measurement-only, so the pins follow the live census (385 manifests with 356 resolvable names and 29 no-name manifests; 402 reasoning modules with 315 reached and 87 declared); the changed `runtime/toolbox.py` is not a reasoning module or tool, so the tool, opening, intake and study-ref counts do not change.*
 *Last altered 1 January 2027 (pre-registration draft): the new study manifest `TAX_INDEX_LAW_STUDY.yaml` adds one manifest with no dotted report name, so the study pins follow the live census (384 manifests to 385, 355 resolvable names stays 355, 29 no-name manifests to 30); no code, tool, opening, intake or reasoning-module count changes.*
@@ -368,8 +369,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
     assert studies["manifests"] == 386
-    assert studies["with_resolvable_names"] == 356
-    assert studies["no_dotted_name"] == 30
+    assert studies["with_resolvable_names"] == 357
+    assert studies["no_dotted_name"] == 29
     assert studies["unresolved"] == []
     intake = report["intake"]
     assert intake["records"] == 69
@@ -382,9 +383,9 @@ def test_availability_census_and_tool_route():
     assert intake["todo"] == 18
     assert intake["todo_never_run"] == ["lean_recovery", "lean_to_add"]
     reasoning = report["reasoning"]
-    assert reasoning["reasoning"] == 402
+    assert reasoning["reasoning"] == 403
     assert reasoning["reached"] == 315
-    assert len(reasoning["declared"]) == 87
+    assert len(reasoning["declared"]) == 88
     assert reasoning["undeclared"] == []
     assert reasoning["stale_declarations"] == []
     assert _has_float(report) is False
