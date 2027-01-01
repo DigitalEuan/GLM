@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 594: §2.1 item 10 records decision D-029 — gate G3, the tax spectrum, is settled as the codeword tax spectrum T = wQ for w in {8, 12, 16, 24} with vacuum 8Q and ceiling (24 + 24Q)/(24 + 8Q) = 1.229919..., retiring integer TAX; `SCALE_CALIBRATION_STUDY` gate G3 is signed off and Q-006 is answered; the TAX reading still needs the TAX-to-medium assignment and independent material data).*
+
 *Last altered 1 January 2027 (Phase 593: §2.1 item 10 records the full 3+1 frame family set — improper maps, unit scalings and eigenvalue -1 maps — in `FRAME_THREE_PLUS_ONE_FULL_STUDY.md`; the Phase 590 report stays unchanged).*
 
 *Last altered 1 January 2027 (Phase 591: §2.1 item 10 records decisions D-027 and D-028 — kappa names the 0 K dissociation energy D0(Br2) = 190.2 ± 0.3 kJ/mol with the working anchor 190 kJ/mol, and the tick budget is the exact 24 + 8Q; `SCALE_CALIBRATION_STUDY` gates G1 and G2 are signed off and gate G3, the tax spectrum, stays paused).*
@@ -925,17 +927,21 @@ that need deeper investigation and fixing/testing.
     ([`FRAME_ASK_CONVERSATION_STUDY.md`](studies/FRAME_ASK_CONVERSATION_STUDY.md)),
     and since Phase 590 `tool frame` works in 3+1 dimensions
     ([`FRAME_THREE_PLUS_ONE_STUDY.md`](studies/FRAME_THREE_PLUS_ONE_STUDY.md)).
-    On 1 January 2027 the two definitions are settled (D-027, D-028;
-    [`SCALE_CALIBRATION_STUDY.md`](studies/SCALE_CALIBRATION_STUDY.md) §4.2):
-    kappa names the 0 K dissociation energy `D0(Br2) = 190.2 ± 0.3 kJ/mol`
-    with the working anchor `190 kJ/mol`, and the tick budget is the exact
-    `24 + 8Q`. Left: gate G3, the tax spectrum, stays paused (Q-006), and
-    the TAX refractive-index law still needs material data fixed
-    independently of the indices (the review's four conditions;
-    [`FRAME_OPERATOR_STUDY.md`](studies/FRAME_OPERATOR_STUDY.md) §9); the
+    On 1 January 2027 the three definitions are settled (D-027, D-028 and
+    D-029; [`SCALE_CALIBRATION_STUDY.md`](studies/SCALE_CALIBRATION_STUDY.md)
+    §4.2 and §4.3): kappa names the 0 K dissociation energy
+    `D0(Br2) = 190.2 ± 0.3 kJ/mol` with the working anchor `190 kJ/mol`,
+    the tick budget is the exact `24 + 8Q`, and the tax spectrum is the
+    codeword tax `T = wQ` for `w in {8, 12, 16, 24}`, with vacuum `8Q` and
+    ceiling `(24 + 24Q)/(24 + 8Q) = 1.229919...` (integer TAX retired). The
     full 3+1 family set (improper components, unit scalings and eigenvalue -1
     maps) is in place
     ([`FRAME_THREE_PLUS_ONE_FULL_STUDY.md`](studies/FRAME_THREE_PLUS_ONE_FULL_STUDY.md)).
+    Left: the TAX refractive-index law still needs the rule that assigns TAX
+    to a medium and material data fixed independently of the indices (the
+    review's four conditions;
+    [`FRAME_OPERATOR_STUDY.md`](studies/FRAME_OPERATOR_STUDY.md) §9), so no
+    TAX reading may run yet.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that

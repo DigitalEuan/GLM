@@ -4,14 +4,13 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 January 2027 (Phase 591: G1 and G2 decisions recorded by hand;
-# no sync).
+# Last altered 1 January 2027 (Phase 594: G3 decision recorded by hand; no sync).
 controls: []
 deciding_figure: '0 measurements run; 10 candidate tests in 3 measurement kinds (time, length, frequency):
-  6 κ-dependent candidates, 4 anchor-free candidates; 2 of 3 gates are signed off (G1 and G2 on 1 January
-  2027 by D-027 and D-028; G3 stays paused); the tick budget is the exact `24 + 8Q` and `κ` names `D0(Br2)`;
-  1 separate housekeeping item is queued (the `test_nl_composition.py` harvest count drift, 1863 against
-  1704).'
+  6 κ-dependent candidates, 4 anchor-free candidates; 3 of 3 gates are signed off (G1 and G2 on 1 January
+  2027 by D-027 and D-028; G3 on 1 January 2027 by D-029); the tick budget is the exact `24 + 8Q`, `κ`
+  names `D0(Br2)`, and the codeword-tax ceiling is `1.229919`; 1 separate housekeeping item is queued (the
+  `test_nl_composition.py` harvest count drift, 1863 against 1704).'
 directives:
 - D7
 - D13
@@ -63,6 +62,7 @@ marks:
   - S7
   - G1
   - G2
+  - G3
   missed: []
 perturbations: []
 phase: 0
@@ -88,6 +88,8 @@ sections:
   heading: 3. Anchor-free against κ-dependent
 - anchor: 4-gates-before-any-calibration-run
   heading: 4. Gates before any calibration run
+- anchor: 43-sign-off-record-g3-signed-off-1-january-2027-phase-594
+  heading: '4.3 Sign-off record: G3 signed off (1 January 2027, Phase 594)'
 - anchor: 5-non-circularity-rule-stated-once
   heading: 5. Non-circularity rule, stated once
 - anchor: 6-pre-registration-marks-and-the-result-of-this-round
@@ -104,9 +106,10 @@ title: 'Scale and calibration: candidate real measurements, gates and falsificat
 verdict: 'Pending measurement after pre-registration: this document lists the candidate real measurements,
   separates the anchor-free predictions such as `n(T) = (24 + T)/(24 + 8Q)` from the κ-dependent time
   and length outputs, records the exact repository evidence for the three gate definitions, and gives
-  each candidate test a pre-declared falsification threshold and a non-circularity check. Gates G1 and
-  G2 are signed off (1 January 2027, D-027 and D-028): the tick budget is the exact `24 + 8Q = 27.117403`
-  ticks and `κ` names the `0 K` dissociation energy `D0(Br2) = 190.2 ± 0.3 kJ/mol`, with the working anchor
-  `190 kJ/mol` inside that interval. Gate G3 (the tax spectrum) stays paused for owner sign-off. No calibration
-  or TAX measurement is run, and no runtime or reasoning code is written.'
+  each candidate test a pre-declared falsification threshold and a non-circularity check. All three gates
+  are signed off (1 January 2027): G1 by D-028 fixes the tick budget at the exact `24 + 8Q = 27.117403`
+  ticks; G2 by D-027 names `κ` as the `0 K` dissociation energy `D0(Br2) = 190.2 ± 0.3 kJ/mol` with the
+  working anchor `190 kJ/mol` inside that interval; G3 by D-029 fixes the tax spectrum as the codeword
+  tax `T = wQ` for `w in {8, 12, 16, 24}`, with vacuum `8Q` and ceiling `(24 + 24Q)/(24 + 8Q) = 1.229919...`,
+  retiring integer TAX. No calibration or TAX measurement is run, and no runtime or reasoning code is written.'
 wobble_deps: []
