@@ -4,9 +4,9 @@
 
 **Question.** After the water A-T1 reading failed the rule R-M1 prediction and exceeded the single-codeword ceiling, which new TAX spectrum can be pre-registered from the settled Golay codeword weights without fitting a tax to the measured index, what ceiling does it give, and what ceiling-only test follows before any new measurement?
 
-**Verdict.** Pre-registered only; no reading run and no code written. From the four settled Golay codeword weights `{8, 12, 16, 24}` (D-029), the candidate **pair-codeword tax spectrum** takes every sum of two codeword weights, `S2 = {16, 20, 24, 28, 32, 36, 40, 48}`, with tax `T = wQ` and the locked denominator `24 + 8Q` (D-028). The vacuum stays the single octad `8Q` (D-028); the lightest medium state is weight `16` at index `1.114959`, and the ceiling is weight `48 = 24 + 24` at `(24 + 48Q)/(24 + 8Q) = 1.574797...`. The spectrum is built only from the four codeword weights and integer addition: no measured index, no required tax from the failed reading, and no threshold is fitted to `n_meas = 1.33335`. The failed water reading, rule R-M1, prediction, fail line and the settled gates D-027, D-028 and D-029 stay unchanged. Because the candidate spectrum differs from D-029, it is a candidate for a new owner gate G4 and admits no reading while D-029 stands. No new assignment rule is declared here, so A-T1 and A-L1 are not admitted; only the ceiling-only candidate A-F2 can test the new ceiling after G4.
+**Verdict.** Pre-registered only; no reading run and no code written. From the four settled Golay codeword weights `{8, 12, 16, 24}` (D-029), the candidate **pair-codeword tax spectrum** takes every sum of two codeword weights, `S2 = {16, 20, 24, 28, 32, 36, 40, 48}`, with tax `T = wQ` and the locked denominator `24 + 8Q` (D-028). The vacuum stays the single octad `8Q` (D-028); the lightest medium state is weight `16` at index `1.114959`, and the ceiling is weight `48 = 24 + 24` at `(24 + 48Q)/(24 + 8Q) = 1.574797...`. The spectrum is built only from the four codeword weights and integer addition: no measured index, no required tax from the failed reading, and no threshold is fitted to `n_meas = 1.33335`. The failed water reading, rule R-M1, prediction, fail line and the settled gates D-027, D-028 and D-029 stay unchanged. Because the candidate spectrum differs from D-029, it is a candidate for a new owner gate G4 and admits no reading while D-029 stands. No new assignment rule is declared here, so A-T1 and A-L1 are not admitted; only the ceiling-only candidate A-F2 can test the new ceiling after G4. **Outcome (Phase 604).** The fixed water reading falsifies the pair-codeword spectrum before any gate or reading: every weight in `S2` misses `n_meas = 1.33335` by more than the `0.005` fail line (closest `w = 32` at `1.344878`, difference `0.011528`; `w = 28` at `1.287398`, difference `0.045951`; all other weights worse). Proposed gate G4 is therefore withdrawn and closed, not signed. Both `S2` and rule R-M2 are closed failed candidates; no reading is admitted or run, and no new fitted rule or spectrum is added.
 
-**Deciding figure.** 8 weights `{16, 20, 24, 28, 32, 36, 40, 48}` from pair sums of the settled codeword weights `{8, 12, 16, 24}`; 8 exact index values from `1.114959` to ceiling `1.574797`; ceiling above the single-codeword ceiling `1.229919` by `0.344878`; 0 values fitted to `n_meas`; 0 readings run; 0 code files written; D-027, D-028, D-029 and the failed water reading unchanged; proposed gate G4 unsigned.
+**Deciding figure.** 8 weights `{16, 20, 24, 28, 32, 36, 40, 48}` from pair sums of the settled codeword weights `{8, 12, 16, 24}`; 8 exact index values from `1.114959` to ceiling `1.574797`; ceiling above the single-codeword ceiling `1.229919` by `0.344878`; 0 values fitted to `n_meas`; 0 readings run; 0 code files written; D-027, D-028, D-029 and the failed water reading unchanged; proposed gate G4 unsigned at pre-registration, then withdrawn and closed at Phase 604 after 8 of 8 weights fail the recorded water reading (closest difference `0.011528 > 0.005`); no new fitted rule or spectrum.
 
 **Recomputed by.** (hand-written argument; nothing to recompute)
 
@@ -92,4 +92,27 @@ The weight 24 value equals the old single-codeword ceiling because it is the sam
 * Prior studies: `studies/SCALE_CALIBRATION_STUDY.md` §2, §4.3 and §4.4; `studies/TAX_INDEX_LAW_STUDY.md`; `studies/TAX_MEDIUM_ASSIGNMENT_STUDY.md`; `studies/TAX_READING_STUDY.md`.
 * This study: `studies/TAX_PAIR_SPECTRUM_STUDY.md` and `studies/TAX_PAIR_SPECTRUM_STUDY.yaml`.
 * Code and tests: none written in this round.
-* Status: open, pre-registered; candidate spectrum only; proposed gate G4 unsigned; no reading run; failed water reading and settled gates unchanged.
+* Status: closed, failed candidate; rule R-M1 and settled gates D-027/D-028/D-029 unchanged; no reading run.
+
+## 7. Outcome at Phase 604 — falsified and G4 withdrawn
+
+**The pair-codeword spectrum is falsified by the fixed water reading.** The fixed water reading of `TAX_READING_STUDY` (Phase 600) gives `n_meas = 1.33335 ± 1.5×10^-5` at the sodium D line, with the fixed `0.005` fail line. Every weight in `S2` predicts an index outside that fail line:
+
+| weight `w` | predicted index | difference from `1.33335` | result against `0.005` fail line |
+|---|---|---|---|
+| 16 | `1.114959` | `-0.218390` | fail |
+| 20 | `1.172439` | `-0.160910` | fail |
+| 24 | `1.229919` | `-0.103430` | fail |
+| 28 | `1.287398` | `-0.045951` | fail |
+| 32 | `1.344878` | `+0.011528` | fail |
+| 36 | `1.402358` | `+0.069008` | fail |
+| 40 | `1.459838` | `+0.126488` | fail |
+| 48 | `1.574797` | `+0.241447` | fail |
+
+The closest weight is `w = 32`, and its difference `0.011528` is still above `0.005`. The spectrum has no weight that matches the fixed water reading. So the pair-codeword spectrum is already falsified by a reading already recorded; it is closed as a failed candidate and is not repaired, refitted or re-scored.
+
+**Rule R-M2 is also falsified.** `TAX_SHELL_ASSIGNMENT_STUDY` (Phase 603) assigns `H2O` the weight `32` and predicts `1.344878`; the recorded water reading differs by `0.011528 > 0.005`. Rule R-M2 is therefore also falsified by the fixed water reading. It is closed as a failed candidate.
+
+**Decision on gate G4: withdrawn and closed, not signed.** Gate G4 was proposed to admit `S2` as the spectrum under test for new readings. Since `S2` is already falsified by the fixed water reading, admitting it would add no testable candidate and no admitted reading could pass it on water. Gate G4 is withdrawn and closed without signature. No reading is admitted under `S2` or R-M2.
+
+**No further fitted rule or spectrum.** No new assignment rule and no new tax spectrum is added in this round or as a repair of these candidates. The failed water reading, rule R-M1, the prediction, the fail line and D-027, D-028 and D-029 stay unchanged. No code, no test and no reading run.

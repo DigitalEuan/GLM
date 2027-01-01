@@ -4,13 +4,15 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 January 2027 (Phase 603: pre-registration written by hand; no sync).
+# Last altered 1 January 2027 (Phase 604: outcome recorded and study closed failed by hand; no sync).
 
 controls: []
 deciding_figure: 'Rule R-M2 maps w = 8s with period sum s in {2, 3, 4, 5, 6} to weights {16, 24,
   32, 40, 48} inside S2; 5 admitted weights, 5 exact index values from 1.114959 to 1.574797;
   0 weights or taxes fitted from n_meas; 0 readings run; 0 code files written; failed water reading
-  and D-027/D-028/D-029 unchanged; proposed gate G4 unsigned.'
+  and D-027/D-028/D-029 unchanged; proposed gate G4 unsigned at pre-registration, then withdrawn
+  and closed at Phase 604; R-M2 falsified on water (1.344878 against 1.33335, difference 0.011528 >
+  0.005) and all 8 weights of S2 fail the same reading; no new fitted rule or spectrum.'
 directives:
 - D7
 - D13
@@ -85,7 +87,9 @@ sections:
   heading: 6. What this study does not claim
 - anchor: 7-files-and-status
   heading: 7. Files and status
-status: open
+- anchor: 8-outcome-at-phase-604-r-m2-falsified-and-g4-closed
+  heading: 8. Outcome at Phase 604 — R-M2 falsified and G4 closed
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
@@ -103,5 +107,9 @@ verdict: 'Pre-registered only; no reading run and no code written. Rule R-M2 (th
   from D-029 and proposed gate G4 is unsigned, no reading is admitted under R-M2; no reading runs
   here. The recorded water reading also misses the R-M2 prediction for H2O (1.344878 against
   1.33335, difference 0.011528 > 0.005); that old result stays failed and is not repaired or
-  retaken.'
+  retaken. Outcome (Phase 604). Rule R-M2 is falsified by the fixed water reading: its H2O prediction
+  1.344878 misses n_meas = 1.33335 by 0.011528 > 0.005. The pair-codeword spectrum S2 is also
+  falsified, because all 8 of its weights miss the same reading beyond 0.005 (closest w = 32,
+  difference 0.011528). Proposed gate G4 is withdrawn and closed, not signed. R-M2 and S2 are closed
+  failed candidates; no reading is admitted or run, and no new fitted rule or spectrum is added.'
 wobble_deps: []

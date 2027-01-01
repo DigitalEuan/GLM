@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 604: §2.1 item 10 records that the pair-codeword spectrum S2 and rule R-M2 are falsified by the fixed water reading — all 8 weights of S2 miss n_meas = 1.33335 beyond the 0.005 fail line, closest w = 32 predicting 1.344878 (difference 0.011528), and R-M2 assigns H2O weight 32 with the same miss; proposed gate G4 is withdrawn and closed, not signed; both candidate studies are closed failed; no new fitted rule or spectrum is added; failed water reading, R-M1 and D-027/D-028/D-029 unchanged; no reading, code or tests run).*
+
 *Last altered 1 January 2027 (Phase 603: §2.1 item 10 records `TAX_SHELL_ASSIGNMENT_STUDY` pre-registered — rule R-M2 for the candidate pair-codeword spectrum assigns one octad per occupied electron shell, w = 8s from periodic-table period numbers, admitted weights {16, 24, 32, 40, 48} with predictions 1.114959 (Ne), 1.344878 (H2O, O2), 1.459838 (NH3), 1.574797 (CO2, CH4, ceiling), 1.229919 (Ar); no weight, tax or threshold fitted from n_meas; the recorded water reading also misses the R-M2 H2O prediction (1.344878 against 1.33335, difference 0.011528 > 0.005) and stays failed and not retaken; failed water reading, R-M1 and D-027/D-028/D-029 unchanged; proposed gate G4 unsigned; no code and no reading run).*
 
 *Last altered 1 January 2027 (Phase 602: §2.1 item 10 records `TAX_PAIR_SPECTRUM_STUDY` pre-registered — a candidate pair-codeword TAX spectrum S2 = {16, 20, 24, 28, 32, 36, 40, 48} from sums of the settled Golay codeword weights {8, 12, 16, 24}, T = wQ, vacuum 8Q kept, ceiling (24 + 48Q)/(24 + 8Q) = 1.574797..., built only from the codeword weights and integer addition with no weight, ceiling or threshold fitted to n_meas and no T inverted from a measured index; failed water reading and D-027/D-028/D-029 unchanged; proposed gate G4 unsigned; no new assignment rule declared yet; 0 readings and 0 code).*
@@ -1001,9 +1003,16 @@ that need deeper investigation and fixing/testing.
     against `1.33335`, difference `0.011528 > 0.005`), which is stated
     honestly and not repaired or retaken. R-M1 and D-027, D-028, D-029 stay
     unchanged; proposed gate G4 is unsigned, so no reading is admitted under
-    R-M2. Next: get the owner's decision on G4, then implement R-M2 only
-    after the pre-registration and pre-register any new reading before
-    measuring; no reading yet.
+    R-M2. Phase 604 records the outcome: `S2` and rule R-M2 are
+    already falsified by the fixed water reading. Every weight of `S2`
+    misses `n_meas = 1.33335` beyond the `0.005` fail line (closest
+    `w = 32` predicts `1.344878`, difference `0.011528`; `w = 28` predicts
+    `1.287398`, difference `0.045951`), and R-M2 assigns `H2O` weight 32
+    with the same miss. Proposed gate G4 is withdrawn and closed, not
+    signed. Both `TAX_PAIR_SPECTRUM_STUDY` and `TAX_SHELL_ASSIGNMENT_STUDY`
+    are closed failed candidates. No new fitted rule or spectrum is added;
+    the failed water reading, R-M1, the prediction, the fail line and
+    D-027/D-028/D-029 stay unchanged. No reading, code or tests were run.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that
