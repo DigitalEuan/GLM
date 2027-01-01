@@ -4,17 +4,17 @@
 
 **Question.** Can the result model's primary evidence kind be read from the computation an answered planner or grammar answer actually ran, rather than declared only by query kind, without moving any answer or any other result field?
 
-**Verdict.** Not measured. This document pre-registers a computation reading for the primary evidence kind of answered planner and grammar results: a lattice projection product, else the executed script template, else the plan faculty, else the query-kind fallback. Refused results keep the query-kind evidence. No computation-evidence code, report or measurement exists yet.
+**Verdict.** Yes. `runtime/evidence.py` now reads the primary evidence kind of answered planner and grammar results from the computation that ran: a lattice projection product, else the executed script template, else the plan faculty, else the query-kind fallback. All four declared marks E1-E4 are met: 33 declared cases run (31 answered planner rows, 1 refused row, 1 toolbox row); every row has all 16 keys and non-empty evidence; 30 answered rows agree with the query-kind baseline and `address of golay` moves from `register` to `lattice` from `payload:lattice_projection`; no field other than `evidence` moves; the refused control keeps its query-kind evidence with `boundary="refused"` and `replayed=None`; `describe carbon` reads `register` from faculty `table`; the existing result-model check holds and the changed path has 0 float sites.
 
-**Deciding figure.** Pre-registered follow-up: for 33 declared cases (the first case of each of the 32 evaluation kinds and `address of golay`), every answered planner or grammar result takes its primary evidence kind from the declared computation rule; 30 agree with the query-kind declaration and `address of golay` moves from `register` to `lattice`; the refused control keeps its query-kind evidence; no answer and no other result field moves; marks E1-E4 are declared before code.
+**Deciding figure.** 4 of 4 marks E1-E4 met: 33 declared cases (31 answered planner, 1 refused, 1 toolbox); 31 answered planner rows carry the declared computation primary evidence (28 from the script template, 1 from plan faculty, 1 from a lattice projection product, 1 fallback); 30 agree with the query-kind baseline and 1 moves (`address-golay`: `register` to `lattice`); 0 other fields moved; the trilinear column-3 replay verifies; 0 float sites; 3 tests pass in `test_evidence_kind.py`.
 
-**Recomputed by.** — (pre-registration; nothing to recompute yet)
+**Recomputed by.** `glm_universal.runtime.evidence_kind.evidence_kind_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
 
-*Created 1 January 2027 (pre-registration before any computation-evidence code, report or measurement exists; Phase 568).*
+*Created 1 January 2027 (pre-registration before any computation-evidence code, report or measurement exists; Phase 568, committed as 1b967648). Last altered 1 January 2027 (Phase 569: measured result; marks E1-E4 met).*
 
 ## 1. What this study pre-registers
 
@@ -71,6 +71,8 @@ The 33 cases are fixed before code: the first case of each of the 32 evaluation 
 | verify-newton | verify force = mass * acceleration | verify | computation | template:verify |
 | address-golay | address of golay | describe | lattice | payload:lattice_projection |
 
+**Measured result.** All 4 marks hold: E1-E4 met. The report ran all 33 declared cases through the real router and result model. Coverage is 33 cases, 31 answered planner rows, 1 refused row and 1 toolbox row; every row has all 16 keys and non-empty evidence, and every row's source is the declared one. The 31 answered planner rows read: 28 from their script template, 1 from plan faculty (`describe-carbon`, `faculty:table`), 1 from a lattice projection product (`address-golay`, `payload:lattice_projection`) and 1 by fallback (`dynamics-regime-above`). 30 of the 31 agree with the query-kind baseline; `address-golay` moves from `register` to `lattice`, and no other field of its row moves. The refused control `unknown-nonsense` keeps `evidence == ["computation"]`, `status="refused"`, `boundary="refused"` and `replayed=None`; `tool-leech-norm-12` reads `tool` from its toolbox surface. The existing result-model check holds: `trilinear 127 432 463` replays, verifies, is `certified`, keeps all 11 fields and reads `lattice` from its template. The changed path has 0 float sites and 0 certain float divisions.
+
 ## 3. Controls
 
 * **Refused control.** `unknown-nonsense` is refused; its row keeps `evidence == ["computation"]` from the query-kind fallback, `status="refused"`, `boundary="refused"` and `replayed=None`.
@@ -95,8 +97,12 @@ The 33 cases are fixed before code: the first case of each of the 32 evaluation 
 
 ## 6. Files and status
 
-* Planned new report: `src/glm_universal/runtime/evidence_kind.py`.
-* Planned changed adapter: `src/glm_universal/runtime/evidence.py`.
-* Planned tests: `src/glm_universal/tests/test_evidence_kind.py`.
+* New report: `src/glm_universal/runtime/evidence_kind.py`.
+* Changed adapter: `src/glm_universal/runtime/evidence.py`.
+* Tests: `src/glm_universal/tests/test_evidence_kind.py` (3 tests pass).
+* Prior studies: `studies/EVIDENCE_MODEL_STUDY.md` §7.5, `studies/EVIDENCE_IN_USE_STUDY.md` §7.5, `studies/EVIDENCE_COLUMN3_STUDY.md`, `studies/EVIDENCE_CLI_RESULT_STUDY.md`.
+* This study: `studies/EVIDENCE_KIND_STUDY.md` and `studies/EVIDENCE_KIND_STUDY.yaml`.
 
-No computation-evidence code, report, test or measurement exists yet. No held check, stored retake or Lean build ran (Q-002, Q-003); no Lean verification is claimed.
+Focused checks: `pytest src/glm_universal/tests/test_evidence_kind.py -q`, `pytest src/glm_universal/tests/test_evidence_model.py src/glm_universal/tests/test_evidence_column3.py -q`, `pytest src/glm_universal/tests/test_wiring_round.py -k availability -q`, `tools brief --check`, `tools dates`, `git diff --check`.
+
+The report is cold: no answering path calls it. No held check, stored retake or Lean build ran (Q-002, Q-003); no Lean verification is claimed.

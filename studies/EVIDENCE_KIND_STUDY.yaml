@@ -4,8 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 January 2027 (pre-registration draft: a computation reading
-# for the primary evidence kind; no computation-evidence code exists yet).
+# Last altered 1 January 2027 (Phase 569: measured result; marks E1-E4 met).
 
 controls:
 - description: 'Refused control: unknown-nonsense keeps the query-kind evidence with status refused, boundary refused and replayed None.'
@@ -17,7 +16,7 @@ controls:
 - description: 'Disagreement control: address-golay has query kind describe but its computation payload carries lattice_projection, so its primary evidence moves from register to lattice.'
   kind: perturbation
   margin: The computation reading may move the primary evidence kind and nothing else.
-deciding_figure: 'Pre-registered follow-up: for 33 declared cases (the first case of each of the 32 evaluation kinds and `address of golay`), every answered planner or grammar result takes its primary evidence kind from the declared computation rule; 30 agree with the query-kind declaration and `address of golay` moves from `register` to `lattice`; the refused control keeps its query-kind evidence; no answer and no other result field moves; marks E1-E4 are declared before code.'
+deciding_figure: '4 of 4 marks E1-E4 met: 33 declared cases (31 answered planner, 1 refused, 1 toolbox); 31 answered planner rows carry the declared computation primary evidence (28 from the script template, 1 from plan faculty, 1 from a lattice projection product, 1 fallback); 30 agree with the query-kind baseline and 1 moves (`address-golay`: `register` to `lattice`); 0 other fields moved; the trilinear column-3 replay verifies; 0 float sites; 3 tests pass in `test_evidence_kind.py`.'
 directives:
 - D7
 - D13
@@ -54,13 +53,17 @@ marks:
   - E2
   - E3
   - E4
-  met: []
+  met:
+  - E1
+  - E2
+  - E3
+  - E4
   missed: []
 perturbations: []
 phase: 0
 predecessors: []
 question: Can the result model's primary evidence kind be read from the computation an answered planner or grammar answer actually ran, rather than declared only by query kind, without moving any answer or any other result field?
-recomputed_by: — (pre-registration; nothing to recompute yet)
+recomputed_by: '`glm_universal.runtime.evidence_kind.evidence_kind_report`'
 related:
 - EVIDENCE_CLI_RESULT_STUDY
 - EVIDENCE_COLUMN3_STUDY
@@ -84,10 +87,10 @@ sections:
   heading: 5. What this study does not claim
 - anchor: 6-files-and-status
   heading: 6. Files and status
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: Evidence kind from the computation — the primary evidence kind read from the computation the answer ran
-verdict: 'Not measured. This document pre-registers a computation reading for the primary evidence kind of answered planner and grammar results: a lattice projection product, else the executed script template, else the plan faculty, else the query-kind fallback. Refused results keep the query-kind evidence. No computation-evidence code, report or measurement exists yet.'
+verdict: 'Yes. `runtime/evidence.py` now reads the primary evidence kind of answered planner and grammar results from the computation that ran: a lattice projection product, else the executed script template, else the plan faculty, else the query-kind fallback. All four declared marks E1-E4 are met: 33 declared cases run (31 answered planner rows, 1 refused row, 1 toolbox row); every row has all 16 keys and non-empty evidence; 30 answered rows agree with the query-kind baseline and `address of golay` moves from `register` to `lattice` from `payload:lattice_projection`; no field other than `evidence` moves; the refused control keeps its query-kind evidence with `boundary="refused"` and `replayed=None`; `describe carbon` reads `register` from faculty `table`; the existing result-model check holds and the changed path has 0 float sites.'
 wobble_deps: []

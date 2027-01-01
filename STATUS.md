@@ -697,18 +697,22 @@ that need deeper investigation and fixing/testing.
 
 7. **The evidence model, in use, the rest** (left by Phases 169, 171 and
    174). Since Phase 171 `GLM.py -q … --result` prints any answer as the one
-   result model; since Phase 174 the replay gate is the sign-off instrument
-   `replay`, and the two answer censuses are guarded by the stored
-   measurements their answers quote (`QUOTED_MEASUREMENTS_STUDY.md`). Other
-   measurements that record answers (the frozen paths, `queryesc`) are still
-   guarded by their sources only, and the recorder sees only files read after
-   it starts. `--converse`, `--steps`, `--ask`, `--python` and `--reverse`
-   still print their own objects; the frames, reverse, Python and engineering
-   surfaces have no column 3; the evidence kind is declared by query kind
-   rather than read from the computation.
+   result model, and since Phase 566 `--result` also covers `--ask`,
+   `--converse`, `--steps`, `--python` and `--reverse`
+   (`EVIDENCE_CLI_RESULT_STUDY.md`). Since Phase 174 the replay gate is the
+   sign-off instrument `replay`, and the two answer censuses are guarded by
+   the stored measurements their answers quote (`QUOTED_MEASUREMENTS_STUDY.md`);
+   the frozen paths and `queryesc` use the pattern store guard
+   (`QUOTED_GUARD_STUDY.md`). The frames, reverse, Python and engineering
+   surfaces carry column 3 (`EVIDENCE_COLUMN3_STUDY.md`), and answered
+   planner and grammar results read their primary evidence kind from the
+   computation that ran (`EVIDENCE_KIND_STUDY.md`), while refused results keep
+   the query-kind evidence. The recorder still sees only files read after it
+   starts.
    [`QUOTED_MEASUREMENTS_STUDY.md`](studies/QUOTED_MEASUREMENTS_STUDY.md) §3,
    [`EVIDENCE_IN_USE_STUDY.md`](studies/EVIDENCE_IN_USE_STUDY.md) §7.5,
-   [`EVIDENCE_MODEL_STUDY.md`](studies/EVIDENCE_MODEL_STUDY.md) §7.5.
+   [`EVIDENCE_MODEL_STUDY.md`](studies/EVIDENCE_MODEL_STUDY.md) §7.5,
+   [`EVIDENCE_KIND_STUDY.md`](studies/EVIDENCE_KIND_STUDY.md) §1.
 
 8. **Dialogue, the rest** (left by Phases 167, 172, 173 and 301). Since
    Phase 301 the open-question window boundary and capture cost are verified

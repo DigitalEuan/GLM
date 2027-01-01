@@ -13,7 +13,8 @@ Declared rules (the module's contract; the test suite pins each):
 
 * **status**: ``answered`` | ``refused`` | ``open`` | ``contradicted``.
   A refusal in words by the evaluation's markers is ``refused``.
-* **evidence** (by query kind): ``lattice`` | ``register`` |
+* **evidence** (read from the computation for answered planner and
+  grammar results, else by query kind): ``lattice`` | ``register`` |
   ``computation`` | ``certificate`` | ``corpus`` | ``self-report`` |
   ``tool`` | ``dialogue`` (added when replies were read).
 * **theorems**: the ``GLM.``-qualified names cited in the answer, in
@@ -221,6 +222,14 @@ _KIND_TO_EVIDENCE: Dict[str, str] = {
 #: Default evidence kind for an unknown Solution.kind.
 _DEFAULT_EVIDENCE = "computation"
 
+#: Plan faculty -> primary evidence kind (Phase 569).  A template-less plan
+#: machine states its faculty in ``expected["faculty"]``.
+_FACULTY_EVIDENCE: Dict[str, str] = {
+    "table": "register",
+    "derive": "computation",
+    "address": "lattice",
+}
+
 #: Theorem-name pattern: ``GLM.<Module>.<Name>`` (with optional further dots).
 #: A ``GLM.``-qualified name.  Lean's prime is allowed at the end of a
 #: component (``foo'``), so a Python ``repr``'s closing quote after a name is
@@ -238,6 +247,32 @@ def _evidence_for_kind(kind: str) -> str:
         return _KIND_TO_EVIDENCE[kind]
     head = kind.split(":", 1)[0]
     return _KIND_TO_EVIDENCE.get(head, _DEFAULT_EVIDENCE)
+
+
+def _computation_evidence(solution: Any, kind: str) -> str:
+    """The primary evidence kind read from the computation that ran
+    (EVIDENCE_KIND_STUDY, Phase 569).
+
+    The declared order is: a lattice projection product in the payload, else
+    the executed script template (exact, then its part before the first
+    ``_``), else the plan faculty, else the query-kind fallback.
+    """
+    payload = getattr(solution, "payload", None) or {}
+    if isinstance(payload, Mapping) and payload.get("lattice_projection"):
+        return "lattice"
+    spec = getattr(solution, "script_spec", None) or {}
+    template = spec.get("template") if isinstance(spec, Mapping) else None
+    if isinstance(template, str) and template:
+        if template in _KIND_TO_EVIDENCE:
+            return _KIND_TO_EVIDENCE[template]
+        head = template.split("_", 1)[0]
+        if head in _KIND_TO_EVIDENCE:
+            return _KIND_TO_EVIDENCE[head]
+    expected = getattr(solution, "expected", None) or {}
+    faculty = expected.get("faculty") if isinstance(expected, Mapping) else None
+    if isinstance(faculty, str) and faculty in _FACULTY_EVIDENCE:
+        return _FACULTY_EVIDENCE[faculty]
+    return _evidence_for_kind(kind)
 
 
 def _surface_for_kind(kind: str) -> str:
@@ -515,7 +550,11 @@ def from_solution(question: str, solution: Any,
     answer = getattr(solution, "answer", "") or ""
     status = _solution_status(solution)
     refusal = _solution_refusal(solution)
-    evidence_kind = _evidence_for_kind(kind)
+    # EVIDENCE_KIND_STUDY (Phase 569): an answered solution reads its primary
+    # evidence from the computation that ran; a refusal keeps its query kind.
+    evidence_kind = (_computation_evidence(solution, kind)
+                     if status in ("answered", "open")
+                     else _evidence_for_kind(kind))
     theorems, theorems_declared = cited_theorems(answer + "\n" + refusal)
     budget = _solution_budget(solution)
     tie = _solution_tie(solution)
@@ -680,6 +719,11 @@ def from_routed(question: str, routed: Any,
         theorems_declared=theorems_declared,
     )
 
+
+# Last altered 1 January 2027 (Phase 569: an answered planner or grammar
+# solution reads its primary evidence kind from the computation that ran —
+# a lattice projection product, else its script template, else its plan
+# faculty, else the query-kind fallback; EVIDENCE_KIND_STUDY.md).
 
 # Last altered 31 December 2026 (Phase 552: the engineering surface's column
 # 3 is the replay script its solution payload carries; _payload_column3 reads
