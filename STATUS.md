@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 574: §2.1 item 7, the evidence model in use, the rest, is closed after the Phase 573 review confirmed its last study holds, and its register row is removed; the next line is the rule-induction row's reusable mechanisms, pre-registered as `RULE_DEMO_CONVERSATION_STUDY.md`).*
+
 *Last altered 30 December 2026 (Phase 506, `WORK.yaml` row `rule-induction`, `COLOUR_INDUCTION_STUDY.md` §29, marks H1–H5 and E1: 6 of 6 met. Measurement only, nothing shipped. Two candidate families for the outside-of-vocabulary generator families `translate_right` and `extend_right` are exported and measured with `FITTED + candidate`: `CANDIDATE_SHIFT` (`shift_right`: each row shifts one cell right, background fill) in vocabulary 1,188 right, 0 wrong, 162 refused (unchanged) and outside 89 right, 0 wrong, 361 refused (`translate_right` 89 of 90 right; one refused row seed 2007 `ambiguous` before and after), ARC 10/0/40; `CANDIDATE_CARRY` (`carry_right`: each row carries its last non-background colour right) in vocabulary 1,187 right, 0 wrong, 163 refused (one loss: `enclosed_fill` 2/17 seed 2017 becomes `ambiguous` among `enclosed_fill`, `enclosed_fill_by_size` and `carry_right`) and outside 90 right, 0 wrong, 360 refused (`extend_right` all 90 right), ARC 10/0/40. `shift_right` meets the no-loss bar and is recorded as measured only (shipping it needs a later round that moves `translate_right` into the vocabulary and adds a fresh outside family); `carry_right` fails the no-loss bar. `FITTED` 10 families (`FITTED_LEGACY` 9), `operators()` 35 and `chain_steps()` 11 stay; the stored `outside_candidates` block is added, stored report retaken fresh, 11 of 12 report marks with only L missed; `test_colour_induction.py` 35 tests pass; `source_material/` unchanged; no label, calibration gate G1–G3, hold, iron catch test or stored `_derived` report changed; no held check run, no Lean claim and no held-out claim).*
 
 *Last altered 30 December 2026 (T24: §2.1 item 11, the Lorentzian evidence space, the rest, is closed and its register row removed; the eight cold modules are recorded in `reasoning/README.md`).*
@@ -694,29 +696,6 @@ that need deeper investigation and fixing/testing.
    ship-the-confirmed-reading step waits on the owner's release of the stored
    measurements.
    [`SOURCE_TIERS_STUDY.md`](studies/SOURCE_TIERS_STUDY.md) §7.5.
-
-7. **The evidence model, in use, the rest** (left by Phases 169, 171 and
-   174). Since Phase 171 `GLM.py -q … --result` prints any answer as the one
-   result model, and since Phase 566 `--result` also covers `--ask`,
-   `--converse`, `--steps`, `--python` and `--reverse`
-   (`EVIDENCE_CLI_RESULT_STUDY.md`). Since Phase 174 the replay gate is the
-   sign-off instrument `replay`, and the two answer censuses are guarded by
-   the stored measurements their answers quote (`QUOTED_MEASUREMENTS_STUDY.md`);
-   the frozen paths and `queryesc` use the pattern store guard
-   (`QUOTED_GUARD_STUDY.md`). The frames, reverse, Python and engineering
-   surfaces carry column 3 (`EVIDENCE_COLUMN3_STUDY.md`), and answered
-   planner and grammar results read their primary evidence kind from the
-   computation that ran (`EVIDENCE_KIND_STUDY.md`), while refused results keep
-   the query-kind evidence. Since Phase 572 the recorder is armed at package
-   import: a block that asks for the prior reading names the stored
-   measurements the process read before the block started
-   (`QUOTED_RECORDER_STUDY.md`), while a plain block keeps its contract; the
-   stored censuses were not re-taken.
-   [`QUOTED_MEASUREMENTS_STUDY.md`](studies/QUOTED_MEASUREMENTS_STUDY.md) §3,
-   [`EVIDENCE_IN_USE_STUDY.md`](studies/EVIDENCE_IN_USE_STUDY.md) §7.5,
-   [`EVIDENCE_MODEL_STUDY.md`](studies/EVIDENCE_MODEL_STUDY.md) §7.5,
-   [`EVIDENCE_KIND_STUDY.md`](studies/EVIDENCE_KIND_STUDY.md) §1,
-   [`QUOTED_RECORDER_STUDY.md`](studies/QUOTED_RECORDER_STUDY.md) §1.
 
 8. **Dialogue, the rest** (left by Phases 167, 172, 173 and 301). Since
    Phase 301 the open-question window boundary and capture cost are verified
