@@ -7,11 +7,13 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.**<!--figure:reasoning-modules-->399<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->403<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 1 January 2027 (Phase 605, `HARVEST_COUNT_DRIFT_TWO_STUDY`): `nl_composition_tasks.py` raises the YAML minimum from 542 to 569 with the study manifests added since Phase 487, so `TOTAL_RECORDS` reads 1,904; the stored `nl_composition_study.json` report is re-taken and fresh at 1,904 records; no module is added and the module count stays 403).*
 
 *Last altered 23 December 2026 (Phase 487, `COLOUR_CONVERSATION_FULL_STUDY`): `yaml_tag_tasks.py` raises `YAML_MINIMUM` from 535 to 541 and `STUDY_MINIMUM` from 356 to 362 (so `TOTAL_RECORDS` is 1,876) and `nl_composition_tasks.py` raises the yaml minimum to 541 with the new study manifest; the 12 language stored reports are re-taken and fresh at 1,876 records; no module is added and the module count stays 385).*
 

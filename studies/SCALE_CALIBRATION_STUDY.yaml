@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 January 2027 (Phase 601: A-T1 reading result and consequence recorded by hand; no sync).
+# Last altered 1 January 2027 (Phase 605: housekeeping repair recorded by hand; no sync).
 controls: []
 deciding_figure: '1 reading taken on 1 January 2027: A-T1 on liquid water gives `n_meas = 1.33335 ± 1.5×10^-5`
   against `n_pred = 1`, outcome failed, and exceeds the codeword ceiling `1.229919` by `0.103431`; 10 candidate
@@ -12,7 +12,7 @@ deciding_figure: '1 reading taken on 1 January 2027: A-T1 on liquid water gives 
   3 of 3 gates are signed off (G1 and G2 on 1 January 2027 by D-027 and D-028; G3 on 1 January 2027 by
   D-029); the tick budget is the exact `24 + 8Q`, `κ` names `D0(Br2)`, and the codeword-tax ceiling is
   `1.229919`; the diagnosis lead is that water needs tax `T ≈ 12.157`, above the spectrum maximum `24Q ≈ 9.352`;
-  1 separate housekeeping item is queued (the `test_nl_composition.py` harvest count drift, 1863 against 1704).'
+  the separate `test_nl_composition.py` harvest count drift housekeeping item is repaired in Phase 605 (`HARVEST_COUNT_DRIFT_TWO_STUDY`).'
 directives:
 - D7
 - D13
