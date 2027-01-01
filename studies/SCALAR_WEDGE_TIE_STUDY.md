@@ -1,24 +1,24 @@
-# Scalar wedge wheel — top-score tie handling for the readout: pre-registration
+# Scalar wedge wheel — top-score tie handling for the readout: measured result
 
 ## Tier 0 — the coarse read
 
 **Question.** When the exact scalar-plus-sparse-cyclic-wedge readout ranks candidates after the zero-projected filter and gives exact score 0 to a zero-denominator candidate, does a top-score tie rule that does not use the label, or a top-tie refusal, reduce the 17 wrong answers of `SCALAR_WEDGE_READOUT_STUDY` without editing the parent, skip-zero or readout records?
 
-**Verdict.** Not measured. This document pre-registers two declared top-tie arms for the readout: arm R refuses any row whose top score is shared, and arm K breaks a top tie by declared exact label-free keys and refuses only if those keys also tie. No tie code, new ranking or result exists yet, and the parent, skip-zero and readout records are unchanged.
+**Verdict.** Measured miss on the gain bar for both arms. Arm R answers 10 of 35 items with 18 refusals and 7 wrong; arm K answers 11 of 35 items with 10 refusals and 14 wrong. Both are below the 26 tie bar and below nearest at 26. Both arms report fewer wrong answers than the readout's 17, but they also answer fewer items correctly than the readout's 18. Arm R refuses every top tie, including all 8 giant-decoy probes, so the declared giant-decoy control fails for arm R. Marks T1, T2, T3, T5, T6 and T8 are met; T4 and T7 are missed. The parent, skip-zero and readout records are unchanged.
 
-**Deciding figure.** Pre-registered follow-up: keep the zero-projected skip and the exact zero-score readout `Q_R`, then handle only a tie at the top `Q_R`: arm R refuses the row as `top_tie`, and arm K narrows the top-tied set by largest candidate norm `N(x) = x · x`, then largest `|s(q, x)|`, then smallest `N_S(q, x)`, and refuses as `top_tie_unresolved` if two or more remain; no label breaks a top tie; the inherited bar stays 27 of 35 for a gain, 26 for a tie and below 26 for a miss; the recorded readout stays 18 of 35 with 0 refusals and 17 wrong.
+**Deciding figure.** 10 of 35 items for arm R (chemistry 4/12, lexicon 5/10, physics 1/13 with 18 refusals and 7 wrong) and 11 of 35 for arm K (chemistry 5/12, lexicon 5/10, physics 1/13 with 10 refusals and 14 wrong), against readout 18 of 35 (0 refusals, 17 wrong), skip-wheel 17 of 35 (5 refusals), wheel 9 of 35 (13 refusals), nearest 26 of 35, scalar-only 0 of 35 and chance 0 of 35; 18 top-tie rows, all 8 recorded top-tie wrong rows among them; 17 unique-top rows with 0 mismatches under both arms; the giant-decoy probe has 8 top-tie queries, arm R refuses all 8 and arm K keeps 8 of 8 semantic with 0 giant capture and 0 refusals; order permutation 0 changes; all checks A1-A7 pass; 0 float sites; 6 of 8 marks T1, T2, T3, T5, T6 and T8 met, T4 and T7 missed.
 
-**Recomputed by.** — (pre-registration; nothing to recompute yet)
+**Recomputed by.** `glm_universal.runtime.scalar_wedge_tie_report.scalar_wedge_tie_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Created 1 January 2027 (pre-registration before any top-tie rule, tie ranking, report or result code exists).*
+*Created 1 January 2027 (pre-registration before any top-tie rule, tie ranking, report or result code exists, committed as 943a351f). Last altered 1 January 2027 (Phase 563: measured result and marks).*
 
 ## 1. What this study pre-registers
 
 This study is pre-registered (D13) for one follow-up to the measured miss in [SCALAR_WEDGE_READOUT_STUDY.md](SCALAR_WEDGE_READOUT_STUDY.md), committed as `3e8cdbc1` before readout code and measured as `148cec4f`. The readout selector answers 18 of 35 items with 0 refusals and 17 wrong. Its recorded post-hoc diagnostic (section 6 of that study) finds that 8 of the 17 wrong rows are top-score ties at `Q_R = 1` lost by the label tie-break, and 9 have the expected candidate outranked.
 
-This study tests only the top-score tie handling. It keeps the scalar, the sparse wedge, the shifts `S0 = {1, 2, 4, 8}`, the 96 components, the zero-projected filter, the declared zero-score readout `Q_R` and the 35 analogy items unchanged. It does not change the parent study [SCALAR_WEDGE_STUDY.md](SCALAR_WEDGE_STUDY.md), the skip-zero study [SCALAR_WEDGE_SKIP_STUDY.md](SCALAR_WEDGE_SKIP_STUDY.md) or the readout study [SCALAR_WEDGE_READOUT_STUDY.md](SCALAR_WEDGE_READOUT_STUDY.md), nor their manifests, wheels, filters, reports or stored results.
+This study was pre-registered as commit `943a351f` before any tie code existed. This study tests only the top-score tie handling. It keeps the scalar, the sparse wedge, the shifts `S0 = {1, 2, 4, 8}`, the 96 components, the zero-projected filter, the declared zero-score readout `Q_R` and the 35 analogy items unchanged. It does not change the parent study [SCALAR_WEDGE_STUDY.md](SCALAR_WEDGE_STUDY.md), the skip-zero study [SCALAR_WEDGE_SKIP_STUDY.md](SCALAR_WEDGE_SKIP_STUDY.md) or the readout study [SCALAR_WEDGE_READOUT_STUDY.md](SCALAR_WEDGE_READOUT_STUDY.md), nor their manifests, wheels, filters, reports or stored results.
 
 The wheel is exact (D7). Every score, key and filter test uses an integer or a `Fraction`, with no float on the path. The existing wheel is [scalar_wedge.py](../src/glm_universal/wheels/scalar_wedge.py), the existing skip filter is [scalar_wedge_skip.py](../src/glm_universal/wheels/scalar_wedge_skip.py), the existing readout rule is [scalar_wedge_readout.py](../src/glm_universal/wheels/scalar_wedge_readout.py) and its report is [scalar_wedge_readout_report.py](../src/glm_universal/runtime/scalar_wedge_readout_report.py). The comparison uses the same 35 analogy items and the same candidate pools as [SCALAR_WEDGE_STUDY.md](SCALAR_WEDGE_STUDY.md) and [AGGREGATION_BENCH_STUDY.md](AGGREGATION_BENCH_STUDY.md). Each declared constant keeps one definition (D21).
 
@@ -91,23 +91,43 @@ The decided bound, from the recorded readout result, is 26 of 35. Only the 8 rec
 
 **Error condition.** At least one arm must report strictly fewer wrong rows than the readout's 17, with its correct and refused counts reported. No arm with fewer wrong rows is adopted as a gain unless it also meets the gain bar. No result was run before this pre-registration was committed.
 
+**Measured result.** Both arms are a **miss** on the inherited bar. Arm R answers 10 of 35, refuses 18 and is wrong on 7; arm K answers 11 of 35, refuses 10 and is wrong on 14. Both are below the 26 tie bar and below nearest at 26. The readout re-measures at 18 of 35 with 0 refusals and 17 wrong. The error condition is met by both arms: each has fewer wrong answers than 17, but neither turns those into correct answers, because arm R answers 8 fewer rows correctly than the readout and arm K answers 7 fewer.
+
+| selector | chemistry correct/refused/wrong (12) | lexicon correct/refused/wrong (10) | physics correct/refused/wrong (13) | total correct/refused/wrong (35) |
+|---|---|---|---|---|
+| arm R | 4/7/1 | 5/0/5 | 1/11/1 | 10/18/7 |
+| arm K | 5/0/7 | 5/0/5 | 1/10/2 | 11/10/14 |
+| readout | 4/0/8 | 5/0/5 | 9/0/4 | 18/0/17 |
+| skip-wheel | 4/0/8 | 5/0/5 | 8/5/0 | 17/5/13 |
+| wheel | 4/0/8 | 5/0/5 | 0/13/0 | 9/13/13 |
+| nearest | 9/0/3 | 5/0/5 | 12/0/1 | 26/0/9 |
+| scalar-only | 0/0/12 | 0/0/10 | 0/0/13 | 0/0/35 |
+| chance | 0/0/12 | 0/0/10 | 0/0/13 | 0/0/35 |
+
+**Tie census.** 18 of the 35 rows have a top-score tie, all at `Q_R = 1`. All 8 recorded top-tie wrong rows are among them. Arm R refuses all 18 rows with the named reason `top_tie`. Arm K resolves 8 rows by its keys and refuses 10 with `top_tie_unresolved`; of the 8 resolved rows, 1 is correct and 7 are wrong. The 17 rows with a unique top keep their exact readout outcome under both arms, with 0 mismatches. The 8 resolved rows include the chemistry row `F : Cl :: O : ?` where arm K picks the expected `S`, and rows where it picks `Og`, `Cd` or `Ba`; the 10 unresolved rows include the 8 physics top-tie rows with expected `force`, `volume`, `area`, `acceleration`, `momentum`, `surface_tension`, `mass_flow` and `entropy_production_rate`.
+
+**Giant-decoy control.** The probe has 36 rows and 8 queries, with 0 zero-projected and 0 zero-denominator candidates. Every probe query has a top tie of size 4 (the four semantic radii 1, 8, 64 and 512). Arm R refuses all 8 queries as `top_tie`, so it keeps 0 of 8 semantic directions and fails the declared control. Arm K resolves all 8 by the larger candidate norm (radius 512), keeps 8 of 8 semantic directions, captures 0 of 8 giants and has 0 refusals. The pre-registered control required both arms to keep at least 7 of 8 semantic directions with 0 refusals, so T4 is missed. The control is not changed or retaken after the result.
+
+The candidate order permutation changes 0 of 35 winners or refusals for both arms. Checks A1 to A7 pass. All baselines match their recorded values, and the parent, skip-zero and readout totals are unchanged. The exactness scan finds 0 float sites and 0 certain float divisions.
+
 ## 5. Marks declared before code
 
-None of these marks is marked met before measurement.
+None of these marks was marked met before measurement. The measured result is 6 of 8 marks met: T1, T2, T3, T5, T6 and T8 hold; T4 and T7 are missed.
 
 | mark | what must hold | met when |
 |---|---|---|
 | T1 | pre-registration before code | this document and its manifest are committed before any top-tie module, combined ranking, report or result code exists, and the parent, skip-zero and readout records are unchanged |
-| T2 | exact tie arms | arm R and arm K implement the declared top-tie rules exactly; unique tops keep the readout winner; no top tie uses the label; lower-score ties leave the winner unchanged; zero-projected candidates are skipped and `Q_R` is unchanged; all outputs are exact and the path has 0 float sites |
-| T3 | rule controls | the declared synthetic tie controls pass for both arms, including the norm, `|s|`, `N_S` and full-tie cases, the unique top, the lower tie, the top tie at 0, all-zero-projected and empty pools, with no zero-projected candidate selected |
-| T4 | preservation and controls | the parent, skip-zero and readout records are unchanged; every row with a unique readout top keeps its exact readout outcome under both arms with 0 mismatches; checks A1 to A7 pass; baselines match recorded; giant-decoy semantic at least 7 of 8 and giant at most 1 of 8 with 0 refusals; candidate order has 0 changes for both arms |
-| T5 | tie census and named refusals | all 35 items report the exact top score, top-tie size and each arm's winner or named refusal reason; every top-tie row is reported individually, including the 8 recorded top-tie rows |
-| T6 | comparison recorded | both arms plus readout, skip-wheel, wheel, nearest, scalar-only and chance are reported on all 35 items with correct, refused and wrong counts by domain and total, and a separate verdict of gain, tie or miss for each arm under the inherited bar |
-| T7 | gain condition | at least one arm answers at least 27 of 35 items and strictly beats both re-measured nearest and scalar-only controls |
-| T8 | error condition, scope and record | at least one arm has strictly fewer wrong answers than the readout's 17, with its correct and refused counts reported; the parent, skip-zero and readout records are unchanged; no answer path is wired; no reach or derive claim is made; no held check, stored retake or Lean verification claim runs; no float enters the tie rules or report |
+| T2 | exact tie arms | arm R and arm K implement the declared top-tie rules exactly; unique tops keep the readout winner; no top tie uses the label; lower-score ties leave the winner unchanged; zero-projected candidates are skipped and `Q_R` is unchanged; all outputs are exact and the path has 0 float sites | met: both arms follow the declared rules on the synthetic controls; 0 float sites; 17 unique-top rows keep the readout winner |
+| T3 | rule controls | the declared synthetic tie controls pass for both arms, including the norm, `|s|`, `N_S` and full-tie cases, the unique top, the lower tie, the top tie at 0, all-zero-projected and empty pools, with no zero-projected candidate selected | met: all declared rule controls pass for both arms |
+| T4 | preservation and controls | the parent, skip-zero and readout records are unchanged; every row with a unique readout top keeps its exact readout outcome under both arms with 0 mismatches; checks A1 to A7 pass; baselines match recorded; giant-decoy semantic at least 7 of 8 and giant at most 1 of 8 with 0 refusals; candidate order has 0 changes for both arms | missed: preservation, unique-top 0 mismatches, A1-A7, baselines and order 0 changes hold, but arm R refuses all 8 giant-decoy queries as `top_tie` with 0 of 8 semantic, so the giant-decoy control fails for arm R; arm K passes it with 8 of 8 semantic, 0 giants and 0 refusals |
+| T5 | tie census and named refusals | all 35 items report the exact top score, top-tie size and each arm's winner or named refusal reason; every top-tie row is reported individually, including the 8 recorded top-tie rows | met: 35 items reported; 18 top-tie rows reported individually; all 8 recorded top-tie wrong rows are among them |
+| T6 | comparison recorded | both arms plus readout, skip-wheel, wheel, nearest, scalar-only and chance are reported on all 35 items with correct, refused and wrong counts by domain and total, and a separate verdict of gain, tie or miss for each arm under the inherited bar | met: all eight selectors reported on all 35 items; both arms are a miss |
+| T7 | gain condition | at least one arm answers at least 27 of 35 items and strictly beats both re-measured nearest and scalar-only controls | missed: arm R 10 of 35 and arm K 11 of 35, both below 26 and below nearest 26 |
+| T8 | error condition, scope and record | at least one arm has strictly fewer wrong answers than the readout's 17, with its correct and refused counts reported; the parent, skip-zero and readout records are unchanged; no answer path is wired; no reach or derive claim is made; no held check, stored retake or Lean verification claim runs; no float enters the tie rules or report | met: both arms have fewer wrong answers than 17 (arm R 7, arm K 14) with correct and refused counts reported; recorded studies unchanged; cold tie modules; no reach/derive, held check, retake or Lean claim; 0 float sites |
 
 ## 6. What this study does not claim
 
+* It does not claim a gain for either arm. T7 is missed, and the giant-decoy control T4 is missed for arm R. Fewer wrong answers from refusals are not claimed as more correct answers.
 * It does not change the parent study, the skip-zero study, the readout study, their recorded misses, their reports, their manifests, their tests or their stored results.
 * It does not change the scalar, the sparse shifts, the 96 wedge components, the zero-projected filter, the readout zero-score rule, the analogy items or the expected labels.
 * It does not wire the wheel, the skip filter, the readout selector or either tie arm into any answer path. All remain cold.
@@ -125,8 +145,13 @@ None of these marks is marked met before measurement.
 * Existing wheel and report, unchanged: `src/glm_universal/wheels/scalar_wedge.py` and `src/glm_universal/runtime/scalar_wedge_report.py`.
 * Existing skip filter and report, unchanged: `src/glm_universal/wheels/scalar_wedge_skip.py` and `src/glm_universal/runtime/scalar_wedge_skip_report.py`.
 * Existing readout rule and report, unchanged: `src/glm_universal/wheels/scalar_wedge_readout.py` and `src/glm_universal/runtime/scalar_wedge_readout_report.py`.
+* New exact top-tie arms: `src/glm_universal/wheels/scalar_wedge_tie.py`.
+* New report and comparison: `src/glm_universal/runtime/scalar_wedge_tie_report.py`.
+* Tests: `src/glm_universal/tests/test_scalar_wedge_tie.py` (4 tests pass).
 * Existing exact form: `src/glm_universal/reasoning/metric.py`.
 * Existing benchmark and controls: `src/glm_universal/sandbox/aggregation_bench.py`.
 * Related studies: [SCALAR_WEDGE_READOUT_STUDY.md](SCALAR_WEDGE_READOUT_STUDY.md), [SCALAR_WEDGE_SKIP_STUDY.md](SCALAR_WEDGE_SKIP_STUDY.md), [SCALAR_WEDGE_STUDY.md](SCALAR_WEDGE_STUDY.md), [AGGREGATION_BENCH_STUDY.md](AGGREGATION_BENCH_STUDY.md).
 
-No tie module, report, test or measurement exists yet. No held check, stored retake or Lean build ran (Q-002, Q-003); no Lean verification is claimed.
+Focused checks: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_scalar_wedge_tie.py -q` (4 passed), `tools dates`, `git diff --check`.
+
+No held check, stored retake or Lean build ran (Q-002, Q-003); no Lean verification is claimed.
