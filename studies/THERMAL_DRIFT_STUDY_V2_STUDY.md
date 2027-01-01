@@ -4,9 +4,9 @@
 
 **Question.** Does the supplied item `thermal_drift_study_v2` help the GLM as it offers, once its tests pass, its finite claims are proved in Lean and its help is measured?
 
-**Verdict.** Not yet measured: this is a draft pre-registration written at intake.
+**Verdict.** Not yet measured for help: the prime self-checking experiment reproduces the supplied figures here (I1 met, 1 January 2027), and the marks of help (I3) and regression (I4) are open; the Lean obligations of §5 are none owed. The item stands at *tested*.
 
-**Deciding figure.** None yet: no mark has been taken.
+**Deciding figure.** The prime self-checking experiment reproduces the supplied figures exactly on the seed 20270101 in a scratch copy: 2000 of 2000 injected single bit-flips in the 9,592-prime set below 100,000 caught by self-verification (trial division + set order, no reference copy), 51 of 2000 caught by float64 plausibility alone, 2000 of 2000 by a stored bitwise reference; Wilson's identity holds on the first 40 primes below 2,000 (2 to 173) and breaks on 39 of 40 injected intermediate flips. The help it gives the GLM (I3) is not yet measured.
 
 **Recomputed by.** (hand-written argument; nothing to recompute)
 
@@ -14,19 +14,19 @@
 
 ---
 
-*Created 1 January 2027 by `python3 -m glm_universal.intake scaffold thermal_drift_study_v2` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left. Last altered 1 January 2027 (Phase 577: the prime self-checking experiment is marked as the first part to investigate and the folder register is added).*
+*Created 1 January 2027 by `python3 -m glm_universal.intake scaffold thermal_drift_study_v2` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left. Last altered 1 January 2027 (Phase 577: the prime self-checking experiment is marked as the first part to investigate and the folder register is added; Phase 578: §§3-6 and §8 written before any code of the round exists -- I3's figure, control and bar, the controls, the Lean obligations (none owed), what the round does not do, and the measurement plan with `item:thermal-drift-study/exp6_prime_probe.py` named first; Phase 579: I1 taken -- `item:thermal-drift-study/exp6_prime_probe.py` passes and reproduces the supplied results byte-identical, `intake advance thermal_drift_study_v2 tested`, controls read in exact integers, §8 written and folder verdict `taken`).*
 
 ## 0. What this document is
 
-A **pre-registration** for the intake of one supplied item. Not yet measured: this is a draft pre-registration written at intake. No mark has been taken, and no module of the round exists.
+A **pre-registration** for the intake of one supplied item, part measured: the item's own prime self-checking experiment has run here and reproduces the supplied figures (I1 met, §8), while the help it gives the GLM (I3) is declared and not yet taken, and no module of the help round exists.
 
-The item is [`source_material/ToDo/thermal-drift-study-v2`](../source_material/ToDo/thermal-drift-study-v2) (kind: full study); its record is `thermal_drift_study_v2` in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml), where it stands at *triaged*.
+The item is [`source_material/ToDo/thermal-drift-study-v2`](../source_material/ToDo/thermal-drift-study-v2) (kind: full study); its record is `thermal_drift_study_v2` in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml), where it stands at *tested*.
 
 ## 1. What the item offers, and what is taken from it
 
 a measured study package (v2, 1 January 2027) on thermal bit-flips, exact arithmetic and the correction wall: the X(n) recurrence p-sweep (exact rationals vs float64/float32, dyadic-p control), exact vs float64/float32/snorm16 octonions, GLM exact-answer attestation, a TMR exposure soak, a Hamming SECDED laundering demo and zip probe, and a prime/modular self-check probe with a bare-metal protocol; the recorded perspective is primes as self-referencing checkpoints -- 100% of 2,000 injected single bit-flips in a computed prime set caught by self-verification with no reference copy, 2.6% by float64 plausibility, and Wilson's theorem breaking on 97.5% of injected intermediate flips; supplied with 25 files, 21 of 21 manifest checks OK, and recorded results
 
-This round takes the whole package for investigation. **The first part to investigate is the prime self-checking experiment** (the owner's stated interest, 1 January 2027): `exp6_prime_probe.py` and `STUDY.md` §6.2, where a computed prime set certifies itself with no stored reference copy and a modular identity (Wilson's theorem) trips on an injected flip. The parts after it, in order: exp1 recurrence p-sweep with its dyadic-p control, exp2 octonions (exact vs float64/float32/snorm16), exp3 GLM exact-answer attestation, exp5 SECDED laundering and zip probe, exp0 environment probe, and exp4 soak (short run only; the long soak is not run here). The supplied figures stay as supplied: the intake has not yet run this code here, and no supplied figure is claimed as measured here.
+This round takes the whole package for investigation. **The first part to investigate is the prime self-checking experiment** (the owner's stated interest, 1 January 2027): `exp6_prime_probe.py` and `STUDY.md` §6.2, where a computed prime set certifies itself with no stored reference copy and a modular identity (Wilson's theorem) trips on an injected flip. The parts after it, in order: exp1 recurrence p-sweep with its dyadic-p control, exp2 octonions (exact vs float64/float32/snorm16), exp3 GLM exact-answer attestation, exp5 SECDED laundering and zip probe, exp0 environment probe, and exp4 soak (short run only; the long soak is not run here). The prime self-checking experiment has now run here and reproduced the supplied figures exactly (§8). The other scripts have not run here yet, and their supplied figures stay as supplied; no supplied figure of theirs is claimed as measured here.
 
 ## 2. The questions
 
@@ -40,22 +40,32 @@ This round takes the whole package for investigation. **The first part to invest
 
 | Mark | What is measured | Met when |
 |---|---|---|
-| I1 | the item's named tests | every named test passes (`intake advance thermal_drift_study_v2 tested`) |
+| I1 | the item's named tests | every named test passes (`intake advance thermal_drift_study_v2 tested`). **Met, 1 January 2027**: `item:thermal-drift-study/exp6_prime_probe.py` passes (exit 0), and a scratch run's `results/exp6_prime_probe.json` is byte-identical to the supplied file (§8) |
 | I2 | the Lean obligations of §5 | every file is in the build, imported by `AxiomAuditAll.lean`, and the build record of `scripts/rebuild_lean.sh` (a passing `lake build`) matches it and every file it imports |
-| I3 | the help it gives | TO WRITE: the figure, its control and the bar, fixed now |
+| I3 | the help it gives | **the figure (three declared questions, read in exact integers):** (1) does a single bit-flip in the computed prime set break trial division or set order (count out of 2,000 seeded flips, no reference copy)? (2) does Wilson's theorem hold on the first 40 primes below 2,000 (2 to 173, of the 303 below 2,000), and on what share of injected intermediate flips does it break (count out of 40)? (3) what share of float64 flips does a plausibility check catch, against a stored bitwise reference (count out of 2,000)? **The control:** the same frozen inputs (seed 20270101) read by the GLM without the item, which answers 0 of the 3; the prime check with either half ablated -- trial division alone and set order alone; and the float64 plausibility check on the same 2,000 flips. **The bar:** every supplied exp6 figure reproduces exactly here -- prime-set self-verification catches 2000 of 2000, float64 plausibility catches 51 of 2000 (2.6% supplied), the bitwise reference catches 2000 of 2000, Wilson holds exactly and breaks on 39 of 40 (97.5%) -- or is reported as not reproduced, never adjusted; trial division alone misses at least one flip; and the GLM's exact prime-check routine answers 3 of 3 where the GLM without it answers 0 |
 | I4 | no regression | the package's tests pass after absorption |
 
 ## 4. Controls
 
-TO WRITE: the GLM without the item, on the same frozen inputs; a shuffled or ablated variant of the item where one makes sense.
+* **The GLM without the item.** On the same frozen inputs (seed 20270101, 2,000 seeded single bit-flips, the first 40 primes below 2,000), no `GLM` query kind or tool answers the three declared questions of I3: the tree holds no prime-set checkpoint reading, so the count is 0 of 3.
+* **The supplied record.** The scratch run's `results/exp6_prime_probe.json` is compared field by field with the supplied `results/exp6_prime_probe.json` (the recorded run of 1 January 2027); a field that differs is reported as a difference, not smoothed away.
+* **Ablation of the prime check.** The same 2,000 seeded flips are judged by trial division alone (set order dropped) and by set order alone (trial division dropped). Both halves are needed to claim 100%: a flip that lands on another prime in order is caught only by the structure check, and a flip to a composite between two neighbours is caught only by trial division.
+* **The float64 control.** The same 2,000 flips in the float64 recurrence output are judged by a plausibility check (magnitude range, not NaN) and by a stored bitwise reference; plausibility must stay blind while the bitwise reference catches all.
+* **A shuffled set.** The set-order check on a shuffled prime list must fail at the first position, so the order half carries structure and is not a pass by construction.
+* **Exactness of the round's own path.** Any module the round adds is read by `reasoning.exactness`: integers and `Fraction` only, 0 float sites (D7).
 
 ## 5. Lean obligations
 
-TO WRITE: the finite claims a Lean file must prove before absorption.
+**None is owed.** The item names no Lean file and states no finite proposition to prove: its claims are measured counts on a fixed seed (2,000 seeded flips in the 9,592 primes below 100,000, and the first 40 primes below 2,000 for Wilson's identity), read by its scripts in exact integers. The round's own readings -- the detection counts, the trial-division and set-order rates, and Wilson's identity on the 40 primes -- are finite computations over fixed inputs, held by a focused test file in exact integers. A general theorem (for example, that any single bit-flip in any computed prime set breaks either primality or order) is not the item's claim and would be a separate item. So `intake lean-none thermal_drift_study_v2` records this once the study is closed, and the two Lean stages then pass as owed nothing; no Lean verification is claimed (Q-003).
 
 ## 6. What this round does not do
 
-TO WRITE.
+* Any long soak: `run_soak.sh` (default 45 minutes) is not run here, and no exposure or soak figure is claimed; a short `exp4_soak.py` run belongs to a later round.
+* Any clone of the GitHub GLM at the pin `3184b63` to run `exp3_glm_attest.py`: the package's GLM attestation figures stay supplied until a round runs that script here.
+* Any bare-metal run of the Part C protocol of `exp6_prime_probe.py`: it is a design, and this VM exposes no EDAC or RAPL interface (the package's own exp0 measured that absence).
+* Any absorption of the item, any edit of `source_material/`, any stored retake (Q-002) or Lean build (Q-003); no held check is run.
+* Any build of the GLM's exact prime-check module in this scaffold round: I3 is declared here and taken in the help round.
+* Any supplied figure claimed as measured here before a scratch run records it in §8.
 
 ## The folders, one at a time
 
@@ -63,9 +73,9 @@ The register D23 asks for: one row per folder of the supplied item, what it hold
 
 | folder | what it holds | verdict |
 |---|---|---|
-| `thermal-drift-study/` | 25 files: `STUDY.md` (Q1-Q10 and §6.2 on primes as self-referencing checkpoints), `README.md`, `reply-draft.md`, `SIGN-OFF.md` (signature blank, names v1 while the study is v2), `MANIFEST.sha256` (21 entries, 21 of 21 OK), `run_all.sh`, `run_soak.sh`, `exp0_env_probe.py` to `exp6_prime_probe.py`, and `results/` (10 recorded files); no round has run the code here yet -- the prime self-checking experiment (`exp6_prime_probe.py`, §6.2) is the first part to investigate | named |
+| `thermal-drift-study/` | 25 files: `STUDY.md` (Q1-Q10 and §6.2 on primes as self-referencing checkpoints), `README.md`, `reply-draft.md`, `SIGN-OFF.md` (signature blank, names v1 while the study is v2), `MANIFEST.sha256` (21 entries, 21 of 21 OK), `run_all.sh`, `run_soak.sh`, `exp0_env_probe.py` to `exp6_prime_probe.py`, and `results/` (10 recorded files); the prime self-checking experiment (`exp6_prime_probe.py`, §6.2) has run here and reproduces the supplied results byte-identical (§8); the remaining scripts (exp0-exp5) are named as later parts and have not run here yet | taken |
 
-The row is `named`: the study names the folder and no round has run its code here yet. A round that runs the folder changes the verdict to `taken` and records what it showed.
+The row is `taken`: the study read the folder, ran its first part here and recorded what it showed. The remaining scripts of the folder stay named as later parts in §1 and §8.
 
 ## 7. Files
 
@@ -97,4 +107,24 @@ The row is `named`: the study names the folder and no round has run its code her
 
 ## 8. The measurement
 
-Not yet taken.
+**I1, taken 1 January 2027 -- met.** `item:thermal-drift-study/exp6_prime_probe.py` ran in the intake's scratch copy and passed (exit 0): `thermal_drift_study_v2: 1 of 1 passed`, and `intake advance thermal_drift_study_v2 tested` accepted it and moved the record *study drafted -> tested*. A separate scratch copy run here wrote `results/exp6_prime_probe.json` **byte-identical** to the supplied `results/exp6_prime_probe.json` (the recorded run of 1 January 2027): the script is deterministic on its seed 20270101, and every figure of the package's §6.2 reproduces here exactly.
+
+What the run records, read in exact counts from the scratch output (a rate is a `Fraction` of the counted trials; no float on the round's own path, D7):
+
+| measurement | count | supplied |
+|---|---|---|
+| prime-set flips detected by self-verification (trial division + set order, no reference copy) | 2000 of 2000 = 1 | 100% |
+| float64 flips detected by plausibility alone | 51 of 2000 = 0.0255 | 2.6% |
+| float64 flips detected with a stored bitwise reference | 2000 of 2000 = 1 | 100% |
+| Wilson's identity holds exactly on the first 40 primes below 2,000 | true | true |
+| Wilson's identity breaks on an injected intermediate flip | 39 of 40 = 0.975 | 97.5% |
+
+**The controls, read in exact integers here** (same seed 20270101, the same 2,000 flips, over the 9,592 primes below 100,000):
+
+* **Ablation.** Trial division alone catches 1751 of 2000 (misses 249: a flip that lands on another prime still in the set's order); the set-order check alone catches 1572 of 2000 (393 of 500 in lowest terms; it misses a flip to a composite that stays between the two neighbours). Both halves are needed for the 2000 of 2000.
+* **Shuffled set.** The order check on a seeded shuffle of the prime list fails at index 1, so the order half reads structure and is not a pass by construction.
+* **Wilson's 97.5% is p = 2.** The first 40 primes below 2,000 are 2 to 173, out of the 303 primes below 2,000; the one of the 40 on which the identity does not break is p = 2, where (p-1)! = 1 and 1 XOR 2^k is odd and still congruent to p-1 = 1 (mod 2). On the 39 odd primes the injected flip breaks the identity 39 of 39 = 1. The supplied 97.5% is exact as recorded; its reason is the trivial prime, not a miss on an odd one. So the figure is stated over the first 40 primes below 2,000 and not over odd primes.
+* **The float64 control.** Plausibility (0 < vf < 10, not NaN) is blind to 1949 of the 2000 flips; the stored bitwise reference catches all 2000.
+* **What "no reference copy" means here.** The prime check keeps the set itself, its values and its order: trial division runs on the flipped value, and the order check compares it with its two neighbours. No second copy of the answers is kept.
+
+The later parts -- exp1, exp2 (with `numpy` named in the record's `libs`), exp3, exp5, exp0 and exp4 (short run only) -- have not run here yet. I1 is met (1 January 2027); I2 is none owed (§5); I3 and I4 are open.

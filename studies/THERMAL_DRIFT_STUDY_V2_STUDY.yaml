@@ -7,8 +7,14 @@
 # Last altered 1 January 2027 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'None yet: no mark has been taken.'
+deciding_figure: 'The prime self-checking experiment reproduces the supplied figures exactly on the seed
+  20270101 in a scratch copy: 2000 of 2000 injected single bit-flips in the 9,592-prime set below 100,000
+  caught by self-verification (trial division + set order, no reference copy), 51 of 2000 caught by float64
+  plausibility alone, 2000 of 2000 by a stored bitwise reference; Wilson''s identity holds on the first
+  40 primes below 2,000 (2 to 173) and breaks on 39 of 40 injected intermediate flips. The help it gives
+  the GLM (I3) is not yet measured.'
 directives:
+- D7
 - D22
 evidence: []
 faculty: unknown
@@ -39,7 +45,8 @@ marks:
   - I2
   - I3
   - I4
-  met: []
+  met:
+  - I1
   missed: []
 perturbations: []
 phase: 0
@@ -79,5 +86,7 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: thermal drift study v2 — intake study (draft)
-verdict: 'Not yet measured: this is a draft pre-registration written at intake.'
+verdict: 'Not yet measured for help: the prime self-checking experiment reproduces the supplied figures
+  here (I1 met, 1 January 2027), and the marks of help (I3) and regression (I4) are open; the Lean
+  obligations of §5 are none owed. The item stands at *tested*.'
 wobble_deps: []
