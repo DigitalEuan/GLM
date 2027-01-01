@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 595: §2.1 item 10 records `TAX_INDEX_LAW_STUDY` pre-registered — the exact codeword-tax index law, values and ceiling under D-028 and D-029, with refusals for invalid weights, the retired integer spectrum and every material reading; no code change and no TAX reading).*
+
 *Last altered 1 January 2027 (Phase 594: §2.1 item 10 records decision D-029 — gate G3, the tax spectrum, is settled as the codeword tax spectrum T = wQ for w in {8, 12, 16, 24} with vacuum 8Q and ceiling (24 + 24Q)/(24 + 8Q) = 1.229919..., retiring integer TAX; `SCALE_CALIBRATION_STUDY` gate G3 is signed off and Q-006 is answered; the TAX reading still needs the TAX-to-medium assignment and independent material data).*
 
 *Last altered 1 January 2027 (Phase 593: §2.1 item 10 records the full 3+1 frame family set — improper maps, unit scalings and eigenvalue -1 maps — in `FRAME_THREE_PLUS_ONE_FULL_STUDY.md`; the Phase 590 report stays unchanged).*
@@ -937,9 +939,11 @@ that need deeper investigation and fixing/testing.
     full 3+1 family set (improper components, unit scalings and eigenvalue -1
     maps) is in place
     ([`FRAME_THREE_PLUS_ONE_FULL_STUDY.md`](studies/FRAME_THREE_PLUS_ONE_FULL_STUDY.md)).
-    Left: the TAX refractive-index law still needs the rule that assigns TAX
-    to a medium and material data fixed independently of the indices (the
-    review's four conditions;
+    `TAX_INDEX_LAW_STUDY` is pre-registered (Phase 595) for the exact
+    codeword-tax law, its values and ceiling and its refusals. Left: the TAX
+    refractive-index law still needs the rule that assigns TAX to a medium and
+    material data fixed independently of the indices (the review's four
+    conditions;
     [`FRAME_OPERATOR_STUDY.md`](studies/FRAME_OPERATOR_STUDY.md) §9), so no
     TAX reading may run yet.
 
