@@ -1,0 +1,107 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 1 January 2027 (Phase 603: pre-registration written by hand; no sync).
+
+controls: []
+deciding_figure: 'Rule R-M2 maps w = 8s with period sum s in {2, 3, 4, 5, 6} to weights {16, 24,
+  32, 40, 48} inside S2; 5 admitted weights, 5 exact index values from 1.114959 to 1.574797;
+  0 weights or taxes fitted from n_meas; 0 readings run; 0 code files written; failed water reading
+  and D-027/D-028/D-029 unchanged; proposed gate G4 unsigned.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code: []
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: TAX_SHELL_ASSIGNMENT_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: TAX_SHELL_ASSIGNMENT_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  met:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  missed: []
+perturbations: []
+phase: 603
+predecessors:
+- SCALE_CALIBRATION_STUDY
+- TAX_MEDIUM_ASSIGNMENT_STUDY
+- TAX_READING_STUDY
+- TAX_PAIR_SPECTRUM_STUDY
+question: 'Under the candidate pair-codeword spectrum S2 = {16, 20, 24, 28, 32, 36, 40, 48} of
+  TAX_PAIR_SPECTRUM_STUDY, which new assignment rule maps one neutral main-group formula unit to
+  a weight in S2 from periodic-table data alone, with no weight or tax fitted to the measured
+  water index?'
+recomputed_by: (hand-written argument; nothing to recompute)
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-declared-cases
+  heading: 2. Declared cases
+- anchor: 3-the-recorded-water-reading-stays-unchanged-and-is-not-fitted
+  heading: 3. The recorded water reading stays unchanged and is not fitted
+- anchor: 4-gates-scope-and-what-stays-unchanged
+  heading: 4. Gates, scope and what stays unchanged
+- anchor: 5-declared-marks-of-this-pre-registration
+  heading: 5. Declared marks of this pre-registration
+- anchor: 6-what-this-study-does-not-claim
+  heading: 6. What this study does not claim
+- anchor: 7-files-and-status
+  heading: 7. Files and status
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Rule R-M2: a shell-octad TAX-to-medium assignment for the pair-codeword spectrum'
+verdict: 'Pre-registered only; no reading run and no code written. Rule R-M2 (the shell-octad
+  rule) assigns one octad (weight 8) per occupied electron shell summed over the atoms of one
+  neutral formula unit: w = 8 * s, where s is the sum of periodic-table period numbers of the
+  atoms. A weight is admitted only when it lies in S2, so s in {2, 3, 4, 5, 6} gives weights
+  {16, 24, 32, 40, 48}; a single period-1 atom gives w = 8 (the vacuum octad) and is refused
+  no_pair_weight, and s >= 7 is refused no_pair_weight. Predicted indices are (24 + wQ)/(24 + 8Q):
+  Ne gives 1.114959, H2O and O2 give 1.344878, CO2 and CH4 give 1.574797 (the candidate ceiling),
+  and NH3 gives 1.459838. The rule uses only formula composition and periodic-table periods; no
+  measured index, required tax, threshold or weight is fitted from n_meas. The failed water reading,
+  rule R-M1, prediction, fail line and D-027, D-028 and D-029 stay unchanged. Because S2 differs
+  from D-029 and proposed gate G4 is unsigned, no reading is admitted under R-M2; no reading runs
+  here. The recorded water reading also misses the R-M2 prediction for H2O (1.344878 against
+  1.33335, difference 0.011528 > 0.005); that old result stays failed and is not repaired or
+  retaken.'
+wobble_deps: []

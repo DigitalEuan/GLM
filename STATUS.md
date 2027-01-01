@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 603: §2.1 item 10 records `TAX_SHELL_ASSIGNMENT_STUDY` pre-registered — rule R-M2 for the candidate pair-codeword spectrum assigns one octad per occupied electron shell, w = 8s from periodic-table period numbers, admitted weights {16, 24, 32, 40, 48} with predictions 1.114959 (Ne), 1.344878 (H2O, O2), 1.459838 (NH3), 1.574797 (CO2, CH4, ceiling), 1.229919 (Ar); no weight, tax or threshold fitted from n_meas; the recorded water reading also misses the R-M2 H2O prediction (1.344878 against 1.33335, difference 0.011528 > 0.005) and stays failed and not retaken; failed water reading, R-M1 and D-027/D-028/D-029 unchanged; proposed gate G4 unsigned; no code and no reading run).*
+
 *Last altered 1 January 2027 (Phase 602: §2.1 item 10 records `TAX_PAIR_SPECTRUM_STUDY` pre-registered — a candidate pair-codeword TAX spectrum S2 = {16, 20, 24, 28, 32, 36, 40, 48} from sums of the settled Golay codeword weights {8, 12, 16, 24}, T = wQ, vacuum 8Q kept, ceiling (24 + 48Q)/(24 + 8Q) = 1.574797..., built only from the codeword weights and integer addition with no weight, ceiling or threshold fitted to n_meas and no T inverted from a measured index; failed water reading and D-027/D-028/D-029 unchanged; proposed gate G4 unsigned; no new assignment rule declared yet; 0 readings and 0 code).*
 
 *Last altered 1 January 2027 (Phase 601: §2.1 item 10 records the consequence of the failed water A-T1 reading — rule R-M1 and the codeword ceiling are falsified on water; nothing is repaired and no further TAX reading is admitted under the failed rule; `SCALE_CALIBRATION_STUDY` §4.4 records the exact diagnosis as the development lead, `T ≈ 12.157` needed against the maximum `24Q ≈ 9.352`, and R-M1 maps water to the vacuum weight `w = 8`; the next step is not yet chosen).*
@@ -987,9 +989,21 @@ that need deeper investigation and fixing/testing.
     failed water reading and D-027, D-028 and D-029 stay unchanged. Because
     the candidate differs from D-029, it is proposed gate G4 (unsigned) and
     admits no reading while D-029 stands; no new assignment rule is declared
-    yet, so only ceiling-only A-F2 can test the new ceiling after G4. Next:
-    decide G4 or pre-register a new independent assignment rule before any
-    new reading.
+    yet, so only ceiling-only A-F2 can test the new ceiling after G4.
+    Phase 603 pre-registers [`TAX_SHELL_ASSIGNMENT_STUDY.md`](studies/TAX_SHELL_ASSIGNMENT_STUDY.md)
+    before any code or new reading: rule R-M2 assigns one octad per occupied
+    electron shell, `w = 8s` from periodic-table period numbers, admitted
+    only when `w` lies in `S2`, giving weights `{16, 24, 32, 40, 48}` and
+    predictions `1.114959` (Ne), `1.344878` (H2O, O2), `1.459838` (NH3),
+    `1.574797` (CO2, CH4, ceiling) and `1.229919` (Ar). No weight, tax or
+    threshold is fitted from `n_meas`. The recorded water reading stays
+    failed and unchanged; it also misses the R-M2 H2O prediction (`1.344878`
+    against `1.33335`, difference `0.011528 > 0.005`), which is stated
+    honestly and not repaired or retaken. R-M1 and D-027, D-028, D-029 stay
+    unchanged; proposed gate G4 is unsigned, so no reading is admitted under
+    R-M2. Next: get the owner's decision on G4, then implement R-M2 only
+    after the pre-registration and pre-register any new reading before
+    measuring; no reading yet.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that
