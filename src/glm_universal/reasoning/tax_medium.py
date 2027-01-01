@@ -28,7 +28,10 @@ All arithmetic is ``Fraction`` (D7); the law is imported from
 :mod:`glm_universal.reasoning.tax_index` (D21).
 
 *Created 1 January 2027 (Phase 598: implementation of
-TAX_MEDIUM_ASSIGNMENT_STUDY, declared before this module existed).*
+TAX_MEDIUM_ASSIGNMENT_STUDY, declared before this module existed). Last
+altered 1 January 2027 (Phase 599: `FIRST_RECORD` for liquid water and
+`first_reading_report`, the pre-registered A-T1 reading of TAX_READING_STUDY;
+no reading runs).*
 """
 
 from __future__ import annotations
@@ -38,6 +41,8 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Dict, List, Mapping, Optional, Tuple
 
+from ..data_objects.molecules import molecule_by_name
+from ..data_objects.substance_points import load_substance_point_register
 from . import exactness as _exactness
 from .coherence import Q, decimal_str
 from .tax_index import (BUDGET, CEILING, CODEWORD_WEIGHTS, code_tax,
@@ -107,6 +112,42 @@ CEILING_FAIL_LINE = "n_meas > (24 + 24Q)/(24 + 8Q) + 1/200"
 
 #: The declared non-circularity declaration carried by a record.
 NON_CIRCULARITY = "prediction_fixed_before_measurement"
+
+#: The temperature of the first record: 293.15 K (20 degrees Celsius).
+FIRST_TEMPERATURE_K: Fraction = F(29315, 100)
+
+#: The pressure of the first record: 101.325 kPa (standard atmosphere).
+FIRST_PRESSURE_KPA: Fraction = F(101325, 1000)
+
+#: The probe vacuum wavelength of the first reading: 589 nm (sodium D line).
+FIRST_PROBE_NM: int = 589
+
+#: The first real material-data record (Phase 599): liquid water at 293.15 K
+#: and 101.325 kPa with a 589 nm vacuum probe, method A-T1.  Every field is
+#: fixed independently of the refractive index: composition from the
+#: molecule register, phase and boiling point from the NIST row, and the
+#: conditions and probe declared before measurement.
+FIRST_RECORD: Dict[str, object] = {
+    "medium_formula": "H2O",
+    "valence": 8,
+    "phase": "liquid",
+    "conditions": {
+        "temperature_K": FIRST_TEMPERATURE_K,
+        "pressure_kPa": FIRST_PRESSURE_KPA,
+    },
+    "probe": f"vacuum wavelength {FIRST_PROBE_NM} nm (sodium D line)",
+    "provenance": (
+        "water identity H2O from data_objects.molecules (row water); "
+        "normal boiling point 373.15 K at 101.325 kPa from NIST Chemistry "
+        "WebBook SRD 69 (data_objects.substance_points); liquid phase at "
+        "293.15 K and 101.325 kPa follows from the boiling point; "
+        "conditions and probe declared before measurement; no refractive "
+        "index used"),
+    "method": "A-T1",
+    "uncertainty": UNCERTAINTY_LIMIT,
+    "fail_line": INDEX_FAIL_LINE,
+    "non_circularity": NON_CIRCULARITY,
+}
 
 _TOKEN = re.compile(r"([A-Z][a-z]?)([0-9]*)")
 _SEPARATORS = ("+", ",", "\u00b7", " ", "\t", "/")
@@ -524,3 +565,70 @@ def medium_report() -> Dict[str, object]:
     }
     return {"cases": cases, "marks": marks, "exactness": exact,
             "records_filled": 0, "readings_run": 0, "wrong": 0}
+
+
+def first_reading_report() -> Dict[str, object]:
+    """The first real material-data record and the pre-registered A-T1
+    reading of TAX_READING_STUDY (Phase 599); no reading runs."""
+    validation = validate_record(FIRST_RECORD)
+    prediction = prediction_for_record(FIRST_RECORD)
+    molecule = molecule_by_name("water")
+    boiling = load_substance_point_register()[0]
+    independent = (
+        FIRST_RECORD["medium_formula"] == molecule.formula == "H2O"
+        and boiling.key == "water"
+        and boiling.formula == "H2O"
+        and boiling.boiling_point_K == F(37315, 100)
+        and boiling.pressure_kPa == FIRST_PRESSURE_KPA
+        and FIRST_TEMPERATURE_K < boiling.boiling_point_K)
+    index_record = dict(FIRST_RECORD, measured_index=F(1333, 1000))
+    index_refusal = validate_record(index_record)
+    assignment_refusal = medium_assignment(
+        FIRST_RECORD["medium_formula"], measured_index=F(1333, 1000))
+    exact = exactness_report()
+    cases = {
+        "U1": {"validation": validation.get("status"),
+               "fields": len(FIRST_RECORD),
+               "independent": independent},
+        "U2": {"status": prediction.get("status"),
+               "weight": prediction.get("weight"),
+               "tax_is_8Q": prediction.get("tax") == 8 * Q,
+               "index": (decimal_str(prediction["predicted_index"], 6)
+                         if prediction.get("status") == "predicted" else ""),
+               "exact_one": prediction.get("predicted_index") == 1},
+        "U3": {"method": FIRST_RECORD["method"],
+               "probe": FIRST_RECORD["probe"],
+               "fail_line": FIRST_RECORD["fail_line"],
+               "uncertainty": str(FIRST_RECORD["uncertainty"]),
+               "limit": str(UNCERTAINTY_LIMIT)},
+        "U4": {"measured": prediction.get("measured"),
+               "index_record": index_refusal.get("reason"),
+               "index_assignment": assignment_refusal.get("reason")},
+        "U5": {"reading_run": False, "measured_index": None},
+    }
+    marks = {
+        "H1": (validation.get("status") == "valid"
+               and len(FIRST_RECORD) == 10
+               and set(FIRST_RECORD) == set(REQUIRED_FIELDS)
+               and independent),
+        "H2": (prediction.get("status") == "predicted"
+               and prediction.get("weight") == 8
+               and prediction.get("tax") == 8 * Q
+               and prediction.get("predicted_index") == 1
+               and prediction.get("predicted_index")
+               == (24 + 8 * Q) / BUDGET),
+        "H3": (FIRST_RECORD["method"] == "A-T1"
+               and FIRST_RECORD["fail_line"] == INDEX_FAIL_LINE
+               and FIRST_RECORD["uncertainty"] == UNCERTAINTY_LIMIT
+               and FIRST_RECORD["uncertainty"] <= UNCERTAINTY_LIMIT
+               and FIRST_RECORD["non_circularity"] == NON_CIRCULARITY),
+        "H4": (prediction.get("measured") is False
+               and index_refusal.get("reason") == "circular_assignment"
+               and assignment_refusal.get("reason") == "circular_assignment"),
+        "H5": bool(exact["passed"]),
+    }
+    return {"cases": cases, "marks": marks, "validation": validation,
+            "prediction": prediction, "record": FIRST_RECORD,
+            "records_filled": 1, "readings_run": 0,
+            "reading_run": False, "measured_index": None,
+            "exactness": exact, "wrong": 0}

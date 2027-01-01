@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 599: §2.1 item 10 records `TAX_READING_STUDY` pre-registered — the first real 10-field material-data record for liquid water (H2O, 293.15 K, 101.325 kPa, 589 nm probe, A-T1) is filled from the molecule and NIST boiling-point registers, rule R-M1 fixes n_pred = 1, and one A-T1 time-of-flight reading is pre-registered with the SCALE §2 fail line 0.005 and uncertainty limit 0.001; no TAX reading run and mark W1 pending).*
+
 *Last altered 1 January 2027 (Phase 598: §2.1 item 10 records `TAX_MEDIUM_ASSIGNMENT_STUDY` closed — cold `reasoning/tax_medium.py` applies rule R-M1 (Golay weight from the periodic-table valence-electron count, weights 8, 12, 16 and 24) and validates the 10-field material-data record, marks M1-M5 met, with no TAX reading and no real material record filled; what is left is to fill the first independent record and pre-register one reading).*
 
 *Last altered 1 January 2027 (Phase 597: §2.1 item 10 records `TAX_MEDIUM_ASSIGNMENT_STUDY` pre-registered — rule R-M1 assigns the Golay weight from the valence-electron count per neutral formula unit (only counts 8, 12, 16 and 24), with the 10-field material-data record fixed independently of the index and named refusals; no code written and no TAX reading run).*
@@ -952,9 +954,14 @@ that need deeper investigation and fixing/testing.
     `reasoning/tax_medium.py` applies rule R-M1 (Golay weight `w` from the
     periodic-table valence-electron count per neutral formula unit, admitted
     only when `w in {8, 12, 16, 24}`) and validates the 10-field material-data
-    record fixed independently of the index, with marks M1-M5 met. Left: fill
-    the first real material-data record from an independent source, then
-    pre-register one reading; no TAX reading may run yet.
+    record fixed independently of the index, with marks M1-M5 met.
+    `TAX_READING_STUDY` is pre-registered (Phase 599): the first real
+    material-data record is filled for liquid water (`H2O`, 293.15 K,
+    101.325 kPa, 589 nm probe, A-T1), rule R-M1 fixes `n_pred = 1`, and one
+    admitted A-T1 time-of-flight reading is pre-registered with the
+    `SCALE_CALIBRATION_STUDY` §2 fail line (`0.005` absolute) and uncertainty
+    limit (`0.001`; otherwise inconclusive). Left: take the reading and record
+    its result with its day; mark W1 is pending and no TAX reading may run yet.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that

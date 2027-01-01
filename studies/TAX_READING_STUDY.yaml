@@ -1,0 +1,100 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 1 January 2027 (Phase 599: pre-registration written by hand;
+# no sync).
+
+controls: []
+deciding_figure: 'Pending reading; 1 real material-data record filled and validated (10 fields); 1 admitted
+  reading pre-registered (A-T1); predicted index `1` exactly; fail line `0.005`; uncertainty limit `0.001`;
+  0 readings run; 0 measured indices stored; 5 focused tests pass.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/tax_medium.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: TAX_READING_STUDY.md
+  test:
+  - test_tax_reading.py
+  - test_tax_medium.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: TAX_READING_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - W1
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  missed: []
+perturbations: []
+phase: 599
+predecessors:
+- SCALE_CALIBRATION_STUDY
+- TAX_MEDIUM_ASSIGNMENT_STUDY
+question: 'Under rule R-M1 and the fail lines of `SCALE_CALIBRATION_STUDY` §2, which real material-data
+  record for a declared medium can be fixed independently of the refractive index, and what one admitted
+  A-T1 time-of-flight reading follows before any measurement runs?'
+recomputed_by: '`glm_universal.reasoning.tax_medium.first_reading_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-the-first-real-material-data-record
+  heading: 2. The first real material-data record
+- anchor: 3-the-pre-registered-a-t1-reading
+  heading: 3. The pre-registered A-T1 reading
+- anchor: 4-declared-cases
+  heading: 4. Declared cases
+- anchor: 5-marks-declared-before-measurement
+  heading: 5. Marks declared before measurement
+- anchor: 6-what-this-study-does-not-claim
+  heading: 6. What this study does not claim
+- anchor: 7-files-and-status
+  heading: 7. Files and status
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'The first TAX refractive-index reading: the water material-data record fixed and the A-T1 time-of-flight
+  reading pre-registered'
+verdict: 'Pending measurement after pre-registration: the first real ten-field material-data record is
+  filled for liquid water (`H2O`, valence 8) at 293.15 K and 101.325 kPa with a 589 nm vacuum probe,
+  using the molecule register and the NIST boiling point and no index data; `validate_record` accepts
+  it; rule R-M1 fixes `w = 8`, `T = 8Q` and the predicted index `n_pred = 1` exactly; and one admitted
+  A-T1 time-of-flight reading is pre-registered with the fail line `abs(n_meas - 1) > 1/200` (0.005)
+  and the uncertainty limit `1/1000` (0.001) from `SCALE_CALIBRATION_STUDY` §2. No TAX reading runs and
+  no measured index is stored.'
+wobble_deps: []
