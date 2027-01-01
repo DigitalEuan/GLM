@@ -1,0 +1,104 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 1 January 2027 (Phase 602: pre-registration written by hand; no sync).
+
+controls: []
+deciding_figure: '8 weights {16, 20, 24, 28, 32, 36, 40, 48} from pair sums of the settled codeword
+  weights {8, 12, 16, 24}; 8 exact index values from 1.114959 to ceiling 1.574797; ceiling above
+  the single-codeword ceiling 1.229919 by 0.344878; 0 values fitted to n_meas; 0 readings run;
+  0 code files written; D-027, D-028, D-029 and the failed water reading unchanged; proposed gate
+  G4 unsigned.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code: []
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: TAX_PAIR_SPECTRUM_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: TAX_PAIR_SPECTRUM_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  met:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  missed: []
+perturbations: []
+phase: 602
+predecessors:
+- SCALE_CALIBRATION_STUDY
+- TAX_INDEX_LAW_STUDY
+- TAX_MEDIUM_ASSIGNMENT_STUDY
+- TAX_READING_STUDY
+question: 'After the water A-T1 reading failed the rule R-M1 prediction and exceeded the single-codeword
+  ceiling, which new TAX spectrum can be pre-registered from the settled Golay codeword weights without
+  fitting a tax to the measured index, what ceiling does it give, and what ceiling-only test follows
+  before any new measurement?'
+recomputed_by: (hand-written argument; nothing to recompute)
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-the-recorded-diagnosis-says-and-what-it-does-not-supply
+  heading: 1. What the recorded diagnosis says, and what it does not supply
+- anchor: 2-the-candidate-pair-codeword-spectrum
+  heading: 2. The candidate pair-codeword spectrum
+- anchor: 3-gate-and-admission-status
+  heading: 3. Gate and admission status
+- anchor: 4-declared-marks-of-this-pre-registration
+  heading: 4. Declared marks of this pre-registration
+- anchor: 5-what-this-study-does-not-claim
+  heading: 5. What this study does not claim
+- anchor: 6-files-and-status
+  heading: 6. Files and status
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'The pair-codeword TAX spectrum pre-registered after the failed water reading'
+verdict: 'Pre-registered only; no reading run and no code written. From the four settled Golay
+  codeword weights {8, 12, 16, 24} (D-029), the candidate pair-codeword tax spectrum takes every
+  sum of two codeword weights, S2 = {16, 20, 24, 28, 32, 36, 40, 48}, with tax T = wQ and the
+  locked denominator 24 + 8Q (D-028). The vacuum stays the single octad 8Q (D-028); the lightest
+  medium state is weight 16 at index 1.114959, and the ceiling is weight 48 = 24 + 24 at
+  (24 + 48Q)/(24 + 8Q) = 1.574797.... The spectrum is built only from the four codeword weights
+  and integer addition: no measured index, no required tax from the failed reading, and no threshold
+  is fitted to n_meas = 1.33335. The failed water reading, rule R-M1, prediction, fail line and
+  the settled gates D-027, D-028 and D-029 stay unchanged. Because the candidate spectrum differs
+  from D-029, it is a candidate for a new owner gate G4 and admits no reading while D-029 stands.
+  No new assignment rule is declared here, so A-T1 and A-L1 are not admitted; only the ceiling-only
+  candidate A-F2 can test the new ceiling after G4.'
+wobble_deps: []

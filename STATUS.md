@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 602: §2.1 item 10 records `TAX_PAIR_SPECTRUM_STUDY` pre-registered — a candidate pair-codeword TAX spectrum S2 = {16, 20, 24, 28, 32, 36, 40, 48} from sums of the settled Golay codeword weights {8, 12, 16, 24}, T = wQ, vacuum 8Q kept, ceiling (24 + 48Q)/(24 + 8Q) = 1.574797..., built only from the codeword weights and integer addition with no weight, ceiling or threshold fitted to n_meas and no T inverted from a measured index; failed water reading and D-027/D-028/D-029 unchanged; proposed gate G4 unsigned; no new assignment rule declared yet; 0 readings and 0 code).*
+
 *Last altered 1 January 2027 (Phase 601: §2.1 item 10 records the consequence of the failed water A-T1 reading — rule R-M1 and the codeword ceiling are falsified on water; nothing is repaired and no further TAX reading is admitted under the failed rule; `SCALE_CALIBRATION_STUDY` §4.4 records the exact diagnosis as the development lead, `T ≈ 12.157` needed against the maximum `24Q ≈ 9.352`, and R-M1 maps water to the vacuum weight `w = 8`; the next step is not yet chosen).*
 
 *Last altered 1 January 2027 (Phase 600: §2.1 item 10 records `TAX_READING_STUDY` closed — the taken A-T1 reading for liquid water gives n_meas = 1.33335 ± 1.5×10^-5 (IAPWS R9-97, 20 °C, sodium D line; day 1 January 2027) against the fixed rule R-M1 prediction 1; |n_meas − n_pred| = 0.33335 exceeds the 0.005 fail line, uncertainty 1.5×10^-5 is within the 0.001 limit, so the outcome is failed and mark W1 is missed; the value also exceeds the codeword ceiling 1.229919; no in-house time-of-flight run and a new rule or pre-registration is needed before another TAX reading).*
@@ -974,8 +976,20 @@ that need deeper investigation and fixing/testing.
     and no further TAX reading is admitted under the failed rule. The exact
     diagnosis is the development lead: water needs tax `T ≈ 12.157`, above
     the spectrum maximum `24Q ≈ 9.352`, and R-M1 maps water (valence 8) to
-    the vacuum weight `w = 8`. The next step (a new rule or spectrum, or
-    another line) is not yet chosen.
+    the vacuum weight `w = 8`. Phase 602 pre-registers
+    [`TAX_PAIR_SPECTRUM_STUDY.md`](studies/TAX_PAIR_SPECTRUM_STUDY.md)
+    before any code or new reading: the candidate pair-codeword spectrum
+    `S2 = {16, 20, 24, 28, 32, 36, 40, 48}` from sums of the settled
+    codeword weights `{8, 12, 16, 24}`, tax `T = wQ`, vacuum `8Q` kept,
+    ceiling `(24 + 48Q)/(24 + 8Q) = 1.574797...`. It uses only the four
+    codeword weights and integer addition; no weight, ceiling or threshold
+    is fitted to `n_meas`, and no T is inverted from a measured index. The
+    failed water reading and D-027, D-028 and D-029 stay unchanged. Because
+    the candidate differs from D-029, it is proposed gate G4 (unsigned) and
+    admits no reading while D-029 stands; no new assignment rule is declared
+    yet, so only ceiling-only A-F2 can test the new ceiling after G4. Next:
+    decide G4 or pre-register a new independent assignment rule before any
+    new reading.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that
