@@ -362,8 +362,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 89
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 381
-    assert studies["with_resolvable_names"] == 352
+    assert studies["manifests"] == 382
+    assert studies["with_resolvable_names"] == 353
     assert studies["no_dotted_name"] == 29
     assert studies["unresolved"] == []
     intake = report["intake"]
