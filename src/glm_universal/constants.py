@@ -663,8 +663,11 @@ WORK_STAGES: Tuple[str, ...] = (
 #: joins the never-run backlog until a round runs the GLM on it.  Last altered
 #: 30 December 2026, Phase 515: lowered back to 2 when that item was read,
 #: measured, accepted and absorbed with its GLM use recorded; only
-#: `lean_recovery` and `lean_to_add` remain never run again.)
-INTAKE_NEVER_RUN: int = 2
+#: `lean_recovery` and `lean_to_add` remain never run again.  Last altered
+#: 1 January 2027, Phase 576: raised to 3 when the supplied thermal-drift study
+#: `thermal_drift_study_v2` was unpacked, filed and adopted at received, so it
+#: joins the never-run backlog until a round runs the GLM on it.)
+INTAKE_NEVER_RUN: int = 3
 
 #: How many parts of the machine nothing runs -- a package module no other
 #: file names, or a tool no test names and no English opening reaches

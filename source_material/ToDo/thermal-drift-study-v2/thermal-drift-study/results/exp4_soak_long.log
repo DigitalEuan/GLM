@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/work/.openclaw/workspace/thermal-drift-study/exp4_soak.py", line 181, in <module>
+    main()
+  File "/home/work/.openclaw/workspace/thermal-drift-study/exp4_soak.py", line 145, in main
+    _write(res, divergences, blocks_done, blocktimes, t_start, partial=True)
+  File "/home/work/.openclaw/workspace/thermal-drift-study/exp4_soak.py", line 171, in _write
+    with open(outfile, "w") as f:
+              ^^^^^^^
+NameError: name 'outfile' is not defined

@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 31 December 2026
+last_altered: 1 January 2027
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: done/GLM_IMPROVEMENT_ROADMAP.md
@@ -2514,18 +2514,18 @@ items:
     tests current: item:02_glm_formula_wheel_study_v2.py passes, tests/test_formula_wheel_ranking.py
     10 passed, tests/test_operators.py 21 passed and tests/test_formula_wheel_adapter.py 5 passed.
     The next gate Lean written lacks a named Lean file: the record names none at the top level, and
-    the open Priority 5 typed operators part says a Lean file is owed. The open parts stay open:
-    Priority 2 blind ranking waits on held-out frequencies and a filled `glm_score` column, and
-    Priority 5 typed operators stay deferred by the owner (D-008). No measured RF validation and no
-    Lean verification are claimed. Earlier (23 December 2026, Phase 479, WIRING_ROUND_STUDY): the three supplied VNA S11(f) traces
-    are wired into the GLM read-only as `tool formula wheel vna` with exact rational reads (201 +
-    201 + 101 = 503 points; short 201/201 exact -1+0j; ring slot 101/101 passive) and a passing `intake
-    use`; the blind ranking itself stays open and still needs held-out frequencies and a filled `glm_score`
-    column that never sees the physical figures; no de-embedding, blind score or measured RF validation
-    is claimed. Earlier (D-008 4.1 and 4.2, FORMULA_WHEEL_LAYERS_STUDY, marks L1-L4, 5 tests): the
-    four-layer adapter and eleven-field envelope schema are done; Priority 5 typed operators are built
-    and not absorbed; the supplied 06 and 08 scripts still fail on unsupplied modules; run no held
-    checks.'
+    the open Priority 5 typed operators part says a Lean file is owed. The open parts stay open: Priority
+    2 blind ranking waits on held-out frequencies and a filled `glm_score` column, and Priority 5
+    typed operators stay deferred by the owner (D-008). No measured RF validation and no Lean verification
+    are claimed. Earlier (23 December 2026, Phase 479, WIRING_ROUND_STUDY): the three supplied VNA
+    S11(f) traces are wired into the GLM read-only as `tool formula wheel vna` with exact rational
+    reads (201 + 201 + 101 = 503 points; short 201/201 exact -1+0j; ring slot 101/101 passive) and
+    a passing `intake use`; the blind ranking itself stays open and still needs held-out frequencies
+    and a filled `glm_score` column that never sees the physical figures; no de-embedding, blind score
+    or measured RF validation is claimed. Earlier (D-008 4.1 and 4.2, FORMULA_WHEEL_LAYERS_STUDY,
+    marks L1-L4, 5 tests): the four-layer adapter and eleven-field envelope schema are done; Priority
+    5 typed operators are built and not absorbed; the supplied 06 and 08 scripts still fail on unsupplied
+    modules; run no held checks.'
 - id: glm_vision_experiments_v14
   path: done/glm_vision_experiments_v14.py
   kind: code
@@ -6607,13 +6607,13 @@ items:
   last_action: '13 December 2026: GLM use pass: python3 src/GLM.py -q "read the ubp lexicon" -- the
     question reaches the fold through the toolbox: 1,838 entries, tau -708800/843183, marks 3/4'
   next_step: 'ON HOLD (owner decision D-023, 21 December 2026): do not work on this item until the
-    owner releases it. Checked 31 December 2026 (Phase 545): no GLM application of the table is
-    measured. The disposition is declined (10 December 2026) because the exact grade is a decreasing
-    function of the vector''s popcount, so the table adds a popcount with a sign that the package
-    already computes. What the GLM reaches is the fold reading `tool ubp lexicon` (1,838 entries,
-    1,792 ids, 45 repeated ids, tau -708800/843183, marks 3/4, U3 missed). If the vocabulary is to
-    be used, it is used as a popcount with a sign and not as a score; whether the 1,838 tagged
-    entries help retrieval at all is open and was not measured.'
+    owner releases it. Checked 31 December 2026 (Phase 545): no GLM application of the table is measured.
+    The disposition is declined (10 December 2026) because the exact grade is a decreasing function
+    of the vector''s popcount, so the table adds a popcount with a sign that the package already computes.
+    What the GLM reaches is the fold reading `tool ubp lexicon` (1,838 entries, 1,792 ids, 45 repeated
+    ids, tau -708800/843183, marks 3/4, U3 missed). If the vocabulary is to be used, it is used as
+    a popcount with a sign and not as a score; whether the 1,838 tagged entries help retrieval at
+    all is open and was not measured.'
 - id: ubp_system_kb
   path: ToDo/ubp_system_kb.json
   kind: data
@@ -10948,3 +10948,41 @@ items:
     the cold report; the result is a miss with W7 missed'
   next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
     cliffordnet_2601_06793 triaged`'
+- id: thermal_drift_study_v2
+  path: ToDo/thermal-drift-study-v2
+  kind: full study
+  offers: 'a measured study package (v2, 1 January 2027) on thermal bit-flips, exact arithmetic and
+    the correction wall: the X(n) recurrence p-sweep (exact rationals vs float64/float32, dyadic-p
+    control), exact vs float64/float32/snorm16 octonions, GLM exact-answer attestation, a TMR exposure
+    soak, a Hamming SECDED laundering demo and zip probe, and a prime/modular self-check probe with
+    a bare-metal protocol; the recorded perspective is primes as self-referencing checkpoints -- 100%
+    of 2,000 injected single bit-flips in a computed prime set caught by self-verification with no
+    reference copy, 2.6% by float64 plausibility, and Wilson''s theorem breaking on 97.5% of injected
+    intermediate flips; supplied with 25 files, 21 of 21 manifest checks OK, and recorded results'
+  glm_gain:
+    gives: 'an exact measured account of representation drift and of modular self-checking: prime/modular
+      computation is self-referencing checkpointing that detects corruption with no stored reference
+      copy, while float plausibility checks are blind'
+    reaches: the supplied package thermal-drift-study-v2 (STUDY.md §6.2, exp6_prime_probe.py, recorded
+      results/exp6_prime_probe.json); no glm_use path reaches it yet
+    shows: 'supplied exp6 records: prime-set self-verification catches 100% of 2,000 injected bit-flips,
+      float64 plausibility 2.6%, Wilson tripwire breaks on 97.5% of injected intermediate flips; the
+      intake has not yet run the package or its probes against the GLM'
+  disposition:
+    decision: helps
+    basis: 'read 1 January 2027 at triage (Phase 577): the package is a full measured study (v2, 25
+      files, manifest 21 of 21 OK) and the recorded prime self-checking figures answer the owner''s
+      stated interest: a computed prime set caught 100% of 2,000 injected single bit-flips with no
+      reference copy, float64 plausibility caught 2.6%, and Wilson''s theorem broke on 97.5% of injected
+      intermediate flips. The figures are supplied and not yet rerun here, so the item goes on to
+      its scaffolded study with the prime self-checking experiment as the first part to investigate.'
+    date: 1 January 2027
+  stage: study_drafted
+  studies:
+  - THERMAL_DRIFT_STUDY_V2_STUDY
+  last_action: '1 January 2027: scaffolded studies/THERMAL_DRIFT_STUDY_V2_STUDY.md + .yaml; stage
+    study drafted'
+  next_step: 'first part to investigate: the prime self-checking experiment (`exp6_prime_probe.py`,
+    package STUDY.md §6.2); fill in studies/THERMAL_DRIFT_STUDY_V2_STUDY.md (every TO WRITE) and fix
+    its marks before any code, then run the package in a scratch copy and name the tests for `advance
+    thermal_drift_study_v2 tested`'

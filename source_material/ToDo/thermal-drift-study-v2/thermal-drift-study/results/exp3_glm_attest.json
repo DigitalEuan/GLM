@@ -1,0 +1,54 @@
+{
+  "glm_commit": [
+    "3184b63abfb0f8fa4bd5c8ba736d81626d75510e",
+    "2026-12-30T21:46:05+13:00"
+  ],
+  "queries": {
+    "address of golay": {
+      "returncode": 0,
+      "answer_head": [
+        "QUERY   address of golay",
+        "KIND    describe",
+        "ANSWER  golay (lexicon): depth 14, plane-0 mask 0x000220, |v|^2 = 9938997/64",
+        ""
+      ],
+      "exact_rationals_in_answer": [
+        "9938997/64",
+        "93/64",
+        "1241888/1",
+        "93/64",
+        "1241888/1",
+        "1/8"
+      ],
+      "float_literals_in_answer": [],
+      "answer_is_exact": true
+    },
+    "address of monster": {
+      "returncode": 0,
+      "answer_head": [
+        "QUERY   address of monster",
+        "KIND    describe",
+        "ANSWER  monster (lexicon): depth 13, plane-0 mask 0x000120, |v|^2 = 8773277/64",
+        ""
+      ],
+      "exact_rationals_in_answer": [
+        "8773277/64",
+        "101/64",
+        "1098336/1",
+        "101/64",
+        "1098336/1",
+        "1/8"
+      ],
+      "float_literals_in_answer": [],
+      "answer_is_exact": true
+    }
+  },
+  "glm_exact_linalg": {
+    "det_int([[2,1,0],[1,3,1],[0,1,4]])": "18",
+    "expected_exact": "18",
+    "exact_ok": true,
+    "types": {
+      "det_type": "int"
+    }
+  }
+}

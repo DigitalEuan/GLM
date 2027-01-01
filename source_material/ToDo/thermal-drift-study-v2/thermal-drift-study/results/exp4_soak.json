@@ -1,0 +1,40 @@
+{
+  "design": {
+    "duration_s": 2700,
+    "workers": 3,
+    "block": "6x 256^2 float64 DGEMM + 20k-int ALU stream + X(n) p=1009 x1000",
+    "blas_threads": 1,
+    "seed": 20270101,
+    "purpose": "uncorrected-flip detector (TMR) + thermal throttle proxy"
+  },
+  "partA_exposure": {
+    "vulnerable_float_seconds_this_study": 62.0,
+    "machine_hours": 0.051666666666666666,
+    "expected_events": {
+      "meta_2021_fleet_mid": 1.5499999999999997e-05,
+      "meta_2021_fleet_low": 5.166666666666667e-06,
+      "pessimistic_1_per_1000h": 5.1666666666666664e-05
+    },
+    "hours_for_95pct_chance": {
+      "meta_2021_fleet_mid": 10000.0,
+      "meta_2021_fleet_low": 30000.0,
+      "pessimistic_1_per_1000h": 3000.0
+    }
+  },
+  "partB_soak": {
+    "complete": false,
+    "wall_seconds": 1799.2489788532257,
+    "blocks_compared_3way": 167922,
+    "block_wall_ms": {
+      "mean_first100": 9.122786959992482,
+      "mean_last100": 9.77281361997484,
+      "max": 167.5551620000988
+    },
+    "thermal_throttle_proxy": "rising block wall-time => frequency/thermal throttling",
+    "tmr_divergences": [],
+    "uncorrected_flip_candidates": 0,
+    "machine_hours_soak": 1.4993741490443548,
+    "upper_bound_rate_per_machine_hour_95pct": 2.0008348162545606,
+    "note": "0 divergences => no UNcorrected silent flip observed; corrected flips (ECC/parity) are invisible to software by design and are bounded only by hardware logs on the host"
+  }
+}

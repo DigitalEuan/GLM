@@ -1,0 +1,217 @@
+== exp0: environment / thermal instrumentation probe
+{
+  "timestamp_utc": "2027-01-01T05:48:25.061708+00:00",
+  "platform": "Linux-6.12.21-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu": {
+    "model": "INTEL(R) XEON(R) PLATINUM 8575C",
+    "logical_cpus": 3,
+    "cpu_mhz_samples": [
+      "2800.000",
+      "2800.000",
+      "2800.000"
+    ]
+  },
+  "interfaces": {
+    "thermal_zones": [],
+    "hwmon": [],
+    "powercap_rapl": [],
+    "sensors_cli": false,
+    "perf_cli": false,
+    "turbostat_cli": false
+  },
+  "containerized": false,
+  "expected_on_bare_metal": {
+    "linux_temp": "/sys/class/thermal/thermal_zone*/temp or /sys/class/hwmon/hwmon*/temp*_input via lm-sensors (coretemp/k10temp)",
+    "linux_energy": "/sys/class/powercap/intel-rapl:*/energy_uj (RAPL, microjoules); perf stat -e power/energy-pkg/",
+    "windows": "HWiNFO / LibreHardwareMonitor (temp + package power), Intel Power Gadget",
+    "macos": "powermetrics --samplers smc,cpu_power (temp + power), needs sudo"
+  },
+  "verdict": "No thermal or energy counters are exposed in this environment"
+}
+== exp1: X(n) recurrence, exact vs float64/float32, cool vs loaded
+     p   class   var denom_bits f64_ULP_drift   f64_relerr   f32_relerr
+     3   prime  plus        397            78    1.432e-14    7.953e-06
+     3   prime minus        395             0    0.000e+00    8.941e-08
+     5   prime  plus        581            54    8.662e-15    1.062e-05
+     5   prime minus        581             1    1.249e-16    1.416e-07
+     7   prime  plus        702           117    1.340e-14    1.137e-05
+     7   prime minus        702             2    3.608e-16    3.278e-07
+    11   prime  plus        865           100    1.865e-14    7.656e-06
+    11   prime minus        865             1    1.457e-16    3.311e-07
+    13   prime  plus        926            82    1.187e-14    1.328e-05
+    13   prime minus        926             1    1.735e-16    3.267e-07
+    17   prime  plus       1022            26    3.996e-15    1.282e-05
+    17   prime minus       1022             0    0.000e+00    3.065e-08
+    19   prime  plus       1062            83    1.373e-14    8.581e-06
+    19   prime minus       1062             1    1.284e-16    7.108e-08
+    23   prime  plus       1131            46    8.369e-15    1.351e-06
+    23   prime minus       1131             1    1.561e-16    6.219e-08
+    29   prime  plus       1215            90    1.767e-14    1.009e-05
+    29   prime minus       1215             0    0.000e+00    1.728e-07
+    31   prime  plus       1239            39    6.543e-15    7.757e-06
+    31   prime minus       1239             2    4.199e-16    4.049e-08
+  1009   prime  plus       2495           136    2.358e-14    7.542e-06
+  1009   prime minus       2495            34    4.835e-15    6.466e-06
+  2039   prime  plus       2749            69    1.355e-14    2.674e-06
+  2039   prime minus       2749           107    1.343e-14    2.223e-06
+     4  dyadic  plus        502             2    4.088e-16    4.327e-07
+     4  dyadic minus        502             0    0.000e+00    4.470e-08
+     8  dyadic  plus        752             7    1.262e-15    4.522e-07
+     8  dyadic minus        752             0    0.000e+00    2.757e-07
+    16  dyadic  plus       1002             6    7.783e-16    2.091e-07
+    16  dyadic minus       1002             1    2.151e-16    7.022e-08
+  1024  dyadic  plus       2502             4    6.960e-16    5.095e-07
+  1024  dyadic minus       2502             6    8.502e-16    1.256e-07
+    10   other  plus        832           104    1.967e-14    5.589e-06
+    10   other minus        832             0    0.000e+00    7.820e-08
+   100   other  plus       1662            10    1.490e-15    2.700e-06
+   100   other minus       1662             8    1.230e-15    2.297e-06
+  1000   other  plus       2493           162    2.802e-14    1.185e-05
+  1000   other minus       2493             2    2.851e-16    2.961e-06
+{
+  "streams_tested": 38,
+  "runs_each_per_condition": 5,
+  "divergent_streams_within_cool_runs": 0,
+  "divergent_streams_within_loaded_runs": 0,
+  "streams_differing_cool_vs_loaded": 0,
+  "sdc_candidates_total": 0,
+  "note": "0 everywhere => bit-for-bit determinism across identical runs, cool and saturated; no silent data corruption observed at stock settings"
+}
+== exp2: octonions, exact Q vs float64/float32/snorm16, S7 walk
+{
+  "design": {
+    "seed": 20260101,
+    "M_triples": 200,
+    "K_walk_steps": 1000,
+    "formats": [
+      "exact_rational",
+      "float64",
+      "float32",
+      "snorm16"
+    ]
+  },
+  "norm_multiplicativity_defect_max": {
+    "exact_rational": 0.0,
+    "float64": 2.9103830456733704e-11,
+    "float32": 0.015625,
+    "snorm16": 1.1444091796875e-05
+  },
+  "associator": {
+    "exact_associator_size": {
+      "max_component_max": 5912.845714285714,
+      "max_component_mean": 1066.8701213900024
+    },
+    "float64": {
+      "max_abs_err_vs_exact": 9.094947017729282e-13,
+      "max_rel_err_vs_exact": 6.301528641960014e-14
+    },
+    "float32": {
+      "max_abs_err_vs_exact": 0.00067713500334321,
+      "max_rel_err_vs_exact": 0.0002990409378328547
+    },
+    "snorm16": {
+      "max_abs_err_vs_exact": 5910.445738509042,
+      "max_rel_err_vs_exact": 8.606172221846476
+    }
+  },
+  "associator_unit_range_components": {
+    "float64": {
+      "max_abs_err_vs_exact": 2.220446049250313e-16,
+      "max_rel_err_vs_exact": 2.793438557392191e-13
+    },
+    "float32": {
+      "max_abs_err_vs_exact": 1.4210504198364227e-07,
+      "max_rel_err_vs_exact": 5.956796499403629e-05
+    },
+    "snorm16": {
+      "max_abs_err_vs_exact": 5.440977270795844e-05,
+      "max_rel_err_vs_exact": 0.08194175133338337
+    }
+  },
+  "s7_walk": {
+    "exact_rational": {
+      "max_norm_drift_over_walk": 0.0,
+      "final_norm_drift": 0.0,
+      "checksum": "3756b882c98b336855184eb773c85579a46a28d531c0e9e8d4e35ac0d2e7baec"
+    },
+    "float64": {
+      "max_norm_drift_over_walk": 2.220446049250313e-16,
+      "final_norm_drift": 0.0,
+      "checksum": "85120a09d9f024a106806aa173c1a039b49ba2972e8320b35d39dea3680f5630"
+    },
+    "float32": {
+      "max_norm_drift_over_walk": 1.7881395031338343e-07,
+      "final_norm_drift": 2.980232283178452e-08,
+      "checksum": "493b300da54999d286d456f832edfaed613d951948f33d5ec4c9153b8497eebe"
+    },
+    "snorm16": {
+      "max_norm_drift_over_walk": 4.8755410881229366e-05,
+      "final_norm_drift": 7.98699050386098e-06,
+      "checksum": "5a3d55796d6fd55f6b73076ca709b95728eed81846f0933e9c801146a7f30671"
+    }
+  },
+  "s7_walk_determinism": {
+    "runs_per_condition": 5,
+    "identical_within_cool": true,
+    "identical_within_loaded": true,
+    "cool_equals_loaded": true,
+    "sdc_candidates": 0
+  }
+}
+== exp3: GLM exact-layer attestation (read-only; needs ../GLM clone)
+{
+  "glm_commit": [
+    "3184b63abfb0f8fa4bd5c8ba736d81626d75510e",
+    "2026-12-30T21:46:05+13:00"
+  ],
+  "queries": {
+    "address of golay": {
+      "returncode": 0,
+      "answer_head": [
+        "QUERY   address of golay",
+        "KIND    describe",
+        "ANSWER  golay (lexicon): depth 14, plane-0 mask 0x000220, |v|^2 = 9938997/64",
+        ""
+      ],
+      "exact_rationals_in_answer": [
+        "9938997/64",
+        "93/64",
+        "1241888/1",
+        "93/64",
+        "1241888/1",
+        "1/8"
+      ],
+      "float_literals_in_answer": [],
+      "answer_is_exact": true
+    },
+    "address of monster": {
+      "returncode": 0,
+      "answer_head": [
+        "QUERY   address of monster",
+        "KIND    describe",
+        "ANSWER  monster (lexicon): depth 13, plane-0 mask 0x000120, |v|^2 = 8773277/64",
+        ""
+      ],
+      "exact_rationals_in_answer": [
+        "8773277/64",
+        "101/64",
+        "1098336/1",
+        "101/64",
+        "1098336/1",
+        "1/8"
+      ],
+      "float_literals_in_answer": [],
+      "answer_is_exact": true
+    }
+  },
+  "glm_exact_linalg": {
+    "det_int([[2,1,0],[1,3,1],[0,1,4]])": "18",
+    "expected_exact": "18",
+    "exact_ok": true,
+    "types": {
+      "det_type": "int"
+    }
+  }
+}
+All results written to results/*.json

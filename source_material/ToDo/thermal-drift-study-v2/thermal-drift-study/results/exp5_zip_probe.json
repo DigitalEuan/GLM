@@ -1,0 +1,45 @@
+{
+  "zip_sensitivity": {
+    "stream_bytes": 1600000,
+    "zlib9_clean_bytes": 1505728,
+    "compression_ratio": 0.94108,
+    "size_deltas_after_20_different_single_bit_flips": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -2,
+      5,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -2,
+      1,
+      -3,
+      3
+    ],
+    "direct_compare_catches_all": true,
+    "verdict": "single bit-flips change zip size by a few bytes, sign inconsistent -- useless as a detector; direct bitwise comparison is exact"
+  },
+  "laundered_reading": {
+    "payload_bytes": 16384,
+    "bit_flips_injected_into_codewords": 338,
+    "flips_detected_and_corrected_on_read": 338,
+    "delivered_bytes_bit_identical_to_intended": true,
+    "zip_of_delivered_after_flips_equals_zip_of_clean": true,
+    "verdict": "corrected data is bit-identical to intended data; compression (or any function of the data) cannot reveal that errors occurred -- only the correction counter knows"
+  },
+  "counter_is_the_window": {
+    "corrected_errors_visible_in_data": false,
+    "corrected_errors_visible_in_ce_counter": true,
+    "on_bare_metal": "Linux: /sys/devices/system/edac/mc*/mc*/ce_count (+ rasdaemon, mcelog); Windows: WHEA event log; servers: IPMI/BMC SEL",
+    "literature": "Schroeder, Pinheiro & Weber, 'DRAM Errors in the Wild' (SIGMETRICS 2009): Google fleet, 2.5M DIMM-days -- 25,000-75,000 FIT/Mbit correctable; ~1/3 of machines see >=1 CE/year; mean >22,000 CEs/machine/year across affected fleets"
+  }
+}
