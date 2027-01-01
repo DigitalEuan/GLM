@@ -11074,15 +11074,17 @@ items:
     detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
     date: 1 January 2027
     fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
-  last_action: '1 January 2027: tests run again -- 5 of 5 named tests pass (exp6 prime probe, exp1
-    recurrence p-sweep, exp2 octonion probe, exp5 SECDED laundering and zip probe and exp0
-    environment probe, libs numpy 2.6.0 in the run folder); a scratch run of exp0 records this
-    machine (AMD Ryzen 7 3800X, 4 logical CPUs, containerized, Linux 7.0.0-38) and is not
-    byte-identical, as expected; its verdict reads "Some thermal/energy interfaces present; see
-    lists" only because its recursive glob matches the empty /sys/class/powercap/ directory (0
-    counters exist) -- a false positive reported, not adjusted (study section 8); the record
-    stays at tested, I1 met for all five named tests'
-  next_step: 'next parts in order, each named as an item test when its round opens: exp3 (needs a
-    GLM clone at pin 3184b63), exp4 short run only (long soak not run here); then the help round
-    (I3: the GLM exact prime-check module, per THERMAL_DRIFT_STUDY_V2_STUDY section 3); Lean
-    obligations none owed (lean-none on closing the study)'
+  last_action: '1 January 2027: exp4 soak attempted in the intake scratch copy (exp4_soak.py 30,
+    numpy 2.6.0 in the run folder) -- it fails as supplied: NameError: name outfile is not
+    defined at exp4_soak.py line 171 in _write (from line 145 on the first progress write at 100
+    three-way blocks in the 30 s run; from line 147 in a 0 s run, exit 1 in under 1 s); no
+    results/exp4_soak.json is written; the supplied results/exp4_soak_long.log holds the same
+    traceback; Part A arithmetic matches the supplied JSON exactly (31/600 machine-hours). exp4
+    is not added to the named tests because a named failing or hanging test fails the tested
+    stage; the five named tests stay 5 of 5 pass; the record stays at tested; details in
+    THERMAL_DRIFT_STUDY_V2_STUDY section 8'
+  next_step: 'remaining part: exp3 GLM exact-answer attestation (needs a GLM clone at pin
+    3184b63) -- it stays supplied until such a round; then the help round (I3: the GLM exact
+    prime-check module, per THERMAL_DRIFT_STUDY_V2_STUDY section 3); Lean obligations none owed
+    (lean-none on closing the study); note exp4 fails as supplied (NameError in _write) and no
+    soak figure is reproduced'
