@@ -1,0 +1,89 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 1 January 2027 (Phase 597: pre-registration written by hand;
+# no sync).
+
+controls: []
+deciding_figure: 'Pending measurement; 1 assignment rule R-M1; 6 declared cases R1-R6; 5 marks M1-M5;
+  10 required material-data fields; 0 readings run; 0 material records filled.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/tax_index.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: TAX_MEDIUM_ASSIGNMENT_STUDY.md
+  test:
+  - test_tax_index.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: TAX_MEDIUM_ASSIGNMENT_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  met: []
+  missed: []
+perturbations: []
+phase: 597
+predecessors:
+- SCALE_CALIBRATION_STUDY
+- TAX_INDEX_LAW_STUDY
+question: 'Under the settled codeword-tax spectrum (D-029: `T = wQ`, `w in {8, 12, 16, 24}`, denominator
+  `24 + 8Q` of D-028), which rule assigns a TAX value to a real medium, and which material data fixed
+  independently of the refractive index must exist before any TAX reading may run?'
+recomputed_by: 'pending measurement'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-the-independent-material-data-record
+  heading: 2. The independent material-data record
+- anchor: 3-declared-cases
+  heading: 3. Declared cases
+- anchor: 4-marks-declared-before-measurement
+  heading: 4. Marks declared before measurement
+- anchor: 5-what-this-study-does-not-claim
+  heading: 5. What this study does not claim
+- anchor: 6-files-and-status
+  heading: 6. Files and status
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'The TAX-to-medium assignment rule and the independent material data needed before any TAX reading'
+verdict: 'Pending measurement after pre-registration: the study declares assignment rule R-M1 — the
+  Golay weight is the valence-electron count `v` per neutral formula unit from the periodic table, admitted
+  only when `v in {8, 12, 16, 24}` and refused by name otherwise — declares the 10-field material-data
+  record (formula unit, valence count, phase, conditions, probe frequency, provenance, measurement kind,
+  uncertainty, fail line and non-circularity declaration), and carries the refusals for mixtures, elements
+  without a group-number valence count, incomplete records and index-based assignment. No reading runs,
+  no material record is filled and no code is written.'
+wobble_deps: []

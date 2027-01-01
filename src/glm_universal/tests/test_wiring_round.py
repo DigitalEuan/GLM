@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 1 January 2027 (pre-registration draft): the new study manifest `TAX_MEDIUM_ASSIGNMENT_STUDY.yaml` adds one manifest with no dotted report name, so the study pins follow the live census (385 manifests to 386, 356 resolvable names stays 356, 29 no-name manifests to 30); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 1 January 2027 (Phase 596): `TAX_INDEX_LAW_STUDY` gains a resolvable report name and the new cold `reasoning/tax_index.py` is declared measurement-only, so the pins follow the live census (385 manifests with 356 resolvable names and 29 no-name manifests; 402 reasoning modules with 315 reached and 87 declared); the changed `runtime/toolbox.py` is not a reasoning module or tool, so the tool, opening, intake and study-ref counts do not change.*
 *Last altered 1 January 2027 (pre-registration draft): the new study manifest `TAX_INDEX_LAW_STUDY.yaml` adds one manifest with no dotted report name, so the study pins follow the live census (384 manifests to 385, 355 resolvable names stays 355, 29 no-name manifests to 30); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 1 January 2027 (Phase 593): `FRAME_THREE_PLUS_ONE_FULL_STUDY` gains a resolvable report name, so the study pins follow the live census (384 manifests with 355 resolvable names and 29 no-name manifests); the changed `reasoning/frame_three_plus_one.py` and the new `tests/test_frame_three_plus_one_full.py` are not reasoning modules or tools, so those counts do not change.*
@@ -366,9 +367,9 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 89
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 385
+    assert studies["manifests"] == 386
     assert studies["with_resolvable_names"] == 356
-    assert studies["no_dotted_name"] == 29
+    assert studies["no_dotted_name"] == 30
     assert studies["unresolved"] == []
     intake = report["intake"]
     assert intake["records"] == 69
