@@ -1,0 +1,91 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 1 January 2027 (Phase 605: pre-registration written by hand; no sync).
+
+controls: []
+deciding_figure: 'Baseline 23 passed, 3 failed in test_nl_composition.py; live harvest 1,903 records
+  (45 prose, 568 YAML, 87 derivations, 1,203 structured records); declared minima yaml 542, derivations
+  87; test pins 1,877; stored report stale; 0 files to change under runtime/ or evaluation/.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code: []
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: HARVEST_COUNT_DRIFT_TWO_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: HARVEST_COUNT_DRIFT_TWO_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - T1
+  - T2
+  - T3
+  - T4
+  - T5
+  - T6
+  - T7
+  - T8
+  met: []
+  missed: []
+perturbations: []
+phase: 605
+predecessors:
+- HARVEST_COUNT_DRIFT_STUDY
+- LANGUAGE_PIN_LEVEL_STUDY
+- SCALE_CALIBRATION_STUDY
+question: 'Can the queued test_nl_composition.py harvest count drift — the live harvest count of
+  1,903 records and 568 YAML records against pins of 1,877 and 542, plus a stale stored measurement
+  — be repaired as a separate housekeeping round, with no runtime logic change, no label edit, the
+  iron catch test unchanged and the holds kept?'
+recomputed_by: (hand-written argument; nothing to recompute)
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-marks-declared-before-any-edit
+  heading: 1. Marks, declared before any edit
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-files-and-scope
+  heading: 3. Files and scope
+- anchor: 4-what-this-study-does-not-claim
+  heading: 4. What this study does not claim
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Harvest count drift, second pass: level the nl_composition pins and stored report to the live harvest'
+verdict: 'Pre-registered only; no pin, task, test or stored-report edit yet. The live harvest on
+  the current tree reads 1,903 records, with 568 YAML records and 87 derivations. Two later study
+  manifests gave the growth from the pinned 1,877 records (542 YAML). The test_nl_composition.py
+  baseline fails 3 of 26 tests: count pins, live-check count pins and the stale stored measurement.
+  This round will raise HARVEST_MINIMUMS for yaml to the live count, update the exact total pins
+  in the test file, re-take the stored report with its own writer, and bring NL_COMPOSITION_STUDY.md
+  and its manifest level. This study own manifest adds one YAML record, so the pins will use the
+  measured counts after the manifest joins.'
+wobble_deps: []
