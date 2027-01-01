@@ -12,7 +12,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Created 1 January 2027 (pre-registration before any CLI result code, report or measurement exists; Phase 565, committed as 63fa28f1). Last altered 1 January 2027 (Phase 566: measured result; marks C1-C4 met).*
+*Created 1 January 2027 (pre-registration before any CLI result code, report or measurement exists; Phase 565, committed as 63fa28f1). Last altered 1 January 2027 (Phase 567 review; marks C1-C4 still met).*
 
 ## 1. What this study pre-registers
 
@@ -85,6 +85,8 @@ None of these marks is marked met before measurement.
 **Measured result.** All 4 marks hold: C1, C2, C3 and C4 are met. The report ran the real CLI on the 12 declared cases. All 12 cases have `rows_present`, `keys_ok`, `rows_match`, `plain_phrases`, `plain_code_agrees`, `result_code_expected`, `refusal_ok` and `verify_rows_match` true. Coverage is `--ask` 4 cases and 4 rows, `--converse` 2 cases and 3 rows, `--steps` 2 cases and 2 rows, `--python` 2 cases and 2 rows, and `--reverse` 2 cases and 2 rows; every row has all 16 result keys. The 5 refusal controls (`--ask nonsense gibberish`, `--python 1 / 0`, `--reverse entails: 2 + 2 = 5`, `--steps nonsense gibberish`, `--converse why?`) each give `status="refused"`, a non-empty `refusal`, `boundary="refused"`, `replayed=None` and exit 1. Under `--verify-tct`, the 6 answered cases with a column-3 script (`--ask verify`, `--ask say:`, `--ask 2 + 2`, `--python 2 + 2`, `--reverse say:`, `--steps` sum) report `replayed=True` and `boundary="certified"`; the 2 `--converse` rows have no column 3 and report `replayed=None`. `-q verify force = mass * acceleration --result --verify-tct` prints the same row as `GLM.routed_result(...).as_dict()` with code 0. The exactness scan finds 0 float sites and 0 certain float divisions on the two new modules.
 
 One measured limit is recorded. The refused `--python` and `--reverse` rows carry the result model's generic refusal text (`the surface refused without naming a reason`), because the unchanged `from_routed` rule does not read those surface texts as words of refusal. The plain modes still name their own reason (`PYTHON_ERROR`, `UNREADABLE`) and exit 1. This study keeps `from_routed` unchanged, so the limit stays recorded.
+
+**Review pass (Phase 567).** A fresh read removed the trivial `_row` wrapper and unneeded row fields in `evidence_cli.py`, replaced `__import__("GLM")` with a plain import in the report, and moved the five `GLM.py` hooks behind one helper `_print_cli_results`. The measurement and marks are unchanged: C1-C4 met 4 of 4.
 
 ## 5. What this study does not claim
 

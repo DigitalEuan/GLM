@@ -50,6 +50,7 @@ reading changes no answer.  Phase 566 (``studies/EVIDENCE_CLI_RESULT_STUDY.md``)
 extends the same reading to ``--ask``, ``--converse``, ``--steps``,
 ``--python`` and ``--reverse``.
 
+*Last altered 1 January 2027 (Phase 567 review: the five `--result` branches share one helper `_print_cli_results`; behavior unchanged).*
 *Last altered 1 January 2027 (Phase 566: `--result` covers the five remaining command-line modes through `runtime/evidence_cli.py`; default output and every answer unchanged).*
 
 *Last altered 29 December 2026 (T8 batch 36: the interactive surface sends each question through the same router as `-q`, so phrased toolbox answers -- the analogy pilot among them -- answer in the REPL; its summary line says `ok  routed` for a surface with no three-column trace).*
@@ -881,49 +882,39 @@ def main(argv: Optional[Sequence[str]] = None,
                 return 2
             sources.append(path.read_text(encoding="utf-8"))
         if args.result:
-            from glm_universal.runtime import evidence_cli as evc
-            return _print_cli_result_rows(
-                out_stream,
-                evc.python_rows(sources, replay=args.verify_tct))
+            return _print_cli_results(out_stream, "python_rows", sources,
+                                      args.verify_tct)
         return _speak_python(out_stream, sources, columns, args.format,
                              args.verify_tct)
 
     # ----- reverse Three Column Thinking -----
     if args.reverse:
         if args.result:
-            from glm_universal.runtime import evidence_cli as evc
-            return _print_cli_result_rows(
-                out_stream,
-                evc.reverse_rows(args.reverse, replay=args.verify_tct))
+            return _print_cli_results(out_stream, "reverse_rows", args.reverse,
+                                      args.verify_tct)
         return _speak_reverse(out_stream, args.reverse, columns, args.format,
                               args.verify_tct)
 
     # ----- the stepwise planner -----
     if args.steps:
         if args.result:
-            from glm_universal.runtime import evidence_cli as evc
-            return _print_cli_result_rows(
-                out_stream,
-                evc.steps_rows(args.steps, replay=args.verify_tct))
+            return _print_cli_results(out_stream, "steps_rows", args.steps,
+                                      args.verify_tct)
         return _speak_steps(out_stream, args.steps, columns, args.format,
                             args.verify_tct)
 
     # ----- discourse state: one conversation over every surface -----
     if args.converse:
         if args.result:
-            from glm_universal.runtime import evidence_cli as evc
-            return _print_cli_result_rows(
-                out_stream,
-                evc.converse_rows(args.converse, replay=args.verify_tct))
+            return _print_cli_results(out_stream, "converse_rows",
+                                      args.converse, args.verify_tct)
         return _converse(out_stream, args.converse)
 
     # ----- the connected path: every surface, no flag -----
     if args.ask:
         if args.result:
-            from glm_universal.runtime import evidence_cli as evc
-            return _print_cli_result_rows(
-                out_stream,
-                evc.ask_rows(args.ask, replay=args.verify_tct))
+            return _print_cli_results(out_stream, "ask_rows", args.ask,
+                                      args.verify_tct)
         return _ask_connected(out_stream, args.ask, columns, args.format,
                               args.verify_tct, args.check_script_exactness)
 
@@ -1027,6 +1018,16 @@ def _print_cli_result_rows(out: "Out",
     failed = any(row["status"] not in ("answered", "open")
                  or row["replayed"] is False for row in rows)
     return 1 if failed else 0
+
+
+def _print_cli_results(out: "Out", reader: str, values: Sequence[str],
+                       replay: bool) -> int:
+    """Run one ``runtime.evidence_cli`` reader (named ``<mode>_rows``) and
+    print its rows as one JSON list (Phase 566; one shared helper since the
+    Phase 567 review)."""
+    from glm_universal.runtime import evidence_cli
+    return _print_cli_result_rows(
+        out, getattr(evidence_cli, reader)(values, replay=replay))
 
 
 def _print_results(out: "Out", session: GeometricSession,

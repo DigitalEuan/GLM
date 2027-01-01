@@ -8,6 +8,8 @@ marks C1-C4.  It is cold: no answering path calls it.
 
 *Created 1 January 2027 (Phase 566: implementation of
 EVIDENCE_CLI_RESULT_STUDY, declared before this module existed).*
+*Last altered 1 January 2027 (Phase 567 review: plain `import GLM` in the
+`-q` preservation check; no measurement change).*
 """
 
 from __future__ import annotations
@@ -351,9 +353,10 @@ def coverage_report(cases: Sequence[Dict[str, object]]
 
 def q_result_report() -> Dict[str, object]:
     """The unchanged ``-q ... --result`` row against ``routed_result``."""
+    import GLM
+
     from .session import GeometricSession
 
-    GLM = __import__("GLM")
     session = GeometricSession()
     expected = GLM.routed_result(session, _ASK_VERIFY, replay=True).as_dict()
     expected_json = json.loads(json.dumps([expected]))

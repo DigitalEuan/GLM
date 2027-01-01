@@ -4,7 +4,8 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 January 2027 (Phase 566: measured result; marks C1-C4 met).
+# Last altered 1 January 2027 (Phase 566: measured result; Phase 567 review:
+# modules and CLI hooks simplified, marks C1-C4 still met).
 
 controls:
 - description: 'Coverage of --result on --ask, --converse, --steps, --python and --reverse, with one row per input text and all 16 result keys.'

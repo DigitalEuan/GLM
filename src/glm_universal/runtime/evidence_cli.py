@@ -9,6 +9,9 @@ default output or surface changes.  The report is cold.
 
 *Created 1 January 2027 (Phase 566: implementation of
 EVIDENCE_CLI_RESULT_STUDY, declared before this module existed).*
+*Last altered 1 January 2027 (Phase 567 review: removed the `_row` wrapper,
+shortened the refused conversation row and noted that conversation rows
+ignore `replay`; the measured result and marks are unchanged).*
 """
 
 from __future__ import annotations
@@ -34,17 +37,13 @@ __all__ = ["ask_rows", "converse_rows", "steps_rows", "python_rows",
            "reverse_rows"]
 
 
-def _row(result: _evm.Result) -> Dict[str, object]:
-    return result.as_dict()
-
-
 def ask_rows(texts: Sequence[str], replay: bool = False
              ) -> List[Dict[str, object]]:
     """``--ask TEXT --result``: one row per text through the router."""
     session = _GeometricSession()
     return [
-        _row(_evm.from_routed(text, _router.route(session, text),
-                              replay=replay))
+        _evm.from_routed(text, _router.route(session, text),
+                         replay=replay).as_dict()
         for text in texts
     ]
 
@@ -57,7 +56,8 @@ def python_rows(sources: Sequence[str], replay: bool = False
     for source in sources:
         payload, answered, body = _speak_text(source, bridge)
         routed = _router.Routed("python", answered, body, payload=payload)
-        rows.append(_row(_evm.from_routed(source, routed, replay=replay)))
+        rows.append(_evm.from_routed(source, routed,
+                                     replay=replay).as_dict())
     return rows
 
 
@@ -71,7 +71,8 @@ def reverse_rows(texts: Sequence[str], replay: bool = False
                 else f"refused: {answer.refusal}: {answer.reason}")
         routed = _router.Routed("reverse", answer.answered, body,
                                 payload=answer)
-        rows.append(_row(_evm.from_routed(text, routed, replay=replay)))
+        rows.append(_evm.from_routed(text, routed,
+                                     replay=replay).as_dict())
     return rows
 
 
@@ -93,13 +94,16 @@ def steps_rows(texts: Sequence[str], replay: bool = False
             verified = bool(_run_column3(script).get("verified"))
             changes["replayed"] = verified
             changes["boundary"] = "certified" if verified else "uncertified"
-        rows.append(_row(dataclasses.replace(result, **changes)))
+        rows.append(dataclasses.replace(result, **changes).as_dict())
     return rows
 
 
 def converse_rows(texts: Sequence[str], replay: bool = False
                   ) -> List[Dict[str, object]]:
-    """``--converse TEXT --result``: one row per turn, one conversation."""
+    """``--converse TEXT --result``: one row per turn, one conversation.
+
+    Conversation rows have no column 3, so ``replay`` is ignored; the
+    parameter keeps the five readers' signatures the same."""
     conversation = _Discourse(_GeometricSession(), surfaces=True)
     rows: List[Dict[str, object]] = []
     for text in texts:
@@ -112,7 +116,7 @@ def converse_rows(texts: Sequence[str], replay: bool = False
                 kind="refused", answer="", boundary="refused",
                 budget={"turn": turn_index},
                 refusal=f"{error.reason}: {error}")
-            rows.append(_row(result))
+            rows.append(result.as_dict())
             continue
         turn = conversation.turns[-1]
         result = _evm.from_solution(turn.asked, solution, replay=False)
@@ -120,7 +124,7 @@ def converse_rows(texts: Sequence[str], replay: bool = False
         if (turn.index > 0 or turn.binding is not None) \
                 and "dialogue" not in evidence:
             evidence = evidence + ("dialogue",)
-        rows.append(_row(dataclasses.replace(
+        rows.append(dataclasses.replace(
             result, question=text, surface="conversation",
-            evidence=evidence, budget={"turn": turn.index})))
+            evidence=evidence, budget={"turn": turn.index}).as_dict())
     return rows
