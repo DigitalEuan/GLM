@@ -4,17 +4,17 @@
 
 **Question.** After decisions D-027, D-028 and D-029 settle the κ name, the tick budget `24 + 8Q` and the codeword tax spectrum `T = wQ`, what exact codeword taxes, anchor-free refractive indices and ceiling follow, and does the law refuse invalid weights, the retired integer spectrum and every medium reading while the TAX-to-medium assignment and independent material data are missing?
 
-**Verdict.** Pending measurement after pre-registration: this study declares the exact model-side consequences of gates G1 and G3 for the codeword weights `w in {8, 12, 16, 24}`, the vacuum identity `n(8Q) = 1`, the values `1.057479`, `1.114959` and the ceiling `1.229919` below the retired integer ceiling `1.770080`, and the refusal of invalid weights, the retired integer spectrum and every material reading. No index is read from a material, no runtime constant is edited and no held check runs.
+**Verdict.** Yes, for the model-side law on the declared cases. `reasoning/tax_index.py` gives the codeword taxes `T = wQ` for `w in {8, 12, 16, 24}`, the vacuum identity `n(8Q) = 1`, the values `1.057479` (w = 12), `1.114959` (w = 16) and the ceiling `1.229919` (w = 24) below the retired integer ceiling `1.770080`, and refuses weights 0, 4 and 20, the retired integer spectrum, a non-codeword tax and every material reading with `material_data_missing`. No index is read from a material, no runtime constant is edited and no held check runs.
 
-**Deciding figure.** Pending measurement; 6 declared cases C1-C6 and 5 marks H1-H5; no material reading.
+**Deciding figure.** 5 of 5 marks H1-H5 met: 6 of 6 declared cases C1-C6 pass with 0 wrong; index values `1.000000`, `1.057479`, `1.114959` and ceiling `1.229919` against the retired integer `1.770080`; 0 float sites; 5 focused tests pass.
 
-**Recomputed by.** `pending measurement`
+**Recomputed by.** `glm_universal.reasoning.tax_index.tax_index_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
 
-*Created 1 January 2027 (pre-registration before any code, report or measurement exists; Phase 595).*
+*Created 1 January 2027 (pre-registration before any code, report or measurement exists; Phase 595). Last altered 1 January 2027 (Phase 596: measured result; marks H1-H5 met).*
 
 ## 1. What this study pre-registers
 
@@ -51,7 +51,11 @@
 | **H4** | refusal safety | C5 refuses weights 0, 4, 20 and the retired integer spectrum by name; C6 refuses a material reading with `material_data_missing`; 0 wrong |
 | **H5** | integrity | exactness scan finds 0 float sites; 5 focused tests pass; no stored measurement re-taken, no held check and no Lean build or Lean claim |
 
-**Declared before code.** Marks H1-H5 and cases C1-C6 are declared here before `reasoning/tax_index.py`, `tests/test_tax_index.py` or the report exists.
+**Declared before code.** Marks H1-H5 and cases C1-C6 were declared before `reasoning/tax_index.py`, `tests/test_tax_index.py` or the report existed.
+
+**Yes.** All 5 marks hold: H1-H5 met.
+
+**Result (measured 1 January 2027).** `tax_index_report()` gives `wrong = 0` and marks H1-H5 all true. Case C1: the taxes are exactly `wQ` for `w = 8, 12, 16, 24`, the budget is `24 + 8Q`, and `n(8) = 1` exactly. Cases C2-C3: the indices print `1.057479` and `1.114959` and equal `(24 + wQ)/(24 + 8Q)` exactly; the values strictly increase with weight. Case C4: `n(24)` prints `1.229919`, equals `ceiling()`, and lies below the retired integer ceiling printed `1.770080` and below `2`. Case C5: weights 0, 4 and 20, the `integer` spectrum and a non-codeword tax are refused by name. Case C6: `medium_reading("diamond")` is refused with reason `material_data_missing`, no answer, and no index used. The exactness scan finds 0 float sites and no certain float division; the 5 focused tests pass.
 
 ## 4. What this study does not claim
 
@@ -61,8 +65,8 @@
 
 ## 5. Files and status
 
-* Planned code: `src/glm_universal/reasoning/tax_index.py`.
-* Planned test: `src/glm_universal/tests/test_tax_index.py` (5 tests).
+* Code: `src/glm_universal/reasoning/tax_index.py`, declared measurement-only in `runtime/toolbox.py`.
+* Test: `src/glm_universal/tests/test_tax_index.py` (5 tests pass).
 * Prior study: `studies/SCALE_CALIBRATION_STUDY.md` §4.3.
 * This study: `studies/TAX_INDEX_LAW_STUDY.md` and `studies/TAX_INDEX_LAW_STUDY.yaml`.
-* Status: open, pre-registered.
+* Status: closed, measured; no TAX reading and no stored measurement re-taken.

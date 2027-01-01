@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 1 January 2027 (Phase 596: `reasoning/tax_index.py` is declared
+measurement-only in :data:`MEASUREMENT_ONLY` -- the cold helper for the
+settled codeword-tax index law, read by its tests and
+`TAX_INDEX_LAW_STUDY`; no query asks it and no tool is added).
+
 Last altered 1 January 2027 (Phase 585: `tool prime checkpoint` reaches
 `reasoning/prime_checkpoint.py`, the help round of mark I3 of
 `studies/THERMAL_DRIFT_STUDY_V2_STUDY.md` -- the three declared questions on a
@@ -2897,6 +2902,11 @@ def _source(arg: str) -> ToolResult:
 
 
 MEASUREMENT_ONLY: Mapping[str, str] = {
+    "tax_index": "the cold helper of TAX_INDEX_LAW_STUDY (Phase 596): the "
+                 "settled codeword-tax spectrum, anchor-free index values, "
+                 "ceiling and refusals under D-028 and D-029, read by its "
+                 "tests and study; no query asks it and no material index "
+                 "is read",
     "exact_arithmetic_study": "the §8 I3 measurement of "
                               "EXACT_ARITHMETIC_STUDY: the nine decisions of "
                               "its §4 answered by the exact engine, the "

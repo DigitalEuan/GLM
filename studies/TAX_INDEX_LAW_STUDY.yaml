@@ -4,11 +4,12 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 January 2027 (Phase 595: pre-registration written by hand;
-# no sync).
+# Last altered 1 January 2027 (Phase 596: closed result by hand; no sync).
 
 controls: []
-deciding_figure: 'Pending measurement; 6 declared cases C1-C6 and 5 marks H1-H5; no material reading.'
+deciding_figure: '5 of 5 marks H1-H5 met: 6 of 6 declared cases C1-C6 pass with 0 wrong; index values
+  `1.000000`, `1.057479`, `1.114959` and ceiling `1.229919` against the retired integer `1.770080`; 0 float
+  sites; 5 focused tests pass.'
 directives: []
 evidence: []
 faculty: unknown
@@ -41,17 +42,22 @@ marks:
   - H3
   - H4
   - H5
-  met: []
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
   missed: []
 perturbations: []
-phase: 595
+phase: 596
 predecessors:
 - SCALE_CALIBRATION_STUDY
 question: After decisions D-027, D-028 and D-029 settle the κ name, the tick budget `24 + 8Q` and the
   codeword tax spectrum `T = wQ`, what exact codeword taxes, anchor-free refractive indices and ceiling
   follow, and does the law refuse invalid weights, the retired integer spectrum and every medium reading
   while the TAX-to-medium assignment and independent material data are missing?
-recomputed_by: 'pending measurement'
+recomputed_by: '`glm_universal.reasoning.tax_index.tax_index_report`'
 related: []
 reversibility:
   class: unknown
@@ -69,14 +75,15 @@ sections:
   heading: 4. What this study does not claim
 - anchor: 5-files-and-status
   heading: 5. Files and status
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'The anchor-free TAX index law under the settled gates: exact spectrum, ceiling and refusals'
-verdict: 'Pending measurement after pre-registration: this study declares the exact model-side consequences
-  of gates G1 and G3 for the codeword weights `w in {8, 12, 16, 24}`, the vacuum identity `n(8Q) = 1`,
-  the values `1.057479`, `1.114959` and the ceiling `1.229919` below the retired integer ceiling `1.770080`,
-  and the refusal of invalid weights, the retired integer spectrum and every material reading. No index
-  is read from a material, no runtime constant is edited and no held check runs.'
+verdict: 'Yes, for the model-side law on the declared cases. `reasoning/tax_index.py` gives the codeword
+  taxes `T = wQ` for `w in {8, 12, 16, 24}`, the vacuum identity `n(8Q) = 1`, the values `1.057479`
+  (w = 12), `1.114959` (w = 16) and the ceiling `1.229919` (w = 24) below the retired integer ceiling
+  `1.770080`, and refuses weights 0, 4 and 20, the retired integer spectrum, a non-codeword tax and every
+  material reading with `material_data_missing`. No index is read from a material, no runtime constant is
+  edited and no held check runs.'
 wobble_deps: []
