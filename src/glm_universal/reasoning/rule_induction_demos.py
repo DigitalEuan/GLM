@@ -2,6 +2,11 @@
 
 Created 30 December 2026 (Phase 513).
 
+*Last altered 1 January 2027 (Phase 575: :func:`parse_answer` returns one
+rational answer in the reader's own rendered form, or ``None``; the
+conversation question layer reads a reply through it
+(``studies/RULE_DEMO_CONVERSATION_STUDY.md``).*
+
 *Last altered 30 December 2026 (Phase 536): when no declared rule fits every
 demonstration, the `law` refusal ranks the declared operations of the family by
 agreement count: each record gives the operation, its words, how many
@@ -219,7 +224,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 __all__ = ["OPERATIONS", "COMPOUNDS", "AFFINE_FAMILY", "fit_affine",
            "UNARY_OPERATIONS", "parse_demonstration", "parse_inputs",
            "parse_unary_demonstration", "parse_unary_input",
-           "fits", "apply_rule", "solve_for", "check_answer",
+           "parse_answer", "fits", "apply_rule", "solve_for", "check_answer",
            "test_hypothesis", "induce_rule",
            "work_out", "fits_unary", "apply_unary", "induce_unary",
            "work_out_unary",
@@ -2063,3 +2068,16 @@ def render(value: Fraction) -> str:
     if value.denominator == 1:
         return str(value.numerator)
     return f"{value.numerator}/{value.denominator}"
+
+
+def parse_answer(text: str) -> Optional[str]:
+    """One rational answer as :func:`render` shows it, or ``None``.
+
+    Whitespace, trailing ``?.!`` and one pair of surrounding quotes are
+    stripped before the reader's own number function reads it.
+    """
+    said = str(text).strip().rstrip("?.!").strip()
+    if len(said) >= 2 and said[0] == said[-1] and said[0] in "'\"":
+        said = said[1:-1]
+    value = _number(said)
+    return None if value is None else render(value)

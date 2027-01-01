@@ -7,11 +7,11 @@
 # Last altered 1 January 2027 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'Pre-registered follow-up: on the declared cases a `tool rule demos 0, 0 -> 0 ? 2, 2`
-  turn asks for input `1, 1` with add 2, subtract 0, reverse subtract 0, multiply 1, average 1; the reply
-  `1, 1 -> 2` reads `add` and answers `4`; `1, 1 -> 1` asks again and `1, 2 -> 2` reads `multiply` and
-  answers `4`; `1, 1 -> 7` stays a `law` refusal; a unary turn `0 -> 0 ? 5` asks for input `1` and the
-  reply `1 -> 2` reads `double` and answers `10`; 0 wrong; marks R1-R5 declared before code.'
+deciding_figure: '5 of 5 marks R1-R5 met: `tool rule demos 0, 0 -> 0 ? 2, 2` asks for input `1, 1` with
+  add 2, subtract 0, reverse subtract 0, multiply 1, average 1; the reply `1, 1 -> 2` reads `add` and
+  answers `4`; `1, 1 -> 1` asks again at input `1, 2` and `1, 2 -> 2` reads `multiply` and answers `4`;
+  `1, 1 -> 7` stays a `law` refusal; a unary turn `0 -> 0 ? 5` asks for input `1` and the reply `1 ->
+  2` reads `double` and answers `10`; 0 wrong; 0 float sites; 4 focused tests pass.'
 directives:
 - D21
 evidence: []
@@ -19,16 +19,18 @@ faculty: unknown
 file_refs:
   code:
   - reasoning/rule_induction_demos.py
+  - reasoning/timed_question.py
   - runtime/colour_question.py
   - runtime/conversation.py
+  - runtime/rule_demo_question.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - runtime/rule_demo_question.py
-  - tests/test_rule_demo_conversation.py
+  missing: []
   prose: RULE_DEMO_CONVERSATION_STUDY.md
-  test: []
+  test:
+  - test_rule_demo_conversation.py
+  - test_wiring_round.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -48,7 +50,12 @@ marks:
   - R3
   - R4
   - R5
-  met: []
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
   missed: []
 perturbations: []
 phase: 0
@@ -57,7 +64,7 @@ question: When `tool rule demos` refuses a demonstration read as ambiguous and a
   can the conversation hold that ask open across turns, read the reply as a new worked demonstration and
   answer the original pair, for binary and unary demonstrations alike, without a wrong answer and without
   moving any existing answer?
-recomputed_by: — (pre-registration; nothing to recompute yet)
+recomputed_by: '`glm_universal.runtime.rule_demo_question.rule_demo_question_report`'
 related: []
 reversibility:
   class: unknown
@@ -75,15 +82,16 @@ sections:
   heading: 4. What this study does not claim
 - anchor: 5-files-and-status
   heading: 5. Files and status
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: The rule-demo ask held open across turns — a separating demonstration read back in the conversation
-verdict: 'Not measured. This document pre-registers a conversation-held rule-demo ask: an ambiguous `tool
-  rule demos` turn leaves a question open that names the separating input and each tied rule''s exact
-  answer; a reply giving a rational answer or a worked demonstration for that input is read back as a
-  new demonstration, the question is rewritten with that demonstration before `?`, and the unique rule
-  answers the original pair; a reply that fits no tied rule stays the reader''s refusal; an off-input
-  or malformed reply is refused by the question layer. Marks R1-R5 are declared before code.'
+verdict: 'Yes. The conversation now holds a rule-demo ask open: an ambiguous `tool rule demos` turn leaves
+  a question open that names the separating input and each tied rule''s exact answer; a reply giving a
+  rational answer or a worked demonstration for that input is read back as a new demonstration, the question
+  is rewritten with that demonstration before `?`, and the unique rule answers the original pair; a reply
+  that fits no tied rule stays the reader''s refusal; an off-input or malformed reply is refused by the
+  question layer and the ask stays open. All five declared marks R1-R5 are met across the declared cases
+  A-G with 0 wrong, and 4 focused tests pass.'
 wobble_deps: []
