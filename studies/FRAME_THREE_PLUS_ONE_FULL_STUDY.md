@@ -4,17 +4,17 @@
 
 **Question.** Can `tool frame` in 3+1 dimensions on exact rational four-component states `E,px,py,pz` answer improper Lorentz maps, maps times a change of units, and proper orthochronous maps with eigenvalue -1 (the full 13-family set of `frame_plane.py` carried to 3+1), with 0 wrong answers, without changing any earlier 3+1, 1+2 or 1+1 answer, and refusing every task it cannot decide?
 
-**Verdict.** Not yet measured: this is a draft pre-registration written at intake.
+**Verdict.** Yes, within the declared full family set and on the declared cases. `tool frame` in 3+1 dimensions now uses the 13 families of `frame_plane.py`: the four Lorentz components (`lorentz`, `lorentz_parity`, `lorentz_time`, `lorentz_pt`), `reflection`, their unit scalings, plus identity, units, rotation and boost. A proper factor `B` is fitted through four Cayley charts (identity and the three π rotations), so proper orthochronous maps with eigenvalue -1 are answered. All declared cases H1a-H4c give the declared answers with 0 wrong (H1a `2,1,-1,-1`; H1b `-2,1,1,1`; H1c `-2,-1,-1,-1`; H1d `2,1,1,-1`; H2a `28/3,26/3,0,0`; H2b `4,-2,-2,0`; H3a `2,-1,-1,0`; H3b `2,1,-1,1`), the shear, outside-span, one-pair, irrational-scale and two-pair sets are refused, the Phase 590 report is unchanged, and 5 focused tests pass.
 
-**Deciding figure.** Not yet measured: this is a draft pre-registration.
+**Deciding figure.** 5 of 5 marks H1-H5 met: H1a-H1d improper answers 2,1,-1,-1 / -2,1,1,1 / -2,-1,-1,-1 / 2,1,1,-1; H2a-H2b units answers 28/3,26/3,0,0 and 4,-2,-2,0 with norm scale 4; H3a-H3b eigenvalue -1 answers 2,-1,-1,0 and 2,1,-1,1; H2c, H3c, H4a-H4c refused; 0 wrong; Phase 590 report marks all met; 0 float sites; 5 focused tests pass.
 
-**Recomputed by.** pending measurement
+**Recomputed by.** `glm_universal.reasoning.frame_three_plus_one.full_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
 
-*Created 1 January 2027 (pre-registration before any 3+1 full-family code, report or measurement exists; Phase 592).*
+*Created 1 January 2027 (pre-registration before any 3+1 full-family code, report or measurement exists; Phase 592). Last altered 1 January 2027 (Phase 593: measured result; marks H1-H5 met).*
 
 ## 1. What this study pre-registers
 
@@ -59,7 +59,9 @@
 | **H4** | refusal safety: shear (H4a), outside the span (H4b) and one pair (H4c) are refused with a reason or an ask; 0 wrong | `full_report()` and the focused tests |
 | **H5** | integrity and routing: the Phase 590 report still meets G1-G5 with its cases unchanged under `PHASE_590_FAMILIES`; 1+2 and 1+1 routing unchanged; 0 float sites in the changed module; 5 focused tests pass; no stored measurement re-taken, no held check, no Lean build or Lean claim | `full_report()`, the focused tests and the record |
 
-**Declared before code.** Marks H1-H5 and cases H1a-H4c were declared before any full-family code, report or test existed. **Yes.** Not yet measured.
+**Declared before code.** Marks H1-H5 and cases H1a-H4c were declared before any full-family code, report or test existed. **Yes.** All 5 marks hold: H1-H5 met.
+
+**Result (measured 1 January 2027).** Cases H1a-H1d answer `2,1,-1,-1`, `-2,1,1,1`, `-2,-1,-1,-1` and `2,1,1,-1` with the Minkowski norm kept and the named component fitting. Cases H2a-H2b answer `28/3,26/3,0,0` and `4,-2,-2,0` with the Minkowski norm scaled by 4; the irrational-scale case H2c is refused. Cases H3a-H3b answer `2,-1,-1,0` and `2,1,-1,1`, with the `rotation` family fitting the π rotation matrix and the `lorentz` family fitting the eigenvalue -1 proper map; the two-pair set H3c is refused with an ask. The shear H4a is refused as unfit, the outside-span H4b and one-pair H4c refusals carry an ask, and the wrong-answer count is 0. The Phase 590 report still meets all marks G1-G5 with its cases unchanged under `PHASE_590_FAMILIES`, the exactness scan finds 0 float sites, and the 5 focused tests pass.
 
 ## 4. What this study does not claim
 
@@ -70,6 +72,6 @@
 ## 5. Files and status
 
 * Changed module: `src/glm_universal/reasoning/frame_three_plus_one.py`.
-* Tests: `src/glm_universal/tests/test_frame_three_plus_one_full.py` (5 tests, planned).
+* Tests: `src/glm_universal/tests/test_frame_three_plus_one_full.py` (5 tests pass).
 * Prior study: `studies/FRAME_THREE_PLUS_ONE_STUDY.md`.
 * This study: `studies/FRAME_THREE_PLUS_ONE_FULL_STUDY.md` and `studies/FRAME_THREE_PLUS_ONE_FULL_STUDY.yaml`.

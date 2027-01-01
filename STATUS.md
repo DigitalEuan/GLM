@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 593: §2.1 item 10 records the full 3+1 frame family set — improper maps, unit scalings and eigenvalue -1 maps — in `FRAME_THREE_PLUS_ONE_FULL_STUDY.md`; the Phase 590 report stays unchanged).*
+
 *Last altered 1 January 2027 (Phase 591: §2.1 item 10 records decisions D-027 and D-028 — kappa names the 0 K dissociation energy D0(Br2) = 190.2 ± 0.3 kJ/mol with the working anchor 190 kJ/mol, and the tick budget is the exact 24 + 8Q; `SCALE_CALIBRATION_STUDY` gates G1 and G2 are signed off and gate G3, the tax spectrum, stays paused).*
 
 *Last altered 1 January 2027 (Phase 574: §2.1 item 7, the evidence model in use, the rest, is closed after the Phase 573 review confirmed its last study holds, and its register row is removed; the next line is the rule-induction row's reusable mechanisms, pre-registered as `RULE_DEMO_CONVERSATION_STUDY.md`).*
@@ -931,8 +933,9 @@ that need deeper investigation and fixing/testing.
     the TAX refractive-index law still needs material data fixed
     independently of the indices (the review's four conditions;
     [`FRAME_OPERATOR_STUDY.md`](studies/FRAME_OPERATOR_STUDY.md) §9); the
-    remaining 3+1 families are the improper 1+3 maps, `lorentz_units` and
-    eigenvalue -1 maps.
+    full 3+1 family set (improper components, unit scalings and eigenvalue -1
+    maps) is in place
+    ([`FRAME_THREE_PLUS_ONE_FULL_STUDY.md`](studies/FRAME_THREE_PLUS_ONE_FULL_STUDY.md)).
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that
