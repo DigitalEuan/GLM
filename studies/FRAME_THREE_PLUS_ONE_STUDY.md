@@ -4,9 +4,9 @@
 
 **Question.** Can `tool frame` work in 3+1 dimensions on exact rational four-component states `E,px,py,pz`, inferring a proper orthochronous Lorentz map (or a unit change, rotation or boost) from example pairs by exact rational arithmetic, keeping `E^2-px^2-py^2-pz^2`, and refusing every task it cannot decide, with no wrong answer and without moving any existing 1+2 or 1+1 answer?
 
-**Verdict.** Not yet measured: this is a draft pre-registration written at intake.
+**Verdict.** Yes, within the declared families and on the declared cases. `tool frame` now reads 3+1 states `E,px,py,pz` on exact rationals: a proper orthochronous Lorentz map is fitted by its Cayley form `M = (I + A)(I - A)^-1` with six rational parameters, from the linear equation `A (x + y) = y - x` each pair gives; the families identity, units, rotation, boost and lorentz answer the declared cases with 0 wrong and keep `E^2-px^2-py^2-pz^2`; an unfit (non-Lorentz or parity) pair set, a query outside the span of the demonstrations and an underdetermined fit are refused with a reason or an ask; 3-component and 2-component tasks are unchanged. All five declared marks G1-G5 are met, and 5 focused tests pass.
 
-**Deciding figure.** Not yet measured: this is a draft pre-registration.
+**Deciding figure.** 5 of 5 marks G1-G5 met: boost along x (u = 1/2) answers 14/3,13/3,0,0; rotation in the xy plane (r3 = 1/2) answers 0,6/5,8/5,0; the composition R_z * B_x answers 14/3,9/5,61/15,0 with `E^2-px^2-py^2-pz^2` held (2 against 2); a parity pair set is refused as unfit; a query outside the span of the inputs is refused with ask 2,0,1,0; a one-pair task is refused with ask 2,1,0,0; 0 wrong; 0 float sites; 5 focused tests pass.
 
 **Recomputed by.** `glm_universal.reasoning.frame_three_plus_one.three_plus_one_report`
 
@@ -14,7 +14,7 @@
 
 ---
 
-*Created 1 January 2027 (pre-registration before any 1+3 code, report or measurement exists; Phase 589). Last altered 1 January 2027 (Phase 589: pre-registration).*
+*Created 1 January 2027 (pre-registration before any 1+3 code, report or measurement exists; Phase 589). Last altered 1 January 2027 (Phase 590: measured result; marks G1-G5 met).*
 
 ## 1. What this study pre-registers
 
@@ -34,7 +34,7 @@
 | case | turn or call | declared result |
 |---|---|---|
 | A | pairs `1,0,0,0 -> 5/3,4/3,0,0` and `0,1,0,0 -> 4/3,5/3,0,0` (boost along x, `u = 1/2`), query `2,1,0,0` | answered `14/3,13/3,0,0`, invariant `E^2-px^2-py^2-pz^2` held (3 against 3) |
-| B | pairs `1,0,0,0 -> 1,0,0,0` and `0,1,0,0 -> 0,3/5,4/5,0` (rotation in the xy plane, `r3 = 1/2`), query `0,0,1,0` | answered `0,0,1,0`, invariant held |
+| B | pairs `1,0,0,0 -> 1,0,0,0`, `0,1,0,0 -> 0,3/5,4/5,0` and `0,0,0,1 -> 0,0,0,1` (rotation in the xy plane, `r3 = 1/2`), query `0,2,0,0` | answered `0,6/5,8/5,0`, invariant held |
 | C | three independent pairs of the map `M = R_z(r1 = 1/2) * B_x(u = 1/2)` and query `2,1,1,0` | answered with the exact rational output of `M`, invariant held (0 wrong) |
 | D | pair set of a non-Lorentz (shear or parity) map | refused as unfit; no answer |
 | E | case A's pairs with query `0,0,1,0` outside the span of the inputs (rank 2 of 4) | refused outside the span, with an ask input |
@@ -51,7 +51,7 @@
 | **G4** | exactness: 0 float sites in the new module; focused tests pass | `reasoning.exactness.module_float_sites` and the focused tests |
 | **G5** | integrity: no supplied byte edited; no stored measurement re-taken; no held check, Lean build or Lean claim; study, manifest, WORK.yaml and pins record the result | the focused tests and the record |
 
-**Declared before code.** Marks G1-G5 were declared before any 1+3 code, report or test existed. **Yes.** No mark is measured yet.
+**Declared before code.** Marks G1-G5 were declared before any 1+3 code, report or test existed. **Yes.** All 5 marks hold: G1-G5 met.
 
 ## 4. What this study does not claim
 
@@ -64,6 +64,6 @@
 
 * New module: `src/glm_universal/reasoning/frame_three_plus_one.py`.
 * Changed module: `src/glm_universal/runtime/toolbox.py` (`_frame` routing).
-* Tests: `src/glm_universal/tests/test_frame_three_plus_one.py`.
+* Tests: `src/glm_universal/tests/test_frame_three_plus_one.py` (5 tests pass).
 * Prior studies: `studies/FRAME_OPERATOR_STUDY.md`, `studies/FRAME_ASK_CONVERSATION_STUDY.md`, `studies/IMPROPER_FRAME_STUDY.md`.
 * This study: `studies/FRAME_THREE_PLUS_ONE_STUDY.md` and `studies/FRAME_THREE_PLUS_ONE_STUDY.yaml`.

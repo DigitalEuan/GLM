@@ -1,16 +1,24 @@
 controls: []
-deciding_figure: 'Not yet measured: this is a draft pre-registration.'
+deciding_figure: '5 of 5 marks G1-G5 met: boost along x (u = 1/2) answers 14/3,13/3,0,0; rotation in the
+  xy plane (r3 = 1/2) answers 0,6/5,8/5,0; the composition R_z * B_x answers 14/3,9/5,61/15,0 with `E^2-px^2-py^2-pz^2`
+  held (2 against 2); a parity pair set is refused as unfit; a query outside the span of the inputs is
+  refused with ask 2,0,1,0; a one-pair task is refused with ask 2,1,0,0; 0 wrong; 0 float sites; 5 focused
+  tests pass.'
 directives: []
 evidence: []
 faculty: unknown
 file_refs:
-  code: []
+  code:
+  - reasoning/frame_three_plus_one.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: FRAME_THREE_PLUS_ONE_STUDY.md
-  test: []
+  test:
+  - test_frame_three_plus_one.py
+  - test_frame_plane.py
+  - test_frame_operators.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -30,10 +38,15 @@ marks:
   - G3
   - G4
   - G5
-  met: []
+  met:
+  - G1
+  - G2
+  - G3
+  - G4
+  - G5
   missed: []
 perturbations: []
-phase: 589
+phase: 590
 predecessors: []
 question: Can `tool frame` work in 3+1 dimensions on exact rational four-component states `E,px,py,pz`,
   inferring a proper orthochronous Lorentz map (or a unit change, rotation or boost) from example pairs
@@ -57,10 +70,16 @@ sections:
   heading: 4. What this study does not claim
 - anchor: 5-files-and-status
   heading: 5. Files and status
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: Frame operators in 3+1 dimensions — exact rational Lorentz maps on four-component states
-verdict: 'Not yet measured: this is a draft pre-registration written at intake.'
+verdict: 'Yes, within the declared families and on the declared cases. `tool frame` now reads 3+1 states
+  `E,px,py,pz` on exact rationals: a proper orthochronous Lorentz map is fitted by its Cayley form `M
+  = (I + A)(I - A)^-1` with six rational parameters, from the linear equation `A (x + y) = y - x` each
+  pair gives; the families identity, units, rotation, boost and lorentz answer the declared cases with
+  0 wrong and keep `E^2-px^2-py^2-pz^2`; an unfit (non-Lorentz or parity) pair set, a query outside the
+  span of the demonstrations and an underdetermined fit are refused with a reason or an ask; 3-component
+  and 2-component tasks are unchanged. All five declared marks G1-G5 are met, and 5 focused tests pass.'
 wobble_deps: []

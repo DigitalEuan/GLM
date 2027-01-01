@@ -363,8 +363,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
     assert studies["manifests"] == 383
-    assert studies["with_resolvable_names"] == 353
-    assert studies["no_dotted_name"] == 30
+    assert studies["with_resolvable_names"] == 354
+    assert studies["no_dotted_name"] == 29
     assert studies["unresolved"] == []
     intake = report["intake"]
     assert intake["records"] == 69
@@ -377,8 +377,8 @@ def test_availability_census_and_tool_route():
     assert intake["todo"] == 18
     assert intake["todo_never_run"] == ["lean_recovery", "lean_to_add"]
     reasoning = report["reasoning"]
-    assert reasoning["reasoning"] == 400
-    assert reasoning["reached"] == 314
+    assert reasoning["reasoning"] == 401
+    assert reasoning["reached"] == 315
     assert len(reasoning["declared"]) == 86
     assert reasoning["undeclared"] == []
     assert reasoning["stale_declarations"] == []

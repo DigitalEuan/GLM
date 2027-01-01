@@ -1,5 +1,5 @@
 {
- "input_digest": "fbcd4c85657bcce9c5711f678753b5a4a7fb7960a78f931cd2689bdec3c94f1c",
+ "input_digest": "60695a9dfa6f755aa7af8ce195672ebc3f3239d4ececa7b55b61bd48df2caea2",
  "name": "lean_citation_graph",
  "payload": {
   "GLM.Address.Conflates": [
@@ -630,6 +630,25 @@
    "GLM.AstIndex.Op.eval",
    "GLM.AstIndex.eval"
   ],
+  "GLM.Attention.construction_head_counts": [],
+  "GLM.Attention.coverage_d24_passed": [],
+  "GLM.Attention.coverage_d24_refused": [],
+  "GLM.Attention.coverage_d3_iff": [],
+  "GLM.Attention.coverage_d3_passed": [],
+  "GLM.Attention.coverage_d3_refused": [],
+  "GLM.Attention.inverse3Heads": [],
+  "GLM.Attention.inverse_heads": [],
+  "GLM.Attention.matmulFeasible": [],
+  "GLM.Attention.matmulHeads": [],
+  "GLM.Attention.matmul_heads_2_2": [],
+  "GLM.Attention.matmul_heads_3_4": [],
+  "GLM.Attention.softmaxHeads": [],
+  "GLM.Attention.softmax_heads_three": [],
+  "GLM.Attention.transposeHeads": [],
+  "GLM.Attention.transpose_heads": [],
+  "GLM.Attention.y2Feasible": [],
+  "GLM.Attention.y2_cap_d24": [],
+  "GLM.Attention.y2_feasible_iff": [],
   "GLM.AxiomGuard.badAxiomsOf": [
    "GLM.AxiomGuard.collectMany",
    "GLM.AxiomGuard.isStandardAxiom"
@@ -5555,6 +5574,7 @@
    "GLM.normSq"
   ],
   "GLM.Derivation.facet_separates_of_ne": [
+   "GLM.Derivation.facet_sum_zero_iff",
    "GLM.Facets.Carrier",
    "GLM.Facets.Facet",
    "GLM.Facets.proj",
@@ -5568,6 +5588,8 @@
    "GLM.normSq"
   ],
   "GLM.Derivation.facet_sum_zero_iff": [
+   "GLM.Derivation.facet_normSq_eq_zero_iff",
+   "GLM.Derivation.facet_sum_eq_normSq_sub",
    "GLM.Facets.Carrier",
    "GLM.Facets.Facet",
    "GLM.Facets.proj",
@@ -5579,9 +5601,15 @@
    "GLM.Info.Layer.indist_refl"
   ],
   "GLM.Derivation.sqDist": [],
-  "GLM.Derivation.sqDist_comm": [],
-  "GLM.Derivation.sqDist_eq_zero_iff": [],
-  "GLM.Derivation.sqDist_nonneg": [],
+  "GLM.Derivation.sqDist_comm": [
+   "GLM.Derivation.sqDist"
+  ],
+  "GLM.Derivation.sqDist_eq_zero_iff": [
+   "GLM.Derivation.sqDist"
+  ],
+  "GLM.Derivation.sqDist_nonneg": [
+   "GLM.Derivation.sqDist"
+  ],
   "GLM.Derivations.Fml": [],
   "GLM.Derivations.Fml.eval": [
    "GLM.Derivations.Fml"
@@ -6117,8 +6145,12 @@
    "GLM.DomainWheels.swept_volume_licensed"
   ],
   "GLM.Engineering.complexPower": [],
-  "GLM.Engineering.complex_power_eq_components": [],
-  "GLM.Engineering.complex_power_triangle": [],
+  "GLM.Engineering.complex_power_eq_components": [
+   "GLM.Engineering.complexPower"
+  ],
+  "GLM.Engineering.complex_power_triangle": [
+   "GLM.Engineering.complexPower"
+  ],
   "GLM.Engineering.derivable_consistent": [],
   "GLM.Engineering.ds_bits_periodic_iff": [
    "GLM.Info.dsBit_eq_floor_diff"
@@ -12219,6 +12251,18 @@
   "GLM.HexRung.testBit_maskOf": [
    "GLM.LatticeShortcut.maskOf"
   ],
+  "GLM.HiddenMemory.Action": [],
+  "GLM.HiddenMemory.Hidden": [],
+  "GLM.HiddenMemory.MemoryState": [],
+  "GLM.HiddenMemory.Visible": [],
+  "GLM.HiddenMemory.hiddenXNext": [],
+  "GLM.HiddenMemory.markovNext": [],
+  "GLM.HiddenMemory.markovXNext": [],
+  "GLM.HiddenMemory.markov_sufficient": [],
+  "GLM.HiddenMemory.memory_separates": [],
+  "GLM.HiddenMemory.memory_states": [],
+  "GLM.HiddenMemory.oracle_exact": [],
+  "GLM.HiddenMemory.predictor_table_entries": [],
   "GLM.HigherLattices.BarnesWall.IsBinary": [],
   "GLM.HigherLattices.BarnesWall.card_mul_le_nrm": [
    "GLM.HigherLattices.BarnesWall.nrm"
@@ -40319,6 +40363,7 @@
   "GLM.WobbleBits.residue_lt": [
    "GLM.WobbleBits.residue"
   ],
+  "GLM.Word": [],
   "GLM.Y": [],
   "GLM.Y_gt_quarter": [
    "GLM.Y",
@@ -40589,8 +40634,17 @@
    "GLM.ZeroStorageV5.isGolay_of_synZero",
    "GLM.ZeroStorageV5.synZero_of_isGolay"
   ],
+  "GLM.add_eq_zero_iff_eq": [],
+  "GLM.add_mem_golayCode": [],
+  "GLM.ballVol": [],
+  "GLM.ballVol_24_3": [],
+  "GLM.ballVol_24_4": [],
   "GLM.band": [],
   "GLM.bitsToNats": [],
+  "GLM.bscWeight": [],
+  "GLM.bscWeight_antitone": [],
+  "GLM.bscWeight_nonneg": [],
+  "GLM.bscWeight_succ_le": [],
   "GLM.budget": [],
   "GLM.budget_add_tax_pos": [
    "GLM.budget",
@@ -40598,7 +40652,76 @@
    "GLM.tax_nonneg"
   ],
   "GLM.bxor": [],
+  "GLM.card_ball": [],
+  "GLM.card_candidates_le_side_info": [],
+  "GLM.card_corrected_next_shell_le": [],
+  "GLM.card_golayCode": [],
+  "GLM.card_golayLowWords_le": [],
+  "GLM.card_golaySextet": [],
+  "GLM.card_golaySextet_le": [],
+  "GLM.card_le_of_corrects_weight3": [],
+  "GLM.card_le_of_corrects_weight4": [],
+  "GLM.card_mul_ballVol_le_of_corrects": [],
+  "GLM.card_mul_ballVol_le_side_info": [],
+  "GLM.card_near_le": [],
+  "GLM.card_sphere": [],
+  "GLM.card_supp": [],
   "GLM.card_symmDiff_add_two_mul_card_inter": [],
+  "GLM.card_weight4": [],
+  "GLM.card_word": [],
+  "GLM.card_wt_le": [],
+  "GLM.codeword_parity_constant_on_coset": [],
+  "GLM.dot": [],
+  "GLM.dot_add_right": [],
+  "GLM.dot_golayEncode": [],
+  "GLM.eq_of_syndrome_eq_of_wt": [],
+  "GLM.exists_code_add_leader": [],
+  "GLM.exists_split": [],
+  "GLM.golayCode": [],
+  "GLM.golayDecode": [],
+  "GLM.golayEncode": [],
+  "GLM.golayEncode_add": [],
+  "GLM.golayEncode_eq_zero": [],
+  "GLM.golayEncode_injective": [],
+  "GLM.golayEncode_wt_count": [],
+  "GLM.golayEncode_wt_ge": [],
+  "GLM.golayGenPoly": [],
+  "GLM.golayLeader": [],
+  "GLM.golayLeader_injective": [],
+  "GLM.golayLeader_of_wt_le3": [],
+  "GLM.golayLeader_wt_count": [],
+  "GLM.golayLeader_wt_le": [],
+  "GLM.golayLeader_wt_of_wt4": [],
+  "GLM.golayLeader_zero": [],
+  "GLM.golayLowWords": [],
+  "GLM.golayRow": [],
+  "GLM.golayRowMask": [],
+  "GLM.golayRow_dot_golayRow": [],
+  "GLM.golaySextet": [],
+  "GLM.golaySextet_cover": [],
+  "GLM.golaySextet_disjoint": [],
+  "GLM.golaySextet_eq_empty": [],
+  "GLM.golaySyndrome": [],
+  "GLM.golaySyndrome_add": [],
+  "GLM.golaySyndrome_encode": [],
+  "GLM.golaySyndrome_golayLeader": [],
+  "GLM.golaySyndrome_of_mem": [],
+  "GLM.golay_candidates_card": [],
+  "GLM.golay_corrects_weight_le3": [],
+  "GLM.golay_dist_le_four": [],
+  "GLM.golay_erasure_unique": [],
+  "GLM.golay_leader_sum": [],
+  "GLM.golay_min_weight": [],
+  "GLM.golay_no_silent_weight4": [],
+  "GLM.golay_optimal": [],
+  "GLM.golay_region": [],
+  "GLM.golay_region_sum": [],
+  "GLM.golay_side_info_needs_six": [],
+  "GLM.golay_side_info_six_suffice": [],
+  "GLM.golay_successProb": [],
+  "GLM.golay_weight4_resolved": [],
+  "GLM.golay_weight_enumerator": [],
+  "GLM.hammingNorm_add_le": [],
   "GLM.hammingWeight": [],
   "GLM.hammingWeight_eq_zero_iff": [
    "GLM.hammingWeight"
@@ -40614,6 +40737,12 @@
    "GLM.nrci",
    "GLM.tax"
   ],
+  "GLM.leaderTable": [],
+  "GLM.lowWeightMasks": [],
+  "GLM.maskSyndromeIdx": [],
+  "GLM.mem_golayCode": [],
+  "GLM.mem_golayCode_add_of_syndrome_eq": [],
+  "GLM.mem_golayCode_iff": [],
   "GLM.mem_support": [
    "GLM.support"
   ],
@@ -40628,6 +40757,8 @@
    "GLM.w1",
    "GLM.w2"
   ],
+  "GLM.negative_space_floor": [],
+  "GLM.no_substrate_corrects_all_weight4": [],
   "GLM.normSq": [],
   "GLM.normSq_eq_zero_iff": [
    "GLM.normSq"
@@ -40683,6 +40814,8 @@
    "GLM.ofNats"
   ],
   "GLM.pi_add_two_div_pi_pos": [],
+  "GLM.qpBound": [],
+  "GLM.qpBound_golay_params": [],
   "GLM.regime": [
    "GLM.CoherenceRegime",
    "GLM.nrci"
@@ -40719,6 +40852,14 @@
    "GLM.regime",
    "GLM.regime_onBit_iff"
   ],
+  "GLM.side_info_floor_universal": [],
+  "GLM.side_info_needs_six_of_dist8": [],
+  "GLM.silent_or_six_labels": [],
+  "GLM.successProb": [],
+  "GLM.successProb_eq_qpBound_of_quasiPerfect": [],
+  "GLM.successProb_le_qpBound": [],
+  "GLM.sum_ball": [],
+  "GLM.supp": [],
   "GLM.support": [],
   "GLM.support_band": [
    "GLM.band",
@@ -40728,6 +40869,7 @@
    "GLM.bxor",
    "GLM.support"
   ],
+  "GLM.synIdx": [],
   "GLM.tax": [
    "GLM.Y"
   ],
@@ -40789,8 +40931,12 @@
    "GLM.support",
    "GLM.tax"
   ],
+  "GLM.toWord": [],
   "GLM.w1": [],
   "GLM.w2": [],
+  "GLM.weight4_resolvable_le": [],
+  "GLM.word_add_self": [],
+  "GLM.zmod2_ne_iff": [],
   "GLMKit.ConstrA": [],
   "GLMKit.ConstrD": [
    "GLMKit.bitZ"

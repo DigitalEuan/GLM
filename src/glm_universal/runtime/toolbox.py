@@ -3689,6 +3689,11 @@ def _frame(arg: str) -> ToolResult:
         return ToolResult(False, "refused: a task on 3-component states "
                           "needs every state as E,px,py; "
                           + FRAME_PLANE_USAGE, {"dimensions": "1+2"})
+    from ..reasoning import frame_three_plus_one as f31
+    task4 = f31.parse_task(arg)
+    if task4 is not None:
+        ok, text, figures = f31.four_text(*task4)
+        return ToolResult(ok, text, figures)
     ok, text, figures = fo.frame_text(arg)
     return ToolResult(ok, text, figures)
 
