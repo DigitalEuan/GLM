@@ -2,7 +2,10 @@
 
 *Created 4 December 2026 (the agent-development round).*
 
-*Last altered 28 December 2026 (T12: the repository's active row is now
+*Last altered 1 January 2027 (Phase 591: the repository's active row is now
+`frame-operators`, so the card pin follows the live register).*
+
+*Last altered 28 December 2026 (T12: the repository's active row was then
 `rule-induction`, and Q-003 is the open question the card names).*
 
 *Last altered 17 December 2026 (Phase 317: the structured task card, decisions
@@ -674,14 +677,14 @@ class TheRepositorysOwnRegisterTest(unittest.TestCase):
     def test_the_repository_card_names_the_active_task_and_entries(self):
         data = ss.brief(intake=False)
         card = data["task_card"]
-        self.assertEqual(card["row"], "rule-induction")
+        self.assertEqual(card["row"], "frame-operators")
         self.assertTrue(card["focus"])
         self.assertTrue(card["next_action"])
         self.assertTrue(card["decisions"])
         self.assertTrue(card["open_questions"])
         text = ss.render(data)
         self.assertIn("CURRENT TASK CARD", text)
-        self.assertIn("rule-induction", text)
+        self.assertIn("frame-operators", text)
         self.assertIn("D-001", text)
         self.assertIn("Q-003", text)
 

@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 591: §2.1 item 10 records decisions D-027 and D-028 — kappa names the 0 K dissociation energy D0(Br2) = 190.2 ± 0.3 kJ/mol with the working anchor 190 kJ/mol, and the tick budget is the exact 24 + 8Q; `SCALE_CALIBRATION_STUDY` gates G1 and G2 are signed off and gate G3, the tax spectrum, stays paused).*
+
 *Last altered 1 January 2027 (Phase 574: §2.1 item 7, the evidence model in use, the rest, is closed after the Phase 573 review confirmed its last study holds, and its register row is removed; the next line is the rule-induction row's reusable mechanisms, pre-registered as `RULE_DEMO_CONVERSATION_STUDY.md`).*
 
 *Last altered 30 December 2026 (Phase 506, `WORK.yaml` row `rule-induction`, `COLOUR_INDUCTION_STUDY.md` §29, marks H1–H5 and E1: 6 of 6 met. Measurement only, nothing shipped. Two candidate families for the outside-of-vocabulary generator families `translate_right` and `extend_right` are exported and measured with `FITTED + candidate`: `CANDIDATE_SHIFT` (`shift_right`: each row shifts one cell right, background fill) in vocabulary 1,188 right, 0 wrong, 162 refused (unchanged) and outside 89 right, 0 wrong, 361 refused (`translate_right` 89 of 90 right; one refused row seed 2007 `ambiguous` before and after), ARC 10/0/40; `CANDIDATE_CARRY` (`carry_right`: each row carries its last non-background colour right) in vocabulary 1,187 right, 0 wrong, 163 refused (one loss: `enclosed_fill` 2/17 seed 2017 becomes `ambiguous` among `enclosed_fill`, `enclosed_fill_by_size` and `carry_right`) and outside 90 right, 0 wrong, 360 refused (`extend_right` all 90 right), ARC 10/0/40. `shift_right` meets the no-loss bar and is recorded as measured only (shipping it needs a later round that moves `translate_right` into the vocabulary and adds a fresh outside family); `carry_right` fails the no-loss bar. `FITTED` 10 families (`FITTED_LEGACY` 9), `operators()` 35 and `chain_steps()` 11 stay; the stored `outside_candidates` block is added, stored report retaken fresh, 11 of 12 report marks with only L missed; `test_colour_induction.py` 35 tests pass; `source_material/` unchanged; no label, calibration gate G1–G3, hold, iron catch test or stored `_derived` report changed; no held check run, no Lean claim and no held-out claim).*
@@ -917,13 +919,20 @@ that need deeper investigation and fixing/testing.
     Since Phase 181 an improper map times a change of units is a family too
     ([`IMPROPER_UNITS_STUDY.md`](studies/IMPROPER_UNITS_STUDY.md) §7.3), with
     a rational scale (an irrational one is refused, as for `lorentz_units`).
-    Left: hold `tool
-    frame`'s ask open in the conversation as Phase 173 does; 3+1 dimensions. Test the TAX refractive-index law only with material data
-    fixed independently of the indices (the review's four conditions;
-    [`FRAME_OPERATOR_STUDY.md`](studies/FRAME_OPERATOR_STUDY.md) §9). Decide
-    which tabulated quantity κ names (`D0` or the 298 K bond energy) and
-    whether the tick budget is `27` or `24 + 8Q`; both shift every output
-    more than κ's digits do (§6).
+    Since Phase 587 the ask is held open in the conversation
+    ([`FRAME_ASK_CONVERSATION_STUDY.md`](studies/FRAME_ASK_CONVERSATION_STUDY.md)),
+    and since Phase 590 `tool frame` works in 3+1 dimensions
+    ([`FRAME_THREE_PLUS_ONE_STUDY.md`](studies/FRAME_THREE_PLUS_ONE_STUDY.md)).
+    On 1 January 2027 the two definitions are settled (D-027, D-028;
+    [`SCALE_CALIBRATION_STUDY.md`](studies/SCALE_CALIBRATION_STUDY.md) §4.2):
+    kappa names the 0 K dissociation energy `D0(Br2) = 190.2 ± 0.3 kJ/mol`
+    with the working anchor `190 kJ/mol`, and the tick budget is the exact
+    `24 + 8Q`. Left: gate G3, the tax spectrum, stays paused (Q-006), and
+    the TAX refractive-index law still needs material data fixed
+    independently of the indices (the review's four conditions;
+    [`FRAME_OPERATOR_STUDY.md`](studies/FRAME_OPERATOR_STUDY.md) §9); the
+    remaining 3+1 families are the improper 1+3 maps, `lorentz_units` and
+    eigenvalue -1 maps.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that
