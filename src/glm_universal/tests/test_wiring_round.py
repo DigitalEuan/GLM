@@ -368,13 +368,13 @@ def test_availability_census_and_tool_route():
     assert studies["unresolved"] == []
     intake = report["intake"]
     assert intake["records"] == 69
-    assert intake["stages"] == {"absorbed": 36, "closed": 14,
+    assert intake["stages"] == {"absorbed": 37, "closed": 14,
                                "lean_written": 11, "study_drafted": 2,
-                               "tested": 2, "triaged": 4}
+                               "tested": 1, "triaged": 4}
     assert intake["glm_use_pass"] == 30
     assert intake["glm_use_none"] == 39
     assert intake["glm_use_fail"] == 0
-    assert intake["todo"] == 19
+    assert intake["todo"] == 18
     assert intake["todo_never_run"] == ["lean_recovery", "lean_to_add"]
     reasoning = report["reasoning"]
     assert reasoning["reasoning"] == 400

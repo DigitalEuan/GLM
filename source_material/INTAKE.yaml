@@ -10949,7 +10949,7 @@ items:
   next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
     cliffordnet_2601_06793 triaged`'
 - id: thermal_drift_study_v2
-  path: ToDo/thermal-drift-study-v2
+  path: done/thermal-drift-study-v2
   kind: full study
   offers: 'a measured study package (v2, 1 January 2027) on thermal bit-flips, exact arithmetic and
     the correction wall: the X(n) recurrence p-sweep (exact rationals vs float64/float32, dyadic-p
@@ -10981,7 +10981,7 @@ items:
       intermediate flips. The figures are supplied and not yet rerun here, so the item goes on to
       its scaffolded study with the prime self-checking experiment as the first part to investigate.'
     date: 1 January 2027
-  stage: tested
+  stage: absorbed
   studies:
   - THERMAL_DRIFT_STUDY_V2_STUDY
   tests:
@@ -10990,6 +10990,7 @@ items:
   - item:thermal-drift-study/exp2_octonion.py
   - item:thermal-drift-study/exp5_zip_probe.py
   - item:thermal-drift-study/exp0_env_probe.py
+  - tests/test_prime_checkpoint.py
   libs:
   - numpy
   test_results:
@@ -11078,6 +11079,78 @@ items:
     detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
     date: 1 January 2027
     fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp1_recurrence.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp2_octonion.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp5_zip_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp0_env_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: tests/test_prime_checkpoint.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp1_recurrence.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp2_octonion.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp5_zip_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp0_env_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: tests/test_prime_checkpoint.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  lean_check: '1 January 2027: OK'
+  lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
+    their import closure match scripts/logs/lean_build_evidence.json (log not named)'
+  lean_not_owed:
+    study: THERMAL_DRIFT_STUDY_V2_STUDY
+    why: 'the item names no Lean file and states no finite proposition to prove: its claims are measured
+      counts on a fixed seed (2,000 seeded flips in the 9,592 primes below 100,000, and the first
+      40 primes below 2,000 for Wilson''s identity), read by its scripts in exact integers, and the
+      study §5 says none is owed'
+    date: 1 January 2027
+  measured: 'THERMAL_DRIFT_STUDY_V2_STUDY: I1, I3 and I4 met (five named package scripts pass, the
+    help answers 3 of 3, the six named tests pass with the help in the tree)'
   glm_use:
     command: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python src/GLM.py -q "tool prime checkpoint"
     date: 1 January 2027
@@ -11094,13 +11167,25 @@ items:
       copy; ablated, trial division alone catches 1751 and set order alone 1572; question 2: Wilson''s
       theorem holds on the first 40 primes below 2000 (2 to 173, of 303), and one injected bit-flip
       breaks it on 39 of 40 '
-  last_action: '1 January 2027: exp3 GLM exact-answer attestation run in the intake scratch copy with a
-    temporary git worktree of the pinned commit 3184b63 (present in this repository, no network clone),
-    and results/exp3_glm_attest.json is byte-identical to the supplied file (SHA-256
-    2d5186759cad2509a5ab4ec70aed0b2ab334c82bf12edfec7b5a1e1c399b0aa6); not added to tests because the
-    intake scratch copy holds no GLM checkout at the pin. Every package script is now run or attempted
-    (exp6, exp1, exp2, exp5, exp0 and exp3 byte-identical; exp4 fails as supplied with a NameError); I1
-    and I3 are met, the record stays at tested, I4 is open'
-  next_step: 'I4 (no regression) comes with absorption and closing the study, which waits on I4; the
-    Lean obligations are none owed (lean-none on closing); no package script is unrun. No held check,
-    stored retake or Lean build runs'
+  acceptance:
+    study: THERMAL_DRIFT_STUDY_V2_STUDY
+    criterion: 'Accepted when I1, I3 and I4 are met on this tree: the named tests pass, the help answers
+      the three declared questions, and the package''s tests pass again with the help in the tree.'
+    result: 'I1, I3 and I4 met: five named tests pass, the help answers 3 of 3, and the package''s
+      tests pass after absorption with 0 regression.'
+    marks:
+    - I1
+    - I3
+    - I4
+    decision: accept
+    date: 1 January 2027
+  absorbed_into:
+  - reasoning/prime_checkpoint
+  - runtime/toolbox
+  last_action: '1 January 2027: I4 (no regression) met with absorption -- with `tool prime checkpoint`
+    and `reasoning/prime_checkpoint.py` in the tree, `intake retest thermal_drift_study_v2` ran the
+    five package scripts and `tests/test_prime_checkpoint.py` against the current code and passed
+    6 of 6 (9 tests), the static Lean check passed, `intake lean-none` recorded that the item owes
+    no Lean against the closed study, and `intake advance thermal_drift_study_v2 absorbed` moved the
+    record to absorbed (absorbed into `reasoning/prime_checkpoint` and `runtime/toolbox`); the item
+    is filed in `done/thermal-drift-study-v2`; I1, I3 and I4 met; acceptance recorded'
