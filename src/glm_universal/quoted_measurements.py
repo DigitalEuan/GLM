@@ -28,13 +28,14 @@ measurement the package opens at import is recorded) and the block asks for
 the prior reading with ``include_prior=True``.  A plain block keeps its
 contract and names only the reads made inside it.
 
-Nothing here interprets a file -- but the pattern guard below adds every
-per-study store to a record's digest without a recording, for a measurement
-whose answers are too slow or run elsewhere to record safely.
+The pattern guard below adds every per-study store to a record's digest
+without a recording, for a measurement whose answers are too slow or run
+elsewhere to record safely.
 
-*Last altered 1 January 2027 (Phase 572: :func:`arm` wraps the reader at
-package import and :func:`recording` can include reads made before the block
-starts; marks R1-R4 of ``studies/QUOTED_RECORDER_STUDY.md``).*
+*Last altered 1 January 2027 (Phase 573 review: :func:`arm` and
+:func:`recording` share one open-wrapper helper; :func:`arm` wraps the reader
+at package import and :func:`recording` can include reads made before the
+block starts; marks R1-R4 of ``studies/QUOTED_RECORDER_STUDY.md`` unchanged).*
 
 *Last altered 31 December 2026 (Phase 553: the pattern store guard for the
 remaining stored measurements).*
@@ -91,6 +92,15 @@ _ARMED_SEEN: Set[str] = set()
 _ARMED_SAVED: Optional[Tuple[object, object]] = None
 
 
+def _reader(seen: Set[str], inner):
+    """An open function that notes read-mode stored measurements in ``seen``."""
+    def read_open(file, mode="r", *args, **kwargs):
+        if "r" in mode and not any(c in mode for c in "wax+"):
+            _note(seen, file)
+        return inner(file, mode, *args, **kwargs)
+    return read_open
+
+
 def arm() -> Set[str]:
     """Start the process-wide recorder once and return its shared set.
 
@@ -101,12 +111,7 @@ def arm() -> Set[str]:
     global _ARMED_SAVED
     if _ARMED_SAVED is None:
         old_builtin, old_io = builtins.open, io.open
-
-        def armed_open(file, mode="r", *args, **kwargs):
-            if "r" in mode and not any(c in mode for c in "wax+"):
-                _note(_ARMED_SEEN, file)
-            return old_io(file, mode, *args, **kwargs)
-
+        armed_open = _reader(_ARMED_SEEN, old_io)
         builtins.open = armed_open
         io.open = armed_open
         _ARMED_SAVED = (old_builtin, old_io)
@@ -142,12 +147,7 @@ def recording(include_prior: bool = False) -> Iterator[Set[str]]:
     """
     seen: Set[str] = set(_ARMED_SEEN) if include_prior else set()
     old_builtin, old_io = builtins.open, io.open
-
-    def recorded_open(file, mode="r", *args, **kwargs):
-        if "r" in mode and not any(c in mode for c in "wax+"):
-            _note(seen, file)
-        return old_io(file, mode, *args, **kwargs)
-
+    recorded_open = _reader(seen, old_io)
     builtins.open = recorded_open
     io.open = recorded_open
     try:

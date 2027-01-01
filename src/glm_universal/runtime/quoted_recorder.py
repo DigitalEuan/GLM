@@ -10,6 +10,10 @@ functions.  It is cold: no answering path calls it.
 
 *Created 1 January 2027 (Phase 572: implementation of QUOTED_RECORDER_STUDY,
 declared before this module existed; committed as 7f1b9021).*
+
+*Last altered 1 January 2027 (Phase 573 review: one path form for every exact
+module, one armed-state helper in the fresh script, and the unused mark
+statements and report keys removed; marks R1-R4 unchanged).*
 """
 
 from __future__ import annotations
@@ -29,7 +33,7 @@ from .. import quoted_measurements as qm
 from ..reasoning import exactness as _exactness
 
 __all__ = [
-    "MARKS", "PRIOR_MEASUREMENT", "READ_TARGET", "CALL_SITES", "EXACT_FILES",
+    "PRIOR_MEASUREMENT", "READ_TARGET", "CALL_SITES", "EXACT_FILES",
     "FRESH_SCRIPT", "fresh_probe", "call_sites", "stored_quoted",
     "exactness_report", "marks", "quoted_recorder_report",
 ]
@@ -55,21 +59,6 @@ EXACT_FILES: Tuple[str, ...] = (
     "runtime/quoted_recorder.py",
 )
 
-#: Declared marks R1-R4.
-MARKS: Tuple[Tuple[str, str], ...] = (
-    ("R1", "in a fresh process package import leaves the recorder armed, and "
-           "the empty prior block names exactly the stored measurement the "
-           "package opened at import"),
-    ("R2", "the plain block keeps its contract and a prior block names the "
-           "prior read plus its own read; a non-_data read and a write-mode "
-           "open add nothing"),
-    ("R3", "both answer censuses request the prior reading at their call "
-           "sites; the stored quoted lists are recorded and left unchanged"),
-    ("R4", "after a block the recorder is still armed; disarm() restores the "
-           "saved open functions; the changed and read modules have 0 float "
-           "sites"),
-)
-
 #: The fresh-process probe, run in one new interpreter.  It reads no answer
 #: and changes no stored file.
 FRESH_SCRIPT = """
@@ -81,9 +70,13 @@ import glm_universal
 from glm_universal import quoted_measurements as qm
 
 root = qm.PACKAGE_ROOT
-armed_at_import = (bool(qm.armed())
-                   and builtins.open is not plain_builtin
-                   and io.open is not plain_io)
+
+def installed():
+    return (bool(qm.armed())
+            and builtins.open is not plain_builtin
+            and io.open is not plain_io)
+
+armed_at_import = installed()
 with qm.recording(include_prior=True) as seen:
     pass
 prior_empty = sorted(seen)
@@ -103,9 +96,7 @@ with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / "x.json").write_text("{}", encoding="utf-8")
 excluded = sorted(seen)
 excluded_added = sorted(seen - set(prior_excluded))
-armed_after = (bool(qm.armed())
-               and builtins.open is not plain_builtin
-               and io.open is not plain_io)
+armed_after = installed()
 qm.disarm()
 restored = ((not qm.armed())
             and builtins.open is plain_builtin
@@ -182,9 +173,7 @@ def exactness_report() -> Dict[str, Any]:
     sites: Dict[str, Dict[str, int]] = {}
     divisions: Dict[str, List[object]] = {}
     for name in EXACT_FILES:
-        path = (Path(__file__).resolve() if name == "runtime/quoted_recorder.py"
-                else root / name)
-        resolved = path.resolve()
+        resolved = (root / name).resolve()
         sites[name] = _exactness.module_float_sites(resolved)
         divisions[name] = list(
             _exactness.module_certain_float_divisions(resolved))
@@ -228,8 +217,6 @@ def quoted_recorder_report() -> Dict[str, Any]:
             "note": "study manifest committed before the process-wide "
                     "recorder existed",
         },
-        "prior_measurement": PRIOR_MEASUREMENT,
-        "read_target": READ_TARGET,
         "fresh": fresh_probe(),
         "call_sites": call_sites(),
         "stored": stored_quoted(),

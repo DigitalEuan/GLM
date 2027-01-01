@@ -14,7 +14,7 @@
 
 ---
 
-*Created 1 January 2027 (pre-registration before any process-recorder code, report or measurement exists; Phase 571, committed as 7f1b9021). Last altered 1 January 2027 (Phase 572: measured result; marks R1-R4 met; the stored `source_digest` of the three frozen-path records moved with the shared source).*
+*Created 1 January 2027 (pre-registration before any process-recorder code, report or measurement exists; Phase 571, committed as 7f1b9021). Last altered 1 January 2027 (Phase 573 review: one open-wrapper helper shared by `arm()` and `recording()`, one path form for the exact module scan, one armed-state helper in the fresh script, and the unused mark table and report keys removed; measured result and marks R1-R4 unchanged).*
 
 ## 1. What this study pre-registers
 
@@ -70,6 +70,7 @@ The report also reads the two census call sites statically (the function source 
 * Changed modules: `src/glm_universal/quoted_measurements.py`, `src/glm_universal/__init__.py`, `src/glm_universal/reasoning/evidence_model_study.py`, `src/glm_universal/reasoning/evidence_in_use_study.py`.
 * New report: `src/glm_universal/runtime/quoted_recorder.py`.
 * Tests: `src/glm_universal/tests/test_quoted_recorder.py` (3 tests pass).
+* Phase 573 review: `quoted_measurements.py` shares one `_reader` helper between `arm()` and `recording()`; `quoted_recorder.py` scans every exact module by one package-root path, uses one `installed()` helper in the fresh script, and drops the unused `MARKS` table and the two unused report keys; the test scans by the same one path. Because `quoted_measurements.py` is listed in the three frozen-path records' `_SOURCES`, their stored `source_digest` fields moved with its new digest and their payloads did not move. No measured figure, case, control or mark changed.
 * Prior studies: `studies/QUOTED_MEASUREMENTS_STUDY.md` §3, `studies/QUOTED_GUARD_STUDY.md`, `studies/EVIDENCE_MODEL_STUDY.md`, `studies/EVIDENCE_IN_USE_STUDY.md`.
 * This study: `studies/QUOTED_RECORDER_STUDY.md` and `studies/QUOTED_RECORDER_STUDY.yaml`.
 

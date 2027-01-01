@@ -2,6 +2,9 @@
 
 *Created 1 January 2027 (Phase 572: implementation of QUOTED_RECORDER_STUDY,
 committed as 7f1b9021 before this module existed).*
+
+*Last altered 1 January 2027 (Phase 573 review: one path form for the exact
+module scan).*
 """
 
 from __future__ import annotations
@@ -59,10 +62,7 @@ def test_exactness_on_changed_path():
     assert report["exactness"]["passed"] is True
     root = Path(qm.__file__).resolve().parent
     for name in QR.EXACT_FILES:
-        path = (Path(QR.__file__).resolve()
-                if name == "runtime/quoted_recorder.py" else root / name)
+        path = root / name
         assert exactness.module_float_sites(path) == {}
         assert exactness.module_certain_float_divisions(path) == ()
-    for name, statement in QR.MARKS:
-        assert statement
-        assert name in report["marks"]
+    assert sorted(report["marks"]) == ["R1", "R2", "R3", "R4"]
