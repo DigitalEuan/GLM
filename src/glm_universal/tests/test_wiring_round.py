@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 1 January 2027 (Phase 566): `EVIDENCE_CLI_RESULT_STUDY` gains a resolvable report name, so the study pins follow the live census (377 manifests with 349 resolvable names and 28 no-name manifests); the new `runtime/evidence_cli.py` and `runtime/evidence_cli_result.py` are not reasoning modules and the tool, opening, intake and reasoning-module counts do not change.*
 *Last altered 1 January 2027 (pre-registration draft): the new study manifest `EVIDENCE_CLI_RESULT_STUDY.yaml` adds one manifest with no dotted report name, so the study pins follow the live census (376 manifests to 377, 348 resolvable names stays 348, 28 no-name manifests to 29); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 1 January 2027 (Phase 563): `SCALAR_WEDGE_TIE_STUDY` gains a resolvable report name, so the study pins follow the live census (376 manifests with 348 resolvable names and 28 no-name manifests); the new `wheels/scalar_wedge_tie.py` and `runtime/scalar_wedge_tie_report.py` are not reasoning modules and the tool, opening, intake and reasoning-module counts do not change.*
 *Last altered 1 January 2027 (pre-registration draft): the new study manifest `SCALAR_WEDGE_TIE_STUDY.yaml` adds one manifest with no dotted report name, so the study pins follow the live census (375 manifests to 376, 347 resolvable names stays 347, 28 no-name manifests to 29); no code, tool, opening, intake or reasoning-module count changes.*
@@ -355,8 +356,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
     assert studies["manifests"] == 377
-    assert studies["with_resolvable_names"] == 348
-    assert studies["no_dotted_name"] == 29
+    assert studies["with_resolvable_names"] == 349
+    assert studies["no_dotted_name"] == 28
     assert studies["unresolved"] == []
     intake = report["intake"]
     assert intake["records"] == 68

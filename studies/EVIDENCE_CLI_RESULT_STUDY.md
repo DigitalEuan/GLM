@@ -4,15 +4,15 @@
 
 **Question.** Can `GLM.py --result` print the common result model for the five remaining command-line modes — `--converse`, `--steps`, `--ask`, `--python` and `--reverse` — one row per input text, without changing any answer, default output or the existing `-q --result` row?
 
-**Verdict.** Not measured. This document pre-registers a `--result` reading for the five remaining command-line modes: one JSON list of result rows per mode, built from each surface's own outcome, with `--verify-tct` replaying column 3 where the surface has one. No CLI result code, report or measurement exists yet, and no answer or default output changes.
+**Verdict.** Yes. `GLM.py --result` now prints the common result model for all five remaining command-line modes — `--ask`, `--converse`, `--steps`, `--python` and `--reverse` — as one JSON list of result rows, through the new `runtime/evidence_cli.py`. All four declared marks C1-C4 are met: 12 declared cases across the five modes give 13 rows for 13 input texts, every row with all 16 keys; every declared status, surface and answer is unchanged and each plain mode still prints its own answer or refusal with the same exit code; refused controls keep `status="refused"` with a non-empty refusal and exit 1; column 3 verifies on the 6 answered cases with a script under `--verify-tct` and stays None on rows with none; `-q --result` is unchanged; and the new modules have 0 float sites.
 
-**Deciding figure.** Pre-registered follow-up: for each of `--ask`, `--converse`, `--steps`, `--python` and `--reverse`, `--result` prints one JSON list with one row per text and all 16 result keys; each answered row keeps the surface's own answer and status; refused controls keep `status=refused` with a refusal and exit 1; column 3 replays under `--verify-tct`; marks C1-C4 are declared before code.
+**Deciding figure.** 4 of 4 marks C1-C4 met: 5 modes covered, 12 declared cases (4 `--ask`, 2 `--converse`, 2 `--steps`, 2 `--python`, 2 `--reverse`), 13 rows for 13 inputs with all 16 keys; 6 verified replays certified and 7 rows with `replayed=None` (2 converse rows and 5 refusal controls); 5 refusal controls refused with a non-empty refusal and exit 1; `-q --result` equals `routed_result` with code 0; 0 float sites; 3 tests pass in `test_evidence_cli_result.py`.
 
-**Recomputed by.** — (pre-registration; nothing to recompute yet)
+**Recomputed by.** `glm_universal.runtime.evidence_cli_result.evidence_cli_result_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Created 1 January 2027 (pre-registration before any CLI result code, report or measurement exists; Phase 565).*
+*Created 1 January 2027 (pre-registration before any CLI result code, report or measurement exists; Phase 565, committed as 63fa28f1). Last altered 1 January 2027 (Phase 566: measured result; marks C1-C4 met).*
 
 ## 1. What this study pre-registers
 
@@ -82,6 +82,10 @@ None of these marks is marked met before measurement.
 | C3 | refusals and column 3 | every declared refusal case is `status="refused"` with a non-empty refusal, `boundary="refused"`, `replayed=None` and exit 1; with `--verify-tct` every declared answered case with a column-3 script is `replayed=True` and `certified`, and a row with no column 3 has `replayed=None` |
 | C4 | scope and record | `-q --result` equals `GLM.routed_result(...).as_dict()`; no stored measurement, evaluation case or prior study is edited; 0 float sites in the new modules; no held check, stored retake or Lean verification is claimed |
 
+**Measured result.** All 4 marks hold: C1, C2, C3 and C4 are met. The report ran the real CLI on the 12 declared cases. All 12 cases have `rows_present`, `keys_ok`, `rows_match`, `plain_phrases`, `plain_code_agrees`, `result_code_expected`, `refusal_ok` and `verify_rows_match` true. Coverage is `--ask` 4 cases and 4 rows, `--converse` 2 cases and 3 rows, `--steps` 2 cases and 2 rows, `--python` 2 cases and 2 rows, and `--reverse` 2 cases and 2 rows; every row has all 16 result keys. The 5 refusal controls (`--ask nonsense gibberish`, `--python 1 / 0`, `--reverse entails: 2 + 2 = 5`, `--steps nonsense gibberish`, `--converse why?`) each give `status="refused"`, a non-empty `refusal`, `boundary="refused"`, `replayed=None` and exit 1. Under `--verify-tct`, the 6 answered cases with a column-3 script (`--ask verify`, `--ask say:`, `--ask 2 + 2`, `--python 2 + 2`, `--reverse say:`, `--steps` sum) report `replayed=True` and `boundary="certified"`; the 2 `--converse` rows have no column 3 and report `replayed=None`. `-q verify force = mass * acceleration --result --verify-tct` prints the same row as `GLM.routed_result(...).as_dict()` with code 0. The exactness scan finds 0 float sites and 0 certain float divisions on the two new modules.
+
+One measured limit is recorded. The refused `--python` and `--reverse` rows carry the result model's generic refusal text (`the surface refused without naming a reason`), because the unchanged `from_routed` rule does not read those surface texts as words of refusal. The plain modes still name their own reason (`PYTHON_ERROR`, `UNREADABLE`) and exit 1. This study keeps `from_routed` unchanged, so the limit stays recorded.
+
 ## 5. What this study does not claim
 
 * It does not change any answer, any default output, the evaluation or a stored measurement.
@@ -95,6 +99,11 @@ None of these marks is marked met before measurement.
 * This study: `studies/EVIDENCE_CLI_RESULT_STUDY.md` and `studies/EVIDENCE_CLI_RESULT_STUDY.yaml`.
 * Prior studies, left unchanged: `studies/EVIDENCE_IN_USE_STUDY.md`, `studies/EVIDENCE_MODEL_STUDY.md`, `studies/EVIDENCE_COLUMN3_STUDY.md`, `studies/EVIDENCE_ENGINEERING_COLUMN3_STUDY.md`.
 * Existing code read, left unchanged: `src/GLM.py`, `src/glm_universal/runtime/evidence.py`, `src/glm_universal/runtime/router.py`.
-* Planned new modules: `src/glm_universal/runtime/evidence_cli.py`, `src/glm_universal/runtime/evidence_cli_result.py`, `src/glm_universal/tests/test_evidence_cli_result.py`.
+* New CLI result readings: `src/glm_universal/runtime/evidence_cli.py`.
+* New report: `src/glm_universal/runtime/evidence_cli_result.py`.
+* Tests: `src/glm_universal/tests/test_evidence_cli_result.py` (3 tests pass).
+* Changed CLI entry: `src/GLM.py` (`--result` on the five remaining modes; default output unchanged).
 
-No CLI result code, report, test or measurement exists yet. No held check, stored retake or Lean build ran (Q-002, Q-003); no Lean verification is claimed.
+Focused checks: `pytest src/glm_universal/tests/test_evidence_cli_result.py -q` (3 passed), `pytest src/glm_universal/tests/test_wiring_round.py -k availability -q`, `tools brief --check`, `tools dates`, `git diff --check`.
+
+The report is cold: no answering path calls it. No held check, stored retake or Lean build ran (Q-002, Q-003); no Lean verification is claimed.
