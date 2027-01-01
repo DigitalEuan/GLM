@@ -10,6 +10,8 @@ skip filter and ``Q_R`` are unchanged.
 
 *Created 1 January 2027 (Phase 563: implementation of SCALAR_WEDGE_TIE_STUDY,
 declared before this module existed).*
+*Last altered 1 January 2027 (review pass: one scoring pass in `rank_arm`
+shares the decision helper; behaviour unchanged).*
 """
 
 from __future__ import annotations
@@ -86,19 +88,12 @@ def _narrow(
     return pool
 
 
-def decide_arm(
+def _decide(
         arm: str,
         query: Sequence,
-        candidates: Sequence[Tuple[str, Sequence]]
+        top: Fraction,
+        tied: Sequence[Tuple[str, object, Fraction]]
 ) -> Dict[str, object]:
-    """Winner or named refusal for one declared arm on one pool.
-
-    The returned record carries the exact top score, the top-tie size, the
-    tied names, the winner and any named refusal with its count.
-    """
-    if arm not in ARMS:
-        raise ValueError(f"scalar_wedge_tie: unknown arm {arm!r}")
-    scored, top, tied = filtered_scores(query, candidates)
     decision: Dict[str, object] = {
         "arm": arm,
         "top_score": top,
@@ -125,6 +120,22 @@ def decide_arm(
     return decision
 
 
+def decide_arm(
+        arm: str,
+        query: Sequence,
+        candidates: Sequence[Tuple[str, Sequence]]
+) -> Dict[str, object]:
+    """Winner or named refusal for one declared arm on one pool.
+
+    The returned record carries the exact top score, the top-tie size, the
+    tied names, the winner and any named refusal with its count.
+    """
+    if arm not in ARMS:
+        raise ValueError(f"scalar_wedge_tie: unknown arm {arm!r}")
+    _, top, tied = filtered_scores(query, candidates)
+    return _decide(arm, query, top, tied)
+
+
 def rank_arm(
         arm: str,
         query: Sequence,
@@ -136,13 +147,15 @@ def rank_arm(
     count.  A resolved or unique winner is placed first; the remaining
     candidates keep the unchanged ``Q_R`` order with ties by label.
     """
-    decision = decide_arm(arm, query, candidates)
+    if arm not in ARMS:
+        raise ValueError(f"scalar_wedge_tie: unknown arm {arm!r}")
+    scored, top, tied = filtered_scores(query, candidates)
+    decision = _decide(arm, query, top, tied)
     winner = decision["winner"]
     if winner is None:
         raise ValueError(
             f"scalar_wedge_tie: {decision['refusal']} "
             f"({decision['refusal_count']} candidates at top score)")
-    scored, _, _ = filtered_scores(query, candidates)
     scores = {name: score for name, _, score in scored}
     rest = sorted(
         ((name, score) for name, score in scores.items() if name != winner),

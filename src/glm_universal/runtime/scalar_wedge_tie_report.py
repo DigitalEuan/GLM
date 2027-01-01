@@ -8,6 +8,9 @@ marks T1-T8.  It is cold: no answering path calls it.
 
 *Created 1 January 2027 (Phase 563: implementation of
 SCALAR_WEDGE_TIE_STUDY).*
+*Last altered 1 January 2027 (review pass: dropped duplicate control
+vectors, counted the probe top ties and zero denominators once over all
+eight queries; measurement and marks unchanged).*
 """
 
 from __future__ import annotations
@@ -101,8 +104,6 @@ def rule_controls_report() -> Dict[str, object]:
     e10 = basis[10]
     twice_e0 = tuple(Fraction(2) * value for value in e0)
     minus_twice_e0 = tuple(Fraction(-2) * value for value in e0)
-    norm_tie_late = tuple(Fraction(2) * value for value in e0)
-    norm_tie_early = basis[0]
     abs_tie_early = tuple(
         a + b for a, b in zip(e0, tuple(Fraction(2) * v for v in e3)))
     abs_tie_late = tuple(
@@ -119,7 +120,7 @@ def rule_controls_report() -> Dict[str, object]:
         and unique_k["winner"] == unique_readout)
 
     # Top tie at Q_R = 1 with different norms; the larger-norm label is later.
-    norm_pool = (("a", norm_tie_early), ("b", norm_tie_late))
+    norm_pool = (("a", e0), ("b", twice_e0))
     norm_r = _tie.decide_arm("R", e0, norm_pool)
     norm_k = _tie.decide_arm("K", e0, norm_pool)
 
@@ -507,25 +508,25 @@ def controls_report(comparison: Dict[str, object],
 
     rows, _, giant_names = _bench._planted_register()
     giants = set(giant_names)
+    queries = tuple(_bench._planted_query(d) for d in range(8))
     probe_zero_projected = sum(
         1 for _, vector in rows if _skip.is_zero_projected(vector))
     probe_zero_denominator = sum(
         1 for _, vector in rows
         if not _skip.is_zero_projected(vector)
-        and _is_zero_denominator(_bench._planted_query(0), vector))
-    probe_top_ties = 0
+        and any(_is_zero_denominator(query, vector) for query in queries))
+    probe_top_ties = sum(
+        1 for query in queries
+        if len(_tie.filtered_scores(query, rows)[2]) >= 2)
     giant_by_arm: Dict[str, Dict[str, object]] = {}
     for selector in ARM_SELECTORS:
         top1_semantic = 0
         top1_giant = 0
         giant_refusals = 0
         details: List[Dict[str, object]] = []
-        for d in range(8):
-            query = _bench._planted_query(d)
+        for d, query in enumerate(queries):
             truth = {f"sem{d}_r{r}" for r in _bench._PLANTED_RADII}
             decision = _decide_selector(selector, query, rows)
-            if selector == ARM_SELECTORS[0] and decision["tie_size"] >= 2:
-                probe_top_ties += 1
             if decision["winner"] is None:
                 giant_refusals += 1
                 details.append({"direction": d,

@@ -2,6 +2,8 @@
 
 *Created 1 January 2027 (Phase 563: implementation of
 SCALAR_WEDGE_TIE_STUDY).*
+*Last altered 1 January 2027 (review pass: pin the probe row, giant and
+zero counts; measurement and marks unchanged).*
 """
 
 from __future__ import annotations
@@ -113,6 +115,11 @@ def test_report_measures_declared_follow_up():
     assert controls["candidate_order"]["passed"] is True
     assert controls["candidate_order"]["changed"] == 0
     giant = controls["giant_decoy"]
+    assert giant["queries"] == 8
+    assert giant["rows"] == 36
+    assert giant["giants"] == 4
+    assert giant["zero_projected_in_probe"] == 0
+    assert giant["zero_denominator_in_probe"] == 0
     assert giant["top_tie_queries"] == 8
     assert giant["by_arm"]["arm_r"]["refusals"] == 8
     assert giant["by_arm"]["arm_r"]["passed"] is False

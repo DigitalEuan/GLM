@@ -12,7 +12,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Created 1 January 2027 (pre-registration before any top-tie rule, tie ranking, report or result code exists, committed as 943a351f). Last altered 1 January 2027 (Phase 563: measured result and marks).*
+*Created 1 January 2027 (pre-registration before any top-tie rule, tie ranking, report or result code exists, committed as 943a351f). Last altered 1 January 2027 (review pass: simplified the tie ranking and report and pointed the probe zero-denominator count at all eight queries; measurement and marks unchanged).*
 
 ## 1. What this study pre-registers
 
@@ -109,6 +109,8 @@ The decided bound, from the recorded readout result, is 26 of 35. Only the 8 rec
 **Giant-decoy control.** The probe has 36 rows and 8 queries, with 0 zero-projected and 0 zero-denominator candidates. Every probe query has a top tie of size 4 (the four semantic radii 1, 8, 64 and 512). Arm R refuses all 8 queries as `top_tie`, so it keeps 0 of 8 semantic directions and fails the declared control. Arm K resolves all 8 by the larger candidate norm (radius 512), keeps 8 of 8 semantic directions, captures 0 of 8 giants and has 0 refusals. The pre-registered control required both arms to keep at least 7 of 8 semantic directions with 0 refusals, so T4 is missed. The control is not changed or retaken after the result.
 
 The candidate order permutation changes 0 of 35 winners or refusals for both arms. Checks A1 to A7 pass. All baselines match their recorded values, and the parent, skip-zero and readout totals are unchanged. The exactness scan finds 0 float sites and 0 certain float divisions.
+
+**Review pass.** A review pass simplifies `rank_arm` to one scoring pass and drops duplicate synthetic control vectors in the report. It also counts the probe zero-denominator rows over all eight queries instead of query 0 only; the count stays 0. The measurement, tie census, giant-decoy counts and marks are unchanged. The giant-decoy failure of arm R comes from its declared rule (refuse every top tie) meeting the probe's size-4 top ties; it cannot be fixed inside this closed pre-registered study without changing a declared arm or control after measurement, and it was not changed or retaken.
 
 ## 5. Marks declared before code
 
