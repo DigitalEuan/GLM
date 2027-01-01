@@ -21,6 +21,13 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 1 January 2027 (Phase 585: `tool prime checkpoint` reaches
+`reasoning/prime_checkpoint.py`, the help round of mark I3 of
+`studies/THERMAL_DRIFT_STUDY_V2_STUDY.md` -- the three declared questions on a
+computed prime set (self-verification, Wilson's theorem, the float64
+plausibility control) answered in exact integers and Fractions -- with four
+English phrase openings).
+
 Last altered 31 December 2026 (Phase 547: `tool mog cube` reaches the MOG
 cube 3D study `studies/MOG_CUBE_3D_STUDY.md` through `substrate/mog_cube.py`
 -- the I Ching hexagram read of a 24-bit word and the 18-face cube read --
@@ -7436,6 +7443,47 @@ def _idle(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _prime_checkpoint(arg: str) -> ToolResult:
+    """``tool prime checkpoint [1|2|3]`` -- the three declared questions of the
+    thermal drift study v2's mark I3, from ``reasoning/prime_checkpoint.py``.
+
+    With no argument: all three answers on the frozen seed 20270101 -- single
+    bit-flips in the computed prime set (trial division and set order, with
+    the two ablations), Wilson's theorem on the first 40 primes below 2,000
+    with 40 injected flips, and the float64 plausibility control against a
+    stored bitwise reference, binary64 emulated exactly in integers and
+    Fractions.  ``1``, ``2`` or ``3`` asks one question; anything else is
+    refused by name.  Exact integers only (D7).
+    """
+    from ..reasoning import prime_checkpoint as pc
+    raw = arg.strip().lower()
+    report = pc.prime_checkpoint_report()
+    if raw in ("", "all", "report"):
+        text = pc.prime_checkpoint_text(report)
+        figures: Dict[str, object] = {
+            "q1_detected": report["question_1"]["detected_by_self_verification"],
+            "q1_trials": report["question_1"]["trials"],
+            "q1_trial_division_alone": report["question_1"]["trial_division_alone_detected"],
+            "q1_set_order_alone": report["question_1"]["set_order_alone_detected"],
+            "q2_wilson_holds": report["question_2"]["wilson_holds"],
+            "q2_breaks": report["question_2"]["breaks_after_flip"],
+            "q2_checked": report["question_2"]["primes_checked"],
+            "q3_plausibility": report["question_3"]["plausibility_detected"],
+            "q3_bitwise": report["question_3"]["bitwise_reference_detected"],
+            "q3_trials": report["question_3"]["trials"],
+            "seed": report["seed"],
+            "primes_below_limit": report["primes_below_limit"],
+            "exact_path": report["exact_path"],
+        }
+        return ToolResult(True, text, figures)
+    if raw in ("1", "2", "3"):
+        return ToolResult(True, pc.prime_checkpoint_text(report, raw),
+                          {"question": int(raw), "seed": report["seed"]})
+    return ToolResult(False, f"refused: '{arg.strip()}' is not a question of "
+                      "the prime checkpoint (answer 1, 2 or 3, or nothing "
+                      "for all three)")
+
+
 TOOLS: Tuple[Tool, ...] = (
     Tool("moonshine", "reasoning.moonshine", "graded dimensions of the "
          "moonshine module and the Leech bridge", "address",
@@ -8295,6 +8343,16 @@ TOOLS: Tuple[Tool, ...] = (
          "address, refusal", (),
          "studies/WIRING_ROUND_STUDY.md", _wiring_availability,
          takes="nothing: the answer is the census itself"),
+    # 1 January 2027 (Phase 585): the I3 help round of thermal_drift_study_v2.
+    Tool("prime checkpoint", "reasoning.prime_checkpoint", "three declared "
+         "answers on a computed prime set, in exact integers: single "
+         "bit-flips caught by trial division and set order with no reference "
+         "copy (and either half ablated), Wilson's theorem on the first 40 "
+         "primes below 2,000 with 40 injected flips, and the float64 "
+         "plausibility control against a stored bitwise reference",
+         "verify", (), "studies/THERMAL_DRIFT_STUDY_V2_STUDY.md",
+         _prime_checkpoint,
+         takes="1, 2 or 3 for one question, or nothing for all three"),
 )
 
 
@@ -8929,6 +8987,15 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      "tool mog cube {1}"),
     (r"(?:what (?:is|are) |show |read |give me )?(?:the )?face parities "
      r"(?:of|for) (.+)", "tool mog cube {1}"),
+    (r"does a single[- ]bit[- ]flip in (?:a |the )?(?:computed )?prime set "
+     r"break (?:trial division or (?:set )?order)",
+     "tool prime checkpoint 1"),
+    (r"does wilson'?s? theorem hold (?:on|for) the first 40 primes"
+     r"(?: below 2,?000)?", "tool prime checkpoint 2"),
+    (r"what share of float64 flips does a plausibility check catch",
+     "tool prime checkpoint 3"),
+    (r"(?:run |show |read )?(?:the )?prime checkpoint(?: report| study)?",
+     "tool prime checkpoint"),
 )
 
 

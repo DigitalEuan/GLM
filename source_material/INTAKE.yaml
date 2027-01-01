@@ -10960,14 +10960,18 @@ items:
     reference copy, 2.6% by float64 plausibility, and Wilson''s theorem breaking on 97.5% of injected
     intermediate flips; supplied with 25 files, 21 of 21 manifest checks OK, and recorded results'
   glm_gain:
-    gives: 'an exact measured account of representation drift and of modular self-checking: prime/modular
-      computation is self-referencing checkpointing that detects corruption with no stored reference
-      copy, while float plausibility checks are blind'
-    reaches: the supplied package thermal-drift-study-v2 (STUDY.md §6.2, exp6_prime_probe.py, recorded
-      results/exp6_prime_probe.json); no glm_use path reaches it yet
-    shows: 'supplied exp6 records: prime-set self-verification catches 100% of 2,000 injected bit-flips,
-      float64 plausibility 2.6%, Wilson tripwire breaks on 97.5% of injected intermediate flips; the
-      intake has not yet run the package or its probes against the GLM'
+    gives: 'an exact prime-set checkpoint on the answering path: the GLM''s own routine answers, in
+      exact integers and Fractions, whether a single bit-flip in a computed prime set breaks trial
+      division or set order (and either half ablated), whether Wilson''s theorem holds on the first
+      40 primes below 2,000 and breaks on injected flips, and what share of float64 flips a plausibility
+      check catches against a stored bitwise reference'
+    reaches: tool prime checkpoint (reasoning/prime_checkpoint.py), with four English phrase openings;
+      recorded as a GLM-use pass (1 January 2027)
+    shows: '3 of 3 declared questions answered on seed 20270101 where the GLM without the tool answered
+      0 of 3: 2000 of 2000 single bit-flips caught by trial division and set order (trial division
+      alone 1751, set order alone 1572), Wilson''s theorem holds on the first 40 primes below 2,000
+      and breaks on 39 of 40 injected flips, float64 plausibility catches 51 of 2000 against 2000
+      of 2000 by a stored bitwise reference; 0 float sites'
   disposition:
     decision: helps
     basis: 'read 1 January 2027 at triage (Phase 577): the package is a full measured study (v2, 25
@@ -11074,17 +11078,31 @@ items:
     detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
     date: 1 January 2027
     fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
-  last_action: '1 January 2027: exp4 soak attempted in the intake scratch copy (exp4_soak.py 30,
-    numpy 2.6.0 in the run folder) -- it fails as supplied: NameError: name outfile is not
-    defined at exp4_soak.py line 171 in _write (from line 145 on the first progress write at 100
-    three-way blocks in the 30 s run; from line 147 in a 0 s run, exit 1 in under 1 s); no
-    results/exp4_soak.json is written; the supplied results/exp4_soak_long.log holds the same
-    traceback; Part A arithmetic matches the supplied JSON exactly (31/600 machine-hours). exp4
-    is not added to the named tests because a named failing or hanging test fails the tested
-    stage; the five named tests stay 5 of 5 pass; the record stays at tested; details in
-    THERMAL_DRIFT_STUDY_V2_STUDY section 8'
-  next_step: 'remaining part: exp3 GLM exact-answer attestation (needs a GLM clone at pin
-    3184b63) -- it stays supplied until such a round; then the help round (I3: the GLM exact
-    prime-check module, per THERMAL_DRIFT_STUDY_V2_STUDY section 3); Lean obligations none owed
-    (lean-none on closing the study); note exp4 fails as supplied (NameError in _write) and no
-    soak figure is reproduced'
+  glm_use:
+    command: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python src/GLM.py -q "tool prime checkpoint"
+    date: 1 January 2027
+    shows: 'the GLM answers the three declared questions of mark I3 through tool prime checkpoint
+      in exact integers: 2000 of 2000 single bit-flips in the computed prime set caught by trial division
+      and set order with no reference copy (trial division alone 1751, set order alone 1572), Wilson''s
+      theorem holds on the first 40 primes below 2,000 and breaks on 39 of 40 injected flips, and
+      a float64 plausibility check catches 51 of 2000 flips against 2000 of 2000 by a stored bitwise
+      reference; before this round the tool did not exist and the three questions were refused 0 of
+      3'
+    status: pass
+    output: 'ANSWER  prime checkpoint: question 1: 2000 of 2000 single bit-flips in the computed prime
+      set (9592 primes below 100000, seed 20270101) break trial division or set order with no reference
+      copy; ablated, trial division alone catches 1751 and set order alone 1572; question 2: Wilson''s
+      theorem holds on the first 40 primes below 2000 (2 to 173, of 303), and one injected bit-flip
+      breaks it on 39 of 40 '
+  last_action: '1 January 2027: I3 help round -- built reasoning/prime_checkpoint.py and tool prime
+    checkpoint (four phrase openings), 0 float sites; the GLM answers 3 of 3 declared questions on seed
+    20270101 -- 2000 of 2000 single bit-flips caught by trial division and set order (trial division
+    alone 1751, set order alone 1572), Wilson''s theorem holds on the first 40 primes below 2,000 and
+    breaks on 39 of 40, float64 plausibility catches 51 of 2000 against 2000 of 2000 by a stored
+    bitwise reference -- where the GLM without the tool answered 0 of 3; GLM use recorded (pass);
+    glm_gain written; I3 marked met in THERMAL_DRIFT_STUDY_V2_STUDY; the record stays at tested, I4
+    open'
+  next_step: 'remaining part: exp3 GLM exact-answer attestation (needs a GLM clone at pin 3184b63),
+    supplied until such a round; I4 (no regression) comes with absorption; Lean obligations none owed
+    (lean-none on closing the study, which waits on I4); note exp4 fails as supplied (NameError in
+    _write) and no soak figure is reproduced'

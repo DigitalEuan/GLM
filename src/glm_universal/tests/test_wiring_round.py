@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 1 January 2027 (Phase 585): `tool prime checkpoint` wires `reasoning/prime_checkpoint.py` (the I3 help round of thermal_drift_study_v2) with four phrase openings; the pins follow the live census (108 tools, 95 study refs, 270 openings over 89 tools, 381 manifests with 352 resolvable and 29 no-name, 69 intake records with 30 GLM-use passes and 19 ToDo, 400 reasoning modules with 314 reached and 86 declared).*
 *Last altered 1 January 2027 (Phase 575): `RULE_DEMO_CONVERSATION_STUDY` gains a resolvable report name, so the study pins follow the live census (380 manifests with 352 resolvable names and 28 no-name manifests); the changed `reasoning/rule_induction_demos.py` and `runtime/conversation.py` and the new `runtime/rule_demo_question.py` are not reasoning modules and the tool, opening, intake and reasoning-module counts do not change.*
 *Last altered 1 January 2027 (pre-registration draft): the new study manifest `RULE_DEMO_CONVERSATION_STUDY.yaml` adds one manifest with no dotted report name, so the study pins follow the live census (379 manifests to 380, 351 resolvable names stays 351, 28 no-name manifests to 29); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 1 January 2027 (Phase 572): `QUOTED_RECORDER_STUDY` gains a resolvable report name, so the study pins follow the live census (379 manifests with 351 resolvable names and 28 no-name manifests); the changed `quoted_measurements.py` and `__init__.py` and the new `runtime/quoted_recorder.py` are not reasoning modules and the tool, opening, intake and reasoning-module counts do not change.*
@@ -350,41 +351,41 @@ def test_availability_census_and_tool_route():
     assert tb.phrase_tool("check the wiring availability") == "tool wiring availability"
     report = wa.measure()
     tools_report = report["tools"]
-    assert tools_report["count"] == 107
+    assert tools_report["count"] == 108
     assert tools_report["unique_names"] is True
-    assert tools_report["modules_import"] == 107
+    assert tools_report["modules_import"] == 108
     assert tools_report["import_failures"] == []
-    assert tools_report["study_refs"] == 94
-    assert tools_report["study_refs_exist"] == 94
+    assert tools_report["study_refs"] == 95
+    assert tools_report["study_refs_exist"] == 95
     assert tools_report["study_refs_missing"] == []
-    assert tools_report["phrase_openings"] == 266
-    assert tools_report["tools_with_opening"] == 88
+    assert tools_report["phrase_openings"] == 270
+    assert tools_report["tools_with_opening"] == 89
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 380
+    assert studies["manifests"] == 381
     assert studies["with_resolvable_names"] == 352
-    assert studies["no_dotted_name"] == 28
+    assert studies["no_dotted_name"] == 29
     assert studies["unresolved"] == []
     intake = report["intake"]
-    assert intake["records"] == 68
+    assert intake["records"] == 69
     assert intake["stages"] == {"absorbed": 36, "closed": 14,
                                "lean_written": 11, "study_drafted": 2,
-                               "tested": 1, "triaged": 4}
-    assert intake["glm_use_pass"] == 29
+                               "tested": 2, "triaged": 4}
+    assert intake["glm_use_pass"] == 30
     assert intake["glm_use_none"] == 39
     assert intake["glm_use_fail"] == 0
-    assert intake["todo"] == 18
+    assert intake["todo"] == 19
     assert intake["todo_never_run"] == ["lean_recovery", "lean_to_add"]
     reasoning = report["reasoning"]
-    assert reasoning["reasoning"] == 399
-    assert reasoning["reached"] == 313
+    assert reasoning["reasoning"] == 400
+    assert reasoning["reached"] == 314
     assert len(reasoning["declared"]) == 86
     assert reasoning["undeclared"] == []
     assert reasoning["stale_declarations"] == []
     assert _has_float(report) is False
     got = tb.run_tool("tool wiring availability")
     assert got.ok, got.text
-    assert "tools 107" in got.text and "undeclared 0, stale 0" in got.text
+    assert "tools 108" in got.text and "undeclared 0, stale 0" in got.text
     refused = tb.run_tool("tool wiring availability extra")
     assert refused.ok is False and "refused" in refused.text
     path = ROOT / "src" / "glm_universal" / "reasoning" / "wiring_availability.py"
