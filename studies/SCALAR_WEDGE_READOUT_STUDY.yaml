@@ -4,8 +4,8 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 31 December 2026 (pre-registration draft: zero-score rule for
-# nonzero zero-denominator candidates; no readout code or result exists yet).
+# Last altered 31 December 2026 (Phase 560: zero-score readout measured;
+# R7 missed).
 
 controls:
 - description: 'Exact readout rule controls on synthetic 24-vectors: nonzero-denominator pairs, the zero-denominator pair e_0/e_6, a positive/zero/negative pool, an all-zero-denominator pool, an all-zero-projected pool and an empty pool.'
@@ -23,7 +23,12 @@ controls:
 - description: Preservation check against the parent study, the skip-zero study and the unchanged wheel checks A1-A7.
   kind: perturbation
   margin: The parent miss and skip-zero miss are unchanged; the 22 non-physics rows and 8 already-answered physics rows keep their exact skip-wheel outcome with 0 mismatches; A1-A7 still pass and the exactness scan is clean.
-deciding_figure: 'Pre-registered follow-up: skip zero-projected candidates as in `SCALAR_WEDGE_SKIP_STUDY`, then give exact score 0 to a nonzero candidate whose denominator `s^2 + N_S` is zero; all 5 physics rows that skip-wheel refused must now answer; the 22 non-physics rows and the 8 physics rows already answered by skip-wheel must keep their exact skip-wheel outcome; the inherited bar stays 27 of 35 for a gain, 26 for a tie and below 26 for a miss.'
+deciding_figure: 18 of 35 items for readout (chemistry 4/12, lexicon 5/10, physics 9/13 with 0 refusals
+  and 4 wrong), against skip-wheel 17 of 35 (5 refusals), current wheel 9 of 35 (13 refusals), nearest
+  26 of 35, scalar-only 0 of 35 and chance 0 of 35; all 13 physics rows skip 149 zero-projected candidates
+  each (1,937 in total) and score 71 nonzero zero-denominator candidates as 0; all 5 skip-wheel refusals
+  now answer; 30 preserved rows have 0 mismatches; all checks A1-A7 pass; 0 float sites; 7 of 8 marks
+  R1-R6 and R8 met, R7 missed.
 directives:
 - D7
 - D13
@@ -34,21 +39,24 @@ faculty: unknown
 file_refs:
   code:
   - reasoning/metric.py
+  - runtime/scalar_wedge_readout_report.py
   - runtime/scalar_wedge_report.py
   - runtime/scalar_wedge_skip_report.py
   - sandbox/aggregation_bench.py
   - wheels/scalar_wedge.py
+  - wheels/scalar_wedge_readout.py
   - wheels/scalar_wedge_skip.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: SCALAR_WEDGE_READOUT_STUDY.md
-  test: []
+  test:
+  - test_scalar_wedge_readout.py
   wheel: []
 follow_ups:
 - question: If the readout selector meets the inherited 27 of 35 gain bar, does the wheel then widen reach or improve derive on the existing probing path?
-  status: open
+  status: dropped
 hand_fields: []
 id: SCALAR_WEDGE_READOUT_STUDY
 junctions: []
@@ -69,8 +77,16 @@ marks:
   - R6
   - R7
   - R8
-  met: []
-  missed: []
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  - R8
+  missed:
+  - R7
 perturbations:
 - declared_before: true
   name: readout zero-score rule
@@ -84,7 +100,7 @@ perturbations:
 phase: 0
 predecessors: []
 question: When the exact scalar-plus-sparse-cyclic-wedge wheel skips zero-projected candidates and gives score 0 to a nonzero candidate whose Q_S denominator is zero, do the 5 remaining refused physics rows answer, and does the new selector meet the inherited 27-of-35 gain bar without changing the parent or skip-zero records?
-recomputed_by: — (pre-registration; nothing to recompute yet)
+recomputed_by: '`glm_universal.runtime.scalar_wedge_readout_report.scalar_wedge_readout_report`'
 related:
 - AGGREGATION_BENCH_STUDY
 - SCALAR_WEDGE_SKIP_STUDY
@@ -95,8 +111,8 @@ schema: glm-study-manifest/v1
 sections:
 - anchor: tier-0-the-coarse-read
   heading: Tier 0 — the coarse read
-- anchor: 1-what-this-study-pre-registers
-  heading: 1. What this study pre-registers
+- anchor: 1-what-this-study-pre-registers-and-what-followed
+  heading: 1. What this study pre-registers and what followed
 - anchor: 2-declared-readout-rule-and-ranking
   heading: 2. Declared readout rule and ranking
 - anchor: 3-controls
@@ -109,10 +125,13 @@ sections:
   heading: 6. What this study does not claim
 - anchor: 7-files-and-status
   heading: 7. Files and status
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
-title: Scalar wedge wheel — zero-score rule for zero-denominator candidates (pre-registration)
-verdict: Not measured. This document pre-registers a follow-up to `SCALAR_WEDGE_SKIP_STUDY`; no readout code, new ranking or new score exists yet, and the parent and skip-zero records are unchanged.
+title: 'Scalar wedge wheel — zero-score rule for zero-denominator candidates: measured result'
+verdict: Measured miss on the gain bar. The zero-score readout answers all 5 remaining physics rows that
+  skip-wheel refused and leaves 0 readout refusals. The readout selector answers 18 of 35 items, below
+  the inherited 27-of-35 bar and below nearest at 26. It changes no chemistry or lexicon row and no
+  already-answered physics row. Marks R1-R6 and R8 are met; R7 is missed.
 wobble_deps: []
