@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 600: §2.1 item 10 records `TAX_READING_STUDY` closed — the taken A-T1 reading for liquid water gives n_meas = 1.33335 ± 1.5×10^-5 (IAPWS R9-97, 20 °C, sodium D line; day 1 January 2027) against the fixed rule R-M1 prediction 1; |n_meas − n_pred| = 0.33335 exceeds the 0.005 fail line, uncertainty 1.5×10^-5 is within the 0.001 limit, so the outcome is failed and mark W1 is missed; the value also exceeds the codeword ceiling 1.229919; no in-house time-of-flight run and a new rule or pre-registration is needed before another TAX reading).*
+
 *Last altered 1 January 2027 (Phase 599: §2.1 item 10 records `TAX_READING_STUDY` pre-registered — the first real 10-field material-data record for liquid water (H2O, 293.15 K, 101.325 kPa, 589 nm probe, A-T1) is filled from the molecule and NIST boiling-point registers, rule R-M1 fixes n_pred = 1, and one A-T1 time-of-flight reading is pre-registered with the SCALE §2 fail line 0.005 and uncertainty limit 0.001; no TAX reading run and mark W1 pending).*
 
 *Last altered 1 January 2027 (Phase 598: §2.1 item 10 records `TAX_MEDIUM_ASSIGNMENT_STUDY` closed — cold `reasoning/tax_medium.py` applies rule R-M1 (Golay weight from the periodic-table valence-electron count, weights 8, 12, 16 and 24) and validates the 10-field material-data record, marks M1-M5 met, with no TAX reading and no real material record filled; what is left is to fill the first independent record and pre-register one reading).*
@@ -955,13 +957,16 @@ that need deeper investigation and fixing/testing.
     periodic-table valence-electron count per neutral formula unit, admitted
     only when `w in {8, 12, 16, 24}`) and validates the 10-field material-data
     record fixed independently of the index, with marks M1-M5 met.
-    `TAX_READING_STUDY` is pre-registered (Phase 599): the first real
-    material-data record is filled for liquid water (`H2O`, 293.15 K,
-    101.325 kPa, 589 nm probe, A-T1), rule R-M1 fixes `n_pred = 1`, and one
-    admitted A-T1 time-of-flight reading is pre-registered with the
-    `SCALE_CALIBRATION_STUDY` §2 fail line (`0.005` absolute) and uncertainty
-    limit (`0.001`; otherwise inconclusive). Left: take the reading and record
-    its result with its day; mark W1 is pending and no TAX reading may run yet.
+    `TAX_READING_STUDY` is closed (Phase 600): the taken A-T1 reading for
+    liquid water gives `n_meas = 1.33335 ± 1.5×10^-5` (IAPWS R9-97, 20 °C,
+    sodium D line; day 1 January 2027) against the fixed rule R-M1 prediction
+    `n = 1`; `abs(n_meas − n_pred) = 0.33335` exceeds the pre-registered
+    `0.005` fail line and the uncertainty `1.5×10^-5` is within the `0.001`
+    limit, so the outcome is failed and mark W1 is missed; the value also
+    exceeds the codeword ceiling `1.229919`. No in-house time-of-flight run
+    was made: the value is the published absolute reference measurement.
+    Left: decide the consequence of the failed prediction for the row; a new
+    rule or a new pre-registration is needed before any further TAX reading.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that

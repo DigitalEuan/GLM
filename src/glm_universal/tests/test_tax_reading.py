@@ -1,7 +1,9 @@
 """Tests for the Phase 599 first real material-data record and the
-pre-registered A-T1 reading (TAX_READING_STUDY, marks H1-H5, W1 pending).
+pre-registered A-T1 reading, and the Phase 600 taken reading result
+(TAX_READING_STUDY, marks H1-H5 met, W1 missed).
 
-*Created 1 January 2027 (Phase 599).*
+*Created 1 January 2027 (Phase 599). Last altered 1 January 2027 (Phase 600:
+the taken water reading fails the fixed prediction and mark W1 is missed).*
 """
 
 from fractions import Fraction
@@ -121,3 +123,39 @@ def test_report_cases_and_exactness():
 
     assert has_float(report) is False
     assert tm.medium_report()["wrong"] == 0
+
+
+def test_reading_result_failed():
+    result = tm.first_reading_result()
+    reading = result["reading"]
+    assert result["reading_run"] is True
+    assert result["readings_run"] == 1
+    assert result["measured_index"] == Fraction(26667, 20000)
+    assert result["uncertainty"] == Fraction(3, 200000)
+    assert result["day"] == "1 January 2027"
+    assert "IAPWS R9-97" in result["source"]
+    assert result["prediction"]["predicted_index"] == 1
+    assert result["record"]["uncertainty"] == Fraction(1, 1000)
+    assert reading["difference"] == Fraction(33335, 100000)
+    assert reading["difference"] > Fraction(1, 200)
+    assert reading["fails"] is True
+    assert reading["inconclusive"] is False
+    assert reading["exceeds_ceiling"] is True
+    assert reading["measured"] > reading["ceiling"]
+    assert result["outcome"] == "failed"
+    assert result["marks"]["W1"] is False
+    for mark in ("H1", "H2", "H3", "H4", "H5"):
+        assert result["marks"][mark] is True
+    assert result["wrong"] == 0
+    assert result["exactness"]["passed"] is True
+
+    def has_float(value):
+        if isinstance(value, float):
+            return True
+        if isinstance(value, dict):
+            return any(has_float(v) for v in value.values())
+        if isinstance(value, (list, tuple)):
+            return any(has_float(v) for v in value)
+        return False
+
+    assert has_float(result) is False

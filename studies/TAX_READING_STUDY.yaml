@@ -4,13 +4,12 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 January 2027 (Phase 599: pre-registration written by hand;
-# no sync).
+# Last altered 1 January 2027 (Phase 600: closed result by hand; no sync).
 
 controls: []
-deciding_figure: 'Pending reading; 1 real material-data record filled and validated (10 fields); 1 admitted
-  reading pre-registered (A-T1); predicted index `1` exactly; fail line `0.005`; uncertainty limit `0.001`;
-  0 readings run; 0 measured indices stored; 5 focused tests pass.'
+deciding_figure: '1 reading taken on 1 January 2027; `n_meas = 1.33335 ± 1.5×10^-5` against `n_pred = 1`;
+  difference `0.33335 > 0.005` fail line; uncertainty `1.5×10^-5 <= 0.001` limit; outcome failed; W1 missed,
+  H1-H5 met; value exceeds the codeword ceiling `1.229919`; 6 focused tests pass.'
 directives:
 - D7
 - D13
@@ -53,16 +52,17 @@ marks:
   - H3
   - H4
   - H5
-  missed: []
+  missed:
+  - W1
 perturbations: []
-phase: 599
+phase: 600
 predecessors:
 - SCALE_CALIBRATION_STUDY
 - TAX_MEDIUM_ASSIGNMENT_STUDY
 question: 'Under rule R-M1 and the fail lines of `SCALE_CALIBRATION_STUDY` §2, which real material-data
   record for a declared medium can be fixed independently of the refractive index, and what one admitted
   A-T1 time-of-flight reading follows before any measurement runs?'
-recomputed_by: '`glm_universal.reasoning.tax_medium.first_reading_report`'
+recomputed_by: '`glm_universal.reasoning.tax_medium.first_reading_result`'
 related: []
 reversibility:
   class: unknown
@@ -84,17 +84,21 @@ sections:
   heading: 6. What this study does not claim
 - anchor: 7-files-and-status
   heading: 7. Files and status
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'The first TAX refractive-index reading: the water material-data record fixed and the A-T1 time-of-flight
   reading pre-registered'
-verdict: 'Pending measurement after pre-registration: the first real ten-field material-data record is
-  filled for liquid water (`H2O`, valence 8) at 293.15 K and 101.325 kPa with a 589 nm vacuum probe,
-  using the molecule register and the NIST boiling point and no index data; `validate_record` accepts
-  it; rule R-M1 fixes `w = 8`, `T = 8Q` and the predicted index `n_pred = 1` exactly; and one admitted
-  A-T1 time-of-flight reading is pre-registered with the fail line `abs(n_meas - 1) > 1/200` (0.005)
-  and the uncertainty limit `1/1000` (0.001) from `SCALE_CALIBRATION_STUDY` §2. No TAX reading runs and
-  no measured index is stored.'
+verdict: 'Failed prediction, measured 1 January 2027. The first real ten-field record for liquid water
+  (`H2O`, 293.15 K, 101.325 kPa) fixed the rule R-M1 prediction `n_pred = 1`; the taken reading gives
+  `n_meas = 1.33335` with absolute uncertainty `1.5×10^-5` at the sodium D line (IAPWS R9-97; Harvey,
+  Gallagher and Levelt Sengers 1998, Table 6 and Table 2; based on Tilton and Taylor 1938).
+  `abs(n_meas - n_pred) = 0.33335` exceeds the pre-registered fail line `0.005`, and the uncertainty
+  `1.5×10^-5` is within the `0.001` limit, so the reading is a failed prediction, not inconclusive; mark
+  W1 is missed. The measured value also exceeds the codeword-spectrum ceiling `1.229919` by `0.103431`.
+  No time-of-flight apparatus exists in this workspace: the value is the published reference absolute
+  measurement at the declared conditions (table pressure 0.1 MPa, whose difference from 101.325 kPa is
+  below the stated uncertainty), not a new in-house time-of-flight run. No prediction, fail line or record
+  was changed after the fact.'
 wobble_deps: []

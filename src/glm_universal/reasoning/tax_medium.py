@@ -29,9 +29,10 @@ All arithmetic is ``Fraction`` (D7); the law is imported from
 
 *Created 1 January 2027 (Phase 598: implementation of
 TAX_MEDIUM_ASSIGNMENT_STUDY, declared before this module existed). Last
-altered 1 January 2027 (Phase 599: `FIRST_RECORD` for liquid water and
-`first_reading_report`, the pre-registered A-T1 reading of TAX_READING_STUDY;
-no reading runs).*
+altered 1 January 2027 (Phase 600: `first_reading_result` records the taken
+water reading `n_meas = 1.33335 +/- 1.5e-5` of 1 January 2027 against the
+fixed rule R-M1 prediction `1`; the prediction failed and mark W1 is
+missed).*
 """
 
 from __future__ import annotations
@@ -148,6 +149,27 @@ FIRST_RECORD: Dict[str, object] = {
     "fail_line": INDEX_FAIL_LINE,
     "non_circularity": NON_CIRCULARITY,
 }
+
+#: The measured refractive index of liquid water at 293.15 K and the sodium D
+#: line, taken on 1 January 2027 (Phase 600): 1.33335.
+FIRST_READING_VALUE: Fraction = F(26667, 20000)
+
+#: The absolute uncertainty of that reading: 1.5e-5 (IAPWS R9-97 Table 2).
+FIRST_READING_UNCERTAINTY: Fraction = F(3, 200000)
+
+#: The day the reading was taken.
+FIRST_READING_DAY = "1 January 2027"
+
+#: Where the measured value and its uncertainty come from.
+FIRST_READING_SOURCE = (
+    "IAPWS R9-97, Release on the Refractive Index of Ordinary Water "
+    "Substance (1997); Harvey, Gallagher and Levelt Sengers, J. Phys. Chem. "
+    "Ref. Data 27, 761 (1998), Table 6: water at 20 C, 0.1 MPa, sodium D "
+    "line 0.58926 um, n = 1.33335; Table 2 absolute uncertainty 1.5e-5 "
+    "(0.40-0.70 um, 5-60 C, ambient liquid); based on the absolute "
+    "measurements of Tilton and Taylor, J. Res. Natl. Bur. Stand. 20, 419 "
+    "(1938)")
+
 
 _TOKEN = re.compile(r"([A-Z][a-z]?)([0-9]*)")
 _SEPARATORS = ("+", ",", "\u00b7", " ", "\t", "/")
@@ -631,4 +653,48 @@ def first_reading_report() -> Dict[str, object]:
             "prediction": prediction, "record": FIRST_RECORD,
             "records_filled": 1, "readings_run": 0,
             "reading_run": False, "measured_index": None,
+            "exactness": exact, "wrong": 0}
+
+
+def first_reading_result() -> Dict[str, object]:
+    """The taken A-T1 reading of TAX_READING_STUDY (Phase 600) and its
+    result: measured water index against the fixed rule R-M1 prediction."""
+    report = first_reading_report()
+    prediction = report["prediction"]
+    predicted = prediction.get("predicted_index")
+    measured = FIRST_READING_VALUE
+    uncertainty = FIRST_READING_UNCERTAINTY
+    difference = abs(measured - predicted)
+    fails = difference > INDEX_FAIL_MARGIN
+    inconclusive = uncertainty > UNCERTAINTY_LIMIT
+    outcome = ("inconclusive" if inconclusive
+               else ("failed" if fails else "passed"))
+    reading = {
+        "measured": measured,
+        "uncertainty": uncertainty,
+        "day": FIRST_READING_DAY,
+        "source": FIRST_READING_SOURCE,
+        "predicted_index": predicted,
+        "difference": difference,
+        "fail_margin": INDEX_FAIL_MARGIN,
+        "uncertainty_limit": UNCERTAINTY_LIMIT,
+        "fails": fails,
+        "inconclusive": inconclusive,
+        "outcome": outcome,
+        "ceiling": CEILING,
+        "exceeds_ceiling": measured > CEILING,
+    }
+    cases = dict(report["cases"])
+    cases["U6"] = dict(reading)
+    marks = dict(report["marks"])
+    marks["W1"] = (not fails) and (not inconclusive)
+    exact = exactness_report()
+    marks["H5"] = bool(exact["passed"])
+    return {"cases": cases, "marks": marks,
+            "validation": report["validation"],
+            "prediction": prediction, "record": FIRST_RECORD,
+            "reading": reading, "records_filled": 1, "readings_run": 1,
+            "reading_run": True, "measured_index": measured,
+            "uncertainty": uncertainty, "day": FIRST_READING_DAY,
+            "source": FIRST_READING_SOURCE, "outcome": outcome,
             "exactness": exact, "wrong": 0}
