@@ -4,14 +4,14 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 January 2027 (study_manifest --sync).
+# Last altered 1 January 2027 (Phase 572: measured result; marks R1-R4 met).
 
 controls: []
-deciding_figure: 'Pre-registered follow-up: in a fresh process the package import leaves the recorder
-  armed and an empty prior block names one stored measurement (`data_objects/_data/physics_660.json`);
-  a plain block still names only reads inside it; a prior block names the prior read plus its own read;
-  a non-`_data` file and a write-mode open are not named; both answer censuses request the prior reading;
-  `disarm()` restores the saved open functions; marks R1-R4 are declared before code.'
+deciding_figure: '4 of 4 marks R1-R4 met: one fresh process, package import armed, prior block names 1
+  stored measurement (`data_objects/_data/physics_660.json`); plain block names only its own read; prior
+  block names 2; excluded block adds 0; 2 of 2 census call sites pass `include_prior=True`; stored quoted
+  lists 116 and 117 unchanged; `disarm()` restores the saved open functions; the three frozen-path `source_digest`
+  fields moved with the shared source; 0 float sites; 3 tests pass in `test_quoted_recorder.py`.'
 directives: []
 evidence: []
 faculty: unknown
@@ -24,14 +24,17 @@ file_refs:
   - reasoning/evidence_model_study.py
   - reasoning/frozen_path.py
   - reasoning/ties_ladder_frozen.py
+  - runtime/quoted_recorder.py
   lean: []
   lean_held: []
   lean_missing: []
-  missing:
-  - runtime/quoted_recorder.py
-  - tests/test_quoted_recorder.py
+  missing: []
   prose: QUOTED_RECORDER_STUDY.md
-  test: []
+  test:
+  - test_quoted_guard.py
+  - test_quoted_measurements.py
+  - test_quoted_recorder.py
+  - test_wiring_round.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -50,14 +53,18 @@ marks:
   - R2
   - R3
   - R4
-  met: []
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
   missed: []
 perturbations: []
 phase: 0
 predecessors: []
 question: Can the stored-measurement recorder see a stored measurement read before a recording block starts,
   without changing what a plain block records and without re-taking a stored measurement?
-recomputed_by: — (pre-registration; nothing to recompute yet)
+recomputed_by: '`glm_universal.runtime.quoted_recorder.quoted_recorder_report`'
 related: []
 reversibility:
   class: unknown
@@ -75,14 +82,17 @@ sections:
   heading: 4. What this study does not claim
 - anchor: 5-files-and-status
   heading: 5. Files and status
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: The quoted recorder from package import — stored measurements read before a block starts
-verdict: 'Not measured. This document pre-registers a recorder armed at package import: in a fresh process
-  the package import arms the recorder and the one stored measurement it opens (`data_objects/_data/physics_660.json`)
-  is named by a block that includes the prior reading; a plain block still names only reads inside it;
-  both answer censuses request the prior reading; `disarm()` restores the saved open functions. Marks
-  R1-R4 are declared before code.'
+verdict: 'Yes. `quoted_measurements.py` now arms a process-wide recorder at package import (`glm_universal/__init__.py`),
+  and `recording(include_prior=True)` starts from the process-wide set at block entry, so a stored measurement
+  read before a block starts is named; a plain block keeps its contract. All four declared marks R1-R4
+  are met: in one fresh interpreter the package import leaves the recorder armed and the empty prior block
+  names one stored measurement (`data_objects/_data/physics_660.json`); a plain empty block names none
+  and a plain read names only its own target; a prior block names the prior read plus its target; the
+  excluded block adds no name; both census call sites request the prior reading and the stored quoted
+  lists stay 116 and 117; `disarm()` restores the saved open functions; the changed path has 0 float sites.'
 wobble_deps: []

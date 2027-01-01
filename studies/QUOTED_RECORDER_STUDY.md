@@ -4,17 +4,17 @@
 
 **Question.** Can the stored-measurement recorder see a stored measurement read before a recording block starts, without changing what a plain block records and without re-taking a stored measurement?
 
-**Verdict.** Not measured. This document pre-registers a recorder armed at package import: in a fresh process the package import arms the recorder and the one stored measurement it opens (`data_objects/_data/physics_660.json`) is named by a block that includes the prior reading; a plain block still names only reads inside it; both answer censuses request the prior reading; `disarm()` restores the saved open functions. Marks R1-R4 are declared before code.
+**Verdict.** Yes. `quoted_measurements.py` now arms a process-wide recorder at package import (`glm_universal/__init__.py`), and `recording(include_prior=True)` starts from the process-wide set at block entry, so a stored measurement read before a block starts is named; a plain block keeps its contract. All four declared marks R1-R4 are met: in one fresh interpreter the package import leaves the recorder armed and the empty prior block names one stored measurement (`data_objects/_data/physics_660.json`); a plain empty block names none and a plain read names only its own target; a prior block names the prior read plus its target; the excluded block adds no name; both census call sites request the prior reading and the stored quoted lists stay 116 and 117; `disarm()` restores the saved open functions; the changed path has 0 float sites.
 
-**Deciding figure.** Pre-registered follow-up: in a fresh process the package import leaves the recorder armed and an empty prior block names one stored measurement (`data_objects/_data/physics_660.json`); a plain block still names only reads inside it; a prior block names the prior read plus its own read; a non-`_data` file and a write-mode open are not named; both answer censuses request the prior reading; `disarm()` restores the saved open functions; marks R1-R4 are declared before code.
+**Deciding figure.** 4 of 4 marks R1-R4 met: one fresh process, package import armed, prior block names 1 stored measurement (`data_objects/_data/physics_660.json`); plain block names only its own read; prior block names 2; excluded block adds 0; 2 of 2 census call sites pass `include_prior=True`; stored quoted lists 116 and 117 unchanged; `disarm()` restores the saved open functions; the three frozen-path `source_digest` fields moved with the shared source; 0 float sites; 3 tests pass in `test_quoted_recorder.py`.
 
-**Recomputed by.** — (pre-registration; nothing to recompute yet)
+**Recomputed by.** `glm_universal.runtime.quoted_recorder.quoted_recorder_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
 
-*Created 1 January 2027 (pre-registration before any process-recorder code, report or measurement exists; Phase 571).*
+*Created 1 January 2027 (pre-registration before any process-recorder code, report or measurement exists; Phase 571, committed as 7f1b9021). Last altered 1 January 2027 (Phase 572: measured result; marks R1-R4 met; the stored `source_digest` of the three frozen-path records moved with the shared source).*
 
 ## 1. What this study pre-registers
 
@@ -46,6 +46,8 @@ The report runs one fresh interpreter (`PYTHONPATH=src`, `PYTHONDONTWRITEBYTECOD
 
 The report also reads the two census call sites statically (the function source of `evidence_model_study.compute` and `evidence_in_use_study.result_row` contains a call to `recording` with the keyword `include_prior=True`) and records the stored `quoted` list lengths of the two censuses without changing them.
 
+**Measured result.** All 4 marks hold: R1-R4 met. One fresh interpreter ran the declared script. `armed_at_import` is true and `prior_empty` is `["data_objects/_data/physics_660.json"]`; `plain_empty` is `[]` and `plain_read` is `["reasoning/_data/stacked_dialogue_study.json"]`; `prior_read` is both names. Case E ran after the two read blocks, so its prior set already held both names and the excluded block added none (`prior_excluded == excluded`, `excluded_added == []`). `armed_after` and `restored` are true. Both census call sites (`evidence_model_study.compute`, `evidence_in_use_study.result_row`) pass `include_prior=True`, and the stored `quoted` list lengths are 116 and 117 as stored (not re-taken). The three frozen-path records (`lattice_frozen_path`, `budget_guard_frozen`, `ties_ladder_frozen`) list `quoted_measurements.py` in `_SOURCES`: their stored `source_digest` fields moved to the new digests and their payloads did not move. The exactness instrument reports 0 float sites on the changed and read modules.
+
 ## 3. Marks declared before code
 
 | mark | what must hold | how it is read |
@@ -55,6 +57,8 @@ The report also reads the two census call sites statically (the function source 
 | **R3** | both answer censuses request the prior reading at their call sites; the stored quoted lists are recorded and left unchanged | `["call_sites"]`, `["stored"]` |
 | **R4** | after a block the recorder is still armed; `disarm()` restores the saved open functions; the changed and read modules have 0 float sites | `["fresh"]["armed_after"]`, `["fresh"]["restored"]`, `["exactness"]` |
 
+**Yes.** All 4 marks hold: R1-R4 met.
+
 ## 4. What this study does not claim
 
 * It does not see a stored measurement read before `glm_universal` is imported and the recorder is armed; the package import is the earliest arming point of this design.
@@ -63,10 +67,12 @@ The report also reads the two census call sites statically (the function source 
 
 ## 5. Files and status
 
-* Planned changed modules: `src/glm_universal/quoted_measurements.py`, `src/glm_universal/__init__.py`, `src/glm_universal/reasoning/evidence_model_study.py`, `src/glm_universal/reasoning/evidence_in_use_study.py`.
-* Planned new report: `src/glm_universal/runtime/quoted_recorder.py`.
-* Planned tests: `src/glm_universal/tests/test_quoted_recorder.py`.
+* Changed modules: `src/glm_universal/quoted_measurements.py`, `src/glm_universal/__init__.py`, `src/glm_universal/reasoning/evidence_model_study.py`, `src/glm_universal/reasoning/evidence_in_use_study.py`.
+* New report: `src/glm_universal/runtime/quoted_recorder.py`.
+* Tests: `src/glm_universal/tests/test_quoted_recorder.py` (3 tests pass).
 * Prior studies: `studies/QUOTED_MEASUREMENTS_STUDY.md` §3, `studies/QUOTED_GUARD_STUDY.md`, `studies/EVIDENCE_MODEL_STUDY.md`, `studies/EVIDENCE_IN_USE_STUDY.md`.
 * This study: `studies/QUOTED_RECORDER_STUDY.md` and `studies/QUOTED_RECORDER_STUDY.yaml`.
 
-No process-recorder code, report, test or measurement exists yet. No held check, stored retake or Lean build ran (Q-002, Q-003); no Lean verification is claimed.
+Focused checks: `pytest src/glm_universal/tests/test_quoted_recorder.py -q`, `pytest src/glm_universal/tests/test_quoted_measurements.py src/glm_universal/tests/test_quoted_guard.py -q`, `pytest src/glm_universal/tests/test_wiring_round.py -k availability -q`, `tools brief --check`, `tools dates`, `git diff --check`.
+
+The report is cold: no answering path calls it. The stored censuses stay stale as stored and were not re-taken. No held check, stored retake or Lean build ran (Q-002, Q-003); no Lean verification is claimed.

@@ -707,12 +707,16 @@ that need deeper investigation and fixing/testing.
    surfaces carry column 3 (`EVIDENCE_COLUMN3_STUDY.md`), and answered
    planner and grammar results read their primary evidence kind from the
    computation that ran (`EVIDENCE_KIND_STUDY.md`), while refused results keep
-   the query-kind evidence. The recorder still sees only files read after it
-   starts.
+   the query-kind evidence. Since Phase 572 the recorder is armed at package
+   import: a block that asks for the prior reading names the stored
+   measurements the process read before the block started
+   (`QUOTED_RECORDER_STUDY.md`), while a plain block keeps its contract; the
+   stored censuses were not re-taken.
    [`QUOTED_MEASUREMENTS_STUDY.md`](studies/QUOTED_MEASUREMENTS_STUDY.md) §3,
    [`EVIDENCE_IN_USE_STUDY.md`](studies/EVIDENCE_IN_USE_STUDY.md) §7.5,
    [`EVIDENCE_MODEL_STUDY.md`](studies/EVIDENCE_MODEL_STUDY.md) §7.5,
-   [`EVIDENCE_KIND_STUDY.md`](studies/EVIDENCE_KIND_STUDY.md) §1.
+   [`EVIDENCE_KIND_STUDY.md`](studies/EVIDENCE_KIND_STUDY.md) §1,
+   [`QUOTED_RECORDER_STUDY.md`](studies/QUOTED_RECORDER_STUDY.md) §1.
 
 8. **Dialogue, the rest** (left by Phases 167, 172, 173 and 301). Since
    Phase 301 the open-question window boundary and capture cost are verified
