@@ -10982,6 +10982,9 @@ items:
   - THERMAL_DRIFT_STUDY_V2_STUDY
   tests:
   - item:thermal-drift-study/exp6_prime_probe.py
+  - item:thermal-drift-study/exp1_recurrence.py
+  libs:
+  - numpy
   test_results:
   - test: item:exp6_prime_probe.py
     result: error
@@ -10998,10 +11001,21 @@ items:
     detail: 'passed (exit 0): the script ran to completion'
     date: 1 January 2027
     fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
-  last_action: '1 January 2027: advanced to tested; item:thermal-drift-study/exp6_prime_probe.py passes
-    (exit 0) and its scratch results/exp6_prime_probe.json is byte-identical to the supplied file (I1
-    met)'
-  next_step: 'next parts in order, each named as an item: test when its round opens: exp1 (`item:thermal-drift-study/exp1_recurrence.py`),
-    exp2 (name numpy in libs), exp3, exp5, exp0, exp4 short run only (long soak not run here); then
-    the help round (I3: the GLM exact prime-check module, per THERMAL_DRIFT_STUDY_V2_STUDY section 3);
-    Lean obligations none owed (lean-none on closing the study)'
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp1_recurrence.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  last_action: '1 January 2027: tests run again -- 2 of 2 named tests pass (exp6 prime probe and
+    exp1 recurrence p-sweep, libs numpy 2.6.0 in the run folder); a scratch run of exp1 wrote
+    results/exp1_recurrence.json byte-identical to the supplied file (SHA-256 91fe990e2eb2fda02d62fbf6eef38e80e83714cdd92bc442266654d0ca6f0e2b);
+    the record stays at tested, I1 met for both named tests'
+  next_step: 'next parts in order, each named as an item test when its round opens: exp2 (numpy
+    already named in libs), exp3, exp5, exp0, exp4 short run only (long soak not run here); then
+    the help round (I3: the GLM exact prime-check module, per THERMAL_DRIFT_STUDY_V2_STUDY section
+    3); Lean obligations none owed (lean-none on closing the study)'
