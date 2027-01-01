@@ -1,0 +1,66 @@
+controls: []
+deciding_figure: 'Not yet measured: this is a draft pre-registration.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code: []
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: FRAME_THREE_PLUS_ONE_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: FRAME_THREE_PLUS_ONE_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - G1
+  - G2
+  - G3
+  - G4
+  - G5
+  met: []
+  missed: []
+perturbations: []
+phase: 589
+predecessors: []
+question: Can `tool frame` work in 3+1 dimensions on exact rational four-component states `E,px,py,pz`,
+  inferring a proper orthochronous Lorentz map (or a unit change, rotation or boost) from example pairs
+  by exact rational arithmetic, keeping `E^2-px^2-py^2-pz^2`, and refusing every task it cannot decide,
+  with no wrong answer and without moving any existing 1+2 or 1+1 answer?
+recomputed_by: '`glm_universal.reasoning.frame_three_plus_one.three_plus_one_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-declared-cases
+  heading: 2. Declared cases
+- anchor: 3-marks-declared-before-code
+  heading: 3. Marks declared before code
+- anchor: 4-what-this-study-does-not-claim
+  heading: 4. What this study does not claim
+- anchor: 5-files-and-status
+  heading: 5. Files and status
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: Frame operators in 3+1 dimensions — exact rational Lorentz maps on four-component states
+verdict: 'Not yet measured: this is a draft pre-registration written at intake.'
+wobble_deps: []
