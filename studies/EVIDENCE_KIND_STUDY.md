@@ -14,7 +14,7 @@
 
 ---
 
-*Created 1 January 2027 (pre-registration before any computation-evidence code, report or measurement exists; Phase 568, committed as 1b967648). Last altered 1 January 2027 (Phase 569: measured result; marks E1-E4 met).*
+*Created 1 January 2027 (pre-registration before any computation-evidence code, report or measurement exists; Phase 568, committed as 1b967648). Last altered 1 January 2027 (Phase 570 review: the rule source reads one rule function; measured result and marks unchanged).*
 
 ## 1. What this study pre-registers
 
@@ -100,6 +100,7 @@ The 33 cases are fixed before code: the first case of each of the 32 evaluation 
 * New report: `src/glm_universal/runtime/evidence_kind.py`.
 * Changed adapter: `src/glm_universal/runtime/evidence.py`.
 * Tests: `src/glm_universal/tests/test_evidence_kind.py` (3 tests pass).
+* Phase 570 review: `evidence_kind.py` reads the rule source from `runtime/evidence.py`'s one `_computation_reading` function, uses the adapter's `_AUX_FIELDS` and one answered-row filter, and scans its own file by `__file__`; the test loops over the two modules directly. No measured figure, case, control or mark changed.
 * Prior studies: `studies/EVIDENCE_MODEL_STUDY.md` §7.5, `studies/EVIDENCE_IN_USE_STUDY.md` §7.5, `studies/EVIDENCE_COLUMN3_STUDY.md`, `studies/EVIDENCE_CLI_RESULT_STUDY.md`.
 * This study: `studies/EVIDENCE_KIND_STUDY.md` and `studies/EVIDENCE_KIND_STUDY.yaml`.
 

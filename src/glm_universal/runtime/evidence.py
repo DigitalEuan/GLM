@@ -249,9 +249,9 @@ def _evidence_for_kind(kind: str) -> str:
     return _KIND_TO_EVIDENCE.get(head, _DEFAULT_EVIDENCE)
 
 
-def _computation_evidence(solution: Any, kind: str) -> str:
-    """The primary evidence kind read from the computation that ran
-    (EVIDENCE_KIND_STUDY, Phase 569).
+def _computation_reading(solution: Any, kind: str) -> Tuple[str, str]:
+    """``(primary evidence kind, rule source)`` read from the computation
+    that ran (EVIDENCE_KIND_STUDY, Phase 569).
 
     The declared order is: a lattice projection product in the payload, else
     the executed script template (exact, then its part before the first
@@ -259,20 +259,24 @@ def _computation_evidence(solution: Any, kind: str) -> str:
     """
     payload = getattr(solution, "payload", None) or {}
     if isinstance(payload, Mapping) and payload.get("lattice_projection"):
-        return "lattice"
+        return "lattice", "payload:lattice_projection"
     spec = getattr(solution, "script_spec", None) or {}
     template = spec.get("template") if isinstance(spec, Mapping) else None
     if isinstance(template, str) and template:
-        if template in _KIND_TO_EVIDENCE:
-            return _KIND_TO_EVIDENCE[template]
-        head = template.split("_", 1)[0]
-        if head in _KIND_TO_EVIDENCE:
-            return _KIND_TO_EVIDENCE[head]
+        found = _KIND_TO_EVIDENCE.get(template) or _KIND_TO_EVIDENCE.get(
+            template.split("_", 1)[0])
+        if found:
+            return found, "template:" + template
     expected = getattr(solution, "expected", None) or {}
     faculty = expected.get("faculty") if isinstance(expected, Mapping) else None
     if isinstance(faculty, str) and faculty in _FACULTY_EVIDENCE:
-        return _FACULTY_EVIDENCE[faculty]
-    return _evidence_for_kind(kind)
+        return _FACULTY_EVIDENCE[faculty], "faculty:" + faculty
+    return _evidence_for_kind(kind), "fallback"
+
+
+def _computation_evidence(solution: Any, kind: str) -> str:
+    """The primary evidence kind read from the computation that ran."""
+    return _computation_reading(solution, kind)[0]
 
 
 def _surface_for_kind(kind: str) -> str:
@@ -720,6 +724,8 @@ def from_routed(question: str, routed: Any,
     )
 
 
+# Last altered 1 January 2027 (Phase 570 review: _computation_reading returns
+# the kind and its rule source, so the study report reads the one rule).
 # Last altered 1 January 2027 (Phase 569: an answered planner or grammar
 # solution reads its primary evidence kind from the computation that ran —
 # a lattice projection product, else its script template, else its plan

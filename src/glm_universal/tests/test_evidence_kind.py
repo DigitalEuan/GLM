@@ -1,7 +1,8 @@
 """The primary evidence kind read from the computation, pinned.
 
 *Created 1 January 2027 (Phase 569: implementation of EVIDENCE_KIND_STUDY,
-committed as 1b967648 before this module existed).*
+committed as 1b967648 before this module existed).  Last altered 1 January 2027
+(Phase 570 review: the float scan loops over modules directly).*
 """
 
 from __future__ import annotations
@@ -101,8 +102,7 @@ def test_report_measures_declared_reading():
 
 
 def test_exactness_instrument_is_clean_on_changed_path():
-    for name in ("evidence.py", "evidence_kind.py"):
-        module = evm if name == "evidence.py" else EK
+    for module in (evm, EK):
         path = Path(module.__file__).resolve()
         assert exactness.module_float_sites(path) == {}
         assert exactness.module_certain_float_divisions(path) == ()

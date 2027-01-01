@@ -7,13 +7,15 @@ grammar results read from the computation that ran, compared against the
 query-kind baseline.  It is cold: no answering path calls it.
 
 *Created 1 January 2027 (Phase 569: implementation of EVIDENCE_KIND_STUDY,
-declared before this module existed; committed as 1b967648).*
+declared before this module existed; committed as 1b967648).  Last altered
+1 January 2027 (Phase 570 review: the rule source reads the adapter's one
+rule function and the answered filter is written once).*
 """
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, List, Mapping, Optional, Sequence
+from typing import Dict, List, Sequence
 
 from ..reasoning import exactness as _exactness
 from . import evidence as _evm
@@ -27,9 +29,7 @@ __all__ = [
 ]
 
 #: Every key a result row carries: the eleven fields plus the five auxiliary.
-ALL_KEYS = tuple(sorted(
-    set(_evm.FIELDS)
-    | {"question", "status", "surface", "kind", "theorems_declared"}))
+ALL_KEYS = tuple(sorted(set(_evm.FIELDS) | set(_evm._AUX_FIELDS)))
 
 #: The declared cases of the study, fixed before this report ran.
 CASES: Sequence[Dict[str, str]] = (
@@ -129,20 +129,14 @@ def _source(solution: object, result: _evm.Result) -> str:
         return f"surface:{result.surface}"
     if not result.answered:
         return "refused-query-kind"
-    payload = getattr(solution, "payload", None) or {}
-    if isinstance(payload, Mapping) and payload.get("lattice_projection"):
-        return "payload:lattice_projection"
-    spec = getattr(solution, "script_spec", None) or {}
-    template = spec.get("template") if isinstance(spec, Mapping) else None
-    if isinstance(template, str) and template:
-        if (template in _evm._KIND_TO_EVIDENCE
-                or template.split("_", 1)[0] in _evm._KIND_TO_EVIDENCE):
-            return "template:" + template
-    expected = getattr(solution, "expected", None) or {}
-    faculty = expected.get("faculty") if isinstance(expected, Mapping) else None
-    if isinstance(faculty, str) and faculty in _evm._FACULTY_EVIDENCE:
-        return "faculty:" + faculty
-    return "fallback"
+    return _evm._computation_reading(solution, result.kind)[1]
+
+
+def _answered(cases: Sequence[Dict[str, object]]) -> List[Dict[str, object]]:
+    """Declared cases that are answered planner or grammar rows."""
+    return [case for case in cases
+            if case["surface"] in _ANSWERED_PLANNER
+            and case["status"] in ("answered", "open")]
 
 
 def _baseline_row(result: _evm.Result, solution: object) -> Dict[str, object]:
@@ -201,9 +195,7 @@ def measure_cases() -> List[Dict[str, object]]:
 def coverage_report(cases: Sequence[Dict[str, object]]
                     ) -> Dict[str, object]:
     """Coverage of the declared cases: planner rows, refusals, toolbox."""
-    answered = [case for case in cases
-                if case["surface"] in _ANSWERED_PLANNER
-                and case["status"] in ("answered", "open")]
+    answered = _answered(cases)
     refused = [case for case in cases if case["status"] == "refused"]
     toolbox = [case for case in cases if case["surface"] == "toolbox"]
     return {
@@ -251,11 +243,9 @@ def model_check() -> Dict[str, object]:
 
 def exactness_report() -> Dict[str, object]:
     """Float-site scan for the changed adapter and the new report."""
-    from . import evidence_kind
-
     paths = {
         "runtime/evidence.py": _evm.__file__,
-        "runtime/evidence_kind.py": evidence_kind.__file__,
+        "runtime/evidence_kind.py": __file__,
     }
     float_sites: Dict[str, Dict[str, object]] = {}
     divisions: Dict[str, List[object]] = {}
@@ -297,9 +287,7 @@ def marks(report: Dict[str, object]) -> Dict[str, bool]:
     exactness = report["exactness"]
     scope = report["scope"]
 
-    answered = [case for case in cases
-                if case["surface"] in _ANSWERED_PLANNER
-                and case["status"] in ("answered", "open")]
+    answered = _answered(cases)
     e1 = (
         int(coverage["total"]) == 33
         and int(coverage["answered_planner"]) == 31
@@ -350,9 +338,7 @@ def evidence_kind_report() -> Dict[str, object]:
     cases = measure_cases()
     coverage = coverage_report(cases)
     moves = baseline_moves(cases)
-    answered = [case for case in cases
-                if case["surface"] in _ANSWERED_PLANNER
-                and case["status"] in ("answered", "open")]
+    answered = _answered(cases)
     agreement = sum(1 for case in answered
                     if case["primary"]
                     == (case["baseline_evidence"][0]
