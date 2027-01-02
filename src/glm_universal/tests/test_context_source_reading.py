@@ -2,6 +2,9 @@
 
 *Created 31 December 2026 (Phase 549).*
 
+*Last altered 2 January 2027 (Phase 607: the three joins now declare their
+readings, so all ten contexts carry one and `NO_READING` is empty).*
+
 *Last altered 31 December 2026 (Phase 550: the two oscillator pins now have
 their own readings, so seven contexts carry a reading and only the three joins
 carry none).*
@@ -32,10 +35,9 @@ def test_delivered_and_inductor_contexts_declare_readings():
         "energy-stored-inductor"]
     for key in cs.ENERGY_PINS:
         assert cf.CONTEXTS[key].reading, key
-    for key in cs.NO_READING:
-        assert cf.CONTEXTS[key].reading is None, key
-        assert "reading:" not in cf.CONTEXTS[key].says(), key
-    assert len({c.reading for c in cf.CONTEXTS.values() if c.reading}) == 7
+    assert cs.NO_READING == ()
+    assert all(cf.CONTEXTS[key].reading for key in cf.CONTEXTS)
+    assert len({c.reading for c in cf.CONTEXTS.values() if c.reading}) == 10
     assert len(cf.CONTEXTS) == 10
     assert cs.source_reading_report()["checks"]["declared_ok"] is True
 

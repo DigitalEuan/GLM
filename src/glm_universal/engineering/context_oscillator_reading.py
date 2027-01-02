@@ -5,11 +5,14 @@ contexts their readings in words: ``oscillator-spring`` (angular frequency
 pinned to W13) says the angular frequency of a mass on a spring, and
 ``oscillator-lc`` (angular frequency pinned to W14) says the angular
 frequency of an lc circuit.  With the five energy readings of Phases 340, 548
-and 549, all seven pin contexts are read and only the three joins carry none.
+and 549, all seven pin contexts are read; Phase 607 reads the three joins too.
 This module reads those declarations, the answers they give and the four
 marks O1-O4.  Exact and float-free (D7).
 
 *Created 31 December 2026 (Phase 550).*
+
+*Last altered 2 January 2027 (Phase 607: all ten contexts now read, so O1
+checks ten distinct readings and O1's three joins no longer carry none).*
 """
 from __future__ import annotations
 
@@ -39,15 +42,15 @@ LC_READING = cf.OSCILLATOR_LC_READING
 #: The two oscillator pin contexts; both declare a reading after Phase 550.
 OSCILLATOR_PINS: Tuple[str, ...] = ("oscillator-spring", "oscillator-lc")
 
-#: The three joins; they carry no reading.
+#: The three joins; they carry readings after Phase 607.
 JOIN_CONTEXTS: Tuple[str, ...] = ("rotating-drive", "wave-drive",
                                   "generator-lc")
 
 #: Declared marks O1-O4.
 MARKS: Tuple[Tuple[str, str], ...] = (
     ("O1", "oscillator-spring and oscillator-lc declare their readings in "
-           "words; all ten declared contexts read and the three joins carry "
-           "none; the union table is untouched"),
+           "words; all ten declared contexts read; the union table is "
+           "untouched"),
     ("O2", "the spring and lc angular-frequency questions answer with their "
            "wheel and reading, and the cross-pin questions are refused"),
     ("O3", "the old probes, coupling marks, reading marks, energy marks and "
@@ -93,9 +96,9 @@ def oscillator_reading_report() -> Dict[str, Any]:
         == f"angular_frequency pinned to W14; reading: {LC_READING}"
         and SPRING_READING != LC_READING
         and all(c is not None and c.reading for c in oscillator)
-        and len(readings) == 7
-        and all(contexts[key].reading is None for key in JOIN_CONTEXTS)
-        and all("reading:" not in contexts[key].says()
+        and len(readings) == 10
+        and all(contexts[key].reading is not None for key in JOIN_CONTEXTS)
+        and all("reading:" in contexts[key].says()
                 for key in JOIN_CONTEXTS)
     )
 

@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 2 January 2027 (Phase 607): the new study manifest `CONTEXT_JOIN_READING_STUDY.yaml` adds one manifest and one resolvable name, so the study pins follow the live census (391 manifests to 392, 358 resolvable names to 359); no tool, opening, intake or reasoning-module count changes.*
 *Last altered 1 January 2027 (Phase 606): the new study manifest `LANGUAGE_PIN_LEVEL_TWO_STUDY.yaml` has a hand-written recomputed_by with no dotted report name, so the study pins follow the live census (390 manifests to 391, 358 resolvable names stays 358, 32 no-name manifests to 33); no reasoning-module, tool, opening or intake count changes.*
 
 *Last altered 1 January 2027 (Phase 605): the new study manifest `HARVEST_COUNT_DRIFT_TWO_STUDY.yaml` has a hand-written recomputed_by with no dotted report name, so the study pins follow the live census (389 manifests to 390, 358 resolvable names stays 358, 31 no-name manifests to 32); the changed `reasoning/nl_composition_tasks.py` is not a new reasoning module, so the module counts do not change.*
@@ -377,8 +378,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 89
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 391
-    assert studies["with_resolvable_names"] == 358
+    assert studies["manifests"] == 392
+    assert studies["with_resolvable_names"] == 359
     assert studies["no_dotted_name"] == 33
     assert studies["unresolved"] == []
     intake = report["intake"]

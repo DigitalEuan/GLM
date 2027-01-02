@@ -1,6 +1,9 @@
 """Tests for the spring and LC oscillator readings (Phase 550).
 
 *Created 31 December 2026 (Phase 550).*
+
+*Last altered 2 January 2027 (Phase 607: the three joins now carry readings,
+so all ten contexts read and ten distinct readings exist).*
 """
 from __future__ import annotations
 
@@ -31,9 +34,9 @@ def test_spring_and_lc_contexts_declare_readings():
         if key not in co.JOIN_CONTEXTS:
             assert cf.CONTEXTS[key].reading, key
     for key in co.JOIN_CONTEXTS:
-        assert cf.CONTEXTS[key].reading is None, key
-        assert "reading:" not in cf.CONTEXTS[key].says(), key
-    assert len({c.reading for c in cf.CONTEXTS.values() if c.reading}) == 7
+        assert cf.CONTEXTS[key].reading, key
+        assert "reading:" in cf.CONTEXTS[key].says(), key
+    assert len({c.reading for c in cf.CONTEXTS.values() if c.reading}) == 10
     assert len(cf.CONTEXTS) == 10
     assert co.oscillator_reading_report()["checks"]["declared_ok"] is True
 

@@ -4,24 +4,31 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 2 January 2027 (Phase 607: pre-registration written by hand; no sync).
+# Last altered 2 January 2027 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'Pre-registered only: 3 join contexts with no reading, 7 pin contexts with one,
-  10 declared contexts, 0 code and 0 tests written yet.'
-directives:
-- D7
-- D13
+deciding_figure: '4 of 4 marks J1-J4 met: 3 join contexts now with readings (10 of 10 contexts read, 10
+  distinct readings), 4 join answers with their join, wheel and reading, 3 without-context refusals, 0
+  moved old marks, 0 float sites; 4 tests pass in `test_context_join_reading.py`.'
+directives: []
 evidence: []
 faculty: unknown
 file_refs:
-  code: []
+  code:
+  - engineering/context_frames.py
+  - engineering/context_join_reading.py
+  - engineering/context_oscillator_reading.py
+  - engineering/context_source_reading.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: CONTEXT_JOIN_READING_STUDY.md
-  test: []
+  test:
+  - test_context_join_reading.py
+  - test_context_oscillator_reading.py
+  - test_context_reading.py
+  - test_context_source_reading.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -40,22 +47,20 @@ marks:
   - J2
   - J3
   - J4
-  met: []
+  met:
+  - J1
+  - J2
+  - J3
+  - J4
   missed: []
 perturbations: []
-phase: 607
-predecessors:
-- CONTEXT_OSCILLATOR_READING_STUDY
-question: Can the contextual domain frame also declare in words the reading of its three join
-  contexts — rotating-drive, wave-drive and generator-lc — so all ten declared contexts carry
-  a reading without moving any old answer, pin or held mark?
+phase: 0
+predecessors: []
+question: Can the contextual domain frame also declare in words the reading of its three join contexts
+  — `rotating-drive`, `wave-drive` and `generator-lc` — so all ten declared contexts carry a reading without
+  moving any old answer, pin or held mark?
 recomputed_by: '`glm_universal.engineering.context_join_reading.join_reading_report`'
-related:
-- CONTEXT_OSCILLATOR_READING_STUDY
-- CONTEXT_SOURCE_READING_STUDY
-- CONTEXT_ENERGY_STUDY
-- CONTEXT_READING_STUDY
-- CONTEXT_FRAMES_STUDY
+related: []
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1
@@ -66,17 +71,24 @@ sections:
   heading: 1. The three readings, declared first
 - anchor: 2-the-marks
   heading: 2. The marks
-- anchor: 3-what-this-study-does-not-claim
-  heading: 3. What this study does not claim
-- anchor: 4-files-and-scope
-  heading: 4. Files and scope
-status: open
+- anchor: 3-result
+  heading: 3. Result
+- anchor: 4-what-this-study-does-not-claim
+  heading: 4. What this study does not claim
+- anchor: 5-files-and-scope
+  heading: 5. Files and scope
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: Context join reading — the three joins said in words
-verdict: Pre-registered only; no code, answer or mark edit yet. The three join contexts carry
-  no reading after Phase 550; all seven pin contexts already carry one. This study declares
-  marks J1–J4 before the code, adds the three readings to one definition in context_frames.py,
-  and reports them through context_join_reading.py.
+verdict: 'Yes. The frame''s three join contexts now declare their readings in words: `rotating-drive`
+  and `wave-drive` join `angle` across W9/W13, and `generator-lc` joins `angular_frequency` across W13/W14.
+  Rotating-drive and wave-drive angular frequency from angular velocity answer `angular_frequency = angular_velocity`,
+  wave-drive angular velocity from angular frequency answers `angular_velocity = angular_frequency`, and
+  generator-lc spring constant from mass, inductance and capacitance answers `spring_constant = mass /
+  inductance / capacitance`, each with its join, wheel and reading; the same questions are refused without
+  the context. All ten declared contexts now carry ten distinct readings. The union table is unchanged,
+  and the old probes, coupling marks, reading marks, energy marks, source readings and oscillator readings
+  stay met.'
 wobble_deps: []

@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 2 January 2027 (Phase 607: §2.1 item 5 records `CONTEXT_JOIN_READING_STUDY` — the three join contexts `rotating-drive`, `wave-drive` and `generator-lc` now declare their readings in words, so all ten declared contexts carry ten distinct readings; marks J1-J4 met 4 of 4 with 4 join answers and 3 without-context refusals, old marks 0 missed, 0 float sites; union table unchanged; no held check, stored retake or Lean build).*
+
 *Last altered 1 January 2027 (Phase 606: §2.1 item 10 records the other 11 language test files and 12 language stored reports leveled in `LANGUAGE_PIN_LEVEL_TWO_STUDY` to the live 1,905-record harvest — 45 prose, 570 YAML, 391 study manifests, 87 derivations, 1,290 structured records, 398 extracted records, 392 YAML rows; all 12 stored reports fresh and focused language tests pass; no runtime or evaluation change; TAX line and settled gates unchanged).*
 
 *Last altered 1 January 2027 (Phase 605: §2.1 item 10 records the separate `test_nl_composition.py` harvest count drift repaired in `HARVEST_COUNT_DRIFT_TWO_STUDY` — live harvest 1,904 records (45 prose, 569 YAML, 87 derivations, 1,203 structured), pins leveled from 1,877/542 to 1,904/569, stored report re-taken fresh at 8 of 8 marks with 0 minimum gaps, test file 26 of 26 passing; no runtime or evaluation change; TAX line and settled gates unchanged).*
@@ -257,7 +259,7 @@ to end and repaired. What that left:
   `src/glm_universal/tests/README.md`, with no row marked lost; with the
   provisional wheels' three test files and the migration script's test, the suite had
   255 files at the repository check, and Phase 186 added five:
-  <!--figure:test-files-->480 test files<!--/figure-->.
+  <!--figure:test-files-->517 test files<!--/figure-->.
 * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
   evaluation, corpus check, Lean tree check), each writing its log to
@@ -696,6 +698,11 @@ that need deeper investigation and fixing/testing.
    [`DOMAIN_CENSUS_STUDY.md`](studies/DOMAIN_CENSUS_STUDY.md) §1,
    [`DOMAIN_CONTROL_STUDY.md`](studies/DOMAIN_CONTROL_STUDY.md) §1,
    [`DOMAIN_WHEELS_STUDY.md`](studies/DOMAIN_WHEELS_STUDY.md) §7.5.
+   Phase 607 gives the three join contexts their readings in words too
+   (`rotating-drive`, `wave-drive`, `generator-lc`), so all ten declared
+   contexts carry ten distinct readings; marks J1-J4 met 4 of 4, the union
+   table is unchanged and the stored union census and full retake stay
+   locked. [`CONTEXT_JOIN_READING_STUDY.md`](studies/CONTEXT_JOIN_READING_STUDY.md).
 
 6. **The source tiers, in use** (left by Phase 162). The confirmed reading
    — the whole corpus's answer, given only when the written tier has counted

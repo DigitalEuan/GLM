@@ -10,6 +10,10 @@ four marks S1-S4.  Exact and float-free (D7).
 
 *Created 31 December 2026 (Phase 549).*
 
+*Last altered 2 January 2027 (Phase 607: the three joins now declare their
+readings too; S1 keeps the five energy pin readings and no longer expects the
+joins to carry none).*
+
 *Last altered 31 December 2026 (Phase 550: the two oscillator pins now
 declare their own readings, so only the three joins carry none).*
 """
@@ -43,17 +47,15 @@ ENERGY_PINS: Tuple[str, ...] = (
     "energy-kinetic", "energy-thermal",
 )
 
-#: The three joins; they carry no reading (the two oscillator pins were
-#: given their readings in Phase 550).
-NO_READING: Tuple[str, ...] = (
-    "rotating-drive", "wave-drive", "generator-lc",
-)
+#: No declared context lacks a reading after Phase 607 (the two oscillator
+#: pins were read in Phase 550 and the three joins in Phase 607).
+NO_READING: Tuple[str, ...] = ()
 
 #: Declared marks S1-S4.
 MARKS: Tuple[Tuple[str, str], ...] = (
     ("S1", "energy-delivered and energy-stored-inductor declare their "
-           "readings in words; the five energy pins read and the three joins "
-           "carry none; the union table is untouched"),
+           "readings in words; the five energy pins read; the union table "
+           "is untouched"),
     ("S2", "the delivered and inductor questions answer with their wheel and "
            "reading, and the cross-pin questions are refused"),
     ("S3", "the old probes, coupling marks, reading marks and energy marks "
@@ -101,7 +103,6 @@ def source_reading_report() -> Dict[str, Any]:
         and all(c is not None and c.reading for c in energy_pins)
         and len(readings) == 5
         and all(contexts[key].reading is None for key in NO_READING)
-        and all("reading:" not in contexts[key].says() for key in NO_READING)
     )
 
     delivered_power = cf.derive_in_context(
