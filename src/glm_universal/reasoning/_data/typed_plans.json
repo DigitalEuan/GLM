@@ -4,20 +4,20 @@
  "census": {
   "ambiguous": 0,
   "answered": 187,
-  "candidates": 205,
+  "candidates": 212,
   "fallthrough": 26,
-  "licensed": 193,
+  "licensed": 200,
   "refused": 12,
   "unlicensed": 12
  },
- "frames": 31,
+ "frames": 32,
  "frames_used": {
   "arithmetic": 9,
   "compare": 12,
   "convert": 13,
   "count": 6,
   "describe": 8,
-  "dimension": 7,
+  "dimension-derive": 7,
   "extremum": 2,
   "field": 46,
   "gcd-lcm": 9,
@@ -46,8 +46,8 @@
  "gained_total": 179,
  "gains": {
   "address": 2,
-  "derive": 110,
-  "table": 67
+  "derive": 117,
+  "table": 60
  },
  "held_bare": {
   "correct": 4,
@@ -229,16 +229,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of force = L M T^-2 -- derived from its declared unit 'N': parsing the declared unit definitions gives EXT10 L M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "m"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "phys-dimension",
-   "plan": "field dimension_si7 of force",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "what are the dimensions of force?",
    "reason": "",
@@ -805,16 +805,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of force = L M T^-2 -- derived from its declared unit 'N': parsing the declared unit definitions gives EXT10 L M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "m"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "phys-dimension",
-   "plan": "field dimension_si7 of force",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "give the dimensional formula of force",
    "reason": "",
@@ -1684,16 +1684,16 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of force = L M T^-2 -- derived from its declared unit 'N': parsing the declared unit definitions gives EXT10 L M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "l m t^-2"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "p-phys-dimension-1",
-   "plan": "field dimension_si7 of force",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "what is the dimension of force?",
    "reason": "",
@@ -1701,16 +1701,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of force = L M T^-2 -- derived from its declared unit 'N': parsing the declared unit definitions gives EXT10 L M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "l m t^-2"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "p-phys-dimension-2",
-   "plan": "field dimension_si7 of force",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "what dimensions does force have?",
    "reason": "",
@@ -1718,16 +1718,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of force = L M T^-2 -- derived from its declared unit 'N': parsing the declared unit definitions gives EXT10 L M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "l m t^-2"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "p-phys-dimension-3",
-   "plan": "field dimension_si7 of force",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "give me the dimensions of force",
    "reason": "",
@@ -2488,16 +2488,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of energy = L^2 M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of energy = L^2 M T^-2 -- derived from its declared unit 'J': parsing the declared unit definitions gives EXT10 L^2 M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L^2 M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "l^2 m t^-2"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "c-dim-energy",
-   "plan": "field dimension_si7 of energy",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "what are the dimensions of energy?",
    "reason": "",
@@ -2505,16 +2505,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of pressure = L^-1 M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of pressure = L^-1 M T^-2 -- derived from its declared unit 'Pa': parsing the declared unit definitions gives EXT10 L^-1 M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L^-1 M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "l^-1 m t^-2"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "c-dim-pressure",
-   "plan": "field dimension_si7 of pressure",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "what are the dimensions of pressure?",
    "reason": "",
@@ -3870,7 +3870,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "4cc7e126067b4ff0757ee05e626049b7be99a156dba0aaa8db75836f82835071",
+ "source_digest": "99ed7d21b8a8367b82915443013bc37178c331bfd2c5e1a987ca8df78f8347cd",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,

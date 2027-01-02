@@ -2,16 +2,19 @@
 # Derived from the paired .md and the tree by
 # `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
 # prose, this YAML is the face the GLM reads.
-# Last altered 2 January 2027 (Phase 616 pre-registration only).
+# Last altered 2 January 2027 (Phase 616 measurement: dimension-derive plan and router skip measured; P1, P2, P3, P5 and P6 met, P4 missed on paraphrased reader split).
 
 controls: []
 deciding_figure: >-
-  Pre-registered: live reach canonical by_reader typed planner 29 correct / 0 wrong / 1 refused,
-  nl composition 3, grammar 1; paraphrased typed planner 30 correct / 0 wrong / 1 refused, nl
-  composition 2, grammar 1; canonical by_faculty derive 22 / table 7 / 5 with no typed plan,
-  paraphrased derive 22 / table 8 / 4 with no typed plan; plans_named 30 canonical and 31
-  paraphrased; held-out language live split 87 answers: derive 43 / table 33 / no plan 11, 3
-  refused.
+  5 of 6 marks met (P1, P2, P3, P5, P6), P4 missed: live reach 33/34 correct, 0 wrong, 1 refused
+  and 34/34 stable on both sides; canonical by_surface planner 33/0/1; canonical by_reader typed
+  planner 30 correct / 1 refused, nl composition 2, grammar 1; paraphrased typed planner 30 correct
+  / 1 refused, nl composition 2, grammar 1; canonical by_faculty derive 23 / table 7 / 4 no plan,
+  paraphrased derive 23 / table 7 / 4 no plan; plans_named 31/31; dimension rows held out 3, 3, 3,
+  5, 5 values (L M T^-2 x3, L^2 M T^-2, L^-1 M T^-2) and four new rows L T^-1, L T^-2, L^2 M
+  T^-3, L^-3 M, 0 wrong; refusal controls silence and carbon keep no plan and stay refused;
+  held-out language live split 87 answers derive 48 / table 32 / no plan 7, 3 refused, 89/90 with
+  only the iron catch test wrong; P4 missed on paraphrased reader split (declared 31/1, live 30/2).
 directives:
 - D7
 - D13
@@ -51,8 +54,14 @@ marks:
   - P4
   - P5
   - P6
-  met: []
-  missed: []
+  met:
+  - P1
+  - P2
+  - P3
+  - P5
+  - P6
+  missed:
+  - P4
 perturbations: []
 phase: 616
 predecessors:
@@ -89,10 +98,24 @@ sections:
   heading: 6. Files and scope
 - anchor: 7-result
   heading: 7. Result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Typed planner ordinary dimension questions: dimension derived from the declared unit'
-verdict: Pre-registered only; no code edit and no measurement in this round.
+verdict: >-
+  Measured 2 January 2027 (Phase 616): 5 of 6 marks are met (P1, P2, P3, P5, P6); P4 is missed.
+  The typed planner's dimension-derive plan derives the SI7 dimension of a named physical quantity
+  from its declared unit string through the declared base-unit definitions and the exact unit
+  parser, agreeing with the existing dimension field plan. The five held-out dimension rows answer
+  L M T^-2 (force, three rows), L^2 M T^-2 (energy) and L^-1 M T^-2 (pressure), and the four new
+  questions answer L T^-1, L T^-2, L^2 M T^-3 and L^-3 M, all with 0 wrong; both refusal controls
+  keep no typed plan and stay refused. The reach totals stay 33 correct, 0 wrong and 1 refused of
+  34 on both sides with 34/34 stable; canonical by_faculty becomes derive 23 / table 7 and
+  paraphrased derive 23 / table 7, plans_named is 31 and 31, and the held-out language live split
+  reads 48 derive / 32 table / 7 no plan / 3 refused. P4 is missed because its pre-registered
+  paraphrased reader split wrote typed planner 31 / nl composition 1, while the live split is
+  typed planner 30 / nl composition 2; every other clause of P4 holds. The miss is kept; the fixed
+  30-task key, derivation_tasks.py, derive_tasks.py, wider benchmark rows and stored scored sets
+  are unchanged.
 wobble_deps: []

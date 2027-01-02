@@ -18,6 +18,14 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.48 part B:
   stays at 2 of 34 correct, 1 wrong and 31 refused canonical (2 correct,
   0 wrong and 32 refused paraphrased; 31 stable).
 
+*Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: the
+`dimension-derive` plan moves the canonical `phys-dimension` answer from
+nl composition to the typed planner, so canonical typed planner reads 30
+correct / 1 refused and nl composition 2, paraphrased typed planner stays 30
+correct / 1 refused and nl composition 2, `by_faculty` is derive 23 / table
+7 on both sides, and `plans_named` is 31 and 31; the reach totals and the
+named sky refusal are unchanged).*
+
 *Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: the
 `prime-limit` and `law-derivation` plans move one ordinary field question and
 the seven derivation-law answers to the typed planner with `derive` faculty,
@@ -135,8 +143,8 @@ def test_the_reach_figures_hold_with_the_named_refusal(session):
         "paraphrased": {"surface": "planner", "reader": "typed planner",
                         "plan": "source-refusal", "faculty": ""}}
     assert got["by_reader"]["canonical"] == {
-        "typed planner": {"correct": 29, "wrong": 0, "refused": 1},
-        "nl composition": {"correct": 3, "wrong": 0, "refused": 0},
+        "typed planner": {"correct": 30, "wrong": 0, "refused": 1},
+        "nl composition": {"correct": 2, "wrong": 0, "refused": 0},
         "grammar": {"correct": 1, "wrong": 0, "refused": 0}}
     assert got["by_reader"]["paraphrased"] == {
         "typed planner": {"correct": 30, "wrong": 0, "refused": 1},
@@ -144,9 +152,9 @@ def test_the_reach_figures_hold_with_the_named_refusal(session):
         "grammar": {"correct": 1, "wrong": 0, "refused": 0}}
     assert got["by_frame"]["canonical"].get("source-refusal") == 1
     assert got["by_frame"]["paraphrased"].get("source-refusal") == 1
-    assert got["by_faculty"]["canonical"] == {"derive": 22, "table": 7}
-    assert got["by_faculty"]["paraphrased"] == {"derive": 22, "table": 8}
-    assert got["plans_named"] == {"canonical": 30, "paraphrased": 31}
+    assert got["by_faculty"]["canonical"] == {"derive": 23, "table": 7}
+    assert got["by_faculty"]["paraphrased"] == {"derive": 23, "table": 7}
+    assert got["plans_named"] == {"canonical": 31, "paraphrased": 31}
 
 
 def test_the_grammar_alone_probe_is_unchanged(session):

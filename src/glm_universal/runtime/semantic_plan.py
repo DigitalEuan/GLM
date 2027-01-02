@@ -1,5 +1,7 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: the `dimension-derive` frame derives the SI7 dimension of a named physical quantity from its declared `unit` string through the declared base-unit definitions and the exact unit parser, placed before `dimension` so its licensed `derive` plan is chosen while the field plan still agrees; an unreadable unit is refused with the unit named, and rows without a declared unit field keep no plan).*
+
 *Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: the `prime-limit` frame derives the largest prime dividing the numerator and denominator from the positive rational or a named interval's declared ratio, through the exact factorisation certificate, and is placed before `field` so its licensed `derive` plan is chosen while the field plan still agrees; the `law-derivation` frame gives the seven answered derivation-law operations a typed plan through the same question-frame reading and column-3 gate, with only answered readings routed to the planner).*
 
 *Last altered 30 December 2026 (T12(a) continued: the module phrasings
@@ -491,6 +493,40 @@ def _compute_factorise(n: Fraction) -> Tuple[str, str]:
         raise Refusal(str(why)) from None
     return (",".join(f"{p}^{e}" for p, e in got.factors) or "1",
             _cert.render_factorisation(got))
+
+
+def _compute_dimension_derivation(row: str, unit_text: str) -> Tuple[str, str]:
+    """Derive SI7 from a row's declared unit string (Phase 616).
+
+    ``reasoning.units`` parses a unit string into exact EXT10 exponents from
+    the ten stored base units and the declared derived-unit definitions.  SI7
+    is the first seven EXT10 axes; nothing here reads the stored dimension
+    field, so the field plan is an independent check through licensing.
+    """
+    from ..data_objects import physics as do_physics
+    from ..reasoning import units
+    try:
+        exps = units.parse_unit(unit_text)
+    except units.UnitError as why:
+        raise Refusal(f"the declared unit {unit_text!r} of {row} cannot be "
+                      f"read: {why}") from None
+    ext = do_physics.dimension_string(exps, "EXT10")
+    value = do_physics.dimension_string(exps[:len(do_physics.AXES_SI7)],
+                                        "SI7")
+    dropped = [(axis, exp) for axis, exp
+               in zip(do_physics.AXES_EXT10[len(do_physics.AXES_SI7):],
+                      exps[len(do_physics.AXES_SI7):]) if exp != 0]
+    answer = (
+        f"dimension_si7 of {row} = {value} -- derived from its declared unit "
+        f"{unit_text!r}: parsing the declared unit definitions gives EXT10 "
+        f"{ext}; the SI7 projection takes the first seven EXT10 axes "
+        f"(L M T I H N J) and gives {value}")
+    if dropped:
+        kept = ", ".join(f"{axis}^{exp}" for axis, exp in dropped)
+        answer += f"; EXT10 also carries {kept}, which SI7 drops"
+    else:
+        answer += "; EXT10 carries no A, S or B exponent here"
+    return value, answer
 
 
 def _compute_prime_limit(ratio: Fraction, label: str = "") -> Tuple[str, str]:
@@ -1972,6 +2008,38 @@ def frame_relation(t: str, g: Grounder) -> List[Plan]:
     return []
 
 
+def frame_dimension_derive(t: str, g: Grounder) -> List[Plan]:
+    """*What are the dimensions of force?* -- derived from the unit (Phase 616)."""
+    patterns = (
+        r"(?:what (?:is|are) |give (?:me )?|state )?the (?:dimensions?|"
+        r"dimensional formula) of (.+)",
+        r"what dimensions? does (.+?) have",
+    )
+    for pattern in patterns:
+        m = re.fullmatch(pattern, t)
+        if not m:
+            continue
+        plans: List[Plan] = []
+        for ref, row_slot in _row_slots(g, m.group(1)):
+            fields = g.row_fields(ref.name)
+            if "unit" not in fields or "dimension_si7" not in fields:
+                continue
+            try:
+                held = g.surface.field("unit", ref.name)
+            except FieldError:
+                continue
+            unit = held.value
+            if not isinstance(unit, str) or not unit.strip():
+                continue
+            plans.append(Plan(
+                "dimension-derive", "compute",
+                (row_slot, Slot("unit", unit, unit, "declared-unit")),
+                compute="dimension-derive", args=(ref.name, unit)))
+        if plans:
+            return plans
+    return []
+
+
 def frame_dimension(t: str, g: Grounder) -> List[Plan]:
     patterns = (
         r"(?:what (?:is|are) |give (?:me )?|state )?the (?:dimensions?|"
@@ -2057,6 +2125,19 @@ def law_question_answered(text: str) -> bool:
     from . import question_frames as qf
     reading = qf.read(text)
     return bool(reading is not None and reading.answered)
+
+
+def dimension_derivation_answered(session, text: str) -> bool:
+    """Whether ``text`` has an answered licensed ``dimension-derive`` plan."""
+    low = clean(text)
+    if "dimension" not in low and "dimensional formula" not in low:
+        return False
+    planned = plan_question(session, text)
+    if planned.verdict != "answered" or planned.chosen is None:
+        return False
+    chosen = planned.chosen
+    return (chosen.plan.frame == "dimension-derive"
+            and chosen.faculty == "derive")
 
 
 def frame_field(t: str, g: Grounder) -> List[Plan]:
@@ -2743,6 +2824,7 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("verify", frame_verify),
     ("relation", frame_relation),
     ("inverse-relation", frame_inverse_relation),
+    ("dimension-derive", frame_dimension_derive),
     ("dimension", frame_dimension),
     ("returns", frame_returns),
     ("compare", frame_compare),
@@ -2938,6 +3020,8 @@ def run_plan(session, plan: Plan) -> Outcome:
                 value, answer = _compute_molecule_mass(session, *plan.args)  # type: ignore[arg-type]
             elif plan.compute == "prime-limit":
                 value, answer = _compute_prime_limit(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "dimension-derive":
+                value, answer = _compute_dimension_derivation(*plan.args)  # type: ignore[arg-type]
             elif plan.compute == "law-derivation":
                 from . import question_frames as qf
                 reading = qf.read(str(plan.args[0]))

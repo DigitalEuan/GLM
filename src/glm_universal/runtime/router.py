@@ -1,5 +1,7 @@
 """``glm_universal.runtime.router`` -- one question path to every surface.
 
+*Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: the natural-language composition reader is skipped only when the text has a dimension shape and the typed planner answers it with a licensed `dimension-derive` plan; every other composition question and both no-plan refusal controls keep the composition reader and their current answers).*
+
 *Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: an answered derivation-law reading goes to the typed planner before the frames surface, so the seven derivation-law operations carry a typed `law-derivation` plan and `derive` faculty; a refused law reading stays on the frames surface unchanged).*
 
 *Last altered 31 December 2026 (Phase 537: the phrased-tool path also consults
@@ -349,7 +351,12 @@ def _route_surface(session, text: str) -> Routed:
     # harvested meanings first, only for the shapes it owns (a definition,
     # relation, unit, dimension, contextual measure or named refusal).  Every
     # other text falls through to the planner and grammar unchanged.
-    if " than " not in f" {text.strip().lower()} ":
+    # Phase 616: a dimension question that the typed planner answers with a
+    # licensed `dimension-derive` plan goes to the planner; every other
+    # composition question keeps the natural-language reader as before.
+    from . import semantic_plan as sp
+    if (not sp.dimension_derivation_answered(session, text)
+            and " than " not in f" {text.strip().lower()} "):
         from ..reasoning import nl_composition as nl
         definition_solution = nl.ask(session, text)
         if definition_solution is not None:

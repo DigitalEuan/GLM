@@ -12,6 +12,11 @@ the path constructs a float.  The machine-checked counterparts are in
 The score is pinned only where it is a safety claim: no wrong answer on the
 adversarial set, and the stress set's first run frozen as it was taken.
 
+*Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: pin
+`dimension-derive`, derived from the declared unit string through exact unit
+definitions with the existing field plan agreeing, its refusal and no-plan
+controls, and the unchanged non-dimension composition questions).*
+
 *Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: pin
 `prime-limit`, derived from the positive rational or an interval's declared
 ratio with the field plan agreeing, its non-positive refusals, and the seven
@@ -326,3 +331,83 @@ class TestOrdinaryDerivationPlans:
         assert not routed.answered
         assert routed.text == reading.body()
         assert "law-derivation" not in routed.text
+
+
+class TestOrdinaryDimensionDerivation:
+
+    @pytest.mark.parametrize("question, value", [
+        ("what is the dimension of force?", "L M T^-2"),
+        ("what dimensions does force have?", "L M T^-2"),
+        ("give me the dimensions of force", "L M T^-2"),
+        ("what are the dimensions of energy?", "L^2 M T^-2"),
+        ("what are the dimensions of pressure?", "L^-1 M T^-2"),
+        ("what is the dimension of velocity?", "L T^-1"),
+        ("what is the dimension of acceleration?", "L T^-2"),
+        ("what is the dimension of power?", "L^2 M T^-3"),
+        ("what is the dimension of density?", "L^-3 M"),
+    ])
+    def test_dimension_derives_from_the_declared_unit(self, session, question,
+                                                       value):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "answered"
+        chosen = planned.chosen
+        assert chosen is not None
+        assert chosen.plan.frame == "dimension-derive"
+        assert chosen.plan.compute == "dimension-derive"
+        assert chosen.faculty == "derive"
+        assert chosen.value == value
+        field = [o for o in planned.outcomes if o.plan.frame == "dimension"]
+        compute = [o for o in planned.outcomes
+                   if o.plan.frame == "dimension-derive"]
+        assert field and compute
+        assert all(o.licensed and o.value == value for o in field)
+        assert all(o.licensed and o.value == value for o in compute)
+        routed = RT.route(session, question)
+        assert routed.answered and routed.surface == "planner"
+        assert DD.plan_of(routed.solution) == "dimension-derive"
+        assert DD.faculty_of(routed.solution) == "derive"
+        assert DD.reader_of(routed.solution) == "typed planner"
+        assert routed.solution.expected["value"] == value
+        assert "derived from its declared unit" in routed.text
+        assert f"EXT10 {value}" in routed.text
+
+    def test_both_probe_wordings_answer_with_the_derive_plan(self, session):
+        item = next(q for q in BL.PROBE if q.key == "phys-dimension")
+        for text in (item.question, item.paraphrase):
+            routed = RT.route(session, text)
+            assert routed.answered and routed.surface == "planner"
+            assert DD.plan_of(routed.solution) == "dimension-derive"
+            assert DD.faculty_of(routed.solution) == "derive"
+            assert DD.reader_of(routed.solution) == "typed planner"
+            assert routed.solution.expected["value"] == "L M T^-2"
+            assert "force" in routed.text and "L M T^-2" in routed.text
+
+    @pytest.mark.parametrize("question, reason", [
+        ("what is the dimension of silence?", "no harvested definition"),
+        ("what is the dimension of carbon?", "carbon has no harvested dimension"),
+    ])
+    def test_refusal_controls_keep_no_typed_plan(self, session, question,
+                                                 reason):
+        plans = SP.candidate_plans(question, SP.Grounder(session))
+        assert not any(p.frame == "dimension-derive" for p in plans)
+        assert SP.plan_question(session, question).chosen is None
+        routed = RT.route(session, question)
+        assert not routed.answered
+        assert DD.plan_of(routed.solution) in ("", None)
+        assert reason in routed.text
+
+    def test_an_unreadable_unit_is_refused_with_the_unit_named(self):
+        with pytest.raises(SP.Refusal) as caught:
+            SP._compute_dimension_derivation("force", "N/")
+        message = str(caught.value)
+        assert "cannot be read" in message and "N/" in message
+
+    def test_a_non_dimension_phrase_gets_no_dimension_plan(self, session):
+        text = "what does velocity mean?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "dimension-derive" for p in plans)
+        routed = RT.route(session, text)
+        assert routed.answered
+        assert DD.reader_of(routed.solution) == "nl composition"
+        assert DD.plan_of(routed.solution) == ""
+        assert "velocity vector" in routed.text
