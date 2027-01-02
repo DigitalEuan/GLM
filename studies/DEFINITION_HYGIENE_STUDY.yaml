@@ -1,0 +1,90 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 2 January 2027 (Phase 611: pre-registered before any code or filtered measurement).
+
+controls: []
+deciding_figure: >-
+  Pre-registered only: no filtered measurement has run; the baseline is the Phase 609 context
+  result of 25 answered, 10 agree and own-gloss total 32.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code: []
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DEFINITION_HYGIENE_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DEFINITION_HYGIENE_STUDY
+junctions: []
+last_altered: 2 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  met: []
+  missed: []
+perturbations: []
+phase: 611
+predecessors:
+- GRADE_RANKED_DEFINE_STUDY
+- WIDE_GLOSSARY_STUDY
+question: >-
+  On the wider 37-entry held-out glossary, does a gloss-blind hygiene filter on define's defining
+  candidates recover agreement on the added terms and keep the context baseline?
+recomputed_by: '`glm_universal.knowledge.definition_hygiene.definition_hygiene_report`'
+related:
+- GRADE_RANKED_DEFINE_STUDY
+- WIDE_GLOSSARY_STUDY
+- DEFINITION_GRADE_TWO_STUDY
+- CORPUS_DEFINITIONS_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-measure
+  heading: 1. The measure
+- anchor: 2-what-the-candidate-inspection-showed
+  heading: 2. What the candidate inspection showed
+- anchor: 3-the-hygiene-rule-declared-first
+  heading: 3. The hygiene rule, declared first
+- anchor: 4-the-marks
+  heading: 4. The marks
+- anchor: 5-what-would-count-against
+  heading: 5. What would count against
+- anchor: 6-what-this-study-does-not-claim
+  heading: 6. What this study does not claim
+- anchor: 7-files-and-scope
+  heading: 7. Files and scope
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: Definition extraction hygiene on the wider glossary
+verdict: >-
+  Pre-registered, not yet measured. This document declares the candidate inspection for Heat, Rank
+  and Observer and the gloss-blind extraction filter before any code or filtered measurement
+  exists.
+wobble_deps: []
