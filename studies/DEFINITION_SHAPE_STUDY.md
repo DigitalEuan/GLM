@@ -4,9 +4,9 @@
 
 **Question.** On the wider 37-entry held-out glossary, do two gloss-blind extraction shapes (an extended colon subject and a colon-introduced "X as Y" phrase) added to `define`'s candidates and filtered by the Phase 611 hygiene rules give an agreeing candidate for Heat, Rank or Observer and keep the hygiene baseline?
 
-**Verdict.** Pre-registered, not yet measured. This document records the inspection of why the three added terms still have no agreeing candidate under the hygiene filter, and declares two gloss-blind extraction shapes and the marks before any code or shape measurement exists.
+**Verdict.** Four of 5 marks are met (S1, S2, S3, S4); S5 is missed. The two shapes add 196 extended-colon candidates and 4 colon-as candidates, and Heat and Rank each gain an agreeing candidate and Observer does not; first-answer agreement falls to 10 from the hygiene baseline 11 and the own-gloss total to 32 from 35.
 
-**Deciding figure.** Pre-registered only: no shape measurement has run; the baseline is the Phase 611 hygiene result of 25 answered, 11 agree and own-gloss total 35, and the Phase 609 context baseline of 25 answered, 10 agree and own-gloss total 32.
+**Deciding figure.** 4 of 5 marks met (S1-S4); S5 missed: 37 rows, 25 answered, 19 sentences held out, 0 leaks; shape counts extended colon 196, colon as 4; hygiene removed 67; moved 6; agree 10 against hygiene baseline 11; own-gloss total 32 against hygiene 35; control 35; mismatched 9; wins 10, losses 5; top-three agree 14; Heat and Rank have an agreeing candidate, Observer does not; 0 float sites; 3 tests pass in `test_definition_shape.py`.
 
 **Recomputed by.** `glm_universal.knowledge.definition_shape.definition_shape_report`
 
@@ -14,7 +14,7 @@
 
 ---
 
-*Created 2 January 2027 (Phase 612; pre-registered before any code or shape measurement).*
+*Created 2 January 2027 (Phase 612; pre-registered in `c711bc53` before any code or shape measurement, own-source exclusion declared in `447274a6` before the recorded run, then measured on the current corpus).*
 
 ## 1. The measure
 
@@ -71,3 +71,27 @@ It does not change the default `define` extraction, `corpus define`, `answer.py`
 ## 7. Files and scope
 
 The pre-registration touched only this study and its manifest. The later edit adds `knowledge/definition_shape.py` and its focused test, updates this study with the result, updates the manifest, `WORK.yaml`, `STATUS.md`, `DIGEST.md` and the wiring census pins. It reads `answer.py`, `glossary.py`, `wide_glossary.py` and `definition_hygiene.py` without editing them, writes no stored measurement, and does not edit any stored study measurement.
+
+## 8. Result
+
+Measured 2 January 2027 on the current corpus under the wider hold-out; no stored measurement was overwritten. Four of the five marks are met: S1, S2, S3 and S4.
+
+| figure | hygiene baseline | shapes |
+|---|---:|---:|
+| answered | 25 | 25 |
+| agree | 11 | 10 |
+| own-gloss total | 35 | 32 |
+| mismatched total | 7 | 9 |
+| first-mention control total | 35 | 35 |
+| wins / losses | 11 / 5 | 10 / 5 |
+| top-three agree | 12 | 14 |
+
+* **S1 met.** All 37 entries have a row; 25 are answered and described, 12 are refused with names; 19 sentences are held out and leaks are 0.
+* **S2 met.** Both shapes act: the extended-colon shape adds 196 candidates (179 kept) and the colon-as shape adds 4 candidates (4 kept); no kept first answer fires a Phase 611 hygiene rule (0 artefacts). The hygiene filter still removes 67 candidates (31 data file, 14 detached colon, 36 heading/title).
+* **S3 met.** The answered set is the same 25 terms as the Phase 611 hygiene baseline; the refused set is unchanged.
+* **S4 met.** `Heat` and `Rank` each have an agreeing candidate in the kept candidate list; `Observer` does not. `Heat` gains `studies/GLM_ACADEMIC_PAPER.md#p616.s0` (grade 2, support 0); `Rank` gains `source_material/ToDo/dimensions_aristotle/lattice_studies/experiments/design/tag_vectors.py#p5.s0` (grade 2, support 0). `Observer` stays at 0 because its gloss sense is held out and its other mentions use another sense.
+* **S5 missed.** First-answer agreement falls to 10 from the hygiene baseline 11 and the own-gloss total to 32 from 35; the mismatched total rises to 9 from 7; wins 10 and losses 5.
+* **Moves.** Six first answers moved from the hygiene baseline: `Carrier` 3 to 1, `TCT` 2 to 2, `UBP` 1 to 0, `Griess algebra` 2 to 0, `Register` 0 to 2 and `Observer` 0 to 0. `Register` gains agreement, `Carrier` and `Griess algebra` lose it, `TCT` keeps its grade and `UBP` drops. The added candidates have support 0 (or 1 for `Observer`), so context ranking keeps the old first answers for `Heat` and `Rank`.
+* **Own source.** A first live read (discarded, no result recorded) found the candidates from this study document and module, because they quote the inspection sentences. The three files this study creates are excluded from the candidate pool before any baseline or ranking (declared in `447274a6`).
+* **Reading.** The two shapes reach agreeing candidates for `Heat` and `Rank`, so the missing piece was extraction, not further filtering. They also add many low-support candidates and lower first-answer agreement and total, so default `define` is unchanged and the shapes are measured only. The declared miss S5 is kept.
+* **Scope.** No held check, stored retake or Lean build ran; `answer.py`, `glossary.py`, `wide_glossary.py`, `definition_hygiene.py`, `grade_ranked_define.py` and the stored measurements were not edited.

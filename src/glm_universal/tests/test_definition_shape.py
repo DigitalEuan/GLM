@@ -33,7 +33,7 @@ def test_both_shapes_fire_on_their_forms_and_stay_bounded():
 
     # A: the term opens the clause after a colon and is followed by "as".
     heat = _sentence(
-        "The plan asked for a thermomechanical analogy: heat as "
+        "The plan asked for a thermomechanical analogy:\nheat as "
         "concentration or disagreement, and an actuation that answers it.")
     assert ds.colon_as_gloss(heat, ("heat",)) == (
         "concentration or disagreement, and an actuation that answers it.")

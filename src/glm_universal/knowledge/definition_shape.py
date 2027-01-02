@@ -78,7 +78,7 @@ OWN_SOURCES: Tuple[str, ...] = (
     "src/glm_universal/tests/test_definition_shape.py",
 )
 
-_LEAD = ans._EMPHASIS + " \t"
+_LEAD = ans._EMPHASIS + " \t\r\n"
 _END = ".!?"
 
 _cache: Optional[Dict[str, Any]] = None

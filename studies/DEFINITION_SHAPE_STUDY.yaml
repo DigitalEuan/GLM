@@ -4,26 +4,30 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 2 January 2027 (Phase 612: pre-registered before any code or shape measurement; own-source exclusion declared before the recorded measurement).
+# Last altered 2 January 2027 (Phase 612: pre-registered c711bc53, own-source exclusion 447274a6, then result recorded by hand; no sync).
 
 controls: []
 deciding_figure: >-
-  Pre-registered only: no shape measurement has run; the baseline is the Phase 611 hygiene result
-  of 25 answered, 11 agree and own-gloss total 35, and the Phase 609 context baseline of 25
-  answered, 10 agree and own-gloss total 32.
+  4 of 5 marks met (S1-S4); S5 missed: 37 rows, 25 answered, 19 sentences held out, 0 leaks; shape
+  counts extended colon 196, colon as 4; hygiene removed 67; moved 6; agree 10 against hygiene
+  baseline 11; own-gloss total 32 against hygiene 35; control 35; mismatched 9; wins 10, losses
+  5; top-three agree 14; Heat and Rank have an agreeing candidate, Observer does not; 0 float
+  sites; 3 tests pass in test_definition_shape.py.
 directives:
 - D7
 - D13
 evidence: []
 faculty: unknown
 file_refs:
-  code: []
+  code:
+  - knowledge/definition_shape.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: DEFINITION_SHAPE_STUDY.md
-  test: []
+  test:
+  - test_definition_shape.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -43,8 +47,13 @@ marks:
   - S3
   - S4
   - S5
-  met: []
-  missed: []
+  met:
+  - S1
+  - S2
+  - S3
+  - S4
+  missed:
+  - S5
 perturbations: []
 phase: 612
 predecessors:
@@ -81,13 +90,16 @@ sections:
   heading: 6. What this study does not claim
 - anchor: 7-files-and-scope
   heading: 7. Files and scope
-status: open
+- anchor: 8-result
+  heading: 8. Result
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: Gloss-blind definition shapes for the added terms
 verdict: >-
-  Pre-registered, not yet measured. This document records the inspection of why the three added
-  terms still have no agreeing candidate under the hygiene filter, and declares two gloss-blind
-  extraction shapes and the marks before any code or shape measurement exists.
+  Four of 5 marks are met (S1, S2, S3, S4); S5 is missed. The two shapes add 196 extended-colon
+  candidates and 4 colon-as candidates, and Heat and Rank each gain an agreeing candidate and
+  Observer does not; first-answer agreement falls to 10 from the hygiene baseline 11 and the
+  own-gloss total to 32 from 35.
 wobble_deps: []
