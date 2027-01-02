@@ -4,9 +4,9 @@
 
 **Question.** Can a definition-grade score that can reach its top band — built from the answer's own declared parts of strength, source and context support — predict agreement with the held-out glossary better than the equal-weight score of Phase 208?
 
-**Verdict.** Pre-registered only; no code or score measurement yet. The Phase 208 score tops out at 2 on the 22 answered terms, so its 3–4 band is empty. This study declares a 0–4 score that reaches 3 or 4, with bands low 0–1, middle 2 and top 3–4, before scoring any row.
+**Verdict.** Yes, it reaches its top band and orders agreement, with one mark missed. The 0–4 score puts 12 of the 22 answered terms in its top band (7 agree, 58.3%), 7 in the middle (3 agree, 42.9%) and 3 in the low band (0 agree, 0.0%). H1, H3, H4 and H5 hold: the top-minus-low gap is 58.3 points, the bands fall strictly top > middle > low, all 22 terms carry the score and its parts, and the corpus-order control gap is −19.6 points. H2 misses: the top band agrees 7 of 12 (58.3%), below the declared two-thirds bar, so the top band is not yet worth reading on this small sample.
 
-**Deciding figure.** Pre-registered only: 2 parts carry a base of 2 points and 2 parts add 1 each, so a score can reach 4; 0 rows scored by this study yet.
+**Deciding figure.** 4 of 5 marks met (H1, H3, H4, H5); H2 missed: scores 0 for 1 term, 1 for 2, 2 for 7, 3 for 12, 4 for none; bands low 0 of 3, middle 3 of 7, top 7 of 12; top-minus-low gap 58.3 points; control top-minus-low gap −19.6 points; 22 of 22 terms described; 0 float sites; 4 tests pass in `test_definition_grade_two.py`.
 
 **Recomputed by.** `glm_universal.knowledge.definition_grade_two.definition_grade_two_report`
 
@@ -14,7 +14,7 @@
 
 ---
 
-*Created 2 January 2027 (Phase 608; pre-registered before any code or new score measurement).*
+*Created 2 January 2027 (Phase 608; pre-registered in `cc3c9267` before any code or new score measurement, then measured on the current stored rows).*
 
 ## 1. The measure
 
@@ -54,4 +54,30 @@ It does not widen the glossary beyond the 22 answered terms, and it does not tak
 
 ## 6. Files and scope
 
-The pre-registration touches only this study and its manifest. The later edit adds `knowledge/definition_grade_two.py` and its focused test, updates the study manifest, `WORK.yaml`, `STATUS.md`, `DIGEST.md` and the wiring census pins. It does not edit `definition_grade.py` or its stored measurement.
+The pre-registration touched only this study and its manifest. The later edit adds `knowledge/definition_grade_two.py` and its focused test, updates the study manifest, `WORK.yaml`, `STATUS.md`, `DIGEST.md` and the wiring census pins. It does not edit `definition_grade.py` or its stored measurement.
+
+## 7. Result
+
+Measured 2 January 2027 on the current fresh stored Phase 208 rows; no fresh corpus answer was asked.
+
+| score | terms | agree |
+|---|---|---|
+| 0 | 1 | 0 |
+| 1 | 2 | 0 |
+| 2 | 7 | 3 |
+| 3 | 12 | 7 |
+| 4 | 0 | 0 |
+
+| band | terms | agree | rate |
+|---|---|---|---|
+| low 0–1 | 3 | 0 | 0.0% |
+| middle 2 | 7 | 3 | 42.9% |
+| top 3–4 | 12 | 7 | 58.3% |
+
+* **H1 met.** The top band is 58.3% against the low band's 0.0%, a gap of 58.3 points, above the 25-point bar; both bands hold at least 3 terms (12 and 3).
+* **H2 missed.** The top band agrees 7 of 12 (58.3%), below the declared two-thirds bar (8 of 12); 12 terms meet the floor of 3.
+* **H3 met.** Agreement falls strictly top 58.3% > middle 42.9% > low 0.0%, with 12, 7 and 3 terms.
+* **H4 met.** All 22 answered terms carry the score and all three parts; the 5 refused terms (`TGIC`, `Construction A/B/C`, `Hull certificate`, `Query kind`, `Licensing`) stay named apart.
+* **H5 met.** Cutting the same three bands by the answer's address gives control rates 4 of 7 (57.1%), 3 of 7 (42.9%) and 3 of 8 (37.5%); the top-minus-bottom gap is −19.6 points, under the 10-point ceiling.
+* **Reading.** The score can reach its top band and its bands fall in the declared order, so the conjoined base plus two parts corrects the Phase 208 inversion. The top band is not yet trustworthy: 7 of 12 is below two thirds. The top band is made mostly of the stronger-pattern bonus (10 of 12 terms) and only 2 written-source terms; the score's separation is therefore a pattern-strength reading on this small sample, not a validated grade.
+* **Scope.** `definition_grade.py` and its stored measurement were not edited; the 22 rows come from the fresh stored digest. No held check, stored retake or Lean build ran.

@@ -7,21 +7,25 @@
 # Last altered 2 January 2027 (Phase 608: pre-registration written by hand; no sync).
 
 controls: []
-deciding_figure: 'Pre-registered only: 2 parts carry a base of 2 points and 2 parts add 1
-  each, so a score can reach 4; 0 rows scored by this study yet.'
+deciding_figure: '4 of 5 marks met (H1, H3, H4, H5); H2 missed: scores 0 for 1 term, 1 for 2,
+  2 for 7, 3 for 12, 4 for none; bands low 0 of 3, middle 3 of 7, top 7 of 12; top-minus-low
+  gap 58.3 points; control top-minus-low gap -19.6 points; 22 of 22 terms described; 0 float
+  sites; 4 tests pass in test_definition_grade_two.py.'
 directives:
 - D7
 - D13
 evidence: []
 faculty: unknown
 file_refs:
-  code: []
+  code:
+  - knowledge/definition_grade_two.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: DEFINITION_GRADE_TWO_STUDY.md
-  test: []
+  test:
+  - test_definition_grade_two.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -41,8 +45,13 @@ marks:
   - H3
   - H4
   - H5
-  met: []
-  missed: []
+  met:
+  - H1
+  - H3
+  - H4
+  - H5
+  missed:
+  - H2
 perturbations: []
 phase: 608
 predecessors:
@@ -73,13 +82,15 @@ sections:
   heading: 5. What this study does not claim
 - anchor: 6-files-and-scope
   heading: 6. Files and scope
-status: open
+- anchor: 7-result
+  heading: 7. Result
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: Definition grade, second pass — a score that can reach its top band
-verdict: Pre-registered only; no code or score measurement yet. The Phase 208 score tops
-  out at 2 on the 22 answered terms, so its 3–4 band is empty. This study declares a
-  0–4 score that reaches 3 or 4, with bands low 0–1, middle 2 and top 3–4, before scoring
-  any row.
+verdict: Yes, it reaches its top band and orders agreement, with one mark missed. The 0–4
+  score puts 12 of the 22 answered terms in its top band (7 agree, 58.3%), 7 in the middle
+  (3 agree, 42.9%) and 3 in the low band (0 agree, 0.0%). H1, H3, H4 and H5 hold; H2 misses
+  because the top band agrees 7 of 12 (58.3%), below the declared two-thirds bar.
 wobble_deps: []

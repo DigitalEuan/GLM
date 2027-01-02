@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 2 January 2027 (Phase 608: §2.1 item 3 records `DEFINITION_GRADE_TWO_STUDY` — a declared 0–4 definition-grade score (two-way base 2 points, stronger pattern 1, written source 1) reaches its top band on the current fresh stored 22 rows (scores 0:1, 1:2, 2:7, 3:12, 4:0), with bands low 0/3, middle 3/7, top 7/12; H1, H3, H4 and H5 met, H2 missed at 7 of 12 (58.3%) below two thirds; top-minus-low gap 58.3 points; control gap −19.6 points; 22 of 22 described; no held check, stored retake or Lean build).*
+
 *Last altered 2 January 2027 (Phase 607: §2.1 item 5 records `CONTEXT_JOIN_READING_STUDY` — the three join contexts `rotating-drive`, `wave-drive` and `generator-lc` now declare their readings in words, so all ten declared contexts carry ten distinct readings; marks J1-J4 met 4 of 4 with 4 join answers and 3 without-context refusals, old marks 0 missed, 0 float sites; union table unchanged; no held check, stored retake or Lean build).*
 
 *Last altered 1 January 2027 (Phase 606: §2.1 item 10 records the other 11 language test files and 12 language stored reports leveled in `LANGUAGE_PIN_LEVEL_TWO_STUDY` to the live 1,905-record harvest — 45 prose, 570 YAML, 391 study manifests, 87 derivations, 1,290 structured records, 398 extracted records, 392 YAML rows; all 12 stored reports fresh and focused language tests pass; no runtime or evaluation change; TAX line and settled gates unchanged).*
@@ -646,9 +648,16 @@ that need deeper investigation and fixing/testing.
    address never puts a plural beside its singular (W3′: 6 of 1,100), and
    `similar` or the word address as the parser's *did you mean* needs a
    frozen-path comparison.
+   Phase 608 declares and measures a second definition-grade score in
+   [`DEFINITION_GRADE_TWO_STUDY.md`](studies/DEFINITION_GRADE_TWO_STUDY.md):
+   it reaches its top band (12 of 22 terms) and orders agreement low 0 of 3,
+   middle 3 of 7, top 7 of 12; H1, H3, H4 and H5 met, H2 missed because the
+   top band agrees 7 of 12 (58.3%) below two thirds; the glossary beyond 22
+   answered terms stays open.
    [`CONFIDENCE_CURVE_STUDY.md`](studies/CONFIDENCE_CURVE_STUDY.md) §7.4,
    [`CORPUS_DEFINITIONS_STUDY.md`](studies/CORPUS_DEFINITIONS_STUDY.md) §7.4,
-   [`CORPUS_KNOWLEDGE_STUDY.md`](studies/CORPUS_KNOWLEDGE_STUDY.md) §7.5.
+   [`CORPUS_KNOWLEDGE_STUDY.md`](studies/CORPUS_KNOWLEDGE_STUDY.md) §7.5,
+   [`DEFINITION_GRADE_STUDY.md`](studies/DEFINITION_GRADE_STUDY.md) §7.
 
 4. **Friction, the fourth pass** (left by Phase 159). The self-made valley
    is a basin, not a loop: *the same way* is the continuation of 37 prompts,
