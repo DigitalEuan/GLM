@@ -14,7 +14,7 @@
 
 ---
 
-*Created 2 January 2027 (Phase 613; pre-registration only, before any benchmark code, task item or measurement exists). Last altered 2 January 2027 (Phase 613 measurement: the task module and measurement module were written, the 369 rows were run under fresh-interpreter re-derivation, and marks W1–W6 were recorded; the missed W6 is kept).*
+*Created 2 January 2027 (Phase 613; pre-registration only, before any benchmark code, task item or measurement exists). Last altered 2 January 2027 (Phase 614 pre-registration: §9 declares the follow-up planner change and the W6 re-measurement before either exists). Earlier, 2 January 2027 (Phase 613 measurement: the task module and measurement module were written, the 369 rows were run under fresh-interpreter re-derivation, and marks W1–W6 were recorded; the missed W6 is kept).*
 
 ## 1. What this study pre-registers
 
@@ -110,3 +110,15 @@ The deciding figure is: 5 of 6 marks met (W1-W5), W6 missed: 369 rows (82 base, 
 | **W6** | missed: 0 of 41 contradictory-given rows held at the data precondition and 41 of 41 answered with a value; the repeated premise is not detected by the planner; the fresh interpreter re-derives the conflict in 41 of 41 rows |
 
 The fresh-interpreter ledger over the 369 rows is 164 derived, 205 held and 0 refused. The 41 contradictory-given rows are named as confident-wrong answers (`S01-con` to `S41-con`), so the benchmark fails as a whole while W1 to W5 stand; this is the gap §3 declared before the run. The fixed 30-task benchmark, the planner and the stored ledger are unchanged.
+
+## 9. Follow-up: the repeated-premise conflict (pre-registered before the change)
+
+Pre-registered 2 January 2027 (Phase 614) before any planner edit or re-run (D13). This section closes the gap §3 named and §8 kept: the typed derivation planner must refuse a task whose premises repeat the same name with conflicting values. It is an amended record of this study, declared before the measurement; §8 stays the record of the Phase 613 measurement with W6 missed.
+
+**The declared change.** In `reasoning/derivation_planner.py`, at the `data` precondition, the planner checks each premise name against the names already read. When a name repeats with a different exact value, the planner refuses at `data` and its witness names the repeated premise. A repeated name with the same exact value is not a conflict and leaves the plan unchanged. The four preconditions keep their fixed order (law → data → unit → unknowns), and no other planner behaviour changes.
+
+**What stays unchanged.** The fixed 30-task key (`derivation_tasks.py`), `derive_tasks.py` and every recorded row of the wider benchmark (`wider_derivation_tasks.py`: the same 369 rows, questions, premises, keys, plans and expected refusals). The benchmark's fresh-interpreter scripts and records are unchanged.
+
+**The re-measurement.** Re-run `wider_derivation_report(refresh=True)` over all 369 rows after the planner change. W6 is met when all 41 contradictory-given rows are refused by the planner at `data` with the repeated premise named (41/41 held), 0 are answered with a value, and the fresh interpreter still re-derives the conflict (41/41). W1 to W5 must stay met with the same counts (164 value rows freshly derived, 205 refusal rows freshly held, 0 records refused, 0 leaks, 0 float sites), the benchmark must hold with 0 confident-wrong rows, and the fixed 30-task benchmark must stay unchanged at 6/6 solvable exact, 0 wrong and 24/24 controls held.
+
+**What counts against.** Editing `derivation_tasks.py`, `derive_tasks.py`, `wider_derivation_tasks.py` or the fixed 30-task key; refusing a contradictory row at another precondition or without naming the repeated premise; moving any W1 to W5 count; or any confident-wrong answer. The Phase 613 miss is not erased: §8 keeps it, and §10 records the follow-up result.
