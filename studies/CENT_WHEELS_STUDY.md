@@ -1228,6 +1228,73 @@ Phase 420 ([`CENT_SQRT_ROUTE_STUDY.md`](CENT_SQRT_ROUTE_STUDY.md); marks Q1–Q4
 | **T3** | what it gives | the fixture `glm_cent_questions.json` and the GLM-facing tests are read and recorded; reusable facts or gaps are stated; no new answering path is claimed because no package code is added this round |
 | **T4** | integrity and record | the supplied item snapshot is unchanged; `CENT_WHEELS_STUDY.md` §The folders register and this section record `tests/` as `taken`; the manifest, `WORK.yaml`, `STATUS.md` and the card checks agree; no held check ran and no Lean verification is claimed |
 
+### 17.1 The inventory (T1)
+
+The folder holds 35 files (16,084 lines): 29 `test_*.py` suites, 5 helper or generator scripts and one JSON fixture. All are classified here.
+
+| File | Lines | Role | What it holds and does |
+|---|---:|---|---|
+| `run_all.py` | 95 | gate | Canonical current test gate: runs 27 suites in fixed order through subprocess, parses each `N/N checks passed` line, and calls the README check; excludes legacy `test_all.py` and `test_applications.py`. |
+| `check_docs_consistency.py` | 160 | helper | Checks README package-tree paths, module count, total and `test_ui` check counts; called by `run_all.py`. |
+| `show_work.py` | 274 | helper | Manual 22-proposal pipeline trace; writes 22 `.cir` files to `examples/`. `test_proposals.py` runs the audit in a temporary directory instead. |
+| `extract_wheels.py` | 170 | generator | Historical extractor for 19 wheels into `wheels/*.json` from the older wheel modules; not in the current gate. |
+| `generate_new_wheels.py` | 380 | generator | Historical generator for W20-W35 JSON wheel tables from the roadmap; not in the current gate. |
+| `fixtures/glm_cent_questions.json` | 327 | fixture | Schema `cent-question-corpus/1`: 13 fixed `cent` CLI questions with exact JSON, length, exit-code and refusal pins; 2 are explicit refusals. It is an evidence corpus, not a benchmark score and not a GLM result. |
+| `test_ablation.py` | 247 | suite | D2 ablation gate: rebuilds two generated mechanism cards and checks four certificates byte-identical; mapping operators refuse preconditions. |
+| `test_all.py` | 71 | suite (legacy) | Old umbrella: 7 core simulations, delta-sigma showcase and 7 application proposals; exits 1 because proposal 07 is a declared dimensional check; not in `run_all.py`. |
+| `test_applications.py` | 365 | suite (legacy) | Seven proposal validations with numpy floats and PASS/CONDITIONAL/UNVERIFIED labels; `test_07` is a declared dimensional check that returns False on purpose; not in `run_all.py`. |
+| `test_assembly.py` | 711 | suite | Typed component contracts, topology audits and exact route assembly: delta-sigma loop, log-domain sqrt, feedback, KCL and fluid sum and difference. |
+| `test_binding.py` | 412 | suite | Declared device bindings for delta-sigma, sqrt-log, feedback and KCL; exact budgets/margins, independent derived-quantity audit and CLI bind. |
+| `test_core.py` | 1049 | suite | Exact core in nine groups: rational arithmetic and errors, intervals, ports and junctions, density, geometry, state, program analysis, evaluator ticks and resolution; 75 registered checks. |
+| `test_design.py` | 712 | suite | Constrained design selection, Pareto fronts, verification plans, range and bandwidth constraints, and route comparison. |
+| `test_discovery.py` | 1412 | suite | Problem-to-method discovery, material contracts, ordered goals, operation matrix, hypothesis resolution and orientation envelope. |
+| `test_dynamics.py` | 445 | suite | Exact sampled-data dynamics: RC/clock model, nonlinear log and feedback transients, certificate boxes, explicit gaps and CLI. |
+| `test_evaluation_sabotage.py` | 147 | suite | R3 sabotage gate: constant scoring drops recall and changes triage; refuses certification. |
+| `test_fabrication.py` | 443 | suite | Declared fabrication geometry, footprints, stackup, routing, DRC and thermal placement; rejects bad rules; no binary floats in payloads. |
+| `test_glm_application_audit.py` | 362 | suite | GLM-to-cent audit: 8 sourced gaps, 6 scalar application probes, KCL residual-add, tanh clipper gap, vector-softmax refusal, Griess/matrix-vector overmatch and addition lab. |
+| `test_glm_direct_questions.py` | 233 | suite | Direct GLM questions: 4 gaps, the W36/W37 packing declared-analogy candidate with an optimality gap, and narrow Leech/path/class/XOR facilities; no general resolver is claimed. |
+| `test_holdout.py` | 293 | suite | D6 frozen retrodictive holdout cutoff 1940: 5 mechanisms, recall 5/5, retained false positive, RSA negative coverage miss and date guards. |
+| `test_hypothesis_promotion.py` | 271 | suite | Promotion gate: six checks, pins certificate digest and evidence; refuses unsupported cards, wrong certificates, unpinned or non-accepted reviews and missing contracts. |
+| `test_log_domain.py` | 396 | suite | D3 log-domain recovery of exp, log, mult, div and reciprocal: source routes, independent adapters, 15 fixed vectors, 1/10000 tolerance and generated slide-rule card. |
+| `test_machine.py` | 282 | suite | Whole-machine composition: delta-sigma sqrt machine, nine roles, compiler rank records, route wrappers and TIER 3 loads, comment-only `.cir` on a gap. |
+| `test_moves.py` | 273 | suite | Move-corpus audit: counts, deterministic bigram baseline, exact displacement and norm, study/strict holdout and class-word parity/XOR. |
+| `test_origination.py` | 612 | suite | D8 origination: seven TIER-3 analogies, parity, generated interpretations, independent oracle, scoreboards, W37/W42 and always-accept sabotage. |
+| `test_physical.py` | 293 | suite | Topology-derived reference netlists and floorplans for delta-sigma, log and feedback; exact values, non-fabrication gap, no binary floats and CLI. |
+| `test_proposals.py` | 197 | suite | Canonical 22 show-work proposals: temporary audit, 22 byte-identical netlists against `examples/`, and the legacy 6/7 comparison. |
+| `test_question_corpus.py` | 204 | suite | Canonical regression for the 13-question fixture: 7 allowed commands, 2 refusals and `cent ... --json`; no GLM result is claimed. |
+| `test_refutation.py` | 301 | suite | D5 Tier-D ledger: 13 instances, 8 generated negatives against 6 hand-declared, witness pairs, 10 derived obligations, retired lead, CLI and artifact. |
+| `test_self_target.py` | 335 | suite | D4 compiler as measured target: Bresenham floor 152/152, fault detection 4/12 to 12/12, two `cent-utility/1` records, rollback and independent oracle. |
+| `test_transfer_contracts.py` | 2124 | suite | Phase 0/1/3 transfer contracts: 13 mechanism cards, 10 contracts, retrieval, fixed vectors, validators and proposals/trials/reviews; includes the `glm-live` environment and refusal; 107 recorded checks. |
+| `test_transfer_evaluation.py` | 339 | suite | D1 provenance-labelled retrieval: 10 positives, 6 negative controls, 0 unadapted and 3 refused cases; recall 17/20, case recall 7/10, false-positive rate 1/6, target 16/18. One check message says "nine positives ... one unadapted" while its assertion checks 10/6/0/3 and 19 total. |
+| `test_ui.py` | 1115 | suite | Console UI: 29 registered checks on the report and DAG, exact program, bundle save/eval, shell, knowledge parts and links, compile JSON and the no-fabrication boundary. |
+| `test_webui.py` | 839 | suite | Browser UI server end to end: page and panels, report/eval/zip download safety, path traversal, cached eval, chunked POST, wheel/concept/discovery/design/physical/fabricate/dynamics endpoints. |
+| `test_workflow.py` | 195 | suite | End-to-end workflow handoff: discovery, proposals, trials, exact sqrt pipeline, route wrappers, machine gaps, CLI manifest and artifacts. |
+
+### 17.2 Test coverage (T2)
+
+`run_all.py` names 27 suites; every `test_*.py` is in that list except `test_all.py` and `test_applications.py`, the two legacy scripts. `test_all.py` runs the seven core simulations, the delta-sigma showcase and the seven legacy application checks; `test_proposals.py` keeps the application comparison at 6 PASS plus 1 declared dimensional check. The 29 suite files are standalone scripts with `main()` and an `expect()` helper, not pytest modules; most import `cent_compiler` directly and reach the CLI through subprocesses. `test_core.py` registers 75 checks through `@check` and `test_ui.py` registers 29; the other suites call `expect()` per check.
+
+The recorded live run in [`CENT_OPEN_PARTS_STUDY.md`](CENT_OPEN_PARTS_STUDY.md) §3 passed 27 of 27 suites and 1,061 of 1,061 checks with `GLM_CLI` set to this tree's `src/GLM.py`; without it the run was 26 of 27 suites because `test_transfer_contracts.py` reaches the live `glm-live` target. Key suite counts recorded there are `test_transfer_contracts.py` 107/107, `test_core.py` 75/75, `test_ui.py` 29/29, `test_physical.py` 36/36, `test_glm_application_audit.py` 19/19 and `test_glm_direct_questions.py` 12/12. This round reads the files as text and does not execute them.
+
+### 17.3 What the folder gives (T3)
+
+* **A fixed CLI evidence corpus.** `fixtures/glm_cent_questions.json` and `test_question_corpus.py` pin 13 `cent` questions across seven commands. The pins include 5/6 and 1/6 for KCL sum/difference, 5 sqrt methods, 1 carry method, 40 wheels / 101 axioms / 239 quantities / 65 dimensions / 56 junction edges / 59 declared junctions, a physical sqrt gap, an unmatched discovery gap and two refusals (unsupported function and invalid operation). The corpus says of itself that it is evidence and reproducibility, not a benchmark score, and it claims no GLM result.
+* **The GLM-facing audits record concrete gaps.** `test_glm_direct_questions.py` has five direct queries: four remain gaps (`leech-tie`, `lattice-path`, `lattice-xor-24d`, `rule30-direct`) and `square-packing` proposes the W36/W37 pressure-settling candidate as a declared analogy with an explicit optimality gap. Its narrow facilities are a lexical tie-break, exact 24-D path net displacement, class-word parity/XOR indexing and the packing settle probe; the file states none is a general resolver or compiler method. `test_glm_application_audit.py` records 8 sourced GLM gaps (ARC fill/recolour/unknown, Rule 30 prizes, Griess product, Monster action, the unbuilt Lean tree and the R-calculus range), 6 scalar exact application probes, an exact KCL residual-add route, the `tanh` clipper gap without `lo`/`hi`, the vector-softmax refusal on unsupported `sum()`, and two overmatch findings: Griess product and matrix-vector product each match five generic multiplier methods. Its addition lab exposes 6 computational methods and 8 port contracts with coverage complete, target `glm`, `glm_call` false and `physical_transfer` false.
+* **The live GLM target is separate from the reference target.** `test_transfer_contracts.py` exercises `glm-live`, which calls the external `GLM.py` CLI for exact KCL sum or difference only. `glm-reference` is target-simulated and does not claim GLM integration; the live target returns `target-integrated` only when an external process runs. It needs `GLM_CLI` or a sibling checkout; it claims no model call, latency or bit budget. The reference contract tests also refuse Griess and matrix-vector products with a generic scalar multiplier.
+* **Historical generator scripts stay history.** `extract_wheels.py` speaks of 19 wheels and `generate_new_wheels.py` generates W20-W35; both predate the current 40-wheel corpus and neither is in `run_all.py`. `show_work.py` writes its 22 netlists into `examples/`, while `test_proposals.py` keeps the gate copy in a temporary directory. The legacy `test_applications.py` uses numpy floats; it is read as the item's own historical validation, not as a D7 exact path for this tree.
+* **What this round does not take.** No package code, tool, route, test pin or stored measurement changes. The folder is evidence about the supplied compiler and about what the GLM already does not support; it adds no new answering path. A later round that wants the fixture or the direct-question list on a GLM path can use this reading as its source, but no such wiring is claimed here.
+
+### 17.4 Marks and integrity (T4)
+
+| Mark | Result | Evidence |
+|---|---|---|
+| T1 | met | all 35 files listed with line counts and roles; 0 unclassified |
+| T2 | met | all 29 `test_*.py` files named; helper/generator/fixture files separated; 27-suite gate and 2 legacy exclusions recorded |
+| T3 | met | 13-question fixture, 5 direct queries, 8 sourced GLM gaps, 6 scalar probes, two overmatch findings and the live target boundary recorded; no new path claimed |
+| T4 | met | supplied snapshot unchanged (343 files, 4,824,833 bytes, SHA-256 `71094ca3ba14a000c317bfef30bcb64f564692c22f13f7b706c294690e3414d2`, the same as `CENT_UNREAD_FOLDERS_STUDY` §8.5); register row `tests/` is `taken`; manifest, `WORK.yaml`, `STATUS.md` and the task card checks updated; no held check, retake or Lean build ran |
+
+*Last altered 2 January 2027 (Phase 621 measurement: §17 reads all 35 supplied `cent_compiler_v12/tests` files; T1-T4 met; register row moves `tests/` to taken; supplied bytes unchanged).*
+
 ## The folders, one at a time
 
 
@@ -1246,7 +1313,7 @@ it at all. Neither is a reading, and the census counts both.
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | taken in §16 |
 | `review/` | one Python file | taken in §16 |
-| `tests/` | 35 files: 34 Python; the compiler's own tests, partly read in `CENT_OPEN_PARTS_STUDY.md` (27 suites, 1,061 checks) | named (left aside by the owner's direction of 21 December 2026: the GLM holds its own tests once the module is in place) |
+| `tests/` | 35 files: 34 Python; 29 test suites, 5 helper or generator scripts and one JSON fixture, read in §17 (27 gate suites, 1,061 checks recorded in `CENT_OPEN_PARTS_STUDY.md`) | taken in §17 (owner direction 2 January 2027, D-036) |
 | `tools/` | one Python file | taken in §16 |
 | `wheels/` | 41 JSON wheel tables, the fifteen cent wheels | taken |
 

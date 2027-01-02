@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 2 January 2027 (Phase 621 supplied-items start: the active task card row, files and checks now point to supplied-items; D-036 sets aside D-020 to read `cent_compiler_v12/tests`; `CENT_WHEELS_STUDY.md` §17 reads all 35 supplied files (29 test suites, 5 helper or generator scripts, 1 JSON fixture), records 27 gate suites and 1,061 checks from `CENT_OPEN_PARTS_STUDY`, the 13-question CLI fixture, four direct-query gaps plus the W36/W37 packing candidate, 8 sourced GLM gaps, 6 scalar probes and two overmatch findings; all T1–T4 met; supplied snapshot unchanged; folder row taken; repository card pin follows supplied-items; no held check, retake or Lean build).*
+
 *Last altered 2 January 2027 (Phase 620 boundary record: §2.1 item 0a records that the ordinary probe derivation sequence has reached its boundary — on each side of the 34-question probe, 26 rows are derived, 4 are recall and 4 have no plan or are refused; seven ordinary classes remain with no clean licensed derivation from the stored definitions (chem-weight: atomic weight has no stored isotope abundances and the CIAAW interval is not the stored exact value; prog-lean: Lean file location is an address lookup; prog-python: Python module location is an address lookup in the program register; phys-constant: describe speed_of_light is a stored description and gloss; chem-lookup: describe element C is a stored element description and gloss; nl-meaning: the full meaning is stored and only its dimension part is derivable from its unit; nl-relation: velocity derivative_of position is a stored lexicon relation that unit dimensions do not determine uniquely); the sky question nl-unknown stays the refused source-refusal control; future rounds must not repeat this search; the active task card moves to supplied-items, starting with the unread `cent_compiler_v12/tests` folder; no code changed).*
 
 *Last altered 2 January 2027 (Phase 619 measurement: §2.1 item 0a records `GROUP_BLOCK_DERIVATION_STUDY` measured — `runtime/semantic_plan.py` gains the `group-block` plan deriving an element's `group_block` category from its declared atomic number `z` through `periodic_table.position_of` and the exact lanthanide/actinide and staircase rule, agreeing with the existing `group_block` field plan; all six marks G1–G6 met and every projected count matched exactly; nine declared target rows (probe canonical/paraphrase, six held-out paraphrases, stress `s-block-iron`) and four new wordings answer the exact category with group-block/derive and 0 wrong; refusal controls triangle and silence stay refused with no group-block plan; live reach 33/34 correct and 0 wrong on both sides with 34/34 stable, `by_surface` planner 33/0/1, `by_reader` typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on both sides, `by_faculty` derive 26 / table 4 on both sides with 4 no plan, `plans_named` 31/31, `by_frame` field drops from 4 to 3 and group-block 1 appears on both sides; held-out language live split 87 answers derive 60 / table 20 / no plan 7, 3 refused, 89/90 with only the iron catch test wrong (D-021), stress `s-block-iron` `Transition metal` with group-block/derive; rule matches all 118 element categories; focused tests pass (158 semantic/source/dashboard/nl-composition, 1 wiring availability) after levelling language harvest pins to the live 1,917 records / 582 YAML and refreshing the `nl_composition_study` module report (module caches, not scored-set retakes); stored scored sets unchanged (Q-002), fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider rows unchanged; no held check, stored retake or Lean build).*
@@ -1611,6 +1613,27 @@ that need deeper investigation and fixing/testing.
     mirror items are left open; the item stays at *tested*; no held check ran,
     supplied bytes and stored measurements are untouched, and no Lean
     verification is claimed.
+
+    Phase 621 starts the supplied-items task and reads the last in-scope folder
+    `cent_compiler_v12/tests` in
+    [`CENT_WHEELS_STUDY.md`](studies/CENT_WHEELS_STUDY.md) §17 (marks T1–T4
+    met; D-036 sets aside D-020 for this read). The 35 files (16,084 lines) are
+    29 `test_*.py` suites, 5 helper or generator scripts and
+    `fixtures/glm_cent_questions.json`. `run_all.py` runs 27 suites (all except
+    legacy `test_all.py` and `test_applications.py`); the recorded live run in
+    [`CENT_OPEN_PARTS_STUDY.md`](studies/CENT_OPEN_PARTS_STUDY.md) §3 passes
+    27/27 suites and 1,061/1,061 checks with `GLM_CLI` set to `src/GLM.py`. The
+    fixture pins 13 fixed `cent` CLI evidence questions, including 2 explicit
+    refusals. The GLM-facing files record 8 sourced GLM gaps, 6 scalar
+    application probes, 5 direct-query results (4 gaps and the W36/W37 packing
+    declared-analogy candidate without an optimality claim) and two overmatch
+    findings (Griess product and matrix-vector product each match 5 generic
+    multiplier methods). No new package code or answering path is added; the
+    folder register row moves from `named` to `taken`; the supplied snapshot is
+    unchanged (343 files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`); no held
+    check ran and no Lean verification is claimed. The active task card files
+    and checks now point to supplied-items, and the repository card pin in
+    `src/glm_universal/tests/test_session.py` follows it.
 
 14. **The repository, reorganised to the directive** (the owner's revaluation,
     13 December 2026). The directive is stated at the head of
