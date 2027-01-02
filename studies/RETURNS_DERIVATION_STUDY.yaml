@@ -1,0 +1,96 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.
+# Last altered 2 January 2027 (Phase 618 pre-registration: projected counts checked from the live baseline before any runtime edit or target measurement).
+
+controls: []
+deciding_figure: >-
+  Not yet measured.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - runtime/semantic_plan.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: RETURNS_DERIVATION_STUDY.md
+  test:
+  - test_semantic_plan.py
+  - test_derive_dashboard.py
+  - test_source_refusal.py
+  - test_nl_composition.py
+  - test_wiring_round.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: RETURNS_DERIVATION_STUDY
+junctions: []
+last_altered: 2 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  met: []
+  missed: []
+perturbations: []
+phase: 618
+predecessors:
+- RUNG_COUNT_DERIVATION_STUDY
+- DIMENSION_DERIVATION_STUDY
+question: >-
+  On ordinary program-behaviour questions asking what a declared function returns - recall table
+  on both probe wordings, three held-out paraphrases, all read by the typed planner's returns plan
+  and answering the function's field list - can the typed planner derive those returned field
+  names from the return mapping in the declared function's source, with the existing returns field
+  plan agreeing, unchanged refusals, no new wrong answers, and the projected reach, reader, plan
+  and held-out counts checked against the baseline before pre-registration?
+recomputed_by: '`glm_universal.reasoning.derive_dashboard.reach_on_the_question_path`'
+related:
+- RUNG_COUNT_DERIVATION_STUDY
+- DIMENSION_DERIVATION_STUDY
+- TYPED_PLANNER_ORDINARY_STUDY
+- WIDER_DERIVATION_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-the-extension-declared-before-code
+  heading: 2. The extension declared before code
+- anchor: 3-marks-declared-before-code
+  heading: 3. Marks declared before code
+- anchor: 4-controls-and-exact-protocol
+  heading: 4. Controls and exact protocol
+- anchor: 5-what-would-count-against
+  heading: 5. What would count against
+- anchor: 6-files-and-scope
+  heading: 6. Files and scope
+- anchor: 7-result
+  heading: 7. Result
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Typed planner ordinary returned-field questions: returned fields derived from the function source'
+verdict: >-
+  Pre-registered 2 January 2027 (Phase 618); not yet measured.
+wobble_deps: []
