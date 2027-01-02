@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 2 January 2027 (Phase 615 pre-registration): the new study manifest `TYPED_PLANNER_ORDINARY_STUDY.yaml` adds one manifest with a resolvable report name, so the study pins follow the live census (398 manifests to 399, 365 resolvable names to 366, 33 no-name manifests stays 33); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 614): the supplied Hypostatic abstraction proposal `hypostatic_abstraction_1` is filed in the intake and triaged, so the intake pins follow the live census (70 records, 39 GLM uses, 19 ToDo, 3 never run); no study, reasoning-module, tool, opening or code count changes.*
 *Last altered 2 January 2027 (Phase 613 measurement): `WIDER_DERIVATION_STUDY` gains a resolvable report name and the two new reasoning modules are declared measurement-only, so the pins follow the live census (398 manifests with 365 resolvable names and 33 no-name manifests; 405 reasoning modules with 315 reached and 90 declared); no tool, opening or intake count changes.*
 *Last altered 2 January 2027 (Phase 613): the new study manifest `WIDER_DERIVATION_STUDY.yaml` has a hand-written recomputed_by with no dotted report name, so the study pins follow the live census (397 manifests to 398, 364 resolvable names stays 364, 33 no-name manifests to 34); no code, tool, opening, intake or reasoning-module count changes.*
@@ -386,8 +387,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 89
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 398
-    assert studies["with_resolvable_names"] == 365
+    assert studies["manifests"] == 399
+    assert studies["with_resolvable_names"] == 366
     assert studies["no_dotted_name"] == 33
     assert studies["unresolved"] == []
     intake = report["intake"]
