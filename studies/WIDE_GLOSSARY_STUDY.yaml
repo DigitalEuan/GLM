@@ -4,24 +4,27 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 2 January 2027 (Phase 609: pre-registration written by hand; no sync).
+# Last altered 2 January 2027 (Phase 609: pre-registered 117a4381, then result recorded by hand; no sync).
 
 controls: []
-deciding_figure: 'Pre-registered only: 37 entries declared (27 from Appendix E and 10 from two
-  supplied glossary blocks), no row scored yet; W1-W5 declared, none met yet.'
+deciding_figure: '5 of 5 marks met (W1-W5): 37 entries (27 + 10); 25 of 37 answered (22 old
+  + 3 new: Heat, Rank, Observer); 10 agree of 37; 19 sentences held out; 0 leaks; 25 of 25
+  described; 0 float sites; 4 tests pass in test_wide_glossary.py.'
 directives:
 - D7
 - D13
 evidence: []
 faculty: unknown
 file_refs:
-  code: []
+  code:
+  - knowledge/wide_glossary.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: WIDE_GLOSSARY_STUDY.md
-  test: []
+  test:
+  - test_wide_glossary.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -41,7 +44,12 @@ marks:
   - W3
   - W4
   - W5
-  met: []
+  met:
+  - W1
+  - W2
+  - W3
+  - W4
+  - W5
   missed: []
 perturbations: []
 phase: 609
@@ -77,10 +85,14 @@ sections:
   heading: 6. Files and scope
 - anchor: 7-result
   heading: 7. Result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: Widening the definition glossary
-verdict: Pre-registered only; no code or wider-glossary measurement yet.
+verdict: All five marks are met. The wider glossary holds 37 entries (27 from Appendix E
+  and 10 from two supplied blocks); define answers 25 of 37: the old 22 are still answered
+  and three terms are added (Heat, Rank, Observer). The three added answers all grade 0 and
+  do not agree, so the glossary is wider in coverage, not in agreement. The wider hold-out
+  removes 19 sentences and leaks 0.
 wobble_deps: []

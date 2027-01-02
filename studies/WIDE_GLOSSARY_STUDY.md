@@ -4,9 +4,9 @@
 
 **Question.** When the held-out definition glossary grows beyond the paper's Appendix E with two supplied glossary blocks, does `define` answer more than the 22 terms already answered, and keep the old 22?
 
-**Verdict.** Pre-registered only; no code or wider-glossary measurement yet.
+**Verdict.** All five marks are met. The wider glossary holds 37 entries (27 from Appendix E and 10 from two supplied blocks); `define` answers 25 of 37: the old 22 are still answered and three terms are added (`Heat`, `Rank`, `Observer`). The three added answers all grade 0 and do not agree, so the glossary is wider in coverage, not in agreement. The wider hold-out removes 19 sentences and leaks 0.
 
-**Deciding figure.** Pre-registered only: 37 entries declared (27 from Appendix E and 10 from two supplied glossary blocks), no row scored yet; W1–W5 declared, none met yet.
+**Deciding figure.** 5 of 5 marks met (W1–W5): 37 entries (27 + 10); 25 of 37 answered (22 old + 3 new: `Heat`, `Rank`, `Observer`); 10 agree of 37; 19 sentences held out; 0 leaks; 25 of 25 described; 0 float sites; 4 tests pass in `test_wide_glossary.py`.
 
 **Recomputed by.** `glm_universal.knowledge.wide_glossary.wide_glossary_report`
 
@@ -14,7 +14,7 @@
 
 ---
 
-*Created 2 January 2027 (Phase 609; pre-registered before any code or wider-glossary measurement).*
+*Created 2 January 2027 (Phase 609; pre-registered in `117a4381` before any code or wider-glossary measurement, then measured on the current corpus).*
 
 ## 1. The measure
 
@@ -60,4 +60,19 @@ The pre-registration touched only this study and its manifest. The later edit ad
 
 ## 7. Result
 
-Pending the measurement.
+Measured 2 January 2027 on the current corpus (5,906 documents, 362,864 sentences) under the wider hold-out; no stored measurement was overwritten.
+
+| group | terms | answered | agree |
+|---|---:|---:|---:|
+| Appendix E | 27 | 22 | 10 |
+| thermomechanical friction | 5 | 1 | 0 |
+| dimension vocabulary | 5 | 2 | 0 |
+| **total** | **37** | **25** | **10** |
+
+* **W1 met.** The wider list holds 37 entries: 27 Appendix E entries and 10 supplied entries (5 friction, 5 dimension), in the declared order, with no duplicate terms. The parser joins wrapped bullet lines, so `Lens` keeps its full gloss.
+* **W2 met.** `define` answers 25 of 37 terms, above the 22-term bar. The three added answered terms are `Heat` (friction), `Rank` and `Observer` (dimension). All three have grade 0 and `agrees=False`; the seven added refused terms are `Actuation`, `Thermal expansion`, `Thermoelectric generation`, `Sintering`, `Projection / puncturing`, `Lens` and `Dimension / ambient dimension`.
+* **W3 met.** All 22 terms answered under Phase 208 are still answered under the wider hold-out; the original five Appendix E refusals (`TGIC`, `Construction A/B/C`, `Hull certificate`, `Query kind`, `Licensing`) stay refused. Appendix E agreement stays 10 of 22.
+* **W4 met.** The wider hold-out removes 19 sentences (362,864 to 362,845) and leaks 0 across answers, top-three answers and first-mention controls.
+* **W5 met.** All 37 entries have a row: 25 answered rows carry address, grade, agreement and description parts, and 12 refused rows are named with their mention counts; 25 of 25 described.
+* **Overall figures.** Own-gloss total 32, first-mention control 35, mismatched-gloss total 7; wins 10, losses 12; 11 of 37 have an agreeing answer in their first three. The wider glossary meets the coverage aim (25 > 22), but the added answered terms add no agreement: the glossary is wider, not yet better graded.
+* **Scope.** `glossary.py`, the Phase 208 stored measurement and the supplied glossary files were not edited. No held check, stored retake or Lean build ran.

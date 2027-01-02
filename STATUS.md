@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 2 January 2027 (Phase 609: §2.1 item 3 records `WIDE_GLOSSARY_STUDY` — the held-out definition glossary widens from 27 to 37 entries with ten supplied glossary entries; `define` answers 25 of 37 (old 22 kept plus `Heat`, `Rank`, `Observer`, all three adding no agreement), 5 of 5 marks met, 19 sentences held out, 0 leaks, 25 of 25 described; `glossary.py` and stored measurements unchanged; no held check, stored retake or Lean build).*
+
 *Last altered 2 January 2027 (Phase 608: §2.1 item 3 records `DEFINITION_GRADE_TWO_STUDY` — a declared 0–4 definition-grade score (two-way base 2 points, stronger pattern 1, written source 1) reaches its top band on the current fresh stored 22 rows (scores 0:1, 1:2, 2:7, 3:12, 4:0), with bands low 0/3, middle 3/7, top 7/12; H1, H3, H4 and H5 met, H2 missed at 7 of 12 (58.3%) below two thirds; top-minus-low gap 58.3 points; control gap −19.6 points; 22 of 22 described; no held check, stored retake or Lean build).*
 
 *Last altered 2 January 2027 (Phase 607: §2.1 item 5 records `CONTEXT_JOIN_READING_STUDY` — the three join contexts `rotating-drive`, `wave-drive` and `generator-lc` now declare their readings in words, so all ten declared contexts carry ten distinct readings; marks J1-J4 met 4 of 4 with 4 join answers and 3 without-context refusals, old marks 0 missed, 0 float sites; union table unchanged; no held check, stored retake or Lean build).*
@@ -652,8 +654,12 @@ that need deeper investigation and fixing/testing.
    [`DEFINITION_GRADE_TWO_STUDY.md`](studies/DEFINITION_GRADE_TWO_STUDY.md):
    it reaches its top band (12 of 22 terms) and orders agreement low 0 of 3,
    middle 3 of 7, top 7 of 12; H1, H3, H4 and H5 met, H2 missed because the
-   top band agrees 7 of 12 (58.3%) below two thirds; the glossary beyond 22
-   answered terms stays open.
+   top band agrees 7 of 12 (58.3%) below two thirds.
+   Phase 609 widens the held-out glossary to 37 entries in
+   [`WIDE_GLOSSARY_STUDY.md`](studies/WIDE_GLOSSARY_STUDY.md): `define`
+   answers 25 of 37, keeping the old 22 and adding `Heat`, `Rank` and
+   `Observer` (all three grade 0, no agreement); 5 of 5 marks met, 19
+   sentences held out, 0 leaks; agreement on the added terms stays open.
    [`CONFIDENCE_CURVE_STUDY.md`](studies/CONFIDENCE_CURVE_STUDY.md) §7.4,
    [`CORPUS_DEFINITIONS_STUDY.md`](studies/CORPUS_DEFINITIONS_STUDY.md) §7.4,
    [`CORPUS_KNOWLEDGE_STUDY.md`](studies/CORPUS_KNOWLEDGE_STUDY.md) §7.5,
