@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 2 January 2027 (Phase 611: §2.1 item 3 records `DEFINITION_HYGIENE_STUDY` — a gloss-blind hygiene filter (data file, detached colon, heading/title) on `define` candidates on the wider 37-entry glossary removed 67 candidates and moved 5 of 25 first answers; 4 of 5 marks met (H1-H4), H5 missed; agreement rose 10 to 11 and own total 32 to 35 (`Escalation` gained), added terms Heat, Rank and Observer still 0 of 3 agreeing; 19 sentences held out, 0 leaks; no stored measurement edited; no held check, stored retake or Lean build).*
+
 *Last altered 2 January 2027 (Phase 610: §2.1 item 3 records `GRADE_RANKED_DEFINE_STUDY` — ordering `define` candidates on the wider 37-entry glossary by the Phase 608 0–4 score met 2 of 5 marks (R1, R2), missing R3, R4 and R5; agreement fell 10 to 9, own total 32 to 27, 7 first answers moved and the added terms stay 0 of 3 agreeing; 19 sentences held out, 0 leaks; no stored measurement edited; no held check, stored retake or Lean build).*
 
 *Last altered 2 January 2027 (Phase 609: §2.1 item 3 records `WIDE_GLOSSARY_STUDY` — the held-out definition glossary widens from 27 to 37 entries with ten supplied glossary entries; `define` answers 25 of 37 (old 22 kept plus `Heat`, `Rank`, `Observer`, all three adding no agreement), 5 of 5 marks met, 19 sentences held out, 0 leaks, 25 of 25 described; `glossary.py` and stored measurements unchanged; no held check, stored retake or Lean build).*
@@ -668,6 +670,14 @@ that need deeper investigation and fixing/testing.
    to 27 from 32, 7 first answers moved and added terms stay 0 of 3;
    the context ranking stays default, and agreement on the added terms
    remains open.
+   Phase 611 inspects the `Heat`, `Rank` and `Observer` candidates and
+   tests a gloss-blind hygiene filter in
+   [`DEFINITION_HYGIENE_STUDY.md`](studies/DEFINITION_HYGIENE_STUDY.md):
+   4 of 5 marks met (H1-H4), H5 missed; 67 candidates removed (31 data
+   file, 14 detached colon, 36 heading/title), 5 of 25 first answers moved,
+   agreement rose to 11 from 10 and own total to 35 from 32 (`Escalation`
+   now agrees), but the three added terms stay 0 of 3; default `define`
+   is unchanged and agreement on the added terms remains open.
    [`CONFIDENCE_CURVE_STUDY.md`](studies/CONFIDENCE_CURVE_STUDY.md) §7.4,
    [`CORPUS_DEFINITIONS_STUDY.md`](studies/CORPUS_DEFINITIONS_STUDY.md) §7.4,
    [`CORPUS_KNOWLEDGE_STUDY.md`](studies/CORPUS_KNOWLEDGE_STUDY.md) §7.5,

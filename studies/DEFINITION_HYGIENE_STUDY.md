@@ -4,9 +4,9 @@
 
 **Question.** On the wider 37-entry held-out glossary, does a gloss-blind hygiene filter on `define`'s defining candidates recover agreement on the added terms and keep the context baseline?
 
-**Verdict.** Pre-registered, not yet measured. This document declares the candidate inspection for `Heat`, `Rank` and `Observer` and the gloss-blind extraction filter before any code or filtered measurement exists.
+**Verdict.** Four of 5 marks are met (H1, H2, H3, H4); H5 is missed. The hygiene filter removed 67 candidates (31 data file, 14 detached colon, 36 heading or title) and moved 5 of 25 first answers; agreement is 11 against baseline 10 and the own-gloss total is 35 against 32, but none of the three added terms agrees.
 
-**Deciding figure.** Pre-registered only: no filtered measurement has run; the baseline is the Phase 609 context result of 25 answered, 10 agree and own-gloss total 32.
+**Deciding figure.** 4 of 5 marks met (H1-H4); H5 missed: 37 rows, 25 answered, 19 sentences held out, 0 leaks; rule counts data file 31, detached colon 14, heading or title 36; removed 67; moved 5; agree 11 against baseline 10; own-gloss total 35 against baseline 32; control 35; mismatched 7; wins 11, losses 5; top-three agree 12; added terms 0 of 3 agree; 0 float sites; 4 tests pass in `test_definition_hygiene.py`.
 
 **Recomputed by.** `glm_universal.knowledge.definition_hygiene.definition_hygiene_report`
 
@@ -14,7 +14,7 @@
 
 ---
 
-*Created 2 January 2027 (Phase 611; pre-registered before any code or filtered measurement).*
+*Created 2 January 2027 (Phase 611; pre-registered in `f3bb2d4c` before any code or filtered measurement, then measured on the current corpus).*
 
 ## 1. The measure
 
@@ -70,3 +70,26 @@ It does not change the default `define` extraction, `answer.py`, `corpus define`
 ## 7. Files and scope
 
 The pre-registration touched only this study and its manifest. The later edit adds `knowledge/definition_hygiene.py` and its focused test, updates this study with the result, updates the manifest, `WORK.yaml`, `STATUS.md`, `DIGEST.md` and the wiring census pins. It reads `answer.py`, `glossary.py` and `wide_glossary.py` without editing them, writes no stored measurement, and does not edit any stored study measurement.
+
+## 8. Result
+
+Measured 2 January 2027 on the current corpus under the wider hold-out; no stored measurement was overwritten. Four of the five marks are met: H1, H2, H3 and H4.
+
+| figure | baseline (context) | hygiene filter |
+|---|---:|---:|
+| answered | 25 | 25 |
+| agree | 10 | 11 |
+| own-gloss total | 32 | 35 |
+| mismatched total | 7 | 7 |
+| first-mention control total | 35 | 35 |
+| wins / losses | 10 / 12 | 11 / 5 |
+| top-three agree | 11 | 12 |
+
+* **H1 met.** All 37 entries have a row; 25 are answered and described, 12 are refused with names; 19 sentences are held out and leaks are 0.
+* **H2 met.** The filter acts and leaves no artefact: rule D removed 31 candidates, rule C removed 14 candidates and rule T removed 36 candidates (67 candidates removed in total, because one candidate can fire more than one rule), and no kept first answer is a data-file source, detached-colon candidate or heading/title (0 artefact first answers).
+* **H3 met.** All 25 baseline answered terms are still answered; the refused set is unchanged (7 supplied terms plus the 5 Appendix E refusals).
+* **H4 met.** Agreement rises to 11 from 10, the own-gloss total rises to 35 from 32, and 35 is at least twice the mismatched total of 7.
+* **H5 missed.** None of the three added terms agrees: `Heat`, `Rank` and `Observer` all stay at grade 0.
+* **Moves.** The filter moved 5 of 25 first answers. `Escalation` improved from grade 0 to grade 2 and now agrees, because 20 JSON report candidates and 17 title candidates were removed and the state-document sentence `Escalation is not free ...` is first. `UBP` moved from a JSON report to a sentence of grade 1 (still not agreeing). `TAX` moved from a JSON report to a README sentence but stayed at grade 0. `Heat` moved from the analogy sentence `heat : temperature :: force : ?` to the docstring sentence ``heat`` is only a lexicon concept, still at grade 0; 14 detached-colon candidates were removed. `Observer` moved from the code-comment title `THE OBSERVER: ...` to a supplied notes sentence, still at grade 0; 4 title candidates were removed. `Rank` did not move: none of its 5 candidates fires any rule, and its first answer stays the statistical `A rank is one more than the readings above` at grade 0.
+* **Reading.** Extraction hygiene improves the wider glossary result: agreement 11 against 10 and own-gloss total 35 against 32, with one new agreeing term (`Escalation`) and no baseline term lost. The added terms still add no agreement: their own defining sentences are held out, `Heat` keeps one non-defining candidate after the detached-colon rule, and `Rank` has only other senses in its candidate set. The default `define` stays unchanged; the filter is measured here only, and the declared miss H5 is kept.
+* **Scope.** No held check, stored retake or Lean build ran; `answer.py`, `glossary.py`, `wide_glossary.py`, `grade_ranked_define.py` and the stored measurements were not edited.

@@ -4,25 +4,30 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 2 January 2027 (Phase 611: pre-registered before any code or filtered measurement).
+# Last altered 2 January 2027 (Phase 611: pre-registered f3bb2d4c, then result recorded by hand; no sync).
 
 controls: []
 deciding_figure: >-
-  Pre-registered only: no filtered measurement has run; the baseline is the Phase 609 context
-  result of 25 answered, 10 agree and own-gloss total 32.
+  4 of 5 marks met (H1-H4); H5 missed: 37 rows, 25 answered, 19 sentences held out, 0 leaks;
+  rule counts data file 31, detached colon 14, heading or title 36; removed 67; moved 5; agree 11
+  against baseline 10; own-gloss total 35 against baseline 32; control 35; mismatched 7; wins 11,
+  losses 5; top-three agree 12; added terms 0 of 3 agree; 0 float sites; 4 tests pass in
+  test_definition_hygiene.py.
 directives:
 - D7
 - D13
 evidence: []
 faculty: unknown
 file_refs:
-  code: []
+  code:
+  - knowledge/definition_hygiene.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: DEFINITION_HYGIENE_STUDY.md
-  test: []
+  test:
+  - test_definition_hygiene.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -42,8 +47,13 @@ marks:
   - H3
   - H4
   - H5
-  met: []
-  missed: []
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  missed:
+  - H5
 perturbations: []
 phase: 611
 predecessors:
@@ -78,13 +88,16 @@ sections:
   heading: 6. What this study does not claim
 - anchor: 7-files-and-scope
   heading: 7. Files and scope
-status: open
+- anchor: 8-result
+  heading: 8. Result
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: Definition extraction hygiene on the wider glossary
 verdict: >-
-  Pre-registered, not yet measured. This document declares the candidate inspection for Heat, Rank
-  and Observer and the gloss-blind extraction filter before any code or filtered measurement
-  exists.
+  Four of 5 marks are met (H1, H2, H3, H4); H5 is missed. The hygiene filter removed 67
+  candidates (31 data file, 14 detached colon, 36 heading or title) and moved 5 of 25 first
+  answers; agreement is 11 against baseline 10 and the own-gloss total is 35 against 32, but
+  none of the three added terms agrees.
 wobble_deps: []
