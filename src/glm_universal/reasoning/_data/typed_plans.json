@@ -4,13 +4,13 @@
  "census": {
   "ambiguous": 0,
   "answered": 187,
-  "candidates": 223,
+  "candidates": 232,
   "fallthrough": 26,
-  "licensed": 211,
+  "licensed": 220,
   "refused": 12,
   "unlicensed": 12
  },
- "frames": 34,
+ "frames": 35,
  "frames_used": {
   "arithmetic": 9,
   "compare": 12,
@@ -18,8 +18,9 @@
   "describe": 8,
   "dimension-derive": 7,
   "extremum": 2,
-  "field": 46,
+  "field": 37,
   "gcd-lcm": 9,
+  "group-block": 9,
   "inverse-relation": 2,
   "law-derivation": 14,
   "meaning": 5,
@@ -46,8 +47,8 @@
  "gained_total": 179,
  "gains": {
   "address": 2,
-  "derive": 128,
-  "table": 49
+  "derive": 137,
+  "table": 40
  },
  "held_bare": {
   "correct": 4,
@@ -314,16 +315,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Cl = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "chlorine is Halogen -- derived from its declared atomic number z = 17 at period 3, group 17, block p by the periodic staircase rule; the element table agrees (group_block of chlorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "chem-group",
-   "plan": "field group_block of chlorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "which block of the periodic table is chlorine in?",
    "reason": "",
@@ -890,16 +891,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Cl = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "chlorine is Halogen -- derived from its declared atomic number z = 17 at period 3, group 17, block p by the periodic staircase rule; the element table agrees (group_block of chlorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "chem-group",
-   "plan": "field group_block of chlorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "what block does chlorine belong to?",
    "reason": "",
@@ -1942,16 +1943,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Cl = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "chlorine is Halogen -- derived from its declared atomic number z = 17 at period 3, group 17, block p by the periodic staircase rule; the element table agrees (group_block of chlorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "p-chem-group-1",
-   "plan": "field group_block of chlorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "what block is chlorine in?",
    "reason": "",
@@ -1959,16 +1960,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Cl = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "chlorine is Halogen -- derived from its declared atomic number z = 17 at period 3, group 17, block p by the periodic staircase rule; the element table agrees (group_block of chlorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "p-chem-group-2",
-   "plan": "field group_block of chlorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "which group does chlorine belong to?",
    "reason": "",
@@ -1976,16 +1977,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Cl = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "chlorine is Halogen -- derived from its declared atomic number z = 17 at period 3, group 17, block p by the periodic staircase rule; the element table agrees (group_block of chlorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "p-chem-group-3",
-   "plan": "field group_block of chlorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "what kind of element is chlorine?",
    "reason": "",
@@ -2351,16 +2352,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Na = Alkali metal -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "sodium is Alkali metal -- derived from its declared atomic number z = 11 at period 3, group 1, block s by the periodic staircase rule; the element table agrees (group_block of sodium = Alkali metal)",
    "bare": "refused",
    "expect": [
     "alkali"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "c-block-sodium",
-   "plan": "field group_block of sodium",
+   "plan": "group-block",
    "planned": "correct",
    "question": "which block of the periodic table is sodium in?",
    "reason": "",
@@ -2368,16 +2369,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Ne = Noble gas -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "neon is Noble gas -- derived from its declared atomic number z = 10 at period 2, group 18, block p by the periodic staircase rule; the element table agrees (group_block of neon = Noble gas)",
    "bare": "refused",
    "expect": [
     "noble"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "c-block-neon",
-   "plan": "field group_block of neon",
+   "plan": "group-block",
    "planned": "correct",
    "question": "what group does neon belong to?",
    "reason": "",
@@ -2385,16 +2386,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of F = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "fluorine is Halogen -- derived from its declared atomic number z = 9 at period 2, group 17, block p by the periodic staircase rule; the element table agrees (group_block of fluorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "c-block-fluorine",
-   "plan": "field group_block of fluorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "which block is fluorine in?",
    "reason": "",
@@ -3409,16 +3410,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Fe = Transition metal -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "iron is Transition metal -- derived from its declared atomic number z = 26 at period 4, group 8, block d by the periodic staircase rule; the element table agrees (group_block of iron = Transition metal)",
    "bare": "refused",
    "expect": [
     "transition"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "s-block-iron",
-   "plan": "field group_block of iron",
+   "plan": "group-block",
    "planned": "correct",
    "question": "which block is iron in?",
    "reason": "",
@@ -3870,7 +3871,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "995f6224991558142beae3cc357c787f7441b6b2d095fb63c7f9d19d1e2a1bcf",
+ "source_digest": "4ecd1d2f5836223457043493c249dfeb1220611957ddaf0a57a37cf1c2c3f55e",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,

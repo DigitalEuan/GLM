@@ -1,5 +1,7 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 2 January 2027 (Phase 619, GROUP_BLOCK_DERIVATION_STUDY: the `group-block` frame derives an element's `group_block` category from its declared atomic number `z` through `periodic_table.position_of` and the exact lanthanide/actinide and staircase rule, placed before `field` so its licensed `derive` plan is chosen while the existing `group_block` field plan still agrees; rows without an atomic number and wrong fields are refused with the row or field named).*
+
 *Last altered 2 January 2027 (Phase 618, RETURNS_DERIVATION_STUDY: the `returns-derive` frame derives the field names returned by a declared function surface directly from the return mapping written in that function's source, placed before `returns` so its licensed `derive` plan is chosen while the existing `returns` field plan still agrees; undeclared rows and non-literal returns are refused with the row named).*
 
 *Last altered 2 January 2027 (Phase 617, RUNG_COUNT_DERIVATION_STUDY: the `rung-count` frame derives the number of the norm family's rungs from the generated `norm_family.family_rungs()` keys through the declared bases and scaling rule, placed before `field` so its licensed `derive` plan is chosen while the existing `count`/`rungs` field plan still agrees; rows or fields outside the norm family's rungs get no plan).*
@@ -2167,6 +2169,130 @@ def _compute_returned_fields(row: str) -> Tuple[str, str]:
             f"mapping keys written in its source: {value}")
 
 
+def _group_block_category(z: int) -> str:
+    """The element's group-block category from Z and its periodic position (Phase 619)."""
+    from ..reasoning import periodic_table as pt
+    if 57 <= z <= 71:
+        return "Lanthanide"
+    if 89 <= z <= 103:
+        return "Actinide"
+    try:
+        pos = pt.position_of(z)
+    except pt.PositionError as why:
+        raise Refusal(f"Z = {z} has no periodic position: {why}") from None
+    period, group, block = pos.period, pos.group, pos.block
+    if block == "s":
+        if z == 1:
+            return "Nonmetal"
+        if group == 18:
+            return "Noble gas"
+        if group == 1:
+            return "Alkali metal"
+        if group == 2:
+            return "Alkaline earth metal"
+    elif block == "d":
+        return "Transition metal"
+    elif block == "f":
+        return "Lanthanide" if period == 6 else "Actinide"
+    elif block == "p":
+        if group == 18:
+            return "Noble gas"
+        if group == 17:
+            return "Halogen"
+        if group == 13:
+            return "Metalloid" if period == 2 else "Post-transition metal"
+        if group == 14:
+            if period == 2:
+                return "Nonmetal"
+            return "Metalloid" if period in (3, 4) else "Post-transition metal"
+        if group == 15:
+            if period in (2, 3):
+                return "Nonmetal"
+            return "Metalloid" if period in (4, 5) else "Post-transition metal"
+        if group == 16:
+            if period in (2, 3, 4):
+                return "Nonmetal"
+            return "Metalloid" if period in (5, 6) else "Post-transition metal"
+    raise Refusal(f"Z = {z} at period {period}, group {group}, block {block} "
+                  f"is outside the group-block rule")
+
+
+def _compute_group_block(session, row: str,
+                         field_name: str) -> Tuple[str, str]:
+    """Derive an element's group-block category from Z (Phase 619).
+
+    ``reasoning.periodic_table.position_of`` derives the period, group and
+    block from ``z`` and the declared period bounds; the lanthanide and
+    actinide ranges and the p-block staircase complete the category.  The
+    stored ``group_block`` field is an independent check through licensing;
+    the two must agree.
+    """
+    from ..reasoning import periodic_table as pt
+    if field_name != "group_block":
+        raise Refusal(f"{row} field {field_name} is not group_block, so its "
+                      f"group block is not derived here")
+    try:
+        z_held = session.field_surface.field("z", row)
+    except FieldError as why:
+        raise Refusal(f"{row} has no declared atomic number z, so its group "
+                      f"block is not derived here: {why}") from None
+    raw = z_held.value
+    if isinstance(raw, bool) or not isinstance(raw, int):
+        raise Refusal(f"the declared atomic number of {row} is {raw!r}, not "
+                      f"an integer, so its group block is not derived here")
+    z = raw
+    category = _group_block_category(z)
+    try:
+        held = session.field_surface.field(field_name, row)
+    except FieldError as why:
+        raise Refusal(f"{row} has no stored {field_name} value to check "
+                      f"against: {why}") from None
+    if held.value != category:
+        raise Refusal(f"the periodic position rule gives {category} for z = {z} "
+                      f"but the element table holds {held.rendered} for {row}; "
+                      f"the two disagree")
+    pos = pt.position_of(z)
+    answer = (
+        f"{row} is {category} -- derived from its declared atomic number "
+        f"z = {z} at period {pos.period}, group {pos.group}, block "
+        f"{pos.block} by the periodic staircase rule; the element table "
+        f"agrees (group_block of {row} = {held.rendered})")
+    return category, answer
+
+
+def frame_group_block(t: str, g: Grounder) -> List[Plan]:
+    """An element's group-block category, derived from Z (Phase 619)."""
+    cases = (
+        (r"(?:which|what) (?:block|group)(?: of the periodic table)? "
+         r"(?:is|does) (.+?) (?:in|belong to)", None, "block", 1),
+        (r"what kind of element is (.+)", None, "kind of element", 1),
+        (r"(?:what is |what's |give(?: me)? |find |state )?(?:the )?"
+         r"(block|group|family|kind of element) of (.+)", 1, None, 2),
+        (r"(?:what is |what's |give(?: me)? |find |state )?(?:the )?"
+         r"(block|group|family|kind of element) for (.+)", 1, None, 2),
+        (r"(.+?)'s (block|group|family|kind of element)", 2, None, 1),
+        (r"what (block|group|family|kind of element) does (.+?) have",
+         1, None, 2),
+    )
+    for pattern, ifield, fixed_field, irow in cases:
+        m = re.fullmatch(pattern, t)
+        if not m:
+            continue
+        field_words_ = fixed_field if ifield is None else m.group(ifield)
+        row_words = m.group(irow)
+        plans: List[Plan] = []
+        for ref, row_slot in _row_slots(g, row_words):
+            fslot = g.field(field_words_, ref.name)
+            if fslot is None or fslot.value != "group_block":
+                continue
+            plans.append(Plan(
+                "group-block", "field", (fslot, row_slot),
+                compute="group-block", args=(ref.name, fslot.value)))
+        if plans:
+            return plans
+    return []
+
+
 def frame_returns_derive(t: str, g: Grounder) -> List[Plan]:
     """What a declared function returns, derived from its source (Phase 618)."""
     patterns = (
@@ -3001,6 +3127,7 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("dimension", frame_dimension),
     ("returns-derive", frame_returns_derive),
     ("returns", frame_returns),
+    ("group-block", frame_group_block),
     ("compare", frame_compare),
     ("missing-reference", frame_missing_reference),
     ("extremum", frame_extremum),
@@ -3199,6 +3326,8 @@ def run_plan(session, plan: Plan) -> Outcome:
                 value, answer = _compute_dimension_derivation(*plan.args)  # type: ignore[arg-type]
             elif plan.compute == "returns-derive":
                 value, answer = _compute_returned_fields(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "group-block":
+                value, answer = _compute_group_block(session, *plan.args)  # type: ignore[arg-type]
             elif plan.compute == "rung-count":
                 value, answer = _compute_rung_count(session, *plan.args)  # type: ignore[arg-type]
             elif plan.compute == "law-derivation":

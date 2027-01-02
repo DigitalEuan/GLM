@@ -23,6 +23,11 @@ round and must stay as they were.
 
 *Created 15 December 2026 (Phase 302; pre-registered before code).*
 
+*Last altered 2 January 2027 (Phase 619, GROUP_BLOCK_DERIVATION_STUDY: the
+YAML count rises from 581 to 582 with this round's new study manifest, so
+TOTAL_RECORDS reads the live 1,917; the 45 prose records, the 87 derivations
+and the other source counts are unchanged).*
+
 *Last altered 2 January 2027 (Phase 618, RETURNS_DERIVATION_STUDY: the
 YAML count rises from 580 to 581 with this round's new study manifest, so
 TOTAL_RECORDS reads the live 1,916; the 45 prose records, the 87 derivations
@@ -304,7 +309,7 @@ MARKS: Tuple[str, ...] = ("H1", "H2", "M1", "M2", "M3", "R1", "R2", "O1")
 #: Minimum harvested full-meaning records by source, declared before the run.
 HARVEST_MINIMUMS = {
     "prose": 45,
-    "yaml": 581,
+    "yaml": 582,
     "physics": 726,
     "chemistry": 118,
     "molecules": 51,

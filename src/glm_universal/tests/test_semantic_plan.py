@@ -593,3 +593,95 @@ class TestOrdinaryReturnedFieldsDerivation:
         assert routed.answered
         assert DD.plan_of(routed.solution) == "field"
         assert DD.faculty_of(routed.solution) == "table"
+
+
+class TestOrdinaryGroupBlockDerivation:
+
+    @pytest.mark.parametrize("question,expected", [
+        ("which block of the periodic table is chlorine in?", "Halogen"),
+        ("what block does chlorine belong to?", "Halogen"),
+        ("what block is chlorine in?", "Halogen"),
+        ("which group does chlorine belong to?", "Halogen"),
+        ("what kind of element is chlorine?", "Halogen"),
+        ("which block of the periodic table is sodium in?", "Alkali metal"),
+        ("what group does neon belong to?", "Noble gas"),
+        ("which block is fluorine in?", "Halogen"),
+        ("which block is iron in?", "Transition metal"),
+        ("what is the block of iron?", "Transition metal"),
+        ("what is the family of neon?", "Noble gas"),
+        ("what block does carbon have?", "Nonmetal"),
+        ("sodium's group?", "Alkali metal"),
+    ])
+    def test_group_block_derives_from_atomic_number_and_position(self, session,
+                                                                  question,
+                                                                  expected):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "answered"
+        chosen = planned.chosen
+        assert chosen is not None
+        assert chosen.plan.frame == "group-block"
+        assert chosen.plan.compute == "group-block"
+        assert chosen.faculty == "derive"
+        assert chosen.value == expected
+        field = [o for o in planned.outcomes if o.plan.frame == "field"]
+        compute = [o for o in planned.outcomes
+                   if o.plan.frame == "group-block"]
+        assert field and compute
+        assert all(o.licensed and o.value == expected for o in field)
+        assert all(o.licensed and o.value == expected for o in compute)
+        routed = RT.route(session, question)
+        assert routed.answered and routed.surface == "planner"
+        assert DD.plan_of(routed.solution) == "group-block"
+        assert DD.faculty_of(routed.solution) == "derive"
+        assert DD.reader_of(routed.solution) == "typed planner"
+        assert routed.solution.expected["value"] == expected
+        assert "derived from its declared atomic number" in routed.text
+        assert expected in routed.text
+
+    def test_both_probe_wordings_answer_with_the_derive_plan(self, session):
+        item = next(q for q in BL.PROBE if q.key == "chem-group")
+        for text in (item.question, item.paraphrase):
+            routed = RT.route(session, text)
+            assert routed.answered and routed.surface == "planner"
+            assert DD.plan_of(routed.solution) == "group-block"
+            assert DD.faculty_of(routed.solution) == "derive"
+            assert DD.reader_of(routed.solution) == "typed planner"
+            assert routed.solution.expected["value"] == "Halogen"
+            assert "Halogen" in routed.text
+
+    @pytest.mark.parametrize("question", [
+        "which block is the triangle in?",
+        "what kind of element is silence?",
+    ])
+    def test_refusal_controls_keep_no_typed_plan(self, session, question):
+        plans = SP.candidate_plans(question, SP.Grounder(session))
+        assert not any(p.frame == "group-block" for p in plans)
+        assert SP.plan_question(session, question).chosen is None
+        routed = RT.route(session, question)
+        assert not routed.answered
+        assert DD.plan_of(routed.solution) in ("", None)
+
+    def test_wrong_row_or_field_is_refused_by_name(self, session):
+        with pytest.raises(SP.Refusal) as bad_row:
+            SP._compute_group_block(session, "silence", "group_block")
+        assert "silence" in str(bad_row.value)
+        with pytest.raises(SP.Refusal) as bad_field:
+            SP._compute_group_block(session, "chlorine", "atomic_weight_u")
+        assert "atomic_weight_u" in str(bad_field.value)
+
+    def test_the_rule_matches_all_118_element_categories(self):
+        from glm_universal.data_objects import elements as el
+        rows = el.load_element_register()
+        assert len(rows) == 118
+        assert all(SP._group_block_category(e.z) == e.group_block
+                   for e in rows)
+
+    def test_a_non_group_field_question_gets_no_group_block_plan(self,
+                                                                 session):
+        text = "what is the atomic weight of carbon?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "group-block" for p in plans)
+        routed = RT.route(session, text)
+        assert routed.answered
+        assert DD.plan_of(routed.solution) == "field"
+        assert DD.faculty_of(routed.solution) == "table"
