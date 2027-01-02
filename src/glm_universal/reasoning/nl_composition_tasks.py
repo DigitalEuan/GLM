@@ -23,6 +23,11 @@ round and must stay as they were.
 
 *Created 15 December 2026 (Phase 302; pre-registered before code).*
 
+*Last altered 1 January 2027 (Phase 606, LANGUAGE_PIN_LEVEL_TWO_STUDY:
+the YAML count rises from 569 to 570 with this round's new study manifest,
+so TOTAL_RECORDS reads the live 1,905; the 45 prose records, the 87
+derivations and the other source counts are unchanged).*
+
 *Last altered 1 January 2027 (Phase 605, HARVEST_COUNT_DRIFT_TWO_STUDY:
 the YAML count rises from 542 to 569 with the study manifests added since
 Phase 487, so TOTAL_RECORDS reads the live 1,904; the 45 prose records, the
@@ -287,7 +292,7 @@ MARKS: Tuple[str, ...] = ("H1", "H2", "M1", "M2", "M3", "R1", "R2", "O1")
 #: Minimum harvested full-meaning records by source, declared before the run.
 HARVEST_MINIMUMS = {
     "prose": 45,
-    "yaml": 569,
+    "yaml": 570,
     "physics": 726,
     "chemistry": 118,
     "molecules": 51,

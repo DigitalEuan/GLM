@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 1 January 2027 (Phase 606: §2.1 item 10 records the other 11 language test files and 12 language stored reports leveled in `LANGUAGE_PIN_LEVEL_TWO_STUDY` to the live 1,905-record harvest — 45 prose, 570 YAML, 391 study manifests, 87 derivations, 1,290 structured records, 398 extracted records, 392 YAML rows; all 12 stored reports fresh and focused language tests pass; no runtime or evaluation change; TAX line and settled gates unchanged).*
+
 *Last altered 1 January 2027 (Phase 605: §2.1 item 10 records the separate `test_nl_composition.py` harvest count drift repaired in `HARVEST_COUNT_DRIFT_TWO_STUDY` — live harvest 1,904 records (45 prose, 569 YAML, 87 derivations, 1,203 structured), pins leveled from 1,877/542 to 1,904/569, stored report re-taken fresh at 8 of 8 marks with 0 minimum gaps, test file 26 of 26 passing; no runtime or evaluation change; TAX line and settled gates unchanged).*
 
 *Last altered 1 January 2027 (Phase 604: §2.1 item 10 records that the pair-codeword spectrum S2 and rule R-M2 are falsified by the fixed water reading — all 8 weights of S2 miss n_meas = 1.33335 beyond the 0.005 fail line, closest w = 32 predicting 1.344878 (difference 0.011528), and R-M2 assigns H2O weight 32 with the same miss; proposed gate G4 is withdrawn and closed, not signed; both candidate studies are closed failed; no new fitted rule or spectrum is added; failed water reading, R-M1 and D-027/D-028/D-029 unchanged; no reading, code or tests run).*
@@ -1022,6 +1024,13 @@ that need deeper investigation and fixing/testing.
     re-taken fresh at 8 of 8 marks with 0 minimum gaps, and the test file
     passes 26 of 26 tests (baseline 23 passed, 3 failed). No runtime or
     evaluation change; TAX line and settled gates unchanged.
+    Phase 606 levels the other 11 language test files and 12 language
+    stored reports separately in `LANGUAGE_PIN_LEVEL_TWO_STUDY`: live
+    harvest 1,905 records (45 prose, 570 YAML, 391 study manifests, 87
+    derivations, 1,290 structured records, 398 extracted records, 392 YAML
+    rows); all 12 stored reports are fresh and the focused language tests
+    pass. No runtime or evaluation change; TAX line and settled gates
+    unchanged.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that

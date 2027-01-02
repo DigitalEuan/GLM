@@ -7,6 +7,11 @@ answers, the absence of a float on the path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 304).*
 
+*Last altered 1 January 2027 (Phase 606, LANGUAGE_PIN_LEVEL_TWO_STUDY: the
+language pins are leveled to the live 1,905 records, 570 YAML and 391 study
+manifests, 398 extracted records and 392 YAML rows, and the stored reports
+are re-taken).*
+
 *Last altered 28 December 2026 (T12 bookkeeping: the language pins are
 leveled to the live 1,877 records, 542 YAML and 363 study manifests, and the
 stored language and prose-definition reports are re-taken).*
@@ -181,13 +186,13 @@ class TestTheLanguageHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1877
+        assert checked["checked"] == checked["fresh_total"] == 1905
         assert PT.TOTAL_RECORDS > T.TOTAL_RECORDS
         assert checked["counts"].get("prose", 0) == 45
-        assert checked["counts"].get("yaml", 0) == 542
-        assert len(harvested.all_records()) == 1877
+        assert checked["counts"].get("yaml", 0) == 570
+        assert len(harvested.all_records()) == 1905
         fresh = LS.extract_records()
-        assert len(fresh) == 370
+        assert len(fresh) == 398
         record = [r for r in harvested.all_records()
                   if r.kind == "yaml"][0]
         changed = dataclasses.replace(record, says="changed")
@@ -214,7 +219,7 @@ class TestTheLanguageHarvest:
         assert [r["term"] for r in bullet] == [
             DH.normalise_term(t) for t in T.BULLET_TERMS]
         yaml_rows = LS.extract_yaml_records()
-        assert len(yaml_rows) == 364
+        assert len(yaml_rows) == 392
         assert sum(1 for r in yaml_rows
                    if r["pattern"] == "yaml:witness") == 1
 
@@ -292,9 +297,9 @@ class TestTheMeasurement:
         assert stored is not None, \
             "the stored measurement is stale; run the report writer"
         assert stored["held"] == stored["of"] == 6
-        assert stored["language"]["counts"] == {"prose": 45, "yaml": 542}
+        assert stored["language"]["counts"] == {"prose": 45, "yaml": 570}
         assert stored["language"]["yaml"]["counts"] == {
-            "studies": 363, "witness": 1, "yaml": 542}
+            "studies": 391, "witness": 1, "yaml": 570}
         assert stored["structured"]["records_total"] == 1290
         assert stored["prior_studies"]["phase_302"]["held"] == 8
         assert stored["prior_studies"]["phase_303"]["held"] == 6

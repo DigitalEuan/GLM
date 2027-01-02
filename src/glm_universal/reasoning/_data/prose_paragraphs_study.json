@@ -134,11 +134,11 @@
    }
   ]
  },
- "held": 5,
+ "held": 6,
  "language": {
   "counts": {
    "prose": 45,
-   "yaml": 542
+   "yaml": 570
   },
   "fresh_records": 7,
   "minima": {
@@ -147,7 +147,7 @@
   },
   "study_minimum": 259,
   "verification": {
-   "checked": 1877,
+   "checked": 1905,
    "counts": {
     "chemistry": 118,
     "derivation": 87,
@@ -162,18 +162,18 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 542
+    "yaml": 570
    },
    "derivations_rechecked": 87,
    "failed": [],
-   "fresh_total": 1877,
+   "fresh_total": 1905,
    "ok": true,
-   "records_total": 1877
+   "records_total": 1905
   },
   "yaml": {
-   "studies": 363,
+   "studies": 391,
    "witness": 1,
-   "yaml": 542
+   "yaml": 570
   }
  },
  "marks": {
@@ -182,7 +182,7 @@
   "Q3": true,
   "Q4": true,
   "Q5": true,
-  "Q6": false
+  "Q6": true
  },
  "marks_declared": [
   "Q1",
@@ -197,12 +197,11 @@
   "Q2",
   "Q3",
   "Q4",
-  "Q5"
- ],
- "marks_missed": [
+  "Q5",
   "Q6"
  ],
- "module_digest": "a4ccdaf72642c13044de104326f8191930bec4bce7f004d99d14532e0ec6e150",
+ "marks_missed": [],
+ "module_digest": "42076f287dfc1ed1cb5b73790f55a1fa118d12389adec58c7017e797f4daa478",
  "of": 6,
  "phase": 307,
  "prior_studies": {
@@ -228,15 +227,13 @@
    "held": 6,
    "marks_missed": [],
    "of": 6,
-   "stored_current": false
+   "stored_current": true
   },
   "phase_306": {
-   "held": 5,
-   "marks_missed": [
-    "C6"
-   ],
+   "held": 6,
+   "marks_missed": [],
    "of": 6,
-   "stored_current": false
+   "stored_current": true
   }
  },
  "shapes": {

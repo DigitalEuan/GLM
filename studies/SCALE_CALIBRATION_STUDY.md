@@ -18,6 +18,8 @@
 
 *Gate decision record added 22 December 2026 (Phase 474): G1, G2 and G3 remain paused for owner sign-off; this round records the repository evidence for each option and runs no measurement.*
 
+*Last altered 1 January 2027 (Phase 606: the other 11 language test files and 12 language stored reports are leveled to the live 1,905-record harvest in `LANGUAGE_PIN_LEVEL_TWO_STUDY`; no calibration or TAX measurement run).*
+
 *Last altered 1 January 2027 (Phase 605: the separate `test_nl_composition.py` harvest count drift housekeeping item named in §7 is repaired in `HARVEST_COUNT_DRIFT_TWO_STUDY`; no calibration or TAX measurement run).*
 
 *Last altered 1 January 2027 (Phase 601: the A-T1 reading result and its consequence are recorded — the water reading failed the rule R-M1 prediction `n = 1` and exceeded the codeword ceiling `1.229919`; rule R-M1 and the ceiling are falsified on water, nothing is repaired, and the exact diagnosis is recorded as the development lead in §4.4; no measurement run).*
@@ -175,7 +177,7 @@ The per-candidate tables in §2 already name the constants on each side and mark
 
 ## 7. Separate queued housekeeping item
 
-The existing `test_nl_composition.py` failure was queued separately and was not part of this scale and calibration study. On the current tree the test reported a harvest count of `1903` against stored pins of `1877` and a stale stored module measurement; the drift came from the study manifests added after the last leveling. The repair was done in its own housekeeping round, `HARVEST_COUNT_DRIFT_TWO_STUDY` (Phase 605): the pins are leveled to the live 1,904 records (569 YAML, 87 derivations), the stored report is re-taken and fresh at 8 of 8 marks, and `test_nl_composition.py` passes 26 of 26 tests. No calibration or TAX change was folded into it.
+The existing `test_nl_composition.py` failure was queued separately and was not part of this scale and calibration study. On the current tree the test reported a harvest count of `1903` against stored pins of `1877` and a stale stored module measurement; the drift came from the study manifests added after the last leveling. The repair was done in its own housekeeping round, `HARVEST_COUNT_DRIFT_TWO_STUDY` (Phase 605): the pins are leveled to the live 1,904 records (569 YAML, 87 derivations), the stored report is re-taken and fresh at 8 of 8 marks, and `test_nl_composition.py` passes 26 of 26 tests. A second separate round, `LANGUAGE_PIN_LEVEL_TWO_STUDY` (Phase 606), levels the other 11 language test files and their stored reports to the live 1,905 records (570 YAML, 391 study manifests, 87 derivations, 1,290 structured records, 398 extracted records, 392 YAML rows). No calibration or TAX change was folded into either round.
 
 ## 8. The next upcoming development tasks, and the benefit note
 
@@ -187,5 +189,5 @@ Next upcoming development tasks (held document and figures checks are not on thi
 
 1. **TAX chain status** — completed through the first reading: exact law (`TAX_INDEX_LAW_STUDY`, Phase 596), rule R-M1 and the 10-field record (`TAX_MEDIUM_ASSIGNMENT_STUDY`, Phase 598), and the first A-T1 reading on water (`TAX_READING_STUDY`, Phase 600, failed; §4.4).
 2. **Next development lead from the failed reading** — from §4.4: water needs tax `T ≈ 12.157` above the maximum `24Q ≈ 9.352`, and R-M1 maps water to the vacuum octad `w = 8`; a new assignment rule or spectrum needs its own pre-registration before any new reading. No new TAX reading runs under the failed rule.
-3. **Other development lines** — the `STEPWISE_GAP_PROBE.md` adversarial multi-step suite or the `test_nl_composition.py` harvest-drift housekeeping round (repaired in Phase 605 by `HARVEST_COUNT_DRIFT_TWO_STUDY`, live 1,904 records); no calibration measurement runs.
+3. **Other development lines** — the `STEPWISE_GAP_PROBE.md` adversarial multi-step suite or the language harvest-drift housekeeping rounds (repaired in Phases 605 and 606 by `HARVEST_COUNT_DRIFT_TWO_STUDY` and `LANGUAGE_PIN_LEVEL_TWO_STUDY`, live 1,905 records); no calibration measurement runs.
 4. **Parked owner items** — `formula_wheel` Priority 2 VNA wiring, `rgb_study` audio/puzzle wiring, `HISTORY_RECORDED_NOW_V4_STUDY` wording layer, `cent_compiler_v12/tests`, the owner-side Lean build (Q-003) and standing-check release (Q-002); holds stay on `ubp_system_kb`, `ubp_lang_kb_combined_v4`, the owner Lean build and the standing checks.

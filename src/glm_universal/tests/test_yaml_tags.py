@@ -1,13 +1,15 @@
 """Tests for the Phase 319 YAML tags census.
 
 ``studies/YAML_TAGS_STUDY.md`` declares marks T1-T6.  The supplied YAML
-documents carry no explicit tags, so these tests pin the census of all 50
+documents carry no explicit tags, so these tests pin the census of all 51
 supplied files (the growing ledger's line count is checked against its declared
 minimum), the zero tag count, the positive and negative controls, the harvest
 totals without a tag record, the live source check, the refusals, the old
 answers, the absence of a float on the path, and the stored measurement.
 
 *Created 17 December 2026 (Phase 319).*
+
+*Last altered 1 January 2027 (Phase 606, LANGUAGE_PIN_LEVEL_TWO_STUDY: the harvest pins follow the live 1,905 records, 570 YAML and 391 study manifests; the supplied-YAML census pins follow the live 51 files (2 ToDo, 48 done) after the supplied Landauer study YAML joined; the stored report is re-taken).*
 
 *Last altered 28 December 2026 (T12 bookkeeping: the language pins are
 leveled to the live 1,877 records, 542 YAML and 363 study manifests).*
@@ -74,7 +76,7 @@ class TestTheTagCensus:
 
     def test_the_scan_covers_every_supplied_yaml_file(self):
         scan = YT.scan_supplied()
-        assert scan["files_total"] == T.FILES_MINIMUM == 50
+        assert scan["files_total"] == T.FILES_MINIMUM == 51
         assert scan["buckets"] == {
             "ToDo": T.TODO_MINIMUM, "done": T.DONE_MINIMUM,
             "ledger": 1, "other": 0}
@@ -88,7 +90,7 @@ class TestTheTagCensus:
     def test_every_supplied_file_appears_once_with_its_bucket_and_size(self):
         scan = YT.scan_supplied()
         paths = [row["path"] for row in scan["files"]]
-        assert len(paths) == len(set(paths)) == 50
+        assert len(paths) == len(set(paths)) == 51
         assert all(p.startswith(T.SOURCE_ROOT + "/") for p in paths)
         assert all(p.endswith((".yaml", ".yml")) for p in paths)
         root = Path(DH.__file__).resolve().parents[3]
@@ -148,10 +150,10 @@ class TestTheHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1877
+        assert checked["checked"] == checked["fresh_total"] == 1905
         assert checked["counts"].get("prose", 0) == 45
-        assert checked["counts"].get("yaml", 0) == 542
-        assert len(harvested.all_records()) == T.TOTAL_RECORDS == 1877
+        assert checked["counts"].get("yaml", 0) == 570
+        assert len(harvested.all_records()) == T.TOTAL_RECORDS == 1905
         assert checked["derivations_rechecked"] == 87
         record = [r for r in harvested.all_records()
                   if r.kind == "yaml"][0]
@@ -189,9 +191,9 @@ class TestTheHarvest:
         assert sum(1 for r in prose
                    if r.facet("pattern") == P307.PATTERN) == 7
         yaml_rows = [r for r in all_records if r.kind == "yaml"]
-        assert len(yaml_rows) == 542
+        assert len(yaml_rows) == 570
         assert sum(1 for r in yaml_rows
-                   if r.facet("pattern") == "yaml:verdict") == 363
+                   if r.facet("pattern") == "yaml:verdict") == 391
         assert sum(1 for r in yaml_rows
                    if r.facet("pattern") == "yaml:witness") == 1
         assert sum(1 for r in yaml_rows
@@ -261,9 +263,9 @@ class TestTheMeasurement:
         assert stored is not None, \
             "the stored measurement is stale; run the report writer"
         assert stored["held"] == stored["of"] == 6
-        assert stored["scan"]["files_total"] == 50
+        assert stored["scan"]["files_total"] == 51
         assert stored["scan"]["buckets"] == {
-            "ToDo": 2, "done": 47, "ledger": 1, "other": 0}
+            "ToDo": 2, "done": 48, "ledger": 1, "other": 0}
         assert stored["scan"]["lines_total"] >= T.LINE_MINIMUM
         assert stored["scan"]["bytes_total"] > 0
         assert stored["scan"]["tag_count"] == 0
@@ -276,9 +278,9 @@ class TestTheMeasurement:
         assert all(row["passed"] for row in stored["controls"]["negative"])
         assert stored["shapes"]["records"] == 0
         assert stored["shapes"]["by_pattern"] == {}
-        assert stored["language"]["counts"] == {"prose": 45, "yaml": 542}
+        assert stored["language"]["counts"] == {"prose": 45, "yaml": 570}
         assert stored["language"]["yaml"] == {
-            "studies": 363, "witness": 1, "yaml": 542,
+            "studies": 391, "witness": 1, "yaml": 570,
             "scalar_paths": 61, "slice_scalars": 75, "slice_aliases": 2,
             "non_scalar": 40, "tags": 0}
         assert stored["structured"]["records_total"] == 1290

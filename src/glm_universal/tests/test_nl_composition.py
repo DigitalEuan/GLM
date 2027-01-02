@@ -4,6 +4,10 @@
 ``reasoning/nl_composition_tasks.py`` and the measurement is stored in
 ``reasoning/_data/nl_composition_study.json``).*
 
+*Last altered 1 January 2027 (Phase 606, LANGUAGE_PIN_LEVEL_TWO_STUDY:
+the language pins are leveled to the live 1,905 records, 570 YAML and 391
+study manifests).*
+
 *Last altered 1 January 2027 (Phase 605, HARVEST_COUNT_DRIFT_TWO_STUDY:
 the language pins are leveled to the live 1,904 records, 569 YAML and 390
 study manifests).*
@@ -119,15 +123,15 @@ class TestTheHarvest:
             "derivations": harvested.counts.get("derivation", 0),
         }
         assert counts == T.HARVEST_MINIMUMS
-        assert harvested.records_total == sum(counts.values()) == 1904
-        assert len(harvested.all_records()) == 1904
+        assert harvested.records_total == sum(counts.values()) == 1905
+        assert len(harvested.all_records()) == 1905
 
     def test_every_record_passes_the_live_source_check(self, harvested):
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == 1904
-        assert checked["fresh_total"] == 1904
+        assert checked["checked"] == 1905
+        assert checked["fresh_total"] == 1905
         assert checked["derivations_rechecked"] == 87
 
     def test_a_record_without_meaning_or_source_fails(self, harvested):

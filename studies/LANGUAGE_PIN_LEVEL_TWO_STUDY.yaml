@@ -4,13 +4,13 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 January 2027 (Phase 606: pre-registration written by hand; no sync).
+# Last altered 1 January 2027 (Phase 606: result recorded and study closed by hand; no sync).
 
 controls: []
-deciding_figure: 'Live harvest 1,904 records (569 YAML, 390 study manifests, 87 derivations, 1,290
-  structured); 11 of 11 other language stored reports stale; stale pins 1,877 total, 542 YAML,
-  363 studies, 370 extracted records and 364 YAML rows; after this manifest 1,905 total, 570 YAML,
-  391 studies, 398 extracted records and 392 YAML rows; 0 runtime or evaluation files to change.'
+deciding_figure: '12 of 12 focused language test files pass; 12 of 12 stored reports fresh at 1,905
+  records (45 prose, 570 YAML, 391 study manifests, 87 derivations, 1,290 structured records, 398
+  extracted records, 392 YAML rows); nl_composition 8 of 8 marks and the other 11 at 6 of 6 with
+  0 missed; 0 files changed under runtime/ or evaluation/.'
 directives:
 - D7
 - D13
@@ -46,7 +46,15 @@ marks:
   - U6
   - U7
   - U8
-  met: []
+  met:
+  - U1
+  - U2
+  - U3
+  - U4
+  - U5
+  - U6
+  - U7
+  - U8
   missed: []
 perturbations: []
 phase: 606
@@ -76,16 +84,19 @@ sections:
   heading: 3. Files and scope
 - anchor: 4-what-this-study-does-not-claim
   heading: 4. What this study does not claim
-status: open
+- anchor: 5-result
+  heading: 5. Result
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Language pins, second pass: level the other language studies to the live 1,905-record harvest'
-verdict: 'Pre-registered only; no pin or stored-report edit yet. The live harvest on the current
-  tree reads 1,904 records (569 YAML, 390 study manifests, 87 derivations, 1,290 structured records).
-  All 11 other language stored reports read stale, and their test files still pin totals of 1,877,
-  YAML 542 and 363 study manifests. Language_sources also pins 370 extracted records and 364
-  YAML rows. This study own manifest will add one YAML record, so the leveling will use the live
-  counts after it joins: 1,905 records, 570 YAML, 391 study manifests, 398 extracted records
-  and 392 YAML rows.'
+verdict: 'Repaired in a separate housekeeping round. After this study manifest joins, the live harvest
+  reads 1,905 records (45 prose, 570 YAML, 391 study manifests, 87 derivations, 1,290 structured
+  records, 398 extracted records, 392 YAML rows). yaml_tag_tasks raises YAML_MINIMUM from 542
+  to 570 and STUDY_MINIMUM from 363 to 391, so TOTAL_RECORDS reads 1,905; nl_composition_tasks
+  raises its YAML floor to 570; the 11 other language test files and test_nl_composition.py pin
+  the live counts; all 12 language stored reports are re-taken by their own writers and read
+  fresh at 1,905 records. The 12 focused language test files pass. No runtime or evaluation
+  logic, label, calibration gate or supplied material changes; no held check runs.'
 wobble_deps: []

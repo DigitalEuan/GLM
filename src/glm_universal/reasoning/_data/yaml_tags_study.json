@@ -173,20 +173,20 @@
    }
   ]
  },
- "held": 5,
+ "held": 6,
  "language": {
   "counts": {
    "prose": 45,
-   "yaml": 542
+   "yaml": 570
   },
   "fresh_records": 0,
   "minima": {
    "prose": 45,
-   "yaml": 542
+   "yaml": 570
   },
-  "study_minimum": 363,
+  "study_minimum": 391,
   "verification": {
-   "checked": 1877,
+   "checked": 1905,
    "counts": {
     "chemistry": 118,
     "derivation": 87,
@@ -201,23 +201,23 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 542
+    "yaml": 570
    },
    "derivations_rechecked": 87,
    "failed": [],
-   "fresh_total": 1877,
+   "fresh_total": 1905,
    "ok": true,
-   "records_total": 1877
+   "records_total": 1905
   },
   "yaml": {
    "non_scalar": 40,
    "scalar_paths": 61,
    "slice_aliases": 2,
    "slice_scalars": 75,
-   "studies": 363,
+   "studies": 391,
    "tags": 0,
    "witness": 1,
-   "yaml": 542
+   "yaml": 570
   }
  },
  "marks": {
@@ -226,7 +226,7 @@
   "T3": true,
   "T4": true,
   "T5": true,
-  "T6": false
+  "T6": true
  },
  "marks_declared": [
   "T1",
@@ -241,12 +241,11 @@
   "T2",
   "T3",
   "T4",
-  "T5"
- ],
- "marks_missed": [
+  "T5",
   "T6"
  ],
- "module_digest": "40816d04f28999218ac6d71debcae319096d5134c95bf580c0258c0702b9a715",
+ "marks_missed": [],
+ "module_digest": "5e12d4162baa0706003d8ceed9f5611431e331cdbcbc8c6fb62cc3d175d64a16",
  "of": 6,
  "phase": 319,
  "prior_studies": {
@@ -266,10 +265,8 @@
   },
   "phase_304": {
    "expected_held": 6,
-   "held": 5,
-   "marks_missed": [
-    "L6"
-   ],
+   "held": 6,
+   "marks_missed": [],
    "of": 6,
    "stored_current": true
   },
@@ -282,19 +279,15 @@
   },
   "phase_306": {
    "expected_held": 6,
-   "held": 5,
-   "marks_missed": [
-    "C6"
-   ],
+   "held": 6,
+   "marks_missed": [],
    "of": 6,
    "stored_current": true
   },
   "phase_307": {
    "expected_held": 6,
-   "held": 5,
-   "marks_missed": [
-    "Q6"
-   ],
+   "held": 6,
+   "marks_missed": [],
    "of": 6,
    "stored_current": true
   },
@@ -307,37 +300,29 @@
   },
   "phase_309": {
    "expected_held": 6,
-   "held": 5,
-   "marks_missed": [
-    "E6"
-   ],
+   "held": 6,
+   "marks_missed": [],
    "of": 6,
    "stored_current": true
   },
   "phase_310": {
    "expected_held": 6,
-   "held": 5,
-   "marks_missed": [
-    "I6"
-   ],
+   "held": 6,
+   "marks_missed": [],
    "of": 6,
    "stored_current": true
   },
   "phase_316": {
    "expected_held": 6,
-   "held": 5,
-   "marks_missed": [
-    "A6"
-   ],
+   "held": 6,
+   "marks_missed": [],
    "of": 6,
    "stored_current": true
   },
   "phase_318": {
    "expected_held": 6,
-   "held": 5,
-   "marks_missed": [
-    "N6"
-   ],
+   "held": 6,
+   "marks_missed": [],
    "of": 6,
    "stored_current": true
   }
@@ -345,16 +330,16 @@
  "scan": {
   "buckets": {
    "ToDo": 2,
-   "done": 47,
+   "done": 48,
    "ledger": 1,
    "other": 0
   },
-  "bytes_total": 7945264,
+  "bytes_total": 7984027,
   "files": [
    {
     "bucket": "ledger",
-    "bytes": 715606,
-    "lines": 10593,
+    "bytes": 749700,
+    "lines": 11191,
     "path": "source_material/INTAKE.yaml",
     "tags": 0
    },
@@ -482,6 +467,13 @@
     "bytes": 2699,
     "lines": 81,
     "path": "source_material/done/Rule30_GLM_Study/tools/templates/STUDY_TEMPLATE.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 4669,
+    "lines": 124,
+    "path": "source_material/done/landauer_thermal_study/code/LANDAUER_THERMAL_STUDY.yaml",
     "tags": 0
    },
    {
@@ -702,9 +694,9 @@
     "tags": 0
    }
   ],
-  "files_total": 50,
+  "files_total": 51,
   "files_with_tags": [],
-  "lines_total": 80271,
+  "lines_total": 80993,
   "parse_errors": [],
   "tag_count": 0,
   "tag_events": []
@@ -713,7 +705,7 @@
   "by_pattern": {},
   "records": 0,
   "sources": {
-   "yaml_tags": "f958f9c3182adb0a4236b1467fe00f9379582c3751e55a9a09f3ec81b99df157"
+   "yaml_tags": "bd7507574a4833d14b88570aa6152738e3b230f87254a0f5f43570260508f5b9"
   }
  },
  "structured": {
