@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 2 January 2027 (Phase 619 pre-registration): the new study manifest `GROUP_BLOCK_DERIVATION_STUDY.yaml` adds one manifest with a resolvable report name, so the study pins follow the live census (402 manifests to 403, 369 resolvable names to 370, 33 no-name manifests stays 33); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 618 pre-registration): the new study manifest `RETURNS_DERIVATION_STUDY.yaml` adds one manifest with a resolvable report name, so the study pins follow the live census (401 manifests to 402, 368 resolvable names to 369, 33 no-name manifests stays 33); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 617 pre-registration): the new study manifest `RUNG_COUNT_DERIVATION_STUDY.yaml` adds one manifest with a resolvable report name, so the study pins follow the live census (400 manifests to 401, 367 resolvable names to 368, 33 no-name manifests stays 33); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 616 pre-registration): the new study manifest `DIMENSION_DERIVATION_STUDY.yaml` adds one manifest with a resolvable report name, so the study pins follow the live census (399 manifests to 400, 366 resolvable names to 367, 33 no-name manifests stays 33); no code, tool, opening, intake or reasoning-module count changes.*
@@ -390,8 +391,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 89
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 402
-    assert studies["with_resolvable_names"] == 369
+    assert studies["manifests"] == 403
+    assert studies["with_resolvable_names"] == 370
     assert studies["no_dotted_name"] == 33
     assert studies["unresolved"] == []
     intake = report["intake"]
