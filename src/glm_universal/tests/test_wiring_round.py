@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 2 January 2027 (Phase 613 measurement): `WIDER_DERIVATION_STUDY` gains a resolvable report name and the two new reasoning modules are declared measurement-only, so the pins follow the live census (398 manifests with 365 resolvable names and 33 no-name manifests; 405 reasoning modules with 315 reached and 90 declared); no tool, opening or intake count changes.*
 *Last altered 2 January 2027 (Phase 613): the new study manifest `WIDER_DERIVATION_STUDY.yaml` has a hand-written recomputed_by with no dotted report name, so the study pins follow the live census (397 manifests to 398, 364 resolvable names stays 364, 33 no-name manifests to 34); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 612): the new study manifest `DEFINITION_SHAPE_STUDY.yaml` adds one manifest and one resolvable name, so the study pins follow the live census (396 manifests to 397, 363 resolvable names to 364); no tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 611): the new study manifest `DEFINITION_HYGIENE_STUDY.yaml` adds one manifest and one resolvable name, so the study pins follow the live census (395 manifests to 396, 362 resolvable names to 363); no tool, opening, intake or reasoning-module count changes.*
@@ -385,8 +386,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
     assert studies["manifests"] == 398
-    assert studies["with_resolvable_names"] == 364
-    assert studies["no_dotted_name"] == 34
+    assert studies["with_resolvable_names"] == 365
+    assert studies["no_dotted_name"] == 33
     assert studies["unresolved"] == []
     intake = report["intake"]
     assert intake["records"] == 69
@@ -399,9 +400,9 @@ def test_availability_census_and_tool_route():
     assert intake["todo"] == 18
     assert intake["todo_never_run"] == ["lean_recovery", "lean_to_add"]
     reasoning = report["reasoning"]
-    assert reasoning["reasoning"] == 403
+    assert reasoning["reasoning"] == 405
     assert reasoning["reached"] == 315
-    assert len(reasoning["declared"]) == 88
+    assert len(reasoning["declared"]) == 90
     assert reasoning["undeclared"] == []
     assert reasoning["stale_declarations"] == []
     assert _has_float(report) is False

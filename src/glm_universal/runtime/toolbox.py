@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 2 January 2027 (Phase 613: `reasoning/wider_derivation_tasks.py`
+and `reasoning/wider_derivation.py` are declared measurement-only in
+:data:`MEASUREMENT_ONLY` -- the declared wider derivation benchmark and its
+marks W1-W6 of `WIDER_DERIVATION_STUDY`, read by its test and study; no query
+asks them and no tool is added).
+
 Last altered 1 January 2027 (Phase 598: `reasoning/tax_medium.py` is declared
 measurement-only in :data:`MEASUREMENT_ONLY` -- the cold helper for rule R-M1
 and the 10-field material-data record of `TAX_MEDIUM_ASSIGNMENT_STUDY`, read
@@ -3179,6 +3185,12 @@ MEASUREMENT_ONLY: Mapping[str, str] = {
                                  "query kind",
     "lorentzian_tie_hints": "the hint-settling rule of T23; read by its own "
                             "tests, reached by no tool or query kind",
+    "wider_derivation_tasks": "the declared 369 rows of WIDER_DERIVATION_STUDY "
+                              "(Phase 613), read by its measurement and tests; "
+                              "no query asks it",
+    "wider_derivation": "the measurement and marks W1-W6 of "
+                        "WIDER_DERIVATION_STUDY (Phase 613), read by its tests "
+                        "and study; no query asks it",
     # now_receipt ("an audit of a supplied study's claims"),
     # now_float_control ("the float control of the now-receipt audit"),
     # operation_escalation, second_reading and typed_plans ("measurements of

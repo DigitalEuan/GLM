@@ -4,17 +4,17 @@
 
 **Question.** On a wider held-out exact derivation benchmark beyond the fixed 30 planner tasks — 41 solvable tasks over 41 declared wider laws, 41 first-precondition controls, and paraphrase, irrelevant-given and contradictory-given controls — does the typed derivation planner answer every solvable task exactly with each value re-derived by a fresh interpreter, refuse every control at its first unmet precondition, and keep each verdict under the three controls?
 
-**Verdict.** Pre-registered only; no benchmark code written, no task item chosen and no row measured. The study declares the wider benchmark and its marks before any code or run: 41 solvable tasks (one per declared planner law beyond the original six), 41 controls (10 underdetermined, 10 missing-data, 10 wrong-unit, 11 wrong-law), 82 base tasks, two paraphrases per base task, one irrelevant-given variant per base task and one contradictory-given variant per solvable task, 369 rows in all, with fresh-interpreter re-derivation, the fixed precondition order law → data → unit → unknowns, and marks W1–W6. The baseline is the fixed 30-task benchmark: 6/6 solvable exact, 0 wrong, 24/24 controls refused at the first precondition, 6 values re-derived and 24 refusals held by a fresh interpreter.
+**Verdict.** Measured 2 January 2027: five of six marks are met (W1 to W5) and W6 is missed. The wider benchmark holds 369 rows (41 solvable tasks over the 41 wider laws, 41 controls, 82 base tasks, 164 paraphrase rows, 82 irrelevant-given rows and 41 contradictory-given rows) with 0 leaks and 0 float sites; the planner answers all 41 solvable base tasks with the key's exact value, 0 wrong, refuses all 41 controls at their own first unmet precondition with the witness named, keeps every verdict under both paraphrases and the irrelevant-given variant, and the fresh interpreter re-derives 164 of 164 value rows while holding 205 refusal rows with 0 records refused. W6 is missed: the planner answers all 41 contradictory-given rows with a value because it does not detect the repeated premise, so 0 of 41 are held at the data precondition even though the fresh interpreter re-derives the conflict in 41 of 41 rows. The benchmark fails as a whole on the 41 confident-wrong contradictory rows.
 
-**Deciding figure.** Pre-registered only: 41 solvable tasks, 41 controls (10 underdetermined, 10 missing-data, 10 wrong-unit, 11 wrong-law), 82 base tasks, 369 rows (82 base + 164 paraphrase + 82 irrelevant-given + 41 contradictory-given), 6 marks W1–W6, 0 rows measured; baseline fixed 30-task benchmark 6/6 solvable exact, 0 wrong, 24/24 controls held.
+**Deciding figure.** 5 of 6 marks met (W1-W5), W6 missed: 369 rows (82 base, 164 paraphrase, 82 irrelevant-given, 41 contradictory-given), 41 solvable base answered exact, 41 controls held 41/41 with fresh refusals 41/41, 164 value rows freshly derived, 205 refusal rows freshly held, 0 records refused, 0 leaks, 0 float sites; W6 0 of 41 held and 41 answered with a value; 41 confident-wrong contradictory rows; 6 tests pass in test_wider_derivation.py.
 
-**Recomputed by.** (hand-written argument; nothing to recompute)
+**Recomputed by.** `glm_universal.reasoning.wider_derivation.wider_derivation_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
 
-*Created 2 January 2027 (Phase 613; pre-registration only, before any benchmark code, task item or measurement exists).*
+*Created 2 January 2027 (Phase 613; pre-registration only, before any benchmark code, task item or measurement exists). Last altered 2 January 2027 (Phase 613 measurement: the task module and measurement module were written, the 369 rows were run under fresh-interpreter re-derivation, and marks W1–W6 were recorded; the missed W6 is kept).*
 
 ## 1. What this study pre-registers
 
@@ -91,3 +91,22 @@ It does not change the fixed 30-task benchmark, `derivation_tasks.py`, `derive_t
 The pre-registration touches only `studies/WIDER_DERIVATION_STUDY.md`, its manifest `studies/WIDER_DERIVATION_STUDY.yaml`, the active task card and platform row in `WORK.yaml`, `STATUS.md`, and the manifest census pin in `src/glm_universal/tests/test_wiring_round.py`. No benchmark code, task module, test module or measurement is written in this round.
 
 The planned next files are `reasoning/wider_derivation_tasks.py` (data only: the 82 base tasks, the law list, the variant rows and a `check`), `reasoning/wider_derivation.py` (the runner, the fresh-interpreter records and `wider_derivation_report`) and `tests/test_wider_derivation.py`. The measurement round reads `derivation_planner.py`, `physics_laws.py`, `derivation_tasks.py`, `derive_tasks.py` and `derive_rule.py` without editing them, writes the task module and runner, runs the 369 rows, and records the marks W1–W6 in this study and its manifest; when a dotted report name exists the manifest census pins and the study is brought level in the same record.
+
+The measurement round wrote those three files, ran the 369 rows, and recorded the result in §8. It edited none of `derivation_planner.py`, `derivation_tasks.py`, `derive_tasks.py` or the fixed 30-task key, ran no held check, stored retake or Lean build, and wrote no stored measurement.
+
+## 8. Result
+
+Measured 2 January 2027: five of six marks are met (W1 to W5) and W6 is missed. The wider benchmark holds 369 rows (41 solvable tasks over the 41 wider laws, 41 controls, 82 base tasks, 164 paraphrase rows, 82 irrelevant-given rows and 41 contradictory-given rows) with 0 leaks and 0 float sites; the planner answers all 41 solvable base tasks with the key's exact value, 0 wrong, refuses all 41 controls at their own first unmet precondition with the witness named, keeps every verdict under both paraphrases and the irrelevant-given variant, and the fresh interpreter re-derives 164 of 164 value rows while holding 205 refusal rows with 0 records refused. W6 is missed: the planner answers all 41 contradictory-given rows with a value because it does not detect the repeated premise, so 0 of 41 are held at the data precondition even though the fresh interpreter re-derives the conflict in 41 of 41 rows. The benchmark fails as a whole on the 41 confident-wrong contradictory rows.
+
+The deciding figure is: 5 of 6 marks met (W1-W5), W6 missed: 369 rows (82 base, 164 paraphrase, 82 irrelevant-given, 41 contradictory-given), 41 solvable base answered exact, 41 controls held 41/41 with fresh refusals 41/41, 164 value rows freshly derived, 205 refusal rows freshly held, 0 records refused, 0 leaks, 0 float sites; W6 0 of 41 held and 41 answered with a value; 41 confident-wrong contradictory rows; 6 tests pass in `test_wider_derivation.py`.
+
+| mark | outcome |
+|---|---|
+| **W1** | met: 41 solvable tasks over the 41 wider laws, 41 controls (10 underdetermined, 10 missing-data, 10 wrong-unit, 11 wrong-law), 82 base tasks, 369 rows (82 base, 164 paraphrase, 82 irrelevant-given, 41 contradictory-given), 0 missing or duplicate rows, 0 leaks, 0 float sites |
+| **W2** | met: 41 of 41 solvable base tasks exact, 0 wrong; 164 of 164 value rows freshly derived, 0 refused records; 0 confident-wrong value rows |
+| **W3** | met: 41 of 41 controls refused at their own first unmet precondition with the witness named; 41 of 41 fresh refusal scripts held; 0 controls answered |
+| **W4** | met: 164 of 164 paraphrase rows agree (82 of 82 solvable rows exact and freshly derived, 82 of 82 controls keep the precondition and witness and are freshly held); 0 moved first preconditions; 0 wrong values |
+| **W5** | met: 82 of 82 irrelevant-given rows unchanged (41 of 41 solvable rows exact and freshly derived, 41 of 41 controls unchanged and freshly held); 0 wrong values; 0 controls answered |
+| **W6** | missed: 0 of 41 contradictory-given rows held at the data precondition and 41 of 41 answered with a value; the repeated premise is not detected by the planner; the fresh interpreter re-derives the conflict in 41 of 41 rows |
+
+The fresh-interpreter ledger over the 369 rows is 164 derived, 205 held and 0 refused. The 41 contradictory-given rows are named as confident-wrong answers (`S01-con` to `S41-con`), so the benchmark fails as a whole while W1 to W5 stand; this is the gap §3 declared before the run. The fixed 30-task benchmark, the planner and the stored ledger are unchanged.
