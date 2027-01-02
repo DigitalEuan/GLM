@@ -1,0 +1,98 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.
+# Last altered 2 January 2027 (Phase 616 pre-registration only).
+
+controls: []
+deciding_figure: >-
+  Pre-registered: live reach canonical by_reader typed planner 29 correct / 0 wrong / 1 refused,
+  nl composition 3, grammar 1; paraphrased typed planner 30 correct / 0 wrong / 1 refused, nl
+  composition 2, grammar 1; canonical by_faculty derive 22 / table 7 / 5 with no typed plan,
+  paraphrased derive 22 / table 8 / 4 with no typed plan; plans_named 30 canonical and 31
+  paraphrased; held-out language live split 87 answers: derive 43 / table 33 / no plan 11, 3
+  refused.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - runtime/semantic_plan.py
+  - runtime/router.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DIMENSION_DERIVATION_STUDY.md
+  test:
+  - test_semantic_plan.py
+  - test_derive_dashboard.py
+  - test_source_refusal.py
+  - test_wiring_round.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DIMENSION_DERIVATION_STUDY
+junctions: []
+last_altered: 2 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  met: []
+  missed: []
+perturbations: []
+phase: 616
+predecessors:
+- TYPED_PLANNER_ORDINARY_STUDY
+question: >-
+  On ordinary dimension questions for a named physical quantity - now no-plan on canonical and
+  held-out wording and recall table on one paraphrase - can the typed planner derive the SI7
+  dimension from the row's declared unit string through the declared base-unit definitions and the
+  exact unit parser, with the existing dimension field plan agreeing, exact values, unchanged
+  refusals, no new wrong answers, and the reach probe, stored scored sets, fixed 30-task key and
+  recorded wider benchmark rows unchanged?
+recomputed_by: '`glm_universal.reasoning.derive_dashboard.reach_on_the_question_path`'
+related:
+- TYPED_PLANNER_ORDINARY_STUDY
+- WIDER_DERIVATION_STUDY
+- SEMANTIC_PLAN_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-the-extension-declared-before-code
+  heading: 2. The extension declared before code
+- anchor: 3-marks-declared-before-code
+  heading: 3. Marks declared before code
+- anchor: 4-controls-and-exact-protocol
+  heading: 4. Controls and exact protocol
+- anchor: 5-what-would-count-against
+  heading: 5. What would count against
+- anchor: 6-files-and-scope
+  heading: 6. Files and scope
+- anchor: 7-result
+  heading: 7. Result
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Typed planner ordinary dimension questions: dimension derived from the declared unit'
+verdict: Pre-registered only; no code edit and no measurement in this round.
+wobble_deps: []
