@@ -29,38 +29,30 @@ last_altered: 2 January 2027  # Phase 620 records the boundary of the ordinary p
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 620
-  focus: "Phase 620 records the boundary of the ordinary probe derivation sequence: 26 of 34 probe rows are derived on each side; seven ordinary classes remain (chem-weight atomic weight, prog-lean file address, prog-python module address, phys-constant description, chem-lookup description, nl-meaning full meaning, nl-relation derivative relation) with no clean licensed derivation from the stored definitions, so future rounds do not repeat this search. The active task moves to the next development row supplied-items, starting with the unread cent_compiler_v12/tests folder."
-  next_action: "Begin the supplied-items development task: read the unread cent_compiler_v12/tests folder (the last in-scope ToDo tests folder) and the six named unread absorbed-item folders, and record what each gives. Keep P5 open, P6 ongoing, P2 Lean and the corpus/held checks held by the owner (Q-002, Q-003). Do not reopen the ordinary probe derivation search: its boundary is recorded in STATUS.md \u00a72.1 item 0a and in the platform row."
-
+  phase: 621
+  focus: "Phase 621 starts the supplied-items task: read the supplied folder cent_compiler_v12/tests (35 files: 34 Python scripts and fixtures/glm_cent_questions.json) and record what it gives in CENT_WHEELS_STUDY section 17, then move its folder-register row from named to taken; the earlier D-020 leave-aside is set aside by the owner's direction of 2 January 2027."
+  next_action: "Read all 35 files of source_material/ToDo/cent_compiler_v12/tests without editing supplied bytes, importing supplied modules, executing supplied tests or running a held check; classify each file's role and coverage, record the fixture and GLM-facing tests, update the folder register row to taken, and update the manifest, WORK.yaml, STATUS.md and the affected checks."
   files:
-    - "AIM.md"
-    - "BUILD_ORDER.md"
     - "WORK.yaml"
     - "STATUS.md"
-    - "studies/TYPED_PLANNER_ORDINARY_STUDY.md"
-    - "studies/TYPED_PLANNER_ORDINARY_STUDY.yaml"
-    - "studies/DIMENSION_DERIVATION_STUDY.md"
-    - "studies/DIMENSION_DERIVATION_STUDY.yaml"
-    - "studies/RUNG_COUNT_DERIVATION_STUDY.md"
-    - "studies/RUNG_COUNT_DERIVATION_STUDY.yaml"
-    - "studies/RETURNS_DERIVATION_STUDY.md"
-    - "studies/RETURNS_DERIVATION_STUDY.yaml"
-    - "studies/GROUP_BLOCK_DERIVATION_STUDY.md"
-    - "studies/GROUP_BLOCK_DERIVATION_STUDY.yaml"
-    - "src/glm_universal/runtime/semantic_plan.py"
-    - "src/glm_universal/runtime/router.py"
-    - "src/glm_universal/reasoning/derivation_planner.py"
-    - "src/glm_universal/reasoning/wider_derivation_tasks.py"
-    - "src/glm_universal/reasoning/wider_derivation.py"
-    - "src/glm_universal/tests/test_wider_derivation.py"
-    - "src/glm_universal/tests/test_derivation_planner.py"
-    - "src/glm_universal/constants.py"
-    - "src/glm_universal/tests/test_wiring_round.py"
-    - "source_material/ToDo/hypostatic_abstraction_1.txt"
+    - "studies/CENT_WHEELS_STUDY.md"
+    - "studies/CENT_WHEELS_STUDY.yaml"
+    - "studies/CENT_OPEN_PARTS_STUDY.md"
+    - "studies/CENT_OPEN_PARTS_STUDY.yaml"
+    - "src/glm_universal/tests/test_session.py"
+    - "source_material/ToDo/cent_compiler_v12/tests/run_all.py"
+    - "source_material/ToDo/cent_compiler_v12/tests/show_work.py"
+    - "source_material/ToDo/cent_compiler_v12/tests/check_docs_consistency.py"
+    - "source_material/ToDo/cent_compiler_v12/tests/test_all.py"
+    - "source_material/ToDo/cent_compiler_v12/tests/test_glm_direct_questions.py"
+    - "source_material/ToDo/cent_compiler_v12/tests/fixtures/glm_cent_questions.json"
+    - "source_material/ToDo/cent_compiler_v12/tests/"
   checks:
     - "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
+    - "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/pytest -q src/glm_universal/tests/test_session.py"
+    - "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/pytest -q src/glm_universal/tests/test_item_depth.py"
+    - "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/pytest -q src/glm_universal/tests/test_cent_unread_folders.py"
     - "git diff --check"
 
 decisions:
@@ -239,6 +231,12 @@ decisions:
     row: platform
     decision: "Next work order: (1) pre-register and measure a wider held-out exact derivation benchmark beyond the fixed 30 planner tasks (`WIDER_DERIVATION_STUDY` candidate), with fresh-interpreter re-derivation, first-precondition refusal, paraphrase, irrelevant-given and contradictory-given controls; (2) reduce the no-plan and recall answers on ordinary questions by extending the typed planner wherever a derivation is licensed. Keep stored scored-set retakes blocked-owner (Q-002), leave the iron catch test alone (D-021), and keep the TAX line and settled gates closed; do not run held checks or claim Lean verification."
     why: "The ledger reads derived 95/99 and reach 33/34, but the live census reads only 6 of 30 planner tasks as values, 194 of 194 contract answers and 12 of 34 reach answers carry no plan, and the stored held-out language set has 48 recall answers; widening the live derivation benchmark and typing more ordinary questions attacks the real reliability and scope gap."
+  - id: D-036
+    date: 2 January 2027
+    row: supplied-items
+    decision: "`cent_compiler_v12/tests` is read now under the supplied-items task, despite the earlier D-020 leave-aside, as the owner directed on 2 January 2027. Read the 35 supplied files without editing any supplied byte, importing supplied modules, executing supplied tests or running a held check; record what the folder gives in `CENT_WHEELS_STUDY.md` section 17 and move its folder-register row from named to taken."
+    why: "The owner asked for the folder read and record so the supplied-items task starts with a named reading instead of a parked folder."
+
 
 open_questions:
   - id: Q-001

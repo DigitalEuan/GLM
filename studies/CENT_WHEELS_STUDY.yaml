@@ -75,7 +75,7 @@ follow_ups: []
 hand_fields: []
 id: CENT_WHEELS_STUDY
 junctions: []
-last_altered: 21 December 2026
+last_altered: 2 January 2027
 layer:
   non_edges: []
   primary: ''
@@ -258,6 +258,8 @@ sections:
   heading: 16. The folders `patches/`, `review/` and `tools/` (20 December 2026)
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
+- anchor: 17-the-folder-tests-2-january-2027
+  heading: 17. The folder tests/ (2 January 2027)
 status: closed
 successors:
 - INTAKE_CAPABILITY_STUDY

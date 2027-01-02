@@ -1211,6 +1211,23 @@ Phase 419 ([`CENT_SCALE_ROUTE_STUDY.md`](CENT_SCALE_ROUTE_STUDY.md); marks S1, S
 
 Phase 420 ([`CENT_SQRT_ROUTE_STUDY.md`](CENT_SQRT_ROUTE_STUDY.md); marks Q1–Q4, R1–R4, A1 and I1 met) closes the `sqrt` mirror loop: `sqrt` is settled by its operation contract (`13/13` checks) and passes direct transfer `3/3` fixed vectors via `log-domain-sqrt` with `9/9` checks (automatic and named, adapter `cent_compiler/targets/glm.py:log_domain_sqrt`), but the compile certificate's `sqrt` stage is a gap and boundary `2 -> 3` is unresolved. Side by side, `scale` has six declaration files and a refused transfer, `div` passes `3/3`, and the exact boundary sample `energy = 3/4`, `mass = 3/8` gives `3/2 -> 4/1 -> 2/1`; the handoff names the owner Lean build and optional compiler wiring. `tool compile sqrt` and `tools compile-sqrt` answer with marks `8/8` first. No held check ran and no Lean verification is claimed; `cent_compiler_v12` stays at `lean_written` and is parked waiting only on the owner-side Lean build and optional compiler-side wiring.
 
+## 17. The folder tests/ (2 January 2027)
+
+*Pre-registered 2 January 2027 (Phase 621) before any test file was read, under the owner's direction of 2 January 2027 and `WORK.yaml` D-036; directives D13, D22 and D23.*
+
+**Question.** What does the supplied folder `cent_compiler_v12/tests/` hold, what does each file test, and what does the folder give the GLM? Does this reading change the answering path or the folder verdict?
+
+**Scope and boundary.** Read all 35 supplied files (34 Python files and `fixtures/glm_cent_questions.json`) as text. Do not edit, rename or date any supplied file; do not import supplied modules; do not execute supplied tests; do not run a held check or retake. The operational results already recorded in [`CENT_OPEN_PARTS_STUDY.md`](CENT_OPEN_PARTS_STUDY.md) §3-§4 are quoted, not re-run. The earlier D-020 leave-aside is set aside by the owner's direction of 2 January 2027; the folder register row moves from `named` to `taken` only when the reading below is recorded.
+
+**Marks, declared before the read.**
+
+| Mark | What is measured | Met when |
+|---|---|---|
+| **T1** | folder inventory | all 35 files are classified by role with line counts and a one-line purpose; 0 files unclassified |
+| **T2** | test coverage | every `test_*.py` file is named with its subject and its relation to the compiler's own checks; helper and generator scripts are named separately |
+| **T3** | what it gives | the fixture `glm_cent_questions.json` and the GLM-facing tests are read and recorded; reusable facts or gaps are stated; no new answering path is claimed because no package code is added this round |
+| **T4** | integrity and record | the supplied item snapshot is unchanged; `CENT_WHEELS_STUDY.md` §The folders register and this section record `tests/` as `taken`; the manifest, `WORK.yaml`, `STATUS.md` and the card checks agree; no held check ran and no Lean verification is claimed |
+
 ## The folders, one at a time
 
 
@@ -1258,3 +1275,5 @@ it at all. Neither is a reading, and the census counts both.
 *Last altered 13 December 2026 (Phase 261: §8, the folder `cent_compiler/` surveyed -- 75 modules and 47,658 lines, its design test 60 of 60 in place -- and the design solver's exact decision core taken as marks Y1 to Y5, with the device bindings, assembly, axiom graph, machines, dynamics and physical layers named as future work).*
 
 *Last altered 13 December 2026 (Phase 260: `MOVE_CORPUS.md` and `LEECH_STUDY_AUDIT.md` read; the item's 80,361 moves, 63,257 class words, rank 24 and one zero-class move are reproduced from the study's own library archive on the machine's own basis, and the 15 is named as occurrences, not distinct moves).*
+
+*Last altered 2 January 2027 (Phase 621 pre-registration: §17 declares the reading of the supplied folder `cent_compiler_v12/tests` before any test file is read; D-036 sets aside D-020 for this read; no supplied byte changed).*
