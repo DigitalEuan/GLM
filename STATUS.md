@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 2 January 2027 (Strategy review after Phase 612, D-034/D-035: the aim metrics stand at ledger derived 95/99, question-path reach 33/34 with 0 wrong and all paraphrases kept, and stored scored sets 245/245 contract, 89/90 held-out language (1 known iron catch test, D-021) and 67/67 adversarial safe; the live derivation census reads 6 of 30 planner tasks as values, 194 of 194 contract answers and 12 of 34 reach answers carry no plan. `corpus-fine` is parked after Phase 612 because Phases 608-612 moved neither derive nor reach; the next rounds pre-register `WIDER_DERIVATION_STUDY` (candidate), a wider held-out derivation benchmark with perturbation and refusal controls, then extend the typed planner for the no-plan and recall answers. No stored measurement, held check or Lean build changed).*
+
 *Last altered 2 January 2027 (Phase 612: §2.1 item 3 records `DEFINITION_SHAPE_STUDY` — two gloss-blind extraction shapes (extended colon gloss, colon-introduced "X as Y" phrase) on the wider 37-entry glossary add 196 extended-colon and 4 colon-as candidates (179 and 4 kept), with the three own files excluded as sources after a first read caught self-quotes; 4 of 5 marks met (S1-S4), S5 missed; Heat and Rank each gain an agreeing candidate (grade 2), Observer stays 0; agreement falls to 10 from hygiene 11 and own total to 32 from 35; 19 sentences held out, 0 leaks; no stored measurement edited; no held check, stored retake or Lean build).*
 
 *Last altered 2 January 2027 (Phase 611: §2.1 item 3 records `DEFINITION_HYGIENE_STUDY` — a gloss-blind hygiene filter (data file, detached colon, heading/title) on `define` candidates on the wider 37-entry glossary removed 67 candidates and moved 5 of 25 first answers; 4 of 5 marks met (H1-H4), H5 missed; agreement rose 10 to 11 and own total 32 to 35 (`Escalation` gained), added terms Heat, Rank and Observer still 0 of 3 agreeing; 19 sentences held out, 0 leaks; no stored measurement edited; no held check, stored retake or Lean build).*
@@ -689,6 +691,9 @@ that need deeper investigation and fixing/testing.
    stays 0, but agreement falls to 10 from 11 and own total to 32 from 35;
    default `define` is unchanged and selection among candidates, agreement
    for `Observer` and a larger independent glossary remain open.
+   The line is parked after Phase 612 by decision D-034: Phases 608-612
+   moved neither derive nor reach, so the next rounds go to a wider held-out
+   derivation benchmark and typed-planner reach (D-035).
    [`CONFIDENCE_CURVE_STUDY.md`](studies/CONFIDENCE_CURVE_STUDY.md) §7.4,
    [`CORPUS_DEFINITIONS_STUDY.md`](studies/CORPUS_DEFINITIONS_STUDY.md) §7.4,
    [`CORPUS_KNOWLEDGE_STUDY.md`](studies/CORPUS_KNOWLEDGE_STUDY.md) §7.5,
