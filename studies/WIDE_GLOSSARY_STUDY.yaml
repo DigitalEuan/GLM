@@ -90,9 +90,5 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: Widening the definition glossary
-verdict: All five marks are met. The wider glossary holds 37 entries (27 from Appendix E
-  and 10 from two supplied blocks); define answers 25 of 37: the old 22 are still answered
-  and three terms are added (Heat, Rank, Observer). The three added answers all grade 0 and
-  do not agree, so the glossary is wider in coverage, not in agreement. The wider hold-out
-  removes 19 sentences and leaks 0.
+verdict: "All five marks are met. The wider glossary holds 37 entries (27 from Appendix E and 10 from two supplied blocks); define answers 25 of 37 (the old 22 are still answered and three terms are added: Heat, Rank, Observer). The three added answers all grade 0 and do not agree, so the glossary is wider in coverage, not in agreement. The wider hold-out removes 19 sentences and leaks 0."
 wobble_deps: []
