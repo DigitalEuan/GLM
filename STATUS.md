@@ -11,6 +11,88 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 2 January 2027 (Phase 621 supplied-items start: the active task card row, files and checks now point to supplied-items; D-036 sets aside D-020 to read `cent_compiler_v12/tests`; `CENT_WHEELS_STUDY.md` §17 reads all 35 supplied files (29 test suites, 5 helper or generator scripts, 1 JSON fixture), records 27 gate suites and 1,061 checks from `CENT_OPEN_PARTS_STUDY`, the 13-question CLI fixture, four direct-query gaps plus the W36/W37 packing candidate, 8 sourced GLM gaps, 6 scalar probes and two overmatch findings; all T1–T4 met; supplied snapshot unchanged; folder row taken; repository card pin follows supplied-items; no held check, retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 620 boundary record: §2.1 item 0a records that the ordinary probe derivation sequence has reached its boundary — on each side of the 34-question probe, 26 rows are derived, 4 are recall and 4 have no plan or are refused; seven ordinary classes remain with no clean licensed derivation from the stored definitions (chem-weight: atomic weight has no stored isotope abundances and the CIAAW interval is not the stored exact value; prog-lean: Lean file location is an address lookup; prog-python: Python module location is an address lookup in the program register; phys-constant: describe speed_of_light is a stored description and gloss; chem-lookup: describe element C is a stored element description and gloss; nl-meaning: the full meaning is stored and only its dimension part is derivable from its unit; nl-relation: velocity derivative_of position is a stored lexicon relation that unit dimensions do not determine uniquely); the sky question nl-unknown stays the refused source-refusal control; future rounds must not repeat this search; the active task card moves to supplied-items, starting with the unread `cent_compiler_v12/tests` folder; no code changed).*
+
+*Last altered 2 January 2027 (Phase 619 measurement: §2.1 item 0a records `GROUP_BLOCK_DERIVATION_STUDY` measured — `runtime/semantic_plan.py` gains the `group-block` plan deriving an element's `group_block` category from its declared atomic number `z` through `periodic_table.position_of` and the exact lanthanide/actinide and staircase rule, agreeing with the existing `group_block` field plan; all six marks G1–G6 met and every projected count matched exactly; nine declared target rows (probe canonical/paraphrase, six held-out paraphrases, stress `s-block-iron`) and four new wordings answer the exact category with group-block/derive and 0 wrong; refusal controls triangle and silence stay refused with no group-block plan; live reach 33/34 correct and 0 wrong on both sides with 34/34 stable, `by_surface` planner 33/0/1, `by_reader` typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on both sides, `by_faculty` derive 26 / table 4 on both sides with 4 no plan, `plans_named` 31/31, `by_frame` field drops from 4 to 3 and group-block 1 appears on both sides; held-out language live split 87 answers derive 60 / table 20 / no plan 7, 3 refused, 89/90 with only the iron catch test wrong (D-021), stress `s-block-iron` `Transition metal` with group-block/derive; rule matches all 118 element categories; focused tests pass (158 semantic/source/dashboard/nl-composition, 1 wiring availability) after levelling language harvest pins to the live 1,917 records / 582 YAML and refreshing the `nl_composition_study` module report (module caches, not scored-set retakes); stored scored sets unchanged (Q-002), fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider rows unchanged; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 619 pre-registration: §2.1 item 0a records `GROUP_BLOCK_DERIVATION_STUDY` pre-registered — before any runtime edit or target measurement, the typed planner gains a `group-block` plan that derives an element's `group_block` category from its declared atomic number `z` through `periodic_table.position_of` and the exact lanthanide/actinide and staircase rule, with the existing `group_block` field plan agreeing; marks G1–G6 declared; baseline live reach 33/34 with 0 wrong, typed planner 30/30 correct with 1 refused, nl composition 2/2, grammar 1/1, `by_faculty` derive 25 / table 5 / 4 no plan on both sides, `plans_named` 31/31, `by_frame` field 4 on both sides, held-out language live split 87 answers derive 54 / table 26 / no plan 7, 3 refused; probe `chem-group` canonical and paraphrase `field`/table at `Halogen`; projected counts checked against the baseline: readers unchanged, `by_faculty` derive 26 / table 4, `by_frame` field 3 and group-block 1, `plans_named` 31/31, both probe wordings `group-block`/derive at `Halogen`, held-out derive 60 / table 20 / no plan 7 with 89/90 unchanged, stress `s-block-iron` `group-block`/derive at `Transition metal`; controls triangle and silence refused; stored scored sets, fixed 30-task key, `derivation_tasks.py` and `derive_tasks.py` unchanged; 0 code edits and 0 target rows measured; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 618 measurement: §2.1 item 0a records `RETURNS_DERIVATION_STUDY` measured — `runtime/semantic_plan.py` gains the `returns-derive` plan deriving the field names returned by each declared function surface directly from the return mapping written in that function's source, agreeing with the existing `returns` field plan; all six marks R1–R6 met and every projected count matched exactly; five declared target rows (probe canonical/paraphrase, three held-out paraphrases) and three new wordings answer the exact returned field list with returns-derive/derive and 0 wrong; refusal control `what does silence return?` stays refused with no returns-derive plan; live reach 33/34 correct and 0 wrong on both sides with 34/34 stable, `by_surface` planner 33/0/1, `by_reader` typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on both sides, `by_faculty` derive 25 / table 5 on both sides with 4 no plan, `plans_named` 31/31, `by_frame` returns replaced by returns-derive 1 on both sides; held-out language live split 87 answers derive 54 / table 26 / no plan 7, 3 refused, 89/90 with only the iron catch test wrong (D-021); focused tests pass (139 semantic/source/dashboard/nl-composition, 1 wiring availability) after levelling language harvest pins to the live 1,916 records / 581 YAML and refreshing the `nl_composition_study` module report (module caches, not scored-set retakes); stored scored sets unchanged (Q-002), fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider rows unchanged; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 618 pre-registration: §2.1 item 0a records `RETURNS_DERIVATION_STUDY` pre-registered — before any runtime edit or target measurement, the typed planner gains a `returns-derive` plan that derives the field names returned by each declared function surface directly from the return mapping written in that function's source, with the existing `returns` field plan agreeing; marks R1–R6 declared; baseline live reach 33/34 with 0 wrong, typed planner 30/30 correct with 1 refused, nl composition 2/2, grammar 1/1, `by_faculty` derive 24 / table 6 / 4 no plan on both sides, `plans_named` 31/31, `by_frame` returns 1 on both sides, held-out language live split 87 answers derive 51 / table 29 / no plan 7, 3 refused; probe `prog-behaviour` canonical and paraphrase `returns`/table at the 8 completeness fields; projected counts checked against the baseline: readers unchanged, `by_faculty` derive 25 / table 5, `by_frame` returns-derive 1, `plans_named` 31/31, both probe wordings `returns-derive`/derive at the same 8 fields, held-out derive 54 / table 26 / no plan 7 with 89/90 unchanged; controls silence refused; stored scored sets, fixed 30-task key, `derivation_tasks.py` and `derive_tasks.py` unchanged; 0 code edits and 0 target rows measured; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 617 measurement: §2.1 item 0a records `RUNG_COUNT_DERIVATION_STUDY` measured — `runtime/semantic_plan.py` gains the `rung-count` plan deriving the number of the norm family's rungs by counting the keys generated by `norm_family.family_rungs()` from the declared bases (Z, D, A, B, C) and scaling rule at max_log2 = 11, agreeing with the existing `count`/`rungs` field plan; all six marks P1–P6 met and every projected count matched exactly; six declared target rows (probe canonical/paraphrase, three held-out paraphrases, stress `s-rungs-ladder`) and four new wordings answer 25 with rung-count/derive and 0 wrong; refusal controls triangle, silence and bound-qualified max_log2 5 stay refused with no rung-count plan; live reach 33/34 correct and 0 wrong on both sides with 34/34 stable, `by_surface` planner 33/0/1, `by_reader` typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on both sides, `by_faculty` derive 24 / table 6 on both sides with 4 no plan, `plans_named` 31/31, `by_frame` count replaced by rung-count 1 on both sides; held-out language live split 87 answers derive 51 / table 29 / no plan 7, 3 refused, 89/90 with only the iron catch test wrong (D-021), stress `s-rungs-ladder` 25 with rung-count/derive; focused tests pass (127 semantic/source/dashboard/nl-composition, 1 wiring availability) after levelling language harvest pins to the live 1,915 records / 580 YAML and refreshing the `nl_composition_study` module report (module caches, not scored-set retakes); stored scored sets unchanged (Q-002), fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider rows unchanged; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 617 pre-registration: §2.1 item 0a records `RUNG_COUNT_DERIVATION_STUDY` pre-registered — before any runtime edit or target measurement, the typed planner gains a `rung-count` plan deriving the number of the norm family's rungs from the generated `norm_family.family_rungs()` keys through the declared bases and scaling rule, with the existing `count`/`rungs` field plan agreeing; counts projected from the live baseline first: reach 33/34 with 0 wrong and 34/34 stable on both sides, readers unchanged typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on both sides because the two target probe wordings already use the typed planner, `by_faculty` derive 24 / table 6 on both sides, `by_frame` count 1 replaced by rung-count 1 on both sides, `plans_named` 31/31, probe `prog-count` canonical and paraphrase `count`/table to `rung-count`/derive at 25, held-out language split from derive 48 / table 32 / no plan 7 to derive 51 / table 29 / no plan 7 with 89/90 unchanged, stress `s-rungs-ladder` table to derive at 25; refusal controls stay refused; stored scored sets, fixed 30-task key, `derivation_tasks.py` and `derive_tasks.py` unchanged; 0 code edits and 0 target rows measured; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 616 measurement: §2.1 item 0a records `DIMENSION_DERIVATION_STUDY` measured — `runtime/semantic_plan.py` gains the `dimension-derive` plan deriving the SI7 dimension of a named physical quantity from its declared unit string through the declared base-unit definitions and exact unit parser (five held-out rows 3×`L M T^-2`, `L^2 M T^-2`, `L^-1 M T^-2` and four new rows `L T^-1`, `L T^-2`, `L^2 M T^-3`, `L^-3 M` exact, 0 wrong; existing `dimension` field plan agreeing; silence and carbon keep no plan and their existing refusals; unreadable unit refused with the unit named) and `runtime/router.py` skips the natural-language composition reader only for an answered licensed dimension plan; 5 of 6 marks met (P1, P2, P3, P5, P6), P4 missed because its pre-registered paraphrased reader split wrote typed planner 31 / nl composition 1 while live is typed planner 30 / nl composition 2 (the §1 baseline already read 30/2; the paraphrase change moves the plan from `dimension` table to `dimension-derive` derive on the same reader; miss kept and not amended); live reach 33/34 correct and 0 wrong on both sides with 34/34 stable, canonical `by_surface` planner 33/0/1, `by_reader` canonical typed planner 30 correct / 1 refused, nl composition 2, grammar 1, paraphrased typed planner 30 / 1 refused, nl composition 2, grammar 1, `by_faculty` derive 23 / table 7 on both sides with 4 no plan, `plans_named` 31/31; held-out language live split 87 answers derive 48 / table 32 / no plan 7, 3 refused, 89/90 with only the iron catch test wrong (D-021); focused tests pass (73 semantic/source, 12 derive-dashboard, 26 nl-composition, 1 wiring availability) after levelling stale language harvest pins to the live 1,914 records / 579 YAML including this study manifest and refreshing the `nl_composition_study` module report (module caches, not scored-set retakes); stored scored sets unchanged (Q-002), fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider rows unchanged; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 616 pre-registration: §2.1 item 0a records `DIMENSION_DERIVATION_STUDY` pre-registered — before any runtime edit or target measurement, the typed planner gains a `dimension-derive` plan that computes the SI7 dimension of a named physical quantity from its declared unit string through the declared base-unit definitions and exact unit parser, with the existing `dimension` field plan agreeing, and the router skips the natural-language composition reader only for an answered licensed dimension plan; marks P1–P6 declared; baseline live reach 33/34 with 0 wrong, typed planner 29/30 correct with 1 refused, nl composition 3/2, grammar 1/1, canonical `by_faculty` derive 22 / table 7 / 5 no plan, paraphrased derive 22 / table 8 / 4 no plan, `plans_named` 30/31, held-out language live split 87 answers: derive 43 / table 33 / no plan 11, 3 refused; dimension rows four no-plan and one table; controls silence and carbon stay refused; stored scored sets, fixed 30-task key, `derivation_tasks.py` and `derive_tasks.py` unchanged; 0 code edits and 0 target rows measured; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 615 measurement: §2.1 item 0a records `TYPED_PLANNER_ORDINARY_STUDY` measured — `runtime/semantic_plan.py` gains the `prime-limit` derive plan from a positive rational or a named interval's declared ratio through the exact factorisation certificate (four held-out rows 3, 3, 3, 5 and four new positive rationals 7, 7, 5, 1 exact, 0 wrong; field plan agreeing; 0 and -3/2 refused with the positive-rational reason; non-numeric phrase keeps no plan) and the typed `law-derivation` plan for the seven answered derivation-law operations through the same gated question-frame reading and identical body (14/14 probe rows planner / typed planner / law-derivation / derive, 0 wrong; refused `derive decimation-in-frequency fft for N = 6` stays frames/refused), with `runtime/router.py` sending only answered law readings to the planner; all six marks O1–O6 met; live reach 33/34 correct and 0 wrong on both sides with 34/34 stable, canonical `by_surface` planner 33/0/1 and no frames answers, `by_reader` canonical typed planner 29 correct / 1 refused, nl composition 3, grammar 1, paraphrased typed planner 30 / 1 refused, nl composition 2, grammar 1, `by_faculty` canonical derive 22 / table 7 / 5 no plan, paraphrased derive 22 / table 8 / 4 no plan, `plans_named` 30/31; held-out language live split 87 answers derive 43 / table 33 / no plan 11, 3 refused, 89/90 with only the iron catch test wrong (D-021); focused tests pass (126 in semantic/source/derivation-two/question-frames, 12 in derive-dashboard, 1 in wiring availability); stored scored sets unchanged and not retaken (Q-002), fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider rows unchanged; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 615 pre-registration: §2.1 item 0a records `TYPED_PLANNER_ORDINARY_STUDY` pre-registered — before any runtime edit or target measurement, the typed planner gains a prime-limit derivation from a positive rational or a named interval's declared ratio and a law-derivation plan for the seven answered derivation-law operations, with only answered derivation-law readings routed through the planner before the frames surface; marks O1–O6 declared; baseline live reach 33/34 with 0 wrong, typed planner 22/23 correct with 1 refused, nl composition 3/2, grammar 1/1, frames 7/7 no-plan, `plans_named` 23/24, held-out language live split 87 answers: derive 39 / table 37 / no plan 11; stored scored sets, fixed 30-task key, `derivation_tasks.py` and `derive_tasks.py` unchanged; 0 code edits and 0 target rows measured; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 614 measurement: §2.1 item 0a records `WIDER_DERIVATION_STUDY` §10 — the typed planner refuses a repeated premise name with a conflicting exact value at the data precondition, naming the repeated premise (an identical repeat is not a conflict), and the unchanged 369 wider rows re-run under fresh-interpreter re-derivation with W6 met (41/41 contradictory-given rows held at data with the repeated premise named, 0 answered with a value, fresh conflict 41/41) and W1–W5 keeping their counts (164 value rows derived, 205 refusal rows held, 0 records refused, 0 leaks, 0 float sites); 0 confident-wrong rows, benchmark holds; fixed 30-task key and recorded benchmark rows unchanged (6/6 exact, 24/24 controls held); focused planner and wider-benchmark test files pass (353 tests); Hypostatic abstraction proposal filed and triaged in intake as `hypostatic_abstraction_1` (never-run pin 3); no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 614 pre-registration: §2.1 item 0a records `WIDER_DERIVATION_STUDY` §9 — before any planner edit or re-run, the follow-up adds a data-precondition refusal when a premise name repeats with a conflicting exact value, names the repeated premise, keeps the fixed 30-task key and recorded wider benchmark rows unchanged, and re-runs the 369-row wider benchmark to check whether W6 now passes while W1–W5 stay met; 0 planner edits and 0 re-runs in this round).*
+
+*Last altered 2 January 2027 (Phase 613 measurement: §2.1 item 0a records `WIDER_DERIVATION_STUDY` measured — the wider benchmark of 369 rows over 41 solvable tasks, 41 controls (10 underdetermined, 10 missing-data, 10 wrong-unit, 11 wrong-law), 82 base tasks, 164 paraphrase rows, 82 irrelevant-given rows and 41 contradictory-given rows is run with fresh-interpreter re-derivation; 5 of 6 marks met (W1-W5), W6 missed (0 of 41 contradictory-given rows held at the data precondition, 41 answered with a value because the planner does not detect the repeated premise, while the fresh interpreter re-derives the conflict in 41 of 41); 41 solvable base tasks exact, 41 controls held 41/41, 164 value rows derived, 205 refusal rows held, 0 records refused, 0 leaks, 0 float sites; 41 confident-wrong contradictory rows so the benchmark fails as a whole; 6 focused tests pass in `test_wider_derivation.py`; `derivation_planner.py`, `derivation_tasks.py`, `derive_tasks.py` and the fixed 30-task key are unchanged; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 613: §2.1 item 0a records `WIDER_DERIVATION_STUDY` pre-registered — before any code or measurement, a wider held-out exact derivation benchmark beyond the fixed 30 planner tasks with 41 solvable tasks over 41 declared wider laws, 41 controls (10 underdetermined, 10 missing-data, 10 wrong-unit, 11 wrong-law), 82 base tasks, two paraphrases per base task, one irrelevant-given variant per base task, one contradictory-given variant per solvable task, 369 rows in all, fresh-interpreter re-derivation, the fixed order law → data → unit → unknowns, and 6 marks W1–W6; baseline fixed 30 tasks 6/6 solvable exact, 0 wrong, 24/24 controls held; 0 rows measured, 0 code files written, no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Strategy review after Phase 612, D-034/D-035: the aim metrics stand at ledger derived 95/99, question-path reach 33/34 with 0 wrong and all paraphrases kept, and stored scored sets 245/245 contract, 89/90 held-out language (1 known iron catch test, D-021) and 67/67 adversarial safe; the live derivation census reads 6 of 30 planner tasks as values, 194 of 194 contract answers and 12 of 34 reach answers carry no plan. `corpus-fine` is parked after Phase 612 because Phases 608-612 moved neither derive nor reach; the next rounds pre-register `WIDER_DERIVATION_STUDY` (candidate), a wider held-out derivation benchmark with perturbation and refusal controls, then extend the typed planner for the no-plan and recall answers. No stored measurement, held check or Lean build changed).*
+
+*Last altered 2 January 2027 (Phase 612: §2.1 item 3 records `DEFINITION_SHAPE_STUDY` — two gloss-blind extraction shapes (extended colon gloss, colon-introduced "X as Y" phrase) on the wider 37-entry glossary add 196 extended-colon and 4 colon-as candidates (179 and 4 kept), with the three own files excluded as sources after a first read caught self-quotes; 4 of 5 marks met (S1-S4), S5 missed; Heat and Rank each gain an agreeing candidate (grade 2), Observer stays 0; agreement falls to 10 from hygiene 11 and own total to 32 from 35; 19 sentences held out, 0 leaks; no stored measurement edited; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 611: §2.1 item 3 records `DEFINITION_HYGIENE_STUDY` — a gloss-blind hygiene filter (data file, detached colon, heading/title) on `define` candidates on the wider 37-entry glossary removed 67 candidates and moved 5 of 25 first answers; 4 of 5 marks met (H1-H4), H5 missed; agreement rose 10 to 11 and own total 32 to 35 (`Escalation` gained), added terms Heat, Rank and Observer still 0 of 3 agreeing; 19 sentences held out, 0 leaks; no stored measurement edited; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 610: §2.1 item 3 records `GRADE_RANKED_DEFINE_STUDY` — ordering `define` candidates on the wider 37-entry glossary by the Phase 608 0–4 score met 2 of 5 marks (R1, R2), missing R3, R4 and R5; agreement fell 10 to 9, own total 32 to 27, 7 first answers moved and the added terms stay 0 of 3 agreeing; 19 sentences held out, 0 leaks; no stored measurement edited; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 609: §2.1 item 3 records `WIDE_GLOSSARY_STUDY` — the held-out definition glossary widens from 27 to 37 entries with ten supplied glossary entries; `define` answers 25 of 37 (old 22 kept plus `Heat`, `Rank`, `Observer`, all three adding no agreement), 5 of 5 marks met, 19 sentences held out, 0 leaks, 25 of 25 described; `glossary.py` and stored measurements unchanged; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 608: §2.1 item 3 records `DEFINITION_GRADE_TWO_STUDY` — a declared 0–4 definition-grade score (two-way base 2 points, stronger pattern 1, written source 1) reaches its top band on the current fresh stored 22 rows (scores 0:1, 1:2, 2:7, 3:12, 4:0), with bands low 0/3, middle 3/7, top 7/12; H1, H3, H4 and H5 met, H2 missed at 7 of 12 (58.3%) below two thirds; top-minus-low gap 58.3 points; control gap −19.6 points; 22 of 22 described; no held check, stored retake or Lean build).*
+
+*Last altered 2 January 2027 (Phase 607: §2.1 item 5 records `CONTEXT_JOIN_READING_STUDY` — the three join contexts `rotating-drive`, `wave-drive` and `generator-lc` now declare their readings in words, so all ten declared contexts carry ten distinct readings; marks J1-J4 met 4 of 4 with 4 join answers and 3 without-context refusals, old marks 0 missed, 0 float sites; union table unchanged; no held check, stored retake or Lean build).*
+
+*Last altered 1 January 2027 (Phase 606: §2.1 item 10 records the other 11 language test files and 12 language stored reports leveled in `LANGUAGE_PIN_LEVEL_TWO_STUDY` to the live 1,905-record harvest — 45 prose, 570 YAML, 391 study manifests, 87 derivations, 1,290 structured records, 398 extracted records, 392 YAML rows; all 12 stored reports fresh and focused language tests pass; no runtime or evaluation change; TAX line and settled gates unchanged).*
+
+*Last altered 1 January 2027 (Phase 605: §2.1 item 10 records the separate `test_nl_composition.py` harvest count drift repaired in `HARVEST_COUNT_DRIFT_TWO_STUDY` — live harvest 1,904 records (45 prose, 569 YAML, 87 derivations, 1,203 structured), pins leveled from 1,877/542 to 1,904/569, stored report re-taken fresh at 8 of 8 marks with 0 minimum gaps, test file 26 of 26 passing; no runtime or evaluation change; TAX line and settled gates unchanged).*
+
+*Last altered 1 January 2027 (Phase 604: §2.1 item 10 records that the pair-codeword spectrum S2 and rule R-M2 are falsified by the fixed water reading — all 8 weights of S2 miss n_meas = 1.33335 beyond the 0.005 fail line, closest w = 32 predicting 1.344878 (difference 0.011528), and R-M2 assigns H2O weight 32 with the same miss; proposed gate G4 is withdrawn and closed, not signed; both candidate studies are closed failed; no new fitted rule or spectrum is added; failed water reading, R-M1 and D-027/D-028/D-029 unchanged; no reading, code or tests run).*
+
+*Last altered 1 January 2027 (Phase 603: §2.1 item 10 records `TAX_SHELL_ASSIGNMENT_STUDY` pre-registered — rule R-M2 for the candidate pair-codeword spectrum assigns one octad per occupied electron shell, w = 8s from periodic-table period numbers, admitted weights {16, 24, 32, 40, 48} with predictions 1.114959 (Ne), 1.344878 (H2O, O2), 1.459838 (NH3), 1.574797 (CO2, CH4, ceiling), 1.229919 (Ar); no weight, tax or threshold fitted from n_meas; the recorded water reading also misses the R-M2 H2O prediction (1.344878 against 1.33335, difference 0.011528 > 0.005) and stays failed and not retaken; failed water reading, R-M1 and D-027/D-028/D-029 unchanged; proposed gate G4 unsigned; no code and no reading run).*
+
+*Last altered 1 January 2027 (Phase 602: §2.1 item 10 records `TAX_PAIR_SPECTRUM_STUDY` pre-registered — a candidate pair-codeword TAX spectrum S2 = {16, 20, 24, 28, 32, 36, 40, 48} from sums of the settled Golay codeword weights {8, 12, 16, 24}, T = wQ, vacuum 8Q kept, ceiling (24 + 48Q)/(24 + 8Q) = 1.574797..., built only from the codeword weights and integer addition with no weight, ceiling or threshold fitted to n_meas and no T inverted from a measured index; failed water reading and D-027/D-028/D-029 unchanged; proposed gate G4 unsigned; no new assignment rule declared yet; 0 readings and 0 code).*
+
+*Last altered 1 January 2027 (Phase 601: §2.1 item 10 records the consequence of the failed water A-T1 reading — rule R-M1 and the codeword ceiling are falsified on water; nothing is repaired and no further TAX reading is admitted under the failed rule; `SCALE_CALIBRATION_STUDY` §4.4 records the exact diagnosis as the development lead, `T ≈ 12.157` needed against the maximum `24Q ≈ 9.352`, and R-M1 maps water to the vacuum weight `w = 8`; the next step is not yet chosen).*
+
+*Last altered 1 January 2027 (Phase 600: §2.1 item 10 records `TAX_READING_STUDY` closed — the taken A-T1 reading for liquid water gives n_meas = 1.33335 ± 1.5×10^-5 (IAPWS R9-97, 20 °C, sodium D line; day 1 January 2027) against the fixed rule R-M1 prediction 1; |n_meas − n_pred| = 0.33335 exceeds the 0.005 fail line, uncertainty 1.5×10^-5 is within the 0.001 limit, so the outcome is failed and mark W1 is missed; the value also exceeds the codeword ceiling 1.229919; no in-house time-of-flight run and a new rule or pre-registration is needed before another TAX reading).*
+
+*Last altered 1 January 2027 (Phase 599: §2.1 item 10 records `TAX_READING_STUDY` pre-registered — the first real 10-field material-data record for liquid water (H2O, 293.15 K, 101.325 kPa, 589 nm probe, A-T1) is filled from the molecule and NIST boiling-point registers, rule R-M1 fixes n_pred = 1, and one A-T1 time-of-flight reading is pre-registered with the SCALE §2 fail line 0.005 and uncertainty limit 0.001; no TAX reading run and mark W1 pending).*
+
+*Last altered 1 January 2027 (Phase 598: §2.1 item 10 records `TAX_MEDIUM_ASSIGNMENT_STUDY` closed — cold `reasoning/tax_medium.py` applies rule R-M1 (Golay weight from the periodic-table valence-electron count, weights 8, 12, 16 and 24) and validates the 10-field material-data record, marks M1-M5 met, with no TAX reading and no real material record filled; what is left is to fill the first independent record and pre-register one reading).*
+
+*Last altered 1 January 2027 (Phase 597: §2.1 item 10 records `TAX_MEDIUM_ASSIGNMENT_STUDY` pre-registered — rule R-M1 assigns the Golay weight from the valence-electron count per neutral formula unit (only counts 8, 12, 16 and 24), with the 10-field material-data record fixed independently of the index and named refusals; no code written and no TAX reading run).*
+
+*Last altered 1 January 2027 (Phase 596: §2.1 item 10 records `TAX_INDEX_LAW_STUDY` closed — cold `reasoning/tax_index.py` gives the exact codeword-tax law, values, ceiling and refusals under D-028 and D-029, with no material reading; all left to do is the TAX-to-medium assignment and independent material data).*
+
+*Last altered 1 January 2027 (Phase 595: §2.1 item 10 records `TAX_INDEX_LAW_STUDY` pre-registered — the exact codeword-tax index law, values and ceiling under D-028 and D-029, with refusals for invalid weights, the retired integer spectrum and every material reading; no code change and no TAX reading).*
+
+*Last altered 1 January 2027 (Phase 594: §2.1 item 10 records decision D-029 — gate G3, the tax spectrum, is settled as the codeword tax spectrum T = wQ for w in {8, 12, 16, 24} with vacuum 8Q and ceiling (24 + 24Q)/(24 + 8Q) = 1.229919..., retiring integer TAX; `SCALE_CALIBRATION_STUDY` gate G3 is signed off and Q-006 is answered; the TAX reading still needs the TAX-to-medium assignment and independent material data).*
+
+*Last altered 1 January 2027 (Phase 593: §2.1 item 10 records the full 3+1 frame family set — improper maps, unit scalings and eigenvalue -1 maps — in `FRAME_THREE_PLUS_ONE_FULL_STUDY.md`; the Phase 590 report stays unchanged).*
+
+*Last altered 1 January 2027 (Phase 591: §2.1 item 10 records decisions D-027 and D-028 — kappa names the 0 K dissociation energy D0(Br2) = 190.2 ± 0.3 kJ/mol with the working anchor 190 kJ/mol, and the tick budget is the exact 24 + 8Q; `SCALE_CALIBRATION_STUDY` gates G1 and G2 are signed off and gate G3, the tax spectrum, stays paused).*
+
+*Last altered 1 January 2027 (Phase 574: §2.1 item 7, the evidence model in use, the rest, is closed after the Phase 573 review confirmed its last study holds, and its register row is removed; the next line is the rule-induction row's reusable mechanisms, pre-registered as `RULE_DEMO_CONVERSATION_STUDY.md`).*
+
+*Last altered 30 December 2026 (Phase 506, `WORK.yaml` row `rule-induction`, `COLOUR_INDUCTION_STUDY.md` §29, marks H1–H5 and E1: 6 of 6 met. Measurement only, nothing shipped. Two candidate families for the outside-of-vocabulary generator families `translate_right` and `extend_right` are exported and measured with `FITTED + candidate`: `CANDIDATE_SHIFT` (`shift_right`: each row shifts one cell right, background fill) in vocabulary 1,188 right, 0 wrong, 162 refused (unchanged) and outside 89 right, 0 wrong, 361 refused (`translate_right` 89 of 90 right; one refused row seed 2007 `ambiguous` before and after), ARC 10/0/40; `CANDIDATE_CARRY` (`carry_right`: each row carries its last non-background colour right) in vocabulary 1,187 right, 0 wrong, 163 refused (one loss: `enclosed_fill` 2/17 seed 2017 becomes `ambiguous` among `enclosed_fill`, `enclosed_fill_by_size` and `carry_right`) and outside 90 right, 0 wrong, 360 refused (`extend_right` all 90 right), ARC 10/0/40. `shift_right` meets the no-loss bar and is recorded as measured only (shipping it needs a later round that moves `translate_right` into the vocabulary and adds a fresh outside family); `carry_right` fails the no-loss bar. `FITTED` 10 families (`FITTED_LEGACY` 9), `operators()` 35 and `chain_steps()` 11 stay; the stored `outside_candidates` block is added, stored report retaken fresh, 11 of 12 report marks with only L missed; `test_colour_induction.py` 35 tests pass; `source_material/` unchanged; no label, calibration gate G1–G3, hold, iron catch test or stored `_derived` report changed; no held check run, no Lean claim and no held-out claim).*
+
+*Last altered 30 December 2026 (T24: §2.1 item 11, the Lorentzian evidence space, the rest, is closed and its register row removed; the eight cold modules are recorded in `reasoning/README.md`).*
+
 *Last altered 24 December 2026 (repository tidy-up: the completed development notes that had stacked here through Phase 505, and the old "Just closed" history, were moved to [`archive/DEVELOPMENT_NOTES_ARCHIVE.md`](archive/DEVELOPMENT_NOTES_ARCHIVE.md); what is open stays in §2 and the register is [`WORK.yaml`](WORK.yaml).)*
 
 *Last altered 24 December 2026 (repository tidy-up: the `test-files` inline figure in §2.0 now states the current 480 test files).*
@@ -107,15 +189,15 @@ next round starts from §2.1.
 | end-to-end CLI evaluation | `PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8` | **<!--figure:evaluation-case-count-->245<!--/figure-->** cases — 0 confidently wrong, every refusal a `boundary` |
 | benchmark suites | `PYTHONPATH=src python3 -m glm_universal.benchmarks` | **2,389 / 2,390** across 5 suites |
 | capability probes | `PYTHONPATH=src python3 -m glm_universal.capabilities` | 36 probes — 23 hold, 13 break, 0 surprises |
-| Lean development | `scripts/rebuild_lean.sh` (`lake build` from the repository root) | <!--figure:lean-files-->435 Lean files<!--/figure-->, **0 `sorry`** |
+| Lean development | `scripts/rebuild_lean.sh` (`lake build` from the repository root) | <!--figure:lean-files-->441 Lean files<!--/figure-->, **0 `sorry`** |
 | corpus | `PYTHONPATH=src python3 -m glm_universal.corpus --check` | the tier contract, the coverage claim of `ENTRY.md`, every generated block and every derived cache |
 
 The package holds **<!--figure:registers-->8 registers<!--/figure-->** beside a 45-class comparison register,
 **<!--figure:query-kinds-->32 query kinds<!--/figure-->** one of which
 dispatches **<!--figure:report-subjects-->68 report subjects<!--/figure-->**, and 3 tasks. The Lean development is
 addressed declaration by declaration: `reasoning/lean_address.py` gives each of
-the <!--figure:lean-declarations-->9,859<!--/figure--> declarations a deterministic Leech address computed from 24 structural
-counts of its statement. Read back exactly <!--figure:lean-declarations-->9,859<!--/figure-->/<!--figure:lean-declarations-->9,859<!--/figure--> with 0 coordinate errors
+the <!--figure:lean-declarations-->9,992<!--/figure--> declarations a deterministic Leech address computed from 24 structural
+counts of its statement. Read back exactly <!--figure:lean-declarations-->9,992<!--/figure-->/<!--figure:lean-declarations-->9,992<!--/figure--> with 0 coordinate errors
 (`report lean`). The other forty-odd instruments, each with its command and its
 current figure, are the table in [`SYSTEM.md`](SYSTEM.md) §1.
 
@@ -172,7 +254,7 @@ to end and repaired. What that left:
   set has <!--figure:evaluation-case-count-->245<!--/figure--> cases. The
   manifests are synchronised with their studies, every relative link in the
   written documents resolves, the Lean address book holds
-  <!--figure:lean-declarations-->9,859<!--/figure--> declarations, and building
+  <!--figure:lean-declarations-->9,992<!--/figure--> declarations, and building
   a session no longer imports the walk of the whole Lean development (the
   sign-off ledger's closure test).
 * **The intake.** `source_material/ToDo/` (not yet taken through) and
@@ -221,7 +303,7 @@ to end and repaired. What that left:
   `src/glm_universal/tests/README.md`, with no row marked lost; with the
   provisional wheels' three test files and the migration script's test, the suite had
   255 files at the repository check, and Phase 186 added five:
-  <!--figure:test-files-->480 test files<!--/figure-->.
+  <!--figure:test-files-->517 test files<!--/figure-->.
 * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
   evaluation, corpus check, Lean tree check), each writing its log to
@@ -439,6 +521,49 @@ stays 13 missing and 6 held. `leechlean`'s codec demo does run here (1,686 of 1,
 lattice, byte-exact round trip `True`), and one supplied file cannot build as supplied
 (`LeechLeanCodec.lean` imports the misspelled `LechLeanGolay`).
 
+*What Phase 613 pre-registered (2 January 2027).* Under D-035 the next development round pre-registers [`WIDER_DERIVATION_STUDY.md`](studies/WIDER_DERIVATION_STUDY.md) before any code or measurement: a wider held-out exact derivation benchmark beyond the fixed 30 planner tasks with 41 solvable tasks over 41 declared wider laws, 41 controls (10 underdetermined, 10 missing-data, 10 wrong-unit, 11 wrong-law), 82 base tasks, two paraphrases per base task, one irrelevant-given variant per base task, one contradictory-given variant per solvable task, 369 rows, fresh-interpreter re-derivation, the fixed order law → data → unit → unknowns, and six marks W1–W6. The baseline is the fixed 30-task benchmark (6/6 solvable exact, 0 wrong, 24/24 controls held); 0 rows are measured and no benchmark code is written in this round.
+
+*What Phase 613 measured (2 January 2027).* `WIDER_DERIVATION_STUDY` now runs all 369 rows through the unchanged typed planner and fresh-interpreter re-derivation: marks W1 to W5 are met (41 solvable base tasks exact, 0 wrong; 41 controls held 41/41 with fresh refusals 41/41; 164 paraphrase rows agree; 82 irrelevant-given rows unchanged; 164 value rows freshly derived, 205 refusal rows freshly held, 0 records refused; 0 leaks; 0 float sites) and mark W6 is missed because the planner answers all 41 contradictory-given rows with a value and does not detect the repeated premise (0 of 41 held at the data precondition while the fresh interpreter re-derives the conflict in 41 of 41). The benchmark fails as a whole on those 41 confident-wrong rows; the miss is kept and names the gap for a later planner change. The fixed 30-task key and `derivation_planner.py` are unchanged.
+
+*What Phase 614 pre-registered (2 January 2027).* `WIDER_DERIVATION_STUDY` §9 declares, before any planner edit or re-run, a follow-up on the typed derivation planner: at the `data` precondition a task whose premises repeat a name with a conflicting exact value is refused with the repeated premise named (an identical repeat is not a conflict); the four preconditions keep their order; the fixed 30-task key, `derive_tasks.py` and the recorded 369 wider benchmark rows stay unchanged; the wider benchmark is re-run under fresh-interpreter re-derivation to check whether W6 now passes (41/41 contradictory rows refused at `data` with the repeated premise named, 0 answered, fresh conflict 41/41) while W1–W5 keep their counts and the benchmark holds with 0 confident-wrong rows. The Phase 613 miss stays recorded in §8.
+
+*What Phase 614 measured (2 January 2027).* `reasoning/derivation_planner.py` now refuses a task whose premises repeat the same name with a conflicting exact value at the `data` precondition, naming the repeated premise; an identical repeat is not a conflict. The re-run of `wider_derivation_report(refresh=True)` over the unchanged 369 wider rows meets W6: 41 of 41 contradictory-given rows are refused at `data` with the repeated premise named, 0 answered with a value, and the fresh interpreter re-derives the conflict in 41 of 41 rows. W1–W5 keep their counts (41 solvable base tasks exact, 0 wrong; 41 controls held 41/41; 164 paraphrase rows agree; 82 irrelevant-given rows unchanged; 164 value rows freshly derived, 205 refusal rows freshly held, 0 records refused; 0 leaks; 0 float sites), so 6 of 6 marks are met and the benchmark holds with 0 confident-wrong rows. The fixed 30-task key, `derive_tasks.py` and the recorded wider benchmark rows are unchanged (6/6 solvable exact, 0 wrong, 24/24 controls held); the focused planner and wider-benchmark test files pass (353 tests). The supplied Hypostatic abstraction proposal is placed in the intake and triaged as `hypostatic_abstraction_1` (never-run pin raised to 3) for a later study, with no study or absorption started. No held check, stored retake or Lean build was run.
+
+*What Phase 615 pre-registered (2 January 2027).* [`TYPED_PLANNER_ORDINARY_STUDY.md`](studies/TYPED_PLANNER_ORDINARY_STUDY.md) is pre-registered before any runtime edit or target measurement: the typed planner gains a prime-limit derivation from a positive rational or a named interval's declared ratio (exact factorisation of numerator and denominator, agreeing with the existing field plan, refusing non-positive values) and a law-derivation plan for the seven answered derivation-law operations (same answer body and column-3 gate, with only answered law readings routed through the planner before the frames surface). Marks O1–O6 are declared with live baseline: reach 33/34 correct and 0 wrong (typed planner 22/23 correct and 1 refused, nl composition 3/2, grammar 1/1, frames 7/7 no-plan, `plans_named` 23/24, `by_faculty` derive 14 table 8 canonical and derive 14 table 9 paraphrased), held-out language live split 87 answers: derive 39 / table 37 / no plan 11, 3 refused; fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py`, wider rows and stored scored sets unchanged. 0 code edits and 0 target rows measured; no held check, stored retake or Lean build.
+
+*What Phase 615 measured (2 January 2027).* `runtime/semantic_plan.py` gains the `prime-limit` derive plan and the `law-derivation` plan, and `runtime/router.py` sends only answered derivation-law readings to the planner before the frames surface. The prime-limit plan derives the largest prime dividing the numerator and denominator from the positive rational or a named interval's declared ratio through the exact factorisation certificate: the four held-out rows answer 3, 3, 3 and 5, the four new positive rationals `7/5`, `14/9`, `6/5` and `1/1` answer 7, 7, 5 and 1 with 0 wrong, the field plan still licenses the same values, and `0` and `-3/2` are refused with a reason naming the positive-rational domain (a non-numeric phrase keeps no prime-limit plan). All seven canonical and seven paraphrased derivation-law probe questions answer through surface `planner`, reader `typed planner`, plan `law-derivation`, faculty `derive`, with the same body and verdict as `question_frames.read(text).body()`, 14/14 correct and 0 wrong; the refused law reading `derive decimation-in-frequency fft for N = 6` stays on `frames`, refused, unchanged. All six marks O1–O6 are met. Live reach stays 33 correct, 0 wrong and 1 refused of 34 on both sides with 34/34 stable; canonical `by_surface` is planner 33/0/1 with no frames answers; canonical `by_reader` is typed planner 29 correct / 1 refused, nl composition 3, grammar 1; paraphrased is typed planner 30 correct / 1 refused, nl composition 2, grammar 1; canonical `by_faculty` is derive 22 / table 7 / 5 with no typed plan, paraphrased derive 22 / table 8 / 4 with no typed plan; `plans_named` is 30 canonical and 31 paraphrased. The held-out language live split is 87 answers: derive 43 / table 33 / no plan 11, 3 refused; scoring the live 90 items is 86 correct plus 3 correct refusals = 89/90, with only the iron catch test wrong (D-021). Focused tests pass: `test_semantic_plan.py`, `test_source_refusal.py`, `test_derivation_two.py`, `test_question_frames.py` (126 passed, 76 subtests), `test_derive_dashboard.py` (12 passed) and `test_wiring_round.py -k availability` (1 passed, 7 deselected). The typed planner cache was refreshed with `tools plans --write` because it is keyed by the source digest; it is not a scored-set retake. Stored scored sets, the fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and the wider benchmark rows are unchanged; no held check, cache census, pinned take, sign-off gate or Lean build was run.
+
+*What Phase 616 pre-registered (2 January 2027).* [`DIMENSION_DERIVATION_STUDY.md`](studies/DIMENSION_DERIVATION_STUDY.md) is pre-registered before any runtime edit or target measurement: the typed planner gains a `dimension-derive` plan that derives the SI7 dimension of a named physical quantity from its declared unit string through the declared base-unit definitions and exact unit parser, placed before the existing `dimension` field plan and agreeing with it, with non-unit rows and unreadable units refused or left without a plan; the router skips the natural-language composition reader only for an answered licensed `dimension-derive` plan. Marks P1–P6 are declared with live baseline: reach 33/34 correct and 0 wrong on both sides with 34/34 stable (typed planner 29/30 correct, nl composition 3/2, grammar 1/1; canonical `by_faculty` derive 22 / table 7 / 5 no plan, paraphrased derive 22 / table 8 / 4 no plan; `plans_named` 30/31); held-out language live split 87 answers derive 43 / table 33 / no plan 11, 3 refused; dimension rows four no-plan and one table; controls silence and carbon stay refused. 0 code edits and 0 target rows measured; no held check, stored retake or Lean build.
+
+*What Phase 616 measured (2 January 2027).* `runtime/semantic_plan.py` gains the `dimension-derive` plan and `runtime/router.py` skips the natural-language composition reader only for an answered licensed dimension plan. The plan derives SI7 from the row's declared unit string with `reasoning.units.parse_unit` and the first seven EXT10 axes: the five held-out rows answer `L M T^-2` (force, three rows), `L^2 M T^-2` (energy) and `L^-1 M T^-2` (pressure), and the four new questions answer `L T^-1`, `L T^-2`, `L^2 M T^-3` and `L^-3 M`, all with 0 wrong; the existing `dimension` field plan still licenses the same values. The silence and carbon controls keep no typed plan and stay refused with their existing reasons, and an unreadable unit is refused with the unit named. Of six marks, P1, P2, P3, P5 and P6 are met; P4 is missed because its pre-registered paraphrased reader split wrote typed planner 31 / nl composition 1 while the live split is typed planner 30 correct / 0 wrong / 1 refused, nl composition 2, grammar 1 — the §1 baseline already read 30/2, and the paraphrase change moves the `phys-dimension` plan from `dimension` table to `dimension-derive` derive on the same reader, so the counts stay 30 and 2; the miss is kept and the declared mark is not amended. Live reach stays 33 correct, 0 wrong and 1 refused of 34 on both sides with 34/34 stable; canonical `by_surface` is planner 33/0/1; canonical `by_reader` is typed planner 30/1 refused, nl composition 2, grammar 1; paraphrased typed planner 30/1 refused, nl composition 2, grammar 1; `by_faculty` is derive 23 / table 7 / 4 no plan on both sides; `plans_named` is 31/31; `by_frame` canonical gains `dimension-derive` 1 and paraphrased replaces `dimension` 1 with `dimension-derive` 1. The held-out language live split is 87 answers: derive 48 / table 32 / no plan 7, 3 refused; scoring the live 90 items is 86 correct plus 3 correct refusals = 89/90, with only the iron catch test wrong (D-021). The four remaining composition answers keep their readers, plans and bodies. Focused tests pass: `test_semantic_plan.py` and `test_source_refusal.py` (73 passed, 17 subtests), `test_derive_dashboard.py` (12 passed), `test_nl_composition.py` (26 passed) and `test_wiring_round.py -k availability` (1 passed, 7 deselected); the language harvest pins were levelled to the live 1,914 records / 579 YAML including this study manifest and the `nl_composition_study` module report was refreshed (module caches, not scored-set retakes). Stored scored sets, the fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider benchmark rows are unchanged; no held check, cache census, pinned take, sign-off gate or Lean build was run.
+
+*What Phase 617 pre-registered (2 January 2027).* [`RUNG_COUNT_DERIVATION_STUDY.md`](studies/RUNG_COUNT_DERIVATION_STUDY.md) is pre-registered before any runtime edit or target measurement: the typed planner gains a `rung-count` plan that derives the count of the norm family's rungs from the generated `norm_family.family_rungs()` keys through the declared bases and scaling rule, placed before the existing `count`/`rungs` field plan and agreeing with it, with non-rung and non-norm-family questions left without a plan. Marks P1–P6 are declared with live baseline and with projected counts checked against it before pre-registration: reach 33/34 correct and 0 wrong on both sides with 34/34 stable (typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on both sides; `by_faculty` derive 23 / table 7 on both sides; `plans_named` 31/31; `by_frame` count 1 on both sides); probe `prog-count` canonical and paraphrase `count`/table at 25; held-out language live split 87 answers derive 48 / table 32 / no plan 7, 3 refused, 89/90; stress `s-rungs-ladder` `count`/table at 25. Projection: reach and reader counts unchanged (typed planner 30 / nl composition 2 / grammar 1 on both sides), `by_faculty` derive 24 / table 6, `by_frame` rung-count 1, `plans_named` 31/31, both probe wordings `rung-count`/derive at 25, held-out derive 51 / table 29 / no plan 7 with 89/90 unchanged, stress `rung-count`/derive at 25. 0 code edits and 0 target rows measured; no held check, stored retake or Lean build.
+
+*What Phase 617 measured (2 January 2027).* `runtime/semantic_plan.py` gains the `rung-count` frame and exact `_compute_rung_count` computation, placed before `field`, that counts the keys generated by `norm_family.family_rungs()` from the declared bases (Z, D, A, B, C) and scaling rule at max_log2 = 11 and checks the existing `count`/`rungs` field plan for agreement. All six marks P1–P6 are met and every projected count matched exactly. The six declared target rows (probe canonical and paraphrase, `p-prog-count-1/2/3`, stress `s-rungs-ladder`) and four new wordings answer `25` with the first licensed plan `rung-count`, reader `typed planner`, faculty `derive`, 0 wrong; the existing `count` field plan is licensed and agrees on every target row. The triangle, silence and bound-qualified `max_log2 5` controls stay refused and get no `rung-count` plan; direct calls with a wrong row or field are refused with the name given. Live reach stays 33 correct, 0 wrong and 1 refused of 34 on both sides with 34/34 stable; canonical `by_surface` is planner 33/0/1; canonical and paraphrased `by_reader` stay typed planner 30 correct / 1 refused, nl composition 2, grammar 1; `by_faculty` becomes derive 24 / table 6 / 4 no plan on both sides; `plans_named` stays 31/31; `by_frame` replaces `count` 1 with `rung-count` 1 on both sides; probe `prog-count` on both wordings is planner / typed planner / rung-count / derive at 25. The held-out language live split becomes 87 answers: derive 51 / table 29 / no plan 7, 3 refused; scoring is 86 correct plus 3 correct refusals = 89/90 with only the iron catch test wrong (D-021); stress `s-rungs-ladder` answers 25 with `rung-count`/derive, and every other held-out and stress row keeps its previous verdict, reader, plan, faculty and body. Focused tests pass: `test_semantic_plan.py`, `test_source_refusal.py`, `test_derive_dashboard.py` and `test_nl_composition.py` (127 passed, 17 subtests) and `test_wiring_round.py -k availability` (1 passed, 7 deselected); `tools dates`, `tools brief --check` and `git diff --check` exit 0. The language harvest pins were levelled to the live 1,915 records / 580 YAML and the `nl_composition_study` module report and `typed_plans.json` were refreshed (module caches, not scored-set retakes). Stored scored sets, the fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider benchmark rows are unchanged; no held check, cache census, pinned take, sign-off gate or Lean build was run.
+
+
+*What Phase 618 pre-registered (2 January 2027).* [`RETURNS_DERIVATION_STUDY.md`](studies/RETURNS_DERIVATION_STUDY.md) is pre-registered before any runtime edit or target measurement: the typed planner gains a `returns-derive` plan that derives the field names returned by each declared function surface from the return mapping written in that function's source, placed before the existing `returns` field plan and agreeing with it, with undeclared rows and non-literal returns refused with the row named. Marks R1–R6 are declared with live baseline and projected counts checked against it before pre-registration: reach 33/34 correct and 0 wrong on both sides with 34/34 stable (typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on both sides; `by_faculty` derive 24 / table 6 on both sides; `plans_named` 31/31; `by_frame` returns 1 on both sides); probe `prog-behaviour` canonical and paraphrase `returns`/table at the 8 completeness fields; held-out language live split 87 answers derive 51 / table 29 / no plan 7, 3 refused, 89/90; no stress returns rows. Projection: reach and reader counts unchanged (typed planner 30 / nl composition 2 / grammar 1 on both sides), `by_faculty` derive 25 / table 5, `by_frame` returns-derive 1, `plans_named` 31/31, both probe wordings `returns-derive`/derive at the same 8 fields, held-out derive 54 / table 26 / no plan 7 with 89/90 unchanged. 0 code edits and 0 target rows measured; no held check, stored retake or Lean build.
+
+*What Phase 618 measured (2 January 2027).* `runtime/semantic_plan.py` gains the `returns-derive` frame and exact `_compute_returned_fields` computation, placed before `returns`, that reads only a declared function surface, parses its source with `ast` without executing it, requires every return statement to return a literal mapping with string keys, and takes the sorted keys as the returned field names while checking the existing `returns` field plan for agreement. All six marks R1–R6 are met and every projected count matched exactly. The five declared target rows (probe canonical and paraphrase, `p-prog-behaviour-1/2/3`) and three new wordings answer the exact returned field list with the first licensed plan `returns-derive`, reader `typed planner`, faculty `derive`, 0 wrong; the existing `returns` field plan is licensed and agrees on every target row. `what does silence return?` stays refused and gets no `returns-derive` plan; direct calls with an undeclared row are refused with the row named; the carbon atomic-weight question keeps its `field`/table reading. Live reach stays 33 correct, 0 wrong and 1 refused of 34 on both sides with 34/34 stable; canonical `by_surface` is planner 33/0/1; canonical and paraphrased `by_reader` stay typed planner 30 correct / 1 refused, nl composition 2, grammar 1; `by_faculty` becomes derive 25 / table 5 / 4 no plan on both sides; `plans_named` stays 31/31; `by_frame` replaces `returns` 1 with `returns-derive` 1 on both sides; probe `prog-behaviour` on both wordings is planner / typed planner / returns-derive / derive at the 8 completeness fields. The held-out language live split becomes 87 answers: derive 54 / table 26 / no plan 7, 3 refused; scoring is 86 correct plus 3 correct refusals = 89/90 with only the iron catch test wrong (D-021); the stress set has no returns rows and keeps its previous verdicts. Focused tests pass: `test_semantic_plan.py`, `test_source_refusal.py`, `test_derive_dashboard.py` and `test_nl_composition.py` (139 passed, 17 subtests) and `test_wiring_round.py -k availability` (1 passed, 7 deselected); `tools dates`, `tools brief --check` and `git diff --check` exit 0. The language harvest pins were levelled to the live 1,916 records / 581 YAML and the `nl_composition_study` module report and `typed_plans.json` were refreshed (module caches, not scored-set retakes). Stored scored sets, the fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider benchmark rows are unchanged; no held check, cache census, pinned take, sign-off gate or Lean build was run.
+
+
+*What Phase 619 pre-registered (2 January 2027).* [`GROUP_BLOCK_DERIVATION_STUDY.md`](studies/GROUP_BLOCK_DERIVATION_STUDY.md) is pre-registered before any runtime edit or target measurement: the typed planner gains a `group-block` plan that derives an element's `group_block` category from its declared atomic number `z` through `periodic_table.position_of` and the exact lanthanide/actinide and staircase rule, placed before the existing `field` plan and agreeing with it, with rows without an atomic number or wrong fields refused by name. Marks G1–G6 are declared with live baseline and projected counts checked against it before pre-registration: reach 33/34 correct and 0 wrong on both sides with 34/34 stable (typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on both sides; `by_faculty` derive 25 / table 5 on both sides; `plans_named` 31/31; `by_frame` field 4 on both sides); probe `chem-group` canonical and paraphrase `field`/table at `Halogen`; held-out language live split 87 answers derive 54 / table 26 / no plan 7, 3 refused, 89/90; six held-out and one stress group-block rows. Projection: reach and reader counts unchanged (typed planner 30 / nl composition 2 / grammar 1 on both sides), `by_faculty` derive 26 / table 4, `by_frame` field 3 and group-block 1, `plans_named` 31/31, both probe wordings `group-block`/derive at `Halogen`, held-out derive 60 / table 20 / no plan 7 with 89/90 unchanged, stress `s-block-iron` `group-block`/derive at `Transition metal`. 0 code edits and 0 target rows measured; no held check, stored retake or Lean build.
+
+*What Phase 619 measured (2 January 2027).* `runtime/semantic_plan.py` gains the `group-block` frame and exact `_compute_group_block` computation, placed before `field`, that reads the row's declared atomic number `z` through the field surface, derives period, group and block through `periodic_table.position_of`, applies the declared lanthanide/actinide ranges 57..71 and 89..103 and the p-block staircase, and checks the existing `group_block` field value for agreement without reading it as the input. All six marks G1–G6 are met and every projected count matched exactly. The nine declared target rows and four new wordings answer the exact category with the first licensed plan `group-block`, reader `typed planner`, faculty `derive`, 0 wrong; the existing `group_block` field plan is licensed and agrees on every target row; the rule matches all 118 element categories. The triangle and silence controls stay refused with no `group-block` plan; direct calls with an unknown row or wrong field are refused with the name given; the carbon atomic-weight question keeps its `field`/table reading. Live reach stays 33 correct, 0 wrong and 1 refused of 34 on both sides with 34/34 stable; canonical `by_surface` is planner 33/0/1; canonical and paraphrased `by_reader` stay typed planner 30 correct / 1 refused, nl composition 2, grammar 1; `by_faculty` becomes derive 26 / table 4 / 4 no plan on both sides; `plans_named` stays 31/31; `by_frame` drops `field` from 4 to 3 and adds `group-block` 1 on both sides; probe `chem-group` on both wordings is planner / typed planner / group-block / derive at `Halogen`. The held-out language live split becomes 87 answers: derive 60 / table 20 / no plan 7, 3 refused; scoring is 86 correct plus 3 correct refusals = 89/90 with only the iron catch test wrong (D-021); stress `s-block-iron` answers `Transition metal` with `group-block`/derive, and every other held-out and stress row keeps its previous verdict, reader, plan, faculty and body. Focused tests pass: `test_semantic_plan.py`, `test_source_refusal.py`, `test_derive_dashboard.py` and `test_nl_composition.py` (158 passed, 17 subtests) and `test_wiring_round.py -k availability` (1 passed, 7 deselected); `tools dates`, `tools brief --check` and `git diff --check` exit 0. The language harvest pins were levelled to the live 1,917 records / 582 YAML and the `nl_composition_study` module report and `typed_plans.json` were refreshed (module caches, not scored-set retakes). Stored scored sets, the fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider benchmark rows are unchanged; no held check, cache census, pinned take, sign-off gate or Lean build was run.
+
+
+*What Phase 620 records (2 January 2027).* The ordinary probe derivation sequence has reached its boundary. On each side of the 34-question probe, 26 rows now carry a licensed derive plan, 4 are recall and 4 have no plan or are refused. Seven ordinary classes remain, and none has a clean full derivation licensed by the stored definitions:
+
+* `chem-weight` — atomic weight of an element. No stored isotope abundances exist, and the CIAAW standard-weight interval is not the exact value stored in the element table.
+* `prog-lean` — Lean file location. This is an address lookup of the declared file in the Lean address table.
+* `prog-python` — Python module location. This is an address lookup in the program register, not a computed value.
+* `phys-constant` — describe or tell me about a physical constant. The answer is a stored description, carrier identity and gloss.
+* `chem-lookup` — describe or tell me about an element. The answer is a stored name, carrier identity and gloss.
+* `nl-meaning` — meaning of a quantity. The full meaning is stored (symbol, unit, dimension, domain, concept, relations); only the dimension part is derivable from the declared unit.
+* `nl-relation` — derivative relation (velocity is the derivative of position). This is a stored lexicon relation; unit dimensions do not determine it uniquely.
+
+The sky question `nl-unknown` stays the refused `source-refusal` control and is not an answer to derive. Future rounds must not repeat this search. The active task card moves to `supplied-items`, starting with the unread `cent_compiler_v12/tests` folder and then the six named unread absorbed-item folders; P5 remains open, P6 ongoing, and P2 Lean, the corpus checks and the two ubp items stay held or set aside by the owner.
+
 0. **repository check and fix** this repository has been reorganised and needs
 a proper check through everything, some parts may be broken and require fixing.
    * 'glm_universal.constants' - in 'src/glm_universal' is to be the single source 
@@ -608,9 +733,46 @@ that need deeper investigation and fixing/testing.
    address never puts a plural beside its singular (W3′: 6 of 1,100), and
    `similar` or the word address as the parser's *did you mean* needs a
    frozen-path comparison.
+   Phase 608 declares and measures a second definition-grade score in
+   [`DEFINITION_GRADE_TWO_STUDY.md`](studies/DEFINITION_GRADE_TWO_STUDY.md):
+   it reaches its top band (12 of 22 terms) and orders agreement low 0 of 3,
+   middle 3 of 7, top 7 of 12; H1, H3, H4 and H5 met, H2 missed because the
+   top band agrees 7 of 12 (58.3%) below two thirds.
+   Phase 609 widens the held-out glossary to 37 entries in
+   [`WIDE_GLOSSARY_STUDY.md`](studies/WIDE_GLOSSARY_STUDY.md): `define`
+   answers 25 of 37, keeping the old 22 and adding `Heat`, `Rank` and
+   `Observer` (all three grade 0, no agreement); 5 of 5 marks met, 19
+   sentences held out, 0 leaks; agreement on the added terms stays open.
+   Phase 610 tests a score-ranked candidate ordering in
+   [`GRADE_RANKED_DEFINE_STUDY.md`](studies/GRADE_RANKED_DEFINE_STUDY.md):
+   2 of 5 marks met (R1, R2); agreement fell to 9 from 10, own total
+   to 27 from 32, 7 first answers moved and added terms stay 0 of 3;
+   the context ranking stays default, and agreement on the added terms
+   remains open.
+   Phase 611 inspects the `Heat`, `Rank` and `Observer` candidates and
+   tests a gloss-blind hygiene filter in
+   [`DEFINITION_HYGIENE_STUDY.md`](studies/DEFINITION_HYGIENE_STUDY.md):
+   4 of 5 marks met (H1-H4), H5 missed; 67 candidates removed (31 data
+   file, 14 detached colon, 36 heading/title), 5 of 25 first answers moved,
+   agreement rose to 11 from 10 and own total to 35 from 32 (`Escalation`
+   now agrees), but the three added terms stay 0 of 3; default `define`
+   is unchanged and agreement on the added terms remains open.
+   Phase 612 tests two gloss-blind extraction shapes in
+   [`DEFINITION_SHAPE_STUDY.md`](studies/DEFINITION_SHAPE_STUDY.md):
+   4 of 5 marks met (S1-S4), S5 missed; 196 extended-colon and 4
+   colon-as candidates added (179 and 4 kept), the study's own three files
+   excluded as sources, 6 first answers moved from the hygiene baseline;
+   `Heat` and `Rank` each gain an agreeing candidate (grade 2), `Observer`
+   stays 0, but agreement falls to 10 from 11 and own total to 32 from 35;
+   default `define` is unchanged and selection among candidates, agreement
+   for `Observer` and a larger independent glossary remain open.
+   The line is parked after Phase 612 by decision D-034: Phases 608-612
+   moved neither derive nor reach, so the next rounds go to a wider held-out
+   derivation benchmark and typed-planner reach (D-035).
    [`CONFIDENCE_CURVE_STUDY.md`](studies/CONFIDENCE_CURVE_STUDY.md) §7.4,
    [`CORPUS_DEFINITIONS_STUDY.md`](studies/CORPUS_DEFINITIONS_STUDY.md) §7.4,
-   [`CORPUS_KNOWLEDGE_STUDY.md`](studies/CORPUS_KNOWLEDGE_STUDY.md) §7.5.
+   [`CORPUS_KNOWLEDGE_STUDY.md`](studies/CORPUS_KNOWLEDGE_STUDY.md) §7.5,
+   [`DEFINITION_GRADE_STUDY.md`](studies/DEFINITION_GRADE_STUDY.md) §7.
 
 4. **Friction, the fourth pass** (left by Phase 159). The self-made valley
    is a basin, not a loop: *the same way* is the continuation of 37 prompts,
@@ -660,6 +822,11 @@ that need deeper investigation and fixing/testing.
    [`DOMAIN_CENSUS_STUDY.md`](studies/DOMAIN_CENSUS_STUDY.md) §1,
    [`DOMAIN_CONTROL_STUDY.md`](studies/DOMAIN_CONTROL_STUDY.md) §1,
    [`DOMAIN_WHEELS_STUDY.md`](studies/DOMAIN_WHEELS_STUDY.md) §7.5.
+   Phase 607 gives the three join contexts their readings in words too
+   (`rotating-drive`, `wave-drive`, `generator-lc`), so all ten declared
+   contexts carry ten distinct readings; marks J1-J4 met 4 of 4, the union
+   table is unchanged and the stored union census and full retake stay
+   locked. [`CONTEXT_JOIN_READING_STUDY.md`](studies/CONTEXT_JOIN_READING_STUDY.md).
 
 6. **The source tiers, in use** (left by Phase 162). The confirmed reading
    — the whole corpus's answer, given only when the written tier has counted
@@ -690,21 +857,6 @@ that need deeper investigation and fixing/testing.
    ship-the-confirmed-reading step waits on the owner's release of the stored
    measurements.
    [`SOURCE_TIERS_STUDY.md`](studies/SOURCE_TIERS_STUDY.md) §7.5.
-
-7. **The evidence model, in use, the rest** (left by Phases 169, 171 and
-   174). Since Phase 171 `GLM.py -q … --result` prints any answer as the one
-   result model; since Phase 174 the replay gate is the sign-off instrument
-   `replay`, and the two answer censuses are guarded by the stored
-   measurements their answers quote (`QUOTED_MEASUREMENTS_STUDY.md`). Other
-   measurements that record answers (the frozen paths, `queryesc`) are still
-   guarded by their sources only, and the recorder sees only files read after
-   it starts. `--converse`, `--steps`, `--ask`, `--python` and `--reverse`
-   still print their own objects; the frames, reverse, Python and engineering
-   surfaces have no column 3; the evidence kind is declared by query kind
-   rather than read from the computation.
-   [`QUOTED_MEASUREMENTS_STUDY.md`](studies/QUOTED_MEASUREMENTS_STUDY.md) §3,
-   [`EVIDENCE_IN_USE_STUDY.md`](studies/EVIDENCE_IN_USE_STUDY.md) §7.5,
-   [`EVIDENCE_MODEL_STUDY.md`](studies/EVIDENCE_MODEL_STUDY.md) §7.5.
 
 8. **Dialogue, the rest** (left by Phases 167, 172, 173 and 301). Since
    Phase 301 the open-question window boundary and capture cost are verified
@@ -926,31 +1078,90 @@ that need deeper investigation and fixing/testing.
     Since Phase 181 an improper map times a change of units is a family too
     ([`IMPROPER_UNITS_STUDY.md`](studies/IMPROPER_UNITS_STUDY.md) §7.3), with
     a rational scale (an irrational one is refused, as for `lorentz_units`).
-    Left: hold `tool
-    frame`'s ask open in the conversation as Phase 173 does; 3+1 dimensions. Test the TAX refractive-index law only with material data
-    fixed independently of the indices (the review's four conditions;
-    [`FRAME_OPERATOR_STUDY.md`](studies/FRAME_OPERATOR_STUDY.md) §9). Decide
-    which tabulated quantity κ names (`D0` or the 298 K bond energy) and
-    whether the tick budget is `27` or `24 + 8Q`; both shift every output
-    more than κ's digits do (§6).
-
-11. **The Lorentzian evidence space, the rest** (left by Phases 182,
-    183 and 184). The lift is an evidence space in any dimension, the certificate
-    guard and the settling question are in `tool lorentz`, and `tool
-    evidence` combines examples of a relation over the physics register
-    ([`LORENTZIAN_EVIDENCE_STUDY.md`](studies/LORENTZIAN_EVIDENCE_STUDY.md)
-    §8). Since Phase 184 the majority rule is declared and proved sound while
-    the honest examples hold at least half the weight (`tool majority`;
-    [`LORENTZIAN_MAJORITY_STUDY.md`](studies/LORENTZIAN_MAJORITY_STUDY.md)
-    §7): the condition is the caller's and cannot be read from the targets; a
-    plurality rule for sources whose wrong examples are independent (decoy4's
-    149 right answers) and weights from a source's standing are open. Left
-    too: the evidence space on Leech-level
-    address ties (`reasoning/tie_break.py`) and the other 22 deep-hole types;
-    holding `tool lorentz`'s five-bit question open across conversation turns
-    (as Phase 173 does); and the 27 decoy errors no reading-only rule can
-    remove, which need a record of which message a reading is of (Phase 133's
-    sender tag is the instrument of that kind).
+    Since Phase 587 the ask is held open in the conversation
+    ([`FRAME_ASK_CONVERSATION_STUDY.md`](studies/FRAME_ASK_CONVERSATION_STUDY.md)),
+    and since Phase 590 `tool frame` works in 3+1 dimensions
+    ([`FRAME_THREE_PLUS_ONE_STUDY.md`](studies/FRAME_THREE_PLUS_ONE_STUDY.md)).
+    On 1 January 2027 the three definitions are settled (D-027, D-028 and
+    D-029; [`SCALE_CALIBRATION_STUDY.md`](studies/SCALE_CALIBRATION_STUDY.md)
+    §4.2 and §4.3): kappa names the 0 K dissociation energy
+    `D0(Br2) = 190.2 ± 0.3 kJ/mol` with the working anchor `190 kJ/mol`,
+    the tick budget is the exact `24 + 8Q`, and the tax spectrum is the
+    codeword tax `T = wQ` for `w in {8, 12, 16, 24}`, with vacuum `8Q` and
+    ceiling `(24 + 24Q)/(24 + 8Q) = 1.229919...` (integer TAX retired). The
+    full 3+1 family set (improper components, unit scalings and eigenvalue -1
+    maps) is in place
+    ([`FRAME_THREE_PLUS_ONE_FULL_STUDY.md`](studies/FRAME_THREE_PLUS_ONE_FULL_STUDY.md)).
+    `TAX_INDEX_LAW_STUDY` is closed (Phase 596): cold
+    `reasoning/tax_index.py` gives the exact codeword-tax law, its values
+    (`1`, `1.057479`, `1.114959`), ceiling (`1.229919`) and refusals, with no
+    material reading.     `TAX_MEDIUM_ASSIGNMENT_STUDY` is closed (Phase 598): cold
+    `reasoning/tax_medium.py` applies rule R-M1 (Golay weight `w` from the
+    periodic-table valence-electron count per neutral formula unit, admitted
+    only when `w in {8, 12, 16, 24}`) and validates the 10-field material-data
+    record fixed independently of the index, with marks M1-M5 met.
+    `TAX_READING_STUDY` is closed (Phase 600): the taken A-T1 reading for
+    liquid water gives `n_meas = 1.33335 ± 1.5×10^-5` (IAPWS R9-97, 20 °C,
+    sodium D line; day 1 January 2027) against the fixed rule R-M1 prediction
+    `n = 1`; `abs(n_meas − n_pred) = 0.33335` exceeds the pre-registered
+    `0.005` fail line and the uncertainty `1.5×10^-5` is within the `0.001`
+    limit, so the outcome is failed and mark W1 is missed; the value also
+    exceeds the codeword ceiling `1.229919`. No in-house time-of-flight run
+    was made: the value is the published absolute reference measurement.
+    On 1 January 2027 (Phase 601) the consequence is recorded in
+    [`SCALE_CALIBRATION_STUDY.md`](studies/SCALE_CALIBRATION_STUDY.md) §4.4:
+    rule R-M1 and the codeword ceiling are falsified on water; the record,
+    rule, prediction, fail line, kappa, budget and spectrum stay unchanged,
+    and no further TAX reading is admitted under the failed rule. The exact
+    diagnosis is the development lead: water needs tax `T ≈ 12.157`, above
+    the spectrum maximum `24Q ≈ 9.352`, and R-M1 maps water (valence 8) to
+    the vacuum weight `w = 8`. Phase 602 pre-registers
+    [`TAX_PAIR_SPECTRUM_STUDY.md`](studies/TAX_PAIR_SPECTRUM_STUDY.md)
+    before any code or new reading: the candidate pair-codeword spectrum
+    `S2 = {16, 20, 24, 28, 32, 36, 40, 48}` from sums of the settled
+    codeword weights `{8, 12, 16, 24}`, tax `T = wQ`, vacuum `8Q` kept,
+    ceiling `(24 + 48Q)/(24 + 8Q) = 1.574797...`. It uses only the four
+    codeword weights and integer addition; no weight, ceiling or threshold
+    is fitted to `n_meas`, and no T is inverted from a measured index. The
+    failed water reading and D-027, D-028 and D-029 stay unchanged. Because
+    the candidate differs from D-029, it is proposed gate G4 (unsigned) and
+    admits no reading while D-029 stands; no new assignment rule is declared
+    yet, so only ceiling-only A-F2 can test the new ceiling after G4.
+    Phase 603 pre-registers [`TAX_SHELL_ASSIGNMENT_STUDY.md`](studies/TAX_SHELL_ASSIGNMENT_STUDY.md)
+    before any code or new reading: rule R-M2 assigns one octad per occupied
+    electron shell, `w = 8s` from periodic-table period numbers, admitted
+    only when `w` lies in `S2`, giving weights `{16, 24, 32, 40, 48}` and
+    predictions `1.114959` (Ne), `1.344878` (H2O, O2), `1.459838` (NH3),
+    `1.574797` (CO2, CH4, ceiling) and `1.229919` (Ar). No weight, tax or
+    threshold is fitted from `n_meas`. The recorded water reading stays
+    failed and unchanged; it also misses the R-M2 H2O prediction (`1.344878`
+    against `1.33335`, difference `0.011528 > 0.005`), which is stated
+    honestly and not repaired or retaken. R-M1 and D-027, D-028, D-029 stay
+    unchanged; proposed gate G4 is unsigned, so no reading is admitted under
+    R-M2. Phase 604 records the outcome: `S2` and rule R-M2 are
+    already falsified by the fixed water reading. Every weight of `S2`
+    misses `n_meas = 1.33335` beyond the `0.005` fail line (closest
+    `w = 32` predicts `1.344878`, difference `0.011528`; `w = 28` predicts
+    `1.287398`, difference `0.045951`), and R-M2 assigns `H2O` weight 32
+    with the same miss. Proposed gate G4 is withdrawn and closed, not
+    signed. Both `TAX_PAIR_SPECTRUM_STUDY` and `TAX_SHELL_ASSIGNMENT_STUDY`
+    are closed failed candidates. No new fitted rule or spectrum is added;
+    the failed water reading, R-M1, the prediction, the fail line and
+    D-027/D-028/D-029 stay unchanged. No reading, code or tests were run.
+    Phase 605 repairs the queued `test_nl_composition.py` harvest count drift
+    separately in `HARVEST_COUNT_DRIFT_TWO_STUDY`: the live harvest reads
+    1,904 records (45 prose, 569 YAML, 87 derivations, 1,203 structured),
+    the pins are leveled from 1,877/542 to 1,904/569, the stored report is
+    re-taken fresh at 8 of 8 marks with 0 minimum gaps, and the test file
+    passes 26 of 26 tests (baseline 23 passed, 3 failed). No runtime or
+    evaluation change; TAX line and settled gates unchanged.
+    Phase 606 levels the other 11 language test files and 12 language
+    stored reports separately in `LANGUAGE_PIN_LEVEL_TWO_STUDY`: live
+    harvest 1,905 records (45 prose, 570 YAML, 391 study manifests, 87
+    derivations, 1,290 structured records, 398 extracted records, 392 YAML
+    rows); all 12 stored reports are fresh and the focused language tests
+    pass. No runtime or evaluation change; TAX line and settled gates
+    unchanged.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that
@@ -1402,6 +1613,27 @@ that need deeper investigation and fixing/testing.
     mirror items are left open; the item stays at *tested*; no held check ran,
     supplied bytes and stored measurements are untouched, and no Lean
     verification is claimed.
+
+    Phase 621 starts the supplied-items task and reads the last in-scope folder
+    `cent_compiler_v12/tests` in
+    [`CENT_WHEELS_STUDY.md`](studies/CENT_WHEELS_STUDY.md) §17 (marks T1–T4
+    met; D-036 sets aside D-020 for this read). The 35 files (16,084 lines) are
+    29 `test_*.py` suites, 5 helper or generator scripts and
+    `fixtures/glm_cent_questions.json`. `run_all.py` runs 27 suites (all except
+    legacy `test_all.py` and `test_applications.py`); the recorded live run in
+    [`CENT_OPEN_PARTS_STUDY.md`](studies/CENT_OPEN_PARTS_STUDY.md) §3 passes
+    27/27 suites and 1,061/1,061 checks with `GLM_CLI` set to `src/GLM.py`. The
+    fixture pins 13 fixed `cent` CLI evidence questions, including 2 explicit
+    refusals. The GLM-facing files record 8 sourced GLM gaps, 6 scalar
+    application probes, 5 direct-query results (4 gaps and the W36/W37 packing
+    declared-analogy candidate without an optimality claim) and two overmatch
+    findings (Griess product and matrix-vector product each match 5 generic
+    multiplier methods). No new package code or answering path is added; the
+    folder register row moves from `named` to `taken`; the supplied snapshot is
+    unchanged (343 files, 4,824,833 bytes, SHA-256 `71094ca3ba14…`); no held
+    check ran and no Lean verification is claimed. The active task card files
+    and checks now point to supplied-items, and the repository card pin in
+    `src/glm_universal/tests/test_session.py` follows it.
 
 14. **The repository, reorganised to the directive** (the owner's revaluation,
     13 December 2026). The directive is stated at the head of

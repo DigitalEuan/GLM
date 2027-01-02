@@ -1,0 +1,255 @@
+{
+ "mark_count": 4,
+ "marks": [
+  {
+   "claim": "initialising a carrier to a known state is a real and exact bill, paid before anything is computed",
+   "figure": "24 bits erased, exactly (2.8124e-04 operation-equivalents, 6.8903e-20 J)",
+   "holds": true,
+   "mark": "N1",
+   "predicted": "met"
+  },
+  {
+   "claim": "but that bill can genuinely be avoided: a dirty ancilla supports reversible computation with no initialisation and no erasure, whatever state it starts in",
+   "figure": "bijection over all 64 workspace states, 0 bits erased, exact round trip on 64 of them, and the visible result is a XOR f on all 56 dirty starts",
+   "holds": true,
+   "mark": "N2",
+   "predicted": "met -- the mechanism the intuition reaches for works"
+  },
+  {
+   "claim": "holding a carrier deterministic is a real bill -- but only at a badly chosen checkpoint: the gate round has order 3, so at a round count divisible by 3 the carrier is back in the code and the bill is zero",
+   "figure": "95.90% of 512 genuine Golay codewords leave the code after one round, but round_forward applied 3 times is the identity -- every codeword returns exactly to itself at round counts divisible by 3, so the 12-bit normalisation is avoidable by choosing the checkpoint",
+   "holds": true,
+   "mark": "N3",
+   "predicted": "met -- and this corrects the stronger claim made earlier in this study"
+  },
+  {
+   "claim": "and yet computing from noise is NOT cheaper at these constants, because what it saves is erasure and what it spends is operations -- the same exchange rate again",
+   "figure": "saves 23 bits (2.6952e-04 operation-equivalents) and spends 768 extra operations; break even needs 65538622.03 bits saved, so it falls short by a factor of 2849505.31",
+   "holds": true,
+   "mark": "N4",
+   "predicted": "met -- the intuition is right about the mechanism and wrong about the cost"
+  }
+ ],
+ "marks_holding": 4,
+ "noise_native": {
+  "R": {
+   "decimal": 85336.74743249879,
+   "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+  },
+  "bits_actually_saved": {
+   "decimal": 23.0,
+   "fraction": "23"
+  },
+  "bits_of_erasure_the_noise_native_route_saves": {
+   "decimal": 23.0,
+   "fraction": "23"
+  },
+  "blocks": 8,
+  "break_even_bits_that_must_be_saved": {
+   "decimal": 65538622.02815907,
+   "fraction": "273571777857401063483739530994337310300256495206400000000000/4174207046035531476720780087275990324047056484669973"
+  },
+  "dirty_ancilla": {
+   "bits_erased": 0,
+   "break_even_ancilla_bits_for_one_extra_operation": {
+    "decimal": 85336.74743249879,
+    "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+   },
+   "clean_ancilla_states_checked": 8,
+   "copy_out_costs_operation_equivalents": {
+    "decimal": 2.0,
+    "fraction": "2"
+   },
+   "copy_out_operations_needed": 2,
+   "dirty_ancilla_is_cheaper": false,
+   "dirty_ancilla_states_checked": 56,
+   "initialisation_bits_this_avoids": 3,
+   "initialisation_heat_avoided_J": {
+    "decimal": 8.612936655236172e-21,
+    "fraction": "4174207046035531476720780087275990324047056484669973/484643880841484310309912717889628171592007680000000000000000000000000000"
+   },
+   "initialisation_saved_operation_equivalents": {
+    "decimal": 3.515484349075988e-05,
+    "fraction": "4174207046035531476720780087275990324047056484669973/118737750806163656025928615882958902040041881600000000000"
+   },
+   "map_is_a_bijection": true,
+   "mask": "011",
+   "round_trip_is_exact": true,
+   "states_returned_by_applying_it_twice": 64,
+   "visible_result_correct_with_a_clean_ancilla": true,
+   "visible_result_is_a_xor_f_with_a_dirty_ancilla": true,
+   "what_it_means": "the workspace can be used dirty and left dirty: no initialisation, no erasure, exact return -- but the saving is erasure and the price is operations",
+   "workspace_states": 64
+  },
+  "extra_operations_it_spends": 768,
+  "initialisation": {
+   "bits_erased": 24,
+   "exact": true,
+   "landauer_J_lower": {
+    "decimal": 6.890349324188938e-20,
+    "fraction": "4174207046035531476720780087275990324047056484669973/60580485105185538788739089736203521449000960000000000000000000000000000"
+   },
+   "landauer_J_upper": {
+    "decimal": 6.890349324188938e-20,
+    "fraction": "834841409207106295345160507049825558631452708553489/12116097021037107757747817947240704289800192000000000000000000000000000"
+   },
+   "operation_equivalents": {
+    "decimal": 0.00028123874792607904,
+    "fraction": "4174207046035531476720780087275990324047056484669973/14842218850770457003241076985369862755005235200000000000"
+   },
+   "rendered": "2.8124e-04",
+   "temperature_rise_K_lower": {
+    "decimal": 8.449232770311388e-17,
+    "fraction": "4174207046035531476720780087275990324047056484669973/49403385603278806882216727679873971741660282880000000000000000000000"
+   },
+   "what_it_means": "a machine that starts from a known state pays this before it computes anything; one that starts from whatever was already there pays nothing",
+   "width_bits": 24
+  },
+  "maintenance": {
+   "codewords_tested": 512,
+   "correction": "this corrects the earlier claim that a carrier under these gates must be normalised and that reversible gates do not touch the bill: the round has order 3, so at a checkpoint divisible by 3 the carrier is back in the code and the bill is zero",
+   "every_codeword_returns_at_multiples_of_the_period": true,
+   "expected_bits_erased_per_round_if_checkpointing_every_round": {
+    "decimal": 11.5078125,
+    "fraction": "1473/128"
+   },
+   "expected_bits_erased_per_round_with_a_chosen_checkpoint": {
+    "decimal": 0.0,
+    "fraction": "0"
+   },
+   "gate_round_period": 3,
+   "maintenance_is_avoidable_by_checkpoint_choice": true,
+   "maintenance_operation_equivalents_per_round_worst_case": {
+    "decimal": 0.00013485178245283675,
+    "fraction": "2049535659603445955069903022852511249107104733972956743/15198432103188947971318862833018739461125360844800000000000"
+   },
+   "normalisation_bits_each": 12,
+   "per_round": [
+    {
+     "after_rounds": 1,
+     "codewords_tested": 512,
+     "left_the_code": 491,
+     "returned_exactly_to_the_start": 21,
+     "round_count_divisible_by_period": false,
+     "share": {
+      "decimal": 0.958984375,
+      "fraction": "491/512"
+     }
+    },
+    {
+     "after_rounds": 2,
+     "codewords_tested": 512,
+     "left_the_code": 491,
+     "returned_exactly_to_the_start": 21,
+     "round_count_divisible_by_period": false,
+     "share": {
+      "decimal": 0.958984375,
+      "fraction": "491/512"
+     }
+    },
+    {
+     "after_rounds": 3,
+     "codewords_tested": 512,
+     "left_the_code": 0,
+     "returned_exactly_to_the_start": 512,
+     "round_count_divisible_by_period": true,
+     "share": {
+      "decimal": 0.0,
+      "fraction": "0"
+     }
+    }
+   ],
+   "rendered": "1.3485e-04",
+   "round_cubed_is_the_identity": true,
+   "rounds_measured": 3,
+   "share_leaving_after_one_round": {
+    "decimal": 0.958984375,
+    "fraction": "491/512"
+   },
+   "share_leaving_after_one_round_rendered": "95.90%",
+   "share_leaving_at_multiples_of_the_period": {
+    "decimal": 0.0,
+    "fraction": "0"
+   },
+   "what_it_means": "holding a carrier deterministic is a real bill at a badly chosen checkpoint and no bill at all at a well chosen one"
+  },
+  "margin_operation_equivalents": {
+   "decimal": -767.9997304795332,
+   "fraction": "-11894420950027782811587633322451969693586045309743515330027/15487532713847433394686341202125074179135897600000000000"
+  },
+  "mask": "011",
+  "noise_native_is_cheaper": false,
+  "noise_native_route": {
+   "bits_erased": 1,
+   "operation_equivalents": {
+    "decimal": 792.0000117182811,
+    "fraction": "282120900089651892753137868058690438523129834728656484669973/356213252418490968077785847648876706120125644800000000000"
+   },
+   "operations": 792,
+   "samples_for_confidence": 33
+  },
+  "operation_equivalents_saved": {
+   "decimal": 0.00026952046676249246,
+   "fraction": "4174207046035531476720780087275990324047056484669973/15487532713847433394686341202125074179135897600000000000"
+  },
+  "operation_equivalents_spent": {
+   "decimal": 768.0,
+   "fraction": "768"
+  },
+  "reached_a_verdict": true,
+  "rule": "computing from noise wins only when the erasure it avoids exceeds R bits for every extra operation it spends on confidence -- the same exchange rate as everything else here",
+  "sampling": {
+   "error_probability_there": {
+    "decimal": 0.0009509599956171567,
+    "fraction": "35084231326971293/36893488147419103232"
+   },
+   "least_odd_samples": 33,
+   "operations_at_one_operation_per_reading": 33,
+   "p_correct_each_reading": {
+    "decimal": 0.75,
+    "fraction": "3/4"
+   },
+   "reached_target": true,
+   "samples_needed_rendered": "33",
+   "target_error": {
+    "decimal": 0.001,
+    "fraction": "1/1000"
+   },
+   "what_it_means": "confidence is bought with operations, and operations are the expensive axis"
+  },
+  "standard_route": {
+   "bits_erased": {
+    "decimal": 24.0,
+    "fraction": "24"
+   },
+   "bits_erased_from_initialisation": 24,
+   "bits_erased_from_maintenance": {
+    "decimal": 0.0,
+    "fraction": "0"
+   },
+   "checkpoint_is_well_chosen": true,
+   "maintenance_best_case_bits": {
+    "decimal": 0.0,
+    "fraction": "0"
+   },
+   "maintenance_worst_case_bits": {
+    "decimal": 34.5234375,
+    "fraction": "4419/128"
+   },
+   "operation_equivalents": {
+    "decimal": 24.000281238747927,
+    "fraction": "356217426625537003609262568428963982110449691856484669973/14842218850770457003241076985369862755005235200000000000"
+   },
+   "operations": 24
+  },
+  "the_saving_falls_short_by_a_factor_of": {
+   "decimal": 2849505.305572133,
+   "fraction": "11894425124234828847119110043232056969576369356800000000000/4174207046035531476720780087275990324047056484669973"
+  },
+  "thermal_mass_J_per_K": {
+   "decimal": 0.0008155,
+   "fraction": "1631/2000000"
+  }
+ },
+ "verdict": "The standard model does pay twice -- once to initialise and once to erase -- and a machine really can avoid the first payment, because a dirty ancilla supports reversible computation with no initialisation at all.  But at this substrate's constants, computing from noise costs more, not less: what it saves is erasure, which is nearly free at 1 part in 85,337 of an operation per bit, and what it must buy is confidence, which is bought with operations.  The intuition is right about the mechanism and wrong about the bill."
+}

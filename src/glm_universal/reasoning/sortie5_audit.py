@@ -68,7 +68,7 @@ exact fifth-sortie audit, reached by ``tool sortie five``).*
 from __future__ import annotations
 
 import ast
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 import re
 from fractions import Fraction
@@ -138,7 +138,7 @@ def folder_files() -> Dict[str, Dict[str, Any]]:
         rel = path.relative_to(root).as_posix()
         data = path.read_bytes()
         out[rel] = {"bytes": len(data),
-                    "sha256": hashlib.sha256(data).hexdigest()}
+                    "sha256": integrity_stream.sha256(data).hexdigest()}
     return out
 
 

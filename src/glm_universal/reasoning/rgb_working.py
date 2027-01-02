@@ -20,7 +20,7 @@ module exists.  The result is reached by ``tool rgb working`` and
 from __future__ import annotations
 
 import ast
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 import re
 from collections import Counter
@@ -180,7 +180,7 @@ def folder_snapshot() -> Dict[str, object]:
             continue
         pairs.append((relative.as_posix(), path))
     pairs.sort()
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     total = 0
     kinds = Counter()
     for relative, path in pairs:
@@ -189,7 +189,7 @@ def folder_snapshot() -> Dict[str, object]:
         total += len(data)
         digest.update(relative.encode("utf-8"))
         digest.update(b"\0")
-        digest.update(hashlib.sha256(data).digest())
+        digest.update(integrity_stream.sha256(data).digest())
     cache = _cache_files()
     result: Dict[str, object] = {
         "files": len(pairs),
@@ -491,7 +491,7 @@ def _doc_hash_claims(doc_name: str) -> List[Dict[str, object]]:
                 continue
             path = existing[-1]
             claimed = hashes[0]
-            actual = hashlib.sha256(PARENT.joinpath(path).read_bytes()).hexdigest()
+            actual = integrity_stream.sha256(PARENT.joinpath(path).read_bytes()).hexdigest()
             claims.append({
                 "document": doc_name,
                 "line": line_no,
@@ -548,7 +548,7 @@ def _documents_report(objs: Dict[str, dict], static: Dict[str, object]) -> Dict[
             "working/phase5_step41_reversible_read_perspectives.json": {
                 "claimed": STEP41_CLAIMED_SHA,
                 "actual": STEP41_ACTUAL_SHA,
-                "actual_matches_file": hashlib.sha256(
+                "actual_matches_file": integrity_stream.sha256(
                     ITEM.joinpath("phase5_step41_reversible_read_perspectives.json").read_bytes()
                 ).hexdigest() == STEP41_ACTUAL_SHA,
             },
@@ -1714,7 +1714,7 @@ def _verify_steps_32_38(objs: Dict[str, dict], bad: List[str], counts: Dict[str,
     step38_sha = {}
     for name, obj in objs.items():
         if obj.get("format") == "C3R5-STEP38-MODEL-PERSISTENCE-REUSE-JSON":
-            step38_sha[name] = hashlib.sha256(ITEM.joinpath(name).read_bytes()).hexdigest()
+            step38_sha[name] = integrity_stream.sha256(ITEM.joinpath(name).read_bytes()).hexdigest()
 
     for format_name, label in (
         ("C3R5-STEP39-MODEL-USE-GATE-JSON", "step39"),
@@ -1733,7 +1733,7 @@ def _verify_steps_32_38(objs: Dict[str, dict], bad: List[str], counts: Dict[str,
             if not artifact_path.is_file():
                 bad.append(tag + ": source artifact absent")
             else:
-                actual_sha = hashlib.sha256(artifact_path.read_bytes()).hexdigest()
+                actual_sha = integrity_stream.sha256(artifact_path.read_bytes()).hexdigest()
                 if actual_sha != obj.get("source_artifact_sha256"):
                     bad.append(tag + ": source artifact sha")
             if obj.get("all_source_checks_pass") is not True:
@@ -2022,7 +2022,7 @@ def _verify_audio_steps(objs: Dict[str, dict], bad: List[str], counts: Dict[str,
         counts["step42_files"] = 2
 
     # Step 43
-    step42_script_sha = hashlib.sha256(
+    step42_script_sha = integrity_stream.sha256(
         SCRIPTS.joinpath("tct_phase5_step42_persisted_audio_replay.py").read_bytes()).hexdigest()
     files = [(name, obj) for name, obj in sorted(objs.items())
              if obj.get("format") == "C3R5-STEP43-MODEL-REUSE-HORIZONS-JSON"]
@@ -2159,7 +2159,7 @@ def _verify_audio_steps(objs: Dict[str, dict], bad: List[str], counts: Dict[str,
         counts["step43_files"] = 2
 
     # Step 44
-    step44_script_sha = hashlib.sha256(
+    step44_script_sha = integrity_stream.sha256(
         SCRIPTS.joinpath("tct_phase5_step44_compact_persisted_model.py").read_bytes()).hexdigest()
     files = [(name, obj) for name, obj in sorted(objs.items())
              if obj.get("format") == "C3R5-STEP44-COMPACT-PERSISTED-MODEL-JSON"]
@@ -2304,7 +2304,7 @@ def _verify_audio_steps(objs: Dict[str, dict], bad: List[str], counts: Dict[str,
             bad.append(tag + ": step42 script sha")
         if review.get("step44_script_sha256") != step44_script_sha:
             bad.append(tag + ": step44 script sha")
-        full_sha = hashlib.sha256(ITEM.joinpath("phase5_step44_compact_persisted_model.json").read_bytes()).hexdigest()
+        full_sha = integrity_stream.sha256(ITEM.joinpath("phase5_step44_compact_persisted_model.json").read_bytes()).hexdigest()
         if review.get("step44_artifact_sha256") != full_sha:
             bad.append(tag + ": step44 artifact sha")
         schema = review.get("schema", {})

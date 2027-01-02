@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Measured exactly and read only: the three folders are read and their claims hold; `scale` is declared `implemented_tested` in the capability registry but refused as an unknown operation contract by the transfer lookup; the supplied item is unchanged and all six marks P1, R1, C1, C2, A1 and I1 are met.
+
+
 ---
 
 *Created 20 December 2026 by the intake round of Phase 417 (directives D13, D22 and D23): the pre-registration of the three unread folders left by `cent_compiler_v12` in `CENT_WHEELS_STUDY.md` §The folders, one at a time, written before any module of this round exists.*

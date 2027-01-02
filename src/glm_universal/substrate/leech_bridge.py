@@ -16,7 +16,7 @@ module exists.  The result is reached by ``tool leech bridge`` and
 from __future__ import annotations
 
 import ast
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 from collections import Counter
 from fractions import Fraction
@@ -66,7 +66,7 @@ def _folder_pairs() -> List[Tuple[str, Path]]:
 def folder_snapshot() -> Dict[str, object]:
     """Count files, bytes, suffixes and the folder digest; no cache files."""
     pairs = _folder_pairs()
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     counts = Counter()
     total_bytes = 0
     for relative, path in pairs:
@@ -74,7 +74,7 @@ def folder_snapshot() -> Dict[str, object]:
         total_bytes += len(data)
         digest.update(relative.encode("utf-8"))
         digest.update(b"\0")
-        digest.update(hashlib.sha256(data).digest())
+        digest.update(integrity_stream.sha256(data).digest())
         if path.suffix == ".py":
             counts["python"] += 1
         elif path.suffix == ".json":

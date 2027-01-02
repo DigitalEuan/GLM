@@ -1,0 +1,57 @@
+{
+ "code_dimension_bits": 12,
+ "codewords": 4096,
+ "coset_leader_size_census": {
+  "1": 2325,
+  "6": 1771
+ },
+ "erasure_of_either_route_bits": 12,
+ "gate_round_conserves_syndrome": false,
+ "landauer_J_lower": {
+  "decimal": 3.445174662094469e-20,
+  "fraction": "4174207046035531476720780087275990324047056484669973/121160970210371077577478179472407042898001920000000000000000000000000000"
+ },
+ "landauer_J_upper": {
+  "decimal": 3.445174662094469e-20,
+  "fraction": "834841409207106295345160507049825558631452708553489/24232194042074215515495635894481408579600384000000000000000000000000000"
+ },
+ "legacy_snap_erases_bits": 12,
+ "legacy_snap_fixed_those_codewords": 64,
+ "legacy_snap_fixes_codewords": true,
+ "legacy_snap_is_total": true,
+ "legacy_snap_sampled_codewords": 64,
+ "normalisation_is_avoidable_under_these_gates": false,
+ "parity_rank_over_F2": 12,
+ "refusal_erases_nothing": true,
+ "refusal_share": {
+  "decimal": 0.432373046875,
+  "fraction": "1771/4096"
+ },
+ "sampled_answered": 40,
+ "sampled_answers_that_are_codewords": 40,
+ "sampled_refused": 24,
+ "sampled_words": 64,
+ "substrate_bits": 24,
+ "syndrome_erases_bits": 12,
+ "syndrome_erasure_is_exact": true,
+ "syndrome_map_is_surjection": true,
+ "syndrome_values": 4096,
+ "syndrome_values_seen_under_the_gates": [
+  4,
+  7
+ ],
+ "syndromes_total": 4096,
+ "syndromes_where_complete_decoder_refuses": 1771,
+ "temperature_rise_K_lower": {
+  "decimal": 4.224616385155694e-17,
+  "fraction": "4174207046035531476720780087275990324047056484669973/98806771206557613764433455359747943483320565760000000000000000000000"
+ },
+ "temperature_rise_K_upper": {
+  "decimal": 4.224616385155694e-17,
+  "fraction": "834841409207106295345160507049825558631452708553489/19761354241311522752886691071949588696664113152000000000000000000000"
+ },
+ "thermal_mass_J_per_K": {
+  "decimal": 0.0008155,
+  "fraction": "1631/2000000"
+ }
+}

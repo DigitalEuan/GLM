@@ -1,0 +1,97 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 1 January 2027 (study_manifest --sync).
+
+controls: []
+deciding_figure: '5 of 5 marks R1-R5 met: `tool rule demos 0, 0 -> 0 ? 2, 2` asks for input `1, 1` with
+  add 2, subtract 0, reverse subtract 0, multiply 1, average 1; the reply `1, 1 -> 2` reads `add` and
+  answers `4`; `1, 1 -> 1` asks again at input `1, 2` and `1, 2 -> 2` reads `multiply` and answers `4`;
+  `1, 1 -> 7` stays a `law` refusal; a unary turn `0 -> 0 ? 5` asks for input `1` and the reply `1 ->
+  2` reads `double` and answers `10`; 0 wrong; 0 float sites; 4 focused tests pass.'
+directives:
+- D21
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/rule_induction_demos.py
+  - reasoning/timed_question.py
+  - runtime/colour_question.py
+  - runtime/conversation.py
+  - runtime/rule_demo_question.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: RULE_DEMO_CONVERSATION_STUDY.md
+  test:
+  - test_rule_demo_conversation.py
+  - test_wiring_round.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: RULE_DEMO_CONVERSATION_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: When `tool rule demos` refuses a demonstration read as ambiguous and asks for a separating demonstration,
+  can the conversation hold that ask open across turns, read the reply as a new worked demonstration and
+  answer the original pair, for binary and unary demonstrations alike, without a wrong answer and without
+  moving any existing answer?
+recomputed_by: '`glm_universal.runtime.rule_demo_question.rule_demo_question_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-declared-cases
+  heading: 2. Declared cases
+- anchor: 3-marks-declared-before-code
+  heading: 3. Marks declared before code
+- anchor: 4-what-this-study-does-not-claim
+  heading: 4. What this study does not claim
+- anchor: 5-files-and-status
+  heading: 5. Files and status
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The rule-demo ask held open across turns — a separating demonstration read back in the conversation
+verdict: 'Yes. The conversation now holds a rule-demo ask open: an ambiguous `tool rule demos` turn leaves
+  a question open that names the separating input and each tied rule''s exact answer; a reply giving a
+  rational answer or a worked demonstration for that input is read back as a new demonstration, the question
+  is rewritten with that demonstration before `?`, and the unique rule answers the original pair; a reply
+  that fits no tied rule stays the reader''s refusal; an off-input or malformed reply is refused by the
+  question layer and the ask stays open. All five declared marks R1-R5 are met across the declared cases
+  A-G with 0 wrong, and 4 focused tests pass.'
+wobble_deps: []

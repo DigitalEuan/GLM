@@ -40,6 +40,10 @@ causes), the CLI handler ``tools ties-ladder-frozen``, and the working
 ``budget_guard_frozen.py`` and ``frozen_path.py``.  The earlier stand-in of
 29 October 2026 returned zero counts without measuring.*
 
+*Last altered 31 December 2026 (Phase 553): the digest covers every
+per-study store the answers quote, by pattern; the stored measurement is
+unchanged.*
+
 Last altered 31 October 2026 (repository check: the measurement made
 genuine).
 """
@@ -50,6 +54,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .. import integrity
+from .. import quoted_measurements as qm
 from . import declared_causes as dc
 
 __all__ = [
@@ -106,6 +111,7 @@ _SOURCES: Tuple[str, ...] = (
     "runtime/parser.py",
     "runtime/stepwise.py",
     "evaluation/cases.py",
+    "quoted_measurements.py",
 )
 
 _cache: Optional[Dict[str, object]] = None
@@ -186,11 +192,13 @@ def compute(session=None) -> Dict[str, object]:
 
 
 def module_digest() -> str:
+    """One digest over the sources, the baseline if present and every
+    per-study store the answers quote (Phase 553)."""
     root = _HERE.parent
-    paths = [root / n for n in sorted(set(_SOURCES))]
+    names = set(_SOURCES) | set(qm.store_digest(DATA_PATH))
     if BASELINE_PATH.is_file():
-        paths.append(BASELINE_PATH)
-    return integrity.tree_digest(paths, root)
+        names.add(BASELINE_PATH.relative_to(root).as_posix())
+    return integrity.tree_digest([root / n for n in sorted(names)], root)
 
 
 def measure() -> Dict[str, object]:

@@ -2,14 +2,14 @@
  "answered": 22,
  "bands": {
   "low": {
-   "agree": 6,
-   "rate": "6/13",
-   "terms": 13
+   "agree": 7,
+   "rate": "1/2",
+   "terms": 14
   },
   "middle": {
-   "agree": 4,
-   "rate": "4/9",
-   "terms": 9
+   "agree": 3,
+   "rate": "3/8",
+   "terms": 8
   },
   "top": {
    "agree": 0,
@@ -24,13 +24,13 @@
    "terms": 7
   },
   "middle": {
-   "agree": 4,
-   "rate": "4/7",
+   "agree": 3,
+   "rate": "3/7",
    "terms": 7
   },
   "top": {
-   "agree": 2,
-   "rate": "1/4",
+   "agree": 3,
+   "rate": "3/8",
    "terms": 8
   }
  },
@@ -45,29 +45,29 @@
  "met": 2,
  "refused": [
   {
-   "refusal": "the corpus mentions 'TGIC' in 155 sentences of 67 documents but no sentence defines it by a declared pattern",
+   "refusal": "the corpus mentions 'TGIC' in 157 sentences of 68 documents but no sentence defines it by a declared pattern",
    "term": "TGIC"
   },
   {
-   "refusal": "the corpus mentions 'Construction A/B/C' in 34 sentences of 21 documents but no sentence defines it by a declared pattern",
+   "refusal": "the corpus mentions 'Construction A/B/C' in 36 sentences of 22 documents but no sentence defines it by a declared pattern",
    "term": "Construction A/B/C"
   },
   {
-   "refusal": "the corpus mentions 'Hull certificate' in 42 sentences of 17 documents but no sentence defines it by a declared pattern",
+   "refusal": "the corpus mentions 'Hull certificate' in 44 sentences of 18 documents but no sentence defines it by a declared pattern",
    "term": "Hull certificate"
   },
   {
-   "refusal": "the corpus mentions 'Query kind' in 360 sentences of 138 documents but no sentence defines it by a declared pattern",
+   "refusal": "the corpus mentions 'Query kind' in 362 sentences of 139 documents but no sentence defines it by a declared pattern",
    "term": "Query kind"
   },
   {
-   "refusal": "the corpus mentions 'Licensing' in 154 sentences of 67 documents but no sentence defines it by a declared pattern",
+   "refusal": "the corpus mentions 'Licensing' in 156 sentences of 68 documents but no sentence defines it by a declared pattern",
    "term": "Licensing"
   }
  ],
  "rows": [
   {
-   "address": "archive/MASTER_PLAN_ARCHIVE.md#p60.s1",
+   "address": "src/glm_universal/reasoning/information_loss.py#p22.s0",
    "agrees": true,
    "band": "low",
    "grade": 3,
@@ -78,7 +78,7 @@
     "written": false
    },
    "score": 1,
-   "source": "archive or supplied",
+   "source": "docstring",
    "strength": 2,
    "support": 3,
    "term": "Carrier"
@@ -375,18 +375,18 @@
   {
    "address": "archive/DEVELOPMENT_NOTES_ARCHIVE.md#p223.s0",
    "agrees": true,
-   "band": "middle",
+   "band": "low",
    "grade": 3,
    "parts": {
-    "half": true,
+    "half": false,
     "strongest": false,
     "two": true,
     "written": false
    },
-   "score": 2,
+   "score": 1,
    "source": "archive or supplied",
    "strength": 1,
-   "support": 6,
+   "support": 4,
    "term": "Tier 0"
   },
   {
@@ -441,7 +441,7 @@
    "term": "Sandbox"
   }
  ],
- "source_digest": "4ca7d53cce59ac308c0fca445f6ba1a4db62cb88a4533ab84b407c246b08af48",
+ "source_digest": "b46e2727b9644a252779cc482c3b098c859929901b7ddb167fb1542c8af2647d",
  "taken": 5,
  "terms": 27,
  "two_way": {

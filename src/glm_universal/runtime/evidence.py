@@ -13,7 +13,8 @@ Declared rules (the module's contract; the test suite pins each):
 
 * **status**: ``answered`` | ``refused`` | ``open`` | ``contradicted``.
   A refusal in words by the evaluation's markers is ``refused``.
-* **evidence** (by query kind): ``lattice`` | ``register`` |
+* **evidence** (read from the computation for answered planner and
+  grammar results, else by query kind): ``lattice`` | ``register`` |
   ``computation`` | ``certificate`` | ``corpus`` | ``self-report`` |
   ``tool`` | ``dialogue`` (added when replies were read).
 * **theorems**: the ``GLM.``-qualified names cited in the answer, in
@@ -221,6 +222,14 @@ _KIND_TO_EVIDENCE: Dict[str, str] = {
 #: Default evidence kind for an unknown Solution.kind.
 _DEFAULT_EVIDENCE = "computation"
 
+#: Plan faculty -> primary evidence kind (Phase 569).  A template-less plan
+#: machine states its faculty in ``expected["faculty"]``.
+_FACULTY_EVIDENCE: Dict[str, str] = {
+    "table": "register",
+    "derive": "computation",
+    "address": "lattice",
+}
+
 #: Theorem-name pattern: ``GLM.<Module>.<Name>`` (with optional further dots).
 #: A ``GLM.``-qualified name.  Lean's prime is allowed at the end of a
 #: component (``foo'``), so a Python ``repr``'s closing quote after a name is
@@ -238,6 +247,36 @@ def _evidence_for_kind(kind: str) -> str:
         return _KIND_TO_EVIDENCE[kind]
     head = kind.split(":", 1)[0]
     return _KIND_TO_EVIDENCE.get(head, _DEFAULT_EVIDENCE)
+
+
+def _computation_reading(solution: Any, kind: str) -> Tuple[str, str]:
+    """``(primary evidence kind, rule source)`` read from the computation
+    that ran (EVIDENCE_KIND_STUDY, Phase 569).
+
+    The declared order is: a lattice projection product in the payload, else
+    the executed script template (exact, then its part before the first
+    ``_``), else the plan faculty, else the query-kind fallback.
+    """
+    payload = getattr(solution, "payload", None) or {}
+    if isinstance(payload, Mapping) and payload.get("lattice_projection"):
+        return "lattice", "payload:lattice_projection"
+    spec = getattr(solution, "script_spec", None) or {}
+    template = spec.get("template") if isinstance(spec, Mapping) else None
+    if isinstance(template, str) and template:
+        found = _KIND_TO_EVIDENCE.get(template) or _KIND_TO_EVIDENCE.get(
+            template.split("_", 1)[0])
+        if found:
+            return found, "template:" + template
+    expected = getattr(solution, "expected", None) or {}
+    faculty = expected.get("faculty") if isinstance(expected, Mapping) else None
+    if isinstance(faculty, str) and faculty in _FACULTY_EVIDENCE:
+        return _FACULTY_EVIDENCE[faculty], "faculty:" + faculty
+    return _evidence_for_kind(kind), "fallback"
+
+
+def _computation_evidence(solution: Any, kind: str) -> str:
+    """The primary evidence kind read from the computation that ran."""
+    return _computation_reading(solution, kind)[0]
 
 
 def _surface_for_kind(kind: str) -> str:
@@ -515,7 +554,11 @@ def from_solution(question: str, solution: Any,
     answer = getattr(solution, "answer", "") or ""
     status = _solution_status(solution)
     refusal = _solution_refusal(solution)
-    evidence_kind = _evidence_for_kind(kind)
+    # EVIDENCE_KIND_STUDY (Phase 569): an answered solution reads its primary
+    # evidence from the computation that ran; a refusal keeps its query kind.
+    evidence_kind = (_computation_evidence(solution, kind)
+                     if status in ("answered", "open")
+                     else _evidence_for_kind(kind))
     theorems, theorems_declared = cited_theorems(answer + "\n" + refusal)
     budget = _solution_budget(solution)
     tie = _solution_tie(solution)
@@ -601,10 +644,14 @@ def from_routed(question: str, routed: Any,
 
     * ``planner`` / ``grammar`` -- delegates to :func:`from_solution`.
     * ``toolbox`` -- a tool verdict; evidence ``tool``, no column 3.
-    * ``reverse`` -- a reverse-TCT verdict; no column 3.
-    * ``python`` -- a python-speech payload; no column 3.
-    * ``frames`` -- a frame verdict; no column 3.
-    * ``engineering`` -- an engineering solution; no column 3.
+    * ``reverse`` -- a reverse-TCT verdict; column 3 is its rendered
+      certificate script (Phase 551).
+    * ``python`` -- a python-speech payload; column 3 is its own script
+      (Phase 551).
+    * ``frames`` -- a frame verdict; column 3 is the reading's own script
+      (Phase 551).
+    * ``engineering`` -- an engineering solution; column 3 is the replay
+      script its payload carries (Phase 552).
     """
     surface = getattr(routed, "surface", "") or ""
     answered = getattr(routed, "answered", False)
@@ -631,13 +678,30 @@ def from_routed(question: str, routed: Any,
     evidence = ("tool",) if surface == "toolbox" else (
         _evidence_for_kind(getattr(payload, "kind", "")) if payload
         else _DEFAULT_EVIDENCE,)
+    column_source = (payload if payload is not None
+                     else getattr(solution, "payload", None))
+    has_column2, script = _payload_column3(surface, column_source)
+    has_column3 = bool(script)
+    replayed: Optional[bool] = None
     if answered:
         status = "answered"
         refusal = ""
+        boundary = "checkable" if (has_column2 or has_column3) \
+            else "uncertified"
+        if replay and has_column3:
+            verdict = _replay_column3(surface, script)
+            if verdict is True:
+                replayed, boundary = True, "certified"
+            elif verdict is False:
+                replayed, boundary = False, "uncertified"
+            else:
+                replayed = None
+                boundary = "checkable" if has_column2 else "uncertified"
     else:
         status = "refused"
         refusal = (text if refused_in_words(text) else "") or \
             "the surface refused without naming a reason"
+        boundary = "refused"
     theorems, theorems_declared = cited_theorems(text) if answered else ((), ())
 
     return Result(
@@ -650,14 +714,88 @@ def from_routed(question: str, routed: Any,
         evidence=evidence,
         witness=(),
         theorems=theorems,
-        boundary="uncertified",  # no column 3 on these surfaces
+        boundary=boundary,
         budget={"steps": 1} if answered else {},
         ambiguity=(),
         refusal=refusal,
         history=(),
-        replayed=None,
+        replayed=replayed,
         theorems_declared=theorems_declared,
     )
+
+
+# Last altered 1 January 2027 (Phase 570 review: _computation_reading returns
+# the kind and its rule source, so the study report reads the one rule).
+# Last altered 1 January 2027 (Phase 569: an answered planner or grammar
+# solution reads its primary evidence kind from the computation that ran —
+# a lattice projection product, else its script template, else its plan
+# faculty, else the query-kind fallback; EVIDENCE_KIND_STUDY.md).
+
+# Last altered 31 December 2026 (Phase 552: the engineering surface's column
+# 3 is the replay script its solution payload carries; _payload_column3 reads
+# it from that payload and _replay_column3 runs it in a fresh interpreter, so
+# an engineering answer is checkable without replay and certified with
+# replay.)
+
+# Last altered 31 December 2026 (Phase 551: the frames, reverse and Python
+# surfaces carry their column 3 into the result model: _payload_column3 reads
+# the script a routed payload already carries, and _replay_column3 runs it
+# under an isolated interpreter.  The answer and every other field do not
+# move; a refused verdict keeps boundary ``refused`` and ``replayed=None``.)
+
+def _payload_column3(surface: str, payload: Any) -> Tuple[bool, str]:
+    """``(column 2 present, column-3 script)`` of a routed payload (Phase 551).
+
+    ``frames`` reads the reading's own ``script`` and ``column2`` text,
+    ``python`` reads the speech payload's ``column3`` script and ``column2``
+    lines, ``reverse`` renders the certificate script of an answered reverse
+    answer, and ``engineering`` reads the column-2 working and column-3
+    script of its solution payload (Phase 552).  The other surfaces carry no
+    column 3.
+    """
+    if payload is None:
+        return False, ""
+    if surface == "frames":
+        return (bool(getattr(payload, "column2", "")),
+                getattr(payload, "script", "") or "")
+    if surface == "python":
+        return (bool(getattr(payload, "column2", ())),
+                getattr(payload, "column3", "") or "")
+    if surface == "reverse":
+        if not getattr(payload, "answered", False):
+            return False, ""
+        try:
+            from ..reasoning import reverse_tct_script as rs
+            from .tct_engine import package_root
+            script = rs.render_script(payload, str(package_root()))
+        except Exception:
+            script = ""
+        return bool(getattr(payload, "column2", ())), script or ""
+    if surface == "engineering" and isinstance(payload, Mapping):
+        return (bool(payload.get("column2")),
+                str(payload.get("column3") or ""))
+    return False, ""
+
+
+def _replay_column3(surface: str, script: str) -> Optional[bool]:
+    """Run a surface's column-3 script: True when it verifies, False when it
+    does not, None when it could not be run (Phase 551).
+
+    A frame script is run by the frames' own gate (:func:`run_gate`); the
+    Python and reverse scripts run in a fresh isolated interpreter.
+    """
+    if not script:
+        return None
+    try:
+        if surface == "frames":
+            from . import question_frames as qf
+            ok, _ = qf.run_gate(script)
+            return bool(ok)
+        from . import python_tct
+        got = python_tct.run_column3(script)
+        return bool(got.get("verified"))
+    except Exception:
+        return None
 
 
 def _override_surface(r: Result, surface: str, answered: bool) -> Result:

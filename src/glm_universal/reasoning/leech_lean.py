@@ -20,7 +20,7 @@ the item's own lexer.  The marks P1-P5 and their bars are declared in
 """
 from __future__ import annotations
 
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 from dataclasses import dataclass
 from fractions import Fraction
@@ -121,16 +121,16 @@ def corpus_files() -> Tuple[Path, ...]:
 
 
 def _files_digest(paths: Sequence[Path], root: Path) -> str:
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     for path in paths:
         digest.update(path.relative_to(root).as_posix().encode("utf-8"))
         digest.update(b"\0")
-        digest.update(hashlib.sha256(path.read_bytes()).digest())
+        digest.update(integrity_stream.sha256(path.read_bytes()).digest())
     return digest.hexdigest()
 
 
 def _bytes_digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return integrity_stream.sha256(path.read_bytes()).hexdigest()
 
 
 @lru_cache(maxsize=1)
@@ -270,7 +270,7 @@ def permuted_addresses() -> Dict[str, Tuple[int, ...]]:
     book = load()
     ordered = sorted(book.parts)
     shuffled = sorted(ordered, key=lambda key: (
-        hashlib.sha256(f"{tasks.SEED}:{key}".encode("utf-8")).hexdigest(), key))
+        integrity_stream.sha256(f"{tasks.SEED}:{key}".encode("utf-8")).hexdigest(), key))
     return {key: book.parts[source].address
             for key, source in zip(shuffled, ordered)}
 

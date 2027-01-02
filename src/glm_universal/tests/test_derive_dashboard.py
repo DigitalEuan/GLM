@@ -2,6 +2,50 @@
 
 *Created 14 December 2026 (Phase 270, directive D24).*
 
+*Last altered 2 January 2027 (Phase 619, GROUP_BLOCK_DERIVATION_STUDY: the
+`group-block` plan replaces the `field` recall plan on both probe wordings
+of `chem-group`, so the plan split is derive 26 / table 4 on both sides, the
+`field` frame drops from 4 to 3 and `group-block` 1 appears on both sides,
+plans are named 31 canonical and 31 paraphrased, and the reader split stays
+typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on both
+sides; the reach totals stay 33 / 34 with 34 / 34 stable).*
+
+*Last altered 2 January 2027 (Phase 618, RETURNS_DERIVATION_STUDY: the
+`returns-derive` plan replaces the `returns` recall plan on both probe
+wordings of `prog-behaviour`, so the plan split is derive 25 / table 5 on
+both sides, the `returns` frame 1 is replaced by `returns-derive` 1 on both
+sides, plans are named 31 canonical and 31 paraphrased, and the reader split
+stays typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on
+both sides; the reach totals stay 33 / 34 with 34 / 34 stable).*
+
+*Last altered 2 January 2027 (Phase 617, RUNG_COUNT_DERIVATION_STUDY: the
+`rung-count` plan replaces the `count` recall plan on both probe wordings of
+`prog-count`, so the plan split is derive 24 / table 6 on both sides, the
+`count` frame 1 is replaced by `rung-count` 1 on both sides, plans are named
+31 canonical and 31 paraphrased, and the reader split stays typed planner 30
+correct / 1 refused, nl composition 2, grammar 1 on both sides; the reach
+totals stay 33 / 34 with 34 / 34 stable).*
+
+*Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: the
+`dimension-derive` plan derives the SI7 dimension from the declared unit on
+both probe wordings, moving the canonical `phys-dimension` answer from the
+nl composition reader to the typed planner; typed planner reads 30 correct /
+1 refused canonical and 30 correct / 1 refused paraphrased, nl composition
+reads 2 canonical and 2 paraphrased, the plan split is derive 23 / table 7
+on both sides, plans are named 31 canonical and 31 paraphrased, and
+dimension-derive replaces the dimension recall plan; the reach totals stay
+33 / 34 on both sides with 34 / 34 stable).*
+
+*Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: the
+`prime-limit` derive plan takes the ordinary ratio question on both sides
+and the seven derivation-law operations get typed `law-derivation` plans, so
+all 34 canonical answers are read by the planner surface, typed planner
+reads 29 correct / 1 refused canonical and 30 correct / 1 refused
+paraphrased, the plan split is derive 22 / table 7 canonical and derive 22 /
+table 8 paraphrased, plans are named 30 and 31, and the frames surface no
+longer reads a probe answer; the reach totals stay 33 / 34 on both sides
+with 34 / 34 stable).*
+
 *Last altered 23 December 2026 (Phase 480: the sky refusal is now read by
 the typed planner's `source-refusal` frame as a named refusal with empty
 faculty, so the grammar key leaves the reader split, typed planner reads 23
@@ -364,25 +408,25 @@ def test_the_probe_on_the_question_path_meets_the_reach_gate(reach):
 def test_the_question_path_says_whose_reading_each_verdict_is(reach):
     """``planner`` is the meaning reader, the typed planner and the grammar.
 
-    The first twenty probe questions and the seven school questions are read
-    by that one surface, so its name alone would let 27 of 34 be read as the
-    typed planner's own.  Inside it, the typed planner answers 23 and refuses
-    the one nl-unknown sky question by source refusal, and the meaning
-    composition reader answers 3.  The seven questions of the new laws are
-    read by the frames surface, and each answer is named there.
+    All 34 probe questions are read by the planner surface; inside it, the
+    typed planner answers 30 and refuses the one nl-unknown sky question by
+    source refusal, the meaning composition reader answers 2 and the grammar
+    answers 1, canonical.  On the paraphrased side the typed planner answers
+    30 and refuses 1, nl composition answers 2 and the grammar answers 1.
+    The dimension answers now carry a typed `dimension-derive` plan; no probe
+    answer stays on the frames surface.
     """
     got = reach
     assert got["by_surface"]["canonical"] == {
-        "planner": {"correct": 26, "wrong": 0, "refused": 1},
-        "frames": {"correct": 7, "wrong": 0, "refused": 0}}
+        "planner": {"correct": 33, "wrong": 0, "refused": 1}}
     assert got["by_reader"]["canonical"] == {
-        "typed planner": {"correct": 23, "wrong": 0, "refused": 1},
-        "nl composition": {"correct": 3, "wrong": 0, "refused": 0},
-        "frames": {"correct": 7, "wrong": 0, "refused": 0}}
-    assert got["by_reader"]["paraphrased"] == {
-        "typed planner": {"correct": 24, "wrong": 0, "refused": 1},
+        "typed planner": {"correct": 30, "wrong": 0, "refused": 1},
         "nl composition": {"correct": 2, "wrong": 0, "refused": 0},
-        "frames": {"correct": 7, "wrong": 0, "refused": 0}}
+        "grammar": {"correct": 1, "wrong": 0, "refused": 0}}
+    assert got["by_reader"]["paraphrased"] == {
+        "typed planner": {"correct": 30, "wrong": 0, "refused": 1},
+        "nl composition": {"correct": 2, "wrong": 0, "refused": 0},
+        "grammar": {"correct": 1, "wrong": 0, "refused": 0}}
     answers = got["answers"]
     assert len(answers) == 34
     assert answers["math-prime"]["canonical"] == {
@@ -397,25 +441,63 @@ def test_the_question_path_says_whose_reading_each_verdict_is(reach):
 
     #  The gate's other half: an answer carries the plan that gave it, and a
     #  named refusal carries its refusing plan with empty faculty.
-    assert got["plans_named"] == {"canonical": 24, "paraphrased": 25}
+    assert got["plans_named"] == {"canonical": 31, "paraphrased": 31}
+    assert answers["phys-dimension"] == {
+        "canonical": {"surface": "planner", "reader": "typed planner",
+                      "plan": "dimension-derive", "faculty": "derive"},
+        "paraphrased": {"surface": "planner", "reader": "typed planner",
+                        "plan": "dimension-derive", "faculty": "derive"}}
+    assert answers["math-ratio"] == {
+        "canonical": {"surface": "planner", "reader": "typed planner",
+                      "plan": "prime-limit", "faculty": "derive"},
+        "paraphrased": {"surface": "planner", "reader": "typed planner",
+                        "plan": "prime-limit", "faculty": "derive"}}
     assert answers["law-fft"]["canonical"] == {
-        "surface": "frames", "reader": "frames", "plan": "",
-        "faculty": ""}
+        "surface": "planner", "reader": "typed planner",
+        "plan": "law-derivation", "faculty": "derive"}
     assert answers["law-posterior"] == {
-        "canonical": {"surface": "frames", "reader": "frames", "plan": "",
-                     "faculty": ""},
-        "paraphrased": {"surface": "frames", "reader": "frames",
-                        "plan": "", "faculty": ""}}
+        "canonical": {"surface": "planner", "reader": "typed planner",
+                      "plan": "law-derivation", "faculty": "derive"},
+        "paraphrased": {"surface": "planner", "reader": "typed planner",
+                        "plan": "law-derivation", "faculty": "derive"}}
     assert got["by_frame"]["canonical"] == {
-        "arithmetic": 1, "compare": 1, "convert": 1, "count": 1,
-        "describe": 2, "field": 6, "gcd-lcm": 1, "prime": 1,
-        "returns": 1, "school": 7, "source-refusal": 1, "verify": 1}
+        "arithmetic": 1, "compare": 1, "convert": 1,
+        "describe": 2, "dimension-derive": 1, "field": 3, "gcd-lcm": 1,
+        "group-block": 1, "law-derivation": 7, "prime": 1,
+        "prime-limit": 1, "returns-derive": 1, "rung-count": 1,
+        "school": 7, "source-refusal": 1, "verify": 1}
+    assert got["by_frame"]["paraphrased"]["field"] == 3
+    assert got["by_frame"]["paraphrased"]["group-block"] == 1
+    assert got["by_frame"]["paraphrased"]["rung-count"] == 1
+    assert got["by_frame"]["paraphrased"]["returns-derive"] == 1
+    assert "returns" not in got["by_frame"]["canonical"]
+    assert "returns" not in got["by_frame"]["paraphrased"]
+    assert "count" not in got["by_frame"]["canonical"]
+    assert "count" not in got["by_frame"]["paraphrased"]
 
     #  The split `BUILD_ORDER.md` #3 asks for as a first-class figure: of the
-    #  23 planned answers, 14 are the plan's own `derive` and 9 are recalled;
-    #  the seven frame answers and three meaning answers carry no typed plan.
-    assert got["by_faculty"]["canonical"] == {"derive": 14, "table": 9}
-    assert got["by_faculty"]["paraphrased"] == {"derive": 14, "table": 10}
+    #  34 answers, 26 carry the plan's own `derive` and 4 are recalled; the
+    #  two meaning answers, one grammar answer and four no-plan answers
+    #  (three no-plan and one refused source answer) carry no answered
+    #  faculty.
+    assert got["by_faculty"]["canonical"] == {"derive": 26, "table": 4}
+    assert got["by_faculty"]["paraphrased"] == {"derive": 26, "table": 4}
+    assert answers["prog-count"] == {
+        "canonical": {"surface": "planner", "reader": "typed planner",
+                      "plan": "rung-count", "faculty": "derive"},
+        "paraphrased": {"surface": "planner", "reader": "typed planner",
+                        "plan": "rung-count", "faculty": "derive"}}
+    assert answers["prog-behaviour"] == {
+        "canonical": {"surface": "planner", "reader": "typed planner",
+                      "plan": "returns-derive", "faculty": "derive"},
+        "paraphrased": {"surface": "planner", "reader": "typed planner",
+                        "plan": "returns-derive", "faculty": "derive"}}
+    assert answers["chem-group"] == {
+        "canonical": {"surface": "planner", "reader": "typed planner",
+                      "plan": "group-block", "faculty": "derive"},
+        "paraphrased": {"surface": "planner", "reader": "typed planner",
+                        "plan": "group-block", "faculty": "derive"}}
+    assert answers["chem-weight"]["canonical"]["faculty"] == "table"
     assert answers["nl-meaning"]["canonical"] == {
         "surface": "planner", "reader": "nl composition", "plan": "",
         "faculty": ""}
@@ -440,18 +522,18 @@ def test_the_report_prints_the_figures_and_writes_nothing(reach):
     assert "probe correct" in text and "2 / 34" in text
     assert "33 / 34" in text and "34 / 34" in text
     assert "by reader (canonical)" in text
-    assert "typed planner 23 correct, 0 wrong, 1 refused" in text
-    assert "nl composition 3 correct, 0 wrong, 0 refused" in text
-    assert "grammar 0 correct" not in text
-    assert "frames 7 correct, 0 wrong, 0 refused" in text
+    assert "typed planner 30 correct, 0 wrong, 1 refused" in text
+    assert "nl composition 2 correct, 0 wrong, 0 refused" in text
+    assert "grammar 1 correct, 0 wrong, 0 refused" in text
+    assert "frames 7 correct" not in text
     assert ("by surface (canonical)" in text
-            and "frames 7 of 34; planner 27 of 34" in text)
+            and "planner 34 of 34" in text)
     assert "the surface, the reader and the plan that gave each verdict" in text
     assert "answers carrying a plan" in text
-    assert "24 of 34 canonical, 25 of 34 paraphrased" in text
+    assert "31 of 34 canonical, 31 of 34 paraphrased" in text
     assert "the plan that answered (canonical)" in text
     assert "derive or recall (canonical)" in text
-    assert "derive 14; table 9; 11 with no plan" in text
+    assert "derive 26; table 4; 4 with no plan" in text
     assert "cleanup round" in text
 
 
@@ -482,10 +564,10 @@ def test_the_json_form_carries_both_reach_figures(reach):
     assert path["canonical"] == {"correct": 33, "wrong": 0, "refused": 1}
     assert path["stable"] == 34
     assert path["by_reader"]["canonical"] == {
-        "typed planner": {"correct": 23, "wrong": 0, "refused": 1},
-        "nl composition": {"correct": 3, "wrong": 0, "refused": 0},
-        "frames": {"correct": 7, "wrong": 0, "refused": 0}}
-    assert path["by_faculty"]["canonical"] == {"derive": 14, "table": 9}
+        "typed planner": {"correct": 30, "wrong": 0, "refused": 1},
+        "nl composition": {"correct": 2, "wrong": 0, "refused": 0},
+        "grammar": {"correct": 1, "wrong": 0, "refused": 0}}
+    assert path["by_faculty"]["canonical"] == {"derive": 26, "table": 4}
     assert got["reach"]["targets"]["language_probe_wrong"] == "<= 1 / 34"
     #  The figures the other tests pin are untouched by the new form.
     assert got["ledger"] == {"table": 1, "addressed": 3, "derived": 95}

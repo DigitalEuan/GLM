@@ -7,6 +7,11 @@ placement reading.  The marks R1-R8 are declared in
 ``DIMENSIONS_REQUEST_STUDY`` section 3 before the module exists.
 
 *Created 21 December 2026 (Phase 437).*
+*Altered 31 December 2026 (Phase 544): `Attention.lean` and `HiddenMemory.lean`
+are added to the tree and imported by `AxiomAuditAll.lean`, so the checks read
+444 Lean files and 442 audit imports.*
+*Altered 31 December 2026 (Phase 540): the four supplied modules are now
+installed in the tree and imported by `AxiomAuditAll.lean`.*
 """
 
 from __future__ import annotations
@@ -111,19 +116,21 @@ def test_docstring_claims_are_declared(report):
 
 def test_tree_comparison_and_no_qualified_clash(report):
     tree = report["tree"]
-    assert tree["targets_free"] == 4
-    assert all(target["exists"] is False for target in tree["targets"])
+    assert tree["targets_free"] == 0
+    assert tree["installed"] is True
+    assert tree["installed_and_audited"] is True
+    assert all(target["exists"] is True for target in tree["targets"])
     assert [target["target"] for target in tree["targets"]] == [
         "RequestProject/GLM/Bounds.lean",
         "RequestProject/GLM/Golay.lean",
         "RequestProject/GLM/GolayOptimal.lean",
         "RequestProject/GLM/Mirror.lean"]
-    assert all(value is False for value in tree["audit"]["names"].values())
-    assert tree["audit"]["imports"] == 436
+    assert all(value is True for value in tree["audit"]["names"].values())
+    assert tree["audit"]["imports"] == 442
     assert tree["supplied_declarations"] == 99
     assert tree["bare_overlap"] == 15
     assert tree["clashes_count"] == 0
-    assert tree["tree_lean_files"] == 438
+    assert tree["tree_lean_files"] == 444
     rows = {row["name"]: row for row in tree["overlap_rows"]}
     assert rows["golay_optimal"]["supplied_qualified"] == "GLM.golay_optimal"
     assert "GLM.Golay24.golay_optimal" in \
@@ -190,7 +197,7 @@ def test_finite_arithmetic_holds_exactly(report):
 
 def test_placement_reading(report):
     place = report["place"]
-    assert place["targets_free"] == 4 and place["targets_total"] == 4
+    assert place["targets_free"] == 0 and place["targets_total"] == 4
     assert place["toolchain_item"] == "leanprover/lean4:v4.28.0"
     assert place["toolchain_tree"] == "leanprover/lean4:v4.28.0"
     assert place["toolchain_equal"] is True
@@ -200,9 +207,9 @@ def test_placement_reading(report):
     assert place["main_imports"] == ["Mathlib"]
     assert place["tree_root_main"] is False
     assert place["tree_glm_main"] is False
-    assert place["tree_lean_files"] == 438
-    assert place["audit_imports"] == 436
-    assert place["files_installed"] is False
+    assert place["tree_lean_files"] == 444
+    assert place["audit_imports"] == 442
+    assert place["files_installed"] is True
     assert place["lean_verified"] is False
 
 
@@ -222,7 +229,7 @@ def test_report_exact_unmodified_and_refusals(report):
             "GLM/GolayOptimal.lean"]
     assert report["refusals"] == {
         "held_checks_run": False, "stored_measurement_not_retaken": True,
-        "lean_verified": False, "supplied_module_imported": False}
+        "lean_verified": False, "supplied_module_imported": True}
     assert len(json.dumps(report, default=str)) > 500
     module = Path(DR.__file__).resolve()
     assert exactness.module_float_sites(module) == {}
@@ -246,7 +253,7 @@ def test_tool_cli_routes_and_idle_parts(report):
     assert "headline overlap" in claims
     assert "numbers:" in run_tool("tool dimensions request numbers").text
     place = run_tool("tool dimensions request place").text
-    assert "placement:" in place and "no file installed" in place
+    assert "placement:" in place and "files installed (True)" in place
     bad = run_tool("tool dimensions request nonsense")
     assert bad.ok is False and "refused" in bad.text
     assert len(DR.topic_lines(report, "files")) == 1

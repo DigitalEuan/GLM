@@ -177,16 +177,16 @@
  "language": {
   "counts": {
    "prose": 45,
-   "yaml": 542
+   "yaml": 570
   },
   "fresh_records": 0,
   "minima": {
    "prose": 45,
-   "yaml": 541
+   "yaml": 570
   },
-  "study_minimum": 362,
+  "study_minimum": 391,
   "verification": {
-   "checked": 1877,
+   "checked": 1905,
    "counts": {
     "chemistry": 118,
     "derivation": 87,
@@ -201,23 +201,23 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 542
+    "yaml": 570
    },
    "derivations_rechecked": 87,
    "failed": [],
-   "fresh_total": 1877,
+   "fresh_total": 1905,
    "ok": true,
-   "records_total": 1877
+   "records_total": 1905
   },
   "yaml": {
    "non_scalar": 40,
    "scalar_paths": 61,
    "slice_aliases": 2,
    "slice_scalars": 75,
-   "studies": 363,
+   "studies": 391,
    "tags": 0,
    "witness": 1,
-   "yaml": 542
+   "yaml": 570
   }
  },
  "marks": {
@@ -245,7 +245,7 @@
   "T6"
  ],
  "marks_missed": [],
- "module_digest": "b9e40fc838e9b3a8048332d74647311c0cea4594d9a172f11041e0d9d8aad2a8",
+ "module_digest": "5e12d4162baa0706003d8ceed9f5611431e331cdbcbc8c6fb62cc3d175d64a16",
  "of": 6,
  "phase": 319,
  "prior_studies": {
@@ -330,16 +330,16 @@
  "scan": {
   "buckets": {
    "ToDo": 2,
-   "done": 47,
+   "done": 48,
    "ledger": 1,
    "other": 0
   },
-  "bytes_total": 7945264,
+  "bytes_total": 7984027,
   "files": [
    {
     "bucket": "ledger",
-    "bytes": 715606,
-    "lines": 10593,
+    "bytes": 749700,
+    "lines": 11191,
     "path": "source_material/INTAKE.yaml",
     "tags": 0
    },
@@ -467,6 +467,13 @@
     "bytes": 2699,
     "lines": 81,
     "path": "source_material/done/Rule30_GLM_Study/tools/templates/STUDY_TEMPLATE.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 4669,
+    "lines": 124,
+    "path": "source_material/done/landauer_thermal_study/code/LANDAUER_THERMAL_STUDY.yaml",
     "tags": 0
    },
    {
@@ -687,9 +694,9 @@
     "tags": 0
    }
   ],
-  "files_total": 50,
+  "files_total": 51,
   "files_with_tags": [],
-  "lines_total": 80271,
+  "lines_total": 80993,
   "parse_errors": [],
   "tag_count": 0,
   "tag_events": []
@@ -698,7 +705,7 @@
   "by_pattern": {},
   "records": 0,
   "sources": {
-   "yaml_tags": "f958f9c3182adb0a4236b1467fe00f9379582c3751e55a9a09f3ec81b99df157"
+   "yaml_tags": "bd7507574a4833d14b88570aa6152738e3b230f87254a0f5f43570260508f5b9"
   }
  },
  "structured": {

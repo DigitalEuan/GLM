@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Every answer of the decoder, the context stage and the second reading now carries the exact probability that it is the codeword sent, at a declared bit-flip rate. A resolved fork is not certain: at a rate of 1/10, nearly half of the resolved forks fall below 99 %. The one declared clause that missed was a wrong declaration about the witness, not a wrong answer.
+
+
 ---
 
 ## 0. Where this comes from

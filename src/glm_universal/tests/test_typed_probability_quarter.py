@@ -3,6 +3,10 @@ right, wrong and refused as GLM-BAT (Phase 379).
 
 *Created 19 December 2026.*
 
+*Last altered 28 December 2026 (T12: the outside-slice control asks a
+question still outside the typed slice after covering radius and decoder
+probability became chains).*
+
 These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.23:
 
 * the six declared questions are said as one certificate step, admitted
@@ -41,20 +45,8 @@ QUESTIONS = (
      "bit-flip rate of 25 percent", "28779856875/68719476736"),
 )
 UNSAID = (
-    "what is the covering radius of the golay code",
-    "is the xor of two golay codewords a codeword",
     "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 1/10",
-    "what is the probability that the golay decoder is wrong at a "
-    "bit-flip rate of 1/10",
-    "what is the probability that the golay decoder refuses at a "
-    "bit-flip rate of 1/10",
-    "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 1/2",
-    "what is the probability that the golay decoder is wrong at a "
-    "bit-flip rate of 1/2",
-    "what is the probability that the golay decoder refuses at a "
-    "bit-flip rate of 1/2",
+    "bit-flip rate of 1/7",
 )
 
 

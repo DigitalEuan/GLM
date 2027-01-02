@@ -45,7 +45,11 @@ study's hypothesis engine absorbed from the intake, is classified -- the
 Rule 30 update, Berlekamp-Massey over GF(2) and the period scan.*  *Also
 1 November 2026 (Phase 186): ``reasoning/intake_capability_study.py`` is
 classified -- its one ``^`` is the plain Rule 30 simulation the study checks
-``tool rule30`` against.*
+``tool rule30`` against.*  *Last altered 28 December 2026 (T12: the thirteen
+modules that had started using ``^`` without a row are classified).*
+*Last altered 31 December 2026 (Phase 546: ``substrate/mog_cube.py`` is
+classified -- the column labels accumulate GF(4) labels by XOR and the
+face-rank basis reduces F2 bitmasks by XOR).*
 """
 
 from __future__ import annotations
@@ -570,6 +574,9 @@ XOR_SITES: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
      "row reduction over F2"),
     ("substrate/mog.py", ("group-law", "metric"),
      "the Golay code's own operation, and the weight of a difference"),
+    ("substrate/mog_cube.py", ("group-law",),
+     "the column labels accumulate GF(4) labels by XOR and the face-rank "
+     "basis reduces F2 bitmasks by XOR (Phase 546)"),
     ("substrate/superposition.py", ("group-law", "retired"),
      "the coset group law, and bundle_f2 -- the retired lossy bundle, kept "
      "because its degeneracy is the reported result"),
@@ -588,6 +595,38 @@ XOR_SITES: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
      "the intake capability study (Phase 186): the plain Rule 30 simulation "
      "(new = left XOR (centre OR right)) that ``tool rule30`` is checked "
      "against adds two rows as vectors in F2^n; it combines no meanings"),
+    ("reasoning/coset_extensions.py", ("group-law",),
+     "the G23 codewords and their coset masks are built by adding generator "
+     "rows and reducing in F2^24"),
+    ("reasoning/exact_wobble.py", ("group-law", "metric"),
+     "the Gray-code step in F2 and the Hamming flip count between two Gray "
+     "codes"),
+    ("reasoning/lattice_studies_audit.py", ("group-law", "metric"),
+     "a Leech leader translated by tetrads in F2^24, code rows added, and "
+     "Hamming weights of pairwise differences"),
+    ("reasoning/leech_ablation.py", ("group-law", "metric"),
+     "bit flips add a mask and the pair test reads the Hamming distance"),
+    ("reasoning/leech_demo_audit.py", ("group-law",),
+     "class words added in F2^24 to check the class map is a homomorphism"),
+    ("reasoning/now_v4_parts.py", ("metric",),
+     "popcount of the difference of two network carrier masks is a Hamming "
+     "distance"),
+    ("reasoning/nowmoment_escalation.py", ("group-law",),
+     "the binary basis and QR(47) membership reduce by adding rows in F2^48"),
+    ("reasoning/rgb_scripts.py", ("group-law",),
+     "toggling bit 0 of a palette word builds a non-palette source in F2^24"),
+    ("reasoning/rgb_working.py", ("group-law",),
+     "toggling bit 0 of a palette word builds a non-palette source in F2^24"),
+    ("reasoning/sortie4_audit.py", ("group-law",),
+     "row reduction in F2 over the generator rows"),
+    ("substrate/catenary_folder_one.py", ("group-law",),
+     "the span of the generator rows in F2^n, and an XOR comparison control "
+     "over ternary words"),
+    ("substrate/design_track.py", ("group-law", "metric"),
+     "polynomial arithmetic over F2, code spans and cosets, and a Hamming "
+     "weight of a difference"),
+    ("substrate/leech_bridge.py", ("group-law",),
+     "F2 rank reduction and the class-map homomorphism sum"),
 )
 
 #: What each retired site was replaced by.

@@ -4,9 +4,10 @@ wave.
 
 Phase 170 (``studies/CONTEXT_FRAMES_STUDY.md`` §1).  A question may end
 *across domains where* followed by one or more declared context phrases
-(joined by *and* or a comma).  Eight contexts are declared (:data:`CONTEXTS`),
+(joined by *and* or a comma).  Ten contexts are declared (:data:`CONTEXTS`),
 each with its phrasing and its reason.  The first six are Phase 170's; the
-last two are Phase 338's ``CONTEXT_COUPLINGS_STUDY``:
+next two are Phase 338's ``CONTEXT_COUPLINGS_STUDY``; the last two are
+Phase 548's ``CONTEXT_ENERGY_STUDY``:
 
 =========================  =====================================  ==========================
 context                    phrasing                               what it does
@@ -19,11 +20,21 @@ oscillator-lc              the oscillator is an lc circuit        pins ``angular
 rotating-drive             a rotating body drives the wave        joins ``angle`` across W9/W13
 wave-drive                 a wave drives the oscillator           joins ``angle`` across W9/W13
 generator-lc               a generator drives the lc circuit      joins ``angular_frequency`` across W13/W14
+energy-kinetic             the energy is the kinetic energy of a moving body  pins ``energy`` to W5
+energy-thermal             the energy is the thermal energy of a heated body  pins ``energy`` to W8
 =========================  =====================================  ==========================
 
-The capacitor context also declares its stored-energy reading in words
-(Phase 340): after a steady current has charged the capacitor, with power
-taken at the final voltage; :meth:`Context.says` includes it.
+All ten declared contexts declare their readings in words (Phases 340, 548,
+549, 550 and 607): ``STORED_ENERGY_READING`` for
+``energy-stored-capacitor``, ``KINETIC_ENERGY_READING`` for
+``energy-kinetic``, ``THERMAL_ENERGY_READING`` for ``energy-thermal``,
+``DELIVERED_ENERGY_READING`` for ``energy-delivered``,
+``INDUCTOR_ENERGY_READING`` for ``energy-stored-inductor``,
+``OSCILLATOR_SPRING_READING`` for ``oscillator-spring``,
+``OSCILLATOR_LC_READING`` for ``oscillator-lc``,
+``ROTATING_DRIVE_READING`` for ``rotating-drive``, ``WAVE_DRIVE_READING``
+for ``wave-drive`` and ``GENERATOR_LC_READING`` for ``generator-lc``;
+:meth:`Context.says` includes each one.
 
 A **pin** keeps only the copies of the named quantity whose junction class
 holds the named wheel; a **join** adds one junction to the union for this
@@ -43,6 +54,22 @@ the October 2026 reorganisation; rebuilt from studies/CONTEXT_FRAMES_STUDY.md
 (§§1, 4, 7), MASTER_PLAN.md Phase 170 and the domains frame of
 engineering/domains.py (``derive_domains``'s ``pins`` and ``junctions``
 parameters), which it reads and does not modify.*
+
+*Last altered 2 January 2027 (Phase 607: `rotating-drive`, `wave-drive` and
+`generator-lc` declare their readings in words, so all ten declared contexts
+are read; the contexts, pins and joins are unchanged).*
+
+*Last altered 31 December 2026 (Phase 550: `oscillator-spring` and
+`oscillator-lc` declare their readings in words, so all seven pin contexts
+are read; the contexts, pins and joins are unchanged).*
+
+*Last altered 31 December 2026 (Phase 549: `energy-delivered` and
+`energy-stored-inductor` declare their readings in words, so all five energy
+pins are read; the contexts, pins and joins are unchanged).*
+
+*Last altered 31 December 2026 (Phase 548: adds the two energy contexts
+`energy-kinetic` and `energy-thermal` with their readings; the old eight
+contexts, pins and joins are unchanged).*
 
 *Last altered 18 December 2026 (Phase 344 review: :func:`tie_offer` offers
 all declared pin and join contexts, and each choice is a full across-domains
@@ -66,6 +93,11 @@ from ..wheels import ALIASES
 from . import domains as dmn
 
 __all__ = ["Context", "CONTEXTS", "PHRASES", "STORED_ENERGY_READING",
+           "KINETIC_ENERGY_READING", "THERMAL_ENERGY_READING",
+           "DELIVERED_ENERGY_READING", "INDUCTOR_ENERGY_READING",
+           "OSCILLATOR_SPRING_READING", "OSCILLATOR_LC_READING",
+           "ROTATING_DRIVE_READING", "WAVE_DRIVE_READING",
+           "GENERATOR_LC_READING",
            "ContextRefusal", "read_where", "frame_of", "derive_in_context",
            "tie_offer"]
 
@@ -98,37 +130,100 @@ STORED_ENERGY_READING: str = (
     "the energy after a steady current has charged the capacitor, "
     "with power taken at the final voltage")
 
-#: The eight declared contexts, keyed by name (the first six are §1 of
-#: CONTEXT_FRAMES_STUDY; the last two are §1 of CONTEXT_COUPLINGS_STUDY).
+#: The moving body's kinetic-energy reading in words (Phase 548).
+KINETIC_ENERGY_READING: str = (
+    "the kinetic energy of a moving body, one half of mass times "
+    "velocity squared")
+
+#: The heated body's thermal-energy reading in words (Phase 548).
+THERMAL_ENERGY_READING: str = (
+    "the thermal energy of a heated body, mass times specific heat "
+    "capacity times temperature")
+
+#: The delivered-energy reading in words (Phase 549).
+DELIVERED_ENERGY_READING: str = (
+    "the energy delivered over a time, power times that time, or charge "
+    "times voltage")
+
+#: The inductor's stored-energy reading in words (Phase 549).
+INDUCTOR_ENERGY_READING: str = (
+    "the energy stored in an inductor, one half of inductance times "
+    "current squared")
+
+#: The mass-spring oscillator's angular-frequency reading in words (Phase 550).
+OSCILLATOR_SPRING_READING: str = (
+    "the angular frequency of a mass on a spring, the square root of "
+    "spring constant over mass")
+
+#: The LC circuit's angular-frequency reading in words (Phase 550).
+OSCILLATOR_LC_READING: str = (
+    "the angular frequency of an lc circuit, one over the square root of "
+    "inductance times capacitance, or reactance over inductance")
+
+#: The rotating-drive join's reading in words (Phase 607).
+ROTATING_DRIVE_READING: str = (
+    "the wave's angle is the rotating body's angle, so the wave's angular "
+    "frequency is the body's angular velocity")
+
+#: The wave-drive join's reading in words (Phase 607).
+WAVE_DRIVE_READING: str = (
+    "the oscillator's angle is the wave's angle, so the oscillator's angular "
+    "frequency or angular velocity is the wave's")
+
+#: The generator-lc join's reading in words (Phase 607).
+GENERATOR_LC_READING: str = (
+    "the lc circuit is driven at the mechanical oscillator's angular "
+    "frequency, so the two angular frequencies and the spring constant "
+    "relation are one")
+
+#: The ten declared contexts, keyed by name (the first six are §1 of
+#: CONTEXT_FRAMES_STUDY; the next two are §1 of CONTEXT_COUPLINGS_STUDY; the
+#: last two are §1 of CONTEXT_ENERGY_STUDY).
 CONTEXTS: Dict[str, Context] = {c.key: c for c in (
     Context("energy-delivered", ("the energy is delivered over a time",),
             "the energy meant is the energy delivered over a time (W15), "
-            "not a stored energy", pin=("energy", "W15")),
+            "not a stored energy", pin=("energy", "W15"),
+            reading=DELIVERED_ENERGY_READING),
     Context("energy-stored-capacitor", ("the energy is stored in a capacitor",),
             "the energy meant is the capacitor's stored energy (W3)",
             pin=("energy", "W3"), reading=STORED_ENERGY_READING),
     Context("energy-stored-inductor", ("the energy is stored in an inductor",),
             "the energy meant is the inductor's stored energy (W14)",
-            pin=("energy", "W14")),
+            pin=("energy", "W14"), reading=INDUCTOR_ENERGY_READING),
     Context("oscillator-spring", ("the oscillator is a mass on a spring",),
             "the oscillator meant is the mass-spring oscillator (W13)",
-            pin=("angular_frequency", "W13")),
+            pin=("angular_frequency", "W13"),
+            reading=OSCILLATOR_SPRING_READING),
     Context("oscillator-lc", ("the oscillator is an lc circuit",),
             "the oscillator meant is the LC circuit (W14)",
-            pin=("angular_frequency", "W14")),
+            pin=("angular_frequency", "W14"),
+            reading=OSCILLATOR_LC_READING),
     Context("rotating-drive", ("a rotating body drives the wave",),
             "the wave's source is a rotating body, so the oscillator's turn is "
             "the wave's turn for this question",
-            join=(("W9", "W13"), ("angle",))),
+            join=(("W9", "W13"), ("angle",)),
+            reading=ROTATING_DRIVE_READING),
     Context("wave-drive", ("a wave drives the oscillator",),
             "the oscillator is driven by the wave, so the oscillator's turn "
             "and the wave's turn are one for this question (Phase 338)",
-            join=(("W9", "W13"), ("angle",))),
+            join=(("W9", "W13"), ("angle",)),
+            reading=WAVE_DRIVE_READING),
     Context("generator-lc", ("a generator drives the lc circuit",),
             "the LC circuit is driven at the mechanical oscillator's "
             "frequency, so the mechanical and electrical angular frequencies "
             "are one for this question (Phase 338)",
-            join=(("W13", "W14"), ("angular_frequency",))),
+            join=(("W13", "W14"), ("angular_frequency",)),
+            reading=GENERATOR_LC_READING),
+    Context("energy-kinetic",
+            ("the energy is the kinetic energy of a moving body",),
+            "the energy meant is the kinetic energy of a moving body (W5), "
+            "not a stored or thermal energy (Phase 548)",
+            pin=("energy", "W5"), reading=KINETIC_ENERGY_READING),
+    Context("energy-thermal",
+            ("the energy is the thermal energy of a heated body",),
+            "the energy meant is the thermal energy of a heated body (W8), "
+            "not a kinetic or stored energy (Phase 548)",
+            pin=("energy", "W8"), reading=THERMAL_ENERGY_READING),
 )}
 
 #: phrase -> context key.

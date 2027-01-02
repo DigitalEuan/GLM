@@ -1,0 +1,80 @@
+{
+  "design": {
+    "seed": 20260101,
+    "M_triples": 200,
+    "K_walk_steps": 1000,
+    "formats": [
+      "exact_rational",
+      "float64",
+      "float32",
+      "snorm16"
+    ]
+  },
+  "norm_multiplicativity_defect_max": {
+    "exact_rational": 0.0,
+    "float64": 2.9103830456733704e-11,
+    "float32": 0.015625,
+    "snorm16": 1.1444091796875e-05
+  },
+  "associator": {
+    "exact_associator_size": {
+      "max_component_max": 5912.845714285714,
+      "max_component_mean": 1066.8701213900024
+    },
+    "float64": {
+      "max_abs_err_vs_exact": 9.094947017729282e-13,
+      "max_rel_err_vs_exact": 6.301528641960014e-14
+    },
+    "float32": {
+      "max_abs_err_vs_exact": 0.00067713500334321,
+      "max_rel_err_vs_exact": 0.0002990409378328547
+    },
+    "snorm16": {
+      "max_abs_err_vs_exact": 5910.445738509042,
+      "max_rel_err_vs_exact": 8.606172221846476
+    }
+  },
+  "associator_unit_range_components": {
+    "float64": {
+      "max_abs_err_vs_exact": 2.220446049250313e-16,
+      "max_rel_err_vs_exact": 2.793438557392191e-13
+    },
+    "float32": {
+      "max_abs_err_vs_exact": 1.4210504198364227e-07,
+      "max_rel_err_vs_exact": 5.956796499403629e-05
+    },
+    "snorm16": {
+      "max_abs_err_vs_exact": 5.440977270795844e-05,
+      "max_rel_err_vs_exact": 0.08194175133338337
+    }
+  },
+  "s7_walk": {
+    "exact_rational": {
+      "max_norm_drift_over_walk": 0.0,
+      "final_norm_drift": 0.0,
+      "checksum": "3756b882c98b336855184eb773c85579a46a28d531c0e9e8d4e35ac0d2e7baec"
+    },
+    "float64": {
+      "max_norm_drift_over_walk": 2.220446049250313e-16,
+      "final_norm_drift": 0.0,
+      "checksum": "85120a09d9f024a106806aa173c1a039b49ba2972e8320b35d39dea3680f5630"
+    },
+    "float32": {
+      "max_norm_drift_over_walk": 1.7881395031338343e-07,
+      "final_norm_drift": 2.980232283178452e-08,
+      "checksum": "493b300da54999d286d456f832edfaed613d951948f33d5ec4c9153b8497eebe"
+    },
+    "snorm16": {
+      "max_norm_drift_over_walk": 4.8755410881229366e-05,
+      "final_norm_drift": 7.98699050386098e-06,
+      "checksum": "5a3d55796d6fd55f6b73076ca709b95728eed81846f0933e9c801146a7f30671"
+    }
+  },
+  "s7_walk_determinism": {
+    "runs_per_condition": 5,
+    "identical_within_cool": true,
+    "identical_within_loaded": true,
+    "cool_equals_loaded": true,
+    "sdc_candidates": 0
+  }
+}

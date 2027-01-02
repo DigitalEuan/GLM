@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes: the dialect now calls the stepwise planner and the reverse surface as values (`derive`, `ask`, `solve`), a declared frame hands a question about a Python expression to the evaluator, and every answered program's column-3 script re-runs each sub-answer's own script before it binds the value, with every declared case as declared and 0 wrong.
+
+
 *Last altered 31 October 2026 (repository check: 9 links repointed to where the files now live after the October 2026 reorganisation — the package under `src/glm_universal/` and the Lean tree under `src/lean/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
 
 ---

@@ -22,6 +22,193 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 2 January 2027 (Phase 614, `WIDER_DERIVATION_STUDY` §9: the data
+precondition now refuses a task whose premises repeat the same name with a
+conflicting exact value, naming the repeated premise; an identical repeat is
+not a conflict, the four preconditions keep their order, and every other
+behaviour is unchanged).*
+
+*Last altered 30 December 2026 (Phase 512, T8 Stage 1 batch 48: the potential
+energy law -- ``potential energy = mass x gravity x height`` -- and the elastic
+energy law -- ``elastic energy = 1/2 spring constant x extension^2`` -- added in
+this cold module under the same four preconditions, with units kg, m/s^2, m,
+N/m and m, exact rational arithmetic, and no division; their tests are in
+``test_derivation_planner.py``).*
+
+*Last altered 30 December 2026 (Phase 511, T8 Stage 1 batch 47: the efficiency
+ceiling law -- ``efficiency ceiling = 1 - cold temperature / hot temperature``
+-- added in this cold module under the same four preconditions, with units K on
+both temperatures, exact rational arithmetic, and a zero or negative hot
+temperature, a cold temperature below absolute zero, or a cold temperature not
+below the hot temperature refused; its tests are in
+``test_derivation_planner.py``).*
+
+*Last altered 30 December 2026 (T8, Stage 1 batch 41: the latent heat law --
+``latent heat = mass x specific latent heat`` -- added in this cold module
+under the same four preconditions, with units kg and J/kg, exact rational
+arithmetic, and no division; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 30 December 2026 (T8, Stage 1 batch 43: the heat capacity law --
+``heat capacity = mass x specific heat`` -- and the specific heat law --
+``specific heat = heat / (mass x temperature change)`` -- added in this cold
+module under the same four preconditions, with units kg, J/kg/K, J and K,
+exact rational arithmetic, and a zero mass times temperature change refused;
+their tests are in ``test_derivation_planner.py``).*
+
+*Last altered 30 December 2026 (T8, Stage 1 batch 42: the temperature change
+law -- ``temperature change = heat / (mass x specific heat)`` -- added in this
+cold module under the same four preconditions, with units J, kg and J/kg/K,
+exact rational arithmetic, and a zero heat capacity refused; its tests are in
+``test_derivation_planner.py``).*
+
+*Last altered 30 December 2026 (T8, Stage 1 batch 40: the heat law --
+``heat = mass x specific heat x temperature change`` -- added in this cold
+module under the same four preconditions, with units kg, J/kg/K and K, exact
+rational arithmetic, and no division; its tests are in
+``test_derivation_planner.py``).*
+
+*Last altered 30 December 2026 (T8, Stage 1 batch 39: the flow rate law --
+``flow rate = volume / time`` -- added in this cold module under the same four
+preconditions, with units m^3 and s, exact rational arithmetic, and a zero
+time refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 38: the extension law --
+``extension = force / spring constant`` -- added in this cold module under the
+same four preconditions, with units N and N/m, exact rational arithmetic, and a
+zero spring constant refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 37: the spring constant law --
+``spring constant = force / extension`` -- added in this cold module under the
+same four preconditions, with units N and m, exact rational arithmetic, and a
+zero extension refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 32: the perimeter law --
+``perimeter = 2 x (width + height)`` -- added in this cold module under the
+same four preconditions, with unit m on both premises, exact rational
+arithmetic, and no division; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 31: the mechanical advantage
+law -- ``mechanical advantage = load / effort`` -- added in this cold module
+under the same four preconditions, with unit N on both premises, exact
+rational arithmetic, a dimensionless answer, and a zero effort refused; its
+tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 30: the efficiency law --
+``efficiency = useful energy / total energy`` -- added in this cold module
+under the same four preconditions, with unit J on both premises, exact
+rational arithmetic, a dimensionless answer, and a zero total energy refused;
+its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 29: the amount law --
+``amount = mass / molar mass`` -- added in this cold module under the same
+four preconditions, with units g and g/mol, exact rational arithmetic, and a
+zero molar mass refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 28: the wavelength law --
+``wavelength = speed / frequency`` -- added in this cold module under the same
+four preconditions, with units m/s and Hz, exact rational arithmetic, and a
+zero frequency refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 27: the width law --
+``width = area / height`` -- added in this cold module under the same four
+preconditions, with units m^2 and m, exact rational arithmetic, and a zero
+height refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 26: the height law --
+``height = area / width`` -- added in this cold module under the same four
+preconditions, with units m^2 and m, exact rational arithmetic, and a zero
+width refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 25: the velocity law --
+``velocity = momentum / mass`` -- added in this cold module under the same
+four preconditions, with units kg*m/s and kg, exact rational arithmetic, and a
+zero mass refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 24: the time law --
+``time = work / power`` -- added in this cold module under the same four
+preconditions, with units J and W, exact rational arithmetic, and a zero power
+refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 23: the distance law --
+``distance = work / force`` -- added in this cold module under the same four
+preconditions, with units J and N, exact rational arithmetic, and a zero force
+refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 22: the period law --
+``period = 1 / frequency`` -- added in this cold module under the same four
+preconditions, with unit Hz, exact rational arithmetic, and a zero frequency
+refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 21: the gravity law --
+``gravity = weight / mass`` -- added in this cold module under the same four
+preconditions, with units N and kg, exact rational arithmetic, and a zero mass
+refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 20: the volume law --
+``volume = mass / density`` -- added in this cold module under the same four
+preconditions, with units g and g/cm^3, exact rational arithmetic, and a zero
+density refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 19: the mass law --
+``mass = density x volume`` -- added in this cold module under the same four
+preconditions, with units g/cm^3 and cm^3, exact rational arithmetic; its
+tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 18: the weight law --
+``weight = mass x gravity`` -- added in this cold module under the same four
+preconditions, with units kg and m/s^2, exact rational arithmetic; its tests
+are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 17: the current law --
+``current = voltage / resistance`` -- added in this cold module under the same
+four preconditions, with units V and ohm, exact rational arithmetic, and a
+zero resistance refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 16: the resistance law --
+``resistance = voltage / current`` -- added in this cold module under the same
+four preconditions, with units V and A, exact rational arithmetic, and a zero
+current refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 29 December 2026 (T8, Stage 1 batch 15: the frequency law --
+``frequency = 1 / period`` -- added in this cold module under the same four
+preconditions, with units Hz and s, exact rational arithmetic, and a zero
+period refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 28 December 2026 (T8, Stage 1 batch 14: the energy law --
+``energy = power x time`` -- added in this cold module under the same four
+preconditions, with units W and s and exact rational arithmetic; its tests are
+in ``test_derivation_planner.py``).*
+
+*Last altered 28 December 2026 (T8, Stage 1 batch 13: the voltage law --
+``voltage = current x resistance`` -- added in this cold module under the same
+four preconditions, with units A and ohm and exact rational arithmetic; its
+tests are in ``test_derivation_planner.py``).*
+
+*Last altered 28 December 2026 (T8, Stage 1 batch 12: the charge law --
+``charge = current x time`` -- added in this cold module under the same four
+preconditions, with units A and s and exact rational arithmetic; its tests are
+in ``test_derivation_planner.py``).*
+
+*Last altered 28 December 2026 (T8, Stage 1 batch 11: the acceleration law --
+``acceleration = velocity / time`` -- added in this cold module under the same
+four preconditions, with units m/s and s, exact rational arithmetic, and a
+zero time refused; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 28 December 2026 (T8, Stage 1 batch 10: the impulse law --
+``impulse = force x time`` -- added in this cold module under the same four
+preconditions, with units N and s and exact rational arithmetic; its tests are
+in ``test_derivation_planner.py``).*
+
+*Last altered 28 December 2026 (T8, Stage 1 batch 9: the kinetic energy law --
+``kinetic energy = 1/2 mass x velocity^2`` -- added in this cold module under
+the same four preconditions, with units kg and m/s and exact rational
+arithmetic; its tests are in ``test_derivation_planner.py``).*
+
+*Last altered 28 December 2026 (T8, Stage 1 batch 8: the momentum law --
+``momentum = mass x velocity`` -- added in this cold module under the same
+four preconditions, with units kg and m/s, exact rational arithmetic; its
+tests are in ``test_derivation_planner.py``).*
+
 *Last altered 27 December 2026 (T8, Stage 1 batch 3: the power law -- ``power =
 work / time`` -- added in this cold module under the same four preconditions,
 with units J and s, exact rational arithmetic, and a zero time refused; its
@@ -251,8 +438,51 @@ LAWS: Dict[str, Law] = {
     "maximum": Law("maximum", "a maximum over a column", ("a column",)),
     "molar mass": Law("molar mass", "molar mass = sum of element masses",
                       ("a formula", "a mass")),
+    "amount": Law("amount", "amount = mass / molar mass",
+                  ("a mass", "a molar mass")),
+    "efficiency": Law("efficiency",
+                      "efficiency = useful energy / total energy",
+                      ("a useful energy", "a total energy")),
+    "mechanical advantage": Law("mechanical advantage",
+                                "mechanical advantage = load / effort",
+                                ("a load", "an effort")),
+    "spring constant": Law("spring constant",
+                           "spring constant = force / extension",
+                           ("a force", "an extension")),
+    "extension": Law("extension",
+                    "extension = force / spring constant",
+                    ("a force", "a spring constant")),
+    "flow rate": Law("flow rate", "flow rate = volume / time",
+                     ("a volume", "a time")),
+    "heat": Law("heat",
+                 "heat = mass x specific heat x temperature change",
+                 ("a mass", "a specific heat", "a temperature change")),
+    "latent heat": Law("latent heat",
+                        "latent heat = mass x specific latent heat",
+                        ("a mass", "a specific latent heat")),
+    "temperature change": Law(
+        "temperature change",
+        "temperature change = heat / (mass x specific heat)",
+        ("a heat", "a mass", "a specific heat")),
+    "heat capacity": Law("heat capacity",
+                         "heat capacity = mass x specific heat",
+                         ("a mass", "a specific heat")),
+    "specific heat": Law(
+        "specific heat",
+        "specific heat = heat / (mass x temperature change)",
+        ("a heat", "a mass", "a temperature change")),
+    "efficiency ceiling": Law(
+        "efficiency ceiling",
+        "efficiency ceiling = 1 - cold temperature / hot temperature",
+        ("a cold temperature", "a hot temperature")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
+    "height": Law("height", "height = area / width",
+                   ("an area", "a width")),
+    "width": Law("width", "width = area / height",
+                  ("an area", "a height")),
+    "perimeter": Law("perimeter", "perimeter = 2 x (width + height)",
+                      ("a width", "a height")),
     "force": PHYSICS_LAWS["force"],       # type: ignore[dict-item]
     #  A law added in a cold module (T8, 27 December 2026): pressure is the
     #  quotient of two exact quantities, so it keeps the same four
@@ -261,8 +491,53 @@ LAWS: Dict[str, Law] = {
                     ("a force", "an area")),
     "work": Law("work", "work = force x distance",
                 ("a force", "a distance")),
+    "distance": Law("distance", "distance = work / force",
+                     ("a work", "a force")),
     "power": Law("power", "power = work / time",
                  ("a work", "a time")),
+    "time": Law("time", "time = work / power",
+                ("a work", "a power")),
+    "momentum": Law("momentum", "momentum = mass x velocity",
+                    ("a mass", "a velocity")),
+    "velocity": Law("velocity", "velocity = momentum / mass",
+                    ("a momentum", "a mass")),
+    "kinetic energy": Law(
+        "kinetic energy", "kinetic energy = 1/2 mass x velocity^2",
+        ("a mass", "a velocity")),
+    "potential energy": Law(
+        "potential energy", "potential energy = mass x gravity x height",
+        ("a mass", "a gravity", "a height")),
+    "elastic energy": Law(
+        "elastic energy", "elastic energy = 1/2 spring constant x extension^2",
+        ("a spring constant", "an extension")),
+    "impulse": Law("impulse", "impulse = force x time",
+                   ("a force", "a time")),
+    "acceleration": Law("acceleration", "acceleration = velocity / time",
+                       ("a velocity", "a time")),
+    "charge": Law("charge", "charge = current x time",
+                  ("a current", "a time")),
+    "voltage": Law("voltage", "voltage = current x resistance",
+                   ("a current", "a resistance")),
+    "energy": Law("energy", "energy = power x time",
+                  ("a power", "a time")),
+    "frequency": Law("frequency", "frequency = 1 / period",
+                    ("a period",)),
+    "period": Law("period", "period = 1 / frequency",
+                 ("a frequency",)),
+    "wavelength": Law("wavelength", "wavelength = speed / frequency",
+                     ("a speed", "a frequency")),
+    "resistance": Law("resistance", "resistance = voltage / current",
+                     ("a voltage", "a current")),
+    "current": Law("current", "current = voltage / resistance",
+                   ("a voltage", "a resistance")),
+    "weight": Law("weight", "weight = mass x gravity",
+                  ("a mass", "a gravity")),
+    "gravity": Law("gravity", "gravity = weight / mass",
+                   ("a weight", "a mass")),
+    "mass": Law("mass", "mass = density x volume",
+                ("a density", "a volume")),
+    "volume": Law("volume", "volume = mass / density",
+                  ("a mass", "a density")),
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
     #  The substrate's own law (Phase 276): no column holds the answer, and
     #  any number of rational coordinates composes it.
@@ -431,16 +706,52 @@ def _asked_law(question: str) -> Optional[str]:
         return "fft"
     if "prefix code" in text:
         return "prefix code"
+    if "amount" in text:
+        return "amount"
+    if "potential energy" in text:
+        return "potential energy"
+    if "elastic energy" in text:
+        return "elastic energy"
+    if "mechanical advantage" in text:
+        return "mechanical advantage"
+    if "spring constant" in text:
+        return "spring constant"
+    if "extension" in text:
+        return "extension"
+    if "flow rate" in text:
+        return "flow rate"
+    if "temperature change" in text:
+        return "temperature change"
+    if "heat capacity" in text:
+        return "heat capacity"
+    if "specific heat" in text:
+        return "specific heat"
+    if "latent heat" in text:
+        return "latent heat"
+    if "efficiency ceiling" in text:
+        return "efficiency ceiling"
+    if "heat" in text:
+        return "heat"
+    if "efficiency" in text:
+        return "efficiency"
     if "molar mass" in text:
         return "molar mass"
     if "fraction of the mass" in text:
         return "fraction"
     if "power" in text:
         return "power"
+    if "momentum" in text:
+        return "momentum"
+    if "kinetic energy" in text:
+        return "kinetic energy"
+    if "impulse" in text:
+        return "impulse"
     if "work" in text:
         return "work"
     if "speed" in text:
         return "speed"
+    if "distance" in text:
+        return "distance"
     if "density" in text:
         return "density"
     if "how many metres" in text or "how many meters" in text:
@@ -451,8 +762,48 @@ def _asked_law(question: str) -> Optional[str]:
         return "pressure"
     if "area" in text:
         return "area"
+    #  After ``area``: task U2 says "A rectangle has an unknown width and an
+    #  unknown height. What is its area?" and asks for area, so area must win.
+    if "height" in text:
+        return "height"
+    if "width" in text:
+        return "width"
+    if "perimeter" in text:
+        return "perimeter"
     if "force" in text:
         return "force"
+    #  After ``force``: task U4 says "unknown mass and unknown acceleration.
+    #  What force acts on it?" and asks for force, so force must win there.
+    if "acceleration" in text:
+        return "acceleration"
+    if "velocity" in text:
+        return "velocity"
+    if "charge" in text:
+        return "charge"
+    if "voltage" in text:
+        return "voltage"
+    if "resistance" in text:
+        return "resistance"
+    if "current" in text:
+        return "current"
+    if "weight" in text:
+        return "weight"
+    if "gravity" in text:
+        return "gravity"
+    if "energy" in text:
+        return "energy"
+    if "wavelength" in text:
+        return "wavelength"
+    if "frequency" in text:
+        return "frequency"
+    if "period" in text:
+        return "period"
+    if "mass" in text:
+        return "mass"
+    if "volume" in text:
+        return "volume"
+    if "time" in text:
+        return "time"
     return None
 
 
@@ -468,14 +819,86 @@ def _named_law(question: str) -> Optional[str]:
         return "density"
     if "molar mass = sum of element masses" in tail:
         return "molar mass"
+    if "amount = mass / molar mass" in tail:
+        return "amount"
+    if "efficiency ceiling = 1 - cold temperature / hot temperature" in tail:
+        return "efficiency ceiling"
+    if "efficiency = useful energy / total energy" in tail:
+        return "efficiency"
+    if "mechanical advantage = load / effort" in tail:
+        return "mechanical advantage"
+    if "spring constant = force / extension" in tail:
+        return "spring constant"
+    if "extension = force / spring constant" in tail:
+        return "extension"
+    if "flow rate = volume / time" in tail:
+        return "flow rate"
+    if "latent heat = mass x specific latent heat" in tail:
+        return "latent heat"
+    if "temperature change = heat / (mass x specific heat)" in tail:
+        return "temperature change"
+    if "heat capacity = mass x specific heat" in tail:
+        return "heat capacity"
+    if "specific heat = heat / (mass x temperature change)" in tail:
+        return "specific heat"
+    if "heat = mass x specific heat x temperature change" in tail:
+        return "heat"
     if "maximum over a column" in tail:
         return "maximum"
     if "pressure = force / area" in tail:
         return "pressure"
     if "work = force x distance" in tail:
         return "work"
+    if "distance = work / force" in tail:
+        return "distance"
     if "power = work / time" in tail:
         return "power"
+    if "time = work / power" in tail:
+        return "time"
+    if "momentum = mass x velocity" in tail:
+        return "momentum"
+    if "velocity = momentum / mass" in tail:
+        return "velocity"
+    if "kinetic energy = 1/2 mass x velocity^2" in tail:
+        return "kinetic energy"
+    if "potential energy = mass x gravity x height" in tail:
+        return "potential energy"
+    if "elastic energy = 1/2 spring constant x extension^2" in tail:
+        return "elastic energy"
+    if "impulse = force x time" in tail:
+        return "impulse"
+    if "acceleration = velocity / time" in tail:
+        return "acceleration"
+    if "charge = current x time" in tail:
+        return "charge"
+    if "voltage = current x resistance" in tail:
+        return "voltage"
+    if "energy = power x time" in tail:
+        return "energy"
+    if "frequency = 1 / period" in tail:
+        return "frequency"
+    if "period = 1 / frequency" in tail:
+        return "period"
+    if "wavelength = speed / frequency" in tail:
+        return "wavelength"
+    if "resistance = voltage / current" in tail:
+        return "resistance"
+    if "current = voltage / resistance" in tail:
+        return "current"
+    if "weight = mass x gravity" in tail:
+        return "weight"
+    if "gravity = weight / mass" in tail:
+        return "gravity"
+    if "mass = density x volume" in tail:
+        return "mass"
+    if "volume = mass / density" in tail:
+        return "volume"
+    if "height = area / width" in tail:
+        return "height"
+    if "width = area / height" in tail:
+        return "width"
+    if "perimeter = 2 x (width + height)" in tail:
+        return "perimeter"
     if "converts a mass to a mass" in tail or "mass conversion" in tail:
         return "mass conversion"
     if "for a compound" in tail:
@@ -485,6 +908,31 @@ def _named_law(question: str) -> Optional[str]:
 
 def _premises_by_name(premises: Sequence[Tuple[str, str, str, str]]) -> Dict[str, Tuple[str, str, str, str]]:
     return {name: (name, value, unit, source) for name, value, unit, source in premises}
+
+
+def _conflicting_repeat(premises: Sequence[Tuple[str, str, str, str]]) -> Optional[str]:
+    """The first premise name repeated with a conflicting exact value, else ``None``.
+
+    A repeated name with the same exact value is not a conflict: the last
+    entry is the same value the first one gave.  A repeat with a different
+    value (or a value one of the two cannot read as the same exact rational)
+    is refused at the data precondition with the repeated name as witness.
+    """
+    first: Dict[str, str] = {}
+    for name, value, _unit, _source in premises:
+        if name not in first:
+            first[name] = value
+            continue
+        previous = first[name]
+        if previous == value:
+            continue
+        try:
+            same = Fraction(previous) == Fraction(value)
+        except (ValueError, ZeroDivisionError):
+            same = False
+        if not same:
+            return name
+    return None
 
 
 def _points(by_name: Dict[str, Tuple[str, str, str, str]]
@@ -816,16 +1264,176 @@ def plan_task(task: Task) -> Dict[str, object]:
                             or "distance" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a force and a "
                         "distance, and one is not declared", law.says, plan)
+    if asked == "distance" and ("work" not in by_name
+                                or "force" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a work and a "
+                        "force, and one is not declared", law.says, plan)
     if asked == "power" and ("work" not in by_name
                              or "time" not in by_name):
         return _refusal("law", f"refused: {law.says} needs a work and a "
                         "time, and one is not declared", law.says, plan)
+    if asked == "time" and ("work" not in by_name
+                            or "power" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a work and a "
+                        "power, and one is not declared", law.says, plan)
+    if asked == "momentum" and ("mass" not in by_name
+                                or "velocity" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass and a "
+                        "velocity, and one is not declared", law.says, plan)
+    if asked == "velocity" and ("momentum" not in by_name
+                                or "mass" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a momentum and a "
+                        "mass, and one is not declared", law.says, plan)
+    if asked == "kinetic energy" and ("mass" not in by_name
+                                      or "velocity" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass and a "
+                        "velocity, and one is not declared", law.says, plan)
+    if asked == "potential energy" and ("mass" not in by_name
+                                        or "gravity" not in by_name
+                                        or "height" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass, a gravity "
+                        "and a height, and one is not declared", law.says,
+                        plan)
+    if asked == "elastic energy" and ("spring constant" not in by_name
+                                      or "extension" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a spring constant "
+                        "and an extension, and one is not declared",
+                        law.says, plan)
+    if asked == "impulse" and ("force" not in by_name
+                               or "time" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a force and a "
+                        "time, and one is not declared", law.says, plan)
+    if asked == "acceleration" and ("velocity" not in by_name
+                                    or "time" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a velocity and a "
+                        "time, and one is not declared", law.says, plan)
+    if asked == "charge" and ("current" not in by_name
+                               or "time" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a current and a "
+                        "time, and one is not declared", law.says, plan)
+    if asked == "voltage" and ("current" not in by_name
+                                or "resistance" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a current and a "
+                        "resistance, and one is not declared", law.says, plan)
+    if asked == "energy" and ("power" not in by_name
+                               or "time" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a power and a "
+                        "time, and one is not declared", law.says, plan)
+    if asked == "frequency" and "period" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs a period and "
+                        "none is declared", law.says, plan)
+    if asked == "period" and "frequency" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs a frequency and "
+                        "none is declared", law.says, plan)
+    if asked == "wavelength" and ("speed" not in by_name
+                                  or "frequency" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a speed and a "
+                        "frequency, and one is not declared", law.says, plan)
+    if asked == "resistance" and ("voltage" not in by_name
+                                  or "current" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a voltage and a "
+                        "current, and one is not declared", law.says, plan)
+    if asked == "current" and ("voltage" not in by_name
+                               or "resistance" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a voltage and a "
+                        "resistance, and one is not declared", law.says, plan)
+    if asked == "weight" and ("mass" not in by_name
+                              or "gravity" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass and a "
+                        "gravity, and one is not declared", law.says, plan)
+    if asked == "gravity" and ("weight" not in by_name
+                               or "mass" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a weight and a "
+                        "mass, and one is not declared", law.says, plan)
+    if asked == "mass" and ("density" not in by_name
+                            or "volume" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a density and a "
+                        "volume, and one is not declared", law.says, plan)
+    if asked == "mechanical advantage" and ("load" not in by_name
+                                            or "effort" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a load and an "
+                        "effort, and one is not declared", law.says, plan)
+    if asked == "spring constant" and ("force" not in by_name
+                                       or "extension" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a force and an "
+                        "extension, and one is not declared", law.says, plan)
+    if asked == "extension" and ("force" not in by_name
+                                 or "spring constant" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a force and a "
+                        "spring constant, and one is not declared", law.says, plan)
+    if asked == "flow rate" and ("volume" not in by_name
+                                  or "time" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a volume and a "
+                        "time, and one is not declared", law.says, plan)
+    if asked == "heat" and ("mass" not in by_name
+                             or "specific heat" not in by_name
+                             or "temperature change" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass, a specific "
+                        "heat and a temperature change, and one is not "
+                        "declared", law.says, plan)
+    if asked == "latent heat" and ("mass" not in by_name
+                                    or "specific latent heat" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass and a "
+                        "specific latent heat, and one is not declared",
+                        law.says, plan)
+    if asked == "temperature change" and ("heat" not in by_name
+                                          or "mass" not in by_name
+                                          or "specific heat" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a heat, a mass and "
+                        "a specific heat, and one is not declared",
+                        law.says, plan)
+    if asked == "heat capacity" and ("mass" not in by_name
+                                     or "specific heat" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass and a "
+                        "specific heat, and one is not declared", law.says,
+                        plan)
+    if asked == "specific heat" and ("heat" not in by_name
+                                     or "mass" not in by_name
+                                     or "temperature change" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a heat, a mass and "
+                        "a temperature change, and one is not declared",
+                        law.says, plan)
+    if asked == "efficiency ceiling" and (
+            "cold temperature" not in by_name
+            or "hot temperature" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a cold temperature "
+                        "and a hot temperature, and one is not declared",
+                        law.says, plan)
+    if asked == "efficiency" and ("useful energy" not in by_name
+                                  or "total energy" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a useful energy "
+                        "and a total energy, and one is not declared",
+                        law.says, plan)
+    if asked == "amount" and ("mass" not in by_name
+                              or "molar mass" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass and a "
+                        "molar mass, and one is not declared", law.says, plan)
+    if asked == "volume" and ("mass" not in by_name
+                              or "density" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a mass and a "
+                        "density, and one is not declared", law.says, plan)
+    if asked == "height" and ("area" not in by_name
+                              or "width" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs an area and a "
+                        "width, and one is not declared", law.says, plan)
+    if asked == "perimeter" and ("width" not in by_name
+                                  or "height" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs a width and a "
+                        "height, and one is not declared", law.says, plan)
+    if asked == "width" and ("area" not in by_name
+                             or "height" not in by_name):
+        return _refusal("law", f"refused: {law.says} needs an area and a "
+                        "height, and one is not declared", law.says, plan)
     if asked == "information inequality" and "claim" not in by_name:
         return _refusal("law", "refused: an information inequality needs a "
                         "claim written in the unit inequality, and none is "
                         "declared", "no claim", plan)
 
     #  -- 2. the data ------------------------------------------------------
+    repeated = _conflicting_repeat(premises)
+    if repeated is not None:
+        return _refusal("data", f"refused: {repeated} is repeated with a "
+                        "conflicting value", repeated, plan)
     for name, value, unit, _source in premises:
         if value == "hole":
             return _refusal("data", f"refused: {name} is a hole, so the plan "
@@ -941,6 +1549,15 @@ def _unit_check(asked: str,
             return unit_of("distance"), (
                 f"distance is in {unit_of('distance')} where m is required, "
                 "and no conversion is licensed")
+    if asked == "distance":
+        if unit_of("work") not in ("J", "?"):
+            return unit_of("work"), (
+                f"work is in {unit_of('work')} where J is required, and no "
+                "conversion is licensed")
+        if unit_of("force") not in ("N", "?"):
+            return unit_of("force"), (
+                f"force is in {unit_of('force')} where N is required, and no "
+                "conversion is licensed")
     if asked == "power":
         if unit_of("work") not in ("J", "?"):
             return unit_of("work"), (
@@ -949,6 +1566,321 @@ def _unit_check(asked: str,
         if unit_of("time") not in ("s", "?"):
             return unit_of("time"), (
                 f"time is in {unit_of('time')} where s is required, and no "
+                "conversion is licensed")
+    if asked == "time":
+        if unit_of("work") not in ("J", "?"):
+            return unit_of("work"), (
+                f"work is in {unit_of('work')} where J is required, and no "
+                "conversion is licensed")
+        if unit_of("power") not in ("W", "?"):
+            return unit_of("power"), (
+                f"power is in {unit_of('power')} where W is required, and no "
+                "conversion is licensed")
+    if asked == "impulse":
+        if unit_of("force") not in ("N", "?"):
+            return unit_of("force"), (
+                f"force is in {unit_of('force')} where N is required, and no "
+                "conversion is licensed")
+        if unit_of("time") not in ("s", "?"):
+            return unit_of("time"), (
+                f"time is in {unit_of('time')} where s is required, and no "
+                "conversion is licensed")
+    if asked == "acceleration":
+        if unit_of("velocity") not in ("m/s", "?"):
+            return unit_of("velocity"), (
+                f"velocity is in {unit_of('velocity')} where m/s is required, "
+                "and no conversion is licensed")
+        if unit_of("time") not in ("s", "?"):
+            return unit_of("time"), (
+                f"time is in {unit_of('time')} where s is required, and no "
+                "conversion is licensed")
+    if asked == "charge":
+        if unit_of("current") not in ("A", "?"):
+            return unit_of("current"), (
+                f"current is in {unit_of('current')} where A is required, and "
+                "no conversion is licensed")
+        if unit_of("time") not in ("s", "?"):
+            return unit_of("time"), (
+                f"time is in {unit_of('time')} where s is required, and no "
+                "conversion is licensed")
+    if asked == "voltage":
+        if unit_of("current") not in ("A", "?"):
+            return unit_of("current"), (
+                f"current is in {unit_of('current')} where A is required, and "
+                "no conversion is licensed")
+        if unit_of("resistance") not in ("ohm", "?"):
+            return unit_of("resistance"), (
+                f"resistance is in {unit_of('resistance')} where ohm is "
+                "required, and no conversion is licensed")
+    if asked == "energy":
+        if unit_of("power") not in ("W", "?"):
+            return unit_of("power"), (
+                f"power is in {unit_of('power')} where W is required, and no "
+                "conversion is licensed")
+        if unit_of("time") not in ("s", "?"):
+            return unit_of("time"), (
+                f"time is in {unit_of('time')} where s is required, and no "
+                "conversion is licensed")
+    if asked == "wavelength":
+        if unit_of("speed") not in ("m/s", "?"):
+            return unit_of("speed"), (
+                f"speed is in {unit_of('speed')} where m/s is required, and "
+                "no conversion is licensed")
+        if unit_of("frequency") not in ("Hz", "?"):
+            return unit_of("frequency"), (
+                f"frequency is in {unit_of('frequency')} where Hz is required, "
+                "and no conversion is licensed")
+    if asked == "frequency":
+        if unit_of("period") not in ("s", "?"):
+            return unit_of("period"), (
+                f"period is in {unit_of('period')} where s is required, and "
+                "no conversion is licensed")
+    if asked == "period":
+        if unit_of("frequency") not in ("Hz", "?"):
+            return unit_of("frequency"), (
+                f"frequency is in {unit_of('frequency')} where Hz is required, "
+                "and no conversion is licensed")
+    if asked == "resistance":
+        if unit_of("voltage") not in ("V", "?"):
+            return unit_of("voltage"), (
+                f"voltage is in {unit_of('voltage')} where V is required, and "
+                "no conversion is licensed")
+        if unit_of("current") not in ("A", "?"):
+            return unit_of("current"), (
+                f"current is in {unit_of('current')} where A is required, and "
+                "no conversion is licensed")
+    if asked == "current":
+        if unit_of("voltage") not in ("V", "?"):
+            return unit_of("voltage"), (
+                f"voltage is in {unit_of('voltage')} where V is required, and "
+                "no conversion is licensed")
+        if unit_of("resistance") not in ("ohm", "?"):
+            return unit_of("resistance"), (
+                f"resistance is in {unit_of('resistance')} where ohm is "
+                "required, and no conversion is licensed")
+    if asked == "weight":
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("gravity") not in ("m/s^2", "?"):
+            return unit_of("gravity"), (
+                f"gravity is in {unit_of('gravity')} where m/s^2 is required, "
+                "and no conversion is licensed")
+    if asked == "gravity":
+        if unit_of("weight") not in ("N", "?"):
+            return unit_of("weight"), (
+                f"weight is in {unit_of('weight')} where N is required, and no "
+                "conversion is licensed")
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+    if asked == "mass":
+        if unit_of("density") not in ("g/cm^3", "?"):
+            return unit_of("density"), (
+                f"density is in {unit_of('density')} where g/cm^3 is required, "
+                "and no conversion is licensed")
+        if unit_of("volume") not in ("cm^3", "?"):
+            return unit_of("volume"), (
+                f"volume is in {unit_of('volume')} where cm^3 is required, and "
+                "no conversion is licensed")
+    if asked == "volume":
+        if unit_of("mass") not in ("g", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where g is required, and no "
+                "conversion is licensed")
+        if unit_of("density") not in ("g/cm^3", "?"):
+            return unit_of("density"), (
+                f"density is in {unit_of('density')} where g/cm^3 is required, "
+                "and no conversion is licensed")
+    if asked == "mechanical advantage":
+        if unit_of("load") not in ("N", "?"):
+            return unit_of("load"), (
+                f"load is in {unit_of('load')} where N is required, and no "
+                "conversion is licensed")
+        if unit_of("effort") not in ("N", "?"):
+            return unit_of("effort"), (
+                f"effort is in {unit_of('effort')} where N is required, and no "
+                "conversion is licensed")
+    if asked == "spring constant":
+        if unit_of("force") not in ("N", "?"):
+            return unit_of("force"), (
+                f"force is in {unit_of('force')} where N is required, and no "
+                "conversion is licensed")
+        if unit_of("extension") not in ("m", "?"):
+            return unit_of("extension"), (
+                f"extension is in {unit_of('extension')} where m is required, "
+                "and no conversion is licensed")
+    if asked == "extension":
+        if unit_of("force") not in ("N", "?"):
+            return unit_of("force"), (
+                f"force is in {unit_of('force')} where N is required, and no "
+                "conversion is licensed")
+        if unit_of("spring constant") not in ("N/m", "?"):
+            return unit_of("spring constant"), (
+                f"spring constant is in {unit_of('spring constant')} where N/m "
+                "is required, and no conversion is licensed")
+    if asked == "flow rate":
+        if unit_of("volume") not in ("m^3", "?"):
+            return unit_of("volume"), (
+                f"volume is in {unit_of('volume')} where m^3 is required, and "
+                "no conversion is licensed")
+        if unit_of("time") not in ("s", "?"):
+            return unit_of("time"), (
+                f"time is in {unit_of('time')} where s is required, and no "
+                "conversion is licensed")
+    if asked == "heat":
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("specific heat") not in ("J/kg/K", "?"):
+            return unit_of("specific heat"), (
+                f"specific heat is in {unit_of('specific heat')} where J/kg/K "
+                "is required, and no conversion is licensed")
+        if unit_of("temperature change") not in ("K", "?"):
+            return unit_of("temperature change"), (
+                f"temperature change is in {unit_of('temperature change')} "
+                "where K is required, and no conversion is licensed")
+    if asked == "latent heat":
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("specific latent heat") not in ("J/kg", "?"):
+            return unit_of("specific latent heat"), (
+                f"specific latent heat is in "
+                f"{unit_of('specific latent heat')} where J/kg is required, "
+                "and no conversion is licensed")
+    if asked == "temperature change":
+        if unit_of("heat") not in ("J", "?"):
+            return unit_of("heat"), (
+                f"heat is in {unit_of('heat')} where J is required, and no "
+                "conversion is licensed")
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("specific heat") not in ("J/kg/K", "?"):
+            return unit_of("specific heat"), (
+                f"specific heat is in {unit_of('specific heat')} where J/kg/K "
+                "is required, and no conversion is licensed")
+    if asked == "heat capacity":
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("specific heat") not in ("J/kg/K", "?"):
+            return unit_of("specific heat"), (
+                f"specific heat is in {unit_of('specific heat')} where J/kg/K "
+                "is required, and no conversion is licensed")
+    if asked == "specific heat":
+        if unit_of("heat") not in ("J", "?"):
+            return unit_of("heat"), (
+                f"heat is in {unit_of('heat')} where J is required, and no "
+                "conversion is licensed")
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("temperature change") not in ("K", "?"):
+            return unit_of("temperature change"), (
+                f"temperature change is in {unit_of('temperature change')} "
+                "where K is required, and no conversion is licensed")
+    if asked == "efficiency ceiling":
+        if unit_of("cold temperature") not in ("K", "?"):
+            return unit_of("cold temperature"), (
+                f"cold temperature is in {unit_of('cold temperature')} where K "
+                "is required, and no conversion is licensed")
+        if unit_of("hot temperature") not in ("K", "?"):
+            return unit_of("hot temperature"), (
+                f"hot temperature is in {unit_of('hot temperature')} where K "
+                "is required, and no conversion is licensed")
+    if asked == "efficiency":
+        if unit_of("useful energy") not in ("J", "?"):
+            return unit_of("useful energy"), (
+                f"useful energy is in {unit_of('useful energy')} where J is "
+                "required, and no conversion is licensed")
+        if unit_of("total energy") not in ("J", "?"):
+            return unit_of("total energy"), (
+                f"total energy is in {unit_of('total energy')} where J is "
+                "required, and no conversion is licensed")
+    if asked == "amount":
+        if unit_of("mass") not in ("g", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where g is required, and no "
+                "conversion is licensed")
+        if unit_of("molar mass") not in ("g/mol", "?"):
+            return unit_of("molar mass"), (
+                f"molar mass is in {unit_of('molar mass')} where g/mol is "
+                "required, and no conversion is licensed")
+    if asked == "height":
+        if unit_of("area") not in ("m^2", "?"):
+            return unit_of("area"), (
+                f"area is in {unit_of('area')} where m^2 is required, and no "
+                "conversion is licensed")
+        if unit_of("width") not in ("m", "?"):
+            return unit_of("width"), (
+                f"width is in {unit_of('width')} where m is required, and no "
+                "conversion is licensed")
+    if asked == "perimeter":
+        if unit_of("width") not in ("m", "?"):
+            return unit_of("width"), (
+                f"width is in {unit_of('width')} where m is required, and no "
+                "conversion is licensed")
+        if unit_of("height") not in ("m", "?"):
+            return unit_of("height"), (
+                f"height is in {unit_of('height')} where m is required, and no "
+                "conversion is licensed")
+    if asked == "width":
+        if unit_of("area") not in ("m^2", "?"):
+            return unit_of("area"), (
+                f"area is in {unit_of('area')} where m^2 is required, and no "
+                "conversion is licensed")
+        if unit_of("height") not in ("m", "?"):
+            return unit_of("height"), (
+                f"height is in {unit_of('height')} where m is required, and no "
+                "conversion is licensed")
+    if asked in ("momentum", "kinetic energy"):
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("velocity") not in ("m/s", "?"):
+            return unit_of("velocity"), (
+                f"velocity is in {unit_of('velocity')} where m/s is required, "
+                "and no conversion is licensed")
+    if asked == "potential energy":
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
+                "conversion is licensed")
+        if unit_of("gravity") not in ("m/s^2", "?"):
+            return unit_of("gravity"), (
+                f"gravity is in {unit_of('gravity')} where m/s^2 is required, "
+                "and no conversion is licensed")
+        if unit_of("height") not in ("m", "?"):
+            return unit_of("height"), (
+                f"height is in {unit_of('height')} where m is required, and no "
+                "conversion is licensed")
+    if asked == "elastic energy":
+        if unit_of("spring constant") not in ("N/m", "?"):
+            return unit_of("spring constant"), (
+                f"spring constant is in {unit_of('spring constant')} where "
+                "N/m is required, and no conversion is licensed")
+        if unit_of("extension") not in ("m", "?"):
+            return unit_of("extension"), (
+                f"extension is in {unit_of('extension')} where m is required, "
+                "and no conversion is licensed")
+    if asked == "velocity":
+        if unit_of("momentum") not in ("kg*m/s", "?"):
+            return unit_of("momentum"), (
+                f"momentum is in {unit_of('momentum')} where kg*m/s is "
+                "required, and no conversion is licensed")
+        if unit_of("mass") not in ("kg", "?"):
+            return unit_of("mass"), (
+                f"mass is in {unit_of('mass')} where kg is required, and no "
                 "conversion is licensed")
     if asked == "conversion":
         factor_unit = unit_of("factor")
@@ -2115,6 +3047,14 @@ def _compute(asked: str,
             return None
         work = force * distance
         return f"{render(work)} J", render(work)
+    if asked == "distance":
+        work, force = value_of("work"), value_of("force")
+        if work is None or force is None:
+            return None
+        if force == 0:
+            raise LawRefusal("the force is zero, so no distance is defined")
+        distance = work / force
+        return f"{render(distance)} m", render(distance)
     if asked == "power":
         work, time = value_of("work"), value_of("time")
         if work is None or time is None:
@@ -2123,6 +3063,149 @@ def _compute(asked: str,
             raise LawRefusal("the time is zero, so no power is defined")
         power = work / time
         return f"{render(power)} W", render(power)
+    if asked == "time":
+        work, power = value_of("work"), value_of("power")
+        if work is None or power is None:
+            return None
+        if power == 0:
+            raise LawRefusal("the power is zero, so no time is defined")
+        time = work / power
+        return f"{render(time)} s", render(time)
+    if asked == "momentum":
+        mass, velocity = value_of("mass"), value_of("velocity")
+        if mass is None or velocity is None:
+            return None
+        momentum = mass * velocity
+        return f"{render(momentum)} kg*m/s", render(momentum)
+    if asked == "velocity":
+        momentum, mass = value_of("momentum"), value_of("mass")
+        if momentum is None or mass is None:
+            return None
+        if mass == 0:
+            raise LawRefusal("the mass is zero, so no velocity is defined")
+        velocity = momentum / mass
+        return f"{render(velocity)} m/s", render(velocity)
+    if asked == "kinetic energy":
+        mass, velocity = value_of("mass"), value_of("velocity")
+        if mass is None or velocity is None:
+            return None
+        energy = mass * velocity * velocity / 2
+        return f"{render(energy)} J", render(energy)
+    if asked == "potential energy":
+        mass = value_of("mass")
+        gravity = value_of("gravity")
+        height = value_of("height")
+        if mass is None or gravity is None or height is None:
+            return None
+        energy = mass * gravity * height
+        return f"{render(energy)} J", render(energy)
+    if asked == "elastic energy":
+        constant = value_of("spring constant")
+        extension = value_of("extension")
+        if constant is None or extension is None:
+            return None
+        energy = constant * extension * extension / 2
+        return f"{render(energy)} J", render(energy)
+    if asked == "impulse":
+        force, time = value_of("force"), value_of("time")
+        if force is None or time is None:
+            return None
+        impulse = force * time
+        return f"{render(impulse)} N*s", render(impulse)
+    if asked == "acceleration":
+        velocity, time = value_of("velocity"), value_of("time")
+        if velocity is None or time is None:
+            return None
+        if time == 0:
+            raise LawRefusal("the time is zero, so no acceleration is defined")
+        acceleration = velocity / time
+        return f"{render(acceleration)} m/s^2", render(acceleration)
+    if asked == "charge":
+        current, time = value_of("current"), value_of("time")
+        if current is None or time is None:
+            return None
+        charge = current * time
+        return f"{render(charge)} C", render(charge)
+    if asked == "voltage":
+        current, resistance = value_of("current"), value_of("resistance")
+        if current is None or resistance is None:
+            return None
+        voltage = current * resistance
+        return f"{render(voltage)} V", render(voltage)
+    if asked == "energy":
+        power, time = value_of("power"), value_of("time")
+        if power is None or time is None:
+            return None
+        energy = power * time
+        return f"{render(energy)} J", render(energy)
+    if asked == "wavelength":
+        speed, frequency = value_of("speed"), value_of("frequency")
+        if speed is None or frequency is None:
+            return None
+        if frequency == 0:
+            raise LawRefusal("the frequency is zero, so no wavelength is defined")
+        wavelength = speed / frequency
+        return f"{render(wavelength)} m", render(wavelength)
+    if asked == "frequency":
+        period = value_of("period")
+        if period is None:
+            return None
+        if period == 0:
+            raise LawRefusal("the period is zero, so no frequency is defined")
+        frequency = Fraction(1) / period
+        return f"{render(frequency)} Hz", render(frequency)
+    if asked == "period":
+        frequency = value_of("frequency")
+        if frequency is None:
+            return None
+        if frequency == 0:
+            raise LawRefusal("the frequency is zero, so no period is defined")
+        period = Fraction(1) / frequency
+        return f"{render(period)} s", render(period)
+    if asked == "resistance":
+        voltage, current = value_of("voltage"), value_of("current")
+        if voltage is None or current is None:
+            return None
+        if current == 0:
+            raise LawRefusal("the current is zero, so no resistance is defined")
+        resistance = voltage / current
+        return f"{render(resistance)} ohm", render(resistance)
+    if asked == "current":
+        voltage, resistance = value_of("voltage"), value_of("resistance")
+        if voltage is None or resistance is None:
+            return None
+        if resistance == 0:
+            raise LawRefusal("the resistance is zero, so no current is defined")
+        current = voltage / resistance
+        return f"{render(current)} A", render(current)
+    if asked == "weight":
+        mass, gravity = value_of("mass"), value_of("gravity")
+        if mass is None or gravity is None:
+            return None
+        weight = mass * gravity
+        return f"{render(weight)} N", render(weight)
+    if asked == "gravity":
+        weight, mass = value_of("weight"), value_of("mass")
+        if weight is None or mass is None:
+            return None
+        if mass == 0:
+            raise LawRefusal("the mass is zero, so no gravity is defined")
+        gravity = weight / mass
+        return f"{render(gravity)} m/s^2", render(gravity)
+    if asked == "mass":
+        density, volume = value_of("density"), value_of("volume")
+        if density is None or volume is None:
+            return None
+        mass = density * volume
+        return f"{render(mass)} g", render(mass)
+    if asked == "volume":
+        mass, density = value_of("mass"), value_of("density")
+        if mass is None or density is None:
+            return None
+        if density == 0:
+            raise LawRefusal("the density is zero, so no volume is defined")
+        volume = mass / density
+        return f"{render(volume)} cm^3", render(volume)
     if asked == "conversion":
         length, factor = value_of("length"), value_of("factor")
         if length is None or factor is None:
@@ -2185,6 +3268,139 @@ def _compute(asked: str,
             return None
         area = width * height
         return f"{render(area)} m^2", render(area)
+    if asked == "mechanical advantage":
+        load, effort = value_of("load"), value_of("effort")
+        if load is None or effort is None:
+            return None
+        if effort == 0:
+            raise LawRefusal("the effort is zero, so no mechanical advantage is defined")
+        advantage = load / effort
+        return render(advantage), render(advantage)
+    if asked == "spring constant":
+        force, extension = value_of("force"), value_of("extension")
+        if force is None or extension is None:
+            return None
+        if extension == 0:
+            raise LawRefusal("the extension is zero, so no spring constant is defined")
+        constant = force / extension
+        return f"{render(constant)} N/m", render(constant)
+    if asked == "extension":
+        force, constant = value_of("force"), value_of("spring constant")
+        if force is None or constant is None:
+            return None
+        if constant == 0:
+            raise LawRefusal("the spring constant is zero, so no extension is defined")
+        extension = force / constant
+        return f"{render(extension)} m", render(extension)
+    if asked == "flow rate":
+        volume, time = value_of("volume"), value_of("time")
+        if volume is None or time is None:
+            return None
+        if time == 0:
+            raise LawRefusal("the time is zero, so no flow rate is defined")
+        flow = volume / time
+        return f"{render(flow)} m^3/s", render(flow)
+    if asked == "heat":
+        mass = value_of("mass")
+        specific = value_of("specific heat")
+        change = value_of("temperature change")
+        if mass is None or specific is None or change is None:
+            return None
+        heat = mass * specific * change
+        return f"{render(heat)} J", render(heat)
+    if asked == "latent heat":
+        mass = value_of("mass")
+        specific = value_of("specific latent heat")
+        if mass is None or specific is None:
+            return None
+        latent = mass * specific
+        return f"{render(latent)} J", render(latent)
+    if asked == "temperature change":
+        heat = value_of("heat")
+        mass = value_of("mass")
+        specific = value_of("specific heat")
+        if heat is None or mass is None or specific is None:
+            return None
+        capacity = mass * specific
+        if capacity == 0:
+            raise LawRefusal("the heat capacity is zero, so no temperature "
+                             "change is defined")
+        change = heat / capacity
+        return f"{render(change)} K", render(change)
+    if asked == "heat capacity":
+        mass = value_of("mass")
+        specific = value_of("specific heat")
+        if mass is None or specific is None:
+            return None
+        capacity = mass * specific
+        return f"{render(capacity)} J/K", render(capacity)
+    if asked == "specific heat":
+        heat = value_of("heat")
+        mass = value_of("mass")
+        change = value_of("temperature change")
+        if heat is None or mass is None or change is None:
+            return None
+        capacity = mass * change
+        if capacity == 0:
+            raise LawRefusal("the mass times temperature change is zero, so "
+                             "no specific heat is defined")
+        specific = heat / capacity
+        return f"{render(specific)} J/kg/K", render(specific)
+    if asked == "efficiency ceiling":
+        cold = value_of("cold temperature")
+        hot = value_of("hot temperature")
+        if cold is None or hot is None:
+            return None
+        if hot <= 0:
+            raise LawRefusal("the hot temperature is zero or negative, so no "
+                             "efficiency ceiling is defined")
+        if cold < 0:
+            raise LawRefusal("the cold temperature is below absolute zero, so "
+                             "no efficiency ceiling is defined")
+        if cold >= hot:
+            raise LawRefusal("the cold temperature is not below the hot "
+                             "temperature, so no engine efficiency ceiling is "
+                             "defined")
+        ceiling = 1 - cold / hot
+        return render(ceiling), render(ceiling)
+    if asked == "efficiency":
+        useful, total = value_of("useful energy"), value_of("total energy")
+        if useful is None or total is None:
+            return None
+        if total == 0:
+            raise LawRefusal("the total energy is zero, so no efficiency is defined")
+        efficiency = useful / total
+        return render(efficiency), render(efficiency)
+    if asked == "amount":
+        mass, molar_mass = value_of("mass"), value_of("molar mass")
+        if mass is None or molar_mass is None:
+            return None
+        if molar_mass == 0:
+            raise LawRefusal("the molar mass is zero, so no amount is defined")
+        amount = mass / molar_mass
+        return f"{render(amount)} mol", render(amount)
+    if asked == "height":
+        area, width = value_of("area"), value_of("width")
+        if area is None or width is None:
+            return None
+        if width == 0:
+            raise LawRefusal("the width is zero, so no height is defined")
+        height = area / width
+        return f"{render(height)} m", render(height)
+    if asked == "perimeter":
+        width, height = value_of("width"), value_of("height")
+        if width is None or height is None:
+            return None
+        perimeter = 2 * (width + height)
+        return f"{render(perimeter)} m", render(perimeter)
+    if asked == "width":
+        area, height = value_of("area"), value_of("height")
+        if area is None or height is None:
+            return None
+        if height == 0:
+            raise LawRefusal("the height is zero, so no width is defined")
+        width = area / height
+        return f"{render(width)} m", render(width)
     if asked == "force":
         mass, acceleration = value_of("mass"), value_of("acceleration")
         if mass is None or acceleration is None:
@@ -2248,6 +3464,10 @@ def _fraction_row(task: Task) -> Dict[str, object]:
     if _named_law(task.question) is not None:
         return plan_task(task)
     by_name = _premises_by_name(task.premises)
+    repeated = _conflicting_repeat(task.premises)
+    if repeated is not None:
+        return _refusal("data", f"refused: {repeated} is repeated with a "
+                        "conflicting value", repeated, list(task.plan))
     for name, value, unit, _source in task.premises:
         if value == "hole":
             return _refusal("data", f"refused: {name} is a hole, so the plan "

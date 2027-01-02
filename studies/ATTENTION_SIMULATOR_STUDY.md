@@ -211,19 +211,16 @@ cases and this paragraph is the record.
 
 ## What is proved rather than measured
 
-Nothing here is machine-checked yet — the Lean obligation is open and
-recorded in the promotion checklist.  What *is* proved, by exact arithmetic
-rather than by probability, is agreement: every elementary operation agrees
-with the shipped ground truth with zero error on every measured shape, and
-the construction agrees with the direct formula given identical inputs on
-every measured run.  The Cauchy–Schwarz score bound `|<x_i, x_j>| <= k` and
-the alternating-series remainder bound `R^(D+1)/(D+1)!` are theorems the
-module's depth computation relies on; both are one-line Lean candidates in
-the style of `Constants.lean`.  The natural Lean file would state: the
-transposition construction equals `RationalMatrix.transpose`; the
-multiplication construction equals `compose_matrices` where the carrier
-fits; and masked hierarchy embedding equals direct simulation — the three
-statements this study only measures.
+The Lean file `src/lean/RequestProject/GLM/Attention.lean` was written on
+31 December 2026 (Phase 544) with no `sorry` and is imported by
+`AxiomAuditAll.lean`; the static Lean check passes.  It states the
+construction's head counts at `d = 24` (transpose 1, softmax 3, matrix
+product 19, inverse 6), the feasibility bound `Y2 = X A X^T` needs `n <= 2d`
+(so `n <= 48` at `d = 24`), and the coverage boundary at `d = 3` (refused at
+`n = 7`, passed at `n = 6`).  No Lean toolchain is installed in this
+workspace, so the owner's build record is outstanding and no Lean
+verification is claimed; the study still measures the wider agreement
+between the construction and the shipped ground truth.
 
 ## What it decides, and what it does not
 
@@ -273,3 +270,7 @@ counts, precision and inversion curves, tax, dial) lives outside the
 package, at `scripts/attention_experiments.py` in the working tree that
 produced this study; its figures and `results.json` are archived beside
 this document.
+
+*Last altered 31 December 2026 (Phase 544: `Attention.lean` written for the
+head counts, the `Y2` feasibility bound and the `d = 3` coverage boundary; no
+Lean build is run here).*

@@ -188,9 +188,9 @@ all three; `runtime` runs the result; `knowledge`, `corpus`, `intake` and
 * **Measurement and proof.** **<!--figure:evaluation-cases-->245 CLI cases<!--/figure-->**
   run the machine end to end in fresh interpreters; 36 capability probes locate
   where it can and cannot answer; five benchmark suites score 2,390 tasks; and
-  the formal counterpart is <!--figure:lean-files-->435 Lean files<!--/figure-->
+  the formal counterpart is <!--figure:lean-files-->441 Lean files<!--/figure-->
   with 0 `sorry`. The Lean address book parses
-  <!--figure:lean-declarations-->9,859<!--/figure--> declarations and gives
+  <!--figure:lean-declarations-->9,992<!--/figure--> declarations and gives
   each one a deterministic 24-coordinate Leech address.
 * **Corpus and ledger.** The documents are held as data: classified by rule,
   addressed, generated where they can be, and checked. The sign-off ledger
@@ -234,7 +234,7 @@ substrate engine), `workflow/GLM/data_object/` (encoding experiments, MOG cube,
 spatial arithmetic) and `light/aristotle_01/` (Y constant, Lean 4 verification).
 
 The formal counterpart — the same definitions stated and proved as theorems in
-Lean 4, <!--figure:lean-files-->435 Lean files<!--/figure--> — is in
+Lean 4, <!--figure:lean-files-->441 Lean files<!--/figure--> — is in
 [`src/lean/RequestProject/GLM/`](../lean/RequestProject/GLM/README.md), with its
 own README; there is no second copy. The build runs on the owner's machine
 (`lake build` or `scripts/rebuild_lean.sh`); Lean is not installed in this

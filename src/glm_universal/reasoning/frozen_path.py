@@ -31,6 +31,10 @@ Exactness
 ---------
 Strings and booleans only.
 
+*Last altered 31 December 2026 (Phase 553): the digest covers every
+per-study store the answers quote, by pattern; the stored comparison is
+unchanged.*
+
 *Last altered 9 December 2026 (the settling round): the nine causes every
 frozen path of the shared evaluation declares are read from
 ``reasoning.declared_causes`` instead of typed here (D21); the causes this
@@ -43,6 +47,11 @@ of ``unknown-nonsense`` and ``report-language`` now name every kind and count
 their texts gained since the baseline, through the four lookup kinds wired on
 31 October 2026 (checked by diffing the baseline answers against the live
 ones).*
+
+*Last altered 28 December 2026 (T12: twelve moved texts declared -- the
+blueprint claim counts, the comparative, ordering, extremum and scales answer
+wording, and the ordering-unreadable row's field list -- and the stored
+comparison is re-taken).*
 """
 
 from __future__ import annotations
@@ -52,6 +61,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from .. import integrity
+from .. import quoted_measurements as qm
 from . import declared_causes as dc
 
 __all__ = [
@@ -93,12 +103,49 @@ DECLARED_CAUSES: Dict[str, str] = dc.merged({
                         "refusal names gains 'carrier', 'locate', 'hole' and "
                         "(31 October 2026) the four lookup kinds 'corpus', "
                         "'tool', 'study' and 'sequence'",
+    "report-blueprint": "the tree: the blueprint audit is measured live (26 "
+                        "of its 39 claims were reproduced at the baseline, "
+                        "25 now)",
+    "comparative-cold-star-hotter-than-hot-tea":
+        "the tree: the comparison answer now names the scale it compared "
+        "on ('compared on the temperature scale in K')",
+    "comparative-hot-tea-hotter-than-cold-tea":
+        "the tree: the comparison answer now names the scale it compared "
+        "on ('compared on the temperature scale in K')",
+    "comparative-false-claim":
+        "the tree: the comparison answer now names the scale it compared "
+        "on ('compared on the temperature scale in K')",
+    "comparative-equative":
+        "the tree: the comparison answer now names the scale it compared "
+        "on ('compared on the temperature scale in K')",
+    "ordering-atomic-weight":
+        "the tree: the ordering answer now names the rows as 'carbon (C)' "
+        "and 'oxygen (O)' and the scale ('on the mass scale in u')",
+    "ordering-derived-coordinate":
+        "the tree: the ordering answer now names the scale ('on the mass "
+        "scale in u')",
+    "ordering-unreadable":
+        "the tree: the row's answer fields gained 'substance_point', "
+        "'boiling_point_K', 'pressure_kPa' and the other fields read since",
+    "extremum-heaviest":
+        "the tree: the extremum answer now gives the element's name in "
+        "brackets ('Og (Oganesson)')",
+    "extremum-lightest":
+        "the tree: the extremum answer now gives the element's name in "
+        "brackets ('H (Hydrogen)')",
+    "scales-mass-across-tables":
+        "the tree: the comparison answer now names the rows as 'carbon (C)' "
+        "and the scale ('compared on the mass scale in u')",
+    "scales-energy-across-units":
+        "the tree: the comparison answer now names the rows as 'hydrogen "
+        "(H)' and the scale ('compared on the molar energy scale in kJ/mol')",
 })
 
 _SOURCES: Tuple[str, ...] = (
     "reasoning/frozen_path.py",
     "reasoning/_data/lattice_frozen_baseline.json",
     "evaluation/cases.py",
+    "quoted_measurements.py",
 )
 
 
@@ -108,9 +155,12 @@ def baseline() -> Dict[str, object]:
 
 
 def module_digest() -> str:
-    """One digest over the baseline, the case list and this module."""
+    """One digest over the baseline, the case list, this module and every
+    per-study store the answers quote (Phase 553)."""
     root = _HERE.parent
-    return integrity.tree_digest([root / name for name in _SOURCES], root)
+    names = set(_SOURCES) | set(qm.store_digest(DATA_PATH))
+    return integrity.tree_digest([root / name for name in sorted(names)],
+                                 root)
 
 
 def measure(session=None) -> Dict[str, object]:

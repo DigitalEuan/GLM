@@ -23,7 +23,7 @@ claim, mark by mark, without importing anything from ``source_material``.
 
 from __future__ import annotations
 
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 from fractions import Fraction
 from functools import lru_cache
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -58,7 +58,7 @@ def item_file_report() -> Dict[str, object]:
     except ValueError:
         shown = str(path)
     return {"path": shown, "bytes": len(data),
-            "sha256": hashlib.sha256(data).hexdigest()}
+            "sha256": integrity_stream.sha256(data).hexdigest()}
 
 
 # ---------------------------------------------------------------------------

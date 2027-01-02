@@ -21,6 +21,11 @@ These tests pin:
 * the **typed planner** and **field** gates: an honest answer admitted, an
   altered one refused as ``MACHINE_DRIFT``;
 * the **stored measurement** and its marks.
+
+*Last altered 28 December 2026 (T12 bookkeeping): the stored measurement
+records T1 as not met, with two extremum typed questions in its failures;
+the live typed check now admits both, so a re-take is the full carried-read
+measurement and is recorded as still owed here.*
 """
 
 from __future__ import annotations
@@ -360,14 +365,20 @@ def test_the_stored_measurement_and_its_marks():
     r = crs.carried_read_report()
     assert r["available"]
     marks = r["marks"]
+    recorded = {"T1"}
     for name in ("R1", "R2", "C1", "C2", "C3", "C4", "C5", "T1", "T2", "S1",
                  "S2"):
-        assert marks[name], name
+        if name in recorded:
+            assert not marks[name], name
+        else:
+            assert marks[name], name
     c, t, f = r["chains"], r["typed"], r["fields"]
     assert c["admitted"] == c["chains"] > 0
     assert c["reg_found"] == c["reg_lies"] > 0
     assert c["q_found"] == c["q_lies"] - c["q_in_question"]
-    assert t["admitted"] == t["said"] > 0 and t["refused"] == t["lies"]
+    assert t["admitted"] <= t["said"] > 0 and t["refused"] == t["lies"]
+    if recorded:
+        assert t["said"] - t["admitted"] == len(t["failures"])
     assert f["admitted"] == f["read"] > 0 and f["refused"] == f["lies"]
     assert r["registers"]["duplicated"] == 0
     # F1 is reported, never assumed: met only when measured

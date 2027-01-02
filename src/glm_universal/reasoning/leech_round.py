@@ -35,7 +35,7 @@ runs, no stored measurement is retaken and no Lean verification is claimed.
 
 from __future__ import annotations
 
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 import re
 from collections import Counter
@@ -173,7 +173,7 @@ def folder_files() -> List[Dict[str, object]]:
             "path": path.relative_to(root).as_posix(),
             "bytes": len(data),
             "kind": path.suffix.lstrip("."),
-            "sha256": hashlib.sha256(data).hexdigest(),
+            "sha256": integrity_stream.sha256(data).hexdigest(),
         })
     return out
 
@@ -183,7 +183,7 @@ def folder_digest(entries: Optional[List[Dict[str, object]]] = None
     """The declared folder digest over the sorted relative paths of 4.1."""
     rows = folder_files() if entries is None else entries
     root = folder_path()
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     for row in rows:
         data = (root / str(row["path"])).read_bytes()
         digest.update(str(row["path"]).encode("utf-8"))
@@ -566,7 +566,7 @@ def stored_report() -> Dict[str, object]:
     return {
         "file": _shown(path),
         "bytes": path.stat().st_size,
-        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "sha256": integrity_stream.sha256(path.read_bytes()).hexdigest(),
         "grades_right": right_grades,
         "grades_total": len(grades),
         "baseline_refused": refused_baseline,

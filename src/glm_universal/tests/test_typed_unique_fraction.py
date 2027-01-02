@@ -2,6 +2,10 @@
 
 *Created 19 December 2026.*
 
+*Last altered 28 December 2026 (T12: the outside-slice control asks a
+question still outside the typed slice after covering radius and decoder
+probability became chains).*
+
 These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.19:
 
 * the six declared questions are said as one certificate step, admitted
@@ -39,13 +43,8 @@ QUESTIONS = (
 )
 EXPECTED = "2325/4096"
 UNSAID = (
-    "what is the covering radius of the golay code",
-    "is the xor of two golay codewords a codeword",
     "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 1/10",
-    "what happens when a golay codeword has 20 errors",
-    "how likely is a golay decoding at distance 1 to be right at a "
-    "bit-flip rate of 1/10",
+    "bit-flip rate of 1/7",
 )
 
 

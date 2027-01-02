@@ -1,0 +1,96 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 1 January 2027 (Phase 598: closed result by hand; no sync).
+
+controls: []
+deciding_figure: '5 of 5 marks M1-M5 met: 6 of 6 declared cases R1-R6 pass with 0 wrong; `H2O` gives
+  `1`, `O2` `1.057479`, `CO2` `1.114959` and `SO3` `1.229919` (equal to the ceiling); 10 record fields
+  checked; 0 float sites; 5 focused tests pass; 0 readings run and 0 real material records filled (one
+  in-memory schema probe only).'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/tax_index.py
+  - reasoning/tax_medium.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: TAX_MEDIUM_ASSIGNMENT_STUDY.md
+  test:
+  - test_tax_index.py
+  - test_tax_medium.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: TAX_MEDIUM_ASSIGNMENT_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  missed: []
+perturbations: []
+phase: 598
+predecessors:
+- SCALE_CALIBRATION_STUDY
+- TAX_INDEX_LAW_STUDY
+question: 'Under the settled codeword-tax spectrum (D-029: `T = wQ`, `w in {8, 12, 16, 24}`, denominator
+  `24 + 8Q` of D-028), which rule assigns a TAX value to a real medium, and which material data fixed
+  independently of the refractive index must exist before any TAX reading may run?'
+recomputed_by: '`glm_universal.reasoning.tax_medium.medium_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-the-independent-material-data-record
+  heading: 2. The independent material-data record
+- anchor: 3-declared-cases
+  heading: 3. Declared cases
+- anchor: 4-marks-declared-before-measurement
+  heading: 4. Marks declared before measurement
+- anchor: 5-what-this-study-does-not-claim
+  heading: 5. What this study does not claim
+- anchor: 6-files-and-status
+  heading: 6. Files and status
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'The TAX-to-medium assignment rule and the independent material data needed before any TAX reading'
+verdict: 'Yes, for the rule and the record on the declared cases. Cold `reasoning/tax_medium.py` applies
+  rule R-M1 (Golay weight `w` = periodic-table valence-electron count per neutral formula unit, admitted
+  only for `w in {8, 12, 16, 24}`), gives the exact predicted indices `1`, `1.057479`, `1.114959` and
+  `1.229919` (w = 24 equals the ceiling), validates the 10-field material-data record including the A-F2
+  ceiling-only path, and refuses unadmitted counts, mixtures, d/f-block formula units, incomplete records
+  and index-based assignment by name. No reading runs and no real material record is filled.'
+wobble_deps: []

@@ -1,5 +1,20 @@
 """``glm_universal.runtime.router`` -- one question path to every surface.
 
+*Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: the natural-language composition reader is skipped only when the text has a dimension shape and the typed planner answers it with a licensed `dimension-derive` plan; every other composition question and both no-plan refusal controls keep the composition reader and their current answers).*
+
+*Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: an answered derivation-law reading goes to the typed planner before the frames surface, so the seven derivation-law operations carry a typed `law-derivation` plan and `derive` faculty; a refused law reading stays on the frames surface unchanged).*
+
+*Last altered 31 December 2026 (Phase 537: the phrased-tool path also consults
+`toolbox.rule_demo_request`, so a question that carries arithmetic worked
+demonstrations and a `?` request reaches `tool rule demos` with no phrase
+opening; kept only if the tool answers, so no earlier answer moves).*
+
+*Last altered 28 December 2026 (T9 Stage 2/3: the four declared follow-up
+shapes -- `describe them all`, `field X of each of them`, `which of them has
+the largest/smallest X`, `add the two answers` -- go to the session's typed
+state first when the state holds their antecedent, and every routed verdict
+is recorded as the next typed turn).*
+
 *Last altered 15 December 2026 (Phase 302: the planner path first asks
 ``reasoning.nl_composition`` for the definition and composition shapes it
 owns; every other text falls through to the typed planner and grammar
@@ -87,6 +102,7 @@ read.
 from __future__ import annotations
 
 import ast
+import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
@@ -186,6 +202,12 @@ def reader_of(text: str) -> str:
         from .planner_bridge import frame_of
         if frame_of(text) is not None:
             return "python"
+    #  Phase 615: an answered derivation-law reading belongs to the typed
+    #  planner's `law-derivation` frame (same reading, same gate, with a
+    #  plan); a refused law reading stays on the frames surface unchanged.
+    from . import semantic_plan as sp
+    if sp.law_question_answered(text):
+        return "planner"
     if QUESTION_FRAMES:
         from . import question_frames as qf
         if qf.reads(text):
@@ -215,7 +237,83 @@ class Routed:
                 "text": self.text, "faculty": self.faculty}
 
 
+#: The declared follow-up shapes the typed state answers first.
+_TYPED_END = {
+    "largest": "largest", "highest": "largest", "maximum": "largest",
+    "greatest": "largest", "biggest": "largest",
+    "smallest": "smallest", "lowest": "smallest", "minimum": "smallest",
+    "least": "smallest"}
+_TYPED_MANY = re.compile(
+    r"^(?:describe|show)\s+(?:them\s+all|all\s+of\s+them|each\s+of\s+them|"
+    r"every\s+one\s+of\s+them)$", re.I)
+_TYPED_FIELD = re.compile(
+    r"^field\s+([A-Za-z][A-Za-z0-9_]*)\s+(?:of|for)\s+"
+    r"(?:each\s+of\s+them|all\s+of\s+them|them\s+all|"
+    r"each\s+one\s+of\s+them|every\s+one\s+of\s+them)$", re.I)
+_TYPED_EXTREMUM = re.compile(
+    r"^which(?:\s+one)?\s+of\s+them\s+(?:has|have)\s+the\s+"
+    r"(largest|smallest|highest|lowest|maximum|minimum|greatest|least|"
+    r"biggest)\s+([A-Za-z][A-Za-z0-9_]*)$", re.I)
+_TYPED_SUM = ("add the two answers", "add both answers",
+              "the sum of the two answers", "the sum of both answers")
+
+
+def _typed_shape(text: str):
+    """The declared typed follow-up ``text`` asks, or ``None``."""
+    s = re.sub(r"\s+", " ", text.strip()).rstrip("?.!").strip().lower()
+    if _TYPED_MANY.match(s):
+        return "many", None
+    found = _TYPED_FIELD.match(s)
+    if found:
+        return "field", found.group(1)
+    found = _TYPED_EXTREMUM.match(s)
+    if found:
+        return "extremum", (_TYPED_END[found.group(1)], found.group(2))
+    if s in _TYPED_SUM:
+        return "sum", None
+    return None
+
+
+def _typed_follow_up(session, text: str) -> Optional[Routed]:
+    """Answer a declared follow-up from the session's typed turns.
+
+    Consulted first, and kept only when the typed state holds the antecedent
+    the shape needs, so every older route stays unchanged.
+    """
+    if session is None:
+        return None
+    follow_up = getattr(session, "typed_follow_up", None)
+    if follow_up is None:
+        return None
+    shape = _typed_shape(text)
+    if shape is None:
+        return None
+    result = follow_up(shape[0], text, shape[1])
+    if result is None:
+        return None
+    ok = bool(result.get("ok"))
+    return Routed("planner", ok, str(result.get("detail", "")),
+                  payload=result, faculty="derive" if ok else "refusal")
+
+
 def route(session, text: str) -> Routed:
+    """Give ``text`` to the first surface that reads it."""
+    typed = _typed_follow_up(session, text)
+    if typed is not None:
+        return typed
+    before = (getattr(session, "typed_state", None)
+              if session is not None else None)
+    routed = _route_surface(session, text)
+    after = (getattr(session, "typed_state", None)
+             if session is not None else None)
+    if before is not None and after is before:
+        recorder = getattr(session, "record_routed_turn", None)
+        if recorder is not None:
+            recorder(text, routed)
+    return routed
+
+
+def _route_surface(session, text: str) -> Routed:
     """Give ``text`` to the first surface that reads it."""
     surface = reader_of(text)
     if surface == "toolbox":
@@ -253,7 +351,12 @@ def route(session, text: str) -> Routed:
     # harvested meanings first, only for the shapes it owns (a definition,
     # relation, unit, dimension, contextual measure or named refusal).  Every
     # other text falls through to the planner and grammar unchanged.
-    if " than " not in f" {text.strip().lower()} ":
+    # Phase 616: a dimension question that the typed planner answers with a
+    # licensed `dimension-derive` plan goes to the planner; every other
+    # composition question keeps the natural-language reader as before.
+    from . import semantic_plan as sp
+    if (not sp.dimension_derivation_answered(session, text)
+            and " than " not in f" {text.strip().lower()} "):
         from ..reasoning import nl_composition as nl
         definition_solution = nl.ask(session, text)
         if definition_solution is not None:
@@ -365,6 +468,10 @@ def _phrased_tool(text: str) -> Optional[Routed]:
     that names the files, so the refusal is kept for it and for nothing else.
     """
     asked = tb.phrase_tool(text)
+    if asked is None:
+        # Phase 537: a question that carries arithmetic worked demonstrations
+        # and a `?` request reaches the rule reader with no phrase opening.
+        asked = tb.rule_demo_request(text)
     if asked is None:
         # Phase 137: a question that is one number a tool computes ("the
         # fifth term of the continued fraction of e") is read by the tool

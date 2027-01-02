@@ -25,6 +25,11 @@ failed: the surfaces without a column 3 are named in the study.
 *Last altered 31 October 2026 (repository check): usage commands rewritten to start from the repository root (``PYTHONPATH=src``).*
 
 *Last altered 14 November 2026 (Phase 188: the gate takes ``default_jobs()`` when no count is given).*
+
+*Last altered 28 December 2026 (T4: the memory-heavy cases run one at a time
+beside the others instead of thrashing the corpus count cache, and the report
+cases start first so a long one is not left at the tail of the queue.  Every
+case is still its own fresh interpreter, and the rows keep the case order.)*
 """
 
 from __future__ import annotations
@@ -35,10 +40,10 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from typing import Dict, List, Mapping, Optional, Sequence
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from .cases import CASES, EvalCase
-from .harness import CLI_PATH, PACKAGE_ROOT, default_jobs
+from .harness import CLI_PATH, PACKAGE_ROOT, default_jobs, memory_heavy
 
 #: The per-case time limit of the gate, in seconds.  A case's replay runs
 #: its column 3 after its answer, and the Lean-corpus reports recompute their
@@ -95,8 +100,29 @@ def replay_gate(cases: Sequence[EvalCase] = CASES, jobs: Optional[int] = None,
     if jobs <= 1:
         rows = [replay_case(c, timeout) for c in chosen]
     else:
+        heavy = [c for c in chosen if memory_heavy(c)]
+        light = [c for c in chosen if not memory_heavy(c)]
+        # Reports carry most of the work and the widest spread of durations:
+        # start them first so a long one never waits at the tail.  The heavy
+        # cases share one worker and run one after another, as in
+        # ``harness.run_all`` -- four at once were killed by the kernel.
+        light.sort(key=lambda c: (0 if c.id.startswith("report") else 1,
+                                  chosen.index(c)))
+
+        def run_heavy() -> List[Tuple[str, Dict[str, object]]]:
+            return [(c.id, replay_case(c, timeout)) for c in heavy]
+
+        finished: Dict[str, Dict[str, object]] = {}
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            rows = list(pool.map(lambda c: replay_case(c, timeout), chosen))
+            heavy_future = pool.submit(run_heavy) if heavy else None
+            light_futures = [pool.submit(replay_case, c, timeout)
+                             for c in light]
+            for case, future in zip(light, light_futures):
+                finished[case.id] = future.result()
+            if heavy_future is not None:
+                for case_id, row in heavy_future.result():
+                    finished[case_id] = row
+        rows = [finished[c.id] for c in chosen]
     report = summarise(rows)
     report["seconds"] = (time.monotonic_ns() - started) // 1_000_000_000
     return report

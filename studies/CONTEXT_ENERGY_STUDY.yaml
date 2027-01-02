@@ -1,0 +1,92 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 31 December 2026 (Phase 548: the kinetic and thermal energy contexts).
+
+controls: []
+deciding_figure: '4 of 4 marks E1-E4 met: 10 contexts (8 old, 2 new), 2 kinetic answers with W5, 2 thermal
+  answers with W8, 2 cross-pin refusals, 1 four-input tie resolved both ways, 0 moved old marks, 0 float
+  sites; 4 tests pass in `test_context_energy.py`.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - engineering/context_energy.py
+  - engineering/context_frames.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: CONTEXT_ENERGY_STUDY.md
+  test:
+  - test_context_couplings.py
+  - test_context_energy.py
+  - test_context_frames.py
+  - test_context_language.py
+  - test_context_offer.py
+  - test_context_reading.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CONTEXT_ENERGY_STUDY
+junctions: []
+last_altered: 31 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - E1
+  - E2
+  - E3
+  - E4
+  met:
+  - E1
+  - E2
+  - E3
+  - E4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the contextual domain frame also declare which energy is meant when the energy is a moving
+  body's kinetic energy or a heated body's thermal energy, so the question names the wheel and its reading
+  without moving any old context, answer or mark?
+recomputed_by: '`glm_universal.engineering.context_energy.energy_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-two-new-contexts-declared-first
+  heading: 1. The two new contexts, declared first
+- anchor: 2-what-the-contexts-answer
+  heading: 2. What the contexts answer
+- anchor: 3-the-marks
+  heading: 3. The marks
+- anchor: 4-files-and-checks
+  heading: 4. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Context energy — the moving body's kinetic energy and the heated body's thermal energy
+verdict: 'Yes. The frame now declares ten contexts: the six of Phase 170, the two couplings of Phase 338
+  and two new energy contexts. `energy-kinetic` pins `energy` to W5 (the kinetic energy of a moving body)
+  and `energy-thermal` pins `energy` to W8 (the thermal energy of a heated body). Each carries its reading
+  in words. Energy from mass and velocity answers with W5 and its reading; energy from mass, specific
+  heat capacity and temperature answers with W8 and its reading. The cross-pin questions are refused with
+  no derivation remaining. A declared four-input tie is ambiguous without a context and resolves to W5
+  under the kinetic context and W8 under the thermal context; both contexts together are refused as disagreeing.
+  The union table is unchanged, the old probes, coupling marks and reading marks stay met, and the path
+  has no float site.'
+wobble_deps: []

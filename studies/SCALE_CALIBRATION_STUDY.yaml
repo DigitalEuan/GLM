@@ -4,14 +4,15 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 25 December 2026 (study_manifest --sync).
-
+# Last altered 1 January 2027 (Phase 606: housekeeping repairs recorded by hand; no sync).
 controls: []
-deciding_figure: 'This pre-registration round has 0 measurements run; it declares 10 candidate tests in
-  3 measurement kinds (time, length, frequency): 6 κ-dependent candidates, 4 anchor-free candidates; 0
-  of 3 gates are signed off (all 3 are paused for owner sign-off, with 2 options recorded for each); 1
-  separate housekeeping item is queued (the `test_nl_composition.py` harvest count drift, 1863 against
-  1704).'
+deciding_figure: '1 reading taken on 1 January 2027: A-T1 on liquid water gives `n_meas = 1.33335 ± 1.5×10^-5`
+  against `n_pred = 1`, outcome failed, and exceeds the codeword ceiling `1.229919` by `0.103431`; 10 candidate
+  tests in 3 measurement kinds (time, length, frequency): 6 κ-dependent candidates, 4 anchor-free candidates;
+  3 of 3 gates are signed off (G1 and G2 on 1 January 2027 by D-027 and D-028; G3 on 1 January 2027 by
+  D-029); the tick budget is the exact `24 + 8Q`, `κ` names `D0(Br2)`, and the codeword-tax ceiling is
+  `1.229919`; the diagnosis lead is that water needs tax `T ≈ 12.157`, above the spectrum maximum `24Q ≈ 9.352`;
+  the separate `test_nl_composition.py` harvest count drift housekeeping item is repaired in Phase 605 (`HARVEST_COUNT_DRIFT_TWO_STUDY`).'
 directives:
 - D7
 - D13
@@ -34,7 +35,7 @@ follow_ups: []
 hand_fields: []
 id: SCALE_CALIBRATION_STUDY
 junctions: []
-last_altered: 25 December 2026
+last_altered: 1 January 2027
 layer:
   non_edges: []
   primary: ''
@@ -61,9 +62,12 @@ marks:
   - S5
   - S6
   - S7
+  - G1
+  - G2
+  - G3
   missed: []
 perturbations: []
-phase: 0
+phase: 601
 predecessors: []
 question: Which real measurements of time, length and frequency could test the scale and calibration chain,
   which of those tests are independent of the anchor κ, what must be settled before any tick-rate calibration
@@ -86,6 +90,10 @@ sections:
   heading: 3. Anchor-free against κ-dependent
 - anchor: 4-gates-before-any-calibration-run
   heading: 4. Gates before any calibration run
+- anchor: 43-sign-off-record-g3-signed-off-1-january-2027-phase-594
+  heading: '4.3 Sign-off record: G3 signed off (1 January 2027, Phase 594)'
+- anchor: 44-a-t1-reading-result-and-consequence-1-january-2027-phase-601
+  heading: '4.4 A-T1 reading result and consequence (1 January 2027, Phase 601)'
 - anchor: 5-non-circularity-rule-stated-once
   heading: 5. Non-circularity rule, stated once
 - anchor: 6-pre-registration-marks-and-the-result-of-this-round
@@ -99,11 +107,18 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'Scale and calibration: candidate real measurements, gates and falsification thresholds'
-verdict: 'Pending measurement after pre-registration: this document lists the candidate real measurements,
-  separates the anchor-free predictions such as `n(T) = (24 + T)/27` from the κ-dependent time and length
-  outputs, records the exact repository evidence for the three gate definitions, and gives each candidate
-  test a pre-declared falsification threshold and a non-circularity check. Gates G1, G2 and G3 remain
-  paused for owner sign-off: the repository calls each one a definition choice and records no owner decision
-  that settles it, so no value is invented here. No calibration measurement is run in this round, and
-  no runtime or reasoning code is written.'
+verdict: 'One anchor-free reading taken and failed, pending a new rule or pre-registration: this document
+  lists the candidate real measurements, separates the anchor-free predictions such as `n(T) = (24 + T)/(24 + 8Q)`
+  from the κ-dependent time and length outputs, records the exact repository evidence for the three gate
+  definitions, and gives each candidate test a pre-declared falsification threshold and a non-circularity
+  check. All three gates are signed off (1 January 2027): G1 by D-028 fixes the tick budget at the exact
+  `24 + 8Q = 27.117403` ticks; G2 by D-027 names `κ` as the `0 K` dissociation energy `D0(Br2) = 190.2 ± 0.3 kJ/mol`
+  with the working anchor `190 kJ/mol` inside that interval; G3 by D-029 fixes the tax spectrum as the
+  codeword tax `T = wQ` for `w in {8, 12, 16, 24}`, with vacuum `8Q` and ceiling `(24 + 24Q)/(24 + 8Q) = 1.229919...`,
+  retiring integer TAX. The A-T1 reading on liquid water is taken (1 January 2027, `TAX_READING_STUDY`):
+  `n_meas = 1.33335 ± 1.5×10^-5` against the rule R-M1 prediction `n = 1`, difference `0.33335 > 0.005`,
+  outcome failed, and the value exceeds the codeword ceiling by `0.103431`. §4.4 records the consequence:
+  rule R-M1 and the codeword ceiling are falsified on water, nothing is repaired, and no further TAX
+  reading runs under the failed rule. No new calibration or TAX measurement runs in this record round,
+  and no runtime or reasoning code is changed.'
 wobble_deps: []

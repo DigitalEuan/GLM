@@ -11,6 +11,11 @@ rather than a decoration:
   from the feature map rather than from the quantiser;
 * the digest guard reports a stale address book rather than answering from it.
 
+*Last altered 28 December 2026 (T12: ``GLM.golay_optimal`` is recorded as the
+supplied archive's name that ``test_dimensions_request.py`` compares with the
+tree's ``GLM.Golay24.golay_optimal``, not a citation of this tree; the README
+claim follows the README's current wording (``9,859 declarations``)).*
+
 *Last altered 7 December 2026 (the three failures cleared): the citation scan
 joins adjacent string literals before it looks for names, because Python joins
 them at compile time and a name broken across two lines is one name in the
@@ -577,9 +582,13 @@ class TestEveryCitedTheoremExists(unittest.TestCase):
     #: gone from the tree when ``lean_address`` met a book that named them, and
     #: ``GLM.HeadSet.mono_2`` is ``session``'s example of how a name splits into
     #: words; both are named as illustrations of what went wrong, not cited.
+    #: ``GLM.golay_optimal`` is the supplied archive's name for the theorem
+    #: the tree declares as ``GLM.Golay24.golay_optimal``; the dimensions
+    #: request test compares the two qualifications, so it is not a citation.
     IGNORED = {"GLM.py", "GLM.py's", "GLM.lean", "GLM.Sakuma.third._proof_1",
                "GLM.main", "GLM.routed_result",
-               "GLM.CentWheels.Supplied.W21_", "GLM.HeadSet.mono_2"}
+               "GLM.CentWheels.Supplied.W21_", "GLM.HeadSet.mono_2",
+               "GLM.golay_optimal"}
 
     #: This file deliberately cites names that do not exist, to check that
     #: they are refused, and is therefore excluded from its own audit.
@@ -706,8 +715,7 @@ class TestDocumentsQuoteTheCurrentCorpus(unittest.TestCase):
         return [
             ("SYSTEM.md", "the {n} declarations"),
             ("SYSTEM.md", "Read back exactly {n}/{n}"),
-            ("src/glm_universal/README.md", "for each of the {n}"),
-            ("src/glm_universal/README.md", "**{n}/{n}**"),
+            ("src/glm_universal/README.md", "{n} declarations"),
             # That row is a generated block, and the generator writes counts
             # with a thousands separator, so the phrase is checked in the
             # form the study actually renders.

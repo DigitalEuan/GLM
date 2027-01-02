@@ -89,6 +89,9 @@ Design invariants, enforced package-wide
 * **Standard library only.**  No third-party runtime dependency.
 * **Facts are computed, not quoted.**  Codeword counts, class censuses and
   Witt data are recomputed by ``*_report`` functions on demand.
+
+*Last altered 1 January 2027 (Phase 572: the process-wide quoted-measurement
+recorder is armed at package import, before the subpackages).*
 """
 
 from __future__ import annotations
@@ -98,6 +101,10 @@ __version__ = "1.23.0"
 __all__ = ["__version__", "substrate", "data_objects", "reasoning",
            "semantics", "recipe", "language", "runtime", "migration",
            "benchmarks", "capabilities", "evaluation"]
+
+from . import quoted_measurements as _quoted_measurements  # noqa: E402
+
+_quoted_measurements.arm()  # noqa: E402
 
 from . import substrate  # noqa: E402
 from . import data_objects  # noqa: E402

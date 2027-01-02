@@ -7,6 +7,13 @@ tasks.
 
 *Last altered 24 December 2026 (Phase 505: ``governed_shipping`` applies the declared rule of ``COLOUR_INDUCTION_STUDY.md`` §28 to the two candidates of §27 and records that both ship — ``FITTED`` grows to 10 families with ``half_logic_zero`` and ``ask_choice``/``ask_text``/``ask_loop`` gain the ``governed_probes=True`` readable fitted probe path; the historical blocks of §18–§27 pass ``FITTED_LEGACY`` and ``governed_probes=False`` so their stored figures and all old blocks stay unchanged).*
 
+*Last altered 30 December 2026 (Phase 506: ``outside_candidates`` measures the
+candidate families ``CANDIDATE_SHIFT`` and ``CANDIDATE_CARRY`` of
+``COLOUR_INDUCTION_STUDY.md`` §29 against the outside-of-vocabulary set
+``translate_right`` and ``extend_right``, alone with ``FITTED``, with the ARC
+controls, fixed rows and no-span controls; measured and not shipped, so the
+shipped tallies and the §18–§28 blocks stay unchanged).*
+
 *Last altered 24 December 2026 (Phase 504: ``governed_refusals`` measures the 20 governed in-vocabulary refusals of ``COLOUR_INDUCTION_STUDY.md`` §27 — 15 ``untested`` and 5 ``unsolved`` — under the candidate family ``CANDIDATE_HALF`` (``half_logic_zero``) and the readable fitted probe loop, alone and together; measured and not shipped, so the shipped tallies and the §18–§26 blocks are unchanged).*
 
 *Last altered 24 December 2026 (Phase 503: ``shipping_decision`` applies the declared shipping rule of ``COLOUR_INDUCTION_STUDY.md`` §26 to the seven measured candidates of §18–§25 and records the decision in the stored report; the count-probe ordering of §25 ships as the default of ``ask_choice``, ``ask_text`` and ``ask_loop``, the other six stay out, and the historical blocks call ``count_probes=False`` so their figures stay as Phase 502 recorded them).*
@@ -130,7 +137,8 @@ __all__ = ["DATA_PATH", "QUERIES", "DEMOS", "IN_VOCAB", "OUT_VOCAB",
            "local_rule_candidate", "local_rule_ask", "local_rule_ask_needs",
            "local_rule_small", "frame_ask", "invariant_refute",
            "ask_coverage", "count_bar_ask", "shipping_decision",
-           "governed_refusals", "governed_shipping", "binary",
+           "governed_refusals", "governed_shipping", "outside_candidates",
+           "binary",
            "compute", "measure",
            "write_measurements", "measurements", "state", "current",
            "colour_induction_report"]
@@ -3039,6 +3047,188 @@ def governed_shipping(report: Optional[Dict[str, object]] = None
 
 # ── the report ─────────────────────────────────────────────────────────────
 
+def _candidate_arc(fams) -> Dict[str, object]:
+    """ARC tally with a candidate fitted list, by the shipped reading."""
+    names = ci.arc_names()
+    right: List[str] = []
+    wrong: List[str] = []
+    for name in names:
+        task = ci.arc_task(name)
+        if task is None:
+            continue
+        pairs = [(ci._g(p["input"]), ci._g(p["output"]))
+                 for p in task["train"]]
+        grades: List[str] = []
+        for t in task["test"]:
+            q = ci._g(t["input"])
+            want = ci._g(t["output"]) if "output" in t else None
+            r = ci.verdict(ci.read_task(pairs, q, fitted=fams))
+            grades.append("refused" if r["status"] != "answered" else
+                          "right" if r.get("answer") == want else "wrong")
+        if "wrong" in grades:
+            wrong.append(name)
+        elif grades and all(gr == "right" for gr in grades):
+            right.append(name)
+    return {"tasks": len(names), "right": right, "wrong": wrong,
+            "refused": len(names) - len(right) - len(wrong)}
+
+
+def outside_candidates(report: Optional[Dict[str, object]] = None
+                       ) -> Dict[str, object]:
+    """Measure Phase 506 (``COLOUR_INDUCTION_STUDY.md`` §29): the two
+    candidate families ``CANDIDATE_SHIFT`` (``shift_right``, which answers
+    the outside family ``translate_right``) and ``CANDIDATE_CARRY``
+    (``carry_right``, which answers ``extend_right``), each measured alone
+    as ``FITTED + candidate`` over the 1,800 synthetic queries and the 50
+    stored ARC tasks.  Nothing is shipped; the shipped solver, the 10
+    ``FITTED`` families, 35 operators, 11 chain steps and the §18–§28
+    stored blocks stay unchanged."""
+    if report is None:
+        report = measurements() or {}
+    base_syn = report.get("synthetic")
+    if not isinstance(base_syn, dict):
+        base_syn = synthetic()
+    base_arc = report.get("arc")
+    if not isinstance(base_arc, dict):
+        base_arc = arc()
+    base_shipped = base_syn["totals"]["shipped"]
+    base_families = base_syn["families"]
+    candidates = (
+        ("shift_right", ci.CANDIDATE_SHIFT,
+         "answers 89 of the 90 translate_right outside queries right with 0 wrong and loses no in-vocabulary right (1,188 right, 0 wrong, 162 refused); the one refused row translate_right/2/7 is ambiguous before and after; measured only, no shipping decision this round"),
+        ("carry_right", ci.CANDIDATE_CARRY,
+         "answers all 90 extend_right outside queries right with 0 wrong but loses one in-vocabulary right at two demonstrations (enclosed_fill/2/17 becomes ambiguous with enclosed_fill and enclosed_fill_by_size), so it fails the no-loss clause; not shipped"),
+    )
+    decisions: Dict[str, object] = {}
+    for name, cand, why in candidates:
+        fams = ci.FITTED + (cand,)
+        syn = synthetic(fitted=fams)
+        changed_rows: List[Dict[str, object]] = []
+        for fam_name in IN_VOCAB + OUT_VOCAB:
+            if base_families[fam_name]["shipped"] == syn["families"][fam_name]["shipped"]:
+                continue
+            for d in DEMOS:
+                for qn in range(QUERIES):
+                    seed = qn + 1000 * d
+                    pairs, (qx, qy), _rule = task_with_rule(fam_name, seed, d)
+                    rb = ci.verdict(ci.read_task(pairs, qx, fitted=ci.FITTED))
+                    rc = ci.verdict(ci.read_task(pairs, qx, fitted=fams))
+                    if (rb["status"], rb.get("answer")) == (rc["status"], rc.get("answer")):
+                        continue
+                    row: Dict[str, object] = {
+                        "family": fam_name, "demos": d, "query": qn,
+                        "seed": seed, "before": rb["status"],
+                        "after": rc["status"],
+                        "grade": _vgrade(rc, qy),
+                        "survivors": list(rc.get("survivors", [])),
+                    }
+                    if rc.get("answers") is not None:
+                        row["answers"] = list(rc["answers"])
+                    changed_rows.append(row)
+        cand_arc = _candidate_arc(fams)
+        base_right = set(base_arc.get("right", []))
+        base_wrong = set(base_arc.get("wrong", []))
+        cand_right = set(cand_arc["right"])
+        cand_wrong = set(cand_arc["wrong"])
+        arc_changed = [n for n in sorted(base_right | base_wrong | cand_right | cand_wrong)
+                       if (n in base_right) != (n in cand_right)
+                       or (n in base_wrong) != (n in cand_wrong)]
+        decisions[name] = {
+            "family": name,
+            "shipped": False,
+            "why": why,
+            "in_vocab": syn["totals"]["shipped"]["in"],
+            "outside": syn["totals"]["shipped"]["out"],
+            "no_span_rule": syn["totals"]["no_span_rule"],
+            "outside_by_family": {f: syn["families"][f]["shipped"]
+                                  for f in OUT_VOCAB},
+            "changed_rows": changed_rows,
+            "changed_rows_count": len(changed_rows),
+            "arc": {"tasks": cand_arc["tasks"],
+                    "right": len(cand_arc["right"]),
+                    "wrong": len(cand_arc["wrong"]),
+                    "refused": cand_arc["refused"],
+                    "changed": arc_changed},
+        }
+
+    def fixed(fam_name: str, seed: int, d: int, cand) -> Dict[str, object]:
+        pairs, (qx, qy) = task(fam_name, seed, d)
+        rb = ci.verdict(ci.read_task(pairs, qx, fitted=ci.FITTED))
+        rc = ci.verdict(ci.read_task(pairs, qx, fitted=ci.FITTED + (cand,)))
+        return {"family": fam_name, "seed": seed, "demos": d,
+                "query": ci.grid_text(qx), "truth": ci.grid_text(qy),
+                "shipped": rb["status"], "candidate": rc["status"],
+                "grade": _vgrade(rc, qy),
+                "survivors": list(rc.get("survivors", []))}
+
+    pairs_t, _, _ = task_with_rule("translate_right", 2000, 2)
+    pairs_e, _, _ = task_with_rule("extend_right", 2000, 2)
+    bg_t = ci.background(pairs_t)
+    bg_e = ci.background(pairs_e)
+    controls: Dict[str, object] = {
+        "rules": {
+            "shift_right_120/034": ci.grid_text(
+                ci.shift_right(((1, 2, 0), (0, 3, 4)), 0)),
+            "carry_right_0202/3000": ci.grid_text(
+                ci.carry_right(((0, 2, 0, 2), (3, 0, 0, 0)), 0)),
+        },
+        "fixed_tasks": {
+            "translate_right_2000": fixed("translate_right", 2000, 2,
+                                          ci.CANDIDATE_SHIFT),
+            "translate_right_2007": fixed("translate_right", 2007, 2,
+                                          ci.CANDIDATE_SHIFT),
+            "extend_right_2000": fixed("extend_right", 2000, 2,
+                                       ci.CANDIDATE_CARRY),
+            "enclosed_fill_2017": fixed("enclosed_fill", 2017, 2,
+                                        ci.CANDIDATE_CARRY),
+        },
+        "fit": {
+            "shift_right_fits": ci.CANDIDATE_SHIFT.fit(pairs_t, bg_t) is not None,
+            "shift_right_loo": ci._loo_tested(ci.CANDIDATE_SHIFT, pairs_t, bg_t),
+            "carry_right_fits": ci.CANDIDATE_CARRY.fit(pairs_e, bg_e) is not None,
+            "carry_right_loo": ci._loo_tested(ci.CANDIDATE_CARRY, pairs_e, bg_e),
+            "shift_refuses_mismatch": ci.CANDIDATE_SHIFT.fit(
+                [((((1, 0),)), ((0, 0),))], 0) is None,
+            "carry_refuses_mismatch": ci.CANDIDATE_CARRY.fit(
+                [((((1, 0, 0),)), ((1, 0, 0),))], 0) is None,
+        },
+        "inventory": {
+            "fitted_families": len(ci.FITTED),
+            "fitted_legacy": len(ci.FITTED_LEGACY),
+            "operators": len(ci.operators()),
+            "chain_steps": len(ci.chain_steps()),
+            "shift_right_in_fitted": any(f.name == "shift_right" for f in ci.FITTED),
+            "carry_right_in_fitted": any(f.name == "carry_right" for f in ci.FITTED),
+            "half_logic_zero_in_fitted": any(f.name == "half_logic_zero" for f in ci.FITTED),
+        },
+    }
+    return {
+        "taken": "2026-12-30",
+        "rule": (
+            "measured each candidate family alone as FITTED + candidate on the "
+            "1,800 synthetic queries and the 50 seen stored ARC tasks; nothing "
+            "ships this round; a candidate that loses a right answer fails the "
+            "no-loss bar; the shipped solver, sets and old blocks stay unchanged"),
+        "candidates": 2,
+        "shipped": [],
+        "not_shipped": ["shift_right", "carry_right"],
+        "fitted_families": len(ci.FITTED),
+        "fitted_legacy": len(ci.FITTED_LEGACY),
+        "operators": len(ci.operators()),
+        "chain_steps": len(ci.chain_steps()),
+        "base": {
+            "in_vocab": base_shipped["in"],
+            "outside": base_shipped["out"],
+            "arc": {"tasks": base_arc.get("tasks"),
+                    "right": len(base_arc.get("right", [])),
+                    "wrong": len(base_arc.get("wrong", [])),
+                    "refused": base_arc.get("refused")},
+        },
+        "decisions": decisions,
+        "controls": controls,
+    }
+
+
 def compute() -> Dict[str, object]:
     report = {"synthetic": synthetic(), "arc": arc(), "binary": binary(),
               "local_rule_candidate": local_rule_candidate(),
@@ -3055,6 +3245,7 @@ def compute() -> Dict[str, object]:
               "out_vocab": list(OUT_VOCAB)}
     report["shipping_decision"] = shipping_decision(report)
     report["governed_shipping"] = governed_shipping(report)
+    report["outside_candidates"] = outside_candidates(report)
     marks = _marks(report)
     report["marks"] = marks
     report["met"] = sum(marks.values())

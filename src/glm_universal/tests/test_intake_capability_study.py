@@ -137,16 +137,21 @@ def test_stored_measurement_when_current():
     missed = sorted(k for k, v in r["marks"].items() if not v)
     assert missed == ["R2", "S2"], missed
     assert r["met"] == 12
+    #  Last altered 28 December 2026 (T12 bookkeeping): the stored measurement
+    #  now holds 13 combined ARC tasks right (was 9) and 10 by the colour
+    #  solver (was 2), with 24 cross-domain questions right with the wheels
+    #  (was 23) and 5 without them (was 4).
     a = r["arc"]
-    assert a["combined"]["wrong"] == 0 and len(a["combined"]["tasks_right"]) == 9
-    assert len(a["colour"]["tasks_right"]) == 2
+    assert a["combined"]["wrong"] == 0 and len(a["combined"]["tasks_right"]) == 13
+    assert len(a["colour"]["tasks_right"]) == 10
     assert a["development_set"] is True
     x = r["cross_domain"]
-    assert (x["with"]["right"], x["with"]["wrong"], x["without"]["right"]) == (23, 0, 4)
+    assert (x["with"]["right"], x["with"]["wrong"], x["without"]["right"]) == (24, 0, 5)
     r30 = r["rule30"]
     assert (r30["routed_with"]["right"], r30["routed_with"]["wrong"]) == (16, 0)
     assert r30["answered_without"] == 0
     d = r["derive"]
     assert (d["tool_laws_licensed"], d["tool_not_laws_licensed"]) == (63, 0)
     s = r["next_terms"]["with_wheels"]
-    assert (s["positive"]["right"], s["positive"]["wrong"], s["controls"]["right"]) == (27, 0, 12)
+    assert (s["positive"]["right"], s["positive"]["wrong"],
+            s["controls"]["right"], s["controls"]["wrong"]) == (27, 0, 12, 1)

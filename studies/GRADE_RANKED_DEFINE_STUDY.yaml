@@ -1,0 +1,100 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 2 January 2027 (Phase 610: pre-registered d024b5f0, wording fixed d9256f36 before measurement, result recorded by hand; no sync).
+
+controls: []
+deciding_figure: >-
+  2 of 5 marks met (R1, R2); R3, R4 and R5 missed: 37 rows, 25 answered, 19 sentences held out,
+  0 leaks; ranked agree 9 against baseline 10; ranked total 27 against baseline 32; moved 7;
+  wins 10, losses 7; control 35; mismatched 7; added terms 0 of 3 agree; 0 float sites;
+  4 tests pass in test_grade_ranked_define.py.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - knowledge/grade_ranked_define.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: GRADE_RANKED_DEFINE_STUDY.md
+  test:
+  - test_grade_ranked_define.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: GRADE_RANKED_DEFINE_STUDY
+junctions: []
+last_altered: 2 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  met:
+  - R1
+  - R2
+  missed:
+  - R3
+  - R4
+  - R5
+perturbations: []
+phase: 610
+predecessors:
+- WIDE_GLOSSARY_STUDY
+question: >-
+  On the wider 37-entry held-out glossary, can ordering define's defining candidates by the
+  Phase 608 0-4 score make the first answer agree more often and make at least one added term
+  agree?
+recomputed_by: '`glm_universal.knowledge.grade_ranked_define.grade_ranked_define_report`'
+related:
+- WIDE_GLOSSARY_STUDY
+- DEFINITION_GRADE_TWO_STUDY
+- DEFINITION_GRADE_STUDY
+- CORPUS_DEFINITIONS_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-measure
+  heading: 1. The measure
+- anchor: 2-the-ranking-rule-declared-first
+  heading: 2. The ranking rule, declared first
+- anchor: 3-the-marks
+  heading: 3. The marks
+- anchor: 4-what-would-count-against
+  heading: 4. What would count against
+- anchor: 5-what-this-study-does-not-claim
+  heading: 5. What this study does not claim
+- anchor: 6-files-and-scope
+  heading: 6. Files and scope
+- anchor: 7-result
+  heading: 7. Result
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Grade-ranked definition answers on the wider glossary
+verdict: >-
+  Only 2 of 5 marks are met (R1, R2). Ordering candidates by the Phase 608 score moved 7 of
+  25 first answers, but agreement is 9 against baseline 10 and the own-gloss total is 27
+  against baseline 32; all three added terms still agree 0. The ranked rule does not order
+  candidates better than context ranking, and the declared miss is kept.
+wobble_deps: []

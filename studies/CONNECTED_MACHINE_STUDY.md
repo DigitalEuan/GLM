@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes, on every declared mark: one path now can route to the toolbox, the Python dialect, the engineering surface and the planner without a flag, and all 177 contract cases stay with the planner; the eight unreached modules are reachable as tools; and the union mode answers the 3 physically correct cross-wheel derivations and refuses the other 158 that naive composition gets wrong.
+
+
 ---
 
 ## 0. Where this comes from

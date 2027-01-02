@@ -2,6 +2,9 @@
 
 *Created 18 December 2026.*
 
+*Last altered 28 December 2026 (T12: the outside-slice control now tests a
+factorise value above the raised 10^12 bound, not 10^9).*
+
 These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.10:
 
 * the nine declared questions (five factorise and four prime) are said with
@@ -9,7 +12,7 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.10:
   step and the plan's own value;
 * a lie at the last step of each said plan is refused at its step;
 * no answer moves with the gate on and off;
-* factorise above 10^9 returns no chain;
+* factorise above 10^12 returns no chain;
 * a wrong factor witness above the old bound still halts at exit 2;
 * every said program fits the stage budget.
 """
@@ -104,7 +107,7 @@ def test_no_answer_moves_with_the_gate_on_or_off(session):
 
 def test_factorise_above_the_new_bound_returns_no_chain(session):
     # C1.
-    text = "factorise 1000000007"
+    text = "factorise 2199023255552"
     p = SP.plan_question(session, text)
     assert p.verdict == "answered", text
     assert p.chosen.plan.compute == "factorise", text

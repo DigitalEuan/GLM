@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 25 December 2026 (study_manifest --sync).
+# Last altered 28 December 2026 (T12: the P marks the prose records as met are restored to marks.met).
 
 controls: []
 deciding_figure: 149 of 149 rows well formed, 149 of 149 with the geometry exact, 149 of 149 with the
@@ -34,7 +34,7 @@ follow_ups: []
 hand_fields: []
 id: VISION_INSPECTION_STUDY
 junctions: []
-last_altered: 25 December 2026
+last_altered: 28 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -55,6 +55,11 @@ marks:
   - V5
   - V6
   met:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
   - V1
   - V2
   - V3

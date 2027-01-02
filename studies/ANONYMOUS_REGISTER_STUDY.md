@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes: take the names away and the text search and the identifier address book fall to chance while the structural address holds.
+
+
 *Last altered 1 November 2026 (Phase 186: §4 re-measured at 9,400 declarations; the random control at 2.02 times chance, and the test's bound on the controls loosened to two and a quarter). Earlier, 31 October 2026 (repository check: §4 re-measured at 9,341 declarations, `text_is_within_twice_chance` recorded as a miss; 1 link repointed to where the file now lives after the October 2026 reorganisation — the Lean tree under `src/lean/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
 
 **What this document is.**

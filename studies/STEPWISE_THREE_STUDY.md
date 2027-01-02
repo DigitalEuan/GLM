@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes: the stepwise planner now reads comparatives through a declared register field, *how many more* electrons and valence electrons, the tera- and pico- prefixes, and sums, means and parity counts over every element or a declared class of them, with every declared case as declared, 0 wrong, and a refusal by name when a comparative has no declared field, a value or a column reading is missing, or a class is not the register's.
+
+
 *Last altered 31 October 2026 (repository check: 8 links repointed to where the files now live after the October 2026 reorganisation — the package under `src/glm_universal/` and the Lean tree under `src/lean/`; the text is unchanged.)*
 
 ---

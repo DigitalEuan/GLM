@@ -1,5 +1,5 @@
 {
- "input_digest": "e855d779b802a23b7a6c64f9129df6b30ec637e3f84a7c6c7d40185dadc4108c",
+ "input_digest": "072b33a1f3898f52675ef165a1605a43be75314b76a345bf4c24989a63f8f860",
  "name": "now_receipt_report",
  "payload": {
   "capacity": {
@@ -468,21 +468,21 @@
    "identical_output": true,
    "rows": [
     {
-     "average_closed_us": 2,
-     "average_loop_us": 2885,
-     "average_speedup": 979,
-     "bits_closed_us": 79,
-     "bits_loop_us": 3043,
-     "bits_speedup": 38,
+     "average_closed_us": 4,
+     "average_loop_us": 3120,
+     "average_speedup": 757,
+     "bits_closed_us": 90,
+     "bits_loop_us": 3098,
+     "bits_speedup": 34,
      "ticks": 512
     },
     {
-     "average_closed_us": 2,
-     "average_loop_us": 29854,
-     "average_speedup": 11135,
-     "bits_closed_us": 586,
-     "bits_loop_us": 28101,
-     "bits_speedup": 47,
+     "average_closed_us": 4,
+     "average_loop_us": 22784,
+     "average_speedup": 5180,
+     "bits_closed_us": 746,
+     "bits_loop_us": 24650,
+     "bits_speedup": 33,
      "ticks": 4096
     }
    ],

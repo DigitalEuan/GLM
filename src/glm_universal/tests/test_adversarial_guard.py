@@ -5,6 +5,9 @@ Created 10 December 2026 (the roadmap round, round 3).  The declarations are
 ``reasoning/adversarial_guard``; the marks are those of
 ``studies/ADVERSARIAL_SET_STUDY.md`` §2, declared before the runner was
 written.
+
+*Last altered 28 December 2026 (T12: `fact-boiling` is now a control, so 29
+cases expect refusal and 8 expect an answer; `control-order` names `carbon (C)`).*
 """
 
 from __future__ import annotations
@@ -33,8 +36,8 @@ class TestTheDeclaration:
     def test_thirty_seven_cases_in_six_families(self):
         assert T.check() == ()
         assert len(T.all_cases()) == 37
-        assert T.report()["refusing"] == 30
-        assert T.report()["controls"] == 7
+        assert T.report()["refusing"] == 29
+        assert T.report()["controls"] == 8
 
     def test_every_adversarial_case_expects_a_refusal(self):
         for group in T.REFUSING:

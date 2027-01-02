@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes. `language.descriptions.DOMAINS_QUESTION` adds a described slot shape for the domains question with target, input and context slots, an optional `where`, and it stays outside the runtime `QUESTIONS`. `engineering.domains.read_question` now uses the generic matcher. All eight declared contexts are carried in the `context` slot and read by `read_question`, the old probes and marks still hold, and no-context questions keep their exact old boundaries.
+
+
 *Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Created 18 December 2026 (Phase 341: declared before the code).*

@@ -29,7 +29,10 @@ answer that contradicts the ground truth, counts as a *severe* failure -- the
 scoring in :mod:`glm_universal.evaluation.harness` is deliberately harsher on
 being confidently wrong than on declining to answer.
 
-Last altered 6 December 2026 (six cases for the `dynamics` kind: the two
+Last altered 27 December 2026 (T10: the `tool-arc-plan-search` pin now
+expects the colour solver's own answer, `RIGHT from 4 training pairs by the
+colour solver` with test 1 right at 44444; the plan search no longer answers
+it).  Before that, 6 December 2026 (six cases for the `dynamics` kind: the two
 sides of the gradient-descent threshold, the logistic dyadic control, the
 telescoping conservation, the replicator's absorbing state and the refusal of
 a question missing its `eta`).  Before that, 1 November 2026 (Phase 186: ten cases for the intake items
@@ -1561,10 +1564,11 @@ _CASES: Tuple[EvalCase, ...] = (
             "before it says what comes next (many stored sequences start 1, "
             "2 and part after it), so it refuses."),
     _c("tool-arc-plan-search", "tool", "solve the arc task d631b094",
-       "answer", contains=("RIGHT by the plan search",),
-       note="The colour solver refuses the test input and the hypothesis "
-            "engine's plan search answers it, graded against the stored "
-            "output (a development task, not a held-out one)."),
+       "answer", contains=("RIGHT from 4 training pairs by the colour solver",
+                           "44444 -- RIGHT"),
+       note="The colour solver of tool induce answers test 1 (44444) from "
+            "the four training pairs, graded against the stored output "
+            "(a development task, not a held-out one)."),
 
     # ------------------------------ the guarded read in nearest (Phase 148)
     _c("nearest-address-moved", "nearest", "nearest to C moved 8 by 1/2",

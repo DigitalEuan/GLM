@@ -4,6 +4,11 @@
 of formula wheels (:mod:`glm_universal.engineering.union`), held to the marks
 ``studies/CONNECTED_MACHINE_STUDY.md`` declared before any of them existed.
 
+*Last altered 1 January 2027 (Phase 585): the tool module set gains
+``prime_checkpoint`` (``tool prime checkpoint``) and the three names earlier
+rounds added without moving it (``landauer_thermal``, ``rule_induction_demos``,
+``mog_cube``).
+
 *Last altered 21 December 2026 (Phase 434): the tool module set gains
 ``leech_ablation`` (``tool leech ablation``), the pre-registered leechlean
 held-out next-part diagnostic.*
@@ -350,7 +355,14 @@ class TestTheToolbox(unittest.TestCase):
                                    # 23 December 2026 (Phase 479): the wiring
                                    # round's VNA reader and availability census.
                                    "formula_wheel_vna",
-                                   "wiring_availability"})
+                                   "wiring_availability",
+                                   # Phase 585 (1 January 2027): the I3 help
+                                   # round of thermal_drift_study_v2; and the
+                                   # three tools earlier rounds added without
+                                   # moving this set (landauer, rule demos,
+                                   # mog cube).
+                                   "prime_checkpoint", "landauer_thermal",
+                                   "rule_induction_demos", "mog_cube"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation

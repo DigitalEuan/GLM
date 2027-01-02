@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2027-01-01T05:48:25.061708+00:00",
+  "platform": "Linux-6.12.21-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu": {
+    "model": "INTEL(R) XEON(R) PLATINUM 8575C",
+    "logical_cpus": 3,
+    "cpu_mhz_samples": [
+      "2800.000",
+      "2800.000",
+      "2800.000"
+    ]
+  },
+  "interfaces": {
+    "thermal_zones": [],
+    "hwmon": [],
+    "powercap_rapl": [],
+    "sensors_cli": false,
+    "perf_cli": false,
+    "turbostat_cli": false
+  },
+  "containerized": false,
+  "expected_on_bare_metal": {
+    "linux_temp": "/sys/class/thermal/thermal_zone*/temp or /sys/class/hwmon/hwmon*/temp*_input via lm-sensors (coretemp/k10temp)",
+    "linux_energy": "/sys/class/powercap/intel-rapl:*/energy_uj (RAPL, microjoules); perf stat -e power/energy-pkg/",
+    "windows": "HWiNFO / LibreHardwareMonitor (temp + package power), Intel Power Gadget",
+    "macos": "powermetrics --samplers smc,cpu_power (temp + power), needs sudo"
+  },
+  "verdict": "No thermal or energy counters are exposed in this environment"
+}

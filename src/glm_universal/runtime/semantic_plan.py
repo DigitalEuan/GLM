@@ -1,5 +1,30 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 2 January 2027 (Phase 619, GROUP_BLOCK_DERIVATION_STUDY: the `group-block` frame derives an element's `group_block` category from its declared atomic number `z` through `periodic_table.position_of` and the exact lanthanide/actinide and staircase rule, placed before `field` so its licensed `derive` plan is chosen while the existing `group_block` field plan still agrees; rows without an atomic number and wrong fields are refused with the row or field named).*
+
+*Last altered 2 January 2027 (Phase 618, RETURNS_DERIVATION_STUDY: the `returns-derive` frame derives the field names returned by a declared function surface directly from the return mapping written in that function's source, placed before `returns` so its licensed `derive` plan is chosen while the existing `returns` field plan still agrees; undeclared rows and non-literal returns are refused with the row named).*
+
+*Last altered 2 January 2027 (Phase 617, RUNG_COUNT_DERIVATION_STUDY: the `rung-count` frame derives the number of the norm family's rungs from the generated `norm_family.family_rungs()` keys through the declared bases and scaling rule, placed before `field` so its licensed `derive` plan is chosen while the existing `count`/`rungs` field plan still agrees; rows or fields outside the norm family's rungs get no plan).*
+
+*Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: the `dimension-derive` frame derives the SI7 dimension of a named physical quantity from its declared `unit` string through the declared base-unit definitions and the exact unit parser, placed before `dimension` so its licensed `derive` plan is chosen while the field plan still agrees; an unreadable unit is refused with the unit named, and rows without a declared unit field keep no plan).*
+
+*Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: the `prime-limit` frame derives the largest prime dividing the numerator and denominator from the positive rational or a named interval's declared ratio, through the exact factorisation certificate, and is placed before `field` so its licensed `derive` plan is chosen while the field plan still agrees; the `law-derivation` frame gives the seven answered derivation-law operations a typed plan through the same question-frame reading and column-3 gate, with only answered readings routed to the planner).*
+
+*Last altered 30 December 2026 (T12(a) continued: the module phrasings
+``which module defines X``, ``in which module is X defined`` and ``where does
+X live`` are left to the program register too, so a Python name reaches
+``tool source`` and its files match the register's answer).*
+
+*Last altered 30 December 2026 (T12(a): ``where is X written|declared|proved|
+stated`` is read by the field reader only when X is a Lean declaration, so a
+Python name reaches the program register (``tool source``) and its files, or
+the register's refusal when the name is ambiguous).*
+
+*Last altered 27 December 2026 (T10, the batched hot edit: the field reader
+no longer claims ``where is NAME defined``, so that question reaches ``tool
+source`` and the program register's files, not one module field of a table
+row).*
+
 *Last altered 23 December 2026 (Phase 480, CARRIED_READ_STUDY §7.48: the
 named frame `source-refusal` refuses a why-shaped question which no declared
 source table row names, with a message naming the four source tables and
@@ -474,6 +499,106 @@ def _compute_factorise(n: Fraction) -> Tuple[str, str]:
         raise Refusal(str(why)) from None
     return (",".join(f"{p}^{e}" for p, e in got.factors) or "1",
             _cert.render_factorisation(got))
+
+
+def _compute_dimension_derivation(row: str, unit_text: str) -> Tuple[str, str]:
+    """Derive SI7 from a row's declared unit string (Phase 616).
+
+    ``reasoning.units`` parses a unit string into exact EXT10 exponents from
+    the ten stored base units and the declared derived-unit definitions.  SI7
+    is the first seven EXT10 axes; nothing here reads the stored dimension
+    field, so the field plan is an independent check through licensing.
+    """
+    from ..data_objects import physics as do_physics
+    from ..reasoning import units
+    try:
+        exps = units.parse_unit(unit_text)
+    except units.UnitError as why:
+        raise Refusal(f"the declared unit {unit_text!r} of {row} cannot be "
+                      f"read: {why}") from None
+    ext = do_physics.dimension_string(exps, "EXT10")
+    value = do_physics.dimension_string(exps[:len(do_physics.AXES_SI7)],
+                                        "SI7")
+    dropped = [(axis, exp) for axis, exp
+               in zip(do_physics.AXES_EXT10[len(do_physics.AXES_SI7):],
+                      exps[len(do_physics.AXES_SI7):]) if exp != 0]
+    answer = (
+        f"dimension_si7 of {row} = {value} -- derived from its declared unit "
+        f"{unit_text!r}: parsing the declared unit definitions gives EXT10 "
+        f"{ext}; the SI7 projection takes the first seven EXT10 axes "
+        f"(L M T I H N J) and gives {value}")
+    if dropped:
+        kept = ", ".join(f"{axis}^{exp}" for axis, exp in dropped)
+        answer += f"; EXT10 also carries {kept}, which SI7 drops"
+    else:
+        answer += "; EXT10 carries no A, S or B exponent here"
+    return value, answer
+
+
+def _compute_rung_count(session, row: str, field_name: str) -> Tuple[str, str]:
+    """Derive the norm family's rung count from the generated family (Phase 617).
+
+    ``substrate.norm_family.family_rungs()`` generates the keys from the
+    declared bases and scaling rule rather than reading a stored table.  The
+    field surface's ``rungs`` value of the declared completeness row is an
+    independent check through licensing; the two must agree.
+    """
+    from ..substrate import norm_family as nf
+    expected = {ref.name
+                for ref in _grounder(session).function_row("completeness")}
+    if row not in expected or field_name != "rungs":
+        raise Refusal(f"{field_name} of {row} is not the rung count of the "
+                      f"norm family")
+    try:
+        held = session.field_surface.field(field_name, row)
+    except FieldError as error:
+        raise Refusal(str(error)) from None
+    keys = nf.family_rungs()
+    count = len(keys)
+    if not isinstance(held.value, int) or isinstance(held.value, bool) \
+            or held.value != count:
+        raise Refusal(f"the generated family has {count} rungs but the "
+                      f"field table holds {held.rendered}; the two disagree")
+    bases = ", ".join(nf.FAMILY_BASES)
+    answer = (
+        f"the norm family has {count} rungs -- derived by counting the "
+        f"generated family_rungs() keys of glm_universal.substrate.norm_family: "
+        f"bases {bases} scaled to max_log2 {nf.MAX_LOG2}; the function table "
+        f"agrees (rungs of {row} = {held.rendered})")
+    return str(count), answer
+
+
+def _compute_prime_limit(ratio: Fraction, label: str = "") -> Tuple[str, str]:
+    """The largest prime dividing the numerator and denominator of a ratio.
+
+    Phase 615 (TYPED_PLANNER_ORDINARY_STUDY): the harmonic register declares
+    ``prime_limit`` as the largest prime dividing ``n*d`` and says every
+    coordinate is computed from ``n`` and ``d``.  This plan works it out from
+    the positive rational itself, through the exact factorisation certificate.
+    """
+    if ratio <= 0:
+        raise Refusal(f"the prime limit is defined for a positive rational, "
+                      f"and {ratio} is not positive")
+    n, d = ratio.numerator, ratio.denominator
+    try:
+        fn = _cert.factorise(n)
+        fd = _cert.factorise(d)
+    except _cert.CertificateRefusal as why:
+        raise Refusal(str(why)) from None
+    primes = [p for p, _e in fn.factors] + [p for p, _e in fd.factors]
+    limit = max(primes) if primes else 1
+    ratio_text = f"{n}/{d}" if d != 1 else str(n)
+    where = (f" from {label}'s declared ratio {ratio_text}" if label
+             else f" from {ratio_text}")
+    detail = (f"{_cert.render_factorisation(fn)}; "
+              f"{_cert.render_factorisation(fd)}")
+    if primes:
+        tail = f"the largest prime dividing {n}*{d} is {limit}"
+    else:
+        tail = "no prime divides 1, and the prime limit is 1"
+    answer = (f"prime_limit({ratio_text}) = {limit} -- derived{where}: "
+              f"{detail}; {tail}")
+    return str(limit), answer
 
 
 def _compute_recognise(text: str) -> Tuple[str, str]:
@@ -1922,6 +2047,38 @@ def frame_relation(t: str, g: Grounder) -> List[Plan]:
     return []
 
 
+def frame_dimension_derive(t: str, g: Grounder) -> List[Plan]:
+    """*What are the dimensions of force?* -- derived from the unit (Phase 616)."""
+    patterns = (
+        r"(?:what (?:is|are) |give (?:me )?|state )?the (?:dimensions?|"
+        r"dimensional formula) of (.+)",
+        r"what dimensions? does (.+?) have",
+    )
+    for pattern in patterns:
+        m = re.fullmatch(pattern, t)
+        if not m:
+            continue
+        plans: List[Plan] = []
+        for ref, row_slot in _row_slots(g, m.group(1)):
+            fields = g.row_fields(ref.name)
+            if "unit" not in fields or "dimension_si7" not in fields:
+                continue
+            try:
+                held = g.surface.field("unit", ref.name)
+            except FieldError:
+                continue
+            unit = held.value
+            if not isinstance(unit, str) or not unit.strip():
+                continue
+            plans.append(Plan(
+                "dimension-derive", "compute",
+                (row_slot, Slot("unit", unit, unit, "declared-unit")),
+                compute="dimension-derive", args=(ref.name, unit)))
+        if plans:
+            return plans
+    return []
+
+
 def frame_dimension(t: str, g: Grounder) -> List[Plan]:
     patterns = (
         r"(?:what (?:is|are) |give (?:me )?|state )?the (?:dimensions?|"
@@ -1932,6 +2089,225 @@ def frame_dimension(t: str, g: Grounder) -> List[Plan]:
         m = re.fullmatch(pattern, t)
         if m:
             return _field_plans("dimension", g, "dimension", m.group(1))
+    return []
+
+
+def _compute_returned_fields(row: str) -> Tuple[str, str]:
+    """Derive the fields a declared function returns from its source (Phase 618).
+
+    Only a declared function surface is read.  The function's source is parsed
+    without executing it, every return statement must return a literal mapping
+    with string keys, and the sorted keys are the derived returned fields.  The
+    existing ``returns`` field plan is an independent check through licensing.
+    """
+    import ast
+    import importlib
+    import inspect
+    import textwrap
+    from .fields import FUNCTION_SURFACES
+
+    if row not in FUNCTION_SURFACES:
+        raise Refusal(f"{row} is not a declared function surface, so its "
+                      f"returned fields are not derived here")
+    module_name, _, func_name = row.rpartition(".")
+    if not module_name or not func_name:
+        raise Refusal(f"{row} is not a dotted module function name")
+    try:
+        module = importlib.import_module(module_name)
+        fn = getattr(module, func_name)
+    except (ImportError, AttributeError) as why:
+        raise Refusal(f"the declared function {row} cannot be read from its "
+                      f"module: {why}") from None
+    if not callable(fn):
+        raise Refusal(f"{row} is not a callable function")
+    try:
+        source = inspect.getsource(fn)
+        tree = ast.parse(textwrap.dedent(source))
+    except (OSError, TypeError, SyntaxError) as why:
+        raise Refusal(f"the source of {row} cannot be read: {why}") from None
+    functions = [node for node in tree.body
+                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                 and node.name == func_name]
+    if not functions:
+        raise Refusal(f"the function {func_name} is not defined in the "
+                      f"source of {row}")
+
+    def returns_in(node):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef,
+                                  ast.Lambda)):
+                continue
+            if isinstance(child, ast.Return):
+                yield child
+            else:
+                yield from returns_in(child)
+
+    returns = list(returns_in(functions[0]))
+    if not returns:
+        raise Refusal(f"{row} has no return statement in its source")
+    names: List[str] = []
+    for ret in returns:
+        if not isinstance(ret.value, ast.Dict):
+            raise Refusal(f"{row} does not return a literal mapping in its "
+                          f"source, so its returned fields are not derived "
+                          f"here")
+        for key_node in ret.value.keys:
+            if not (isinstance(key_node, ast.Constant)
+                    and isinstance(key_node.value, str)):
+                raise Refusal(f"{row} returns a mapping with a non-string "
+                              f"key, so its returned fields are not derived "
+                              f"here")
+            if key_node.value not in names:
+                names.append(key_node.value)
+    if not names:
+        raise Refusal(f"{row} returns an empty mapping, so it has no "
+                      f"returned fields to list")
+    ordered = sorted(names)
+    value = ", ".join(ordered)
+    return (value,
+            f"{row} returns {len(ordered)} fields, derived from the return "
+            f"mapping keys written in its source: {value}")
+
+
+def _group_block_category(z: int) -> str:
+    """The element's group-block category from Z and its periodic position (Phase 619)."""
+    from ..reasoning import periodic_table as pt
+    if 57 <= z <= 71:
+        return "Lanthanide"
+    if 89 <= z <= 103:
+        return "Actinide"
+    try:
+        pos = pt.position_of(z)
+    except pt.PositionError as why:
+        raise Refusal(f"Z = {z} has no periodic position: {why}") from None
+    period, group, block = pos.period, pos.group, pos.block
+    if block == "s":
+        if z == 1:
+            return "Nonmetal"
+        if group == 18:
+            return "Noble gas"
+        if group == 1:
+            return "Alkali metal"
+        if group == 2:
+            return "Alkaline earth metal"
+    elif block == "d":
+        return "Transition metal"
+    elif block == "f":
+        return "Lanthanide" if period == 6 else "Actinide"
+    elif block == "p":
+        if group == 18:
+            return "Noble gas"
+        if group == 17:
+            return "Halogen"
+        if group == 13:
+            return "Metalloid" if period == 2 else "Post-transition metal"
+        if group == 14:
+            if period == 2:
+                return "Nonmetal"
+            return "Metalloid" if period in (3, 4) else "Post-transition metal"
+        if group == 15:
+            if period in (2, 3):
+                return "Nonmetal"
+            return "Metalloid" if period in (4, 5) else "Post-transition metal"
+        if group == 16:
+            if period in (2, 3, 4):
+                return "Nonmetal"
+            return "Metalloid" if period in (5, 6) else "Post-transition metal"
+    raise Refusal(f"Z = {z} at period {period}, group {group}, block {block} "
+                  f"is outside the group-block rule")
+
+
+def _compute_group_block(session, row: str,
+                         field_name: str) -> Tuple[str, str]:
+    """Derive an element's group-block category from Z (Phase 619).
+
+    ``reasoning.periodic_table.position_of`` derives the period, group and
+    block from ``z`` and the declared period bounds; the lanthanide and
+    actinide ranges and the p-block staircase complete the category.  The
+    stored ``group_block`` field is an independent check through licensing;
+    the two must agree.
+    """
+    from ..reasoning import periodic_table as pt
+    if field_name != "group_block":
+        raise Refusal(f"{row} field {field_name} is not group_block, so its "
+                      f"group block is not derived here")
+    try:
+        z_held = session.field_surface.field("z", row)
+    except FieldError as why:
+        raise Refusal(f"{row} has no declared atomic number z, so its group "
+                      f"block is not derived here: {why}") from None
+    raw = z_held.value
+    if isinstance(raw, bool) or not isinstance(raw, int):
+        raise Refusal(f"the declared atomic number of {row} is {raw!r}, not "
+                      f"an integer, so its group block is not derived here")
+    z = raw
+    category = _group_block_category(z)
+    try:
+        held = session.field_surface.field(field_name, row)
+    except FieldError as why:
+        raise Refusal(f"{row} has no stored {field_name} value to check "
+                      f"against: {why}") from None
+    if held.value != category:
+        raise Refusal(f"the periodic position rule gives {category} for z = {z} "
+                      f"but the element table holds {held.rendered} for {row}; "
+                      f"the two disagree")
+    pos = pt.position_of(z)
+    answer = (
+        f"{row} is {category} -- derived from its declared atomic number "
+        f"z = {z} at period {pos.period}, group {pos.group}, block "
+        f"{pos.block} by the periodic staircase rule; the element table "
+        f"agrees (group_block of {row} = {held.rendered})")
+    return category, answer
+
+
+def frame_group_block(t: str, g: Grounder) -> List[Plan]:
+    """An element's group-block category, derived from Z (Phase 619)."""
+    cases = (
+        (r"(?:which|what) (?:block|group)(?: of the periodic table)? "
+         r"(?:is|does) (.+?) (?:in|belong to)", None, "block", 1),
+        (r"what kind of element is (.+)", None, "kind of element", 1),
+        (r"(?:what is |what's |give(?: me)? |find |state )?(?:the )?"
+         r"(block|group|family|kind of element) of (.+)", 1, None, 2),
+        (r"(?:what is |what's |give(?: me)? |find |state )?(?:the )?"
+         r"(block|group|family|kind of element) for (.+)", 1, None, 2),
+        (r"(.+?)'s (block|group|family|kind of element)", 2, None, 1),
+        (r"what (block|group|family|kind of element) does (.+?) have",
+         1, None, 2),
+    )
+    for pattern, ifield, fixed_field, irow in cases:
+        m = re.fullmatch(pattern, t)
+        if not m:
+            continue
+        field_words_ = fixed_field if ifield is None else m.group(ifield)
+        row_words = m.group(irow)
+        plans: List[Plan] = []
+        for ref, row_slot in _row_slots(g, row_words):
+            fslot = g.field(field_words_, ref.name)
+            if fslot is None or fslot.value != "group_block":
+                continue
+            plans.append(Plan(
+                "group-block", "field", (fslot, row_slot),
+                compute="group-block", args=(ref.name, fslot.value)))
+        if plans:
+            return plans
+    return []
+
+
+def frame_returns_derive(t: str, g: Grounder) -> List[Plan]:
+    """What a declared function returns, derived from its source (Phase 618)."""
+    patterns = (
+        r"what (?:fields |keys )?does (.+?) return",
+        r"what is returned by (.+)",
+        r"describe what (.+?) returns",
+    )
+    for pattern in patterns:
+        m = re.fullmatch(pattern, t)
+        if m:
+            refs = g.function_row(m.group(1))
+            return [Plan("returns-derive", "fields",
+                         (Slot("row", ref.name, m.group(1), ref.rule),),
+                         compute="returns-derive", args=(ref.name,))
+                    for ref in refs]
     return []
 
 
@@ -1951,6 +2327,118 @@ def frame_returns(t: str, g: Grounder) -> List[Plan]:
     return []
 
 
+def frame_prime_limit(t: str, g: Grounder) -> List[Plan]:
+    """*What is the prime limit of 3/2?* -- derived from the ratio (Phase 615)."""
+    subject: Optional[str] = None
+    m = re.fullmatch(
+        r"(?:(?:what is|what's|give(?: me)?|find|state)\s+)?(?:the\s+)?"
+        r"prime limit (?:of|for) (.+)", t)
+    if m:
+        subject = m.group(1)
+    else:
+        m = re.fullmatch(r"what prime limit does (.+?) have", t)
+        if m:
+            subject = m.group(1)
+    if subject is None:
+        return []
+    subject = re.sub(r"^(?:the\s+)?(?:ratio|interval)\s+", "", subject.strip())
+    number = parse_number(subject)
+    if number is not None:
+        return [Plan("prime-limit", "compute",
+                     (Slot("ratio", str(number), subject, "literal"),),
+                     compute="prime-limit", args=(number, ""))]
+    refs = g.rows(subject)
+    if len(refs) != 1:
+        return []
+    if "ratio" not in g.row_fields(refs[0].name):
+        return []
+    try:
+        held = g.surface.field("ratio", refs[0].name)
+    except FieldError:
+        return []
+    if not isinstance(held.value, Fraction):
+        return []
+    return [Plan("prime-limit", "compute",
+                 (Slot("row", refs[0].name, subject, refs[0].rule),
+                  Slot("ratio", str(held.value), str(held.value),
+                       "declared-ratio")),
+                 compute="prime-limit", args=(held.value, refs[0].name))]
+
+
+def frame_law_derivation(t: str, g: Grounder) -> List[Plan]:
+    """The seven answered derivation-law operations as a typed plan (Phase 615)."""
+    from . import derivation_two_frames as d2
+    if d2.match_raw(t) is None:
+        return []
+    return [Plan("law-derivation", "law",
+                 (Slot("operation", "derivation-law", t, "law-phrase"),),
+                 compute="law-derivation", args=(t,))]
+
+
+def law_question_answered(text: str) -> bool:
+    """Whether a derivation-law reading of ``text`` is answered and gated."""
+    from . import derivation_two_frames as d2
+    if d2.match_raw(text) is None:
+        return False
+    from . import question_frames as qf
+    reading = qf.read(text)
+    return bool(reading is not None and reading.answered)
+
+
+def dimension_derivation_answered(session, text: str) -> bool:
+    """Whether ``text`` has an answered licensed ``dimension-derive`` plan."""
+    low = clean(text)
+    if "dimension" not in low and "dimensional formula" not in low:
+        return False
+    planned = plan_question(session, text)
+    if planned.verdict != "answered" or planned.chosen is None:
+        return False
+    chosen = planned.chosen
+    return (chosen.plan.frame == "dimension-derive"
+            and chosen.faculty == "derive")
+
+
+def frame_rung_count(t: str, g: Grounder) -> List[Plan]:
+    """The norm family's rung count, derived from the generated family (Phase 617)."""
+    patterns = (
+        (r"how many (rungs?) (?:are in|are there in|does|do) "
+         r"(.+?)(?: have)?", 1, 2),
+        (r"(?:what is )?the number of (rungs?) (?:of|in) (.+)", 1, 2),
+        (r"(.+?) has how many (rungs?)", 2, 1),
+        (r"count the (rungs?) of (.+)", 1, 2),
+    )
+    expected = {ref.name
+                for ref in g.function_row("completeness")}
+    if not expected:
+        return []
+    for pattern, ifield, irow in patterns:
+        m = re.fullmatch(pattern, t)
+        if not m:
+            continue
+        field_words_ = m.group(ifield).strip()
+        row_words = m.group(irow).strip()
+        changed = True
+        while changed:
+            changed = False
+            for tail in (" have", " ladder"):
+                if row_words.endswith(tail):
+                    row_words = row_words[:-len(tail)].strip()
+                    changed = True
+        plans: List[Plan] = []
+        for ref, row_slot in _row_slots(g, row_words):
+            if ref.name not in expected:
+                continue
+            fslot = g.field(field_words_, ref.name)
+            if fslot is None or fslot.value != "rungs":
+                continue
+            plans.append(Plan(
+                "rung-count", "count", (fslot, row_slot),
+                compute="rung-count", args=(ref.name, fslot.value)))
+        if plans:
+            return plans
+    return []
+
+
 def frame_field(t: str, g: Grounder) -> List[Plan]:
     """The field of a row, in the shapes English asks it."""
     out: List[Plan] = []
@@ -1959,6 +2447,23 @@ def frame_field(t: str, g: Grounder) -> List[Plan]:
     m = re.fullmatch(possessive, t)
     if m:
         out.extend(_field_plans("field", g, m.group(2), m.group(1)))
+        if out:
+            return out
+    #  T12(a), 30 December 2026: only a Lean declaration is read from the
+    #  Lean address table here.  A Python name is left to the program register
+    #  (``tool source``), which names every file that writes it and refuses an
+    #  ambiguous name instead of answering with one file.
+    m = re.fullmatch(
+        r"where is (.+?) (?:declared|written|proved|stated)", t)
+    if m:
+        for ref, row_slot in _row_slots(g, m.group(1)):
+            if not any(table.name == "lean"
+                       for table, _key in g.surface.matches(ref.name)):
+                continue
+            fslot = g.field("file", ref.name)
+            if fslot is not None:
+                out.append(Plan("field", "field", (fslot, row_slot),
+                                query=f"field {fslot.value} of {ref.name}"))
         if out:
             return out
     specific = (
@@ -1977,13 +2482,6 @@ def frame_field(t: str, g: Grounder) -> List[Plan]:
         (r"(?:which|what) file is (.+?) (?:declared|written|proved|stated) "
          r"in", "file", 1),
         (r"what file (?:declares|contains|holds) (.+)", "file", 1),
-        (r"where is (.+?) (?:declared|written|proved|stated)", "file", 1),
-        (r"(?:which|what) module (?:defines|contains) (?:the function )?"
-         r"(.+)", "module", 1),
-        (r"(?:in )?(?:which|what) module is (?:the function )?(.+?)"
-         r"(?: defined)?(?: in)?", "module", 1),
-        (r"where is (?:the function )?(.+?) defined", "module", 1),
-        (r"where does (.+?) live", "module", 1),
     )
     for pattern, fwords, irow in specific:
         m = re.fullmatch(pattern, t)
@@ -2625,11 +3123,17 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("verify", frame_verify),
     ("relation", frame_relation),
     ("inverse-relation", frame_inverse_relation),
+    ("dimension-derive", frame_dimension_derive),
     ("dimension", frame_dimension),
+    ("returns-derive", frame_returns_derive),
     ("returns", frame_returns),
+    ("group-block", frame_group_block),
     ("compare", frame_compare),
     ("missing-reference", frame_missing_reference),
     ("extremum", frame_extremum),
+    ("prime-limit", frame_prime_limit),
+    ("law-derivation", frame_law_derivation),
+    ("rung-count", frame_rung_count),
     ("field", frame_field),
     ("describe", frame_describe),
     ("substrate", frame_substrate),
@@ -2643,7 +3147,10 @@ def candidate_plans(text: str, grounder: Grounder) -> Tuple[Plan, ...]:
     seen: Dict[Tuple[Optional[str], Optional[str], Tuple[object, ...]],
                Plan] = {}
     for _name, frame in FRAMES:
-        for plan in frame(t, grounder):
+        #  The law phrases keep their case: their readings are the same
+        #  readings the frames surface asks for (Phase 615).
+        source = text if frame is frame_law_derivation else t
+        for plan in frame(source, grounder):
             key = (plan.query, plan.compute, tuple(map(str, plan.args)))
             seen.setdefault(key, plan)
     return tuple(seen.values())
@@ -2813,6 +3320,22 @@ def run_plan(session, plan: Plan) -> Outcome:
                 value, answer = _compute_nuclide_stability(*plan.args)  # type: ignore[arg-type]
             elif plan.compute == "molecule-mass":
                 value, answer = _compute_molecule_mass(session, *plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "prime-limit":
+                value, answer = _compute_prime_limit(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "dimension-derive":
+                value, answer = _compute_dimension_derivation(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "returns-derive":
+                value, answer = _compute_returned_fields(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "group-block":
+                value, answer = _compute_group_block(session, *plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "rung-count":
+                value, answer = _compute_rung_count(session, *plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "law-derivation":
+                from . import question_frames as qf
+                reading = qf.read(str(plan.args[0]))
+                if reading is None or not reading.answered:
+                    raise Refusal("the derivation-law reading is not answered")
+                value, answer = str(reading.value), reading.body()
             elif plan.compute == "linear":
                 value, answer = _compute_linear(*plan.args)      # type: ignore[arg-type]
             elif plan.compute == "bezout":

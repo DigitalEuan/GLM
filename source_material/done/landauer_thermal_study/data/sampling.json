@@ -1,0 +1,19 @@
+{
+ "error_probability_there": {
+  "decimal": 0.0009509599956171567,
+  "fraction": "35084231326971293/36893488147419103232"
+ },
+ "least_odd_samples": 33,
+ "operations_at_one_operation_per_reading": 33,
+ "p_correct_each_reading": {
+  "decimal": 0.75,
+  "fraction": "3/4"
+ },
+ "reached_target": true,
+ "samples_needed_rendered": "33",
+ "target_error": {
+  "decimal": 0.001,
+  "fraction": "1/1000"
+ },
+ "what_it_means": "confidence is bought with operations, and operations are the expensive axis"
+}

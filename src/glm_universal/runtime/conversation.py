@@ -1,6 +1,18 @@
 """``glm_universal.runtime.conversation`` -- the turn that refers back to an
 earlier turn, and the three ways it can refuse to.
 
+*Last altered 1 January 2027 (Phase 587: a frame ask held open -- a refused
+``tool frame`` turn that names a separating input carries a frame question
+(:mod:`frame_question`), a reply is read against the newest open question
+under the Phase 173 stack rules, and the reply is read back as a worked
+demonstration; ``FRAME_ASK_CONVERSATION_STUDY.md``).*
+
+*Last altered 1 January 2027 (Phase 575: a rule-demo ask held open -- an
+ambiguous ``tool rule demos`` refusal turn carries a rule-demo question
+(:mod:`rule_demo_question`), a reply is read against the newest open question
+under the Phase 173 stack rules, and the reply is read back as a new
+separating demonstration; ``RULE_DEMO_CONVERSATION_STUDY.md``).*
+
 *Last altered 23 December 2026 (Phase 485: a colour-induction ask held open --
 ``tool induce`` refusal turns carry a colour question (:mod:`colour_question`), a
 grid reply is read against the newest open colour question under the Phase 173
@@ -357,6 +369,12 @@ def _match_reply(record: Mapping, text: str) -> Optional[str]:
     from . import colour_question as cq
     if cq.is_colour_question(dict(record)):
         return cq.parse_reply(text)
+    from . import rule_demo_question as rdq
+    if rdq.is_rule_demo_question(dict(record)):
+        return rdq.parse_reply(dict(record), text)
+    from . import frame_question as fq
+    if fq.is_frame_question(dict(record)):
+        return fq.parse_reply(dict(record), text)
     from ..reasoning import timed_question as tq
     return tq.match_reply(dict(record), text)
 
@@ -370,6 +388,12 @@ def reply_rewrite(asked: str, record: Mapping, token: str) -> str:
     if str(record.get("kind")) == "colour_grid":
         from . import colour_question as cq
         return cq.append_demo(asked, str(record["input"]), token)
+    if str(record.get("kind")) == "rule_demo":
+        from . import rule_demo_question as rdq
+        return rdq.append_demo(asked, record, token)
+    if str(record.get("kind")) == "frame":
+        from . import frame_question as fq
+        return fq.append_demo(asked, record, token)
     reply = f"{record['key']} is {token}"
     if re.search(r"\s+given\s+", asked, re.IGNORECASE):
         return f"{asked.rstrip()}; {reply}"
@@ -461,7 +485,15 @@ class Conversation:
             return found
         if solution.kind == "tool" and not solution.ok:
             from . import colour_question as cq
-            return cq.question_from_text(asked)
+            found = cq.question_from_text(asked)
+            if found is not None:
+                return found
+            from . import rule_demo_question as rdq
+            found = rdq.question_from_text(asked)
+            if found is not None:
+                return found
+            from . import frame_question as fq
+            return fq.question_from_text(asked)
         return None
 
     def _record(self, text: str, asked: str, solution,

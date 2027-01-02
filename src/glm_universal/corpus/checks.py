@@ -488,6 +488,10 @@ def _parse_md_tier0(text: str) -> Dict[str, str]:
     Mirrors :func:`inventory._parse_tier0` but returns a simple dict
     (``question``, ``verdict``, ``figure``, ``recomputed``).  If the file
     has no tier-0 block, returns an empty dict.
+
+    *Last altered 28 December 2026 (T12 bookkeeping): a field now ends at the
+    first blank line as well as at the next label, so a date note or another
+    paragraph after it is not read into the field.*
     """
     from ..constants import TIER0_FOOTER
     lines = text.split("\n")
@@ -510,8 +514,11 @@ def _parse_md_tier0(text: str) -> Dict[str, str]:
         idx = block.find(label)
         if idx >= 0:
             rest = block[idx + len(label):]
-            # Take up to the next newline or the next label.
+            # Take up to the next paragraph or the next label.
             end = len(rest)
+            blank = rest.find("\n\n")
+            if blank >= 0 and blank < end:
+                end = blank
             for next_label in ("**Question.", "**Verdict.",
                                "**Deciding figure.", "**Recomputed by."):
                 ni = rest.find(next_label)

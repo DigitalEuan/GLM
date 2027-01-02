@@ -10,9 +10,12 @@ Three things are pinned here so that it cannot happen again unnoticed.
 
 * **Nothing in the cache directory is tracked**, and every file the cache
   writes is ignored by git -- the knowledge model and both word-address books.
-* **No tracked file is larger than** :data:`MAX_TRACKED_BYTES`.  The largest
-  tracked file is a few megabytes of JSON; a file past the bound is almost
-  certainly a derived artefact that belongs beside the cache instead.
+* **No tracked file outside supplied material is larger than**
+  :data:`MAX_TRACKED_BYTES`.  The largest tracked file outside it is a few
+  megabytes of JSON; a file past the bound is almost certainly a derived
+  artefact that belongs beside the cache instead.  Supplied material under
+  ``source_material/`` is the owner's tier: it is never edited, renamed or
+  dated, so it is reported and left as supplied.
 * **An absent cache is rebuilt, not an error.**  A clone starts without the
   cache; :func:`glm_universal.knowledge.model.load` counts the corpus, writes
   the cache, and the next load answers from it without re-reading a file.
@@ -21,6 +24,10 @@ Three things are pinned here so that it cannot happen again unnoticed.
 
 The git checks are skipped, with the reason, when the tree is not a git
 checkout or git is not installed.
+
+*Last altered 28 December 2026 (T12: the tracked-file bound applies outside
+``source_material/``; 29 supplied files are over 10 MB there, the largest
+39,362,943 bytes, and they are the owner's files, reported only).*
 """
 
 from __future__ import annotations
@@ -40,6 +47,10 @@ REPOSITORY_ROOT = Path(L.REPOSITORY_ROOT)
 #: The bound on a tracked file.  The git server's rejection came from a
 #: 135 MB file; the largest legitimately tracked file is under 6 MB.
 MAX_TRACKED_BYTES = 10 * 1024 * 1024
+
+#: Supplied material is the owner's tier and is never changed, so it is not
+#: held to the tracked-file bound; the census reports it.
+SUPPLIED_PREFIX = "source_material/"
 
 
 def _git(*args: str) -> subprocess.CompletedProcess:
@@ -93,7 +104,7 @@ def test_no_tracked_file_exceeds_the_bound():
     _require_git()
     oversized = []
     for relative in _git("ls-files", "-z").stdout.split("\0"):
-        if not relative:
+        if not relative or relative.startswith(SUPPLIED_PREFIX):
             continue
         path = REPOSITORY_ROOT / relative
         if path.is_file() and path.stat().st_size > MAX_TRACKED_BYTES:

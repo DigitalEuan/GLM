@@ -21,6 +21,12 @@ certificate of the gd template -- ``gd_closed_form`` checked against the
 engine's own ``step`` for a convergent, a divergent and the marginal case,
 the ``m = 1`` linear branch, and the certificate text naming the closed
 form).*
+
+*Last altered 27 December 2026 (T8, Stage 1 batch 7: tests for the distance
+law ``gd_distance_law`` -- the law holds on every declared gd case and
+matches the engine's own steps, the distance shrinks, holds or grows with
+the multiplier power, zero steps and another start are exact, and a negative
+step count is refused).*
 """
 from __future__ import annotations
 
@@ -200,6 +206,84 @@ class TestTheOffsetCertificate(unittest.TestCase):
         self.assertEqual(got["answer"], "marginal")
         self.assertIn("offset law x_t = x_0 + t*eta*a*c", got["certificate"])
         self.assertIn("m = 1", got["certificate"])
+
+
+class TestTheDistanceLaw(unittest.TestCase):
+
+    def _stepped(self, eta, a, c, steps):
+        record = dt.TEMPLATES["gd"].instantiate(eta=eta, a=a, c=c)
+        state = XA.initial(record)
+        prm = XA.params(record)
+        for _ in range(steps):
+            state = XA.step("gd", state, prm)
+        return state["x"]
+
+    def test_the_law_holds_on_every_declared_gd_case(self):
+        for cid, name, given, _expected in dt.TEMPLATE_CASES:
+            if name != "gd":
+                continue
+            c = given.get("c", "0")
+            law = dt.gd_distance_law(
+                Fraction(given["eta"]), Fraction(given["a"]),
+                Fraction(c), 4)
+            self.assertTrue(law["holds"], cid)
+            self.assertEqual(law["x_t"],
+                             self._stepped(given["eta"], given["a"], c, 4),
+                             cid)
+            self.assertEqual(law["distance"],
+                             law["x_t"] - Fraction(c), cid)
+            self.assertEqual(law["distance"],
+                             law["factor"] * law["start_distance"], cid)
+
+    def test_the_distance_shrinks_by_the_multiplier_power(self):
+        law = dt.gd_distance_law(Fraction(1, 2), Fraction(1),
+                                 Fraction(1, 3), 5)
+        self.assertTrue(law["holds"])
+        self.assertEqual(law["multiplier"], Fraction(1, 2))
+        self.assertEqual(law["factor"], Fraction(1, 32))
+        self.assertEqual(law["start_distance"], Fraction(2, 3))
+        self.assertEqual(law["distance"], Fraction(1, 48))
+        self.assertLess(abs(law["distance"]), abs(law["start_distance"]))
+        self.assertIn("the distance shrinks", law["certificate"])
+
+    def test_zero_steps_keep_the_distance(self):
+        law = dt.gd_distance_law(Fraction(1, 2), Fraction(1),
+                                 Fraction(1, 3), 0)
+        self.assertTrue(law["holds"])
+        self.assertEqual(law["factor"], Fraction(1))
+        self.assertEqual(law["distance"], law["start_distance"])
+
+    def test_the_distance_grows_when_the_multiplier_is_beyond_one(self):
+        law = dt.gd_distance_law(Fraction(5, 2), Fraction(1),
+                                 Fraction(1, 3), 2)
+        self.assertTrue(law["holds"])
+        self.assertEqual(law["multiplier"], Fraction(-3, 2))
+        self.assertEqual(law["factor"], Fraction(9, 4))
+        self.assertEqual(law["distance"], Fraction(3, 2))
+        self.assertGreater(abs(law["distance"]), abs(law["start_distance"]))
+        self.assertIn("the distance grows", law["certificate"])
+
+    def test_the_unit_multiplier_holds_the_distance(self):
+        law = dt.gd_distance_law(Fraction(0), Fraction(3),
+                                 Fraction(2), 4)
+        self.assertTrue(law["holds"])
+        self.assertEqual(law["multiplier"], Fraction(1))
+        self.assertEqual(law["factor"], Fraction(1))
+        self.assertEqual(law["distance"], Fraction(-1))
+        self.assertIn("the distance holds", law["certificate"])
+
+    def test_the_law_accepts_another_start(self):
+        law = dt.gd_distance_law(Fraction(1, 2), Fraction(1), Fraction(0),
+                                 3, x0=Fraction(3, 2))
+        self.assertTrue(law["holds"])
+        self.assertEqual(law["start_distance"], Fraction(3, 2))
+        self.assertEqual(law["factor"], Fraction(1, 8))
+        self.assertEqual(law["distance"], Fraction(3, 16))
+
+    def test_a_negative_step_count_is_refused(self):
+        with self.assertRaises(ValueError):
+            dt.gd_distance_law(Fraction(1, 2), Fraction(1),
+                               Fraction(0), -1)
 
 
 class TestPerturbationAndExactness(unittest.TestCase):

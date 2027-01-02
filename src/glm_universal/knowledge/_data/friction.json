@@ -2,24 +2,24 @@
  "corpus": {
   "contact": {
    "answered": {
-    "contact": 23078,
-    "control": 22896,
-    "loaded": 23428,
-    "loaded_control": 23249,
-    "patch": 21774,
-    "tiebreak": 23455,
-    "tiebreak_control": 23269
+    "contact": 31737,
+    "control": 31170,
+    "loaded": 32031,
+    "loaded_control": 31593,
+    "patch": 29740,
+    "tiebreak": 31994,
+    "tiebreak_control": 31651
    },
    "continuation": {
     "distinct": {
-     "contact": 700,
-     "loaded": 619,
-     "patch": 541
+     "contact": 713,
+     "loaded": 641,
+     "patch": 554
     },
     "most_frequent": {
      "contact": [
       "the two diagonals outside it exactly when white d 1 odd parity",
-      10
+      16
      ],
      "loaded": [
       "the same way",
@@ -27,95 +27,95 @@
      ],
      "patch": [
       "the same way",
-      44
+      51
      ]
     },
     "overlap": {
-     "contact": 676,
-     "loaded": 817,
-     "patch": 737
+     "contact": 765,
+     "loaded": 861,
+     "patch": 767
     },
     "stops": {
      "contact": {
-      "cycle": 67,
-      "end": 354,
-      "limit": 231,
-      "refusal": 348
+      "cycle": 58,
+      "end": 329,
+      "limit": 274,
+      "refusal": 339
      },
      "loaded": {
-      "cycle": 125,
-      "end": 503,
-      "limit": 180,
-      "refusal": 192
+      "cycle": 47,
+      "end": 525,
+      "limit": 152,
+      "refusal": 276
      },
      "patch": {
-      "cycle": 77,
-      "end": 531,
-      "limit": 90,
-      "refusal": 302
+      "cycle": 31,
+      "end": 534,
+      "limit": 93,
+      "refusal": 342
      }
     }
    },
    "correct": {
-    "contact": 5604,
-    "control": 5531,
-    "loaded": 6174,
-    "loaded_control": 6120,
-    "patch": 5981,
-    "tiebreak": 6232,
-    "tiebreak_control": 6188
+    "contact": 8510,
+    "control": 8782,
+    "loaded": 9242,
+    "loaded_control": 9572,
+    "patch": 9325,
+    "tiebreak": 9712,
+    "tiebreak_control": 9621
    },
    "losses": {
-    "contact": 306,
-    "control": 318,
-    "loaded": 88,
-    "loaded_control": 78,
+    "contact": 346,
+    "control": 357,
+    "loaded": 99,
+    "loaded_control": 80,
     "tiebreak": 0,
     "tiebreak_control": 0
    },
-   "positions": 24620,
+   "positions": 33452,
    "sentences": 1000,
    "wins": {
-    "contact": 193,
-    "control": 160,
-    "loaded": 205,
-    "loaded_control": 174,
-    "tiebreak": 172,
-    "tiebreak_control": 151
+    "contact": 183,
+    "control": 152,
+    "loaded": 214,
+    "loaded_control": 182,
+    "tiebreak": 189,
+    "tiebreak_control": 156
    }
   },
   "corpus": {
-   "digest": "c8accd3a247161c4abd6fda6dc9f7f6462aedf82678e39f922d566d49ea96895",
-   "documents": 6662,
-   "sentences": 422303
+   "digest": "5e2dcd5132864f8d4ab4282f3323f18a0d32d9c2e89cdd9530326b11d36fd4eb",
+   "documents": 5718,
+   "sentences": 353732
   },
   "directory": {
-   "folders": 501,
+   "folders": 419,
    "read": 1000,
    "readers": {
     "frictionless": {
-     "final_correct": 244,
-     "into_truth": 221,
-     "returns": 15,
-     "switches": 724
+     "final_correct": 259,
+     "into_truth": 238,
+     "returns": 17,
+     "switches": 707
     },
     "stick 1/2": {
-     "final_correct": 163,
-     "into_truth": 111,
-     "returns": 1,
-     "switches": 312
+     "final_correct": 165,
+     "into_truth": 109,
+     "returns": 0,
+     "switches": 280
     },
     "stick 1/4": {
-     "final_correct": 202,
-     "into_truth": 157,
-     "returns": 2,
-     "switches": 480
+     "final_correct": 204,
+     "into_truth": 156,
+     "returns": 1,
+     "switches": 437
     },
     "stick 1/8": {
-     "final_correct": 221,
-     "into_truth": 186,
-     "returns": 4,
-     "switches": 600
+     "final_correct": 235,
+     "into_truth": 197,
+     "returns": 2,
+     "switches": 590
     }
    },
    "scale": "directory",
@@ -127,32 +127,32 @@
    }
   },
   "stickslip": {
-   "folders": 25,
+   "folders": 24,
    "read": 1000,
    "readers": {
     "frictionless": {
-     "final_correct": 389,
-     "into_truth": 274,
-     "returns": 0,
-     "switches": 1205
+     "final_correct": 360,
+     "into_truth": 317,
+     "returns": 3,
+     "switches": 1508
     },
     "stick 1/2": {
-     "final_correct": 297,
-     "into_truth": 173,
+     "final_correct": 260,
+     "into_truth": 206,
      "returns": 0,
-     "switches": 732
+     "switches": 1080
     },
     "stick 1/4": {
-     "final_correct": 358,
-     "into_truth": 238,
+     "final_correct": 310,
+     "into_truth": 258,
      "returns": 0,
-     "switches": 982
+     "switches": 1304
     },
     "stick 1/8": {
-     "final_correct": 380,
-     "into_truth": 262,
+     "final_correct": 347,
+     "into_truth": 297,
      "returns": 0,
-     "switches": 1141
+     "switches": 1436
     }
    },
    "scale": "top",
@@ -164,5 +164,5 @@
    }
   }
  },
- "source_digest": "12a866fcfa96fcda429a9e8dfd9d2e3850344a7b3b35c8296ca8810aa2a8c33b"
+ "source_digest": "964fdbbbf9f4df5a1948964eecdfbb0b68f3248f94389afefa34bbc14f45b3aa"
 }

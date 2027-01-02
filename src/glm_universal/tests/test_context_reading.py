@@ -1,6 +1,23 @@
 """Tests for the stored-energy reading in words (``CONTEXT_READING_STUDY.md``).
 
 *Created 18 December 2026 (Phase 340).*
+
+*Last altered 2 January 2027 (Phase 607: the three joins now have their own
+readings, so all ten contexts carry a distinct reading; the stored-energy
+reading stays only on the capacitor).*
+
+*Last altered 31 December 2026 (Phase 550: the two oscillator pins,
+`oscillator-spring` and `oscillator-lc`, now have their own readings, so all
+seven pin contexts carry a reading; the stored-energy reading stays only on
+the capacitor).*
+
+*Last altered 31 December 2026 (Phase 549: the two remaining energy pins,
+`energy-delivered` and `energy-stored-inductor`, now have their own readings,
+so five contexts carry a reading; the stored-energy reading stays only on the
+capacitor).*
+
+*Last altered 31 December 2026 (Phase 548: the stored-energy reading stays
+only on the capacitor; the two new energy contexts have their own readings).*
 """
 from __future__ import annotations
 
@@ -19,8 +36,22 @@ def test_only_capacitor_declares_reading_in_words():
     assert cap.says() == f"energy pinned to W3; reading: {cr.READING}"
     for key, ctx in cf.CONTEXTS.items():
         if key != "energy-stored-capacitor":
-            assert ctx.reading is None, key
-            assert "reading:" not in ctx.says(), key
+            assert ctx.reading != cr.READING, key
+            assert f"reading: {cr.READING}" not in ctx.says(), key
+    assert cf.CONTEXTS["energy-kinetic"].reading == cf.KINETIC_ENERGY_READING
+    assert cf.CONTEXTS["energy-thermal"].reading == cf.THERMAL_ENERGY_READING
+    assert cf.CONTEXTS["energy-delivered"].reading == cf.DELIVERED_ENERGY_READING
+    assert (cf.CONTEXTS["energy-stored-inductor"].reading
+            == cf.INDUCTOR_ENERGY_READING)
+    assert (cf.CONTEXTS["oscillator-spring"].reading
+            == cf.OSCILLATOR_SPRING_READING)
+    assert cf.CONTEXTS["oscillator-lc"].reading == cf.OSCILLATOR_LC_READING
+    assert (cf.CONTEXTS["rotating-drive"].reading
+            == cf.ROTATING_DRIVE_READING)
+    assert cf.CONTEXTS["wave-drive"].reading == cf.WAVE_DRIVE_READING
+    assert (cf.CONTEXTS["generator-lc"].reading
+            == cf.GENERATOR_LC_READING)
+    assert len({c.reading for c in cf.CONTEXTS.values() if c.reading}) == 10
     assert cr.reading_report()["checks"]["reading_ok"] is True
 
 

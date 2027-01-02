@@ -14,6 +14,10 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.41:
   3/10 and the ``confidence`` fact at rate 3/10) return no chain;
 * two said facts in one program walk the Golay census once;
 * every said program fits the stage budget.
+
+*Last altered 28 December 2026 (T12: the outside-slice control asks a
+question still outside the typed slice after covering radius and decoder
+probability became chains).*
 """
 
 from __future__ import annotations
@@ -46,17 +50,7 @@ QUESTIONS = (
 )
 UNSAID = (
     "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 3/10",
-    "what is the probability that the golay decoder is wrong at a "
-    "bit-flip rate of 3/10",
-    "what is the probability that the golay decoder refuses at a "
-    "bit-flip rate of 3/10",
-    "how confident is a golay decoding at distance 0 at a bit-flip rate "
-    "of 3/10",
-    "how confident is a golay decoding at distance 1 at a bit-flip rate "
-    "of 3/10",
-    "how confident is a golay decoding at distance 2 at a bit-flip rate "
-    "of 3/10",
+    "bit-flip rate of 1/7",
 )
 
 

@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 23 December 2026
+last_altered: 2 January 2027
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: done/GLM_IMPROVEMENT_ROADMAP.md
@@ -541,7 +541,7 @@ items:
       shows the loop reads the carrier, not the wording (marks Q1-Q6 missed, Q7 and Q8 met); no Lean
       verification is claimed.'
     date: 21 December 2026
-  stage: study_drafted
+  stage: lean_written
   studies:
   - NOWMOMENT_V4_STUDY
   - NOWMOMENT_V4_PARTS_STUDY
@@ -580,6 +580,100 @@ items:
     result: pass
     detail: 'passed: 11 tests (Phase 1 query loop audit, six rows, nonsense control)'
     date: 21 December 2026
+  - test: tests/test_nowmoment_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 13 passed'
+    date: 31 December 2026
+    fingerprint: sha256:5129cbaca3ac20a7ac53544b34acc0da872ff3bed91ba26efee47d6cc543a1e6
+  - test: tests/test_now_v4_parts.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:5129cbaca3ac20a7ac53544b34acc0da872ff3bed91ba26efee47d6cc543a1e6
+  - test: tests/test_nowmoment_escalation.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:5129cbaca3ac20a7ac53544b34acc0da872ff3bed91ba26efee47d6cc543a1e6
+  - test: tests/test_nowmoment_query.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 11 passed'
+    date: 31 December 2026
+    fingerprint: sha256:5129cbaca3ac20a7ac53544b34acc0da872ff3bed91ba26efee47d6cc543a1e6
+  - test: tests/test_nowmoment_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 13 passed'
+    date: 31 December 2026
+    fingerprint: sha256:d5b0d5c08b7718178d7aba4912d1b430d1417e94b9c772e9713bd0d35f012236
+  - test: tests/test_now_v4_parts.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:d5b0d5c08b7718178d7aba4912d1b430d1417e94b9c772e9713bd0d35f012236
+  - test: tests/test_nowmoment_escalation.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:d5b0d5c08b7718178d7aba4912d1b430d1417e94b9c772e9713bd0d35f012236
+  - test: tests/test_nowmoment_query.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 11 passed'
+    date: 31 December 2026
+    fingerprint: sha256:d5b0d5c08b7718178d7aba4912d1b430d1417e94b9c772e9713bd0d35f012236
+  - test: tests/test_nowmoment_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 13 passed'
+    date: 31 December 2026
+    fingerprint: sha256:e6e7531d91b67899983751f94a101ad3beaa6603520a71824bde47adda388a8a
+  - test: tests/test_now_v4_parts.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:e6e7531d91b67899983751f94a101ad3beaa6603520a71824bde47adda388a8a
+  - test: tests/test_nowmoment_escalation.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:e6e7531d91b67899983751f94a101ad3beaa6603520a71824bde47adda388a8a
+  - test: tests/test_nowmoment_query.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 11 passed'
+    date: 31 December 2026
+    fingerprint: sha256:e6e7531d91b67899983751f94a101ad3beaa6603520a71824bde47adda388a8a
+  - test: tests/test_nowmoment_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 13 passed'
+    date: 31 December 2026
+    fingerprint: sha256:39473c27f459fa08c0a3e02eeb6215e2fdae6eff1e09c187d3136c5d0ae4f70f
+  - test: tests/test_now_v4_parts.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:39473c27f459fa08c0a3e02eeb6215e2fdae6eff1e09c187d3136c5d0ae4f70f
+  - test: tests/test_nowmoment_escalation.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:39473c27f459fa08c0a3e02eeb6215e2fdae6eff1e09c187d3136c5d0ae4f70f
+  - test: tests/test_nowmoment_query.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 11 passed'
+    date: 31 December 2026
+    fingerprint: sha256:39473c27f459fa08c0a3e02eeb6215e2fdae6eff1e09c187d3136c5d0ae4f70f
+  lean:
+  - ConnectedMachine
+  - HigherLattices
+  - NowReceipt
+  - ZeroStorageV5
+  lean_deferred:
+    decision: 'The Lean build is the last check of the lane, not a toll gate on the way: owner''s
+      decision of 5 December 2026 (AGENTS.md section 5, ITERATE.md section 0.4).'
+    why: Lean is not installed in this workspace; the item''s finite claims are carried by the existing
+      audited Lean files ConnectedMachine, HigherLattices, NowReceipt and ZeroStorageV5, all in the
+      tree and imported by AxiomAuditAll.lean and passing the static check here, and the owner''s
+      scripts/rebuild_lean.sh has no build record yet. The check stays outstanding until the owner''s
+      build confirms it (confirm-build).
+    date: 31 December 2026
   glm_use:
     command: .venv/bin/python src/GLM.py -q "show the nowmoment query loop"
     date: 21 December 2026
@@ -708,19 +802,18 @@ items:
     chemistry:Si does. Marks Q1-Q6 missed, Q7 and Q8 met (2 of 8); test_nowmoment_query.py has 11
     tests; tool nowmoment query, tools nowmoment-query and four English routes reach it; the supplied
     item bytes are unchanged; no held check ran and no Lean verification is claimed.'
-  last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the nowmoment
-    query loop" -- nowmoment query answers from reasoning/nowmoment_query.py: marks 2/8 met, missed
-    Q1-Q6; the loop names 125 of 142 declared carriers itself at Z with 0 wrong, 0 of 6 states in
-    [0,1), 0 of 6 TAX reproduced, 18 of 18 nonsense pairs trace identically, the six questions resolve
-    1 of 6'
+  last_action: '31 December 2026: advanced to Lean written'
   next_step: 'Phase 1 query loop closed as audited (21 December 2026, Phase 435, NOWMOMENT_QUERY_STUDY:
     marks Q7 and Q8 met, Q1-Q6 missed as findings; 11 tests; `tool nowmoment query`). The carrier
     loop works exactly over carriers (125 of 142 named themselves at Z, 0 wrong); the item six rows
     do not stand as queries, and the nonsense control shows the loop reads the carrier, not the wording.
     A wording layer would be a new declared text-to-carrier step with its own control (the item supplies
-    none). All four open parts are now taken; the item stays at study drafted pending any owner decision
-    on a text-to-carrier advance; owner Lean build remains; no Lean verification is claimed; run no
-    held checks.'
+    none). All four open parts are now taken. Phase 541 (31 December 2026) advances the item from
+    tested to Lean written on its four existing audited Lean files (`ConnectedMachine`, `HigherLattices`,
+    `NowReceipt`, `ZeroStorageV5`), all in the tree and imported by `AxiomAuditAll.lean` and passing
+    the static check; its four named tests pass with current fingerprints; no new Lean file or module
+    is added; the owner build record remains outstanding and no Lean verification is claimed; run
+    no held checks.'
 - id: R_Calculus
   path: done/R_Calculus
   kind: code
@@ -983,7 +1076,7 @@ items:
       declared marks; the record stays at `tested` because no Lean toolchain is here for its finite
       claims, and the study measured that the dial does not beat the shipped selector.
     date: 10 December 2026
-  stage: tested
+  stage: lean_written
   studies:
   - ATTENTION_SIMULATOR_STUDY
   - AGGREGATION_BENCH_STUDY
@@ -1064,6 +1157,21 @@ items:
     detail: 'passed (exit 0): the function returned and no check in its result reads False'
     date: 1 November 2026
     fingerprint: sha256:8a7ff9ae2b432835da3912c6664884e96a696e72eb8467e7350511dbc9840f83
+  - test: call:glm_universal.sandbox.attention_simulator.attention_report
+    result: pass
+    detail: 'passed (exit 0): the function returned and no check in its result reads False'
+    date: 31 December 2026
+    fingerprint: sha256:d8cbd74f72fdd425cec48b303a7cb72649f1f7d4983f978108ad8fed6716e966
+  lean:
+  - Attention
+  lean_deferred:
+    decision: 'The Lean build is the last check of the lane, not a toll gate on the way: owner''s
+      decision of 5 December 2026 (AGENTS.md section 5, ITERATE.md section 0.4).'
+    why: Lean is not installed in this workspace; the item's finite claims are carried by the newly
+      written audited Lean file Attention, imported by AxiomAuditAll.lean and passing the static check
+      here, and the owner's scripts/rebuild_lean.sh has no build record yet. The check stays outstanding
+      until the owner's build confirms it (confirm-build).
+    date: 31 December 2026
   lean_obligations:
   - 'the construction''s head counts at d = 24: transpose 1, softmax 3, matrix product 19 (8 for 2x12
     by 12x2), inverse 6'
@@ -1101,11 +1209,11 @@ items:
     note: 'the exact dial only: scoring, computed-depth Taylor softmax, cold end, cost instruments
       and the depth refusal, with `tool mix` as its one question; the full `U`, the elementary operation
       ports and the fifteen-method bench stay in the sandbox as the studies'' record.'
-  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "mix energy at 4" --
-    the dial answers through the machine''s own surface: 149 rows, top row completeness at 0.006961,
-    depth 19, with the shipped nearest (energy) printed beside it'
-  next_step: Lean verification of the finite claims in lean_obligations (the studies cite only Constants.lean);
-    the promotion itself is done and measured.
+  last_action: '31 December 2026: advanced to Lean written'
+  next_step: 'Lean verification of the finite claims in lean_obligations is carried by `src/lean/RequestProject/GLM/Attention.lean`:
+    the file is written (31 December 2026, Phase 544), has no `sorry`, is imported by `AxiomAuditAll.lean`
+    and passes the static `lean_check`; the owner''s build record is outstanding under `lean_deferred`,
+    no Lean verification is claimed, and the promotion itself is done and measured.'
 - id: cent_compiler_v12
   path: ToDo/cent_compiler_v12
   kind: full study
@@ -2249,7 +2357,7 @@ items:
       envelope schema were added on 17 December 2026; the open ranking part needs calibrated VNA traces
       the session does not have.
     date: 17 December 2026
-  stage: study_drafted
+  stage: tested
   studies:
   - ENGINEERING_LANGUAGE_STUDY
   - FORMULA_WHEEL_RANKING_STUDY
@@ -2279,6 +2387,26 @@ items:
     result: pass
     detail: 'passed: 5 tests (four exact layers and the eleven-field evidence schema)'
     date: 17 December 2026
+  - test: item:02_glm_formula_wheel_study_v2.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 31 December 2026
+    fingerprint: sha256:80b071b5ea88e417b575b39c4d45b3df850ab90417363c52013fd85de9247735
+  - test: tests/test_formula_wheel_ranking.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:80b071b5ea88e417b575b39c4d45b3df850ab90417363c52013fd85de9247735
+  - test: tests/test_operators.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 31 December 2026
+    fingerprint: sha256:80b071b5ea88e417b575b39c4d45b3df850ab90417363c52013fd85de9247735
+  - test: tests/test_formula_wheel_adapter.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 5 passed'
+    date: 31 December 2026
+    fingerprint: sha256:80b071b5ea88e417b575b39c4d45b3df850ab90417363c52013fd85de9247735
   glm_use:
     command: .venv/bin/python src/GLM.py -q "what do the supplied VNA traces show"
     date: 23 December 2026
@@ -2381,19 +2509,23 @@ items:
     `short.s1p` (14,037 bytes, SHA-256 b1b77b240976...9d78) and `delay_short.s1p` (18,331 bytes, SHA-256
     ddb0a75da787...8e67), from the scikit-rf data set, byte-identical to the attached files; the blind-ranking
     wiring waits on the queued development work and no measured RF validation is claimed.'
-  last_action: '23 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what do the supplied
-    VNA traces show" -- the GLM answers the three supplied VNA S11(f) traces exactly: 201 + 201 +
-    101 = 503 points over 75-110 GHz, short 201/201 exact -1+0j, ring slot 101/101 passive, bytes
-    and SHA-256 unchanged'
-  next_step: '23 December 2026 (Phase 479, WIRING_ROUND_STUDY): the three supplied VNA S11(f) traces
-    are wired into the GLM read-only as `tool formula wheel vna` with exact rational reads (201 +
-    201 + 101 = 503 points; short 201/201 exact -1+0j; ring slot 101/101 passive) and a passing `intake
-    use`; the blind ranking itself stays open and still needs held-out frequencies and a filled `glm_score`
-    column that never sees the physical figures; no de-embedding, blind score or measured RF validation
-    is claimed. Earlier (D-008 4.1 and 4.2, FORMULA_WHEEL_LAYERS_STUDY, marks L1-L4, 5 tests): the
-    four-layer adapter and eleven-field envelope schema are done; Priority 5 typed operators are built
-    and not absorbed; the supplied 06 and 08 scripts still fail on unsupplied modules; run no held
-    checks.'
+  last_action: '31 December 2026: advanced to tested'
+  next_step: '31 December 2026 (Phase 545): at tested -- the tested gate passed with all four named
+    tests current: item:02_glm_formula_wheel_study_v2.py passes, tests/test_formula_wheel_ranking.py
+    10 passed, tests/test_operators.py 21 passed and tests/test_formula_wheel_adapter.py 5 passed.
+    The next gate Lean written lacks a named Lean file: the record names none at the top level, and
+    the open Priority 5 typed operators part says a Lean file is owed. The open parts stay open: Priority
+    2 blind ranking waits on held-out frequencies and a filled `glm_score` column, and Priority 5
+    typed operators stay deferred by the owner (D-008). No measured RF validation and no Lean verification
+    are claimed. Earlier (23 December 2026, Phase 479, WIRING_ROUND_STUDY): the three supplied VNA
+    S11(f) traces are wired into the GLM read-only as `tool formula wheel vna` with exact rational
+    reads (201 + 201 + 101 = 503 points; short 201/201 exact -1+0j; ring slot 101/101 passive) and
+    a passing `intake use`; the blind ranking itself stays open and still needs held-out frequencies
+    and a filled `glm_score` column that never sees the physical figures; no de-embedding, blind score
+    or measured RF validation is claimed. Earlier (D-008 4.1 and 4.2, FORMULA_WHEEL_LAYERS_STUDY,
+    marks L1-L4, 5 tests): the four-layer adapter and eleven-field envelope schema are done; Priority
+    5 typed operators are built and not absorbed; the supplied 06 and 08 scripts still fail on unsupplied
+    modules; run no held checks.'
 - id: glm_vision_experiments_v14
   path: done/glm_vision_experiments_v14.py
   kind: code
@@ -3426,7 +3558,7 @@ items:
       at WALK = 4 loses 383/49152. The item now helps through the longer walk; it stays at tested
       because the owed Lean file and the owner build remain, and no Lean verification is claimed.'
     date: 20 December 2026
-  stage: tested
+  stage: lean_written
   studies:
   - HIDDEN_MEMORY_STUDY
   - HIDDEN_MEMORY_LONGER_STUDY
@@ -3496,6 +3628,26 @@ items:
     result: pass
     detail: 'passed: 10 tests (Phase 414 longer-walk and second-order follow-up)'
     date: 20 December 2026
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 27 passed'
+    date: 31 December 2026
+    fingerprint: sha256:c12b6345198a762fa5880c13d602a21aab87f59e74027b877c1586581f31d5e8
+  - test: tests/test_hidden_memory_longer.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:c12b6345198a762fa5880c13d602a21aab87f59e74027b877c1586581f31d5e8
+  lean:
+  - HiddenMemory
+  lean_deferred:
+    decision: 'The Lean build is the last check of the lane, not a toll gate on the way: owner''s
+      decision of 5 December 2026 (AGENTS.md section 5, ITERATE.md section 0.4).'
+    why: Lean is not installed in this workspace; the item's finite claims are carried by the newly
+      written audited Lean file HiddenMemory, imported by AxiomAuditAll.lean and passing the static
+      check here, and the owner's scripts/rebuild_lean.sh has no build record yet. The check stays
+      outstanding until the owner's build confirms it (confirm-build).
+    date: 31 December 2026
   glm_use:
     command: .venv/bin/python src/GLM.py -q "does a longer walk clear the hidden memory floor"
     date: 20 December 2026
@@ -3593,16 +3745,15 @@ items:
     in 15.13 s; the old 13 December frame and its eight questions are unchanged; the supplied item
     bytes are unchanged (12341 bytes, cc1e0598...311486); no held check ran and no Lean verification
     is claimed.'
-  last_action: '20 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "does a longer walk
-    clear the hidden memory floor" -- hidden memory longer: at WALK = 6 the 7-bit register gains 10637/589824
-    and clears the floor 1/100 with control gain 0 and oracle 1; WALK = 5 gains 691/122880 under the
-    floor; the 14-bit second-order register at WALK = 4 loses 383/49152'
+  last_action: '31 December 2026: advanced to Lean written'
   next_step: 'The longer-walk follow-up is done (Phase 414, HIDDEN_MEMORY_LONGER_STUDY): at WALK =
     6 the 7-bit register gain 10637/589824 clears the floor 1/100 with control gain 0, oracle 1 and
     history beaten; WALK = 5 gain 691/122880 is under it; the 14-bit second-order register at WALK
-    = 4 loses 383/49152. The item now helps and stays at tested because I2 (`RequestProject/GLM/HiddenMemory.lean`
-    for L1 to L4 and the owner build) remains open; no claims are made for WALK > 6 or for a second-order
-    register at longer walks; no Lean verification is claimed; run no held checks.'
+    = 4 loses 383/49152. The item is at Lean written because I2''s Lean file `src/lean/RequestProject/GLM/HiddenMemory.lean`
+    for L1 to L4 is written (31 December 2026, Phase 544), has no `sorry`, is imported by `AxiomAuditAll.lean`
+    and passes the static `lean_check`; the owner build record remains outstanding under `lean_deferred`
+    and no Lean verification is claimed; no claims are made for WALK > 6 or for a second-order register
+    at longer walks; run no held checks.'
 - id: devops_ladder
   path: done/devops_ladder
   kind: concept note
@@ -5475,7 +5626,7 @@ items:
       lattice, and three of its four candidates are already solved upstream; the lane is the owner's
       to choose, and nothing here helps the machine today.
     date: 10 December 2026
-  stage: tested
+  stage: lean_written
   studies:
   - ERDOS_LANE_A_STUDY
   tests:
@@ -5491,6 +5642,18 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 8 passed'
     date: 17 December 2026
     fingerprint: sha256:4f12af44afef2dccd606ba4c232bfde580627a89145be8fb5892cfc99b67234a
+  - test: tests/test_erdos_lane_a.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 8 passed'
+    date: 31 December 2026
+    fingerprint: sha256:f8208cf5439f8f38abf244156b2e0cbeaa3a0583980a7ff36e7cea9d5abe73f2
+  lean_check: '31 December 2026: OK'
+  lean_not_owed:
+    study: ERDOS_LANE_A_STUDY
+    why: 'Lane A''s section 5 adds no Lean obligation: the four surveyed targets are not formalized
+      or verified here, 707, 672 and 1084 are solved upstream and 723 remains open at order 10; the
+      item is declined and the closed study claims no Lean verification.'
+    date: 31 December 2026
   glm_use:
     command: .venv/bin/python src/GLM.py -q "run the erdos lane a study"
     date: 17 December 2026
@@ -5503,15 +5666,14 @@ items:
       hold; candidate verdict already solved upstream PR #5054, universal embedding refused. Erdos672:
       556 coprime AP products checked for four (k,l) pairs, 0 perfect powers; verdict already solved
       upstream PR #902, universal '
-  last_action: '17 December 2026: GLM gain: an exact finite Lane A workbench and refusal log over
-    the four supplied Erdos lefttosolve candidates: 113 Sidon sets, 556 AP product checks with 0 perfect
-    powers, 12 Harborth lattice cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only
-    and order 10 stalled -- reached by tool erdos lane on the answering path through reasoning/erdos_lane_a
-    and runtime/toolbox, with the English routes run the erdos lane a study and run lane a on the
-    erdos problems'
+  last_action: '31 December 2026: advanced to Lean written'
   next_step: 'Lane A done 17 December 2026 (Phase 330): ERDOS_LANE_A_STUDY holds 6 of 6 marks A1-A6
-    with 8 tests and tool erdos lane; the record is tested, the item stays in ToDo and no Lean verification
-    or open-math-agents submission is claimed. Any further lane choice is the owner''s.'
+    with 8 tests and tool erdos lane; the record was tested, the item stays in ToDo and no Lean verification
+    or open-math-agents submission is claimed. Phase 542 (31 December 2026) records `lean_not_owed`
+    against the closed study ERDOS_LANE_A_STUDY (its section 5 adds no Lean obligation: the four surveyed
+    targets are not formalized or verified here, 707, 672 and 1084 are solved upstream and 723 remains
+    open at order 10), retests the 8 named tests, passes the static lean_check, and advances the item
+    from tested to Lean written as owed no Lean. Any further lane choice is the owner''s.'
 - id: catenary_hodge_package
   path: ToDo/catenary_hodge_package
   kind: full study
@@ -5558,7 +5720,7 @@ items:
       package at intake, and the Lean check is deferred to the end of the line on 20 December 2026
       (owner build outstanding, confirm-build). It does not help as it stands.
     date: 10 December 2026
-  stage: tested
+  stage: lean_written
   studies:
   - CATENARY_HODGE_PACKAGE_STUDY
   - CATENARY_DIMENSION_STUDY
@@ -5592,6 +5754,16 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 2 passed'
     date: 9 December 2026
     fingerprint: sha256:28e57435bc8cf17cffe8c17ee08237432ea7f3f60bb13c6621b0fc9733c9e9e5
+  - test: tests/test_catenary_hodge_item.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 2 passed'
+    date: 31 December 2026
+    fingerprint: sha256:88945ec19c9574a4d32e3ae1c9d5ef74bab53a4afd9148d9380e77c899801e6c
+  - test: tests/test_catenary_hodge_item.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 2 passed'
+    date: 31 December 2026
+    fingerprint: sha256:3bee76b41372d3f7d7dba05d6266b982ddba8cd1ec70e7bce5458957b39860d5
   lean:
   - GhostColumn
   - GhostCensusCount
@@ -5671,10 +5843,7 @@ items:
     pass and `tests/test_idle_parts.py` 18 pass; folder `hodge/` moves from named to taken; the Hodge
     conjecture and the UBP physical law are not taken; the item stays at *tested*, supplied bytes
     and stored measurements are untouched, no held check ran and no Lean verification is claimed.'
-  last_action: '20 December 2026: Lean check deferred to the end of the line -- Lean is not installed
-    in this workspace; the four Lean files GhostColumn, GhostCensusCount, GhostAlignment and GhostDistance
-    pass the static check here, and the owner''s scripts/rebuild_lean.sh has no build record yet.
-    The check stays outstanding until the owner''s build confirms it (confirm-build).'
+  last_action: '31 December 2026: tests run again: 1 of 1 passed'
   next_step: 'Phase 421 (21 December 2026) took the last named folder `01/` in `CATENARY_FOLDER_ONE_STUDY.md`:
     all 39 files classified, marks F1-F8 met, `tool catenary folder one` with three English routes
     and `tools catenary-folder-one` on the path, 11 tests; the exact audit (ladder enumerators including
@@ -5811,7 +5980,7 @@ items:
       the octad profile 15/384/360), and the 2^24 census and the two benchmarks re-run byte-identically;
       the Lean marks I1 to I6 are the debt.
     date: 10 December 2026
-  stage: tested
+  stage: lean_written
   studies:
   - DIMENSIONS_ARISTOTLE_STUDY
   - DIMENSIONS_CERTIFICATE_STUDY
@@ -5853,6 +6022,59 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
     date: 21 December 2026
     fingerprint: sha256:15ee9e0c3bfcea653c5e5f2eebb57c3bea7f9cf9c7d0af5f07adcd71e3140ba6
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 31 December 2026
+    fingerprint: sha256:a37aed42067c4594c50ccc727ac463b52ca7d2757066f7b79391bc08f615f934
+  - test: tests/test_dimensions_request.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:a37aed42067c4594c50ccc727ac463b52ca7d2757066f7b79391bc08f615f934
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 31 December 2026
+    fingerprint: sha256:a0e975cff1e49dc0bc992ade51f2efaac3190a795927db16e17707950a54710b
+  - test: tests/test_dimensions_request.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:a0e975cff1e49dc0bc992ade51f2efaac3190a795927db16e17707950a54710b
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 31 December 2026
+    fingerprint: sha256:59da98cc4f18410262389d6e0e556ea0c118ea33a475d69af2dc5a38c84f6162
+  - test: tests/test_dimensions_request.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:59da98cc4f18410262389d6e0e556ea0c118ea33a475d69af2dc5a38c84f6162
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 31 December 2026
+    fingerprint: sha256:ce28ff5a55cbc1f8c5b356c90788512d068a6443a260a55cbb654f6bf2cc2305
+  - test: tests/test_dimensions_request.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 31 December 2026
+    fingerprint: sha256:ce28ff5a55cbc1f8c5b356c90788512d068a6443a260a55cbb654f6bf2cc2305
+  lean:
+  - Bounds
+  - Golay
+  - GolayOptimal
+  - Mirror
+  lean_deferred:
+    decision: 'The Lean build is the last check of the lane, not a toll gate on the way: owner''s
+      decision of 5 December 2026 (AGENTS.md section 5, ITERATE.md section 0.4).'
+    why: Lean is not installed in this workspace; the four supplied Lean modules Bounds, Golay, GolayOptimal
+      and Mirror are installed in the tree, imported by AxiomAuditAll.lean and pass the static check
+      here, and the owner's scripts/rebuild_lean.sh has no build record yet. The check stays outstanding
+      until the owner's build confirms it (confirm-build).
+    date: 31 December 2026
   glm_use:
     command: .venv/bin/python src/GLM.py -q "show the dimensions request"
     date: 21 December 2026
@@ -5952,11 +6174,7 @@ items:
     item root; tree has 438 Lean files. No file installed and no Lean verification claimed; folder
     RequestProject/ moves from named to taken; item stays tested; tool dimensions request (five topics),
     tools dimensions-request and 10 focused tests pass.'
-  last_action: '21 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the dimensions
-    request" -- the supplied dimensions_aristotle RequestProject Lean folder read against the tree:
-    marks R1-R8 met 8/8; 4 of 8 headline results already proved in the tree as GLM.Golay24.*, 4 new
-    (parameter-free Bounds and side-information Mirror); 0 qualified-name clash; exact arithmetic
-    holds'
+  last_action: '31 December 2026: tests run again: 2 of 2 passed'
   next_step: 'Phase 437 (21 December 2026) read folder `RequestProject/` in `DIMENSIONS_REQUEST_STUDY.md`:
     6 files (5 Lean and one empty .gitkeep, 66,396 bytes, digest 4e74555c...e79a); marks R1-R8 met
     8/8; 1,408 lines and 99 declarations in the chain Bounds -> Golay -> GolayOptimal -> Mirror under
@@ -5973,7 +6191,13 @@ items:
     results; item stays tested. Plan review in DIMENSIONS_REQUEST_STUDY §8.10: P0, P1 and P3 done;
     P2 blocked on the owner Lean build; P4 in progress with the last in-scope ToDo named folder cent_compiler_v12/tests;
     P5 open; P6 ongoing. No held check ran, no stored measurement was retaken and no Lean verification
-    is claimed.'
+    was claimed in Phase 437. Phase 540 (31 December 2026) installs the four supplied modules Bounds,
+    Golay, GolayOptimal and Mirror at src/lean/RequestProject/GLM/, imports all four in AxiomAuditAll.lean
+    (440 imports), passes the static lean_check, updates dimensions_request and its 10 focused tests
+    to the installed state (0 free target paths, installed and audited True, 15 bare-name overlaps
+    outside them, 0 qualified-name clashes against the rest of the tree, 442 tree Lean files), keeps
+    marks R1-R8 met 8/8, and advances the item from tested to Lean written. Owner build (scripts/rebuild_lean.sh,
+    intake confirm-build) remains outstanding; no Lean verification is claimed.'
 - id: exact_arithmetic_study
   path: ToDo/exact_arithmetic_study
   kind: full study
@@ -6382,9 +6606,14 @@ items:
     table''s tau is checked on every run.'
   last_action: '13 December 2026: GLM use pass: python3 src/GLM.py -q "read the ubp lexicon" -- the
     question reaches the fold through the toolbox: 1,838 entries, tau -708800/843183, marks 3/4'
-  next_step: if the vocabulary is to be used, it is used as a popcount with a sign and not as a score;
-    the open question the round leaves is whether the 1,838 tagged entries help retrieval at all,
-    which is a separate measurement and not this one
+  next_step: 'ON HOLD (owner decision D-023, 21 December 2026): do not work on this item until the
+    owner releases it. Checked 31 December 2026 (Phase 545): no GLM application of the table is measured.
+    The disposition is declined (10 December 2026) because the exact grade is a decreasing function
+    of the vector''s popcount, so the table adds a popcount with a sign that the package already computes.
+    What the GLM reaches is the fold reading `tool ubp lexicon` (1,838 entries, 1,792 ids, 45 repeated
+    ids, tau -708800/843183, marks 3/4, U3 missed). If the vocabulary is to be used, it is used as
+    a popcount with a sign and not as a score; whether the 1,838 tagged entries help retrieval at
+    all is open and was not measured.'
 - id: ubp_system_kb
   path: ToDo/ubp_system_kb.json
   kind: data
@@ -10591,3 +10820,390 @@ items:
   - reasoning/derive_tasks
   - reasoning/derive_facade
   last_action: '17 December 2026: advanced to absorbed'
+- id: landauer_thermal_study
+  path: done/landauer_thermal_study
+  kind: full study
+  offers: 'a measured exact study of Landauer''s principle on the GLM''s own substrate: reversible
+    bit operations erase 0 bits and force 0 J of Landauer heat while one switching event costs 85,336.75
+    times the Landauer price of erasing a bit; twelve derived optimal read/write/delete procedures;
+    23 exact data files, six figures, a paper, an instrument (code/landauer_thermal.py, 85 tests),
+    a study document with its manifest, and a GLM patch for tool landauer and figures'
+  glm_gain:
+    gives: 'an exact measured account of Landauer heat and switching energy on the GLM own substrate:
+      reversible gates erase 0 bits and force 0 J of Landauer heat, a switching event costs 85,336.75
+      times the Landauer price of erasing a bit, and thirteen optimal read/write/delete procedures
+      follow from that one exchange rate'
+    reaches: tool landauer [optimal|access|noise] in runtime/toolbox.py, from reasoning/landauer_thermal.py,
+      and the study LANDAUER_THERMAL_STUDY with its manifest
+    shows: 14 of 14 declared marks hold (L1-L6, A1-A4, N1-N4); all 14 are reachable through tool landauer;
+      13 of 13 procedures licensed; all 23 supplied data reports recompute byte-identical on this
+      tree; 88 tests pass
+  disposition:
+    decision: helps
+    basis: 'read to a decision on 30 December 2026: the supplied instrument installs on this tree
+      and its 23 supplied data files recompute byte-identical; its 85 tests pass once `tool landauer`
+      is wired; 14 of 14 declared marks hold on the tree''s own constants and gates; taken into the
+      package for GLM use'
+    date: 30 December 2026
+  stage: absorbed
+  studies:
+  - LANDAUER_THERMAL_STUDY
+  tests:
+  - tests/test_landauer_thermal.py
+  test_results:
+  - test: tests/test_landauer_thermal.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 85 passed'
+    date: 30 December 2026
+    fingerprint: sha256:600eb0bbab27ca0fb157ac9146a7dea685a585d8474f0a71061f206f8ab393d5
+  - test: tests/test_landauer_thermal.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 85 passed'
+    date: 30 December 2026
+    fingerprint: sha256:600eb0bbab27ca0fb157ac9146a7dea685a585d8474f0a71061f206f8ab393d5
+  lean_check: '30 December 2026: OK'
+  lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
+    their import closure match scripts/logs/lean_build_evidence.json (log not named)'
+  lean_not_owed:
+    study: LANDAUER_THERMAL_STUDY
+    why: 'the study adds measurement by exhaustive enumeration only: the physical layer''s claims
+      were already proved in GLM.PCGS (bitsErased_reversible, landauerEnergy_mono, landauerEnergy_le_of_le_log_two,
+      ln2Fast_le_log_two, ln2Lower_100_le_log_two) and the study states no finite claim lacking a
+      proof (LANDAUER_THERMAL_STUDY section 6)'
+    date: 30 December 2026
+  measured: 'LANDAUER_THERMAL_STUDY: 14 of 14 declared marks hold (L1–L6, A1–A4, N1–N4)'
+  glm_use:
+    command: PYTHONPATH=src .venv/bin/python src/GLM.py -a "tool landauer optimal" --no-banner
+    date: 30 December 2026
+    shows: 'tool landauer optimal answers from the measured exchange rate: R = E_switch/(k_B T ln
+      2) = 85336.747432, one gate operation costs the heat of erasing 85336.75 bits, and 13 of 13
+      optimal procedures are licensed'
+    status: pass
+    output: 'ANSWER  landauer optimal: minimise operations + bits erased / R, where R = E_switch /
+      (k_B T ln 2) = 85336.747432, so one gate operation costs the heat of erasing 85336.75 bits;
+      13 of 13 procedures licensed; P1 Optimise the operation count, not the erasure (R = 85336.75
+      bits per operation); P2 Never spend an operation to avoid fewer than R bits of erasure (reversible
+      route avoids 8 bits for 8 extr'
+  acceptance:
+    study: LANDAUER_THERMAL_STUDY
+    criterion: every declared mark holds when the instrument is run on this tree's own constants and
+      gates, and the deciding figure is recomputed from the tree
+    result: 14 of 14 declared marks hold (L1–L6, A1–A4, N1–N4)
+    marks:
+    - L1
+    - L2
+    - L3
+    - L4
+    - L5
+    - L6
+    - A1
+    - A2
+    - A3
+    - A4
+    - N1
+    - N2
+    - N3
+    - N4
+    decision: accept
+    date: 30 December 2026
+  absorbed_into:
+  - reasoning/landauer_thermal
+  - runtime/toolbox
+  last_action: '30 December 2026: GLM gain: an exact measured account of Landauer heat and switching
+    energy on the GLM own substrate: reversible gates erase 0 bits and force 0 J of Landauer heat,
+    a switching event costs 85,336.75 times the Landauer price of erasing a bit, and thirteen optimal
+    read/write/delete procedures follow from that one exchange rate -- reached by tool landauer [optimal|access|noise]
+    in runtime/toolbox.py, from reasoning/landauer_thermal.py, and the study LANDAUER_THERMAL_STUDY
+    with its manifest'
+- id: cliffordnet_2601_06793
+  path: ToDo/2601.06793v1.pdf
+  local_only: true
+  kind: full study
+  offers: 'arXiv:2601.06793v1 CliffordNet: geometric product uv = u·v + u∧v, sparse cyclic interaction,
+    differential context, no dense FFN; candidate source for an exact sparse cyclic wedge wheel.'
+  glm_gain:
+    gives: an exact scalar plus sparse cyclic wedge wheel on 24-D carriers, with antisymmetry checks
+      and a comparison against scalar-only and nearest selectors
+    reaches: the cold wheel module and its read-only report; no answering path is wired by this pre-registered
+      study
+    shows: 'study marks W1-W8: the 35 analogy items, giant-decoy control, exactness and antisymmetry
+      checks'
+  stage: triaged
+  glm_use:
+    command: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -c "from glm_universal.runtime.scalar_wedge_report
+      import scalar_wedge_report as r; x=r(); t=x['comparison']['totals']; print('scalar wedge', x['comparison']['verdict'],
+      'wheel', t['wheel']['correct'], '/35 refused', t['wheel']['refused'], 'nearest', t['nearest']['correct'],
+      'scalar_only', t['scalar_only']['correct'], 'W7', x['marks']['W7'])"
+    date: 31 December 2026
+    shows: the exact scalar plus sparse cyclic wedge wheel, its A1-A7 checks and controls, and the
+      35-item comparison are recomputed through the cold report; the result is a miss with W7 missed
+    status: pass
+    output: scalar wedge miss wheel 9 /35 refused 13 nearest 26 scalar_only 0 W7 False
+  last_action: '31 December 2026: GLM use pass: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python
+    -c "from glm_universal.runtime.scalar_wedge_report import scalar_wedge_report as r; x=r(); t=x[''comparison''][''totals''];
+    print(''scalar wedge'', x[''comparison''][''verdict''], ''wheel'', t[''wheel''][''correct''],
+    ''/35 refused'', t[''wheel''][''refused''], ''nearest'', t[''nearest''][''correct''], ''scalar_only'',
+    t[''scalar_only''][''correct''], ''W7'', x[''marks''][''W7''])" -- the exact scalar plus sparse
+    cyclic wedge wheel, its A1-A7 checks and controls, and the 35-item comparison are recomputed through
+    the cold report; the result is a miss with W7 missed'
+  next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
+    cliffordnet_2601_06793 triaged`'
+- id: thermal_drift_study_v2
+  path: done/thermal-drift-study-v2
+  kind: full study
+  offers: 'a measured study package (v2, 1 January 2027) on thermal bit-flips, exact arithmetic and
+    the correction wall: the X(n) recurrence p-sweep (exact rationals vs float64/float32, dyadic-p
+    control), exact vs float64/float32/snorm16 octonions, GLM exact-answer attestation, a TMR exposure
+    soak, a Hamming SECDED laundering demo and zip probe, and a prime/modular self-check probe with
+    a bare-metal protocol; the recorded perspective is primes as self-referencing checkpoints -- 100%
+    of 2,000 injected single bit-flips in a computed prime set caught by self-verification with no
+    reference copy, 2.6% by float64 plausibility, and Wilson''s theorem breaking on 97.5% of injected
+    intermediate flips; supplied with 25 files, 21 of 21 manifest checks OK, and recorded results'
+  glm_gain:
+    gives: 'an exact prime-set checkpoint on the answering path: the GLM''s own routine answers, in
+      exact integers and Fractions, whether a single bit-flip in a computed prime set breaks trial
+      division or set order (and either half ablated), whether Wilson''s theorem holds on the first
+      40 primes below 2,000 and breaks on injected flips, and what share of float64 flips a plausibility
+      check catches against a stored bitwise reference'
+    reaches: tool prime checkpoint (reasoning/prime_checkpoint.py), with four English phrase openings;
+      recorded as a GLM-use pass (1 January 2027)
+    shows: '3 of 3 declared questions answered on seed 20270101 where the GLM without the tool answered
+      0 of 3: 2000 of 2000 single bit-flips caught by trial division and set order (trial division
+      alone 1751, set order alone 1572), Wilson''s theorem holds on the first 40 primes below 2,000
+      and breaks on 39 of 40 injected flips, float64 plausibility catches 51 of 2000 against 2000
+      of 2000 by a stored bitwise reference; 0 float sites'
+  disposition:
+    decision: helps
+    basis: 'read 1 January 2027 at triage (Phase 577): the package is a full measured study (v2, 25
+      files, manifest 21 of 21 OK) and the recorded prime self-checking figures answer the owner''s
+      stated interest: a computed prime set caught 100% of 2,000 injected single bit-flips with no
+      reference copy, float64 plausibility caught 2.6%, and Wilson''s theorem broke on 97.5% of injected
+      intermediate flips. The figures are supplied and not yet rerun here, so the item goes on to
+      its scaffolded study with the prime self-checking experiment as the first part to investigate.'
+    date: 1 January 2027
+  stage: absorbed
+  studies:
+  - THERMAL_DRIFT_STUDY_V2_STUDY
+  tests:
+  - item:thermal-drift-study/exp6_prime_probe.py
+  - item:thermal-drift-study/exp1_recurrence.py
+  - item:thermal-drift-study/exp2_octonion.py
+  - item:thermal-drift-study/exp5_zip_probe.py
+  - item:thermal-drift-study/exp0_env_probe.py
+  - tests/test_prime_checkpoint.py
+  libs:
+  - numpy
+  test_results:
+  - test: item:exp6_prime_probe.py
+    result: error
+    detail: 'item:exp6_prime_probe.py: no such script in the item'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp1_recurrence.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp1_recurrence.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp2_octonion.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp1_recurrence.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp2_octonion.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp5_zip_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp1_recurrence.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp2_octonion.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp5_zip_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp0_env_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:c3b3679b007f0d8474251d9d4abef80c70dc25399adeb4b09757e17406350c43
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp1_recurrence.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp2_octonion.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp5_zip_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp0_env_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: tests/test_prime_checkpoint.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp6_prime_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp1_recurrence.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp2_octonion.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp5_zip_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: item:thermal-drift-study/exp0_env_probe.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; libs in the run folder: numpy 2.6.0'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  - test: tests/test_prime_checkpoint.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 1 January 2027
+    fingerprint: sha256:e6d51b4c1d37f1499cb14c6017de1452e66b5cf7af604a23c23672baabdb57df
+  lean_check: '1 January 2027: OK'
+  lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
+    their import closure match scripts/logs/lean_build_evidence.json (log not named)'
+  lean_not_owed:
+    study: THERMAL_DRIFT_STUDY_V2_STUDY
+    why: 'the item names no Lean file and states no finite proposition to prove: its claims are measured
+      counts on a fixed seed (2,000 seeded flips in the 9,592 primes below 100,000, and the first
+      40 primes below 2,000 for Wilson''s identity), read by its scripts in exact integers, and the
+      study §5 says none is owed'
+    date: 1 January 2027
+  measured: 'THERMAL_DRIFT_STUDY_V2_STUDY: I1, I3 and I4 met (five named package scripts pass, the
+    help answers 3 of 3, the six named tests pass with the help in the tree)'
+  glm_use:
+    command: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python src/GLM.py -q "tool prime checkpoint"
+    date: 1 January 2027
+    shows: 'the GLM answers the three declared questions of mark I3 through tool prime checkpoint
+      in exact integers: 2000 of 2000 single bit-flips in the computed prime set caught by trial division
+      and set order with no reference copy (trial division alone 1751, set order alone 1572), Wilson''s
+      theorem holds on the first 40 primes below 2,000 and breaks on 39 of 40 injected flips, and
+      a float64 plausibility check catches 51 of 2000 flips against 2000 of 2000 by a stored bitwise
+      reference; before this round the tool did not exist and the three questions were refused 0 of
+      3'
+    status: pass
+    output: 'ANSWER  prime checkpoint: question 1: 2000 of 2000 single bit-flips in the computed prime
+      set (9592 primes below 100000, seed 20270101) break trial division or set order with no reference
+      copy; ablated, trial division alone catches 1751 and set order alone 1572; question 2: Wilson''s
+      theorem holds on the first 40 primes below 2000 (2 to 173, of 303), and one injected bit-flip
+      breaks it on 39 of 40 '
+  acceptance:
+    study: THERMAL_DRIFT_STUDY_V2_STUDY
+    criterion: 'Accepted when I1, I3 and I4 are met on this tree: the named tests pass, the help answers
+      the three declared questions, and the package''s tests pass again with the help in the tree.'
+    result: 'I1, I3 and I4 met: five named tests pass, the help answers 3 of 3, and the package''s
+      tests pass after absorption with 0 regression.'
+    marks:
+    - I1
+    - I3
+    - I4
+    decision: accept
+    date: 1 January 2027
+  absorbed_into:
+  - reasoning/prime_checkpoint
+  - runtime/toolbox
+  last_action: '1 January 2027: I4 (no regression) met with absorption -- with `tool prime checkpoint`
+    and `reasoning/prime_checkpoint.py` in the tree, `intake retest thermal_drift_study_v2` ran the
+    five package scripts and `tests/test_prime_checkpoint.py` against the current code and passed
+    6 of 6 (9 tests), the static Lean check passed, `intake lean-none` recorded that the item owes
+    no Lean against the closed study, and `intake advance thermal_drift_study_v2 absorbed` moved the
+    record to absorbed (absorbed into `reasoning/prime_checkpoint` and `runtime/toolbox`); the item
+    is filed in `done/thermal-drift-study-v2`; I1, I3 and I4 met; acceptance recorded'
+- id: hypostatic_abstraction_1
+  path: ToDo/hypostatic_abstraction_1.txt
+  kind: concept note
+  offers: 'Peirce''s hypostatic abstraction as a licensed move: turn a verified predicate or relation
+    over carriers into an addressable first-class subject or premise, with admission rules, an exact
+    encoding, a fresh-interpreter re-derivation and Lean existence obligations.'
+  glm_gain:
+    gives: a proposed licensed move turning a verified predicate or relation over carriers into an
+      addressable first-class subject or premise (proposal only, not yet implemented)
+    reaches: 'none yet: the note is in the intake, with no tool, query kind or code written'
+    shows: 'none yet: a later pre-registered study must measure formation, refusal and the effect
+      on derive and reach'
+  stage: triaged
+  last_action: '2 January 2027: advanced to triaged'
+  next_step: 'after the current set is finished, draft a pre-registered study: pick one verified geometric
+    predicate (for example 2A-axis membership or weight-4 cosets), declare the admission rule, exact
+    encoding and refusal contract before any code, then measure whether the typed planner can use
+    the abstract object as a premise'

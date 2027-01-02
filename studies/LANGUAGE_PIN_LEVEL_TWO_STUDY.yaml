@@ -1,0 +1,102 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 1 January 2027 (Phase 606: result recorded and study closed by hand; no sync).
+
+controls: []
+deciding_figure: '12 of 12 focused language test files pass; 12 of 12 stored reports fresh at 1,905
+  records (45 prose, 570 YAML, 391 study manifests, 87 derivations, 1,290 structured records, 398
+  extracted records, 392 YAML rows); nl_composition 8 of 8 marks and the other 11 at 6 of 6 with
+  0 missed; 0 files changed under runtime/ or evaluation/.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code: []
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: LANGUAGE_PIN_LEVEL_TWO_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: LANGUAGE_PIN_LEVEL_TWO_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - U1
+  - U2
+  - U3
+  - U4
+  - U5
+  - U6
+  - U7
+  - U8
+  met:
+  - U1
+  - U2
+  - U3
+  - U4
+  - U5
+  - U6
+  - U7
+  - U8
+  missed: []
+perturbations: []
+phase: 606
+predecessors:
+- LANGUAGE_PIN_LEVEL_STUDY
+- HARVEST_COUNT_DRIFT_TWO_STUDY
+- NL_COMPOSITION_STUDY
+question: 'After the recent study manifests raised the harvest, do the other language test files
+  and stored reports still hold stale pins, and can they be leveled to the live harvest in one
+  separate housekeeping round, with no runtime logic change, no label edit, the iron catch test
+  unchanged and the holds kept?'
+recomputed_by: (hand-written argument; nothing to recompute)
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-marks-declared-before-any-edit
+  heading: 1. Marks, declared before any edit
+- anchor: 2-exact-protocol
+  heading: 2. Exact protocol
+- anchor: 3-files-and-scope
+  heading: 3. Files and scope
+- anchor: 4-what-this-study-does-not-claim
+  heading: 4. What this study does not claim
+- anchor: 5-result
+  heading: 5. Result
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Language pins, second pass: level the other language studies to the live 1,905-record harvest'
+verdict: 'Repaired in a separate housekeeping round. After this study manifest joins, the live harvest
+  reads 1,905 records (45 prose, 570 YAML, 391 study manifests, 87 derivations, 1,290 structured
+  records, 398 extracted records, 392 YAML rows). yaml_tag_tasks raises YAML_MINIMUM from 542
+  to 570 and STUDY_MINIMUM from 363 to 391, so TOTAL_RECORDS reads 1,905; nl_composition_tasks
+  raises its YAML floor to 570; the 11 other language test files and test_nl_composition.py pin
+  the live counts; all 12 language stored reports are re-taken by their own writers and read
+  fresh at 1,905 records. The 12 focused language test files pass. No runtime or evaluation
+  logic, label, calibration gate or supplied material changes; no held check runs.'
+wobble_deps: []

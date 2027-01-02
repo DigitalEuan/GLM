@@ -1,6 +1,9 @@
 """``glm_universal.reasoning.evidence_model_study`` -- the marks of
 ``studies/EVIDENCE_MODEL_STUDY.md`` (Phase 169).
 
+*Last altered 1 January 2027 (Phase 572: the census block includes the reads
+made before it starts, through the recorder armed at package import).*
+
 *Last altered 9 December 2026 (the settling round): the machine-reading
 baseline is a record of the same answers, not an input to them, and is no
 longer counted among the stores this census quotes -- counting it made a cycle
@@ -127,7 +130,7 @@ def _adapters() -> Dict[str, object]:
 
 
 def compute() -> Dict[str, object]:
-    with qm.recording() as seen:
+    with qm.recording(include_prior=True) as seen:
         report = _compute()
     quoted = set(seen)
     for r in report["rows"]:

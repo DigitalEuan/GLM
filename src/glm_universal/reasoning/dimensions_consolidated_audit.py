@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import ast
 import csv
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 import re
 import time
@@ -136,7 +136,7 @@ def folder_files() -> Dict[str, Dict[str, Any]]:
         rel = str(p.relative_to(root)).replace("\\", "/")
         data = p.read_bytes()
         out[rel] = {"bytes": len(data),
-                    "sha256": hashlib.sha256(data).hexdigest()}
+                    "sha256": integrity_stream.sha256(data).hexdigest()}
     return out
 
 
@@ -895,7 +895,7 @@ def shared_audit(files: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
         for p in d.rglob("*"):
             if p.is_file():
                 hs[str(p.relative_to(d)).replace("\\", "/")] = \
-                    hashlib.sha256(p.read_bytes()).hexdigest()
+                    integrity_stream.sha256(p.read_bytes()).hexdigest()
         sibling_hashes[name] = hs
     per: Dict[str, Any] = {}
     s4_by = {}
@@ -928,11 +928,11 @@ def shared_audit(files: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
     for rel, h in by_hash.items():
         if rel.startswith("phantom-hunt/certs/sortie3/"):
             q = s3_cert_root / rel.rsplit("/", 1)[-1]
-            if q.exists() and hashlib.sha256(q.read_bytes()).hexdigest() == h:
+            if q.exists() and integrity_stream.sha256(q.read_bytes()).hexdigest() == h:
                 s3_matches += 1
         elif re.match(r"phantom-hunt/certs/d[0-9]+_cert\.json$", rel):
             q = s2_cert_root / rel.rsplit("/", 1)[-1]
-            if q.exists() and hashlib.sha256(q.read_bytes()).hexdigest() == h:
+            if q.exists() and integrity_stream.sha256(q.read_bytes()).hexdigest() == h:
                 s2_matches += 1
         elif rel.startswith("phantom-hunt/certs/sortie4/"):
             if h in all_hashes:

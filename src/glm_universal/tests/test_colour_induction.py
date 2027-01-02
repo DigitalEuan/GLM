@@ -3,6 +3,8 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 30 December 2026 (Phase 506: one test added for the measurement of `COLOUR_INDUCTION_STUDY.md` §29 -- `CANDIDATE_SHIFT` (`shift_right`) and `CANDIDATE_CARRY` (`carry_right`) exported and not in `FITTED` (10 families), operators 35 and chain steps 11; the direct rule, fit and mismatch controls; the fixed rows `translate_right` 2000 and 2007, `extend_right` 2000 and `enclosed_fill` 2017; the stored `outside_candidates` block (shift in vocabulary 1,188/0/162 and outside 89/0/361 with 89 changed rows; carry in vocabulary 1,187/0/163 and outside 90/0/360 with 91 changed rows, the one lost in-vocabulary row `enclosed_fill` 2/17; both ARC 10/0/40, nothing shipped, old blocks unchanged)).*
+
 *Last altered 24 December 2026 (Phase 505: one test added for the shipping decision of `COLOUR_INDUCTION_STUDY.md` §28 -- `governed_shipping` exported and stored, both `half_logic_zero` and `readable_fitted_probe` shipped (`FITTED` 10, `FITTED_LEGACY` 9), the shipped solver 1,188 right, 0 wrong, 162 refused, the full shipped ask 1,350 right, 0 wrong, 0 refused, 164 asks and outside 0 right, 0 wrong, 450 refused, 91 asks, the fixed controls, the old blocks unchanged at legacy controls, and report marks 11 of 12 with only L missed; the live shipped pins move to 10 families and 1,188 right, 162 refused).*
 
 *Last altered 24 December 2026 (Phase 504: one test added for the governed refusal measurement of `COLOUR_INDUCTION_STUDY.md` §27 -- `CANDIDATE_HALF` (`half_logic_zero`) and the readable fitted probe helpers exported, their split, fit, unread and control behaviour, the 20 governed refusals (15 `untested`, 5 `unsolved`), the candidate-only 5 right, probe-only 15 right in 15 asks and combined 20 right in 15 asks with 0 wrong, and the stored `governed_refusals` block with its controls and unchanged shipped blocks).*
@@ -2022,5 +2024,142 @@ def test_governed_shipping_ships_both_phase_505():
     assert report["count_bar_ask"]["new"]["right"] == 147
     assert report["local_rule_candidate"]["synthetic"]["in"] == {
         "queries": 1350, "right": 1152, "wrong": 0, "refused": 198}
+    assert report["met"] == 11 and report["taken"] == 12
+    assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]
+
+
+def test_outside_candidates_measure_shift_and_carry_phase_506():
+    """Phase 506 (`COLOUR_INDUCTION_STUDY.md` §29): the two candidate
+    families `CANDIDATE_SHIFT` (`shift_right`) and `CANDIDATE_CARRY`
+    (`carry_right`) are measured on the 1,800 synthetic queries, the 450
+    outside queries and the 50 seen stored ARC tasks, alone as `FITTED +
+    candidate`; nothing is shipped and the old blocks stay unchanged."""
+    assert ci.CANDIDATE_SHIFT.name == "shift_right"
+    assert ci.CANDIDATE_CARRY.name == "carry_right"
+    assert all(f.name not in ("shift_right", "carry_right") for f in ci.FITTED)
+    assert len(ci.FITTED) == 10 and len(ci.FITTED_LEGACY) == 9
+    assert len(ci.operators()) == 35 and len(ci.chain_steps()) == 11
+    assert ci.grid_text(ci.shift_right(((1, 2, 0), (0, 3, 4)), 0)) == "012/003"
+    assert ci.grid_text(
+        ci.carry_right(((0, 2, 0, 2), (3, 0, 0, 0)), 0)) == "0222/3333"
+
+    # fixed rows: shipped refusal or answer, and the candidate's reading
+    for fam, seed, cand, before, after, survivor in (
+        ("translate_right", 2000, ci.CANDIDATE_SHIFT,
+         "unsolved", "answered", "shift_right"),
+        ("translate_right", 2007, ci.CANDIDATE_SHIFT,
+         "ambiguous", "ambiguous", "shift_right"),
+        ("extend_right", 2000, ci.CANDIDATE_CARRY,
+         "unsolved", "answered", "carry_right"),
+        ("enclosed_fill", 2017, ci.CANDIDATE_CARRY,
+         "answered", "ambiguous", "carry_right"),
+    ):
+        pairs, (qx, qy) = cis.task(fam, seed, 2)
+        rb = ci.verdict(ci.read_task(pairs, qx, fitted=ci.FITTED))
+        rc = ci.verdict(ci.read_task(pairs, qx, fitted=ci.FITTED + (cand,)))
+        assert rb["status"] == before, (fam, seed)
+        assert rc["status"] == after, (fam, seed)
+        assert survivor in rc.get("survivors", []), (fam, seed)
+    pairs, (qx, qy) = cis.task("translate_right", 2000, 2)
+    rc = ci.verdict(ci.read_task(pairs, qx,
+                                 fitted=ci.FITTED + (ci.CANDIDATE_SHIFT,)))
+    assert rc["answer"] == qy
+    pairs, (qx, qy) = cis.task("extend_right", 2000, 2)
+    rc = ci.verdict(ci.read_task(pairs, qx,
+                                 fitted=ci.FITTED + (ci.CANDIDATE_CARRY,)))
+    assert rc["answer"] == qy
+
+    report = cis.measurements()
+    assert report is not None
+    oc = report["outside_candidates"]
+    assert oc["taken"] == "2026-12-30"
+    assert oc["candidates"] == 2 and oc["shipped"] == []
+    assert oc["not_shipped"] == ["shift_right", "carry_right"]
+    assert oc["fitted_families"] == 10 and oc["fitted_legacy"] == 9
+    assert oc["operators"] == 35 and oc["chain_steps"] == 11
+    assert oc["base"]["in_vocab"] == {
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
+    assert oc["base"]["outside"] == {
+        "queries": 450, "right": 0, "wrong": 0, "refused": 450}
+    assert oc["base"]["arc"] == {
+        "tasks": 50, "right": 10, "wrong": 0, "refused": 40}
+
+    sh = oc["decisions"]["shift_right"]
+    assert sh["shipped"] is False
+    assert sh["in_vocab"] == {
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
+    assert sh["outside"] == {
+        "queries": 450, "right": 89, "wrong": 0, "refused": 361}
+    assert sh["outside_by_family"]["translate_right"] == {
+        "queries": 90, "right": 89, "wrong": 0, "refused": 1}
+    assert sh["outside_by_family"]["extend_right"] == {
+        "queries": 90, "right": 0, "wrong": 0, "refused": 90}
+    assert sh["no_span_rule"]["in"] == {
+        "queries": 1350, "right": 1203, "wrong": 0, "refused": 147}
+    assert sh["no_span_rule"]["out"] == {
+        "queries": 450, "right": 89, "wrong": 90, "refused": 271}
+    assert sh["changed_rows_count"] == 89
+    assert len(sh["changed_rows"]) == 89
+    assert sh["arc"] == {
+        "tasks": 50, "right": 10, "wrong": 0, "refused": 40, "changed": []}
+
+    ca = oc["decisions"]["carry_right"]
+    assert ca["shipped"] is False
+    assert ca["in_vocab"] == {
+        "queries": 1350, "right": 1187, "wrong": 0, "refused": 163}
+    assert ca["outside"] == {
+        "queries": 450, "right": 90, "wrong": 0, "refused": 360}
+    assert ca["outside_by_family"]["extend_right"] == {
+        "queries": 90, "right": 90, "wrong": 0, "refused": 0}
+    assert ca["outside_by_family"]["translate_right"] == {
+        "queries": 90, "right": 0, "wrong": 0, "refused": 90}
+    assert ca["changed_rows_count"] == 91
+    assert len(ca["changed_rows"]) == 91
+    conflict = [r for r in ca["changed_rows"] if r["family"] == "enclosed_fill"]
+    assert len(conflict) == 1
+    assert conflict[0]["demos"] == 2 and conflict[0]["query"] == 17
+    assert conflict[0]["seed"] == 2017
+    assert conflict[0]["before"] == "answered"
+    assert conflict[0]["after"] == "ambiguous"
+    assert sorted(conflict[0]["survivors"]) == [
+        "carry_right", "enclosed_fill", "enclosed_fill_by_size"]
+    assert ca["arc"] == {
+        "tasks": 50, "right": 10, "wrong": 0, "refused": 40, "changed": []}
+
+    ctrl = oc["controls"]
+    assert ctrl["rules"] == {
+        "shift_right_120/034": "012/003",
+        "carry_right_0202/3000": "0222/3333"}
+    fixed = ctrl["fixed_tasks"]
+    assert fixed["translate_right_2000"]["shipped"] == "unsolved"
+    assert fixed["translate_right_2000"]["candidate"] == "answered"
+    assert fixed["translate_right_2000"]["grade"] == "right"
+    assert fixed["translate_right_2007"]["shipped"] == "ambiguous"
+    assert fixed["translate_right_2007"]["candidate"] == "ambiguous"
+    assert fixed["extend_right_2000"]["shipped"] == "unsolved"
+    assert fixed["extend_right_2000"]["candidate"] == "answered"
+    assert fixed["extend_right_2000"]["grade"] == "right"
+    assert fixed["enclosed_fill_2017"]["shipped"] == "answered"
+    assert fixed["enclosed_fill_2017"]["candidate"] == "ambiguous"
+    fit = ctrl["fit"]
+    assert fit == {
+        "shift_right_fits": True, "shift_right_loo": True,
+        "carry_right_fits": True, "carry_right_loo": True,
+        "shift_refuses_mismatch": True,
+        "carry_refuses_mismatch": True}
+    inv = ctrl["inventory"]
+    assert inv["fitted_families"] == 10 and inv["fitted_legacy"] == 9
+    assert inv["operators"] == 35 and inv["chain_steps"] == 11
+    assert inv["shift_right_in_fitted"] is False
+    assert inv["carry_right_in_fitted"] is False
+    assert inv["half_logic_zero_in_fitted"] is True
+
+    # the shipped tallies and older blocks are unchanged
+    assert report["synthetic"]["totals"]["shipped"]["in"] == {
+        "queries": 1350, "right": 1188, "wrong": 0, "refused": 162}
+    assert report["synthetic"]["totals"]["shipped"]["out"] == {
+        "queries": 450, "right": 0, "wrong": 0, "refused": 450}
+    assert report["governed_shipping"]["shipped"] == [
+        "half_logic_zero", "readable_fitted_probe"]
     assert report["met"] == 11 and report["taken"] == 12
     assert sorted(k for k, v in report["marks"].items() if not v) == ["L"]

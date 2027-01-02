@@ -1,0 +1,81 @@
+controls: []
+deciding_figure: '4 of 4 marks F1-F4 met: `tool frame 1,0 -> 0,1 ? 0,1` asks for input `2,1` with 2 components;
+  the reply `2,1 -> -1,2` answers `-1,0`; `tool frame 1,0,0 -> 1,0,0 ? 1,1,0` asks for input `2,1,0` with
+  3 components and the reply `2,1,0 -> 2,1,0` answers `1,1,0`; off-input and malformed replies are refused
+  and the ask stays open; 0 wrong; 0 float sites; 4 focused tests pass.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - runtime/conversation.py
+  - runtime/frame_question.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: FRAME_ASK_CONVERSATION_STUDY.md
+  test:
+  - test_frame_ask_conversation.py
+  - test_wiring_round.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: FRAME_ASK_CONVERSATION_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - F1
+  - F2
+  - F3
+  - F4
+  met:
+  - F1
+  - F2
+  - F3
+  - F4
+  missed: []
+perturbations: []
+phase: 587
+predecessors: []
+question: When `tool frame` refuses an ambiguous or untested task and asks for the output of a separating
+  input (a 2-component `E,p` state or a 3-component `E,px,py` state), can the conversation hold that ask
+  open across turns, read the reply as an exact rational output for that input and answer the original
+  task, without a wrong answer and without moving any existing answer?
+recomputed_by: '`glm_universal.runtime.frame_question.frame_ask_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-declared-cases
+  heading: 2. Declared cases
+- anchor: 3-marks-declared-before-code
+  heading: 3. Marks declared before code
+- anchor: 4-what-this-study-does-not-claim
+  heading: 4. What this study does not claim
+- anchor: 5-files-and-status
+  heading: 5. Files and status
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The frame ask held open across turns — a separating output read back into `tool frame`
+verdict: 'Yes. The conversation now holds a `tool frame` ask open: an ambiguous or untested `tool frame`
+  turn that names a separating input leaves a question open naming that input; a reply giving an exact
+  rational output for that input (worked or bare) is read back as a new demonstration, the task is rewritten
+  with that demonstration before `?`, and `tool frame` answers the original task; an off-input or malformed
+  reply is refused by the question layer and the ask stays open. All four declared marks F1-F4 are met
+  across the declared cases A-D with 0 wrong, and 4 focused tests pass.'
+wobble_deps: []

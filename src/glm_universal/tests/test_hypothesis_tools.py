@@ -5,6 +5,9 @@ study's hypothesis engine on the GLM's answering path (``tool rule30``,
 *Created 1 November 2026 (Phase 186: the intake items absorbed where they
 measurably help).*
 
+*Last altered 28 December 2026 (T12: the colour solver now answers task
+`d631b094`, so the arc test expects its answer and no plan-search figure).*
+
 What is pinned:
 
 * **The centre column is Rule 30's.**  ``tool rule30 centre N`` gives the
@@ -215,11 +218,11 @@ def test_a_conjecture_refusal():
 
 # --- tool arc --------------------------------------------------------------
 
-def test_arc_plan_search_answers_a_task_the_colour_solver_refuses():
+def test_arc_task_the_colour_solver_now_answers():
     ok, text, fig = ht.arc_combined_text("d631b094")
     assert ok, text
     assert fig["status"] == "right"
-    assert "plan search" in fig["solvers"]
+    assert "colour solver" in text
 
 
 def test_arc_colour_answer_is_kept():

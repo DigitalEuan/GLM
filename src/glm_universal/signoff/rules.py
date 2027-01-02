@@ -23,6 +23,27 @@ Everything here is pure except :func:`run_one`. Nothing imports the modules it
 hashes — the closure is computed from the source with :mod:`ast`, so hashing a
 module cannot execute it.
 
+*Last altered 29 December 2026 (T12 batch 17: ``code_store`` leaves the
+sign-off record and rule out of a derivation's inputs even when the
+module's function-local import of ``code_store`` reaches them, so a rule
+edit no longer stales a stored report whose code did not move; T12 batch
+16: ``tree_digest`` can take
+already-resolved paths, the render-reader test looks up only paths with a
+reader's file name, and the closure walk resolves each module path once and
+keeps the already-resolved data, document and Lean paths, so signing a unit
+no longer resolves every closure path several times; T12 batch 14: the
+data-file and document
+name tokens of each module are filtered and memoised once per file version,
+and exact Lean path lookups are memoised, so the unit plan no longer scans
+every string token of the closure for each unit; T12 batch 13: a data-file
+glob pattern in
+``_data_files_for`` now applies only to the ``_data`` directory beside the
+module that names the pattern, so a reasoning module's ``"*.json"`` no longer
+pulls every JSON book of every other package into its closure; T12 batch 10:
+``document_index`` leaves out ``source_material/``, matching
+``written_documents`` and the corpus inventory; ``test_signoff`` expected one
+``STATUS.md`` and the supplied copy made two).*
+
 *Last altered 31 October 2026 (repository check): a unit's environment puts
 ``src/`` on ``PYTHONPATH`` (the package moved there in the reorganisation);
 the Lean root comment names ``src/lean``.*
@@ -121,7 +142,8 @@ def file_digest(path: Path) -> str:
 
 
 def tree_digest(paths: Iterable[Path], root: Optional[Path] = None,
-                masked: bool = False, mode: Optional[str] = None) -> str:
+                masked: bool = False, mode: Optional[str] = None,
+                resolved: bool = False) -> str:
     """A canonical digest of a set of files.
 
     Sorted by path relative to ``root`` so the result does not depend on the
@@ -136,13 +158,18 @@ def tree_digest(paths: Iterable[Path], root: Optional[Path] = None,
     :data:`DIGEST_MODES` -- ``"written"`` (the same as ``masked=True``),
     ``"rendered"`` (raw bytes with only the run-measured figures emptied,
     :func:`rendered_text`) or ``"raw"`` (the same as ``masked=False``).
+
+    ``resolved=True`` says the caller already gives resolved paths -- the
+    closure of a unit is one such set -- and skips resolving every entry
+    again, which is most of the cost of signing a unit.
     """
     if mode is None:
         mode = "written" if masked else "raw"
     if mode not in DIGEST_MODES:
         raise ValueError(f"unknown digest mode {mode!r}")
     base = root or PROJECT_ROOT
-    entries = sorted({Path(p).resolve() for p in paths})
+    entries = sorted({Path(p) if resolved else Path(p).resolve()
+                      for p in paths})
     h = _hasher()
     for path in entries:
         try:
@@ -233,7 +260,14 @@ RENDER_READERS: Tuple[str, ...] = ("corpus/render.py", "corpus/checks.py",
 def reads_rendered_regions(closure: Iterable[Path]) -> bool:
     """Whether a closure holds a module that reads generated regions."""
     readers = {(PACKAGE_ROOT / name).resolve() for name in RENDER_READERS}
-    return any(Path(p).resolve() in readers for p in closure)
+    names = {reader.name for reader in readers}
+    for p in closure:
+        path = Path(p)
+        #  Only a path with a reader's file name can resolve to a reader, so
+        #  the other thousand files of a closure need no filesystem lookup.
+        if path.name in names and path.resolve() in readers:
+            return True
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -364,6 +398,8 @@ def _module_path(dotted: str) -> Optional[Path]:
     if dotted in _module_path_cache:
         return _module_path_cache[dotted]
     found = _module_path_uncached(dotted)
+    if found is not None:
+        found = found.resolve()
     _module_path_cache[dotted] = found
     return found
 
@@ -477,6 +513,37 @@ def scaffolding_paths() -> Tuple[Path, ...]:
 #: ``\\s*`` is not a file pattern and is not matched.
 _DATA_GLOB = _re.compile(r"^[\w.\-]*\*[\w\-]*\.(\w+)$")
 
+_data_names_cache: Dict[Tuple[str, int], Tuple[frozenset, frozenset]] = {}
+
+
+def _data_names_of(path: Path) -> Tuple[frozenset, frozenset]:
+    """The data file names and patterns one module names, memoised.
+
+    Computed once per file version: the unit plan scans the whole closure on
+    every unit, and the same reasoning modules name hundreds of thousands of
+    tokens (mostly prose docstrings), which must not be read again for each
+    unit.
+    """
+    try:
+        key = (str(path), path.stat().st_mtime_ns)
+    except OSError:  # pragma: no cover - defensive
+        key = (str(path), 0)
+    cached = _data_names_cache.get(key)
+    if cached is not None:
+        return cached
+    names: Set[str] = set()
+    patterns: Set[str] = set()
+    for cleaned in _name_tokens(path, docstrings=True):
+        name = cleaned.rsplit("/", 1)[-1]
+        glob = _DATA_GLOB.match(name)
+        if glob is not None:
+            patterns.add(glob.group(1))
+        elif name:
+            names.add(name)
+    result = (frozenset(names), frozenset(patterns))
+    _data_names_cache[key] = result
+    return result
+
 
 def _data_files_for(paths: Iterable[Path]) -> Tuple[Path, ...]:
     """Frozen data files reachable from a set of modules.
@@ -485,8 +552,12 @@ def _data_files_for(paths: Iterable[Path]) -> Tuple[Path, ...]:
     -- so a file in a ``_data`` directory is in the closure when some module
     of the closure names it in a string constant (docstrings included: the
     safe direction).  A module that names a *pattern* instead -- a constant
-    holding a file pattern, ``"*.json"`` -- could read any file of that
-    kind, so every file with that suffix is taken.
+    holding a file pattern, ``"*.json"`` -- could read any file of that kind
+    in its **own** ``_data`` directory, so every file with that suffix in the
+    directory beside that module is taken (29 December 2026, T12 batch 13: a
+    pattern used to apply to every ``_data`` directory of the closure, so one
+    reasoning module's ``"*.json"`` pulled the corpus document address book
+    into every session unit).
 
     Before this rule every ``_data`` directory beside a module in the closure
     was hashed whole.  ``reasoning/_data`` holds eighteen files, most of them
@@ -496,31 +567,32 @@ def _data_files_for(paths: Iterable[Path]) -> Tuple[Path, ...]:
     """
     modules = [Path(p) for p in paths]
     directories = set()
+    own_by_path: Dict[Path, Path] = {}
     for path in modules:
-        candidate = path.resolve().parent / "_data"
-        if candidate.is_dir():
-            directories.add(candidate)
+        own = path.resolve().parent / "_data"
+        own_by_path[path] = own
+        if own.is_dir():
+            directories.add(own)
     if not directories:
         return ()
     names: Set[str] = set()
-    patterns: Set[str] = set()
+    patterns: Dict[Path, Set[str]] = {}
     for path in modules:
         if path.suffix != ".py":
             continue
-        for cleaned in _name_tokens(path, docstrings=True):
-            name = cleaned.rsplit("/", 1)[-1]
-            glob = _DATA_GLOB.match(name)
-            if glob is not None:
-                patterns.add(glob.group(1))
-            elif name:
-                names.add(name)
+        own = own_by_path[path]
+        module_names, module_patterns = _data_names_of(path)
+        names.update(module_names)
+        if module_patterns and own.is_dir():
+            patterns.setdefault(own, set()).update(module_patterns)
     out: List[Path] = []
     for directory in sorted(directories):
+        suffixes = patterns.get(directory, set())
         for p in sorted(directory.rglob("*")):
             if not p.is_file():
                 continue
             suffix = p.suffix.lstrip(".")
-            if p.name in names or suffix in patterns:
+            if p.name in names or suffix in suffixes:
                 out.append(p)
     return tuple(out)
 
@@ -608,14 +680,18 @@ def document_index() -> Dict[str, Tuple[Path, ...]]:
     global _document_index_cache
     if _document_index_cache is not None:
         return _document_index_cache
+    material = (REPOSITORY_ROOT / "source_material").resolve()
     index: Dict[str, List[Path]] = {}
     for path in _walk(REPOSITORY_ROOT, DOCUMENT_SUFFIXES):
         try:
             if path.stat().st_size > _MAX_DOCUMENT_BYTES:
                 continue
+            resolved = path.resolve()
         except OSError:  # pragma: no cover - defensive
             continue
-        index.setdefault(path.name, []).append(path.resolve())
+        if material in resolved.parents:
+            continue
+        index.setdefault(path.name, []).append(resolved)
     _document_index_cache = {name: tuple(sorted(paths))
                              for name, paths in index.items()}
     return _document_index_cache
@@ -848,13 +924,28 @@ def lean_index() -> Dict[str, Tuple[Path, ...]]:
     return _lean_index_cache
 
 
+_lean_exact_cache: Dict[str, Optional[Path]] = {}
+
+
 def _lean_path_exact(token: str) -> Optional[Path]:
     """The one Lean source a path token names, or ``None``.
 
     The token is tried below each of :data:`LEAN_ROOTS` as written, from its
     ``RequestProject/`` component on, and relative to ``RequestProject/GLM``
     (the form :func:`glm_universal.constants.lean_file` accepts).
+
+    Memoised by token, against the cached Lean source list (a new Lean file
+    is not seen until the process restarts, as with :func:`lean_index`).
     """
+    if token in _lean_exact_cache:
+        return _lean_exact_cache[token]
+    found = _lean_path_exact_uncached(token)
+    _lean_exact_cache[token] = found
+    return found
+
+
+def _lean_path_exact_uncached(token: str) -> Optional[Path]:
+    """The uncached lookup behind :func:`_lean_path_exact`."""
     sources = set(lean_sources())
     token = token.lstrip("./")
     tails = [token]
@@ -867,6 +958,39 @@ def _lean_path_exact(token: str) -> Optional[Path]:
                 if candidate in sources:
                     return candidate
     return None
+
+
+_document_tokens_cache: Dict[Tuple[str, int, bool],
+                                Tuple[Tuple[str, ...], Tuple[str, ...]]] = {}
+
+
+def _document_tokens_of(path: Path, docstrings: bool
+                        ) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
+    """The Lean and written-document tokens one module names, memoised.
+
+    Only a token whose last part ends in ``.lean`` or in a document suffix
+    can name a file of either index, so the large set of other string tokens
+    (prose, field names) is filtered out once per file version instead of on
+    every unit of the plan.
+    """
+    try:
+        key = (str(path), path.stat().st_mtime_ns, docstrings)
+    except OSError:  # pragma: no cover - defensive
+        key = (str(path), 0, docstrings)
+    cached = _document_tokens_cache.get(key)
+    if cached is not None:
+        return cached
+    lean: List[str] = []
+    written: List[str] = []
+    for cleaned in _name_tokens(path, docstrings=docstrings):
+        name = cleaned.rsplit("/", 1)[-1]
+        if name.endswith(".lean"):
+            lean.append(cleaned)
+        elif name.endswith(DOCUMENT_SUFFIXES):
+            written.append(cleaned)
+    result = (tuple(lean), tuple(written))
+    _document_tokens_cache[key] = result
+    return result
 
 
 def referenced_documents(paths: Iterable[Path]) -> Tuple[Path, ...]:
@@ -891,37 +1015,40 @@ def referenced_documents(paths: Iterable[Path]) -> Tuple[Path, ...]:
     sources = [Path(p) for p in paths if Path(p).suffix == ".py"]
     docstrings = any(_reads_docstrings(p) for p in sources)
     for source in sources:
-        for cleaned in _name_tokens(source, docstrings=docstrings):
+        lean_tokens, written_tokens = _document_tokens_of(source, docstrings)
+        for cleaned in lean_tokens:
             name = cleaned.rsplit("/", 1)[-1]
-            if name.endswith(".lean"):
-                #  A path token names one file when it resolves to one
-                #  (``"RequestProject/GLM/Shortcut/Golay.lean"``); a bare
-                #  name, or a path that does not resolve, takes every file
-                #  of that name -- five names repeat in different folders
-                #  since the October 2026 reorganisation (``Golay.lean``,
-                #  ``Leech.lean``, ``Niemeier.lean``, ``Permutation.lean``,
-                #  ``Wobble.lean``), so resolving by name alone would pull
-                #  in both copies for a token that names one.
-                exact = _lean_path_exact(cleaned) if "/" in cleaned else None
-                if exact is not None:
-                    out.add(exact)
-                elif name in lean:
-                    out.update(lean[name])
-                elif "*" in name or name == ".lean":
-                    wants_lean = True
-            elif name in index:
-                #  A document token written as a path --
-                #  ``"studies/RECIPE_STUDY.md"``,
-                #  ``"glm_universal/tests/README.md"`` -- names one file,
-                #  and resolving it as a path is exact where resolving it
-                #  by base name would pull in every file of that name.
-                #  Fifteen READMEs share a name, so that distinction is
-                #  most of what a document edit costs.
-                exact = _path_in_repository(cleaned)
-                if exact is not None:
-                    out.add(exact)
-                else:
-                    out.update(index[name])
+            #  A path token names one file when it resolves to one
+            #  (``"RequestProject/GLM/Shortcut/Golay.lean"``); a bare
+            #  name, or a path that does not resolve, takes every file
+            #  of that name -- five names repeat in different folders
+            #  since the October 2026 reorganisation (``Golay.lean``,
+            #  ``Leech.lean``, ``Niemeier.lean``, ``Permutation.lean``,
+            #  ``Wobble.lean``), so resolving by name alone would pull
+            #  in both copies for a token that names one.
+            exact = _lean_path_exact(cleaned) if "/" in cleaned else None
+            if exact is not None:
+                out.add(exact)
+            elif name in lean:
+                out.update(lean[name])
+            elif "*" in name or name == ".lean":
+                wants_lean = True
+        for cleaned in written_tokens:
+            name = cleaned.rsplit("/", 1)[-1]
+            if name not in index:
+                continue
+            #  A document token written as a path --
+            #  ``"studies/RECIPE_STUDY.md"``,
+            #  ``"glm_universal/tests/README.md"`` -- names one file,
+            #  and resolving it as a path is exact where resolving it
+            #  by base name would pull in every file of that name.
+            #  Fifteen READMEs share a name, so that distinction is
+            #  most of what a document edit costs.
+            exact = _path_in_repository(cleaned)
+            if exact is not None:
+                out.add(exact)
+            else:
+                out.update(index[name])
     if wants_lean:
         out.update(lean_sources())
     return tuple(sorted(out))
@@ -952,17 +1079,18 @@ def unit_closure(test_path: Path, include_documents: bool = True,
         except (SyntaxError, UnicodeDecodeError):  # pragma: no cover - defensive
             continue
         for dotted in imports:
-            resolved = _module_path(dotted)
+            resolved = _module_path(dotted)   # already resolved, once
             if resolved is None:
                 # ``from x import name`` where ``name`` is not a module
                 continue
-            resolved = resolved.resolve()
             if resolved not in seen:
                 seen.add(resolved)
                 frontier.append(resolved)
-    seen.update(p.resolve() for p in _data_files_for(seen))
+    #  The data files, documents and Lean sources come back resolved from
+    #  their own lookups, so they need no second filesystem walk here.
+    seen.update(_data_files_for(seen))
     if include_documents:
-        seen.update(p.resolve() for p in referenced_documents(tuple(seen))
+        seen.update(p for p in referenced_documents(tuple(seen))
                     if p.name not in SESSION_NOTES)
         if test_path.name in DOCUMENT_CHECKS:
             #  A document check reads every written document through the
@@ -970,7 +1098,7 @@ def unit_closure(test_path: Path, include_documents: bool = True,
             #  them: it holds them all (:func:`written_documents`).
             seen.update(written_documents())
     if include_scaffolding:
-        seen.update(p.resolve() for p in scaffolding_paths())
+        seen.update(scaffolding_paths())
     return tuple(sorted(seen))
 
 
@@ -997,8 +1125,18 @@ def code_store(name: str, module_file: str, schema: int = 1,
         #  change what a derivation computes, and keeping them in its key
         #  meant that every edit to the rule re-derived the planner's reading
         #  of the whole evaluation set -- a quarter of an hour for nothing.
-        return unit_closure(Path(module_file), include_documents=False,
-                            include_scaffolding=False)
+        #  A module that calls ``code_store`` imports ``signoff.ledger``
+        #  inside its function, so the import closure still holds the record
+        #  and the rule beside this one; they are store infrastructure, not
+        #  inputs of the derivation, and are left out too.
+        excluded = {p.resolve() for p in scaffolding_paths()} | {
+            (PACKAGE_ROOT / "signoff" / name).resolve()
+            for name in ("ledger.py", "rules.py")
+        }
+        return tuple(p for p in unit_closure(Path(module_file),
+                                            include_documents=False,
+                                            include_scaffolding=False)
+                     if p not in excluded)
 
     return DerivedStore(name, inputs, schema=schema, root=root)
 
@@ -1011,7 +1149,7 @@ def unit_digest(test_path: Path) -> str:
     h.update(f"schema={SCHEMA}\0".encode("ascii"))
     h.update(f"python={interpreter_tag()}\0".encode("ascii"))
     h.update(f"mode={mode}\0".encode("ascii"))
-    h.update(tree_digest(closure, mode=mode).encode("ascii"))
+    h.update(tree_digest(closure, mode=mode, resolved=True).encode("ascii"))
     return h.hexdigest()
 
 
@@ -1188,7 +1326,7 @@ def group_digests(test_path: Path) -> Dict[str, str]:
     groups = closure_groups(test_path)
     mode = digest_mode(test_path,
                        [p for paths in groups.values() for p in paths])
-    return {name: tree_digest(paths, mode=mode)
+    return {name: tree_digest(paths, mode=mode, resolved=True)
             for name, paths in groups.items()}
 
 

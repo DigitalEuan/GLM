@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Measured exactly and read only: the two gaps are located and explained, the square-root certificate stays partial, the supplied compiler is unchanged, and all six marks K1–K6 are met.
+
+
 ---
 
 *Created 20 December 2026 by the intake round of Phase 416 (directives D13 and D22): the pre-registration of the one open compiler question left by `cent_compiler_v12` in `CENT_OPEN_PARTS_STUDY.md` §6, written before any module of this round exists.*

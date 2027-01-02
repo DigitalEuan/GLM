@@ -16,6 +16,11 @@ ledger, with marks M6 and M7).*
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** The stages have held where they ask the machine for something, and triage asks only what an item is about, so 20 open records say nothing about what the item would give the GLM and 4 of 60 records carry a `glm_use`. Passing tests are evidence about an item and not about the machine: the item's script gave the machine nothing it can reach. `glm_gain` asks the question at triage — the capability, where it would be reached, and what would show it.
+
+
 *Created 10 December 2026 (the intake-triage round: the owner's reading that ToDo items were being taken in without their contents being used, and the question of what `item:model_sketch/reachability_boundary.py` gave the machine).*
 
 ---

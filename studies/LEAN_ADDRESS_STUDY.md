@@ -13,6 +13,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes to determinism, partly to meaning, and the two are not the same thing.
+
+
 *Last altered 31 October 2026 (repository check: 3 links repointed to where the files now live after the October 2026 reorganisation — the package under `src/glm_universal/` and the Lean tree under `src/lean/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
 
 *Every declaration of the formal development is given a deterministic point of
@@ -115,9 +120,9 @@ not written down here; it is emitted:
 
 Written into a sentence, so that a reader who stops here has the size of what
 follows: the reader addresses
-<!--figure:lean-declarations-->9,859<!--/figure--> declarations over
-<!--figure:lean-declaration-files-->429<!--/figure--> files, which is every
-file of <!--figure:lean-files-->435 Lean files<!--/figure--> the development
+<!--figure:lean-declarations-->9,992<!--/figure--> declarations over
+<!--figure:lean-declaration-files-->433<!--/figure--> files, which is every
+file of <!--figure:lean-files-->441 Lean files<!--/figure--> the development
 holds — no Lean file of this repository is outside the corpus this study
 measures.
 

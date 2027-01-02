@@ -1,0 +1,35 @@
+{
+  "design": {
+    "claim": "prime/modular computation is self-verifying: flips amplify into certification failures; float plausibility checks are blind",
+    "registered_before_run": true
+  },
+  "partA_detection": {
+    "trials_each": 2000,
+    "prime_set_flip_detected_by_self_verification": 1.0,
+    "float64_flip_detected_by_plausibility_alone": 0.0255,
+    "float64_flip_detectable_only_with_bitwise_reference": 1.0,
+    "verdict": "prime/modular results are self-verifying (no reference copy needed); float64 flips hide inside plausible values -- detection requires a stored exact reference, which is precisely what the GLM/substrate provides"
+  },
+  "partB_modular_tripwire": {
+    "wilson_holds_exactly": true,
+    "small_primes_checked": 40,
+    "identity_breaks_after_single_intermediate_bitflip": 0.975,
+    "note": "modular identities are discontinuity detectors: no graceful degradation, any flip => alarm"
+  },
+  "partC_bare_metal_protocol": {
+    "question": "does the physical error rate depend on data type, beneath the correction wall?",
+    "workloads": {
+      "prime_sieve_int_mod": "modular integer arithmetic, high carry/toggle activity",
+      "dgemm_float64": "dense AVX float, sustained high power",
+      "all_zero_stream": "minimal switching activity (CMOS low-power pattern)",
+      "random_stream": "maximal switching activity"
+    },
+    "per_workload_measurements": [
+      "RAPL energy_uj delta -> joules per op (expect clear separation: DPA physics)",
+      "coretemp curve",
+      "EDAC ce_count delta -> corrected-error rate (expect access-pattern dependence per DRAM literature)",
+      "optional: same with golden/reference prime-set verification (Part A) as the in-workload SDC tripwire"
+    ],
+    "prediction_from_literature": "energy/op differs by data type (certain); CE count differences by access pattern are documented for DRAM (Liu et al. ISCA 2013; Rowhammer, Kim et al. ISCA 2014); net effect on total SDC rate per data type is an open, measurable question"
+  }
+}

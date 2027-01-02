@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Nine of the ten, which is exactly the number declared reachable before the run: the tenth asks for a comparison across two rows and needs an operation rather than a surface. The whole probe moves from six parsed to fifteen, and none of it is reasoning — a field surface is `table`, the weakest of the three faculties, and every question it moves is one whose answer the system already held.
+
+
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the text is otherwise unchanged.)*
 
 ---
@@ -61,10 +66,10 @@ fields of water                      -- the field names that row answers to
 | `carrier:physics` | `carrier` | 726 | 7 | the attributes every carrier of the physics register keeps |
 | `carrier:spatial` | `carrier` | 28 | 7 | the attributes every carrier of the spatial register keeps |
 | `lean` | `address` | 9,859 | 5 | the Lean address book: one row per declaration of the development |
-| `python` | `code` | 12,444 | 6 | the package's own top-level functions and classes, read by an AST walk |
+| `python` | `code` | 12,455 | 6 | the package's own top-level functions and classes, read by an AST walk |
 | `function` | `function` | 3 | 26 | the declared zero-argument functions whose returned mapping is addressable by key |
 
-15 tables, 23,633 rows and 135,362 addressable (row, field) pairs over 199 distinct field names.
+15 tables, 23,644 rows and 135,428 addressable (row, field) pairs over 199 distinct field names.
 <!-- end generated -->
 
 Four things about that list are deliberate.

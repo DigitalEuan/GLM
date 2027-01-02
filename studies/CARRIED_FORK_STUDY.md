@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Partly: carried forward, the six candidates are resolved with 0 wrong by every certified stage — the declared cases, a second reading and an unsure set — and four of the six declared pass marks were met; the declared-case stage missed its 90 % mark at 32 cases, and the escalated Leech-scale estimate missed its 90 % mark.
+
+
 ---
 
 ## 0. Where this comes from

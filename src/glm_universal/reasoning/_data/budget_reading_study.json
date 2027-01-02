@@ -121,10 +121,6 @@
     "id": "report-capabilities"
    },
    {
-    "cause": "undeclared",
-    "id": "report-blueprint"
-   },
-   {
     "cause": "the tree: the Lean declaration count, measured live",
     "id": "report-lean"
    },
@@ -219,9 +215,8 @@
   ],
   "present": 202,
   "same_status": 202,
-  "same_text": 176,
+  "same_text": 177,
   "undeclared": [
-   "report-blueprint",
    "report-unknown-subject",
    "comparative-cold-star-hotter-than-hot-tea",
    "comparative-hot-tea-hotter-than-cold-tea",
@@ -5480,7 +5475,7 @@
    "seed": 23440960
   }
  ],
- "source_digest": "c77647d3bb452789f3145c0c0abdee28bbb5a6afb488b980887aa47004dd8fa8",
+ "source_digest": "bb875596979b0956a56f4c53989b044841a8e127974a644ea1aec06c1e8809b2",
  "taken": 8,
  "wiring": {
   "census": {
@@ -5562,8 +5557,8 @@
     "yaml_tag_tasks",
     "yaml_tags"
    ],
-   "reached": 309,
-   "reasoning": 385,
+   "reached": 310,
+   "reasoning": 386,
    "stale_declarations": [],
    "undeclared": []
   },

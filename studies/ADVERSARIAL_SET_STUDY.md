@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes, on every declared case: the 30 questions that must be refused are refused, each refusal names the word, row or quantity at fault, and the seven controls are answered with the text their registers make right, so safe coverage is 37 of 37 with no confident wrong answer. One declared label was wrong about the data and is recorded: the element table holds melting points, so that question is answered, not refused, and it moved to the controls.
+
+
 **Code:** [`adversarial_guard.py`](../src/glm_universal/reasoning/adversarial_guard.py), reached as `tool adversarial`
 **Declarations:** [`adversarial_tasks.py`](../src/glm_universal/reasoning/adversarial_tasks.py), written before the runner
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md` §3 and P2, byte as supplied

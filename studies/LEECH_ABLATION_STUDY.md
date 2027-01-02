@@ -4,9 +4,9 @@
 
 **Question.** On a held-out split of the current tree's Lean files, how do plain text, raw 24-integer features, the current Leech codebook, the current 24-bit class words, and a unique 24-bit class assignment compare at next-part prediction, and does a random permutation of the class words fall away?
 
-**Verdict.** Plain text has the most hits: 93,743 of 228,075 held-out transitions (41.1 %). Raw 24-integer features score 77,656 (34.0 %), the current Leech codebook 77,147 (33.8 %), current class words 71,392 (31.3 %), the unique class assignment 71,392 (31.3 %), and the random-class control 74,869 (32.8 %). The current codebook is 509 hits behind the raw features and 16,596 behind plain text. The class collisions are few: the unique repair changes 602 of 39,992 parts (7 in the context set) and no hit count. The random permutation has 3,477 more hits than the current class words. All eight marks B1-B8 are met; no application gain is claimed.
+**Verdict.** Plain text has the most hits: 95,931 of 232,995 held-out transitions (41.2 %). Raw 24-integer features score 79,327 (34.0 %), the current Leech codebook 78,872 (33.9 %), current class words 73,231 (31.4 %), the unique class assignment 73,231 (31.4 %), and the random-class control 76,510 (32.8 %). The current codebook is 455 hits behind the raw features and 17,059 behind plain text. The class collisions are few: the unique repair changes 602 of 39,992 parts (7 in the context set) and no hit count. The random permutation has 3,279 more hits than the current class words. All eight marks B1-B8 are met; no application gain is claimed.
 
-**Deciding figure.** 8/8 marks B1-B8 met; 438 files (73 held-out, 365 train); 1,273,250 training transitions; 228,075 evaluated held-out transitions; 1,024 context parts; plain text 93,743 (41.1 %), raw features 77,656 (34.0 %), current codebook 77,147 (33.8 %), current class 71,392 (31.3 %), unique class 71,392 (31.3 %), random class 74,869 (32.8 %).
+**Deciding figure.** 8/8 marks B1-B8 met; 444 files (74 held-out, 370 train); 1,290,706 training transitions; 232,995 evaluated held-out transitions; 1,024 context parts; plain text 95,931 (41.2 %), raw features 79,327 (34.0 %), current codebook 78,872 (33.9 %), current class 73,231 (31.4 %), unique class 73,231 (31.4 %), random class 76,510 (32.8 %).
 
 **Recomputed by.** `glm_universal.reasoning.leech_ablation.report`
 
@@ -22,7 +22,7 @@
 
 A **pre-registration** for one small diagnostic on the current tree. The supplied item `leechlean` has been read through the part lexer and codebook (`LEECH_LEAN_PARTS_STUDY.md`), folder `3_leech_bridge/` (`LEECH_BRIDGE_STUDY.md`), folder `leechlean/leechlean/` (`LEECH_ENGINE_STUDY.md`) and folder `demo/` (`LEECH_DEMO_STUDY.md`). Those rounds refuse the supplied float SVD embedding as an exact law and make no application gain claim. This round asks the cheapest question that can guide the next step: does any part of the current address or class representation carry next-part signal beyond plain text, and does removing the 602 class collisions help?
 
-The supplied files under `source_material/ToDo/leechlean/` stay byte-identical. Their stored measurements are not retaken. The diagnostic runs on the current 438-file `src/lean` tree and reads the supplied codebook as data only, through `reasoning.leech_lean.load()`.
+The supplied files under `source_material/ToDo/leechlean/` stay byte-identical. Their stored measurements are not retaken. The diagnostic runs on the current 444-file `src/lean` tree and reads the supplied codebook as data only, through `reasoning.leech_lean.load()`.
 
 ## 1. What the diagnostic compares
 
@@ -39,7 +39,7 @@ The representation schemes use the same predictor: for a test current part `u`, 
 
 ## 2. The questions
 
-1. What is the exact held-out file split, context vocabulary, and evaluated transition set on the current 438-file tree?
+1. What is the exact held-out file split, context vocabulary, and evaluated transition set on the current 444-file tree?
 2. Are the raw 24-integer features exact integers built only from training files, with 8 role coordinates and 16 landmark co-occurrence coordinates?
 3. Are the current codebook addresses valid and distinct, are the current class words as previously recorded (39,390 occupied classes), and does the unique assignment make all 39,992 words distinct while the random control keeps the exact same word set?
 4. What are the exact top-1 hit counts and hit rates of all six schemes on the same test transitions?
@@ -50,7 +50,7 @@ The representation schemes use the same predictor: for a test current part `u`, 
 
 | Mark | What is measured | Met when |
 |---|---|---|
-| **B1** | corpus, split and hygiene | 438 `.lean` files are lexed by `reasoning.lean_parts.tokenize`; test files are exactly those whose relative POSIX path meets `int(sha256(rel).hexdigest(), 16) % 5 == 0`; the split is disjoint, covers all 438 files and has exact file counts; the tree digest is unchanged before and after; the supplied codebook digest and `source_material/ToDo/leechlean/` cache status are unchanged; no held check ran |
+| **B1** | corpus, split and hygiene | 444 `.lean` files are lexed by `reasoning.lean_parts.tokenize`; test files are exactly those whose relative POSIX path meets `int(sha256(rel).hexdigest(), 16) % 5 == 0`; the split is disjoint, covers all 444 files and has exact file counts; the tree digest is unchanged before and after; the supplied codebook digest and `source_material/ToDo/leechlean/` cache status are unchanged; no held check ran |
 | **B2** | raw 24-integer features | the context vocabulary has exactly `min(1024, available)` token parts; every vocabulary part has one 24-integer vector; coordinates 0-7 are the 8 role counts and 8-23 the 16 landmark co-occurrence counts; all values are integers; every input file used to build the features is a training file; no test file is read for feature construction; the module has no float site or certain float division |
 | **B3** | codebook and class controls | the supplied codebook has 39,992 entries, 39,992 distinct Leech addresses, every address in `leech2.in_leech`, every energy `norm2 // 8`; current class words have 39,390 occupied classes with occupancy `{1:38801, 2:577, 3:11, 4:1}`; the unique assignment has 39,992 distinct 24-bit words and keeps the current word for the first part key (ascending) of every occupied class; the random control has the same word multiset as the unique assignment and differs from it; all context-vocabulary parts have codebook addresses |
 | **B4** | exact prediction | all six schemes run on the same evaluated test transitions; every scheme returns one prediction for every evaluated transition; hit counts and totals are integers and hit rates are exact `Fraction`s; ties are broken by part key ascending; the evaluated transitions are exactly the held-codebook token pairs in test files whose first part is in the context vocabulary; the stored move models of the old 442-file snapshot are not read or retaken |
@@ -63,7 +63,7 @@ The representation schemes use the same predictor: for a test current part `u`, 
 
 ### 4.1 Files, split and evaluation set
 
-The corpus is every `.lean` file under `C.LEAN_SOURCE_DIR` (`src/lean`), 438 files at the pre-registration date. For each file, `rel` is its POSIX path relative to that directory. A file is a **test file** when the first integer value of `sha256(rel.encode("utf-8"))` is divisible by 5 (remainder 0). Every other file is a **training file**. The rule is fixed before the code; the measured counts are recorded in §8.
+The corpus is every `.lean` file under `C.LEAN_SOURCE_DIR` (`src/lean`), 444 files at the measurement date. For each file, `rel` is its POSIX path relative to that directory. A file is a **test file** when the first integer value of `sha256(rel.encode("utf-8"))` is divisible by 5 (remainder 0). Every other file is a **training file**. The rule is fixed before the code; the measured counts are recorded in §8.
 
 Transitions are consecutive token pairs `(keys[i], keys[i+1])` from `reasoning.lean_parts.tokenize(text)`, where both keys are token parts in the supplied codebook (`granularity == "token"`). Training transition counts count all such held-codebook token transitions in the training files. The **context vocabulary** `C` is the `min(1024, number of distinct first parts)` token parts with the largest training outgoing transition count, ties by part key ascending.
 
@@ -124,26 +124,28 @@ No Lean file is created or changed this round. The diagnostic is finite integer 
 
 ## 8. The result
 
-**Measured 21 December 2026 (Phase 434).** **B1, B2, B3, B4, B5, B6, B7 and B8 met.** All eight marks are met 8/8. The supplied item and the Lean tree are unchanged; no held check ran, no stored measurement was retaken and no Lean verification is claimed.
+**Measured 21 December 2026 (Phase 434); recomputed 31 December 2026 (Phase 544) on the 444-file tree.** **B1, B2, B3, B4, B5, B6, B7 and B8 met.** All eight marks are met 8/8. The supplied item and the Lean tree are unchanged; no held check ran, no stored measurement was retaken and no Lean verification is claimed.
 
-* **Corpus and split (B1).** The current Lean tree has 438 `.lean` files; every one lexes back to its exact text (365 of 365 training files and 73 of 73 test files). The declared SHA-256 path rule gives 365 training files and 73 test files, disjoint and complete. The training files hold 1,273,250 held-codebook token transitions. The supplied codebook bytes, the Lean tree digest and the supplied item's cache status are unchanged before and after; the codebook digest is `e1a3ad26b91a9d43b8e42b6ba0091048cc17c80edd5904183e4aa129bfe833b0`.
-* **Raw features (B2).** The context vocabulary is the top 1,024 token parts by training outgoing transition count. Every one has a 24-integer vector: 8 role coordinates and 16 landmark co-occurrence coordinates with window 40. The training files supply 720,077 structural tokens; the top landmarks begin `sym:,` (51,612), `sym:(` (50,534) and `sym:)` (50,534). All vectors are 24 integers, and no test file is read to build them.
+* **Corpus and split (B1).** The current Lean tree has 444 `.lean` files; every one lexes back to its exact text (370 of 370 training files and 74 of 74 test files). The declared SHA-256 path rule gives 370 training files and 74 test files, disjoint and complete. The training files hold 1,290,706 held-codebook token transitions. The supplied codebook bytes, the Lean tree digest and the supplied item's cache status are unchanged before and after; the codebook digest is `e1a3ad26b91a9d43b8e42b6ba0091048cc17c80edd5904183e4aa129bfe833b0`.
+* **Raw features (B2).** The context vocabulary is the top 1,024 token parts by training outgoing transition count. Every one has a 24-integer vector: 8 role coordinates and 16 landmark co-occurrence coordinates with window 40. The training files supply 730,273 structural tokens; the top landmarks begin `sym:,` (52,024), `sym:(` (51,188) and `sym:)` (51,188). All vectors are 24 integers, and no test file is read to build them.
 * **Codebook and classes (B3).** The codebook has 39,992 parts, 39,992 distinct Leech addresses, every address in `leech2.in_leech`, and every energy equals `norm2 // 8`. The current class words occupy 39,390 classes with occupancy `{1:38801, 2:577, 3:11, 4:1}`. The unique assignment has 39,992 distinct 24-bit words, keeps the first part key of each current class, and changes 602 parts from the current words (7 of them in the 1,024-part context set). To keep every first owner's word, all current class words are reserved before a colliding part takes a word outside the current occupied set; only 7 repaired words touch the context vocabulary, and none changes a prediction. The random control has the same word multiset and differs from the unique assignment.
-* **Prediction (B4, B5).** On the same 228,075 held-out transitions the exact top-1 results are:
+* **Prediction (B4, B5).** On the same 232,995 held-out transitions the exact top-1 results are:
 
 | scheme | hits | total | exact hit rate | 1dp |
 |---|---:|---:|---:|---:|
-| `plain_text` | 93,743 | 228,075 | `93743/228075` | 41.1 % |
-| `raw_features` | 77,656 | 228,075 | `77656/228075` | 34.0 % |
-| `current_codebook` | 77,147 | 228,075 | `77147/228075` | 33.8 % |
-| `current_class` | 71,392 | 228,075 | `71392/228075` | 31.3 % |
-| `unique_class` | 71,392 | 228,075 | `71392/228075` | 31.3 % |
-| `random_class` | 74,869 | 228,075 | `74869/228075` | 32.8 % |
+| `plain_text` | 95,931 | 232,995 | `31977/77665` | 41.2 % |
+| `raw_features` | 79,327 | 232,995 | `79327/232995` | 34.0 % |
+| `current_codebook` | 78,872 | 232,995 | `78872/232995` | 33.9 % |
+| `current_class` | 73,231 | 232,995 | `73231/232995` | 31.4 % |
+| `unique_class` | 73,231 | 232,995 | `73231/232995` | 31.4 % |
+| `random_class` | 76,510 | 232,995 | `76510/232995` | 32.8 % |
 
-  The exact differences are: raw features minus plain text `-16087`; current codebook minus plain text `-16596`; current class minus plain text `-22351`; unique class minus plain text `-22351`; random class minus plain text `-18874`; unique class minus current class `0`; random class minus unique class `+3477`. Plain text has the most hits. The current codebook has 509 fewer hits than the raw features and 5,755 more than the current class words. The unique repair changes no hits here, though it changes 7 context words. The random-class control has 3,477 more hits than the current class words; therefore this Hamming class geometry does not carry the current class placement, and the random control is not the floor on this task. The only claim made is the measured comparison above.
+  The exact differences are: raw features minus plain text `-16604`; current codebook minus plain text `-17059`; current class minus plain text `-22700`; unique class minus plain text `-22700`; random class minus plain text `-19421`; unique class minus current class `0`; random class minus unique class `+3279`. Plain text has the most hits. The current codebook has 455 fewer hits than the raw features and 5,641 more than the current class words. The unique repair changes no hits here, though it changes 7 context words. The random-class control has 3,279 more hits than the current class words; therefore this Hamming class geometry does not carry the current class placement, and the random control is not the floor on this task. The only claim made is the measured comparison above.
 * **Controls, refusals and exactness (B6, B7).** The three declared perturbations are refused: a changed transition count, a duplicate unique class word, and a random control that equals the unique assignment. The stored old-corpus move models are not read, no stored measurement is retaken, no held check runs and no Lean verification is claimed. The new module has 0 float sites, 0 certain float divisions, no supplied import and no NumPy, SciPy, random, statistics or decimal import. The supplied files are unchanged and no cache exists under the supplied item.
 * **Answering path and tests (B8).** `tool leech ablation [topic]` has the topics `diagnostic`, `schemes`, `result` and `refusals`, with four English routes; `tools leech-ablation [what] --json` answers in text and JSON; 8 focused tests in `tests/test_leech_ablation.py` pass. The result answers the user's diagnostic question without claiming an application or speed gain.
 
-**What this says about the next step.** On this held-out next-part task, plain text is the strongest of the six. The current codebook is close to the raw 24-integer features (509 hits behind) and well ahead of the current class words. The class layer is not carrying more predictive signal than a random permutation of its words on this test, and making the class words unique does not change the result because the collisions are few and none of the 7 context repairs changes a prediction. A next attempt should not treat the current class words as a useful semantic space; it should test deliberate class placement on a task that uses the algebra (XOR, pairing, batch comparison), not assume that uniqueness alone helps.
+**What this says about the next step.** On this held-out next-part task, plain text is the strongest of the six. The current codebook is close to the raw 24-integer features (455 hits behind) and well ahead of the current class words. The class layer is not carrying more predictive signal than a random permutation of its words on this test, and making the class words unique does not change the result because the collisions are few and none of the 7 context repairs changes a prediction. A next attempt should not treat the current class words as a useful semantic space; it should test deliberate class placement on a task that uses the algebra (XOR, pairing, batch comparison), not assume that uniqueness alone helps.
 
 *Last altered 21 December 2026 (Phase 434: §8 result and Tier 0 completed; marks B1-B8 met).*
+
+*Last altered 31 December 2026 (Phase 544: §8 and Tier 0 recomputed on the 444-file tree after two further Lean modules were added; split 370 train / 74 test; all eight marks B1-B8 met).*

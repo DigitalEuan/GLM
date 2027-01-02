@@ -1,0 +1,32 @@
+{
+ "bits_erased": 0,
+ "break_even_ancilla_bits_for_one_extra_operation": {
+  "decimal": 85336.74743249879,
+  "fraction": "356213252418490968077785847648876706120125644800000000000/4174207046035531476720780087275990324047056484669973"
+ },
+ "clean_ancilla_states_checked": 8,
+ "copy_out_costs_operation_equivalents": {
+  "decimal": 2.0,
+  "fraction": "2"
+ },
+ "copy_out_operations_needed": 2,
+ "dirty_ancilla_is_cheaper": false,
+ "dirty_ancilla_states_checked": 56,
+ "initialisation_bits_this_avoids": 3,
+ "initialisation_heat_avoided_J": {
+  "decimal": 8.612936655236172e-21,
+  "fraction": "4174207046035531476720780087275990324047056484669973/484643880841484310309912717889628171592007680000000000000000000000000000"
+ },
+ "initialisation_saved_operation_equivalents": {
+  "decimal": 3.515484349075988e-05,
+  "fraction": "4174207046035531476720780087275990324047056484669973/118737750806163656025928615882958902040041881600000000000"
+ },
+ "map_is_a_bijection": true,
+ "mask": "011",
+ "round_trip_is_exact": true,
+ "states_returned_by_applying_it_twice": 64,
+ "visible_result_correct_with_a_clean_ancilla": true,
+ "visible_result_is_a_xor_f_with_a_dirty_ancilla": true,
+ "what_it_means": "the workspace can be used dirty and left dirty: no initialisation, no erasure, exact return -- but the saving is erasure and the price is operations",
+ "workspace_states": 64
+}

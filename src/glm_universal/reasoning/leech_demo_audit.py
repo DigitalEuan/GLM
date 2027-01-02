@@ -28,7 +28,7 @@ Marks M1-M6 are declared here, before the supplied files are read.
 from __future__ import annotations
 
 import ast
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 import re
 from collections import Counter
@@ -147,7 +147,7 @@ def folder_snapshot() -> Dict[str, Any]:
     """File count, byte count, digest, cache, parse and old-path facts."""
     root = demo_dir()
     pairs = _folder_pairs()
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     total_bytes = 0
     kinds: Counter = Counter()
     parse_errors: List[str] = []

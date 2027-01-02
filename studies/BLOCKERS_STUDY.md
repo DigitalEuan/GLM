@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Every blocker names a measurement: the pre-registered language probe scores 2 correct, 1 wrong and 31 refused of 34 against a declared pass mark, so it fails; the lexicon now holds 62 of the 127 words the probe uses and widening it moved the score by nothing, so the binding blocker is the parser rather than the vocabulary; and of this round's measured results 7 of the 11 derive an answer rather than look one up.
+
+
 *Last altered 15 December 2026 (Phase 296: the probe gains seven school-operation questions, with the pass mark declared again at 17 of 34 before the widened run; the grammar-alone run reads 2 correct, 1 wrong and 31 refused of 34, while the question path reads 33 correct, 0 wrong and 1 refusal with all 34 paraphrases kept.)*
 
 *Last altered 15 December 2026 (Phase 286: the probe gains six questions for the six laws the typed planner gained on 14 December 2026, with the pass mark declared again before the widened run; the grammar-alone run reads 2 correct, 1 wrong and 23 refused of 26.)*

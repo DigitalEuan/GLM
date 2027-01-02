@@ -7,6 +7,10 @@ the 15 questions and 6 controls.  The marks R1-R8 are declared in
 ``LEECH_ROUND_STUDY`` section 3 before the module exists.
 
 *Created 21 December 2026 (Phase 436).*
+*Altered 31 December 2026 (Phase 544): the Lean tree now holds 444 files after
+`Attention.lean` and `HiddenMemory.lean` are added.*
+*Altered 31 December 2026 (Phase 540): the four supplied dimensions_aristotle
+modules are installed.*
 """
 
 from __future__ import annotations
@@ -85,7 +89,7 @@ def test_claimed_port_is_absent_from_the_tree(report):
     assert port["provisional_mentions"] == 0
     assert port["patch"] == {"sections": 37, "new_files": 13,
                              "binary_files": 2}
-    assert port["tree_lean_files"] == 438
+    assert port["tree_lean_files"] == 444
     assert port["summary_claims_442"] is True
     assert tool_named("leechlean") is None
 

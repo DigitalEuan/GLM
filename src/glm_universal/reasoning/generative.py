@@ -45,6 +45,11 @@ seriously and measures it, in three parts.
 
 Everything is exact (D7): ``int`` and ``Fraction`` only, no RNG -- the probe
 targets come from a documented integer recurrence, not from ``random``.
+
+*Last altered 28 December 2026 (T4: ``exact_snap`` clears the targets to a
+common integer denominator and compares integer squared distances in every
+coset; the fractions were rebuilt for each of the 8192 cosets per target.
+The point, the distance and the tie order are the same.)*
 """
 
 from __future__ import annotations
@@ -52,6 +57,7 @@ from __future__ import annotations
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
+from math import gcd
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -360,15 +366,47 @@ def exact_snap(target: Sequence[Fraction]) -> Dict[str, object]:
 
     Every one of the 4096 codewords and both parities is decoded; the winner
     is the nearest point of the lattice, because the cosets exhaust it.
+
+    The coordinates are cleared to a common denominator once, so every coset
+    comparison is integer arithmetic; the returned distance is exact.
     """
+    values = [t if isinstance(t, Fraction) else Fraction(t) for t in target]
+    scale = 1
+    for value in values:
+        scale = scale * value.denominator // gcd(scale, value.denominator)
+    scaled = [value.numerator * (scale // value.denominator)
+              for value in values]
+    step = 4 * scale
+    half = 8 * scale
     best: Optional[Tuple[int, ...]] = None
-    best_d: Optional[Fraction] = None
+    best_d: Optional[int] = None
     for parity in (0, 1):
+        base_residue = parity % 4
+        other_residue = (parity + 2) % 4
+        want_sum = (4 * parity) % 8
         for mask in GOLAY_MASKS:
-            point, d = _coset_nearest(target, parity, mask)
-            if best_d is None or d < best_d:
-                best, best_d = point, d
-    return {"point": best, "dist2": best_d, "in_lattice": in_leech(best)}
+            point: List[int] = []
+            for i in range(DIM):
+                residue = other_residue if (mask >> i) & 1 else base_residue
+                k = (2 * (scaled[i] - residue * scale) + step) // half
+                point.append(4 * k + residue)
+            if sum(point) % 8 != want_sum:
+                best_i, best_delta, best_penalty = 0, 4, None
+                for i in range(DIM):
+                    diff = point[i] * scale - scaled[i]
+                    for delta in (-4, 4):
+                        moved = diff + delta * scale
+                        penalty = moved * moved - diff * diff
+                        if best_penalty is None or penalty < best_penalty:
+                            best_i, best_delta, best_penalty = i, delta, penalty
+                point[best_i] += best_delta
+            d_int = sum((point[i] * scale - scaled[i]) ** 2
+                        for i in range(DIM))
+            if best_d is None or d_int < best_d:
+                best, best_d = tuple(point), d_int
+    return {"point": best,
+            "dist2": Fraction(best_d, scale * scale),
+            "in_lattice": in_leech(best)}
 
 
 @lru_cache(maxsize=None)

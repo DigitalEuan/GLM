@@ -19,6 +19,18 @@ stay intact; this round's study manifest raises the harvest to 1,704 records.
 
 *Created 17 December 2026 (Phase 319; pre-registered before code).*
 
+*Last altered 1 January 2027 (Phase 606, LANGUAGE_PIN_LEVEL_TWO_STUDY:
+YAML_MINIMUM rises from 542 to 570 and STUDY_MINIMUM from 363 to 391 with
+the study manifests added since Phase 487, so TOTAL_RECORDS reads the live
+1,905; the supplied-YAML census floor follows the live 51 files (2 ToDo,
+48 done) after the supplied Landauer study YAML joined; the declared prose
+minimum, STRUCTURED_TOTAL and prior totals are unchanged).*
+
+*Last altered 28 December 2026 (T12 bookkeeping: YAML_MINIMUM rises from
+541 to 542 and STUDY_MINIMUM from 362 to 363 with the new study manifest, so
+TOTAL_RECORDS reads the live 1,877; the declared prose minimum,
+STRUCTURED_TOTAL and prior totals are unchanged).*
+
 *Last altered 23 December 2026 (Phase 487, COLOUR_CONVERSATION_FULL_STUDY:
 YAML_MINIMUM rises from 535 to 541 and STUDY_MINIMUM from 356 to 362 with
 the new study manifest, so TOTAL_RECORDS reads the live 1,876; the declared
@@ -66,14 +78,16 @@ LEDGER: str = "source_material/INTAKE.yaml"
 #: record of this pattern, because the supplied documents carry no explicit tag.
 PATTERN: str = "yaml:tag"
 
-#: The supplied YAML census declared before the run: at least 50 files -- 2
-#: under ``ToDo/``, 47 under ``done/`` and the ledger -- and at least 78,890
+#: The supplied YAML census declared before the run: at least 51 files -- 2
+#: under ``ToDo/``, 48 under ``done/`` and the ledger -- and at least 78,890
 #: lines read from them, with 0 parse errors.  Amended 17 December 2026
 #: (Phase 324) when the absorbed ``squares_in_squares`` item moved 31 supplied
-#: YAML files from ``ToDo/`` to ``done/``; the total and line floors are unchanged.
-FILES_MINIMUM: int = 50
+#: YAML files from ``ToDo/`` to ``done/``; amended 1 January 2027 (Phase 606)
+#: when the supplied Landauer study YAML joined ``done/`` (50 -> 51 files,
+#: 47 -> 48 done); the line floor is unchanged.
+FILES_MINIMUM: int = 51
 TODO_MINIMUM: int = 2
-DONE_MINIMUM: int = 47
+DONE_MINIMUM: int = 48
 LINE_MINIMUM: int = 78890
 
 #: Positive controls: id, name, YAML text, expected tags (in event order).
@@ -121,8 +135,8 @@ MARKS: Tuple[str, ...] = ("T1", "T2", "T3", "T4", "T5", "T6")
 #: scalar-path records, 75 slice scalars, 2 slice aliases and 40 non-scalar
 #: nodes), and 362 study manifests.
 PROSE_MINIMUM: int = 45
-YAML_MINIMUM: int = 541
-STUDY_MINIMUM: int = 362
+YAML_MINIMUM: int = 570
+STUDY_MINIMUM: int = 391
 
 #: The structured harvest total, declared from Phase 302; leveled to the live
 #: 1,290 in Phase 478.

@@ -17,6 +17,48 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.48 part B:
   plan ``source-refusal`` and empty faculty, and the grammar-alone probe
   stays at 2 of 34 correct, 1 wrong and 31 refused canonical (2 correct,
   0 wrong and 32 refused paraphrased; 31 stable).
+
+*Last altered 2 January 2027 (Phase 619, GROUP_BLOCK_DERIVATION_STUDY: the
+`group-block` derive plan moves `chem-group` from table to derive on both
+sides, so `by_faculty` is derive 26 / table 4 on both sides while the reader
+split stays typed planner 30 correct / 1 refused, nl composition 2, grammar 1
+on both sides, `plans_named` stays 31 and 31, and the reach totals and the
+named sky refusal are unchanged).*
+
+*Last altered 2 January 2027 (Phase 618, RETURNS_DERIVATION_STUDY: the
+`returns-derive` derive plan moves `prog-behaviour` from table to derive on
+both sides, so `by_faculty` is derive 25 / table 5 on both sides while the
+reader split stays typed planner 30 correct / 1 refused, nl composition 2,
+grammar 1 on both sides, `plans_named` stays 31 and 31, and the reach totals
+and the named sky refusal are unchanged).*
+
+*Last altered 2 January 2027 (Phase 617, RUNG_COUNT_DERIVATION_STUDY: the
+`rung-count` derive plan moves `prog-count` from table to derive on both
+sides, so `by_faculty` is derive 24 / table 6 on both sides while the reader
+split stays typed planner 30 correct / 1 refused, nl composition 2, grammar 1
+on both sides, `plans_named` stays 31 and 31, and the reach totals and the
+named sky refusal are unchanged).*
+
+*Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: the
+`dimension-derive` plan moves the canonical `phys-dimension` answer from
+nl composition to the typed planner, so canonical typed planner reads 30
+correct / 1 refused and nl composition 2, paraphrased typed planner stays 30
+correct / 1 refused and nl composition 2, `by_faculty` is derive 23 / table
+7 on both sides, and `plans_named` is 31 and 31; the reach totals and the
+named sky refusal are unchanged).*
+
+*Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: the
+`prime-limit` and `law-derivation` plans move one ordinary field question and
+the seven derivation-law answers to the typed planner with `derive` faculty,
+so typed planner reads 29 and 30, `by_faculty` is derive 22 / table 7 and
+8, and `plans_named` is 30 and 31, while the reach totals and the named sky
+refusal are unchanged).*
+
+*Last altered 30 December 2026 (T12: the `prog-python` probe now reaches the
+program register through `tool source`, so its two wordings are counted under
+`grammar` by `derive_dashboard.reader_of` -- a routed answer with no typed
+plan -- which gives typed planner 22 and 23, grammar 1 on both sides,
+`by_faculty` table 8 and `plans_named` 23 and 24).*
 """
 
 from __future__ import annotations
@@ -122,17 +164,18 @@ def test_the_reach_figures_hold_with_the_named_refusal(session):
         "paraphrased": {"surface": "planner", "reader": "typed planner",
                         "plan": "source-refusal", "faculty": ""}}
     assert got["by_reader"]["canonical"] == {
-        "typed planner": {"correct": 23, "wrong": 0, "refused": 1},
-        "nl composition": {"correct": 3, "wrong": 0, "refused": 0},
-        "frames": {"correct": 7, "wrong": 0, "refused": 0}}
-    assert got["by_reader"]["paraphrased"] == {
-        "typed planner": {"correct": 24, "wrong": 0, "refused": 1},
+        "typed planner": {"correct": 30, "wrong": 0, "refused": 1},
         "nl composition": {"correct": 2, "wrong": 0, "refused": 0},
-        "frames": {"correct": 7, "wrong": 0, "refused": 0}}
+        "grammar": {"correct": 1, "wrong": 0, "refused": 0}}
+    assert got["by_reader"]["paraphrased"] == {
+        "typed planner": {"correct": 30, "wrong": 0, "refused": 1},
+        "nl composition": {"correct": 2, "wrong": 0, "refused": 0},
+        "grammar": {"correct": 1, "wrong": 0, "refused": 0}}
     assert got["by_frame"]["canonical"].get("source-refusal") == 1
     assert got["by_frame"]["paraphrased"].get("source-refusal") == 1
-    assert got["by_faculty"]["canonical"] == {"derive": 14, "table": 9}
-    assert got["plans_named"] == {"canonical": 24, "paraphrased": 25}
+    assert got["by_faculty"]["canonical"] == {"derive": 26, "table": 4}
+    assert got["by_faculty"]["paraphrased"] == {"derive": 26, "table": 4}
+    assert got["plans_named"] == {"canonical": 31, "paraphrased": 31}
 
 
 def test_the_grammar_alone_probe_is_unchanged(session):

@@ -1,6 +1,9 @@
 """``glm_universal.reasoning.evidence_in_use_study`` -- the marks of
 ``studies/EVIDENCE_IN_USE_STUDY.md`` (Phase 171).
 
+*Last altered 1 January 2027 (Phase 572: the per-question block includes the
+reads made before it starts, through the recorder armed at package import).*
+
 *Last altered 9 December 2026 (the settling round): the machine-reading
 baseline is a record of the same answers, not an input to them, and is no
 longer counted among the stores this census quotes -- counting it made a cycle
@@ -79,7 +82,7 @@ def result_row(question: str) -> Dict[str, object]:
     """One evaluation question through ``GLM.routed_result`` (no replay: the
     replay is the gate's, U4); the stored measurements it read are kept under
     ``_quoted`` (Phase 174)."""
-    with qm.recording() as seen:
+    with qm.recording(include_prior=True) as seen:
         row = _result_row(question)
     row["_quoted"] = sorted(seen)
     return row

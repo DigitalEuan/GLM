@@ -27,6 +27,9 @@ Exactness
 ---------
 Integers only: rung costs, counts and edit distances.  No float, no random
 source and no digest beyond the cache guard.
+
+*Last altered 31 December 2026 (Phase 553: the digest covers every per-study
+store the answers quote, by pattern; the stored payload is unchanged).*
 """
 
 from __future__ import annotations
@@ -37,6 +40,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from .. import integrity
+from .. import quoted_measurements as qm
 from ..runtime import escalation_loop as esl
 
 __all__ = [
@@ -309,9 +313,12 @@ _SOURCES: Tuple[str, ...] = (
 
 
 def module_digest() -> str:
-    """One digest over the sources this measurement is taken from."""
+    """One digest over the sources this measurement is taken from and every
+    per-study store its answers quote (Phase 553)."""
     root = Path(__file__).resolve().parent.parent
-    return integrity.tree_digest([root / name for name in _SOURCES], root)
+    names = set(_SOURCES) | set(qm.store_digest(DATA_PATH))
+    return integrity.tree_digest([root / name for name in sorted(names)],
+                                 root)
 
 
 def _freeze(value: object) -> object:

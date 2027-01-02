@@ -1,0 +1,233 @@
+[
+ {
+  "domain": 8,
+  "erased_lower": 0,
+  "erased_upper": 0,
+  "erases_exactly": 0,
+  "exact": true,
+  "image": 8,
+  "is_constant": false,
+  "landauer_J_lower": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_J_upper": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_is_zero": true,
+  "operation": "identity",
+  "reversible": true,
+  "window_bits": 3
+ },
+ {
+  "domain": 8,
+  "erased_lower": 0,
+  "erased_upper": 0,
+  "erases_exactly": 0,
+  "exact": true,
+  "image": 8,
+  "is_constant": false,
+  "landauer_J_lower": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_J_upper": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_is_zero": true,
+  "operation": "not first bit",
+  "reversible": true,
+  "window_bits": 3
+ },
+ {
+  "domain": 8,
+  "erased_lower": 0,
+  "erased_upper": 0,
+  "erases_exactly": 0,
+  "exact": true,
+  "image": 8,
+  "is_constant": false,
+  "landauer_J_lower": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_J_upper": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_is_zero": true,
+  "operation": "toffoli",
+  "reversible": true,
+  "window_bits": 3
+ },
+ {
+  "domain": 8,
+  "erased_lower": 0,
+  "erased_upper": 0,
+  "erases_exactly": 0,
+  "exact": true,
+  "image": 8,
+  "is_constant": false,
+  "landauer_J_lower": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_J_upper": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_is_zero": true,
+  "operation": "fredkin",
+  "reversible": true,
+  "window_bits": 3
+ },
+ {
+  "domain": 8,
+  "erased_lower": 0,
+  "erased_upper": 0,
+  "erases_exactly": 0,
+  "exact": true,
+  "image": 8,
+  "is_constant": false,
+  "landauer_J_lower": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_J_upper": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_is_zero": true,
+  "operation": "gate round (toffoli then fredkin)",
+  "reversible": true,
+  "window_bits": 3
+ },
+ {
+  "domain": 8,
+  "erased_lower": 3,
+  "erased_upper": 3,
+  "erases_exactly": 3,
+  "exact": true,
+  "image": 1,
+  "is_constant": true,
+  "landauer_J_lower": {
+   "decimal": 8.612936655236172e-21,
+   "fraction": "4174207046035531476720780087275990324047056484669973/484643880841484310309912717889628171592007680000000000000000000000000000"
+  },
+  "landauer_J_upper": {
+   "decimal": 8.612936655236172e-21,
+   "fraction": "834841409207106295345160507049825558631452708553489/96928776168296862061982543577925634318401536000000000000000000000000000"
+  },
+  "landauer_is_zero": false,
+  "operation": "clear to 000",
+  "reversible": false,
+  "window_bits": 3
+ },
+ {
+  "domain": 8,
+  "erased_lower": 3,
+  "erased_upper": 3,
+  "erases_exactly": 3,
+  "exact": true,
+  "image": 1,
+  "is_constant": true,
+  "landauer_J_lower": {
+   "decimal": 8.612936655236172e-21,
+   "fraction": "4174207046035531476720780087275990324047056484669973/484643880841484310309912717889628171592007680000000000000000000000000000"
+  },
+  "landauer_J_upper": {
+   "decimal": 8.612936655236172e-21,
+   "fraction": "834841409207106295345160507049825558631452708553489/96928776168296862061982543577925634318401536000000000000000000000000000"
+  },
+  "landauer_is_zero": false,
+  "operation": "set to 111",
+  "reversible": false,
+  "window_bits": 3
+ },
+ {
+  "domain": 8,
+  "erased_lower": 1,
+  "erased_upper": 1,
+  "erases_exactly": 1,
+  "exact": true,
+  "image": 4,
+  "is_constant": false,
+  "landauer_J_lower": {
+   "decimal": 2.870978885078724e-21,
+   "fraction": "4174207046035531476720780087275990324047056484669973/1453931642524452930929738153668884514776023040000000000000000000000000000"
+  },
+  "landauer_J_upper": {
+   "decimal": 2.870978885078724e-21,
+   "fraction": "834841409207106295345160507049825558631452708553489/290786328504890586185947630733776902955204608000000000000000000000000000"
+  },
+  "landauer_is_zero": false,
+  "operation": "AND with 011 in place",
+  "reversible": false,
+  "window_bits": 3
+ },
+ {
+  "domain": 8,
+  "erased_lower": 2,
+  "erased_upper": 2,
+  "erases_exactly": 2,
+  "exact": true,
+  "image": 2,
+  "is_constant": false,
+  "landauer_J_lower": {
+   "decimal": 5.741957770157448e-21,
+   "fraction": "4174207046035531476720780087275990324047056484669973/726965821262226465464869076834442257388011520000000000000000000000000000"
+  },
+  "landauer_J_upper": {
+   "decimal": 5.741957770157448e-21,
+   "fraction": "834841409207106295345160507049825558631452708553489/145393164252445293092973815366888451477602304000000000000000000000000000"
+  },
+  "landauer_is_zero": false,
+  "operation": "OR with 011 in place",
+  "reversible": false,
+  "window_bits": 3
+ },
+ {
+  "domain": 8,
+  "erased_lower": 1,
+  "erased_upper": 1,
+  "erases_exactly": 1,
+  "exact": true,
+  "image": 4,
+  "is_constant": false,
+  "landauer_J_lower": {
+   "decimal": 2.870978885078724e-21,
+   "fraction": "4174207046035531476720780087275990324047056484669973/1453931642524452930929738153668884514776023040000000000000000000000000000"
+  },
+  "landauer_J_upper": {
+   "decimal": 2.870978885078724e-21,
+   "fraction": "834841409207106295345160507049825558631452708553489/290786328504890586185947630733776902955204608000000000000000000000000000"
+  },
+  "landauer_is_zero": false,
+  "operation": "erase the first bit in place",
+  "reversible": false,
+  "window_bits": 3
+ },
+ {
+  "domain": 64,
+  "erased_lower": 0,
+  "erased_upper": 0,
+  "erases_exactly": 0,
+  "exact": true,
+  "image": 64,
+  "is_constant": false,
+  "landauer_J_lower": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_J_upper": {
+   "decimal": 0.0,
+   "fraction": "0"
+  },
+  "landauer_is_zero": true,
+  "operation": "AND with 011 into an ancilla",
+  "reversible": true,
+  "window_bits": 6
+ }
+]

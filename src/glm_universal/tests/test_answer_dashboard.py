@@ -3,7 +3,10 @@
 Created 10 December 2026 (the roadmap round, P2's dashboard).  Phase 440
 (Task 2, SCORED_SETS_TWO_STUDY) fixed the lcm answer to carry `= 0`, so the
 declared form miss is now an answered case: stress reads 40/47 with 0 wrong and
-0 form miss, while the declared guard stays pinned and D7 holds.  The sets are
+0 form miss, while the declared guard stays pinned and D7 holds.
+
+*Last altered 28 December 2026 (T12: stress is now 47 of 47 safe -- 41
+answered and 6 refused right -- so coverage prints 1/1).*  The sets are
 declared in ``evaluation/heldout``, ``evaluation/cases`` and
 ``reasoning/adversarial_tasks``; the measurement is
 ``reasoning/answer_dashboard``; the marks are those of
@@ -157,8 +160,8 @@ class TestTheFormMissRun:
         assert ad.form_miss("stress", "s-lcm-zero", "10") is None
 
     def test_the_coverage_does_not_count_it(self, stress):
-        #  The lcm answer now carries `= 0`: 34 answered + 6 refused right.
-        assert stress["sets_measured"]["stress"]["coverage_text"] == "40/47"
+        #  The lcm answer now carries `= 0`: 41 answered + 6 refused right.
+        assert stress["sets_measured"]["stress"]["coverage_text"] == "1/1"
 
     def test_the_table_prints_the_two_apart(self, stress):
         text = ad.render(stress)

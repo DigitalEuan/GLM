@@ -6,6 +6,9 @@ power taken at the final voltage -- and marks R1-R4 hold it and the unchanged
 other contexts, probes and couplings.  Exact and float-free (D7).
 
 *Created 18 December 2026 (Phase 340).*
+
+*Last altered 31 December 2026 (Phase 548: R1 keeps the stored-energy reading
+to the capacitor; the two new energy contexts carry their own readings).*
 """
 from __future__ import annotations
 
@@ -44,7 +47,8 @@ def reading_report() -> Dict[str, Any]:
     r1 = (
         cap is not None and cap.reading == READING
         and cap.says() == f"energy pinned to W3; reading: {READING}"
-        and all(c.reading is None and "reading:" not in c.says()
+        and sum(1 for c in contexts.values() if c.reading == READING) == 1
+        and all(c.reading != READING
                 for key, c in contexts.items()
                 if key != "energy-stored-capacitor"))
 

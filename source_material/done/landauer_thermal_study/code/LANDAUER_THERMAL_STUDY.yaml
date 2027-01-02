@@ -1,0 +1,124 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 29 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 6 of 6 declared marks hold, 3 of them confirming the expected answer and 3 qualifying
+  or refuting it; `k_B T ln 2` at the layer's 300 K is bracketed to `[2.8710e-21, 2.8710e-21] J` with
+  relative width `3.4544e-42`, and the switching-to-Landauer ratio per operation is exactly `85336.75`.
+directives:
+- D7
+- D21
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - corpus/study_manifest.py
+  - figures.py
+  - reasoning/landauer_thermal.py
+  - reasoning/pcgs.py
+  - reasoning/reversible.py
+  - reasoning/substrate_cognition.py
+  - runtime/toolbox.py
+  - substrate/golay_decode.py
+  - substrate/mog.py
+  lean:
+  - PCGS
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: LANDAUER_THERMAL_STUDY.md
+  test:
+  - test_figures.py
+  - test_landauer_thermal.py
+  - test_repository_hygiene.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: LANDAUER_THERMAL_STUDY
+junctions: []
+last_altered: 29 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  - L6
+  met:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  - L6
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can reversible bit operations reduce computational temperature — Landauer's principle — when
+  the question is put to the GLM's own substrate rather than argued?
+recomputed_by: '`glm_universal.reasoning.landauer_thermal.landauer_thermal_report`'
+related:
+- THERMO_FRICTION_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-was-used-and-what-was-not-substituted
+  heading: 1. What was used, and what was not substituted
+- anchor: 2-the-definition-of-erasure-fixed-before-measuring
+  heading: 2. The definition of erasure, fixed before measuring
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-the-questions
+  heading: 5. The questions
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+- anchor: 9-what-was-run-and-what-was-not
+  heading: 9. What was run, and what was not
+- anchor: 10-what-the-answer-means
+  heading: 10. What the answer means
+- anchor: 11-the-optimal-operational-procedure-added-29-december-2026
+  heading: 11. The optimal operational procedure (added 29 December 2026)
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Landauer thermal: whether reversible bit operations reduce computational temperature'
+verdict: 'Yes on the Landauer component and no on the total, and the two halves separate cleanly. Every
+  reversible operation the substrate carries — the identity, the bit flip, Toffoli, Fredkin, the gate
+  round, and masking into an ancilla — erases **exactly 0 bits** over its whole enumerated domain and
+  therefore forces **exactly 0 J** of Landauer heat, where the same work done irreversibly erases 8 bits
+  and forces at least `2.2968e-20 J` (marks L1, L2, L3 met). But at the CMOS constants this package already
+  states — `C V²/2 = 2.4500e-16 J` per switching event — one switching event costs **85,336.75 times**
+  the Landauer price of erasing a bit, so the reversible route, which needs 16 operations where the irreversible
+  route needs 8, dissipates *more*: `3.9200e-15 J` against `1.9600e-15 J`, and its temperature rise is
+  `4.8069e-12 K` against `2.4035e-12 K`. The total temperature goes **up**, not down (L4). Three further
+  findings qualify the claim: a bit flip is not an erasure, so binary and Gray counting both erase nothing
+  and Gray''s advantage is switching energy alone (L5); a carrier held inside the Golay code pays **12
+  bits** of erasure at every normalisation that no reversible gate sequence can avoid, because the gates
+  do not conserve the syndrome (L6); and the erasure reversibility avoids is deferred rather than escaped,
+  falling due in full when the ancilla is reclaimed.'
+wobble_deps: []

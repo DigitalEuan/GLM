@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** A reading of every claim in the three documents placed at the repository root on 14 December 2026 against this tree: 22 verified, 7 corrected, 9 unchecked of 38 claims.
+
+
 *Last altered 25 December 2026 (repository check: tier-0 block added so the tier contract holds).*
 
 *Created 14 December 2026. Last altered 15 December 2026.*

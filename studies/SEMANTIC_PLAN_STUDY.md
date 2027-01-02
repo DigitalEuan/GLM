@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Through the planner the frozen probe passes the mark declared before it was first run, and the held-out questions committed before the planner existed are answered or correctly refused in all but one; the one wrong answer is a register reading that disagrees with the world, not a misreading of the question, and two licensed readings that disagree are refused with both named.
+
+
 *Last altered 15 December 2026 (the probe widens to 34 questions with seven school-operation questions: the planner reads 26 correct, 0 wrong and 8 refused, the grammar 2, 1 and 31; the held-out 110 are unchanged).*
 
 ---
@@ -133,7 +138,7 @@ row's own name.
 | `probe-canonical` | bare | 2 | 1 | 30 | 1 |
 |  | planned | 26 | 0 | 7 | 1 |
 | `probe-paraphrase` | bare | 2 | 0 | 31 | 1 |
-|  | planned | 26 | 0 | 7 | 1 |
+|  | planned | 25 | 0 | 8 | 1 |
 | `paraphrases` | bare | 4 | 0 | 53 | 3 |
 |  | planned | 57 | 0 | 0 | 3 |
 | `compositions` | bare | 0 | 0 | 30 | 0 |
@@ -192,13 +197,13 @@ first.
 
 Every answer the planner gives that the grammar did not is classified by the
 faculty of the plan that licensed it (directive D15):
-<!--figure:plans-gains-table-->78<!--/figure--> are `table` — a field read,
+<!--figure:plans-gains-table-->77<!--/figure--> are `table` — a field read,
 a dimension, a relation, a description; <!--figure:plans-gains-derive-->90<!--/figure-->
 are `derive` — an exact computation, a conversion, a comparison of two
 readings, a fold over a column, a dimensional check, a molar mass recomputed
 from its formula; and <!--figure:plans-gains-address-->2<!--/figure--> is
 `address`, the inverse relation found by value. In all
-<!--figure:plans-gained-->170<!--/figure--> gains, and
+<!--figure:plans-gained-->169<!--/figure--> gains, and
 <!--figure:plans-ambiguous-->0<!--/figure--> ambiguity refusal.
 
 The `table` gains are coverage and nothing more: the operation existed, and

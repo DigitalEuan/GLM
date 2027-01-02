@@ -1,0 +1,150 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 31 December 2026 (Phase 555: wheel measured; W7 missed).
+
+controls:
+- kind: perturbation
+  description: "Argument swap, bilinearity, parallel, orthogonal and zero-vector controls on the declared rational vectors."
+  margin: "Componentwise exact equality; zero mismatches."
+- kind: perturbation
+  description: "Cyclic coordinate rotation and positive rational scaling of one argument."
+  margin: "Scalar and sparse wedge norm unchanged; normalized readout Q_S unchanged."
+- kind: reshuffle
+  description: "Fixed deterministic permutation of the candidate list order."
+  margin: "Winner unchanged on all 35 items and declared probes; ties remain by label."
+- kind: chance_baseline
+  description: "Fixed cyclic label-position picker, plus re-measured scalar-only inner-product selector and shipped nearest selector on the same 35 analogy items."
+  margin: "Chance expected 1 of 35; wheel must answer at least 27 of 35 to claim a gain over the nearest baseline of 26."
+- kind: perturbation
+  description: "Giant-decoy register: eight orthogonal semantic directions at radii 1, 8, 64 and 512, with four giant decoys at radius 1,000,000."
+  margin: "At least 7 of 8 semantic top-1 and at most 1 of 8 giant capture."
+deciding_figure: '9 of 35 analogy items for the wheel (chemistry 4/12, lexicon 5/10, physics 0/13
+  with all 13 physics rows refused and 0 wrong; 13 refusals and 13 wrong in total), against nearest
+  26 of 35, scalar-only 0 of 35 and chance 0 of 35; all checks A1-A7 pass; giant decoy semantic
+  8 of 8 and giant capture 0 of 8; 0 float sites and 0 certain float divisions; 7 of 8 marks W1-W6
+  and W8 met, W7 missed.'
+directives:
+- D7
+- D13
+- D21
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/metric.py
+  - reasoning/product.py
+  - reasoning/register_mix.py
+  - runtime/scalar_wedge_report.py
+  - sandbox/aggregation_bench.py
+  - wheels/scalar_wedge.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: SCALAR_WEDGE_STUDY.md
+  test:
+  - test_scalar_wedge.py
+  - test_wiring_round.py
+  wheel: []
+follow_ups:
+- question: "Does a revised readout or candidate treatment recover the 13 refused physics rows and raise the wheel above the declared 27 of 35 bar?"
+  status: open
+hand_fields: []
+id: SCALAR_WEDGE_STUDY
+junctions: []
+last_altered: 31 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - W1
+  - W2
+  - W3
+  - W4
+  - W5
+  - W6
+  - W7
+  - W8
+  met:
+  - W1
+  - W2
+  - W3
+  - W4
+  - W5
+  - W6
+  - W8
+  missed:
+  - W7
+perturbations:
+- name: "argument swap and bilinearity"
+  declared_before: true
+  pass_mark: "w(u,v) = -w(v,u), w(u,u) = 0, linear in each argument, exact equality"
+- name: "parallel, orthogonal and zero vectors"
+  declared_before: true
+  pass_mark: "wedge zero for parallel and zero vectors; expected nonzero component for e_0 and e_1"
+- name: "cyclic coordinate rotation"
+  declared_before: true
+  pass_mark: "scalar and sparse wedge norm unchanged exactly"
+- name: "positive rational scaling"
+  declared_before: true
+  pass_mark: "normalized readout Q_S unchanged exactly"
+- name: "candidate order permutation"
+  declared_before: true
+  pass_mark: "winner unchanged on all items"
+- name: "giant-decoy register"
+  declared_before: true
+  pass_mark: "at least 7 of 8 semantic top-1 and at most 1 of 8 giant capture"
+phase: 0
+predecessors: []
+question: Can an exact scalar-plus-sparse-cyclic-wedge wheel on 24-dimensional carriers pass its
+  antisymmetry and exactness checks, recover semantic rows on the giant-decoy probe, and beat or
+  match the shipped nearest and scalar-only selectors on the same 35 analogy items under a bar
+  declared before any wheel code exists?
+recomputed_by: '`glm_universal.runtime.scalar_wedge_report.scalar_wedge_report`'
+related:
+- AGGREGATION_BENCH_STUDY
+- ATTENTION_SIMULATOR_STUDY
+- REGISTER_MIX_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers-and-what-followed
+  heading: 1. What this study pre-registers and what followed
+- anchor: 2-exact-wheel-definition
+  heading: 2. Exact wheel definition
+- anchor: 3-antisymmetry-and-exactness-checks
+  heading: 3. Antisymmetry and exactness checks
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-comparison-on-the-same-35-analogy-items
+  heading: 5. Comparison on the same 35 analogy items
+- anchor: 6-marks-declared-before-code
+  heading: 6. Marks declared before code
+- anchor: 7-what-this-study-does-not-claim
+  heading: 7. What this study does not claim
+- anchor: 8-files-and-status
+  heading: 8. Files and status
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Scalar plus sparse cyclic wedge wheel — pre-registered comparison and miss
+verdict: 'Measured miss. The exact scalar-plus-sparse-cyclic-wedge wheel passes checks A1-A7 and
+  every geometry, invariance and giant-decoy control, recovering the semantic direction on 8 of
+  8 planted probes and capturing 0 of 8 giant decoys, but it answers 9 of 35 analogy items with
+  13 refusals and 13 wrong non-refused rows, below the declared gain bar of 27 of 35. Nearest re-measures
+  at 26 of 35, scalar-only at 0 of 35 and chance at 0 of 35. Marks W1-W6 and W8 are met; W7 is
+  missed.'
+wobble_deps: []

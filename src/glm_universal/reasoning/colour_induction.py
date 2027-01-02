@@ -6,6 +6,12 @@ tasks (Phase 178, part A).
 
 *Last altered 24 December 2026 (Phase 505: the zero-off half family ``CANDIDATE_HALF`` (``half_logic_zero``) ships as the tenth ``FITTED`` family of ``COLOUR_INDUCTION_STUDY.md`` §28 and the readable fitted probe ships as the ``untested`` path of ``ask_choice``, ``ask_text`` and ``ask_loop`` (``governed_probes=True`` default); ``FITTED_LEGACY`` keeps the nine pre-505 families and ``governed_probes=False`` keeps the Phase 503 ask for the stored blocks and controls).*
 
+*Last altered 30 December 2026 (Phase 506: the candidate families ``CANDIDATE_SHIFT``
+(``shift_right``) and ``CANDIDATE_CARRY`` (``carry_right``) of
+``COLOUR_INDUCTION_STUDY.md`` §29 are added and measured, not shipped, so
+``FITTED`` (10 families), ``operators()`` (35), ``chain_steps()`` (11) and all
+stored blocks are unchanged).*
+
 *Last altered 24 December 2026 (Phase 504: ``CANDIDATE_HALF`` (``half_logic_zero``)
 and the readable fitted probe helpers ``governed_probe_pool``,
 ``governed_ask_choice`` and ``governed_ask_loop`` of
@@ -234,7 +240,8 @@ __all__ = [
     "parse_task", "is_colour_task", "background", "components",
     "operators", "CHAIN_MIN_STEPS", "CHAIN_MAX_STEPS", "CHAIN_STEP_BOUND",
     "chain_steps", "FITTED", "FITTED_LEGACY", "CANDIDATE_FITTED",
-    "CANDIDATE_SMALL", "CANDIDATE_HALF",
+    "CANDIDATE_SMALL", "CANDIDATE_HALF", "CANDIDATE_SHIFT",
+    "CANDIDATE_CARRY",
     "read_invariants", "invariant_breaks", "refute_by_invariant",
     "read_task", "verdict",
     "solve", "candidate_pool", "ask_choice", "ask_text", "ask_loop",
@@ -454,6 +461,27 @@ def bar_of_objects(g: Grid, bg: int) -> Optional[Grid]:
     if not cells or len(set(cells)) != 1:
         return None
     return ((cells[0],) * len(components(g, bg)),)
+
+
+def shift_right(g: Grid, bg: int) -> Grid:
+    """Each row shifted one cell right; the first cell becomes ``bg``
+    (the rule behind the candidate family ``CANDIDATE_SHIFT`` of Phase 506)."""
+    return tuple((bg,) + tuple(r[:-1]) for r in g)
+
+
+def carry_right(g: Grid, bg: int) -> Grid:
+    """Each row carries its last non-background colour to the right; cells
+    before the first non-background cell stay ``bg`` (the rule behind the
+    candidate family ``CANDIDATE_CARRY`` of Phase 506)."""
+    out: List[Tuple[int, ...]] = []
+    for r in g:
+        row: List[int] = []
+        cur = bg
+        for v in r:
+            cur = v if v != bg else cur
+            row.append(cur)
+        out.append(tuple(row))
+    return tuple(out)
 
 
 def tile_turn(g: Grid, bg: int) -> Optional[Grid]:
@@ -1317,6 +1345,30 @@ CANDIDATE_HALF: Family = Family("half_logic_zero", _fit_half_zero,
 #: The shipped fitted families: the nine of Phase 503 plus the Phase 505
 #: zero-off half family (10 families).
 FITTED: Tuple[Family, ...] = FITTED_LEGACY + (CANDIDATE_HALF,)
+
+
+def _direct_fit(rule: Callable[[Grid, int], Grid]):
+    """Fit for a rule with no parameters: it fits when it reproduces every
+    demonstration output."""
+    def fit(pairs: Pairs, bg: int):
+        if not pairs:
+            return None
+        return True if all(rule(x, bg) == y for x, y in pairs) else None
+    return fit
+
+
+def _direct_apply(rule: Callable[[Grid, int], Grid]):
+    def apply(_table, g: Grid, bg: int):
+        return rule(g, bg), []
+    return apply
+
+
+#: Phase 506 candidate families: measured on the outside-of-vocabulary set and
+#: not in ``FITTED``, ``operators()`` or ``chain_steps()``.
+CANDIDATE_SHIFT: Family = Family("shift_right", _direct_fit(shift_right),
+                                _direct_apply(shift_right), True)
+CANDIDATE_CARRY: Family = Family("carry_right", _direct_fit(carry_right),
+                                _direct_apply(carry_right), True)
 
 
 # ── the invariant reading ──────────────────────────────────────────────────

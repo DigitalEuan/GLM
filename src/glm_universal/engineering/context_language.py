@@ -7,6 +7,9 @@ uses the generic slot-shape matcher.  This module reads the marks L1-L5.
 
 *Created 18 December 2026 (Phase 341).*
 
+*Last altered 31 December 2026 (Phase 548: L2 checks every declared context,
+including the two energy contexts added in Phase 548).*
+
 *Last altered 18 December 2026 (Phase 342 review: report field ``platform`` is
 renamed to ``slots``, every declared phrase is checked, and the exact-path
 sources include ``context_frames.py``).*
@@ -30,7 +33,7 @@ __all__ = ["MARKS", "marks", "marks_report", "context_language_report"]
 #: Declared marks L1-L5.
 MARKS: Tuple[Tuple[str, str], ...] = (
     ("L1", "the domains frame has a described slot shape with a context slot"),
-    ("L2", "all eight declared contexts are read through the described shape"),
+    ("L2", "all declared contexts are read through the described shape"),
     ("L3", "the old answers, probes and coupling and reading marks still hold"),
     ("L4", "the old parse boundaries, inputs and no-context questions are unchanged"),
     ("L5", "the path has no float site and no held check or Lean claim is made"),
@@ -93,7 +96,7 @@ def context_language_report() -> Dict[str, Any]:
             })
         rows[key] = phrases
     l2 = (
-        len(rows) == 8
+        len(rows) == len(cf.CONTEXTS) and len(rows) >= 8
         and all(row["matched"] and row["slot"] == row["phrase"]
                 and row["read"] == ("energy", ("power", "time"),
                                     row["phrase"])

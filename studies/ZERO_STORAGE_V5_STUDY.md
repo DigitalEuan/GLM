@@ -13,6 +13,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** The last stored table is removed, and the cost of the removal is measured rather than assumed.
+
+
 *Last altered 31 October 2026 (repository check: 2 links repointed to where the files now live after the October 2026 reorganisation — the Lean tree under `src/lean/`; the text is unchanged.)*
 
 *The zero-storage substrate reached v4 with one stored table left in it: a

@@ -3,37 +3,40 @@
  "caveat": "the held-out sets were written by the same author as the frames, an hour before them, so they measure phrasing the author anticipated as well as phrasing he did not; the stress set was written knowing the frames and is evidence of safety rather than of reach. Every gained answer is an operation the system already had, reached from English: the table gains are coverage, not reasoning.",
  "census": {
   "ambiguous": 0,
-  "answered": 178,
-  "candidates": 190,
-  "fallthrough": 35,
-  "licensed": 178,
+  "answered": 187,
+  "candidates": 232,
+  "fallthrough": 26,
+  "licensed": 220,
   "refused": 12,
   "unlicensed": 12
  },
- "frames": 29,
+ "frames": 35,
  "frames_used": {
   "arithmetic": 9,
   "compare": 12,
   "convert": 13,
-  "count": 6,
   "describe": 8,
-  "dimension": 7,
+  "dimension-derive": 7,
   "extremum": 2,
-  "field": 57,
+  "field": 37,
   "gcd-lcm": 9,
+  "group-block": 9,
   "inverse-relation": 2,
+  "law-derivation": 14,
   "meaning": 5,
   "prime": 11,
+  "prime-limit": 6,
   "relation": 5,
-  "returns": 5,
+  "returns-derive": 5,
+  "rung-count": 6,
   "school": 14,
   "verify": 8,
   "verify-si7": 1,
   "widen": 4
  },
  "frozen_probe": {
-  "correct": 26,
-  "refused": 8,
+  "correct": 32,
+  "refused": 2,
   "wrong": 0
  },
  "frozen_probe_bare": {
@@ -41,11 +44,11 @@
   "refused": 31,
   "wrong": 1
  },
- "gained_total": 170,
+ "gained_total": 179,
  "gains": {
   "address": 2,
-  "derive": 90,
-  "table": 78
+  "derive": 137,
+  "table": 40
  },
  "held_bare": {
   "correct": 4,
@@ -54,12 +57,12 @@
   "wrong": 0
  },
  "held_planned": {
-  "correct": 87,
+  "correct": 84,
   "correct-refusal": 22,
-  "refused": 0,
+  "refused": 3,
   "wrong": 1
  },
- "held_safe_coverage": "109/110",
+ "held_safe_coverage": "106/110",
  "held_total": 110,
  "pass_mark": {
   "correct_at_least": 17,
@@ -193,16 +196,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "prime_limit of perfect_fifth = 3 -- from the carrier:harmonics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "prime_limit(3/2) = 3 -- derived from 3/2: 3 is prime -- certificate: no integer from 2 to floor(sqrt(3)) divides it; 2 is prime -- certificate: no integer from 2 to floor(sqrt(2)) divides it; the largest prime dividing 3*2 is 3",
    "bare": "refused",
    "expect": [
     "3"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "prime-limit",
    "gained": true,
    "key": "math-ratio",
-   "plan": "field prime_limit of perfect_fifth",
+   "plan": "prime-limit",
    "planned": "correct",
    "question": "what is the prime limit of the interval 3/2?",
    "reason": "",
@@ -227,16 +230,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of force = L M T^-2 -- derived from its declared unit 'N': parsing the declared unit definitions gives EXT10 L M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "m"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "phys-dimension",
-   "plan": "field dimension_si7 of force",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "what are the dimensions of force?",
    "reason": "",
@@ -312,16 +315,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Cl = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "chlorine is Halogen -- derived from its declared atomic number z = 17 at period 3, group 17, block p by the periodic staircase rule; the element table agrees (group_block of chlorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "chem-group",
-   "plan": "field group_block of chlorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "which block of the periodic table is chlorine in?",
    "reason": "",
@@ -363,33 +366,33 @@
    "verdict": "answered"
   },
   {
-   "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
    "bare": "refused",
    "expect": [
     "norm_escalation"
    ],
-   "faculty": "table",
-   "frame": "field",
-   "gained": true,
+   "faculty": "",
+   "frame": "",
+   "gained": false,
    "key": "prog-python",
-   "plan": "field module of rung_audit",
-   "planned": "correct",
+   "plan": "",
+   "planned": "refused",
    "question": "which module defines the function rung_audit?",
-   "reason": "",
+   "reason": "no frame read the question",
    "set": "probe-canonical",
-   "verdict": "answered"
+   "verdict": "fallthrough"
   },
   {
-   "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
+   "answer": "glm_universal.substrate.norm_family.completeness returns 8 fields, derived from the return mapping keys written in its source: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
    "bare": "refused",
    "expect": [
     "complete"
    ],
-   "faculty": "table",
-   "frame": "returns",
+   "faculty": "derive",
+   "frame": "returns-derive",
    "gained": true,
    "key": "prog-behaviour",
-   "plan": "fields of glm_universal.substrate.norm_family.completeness",
+   "plan": "returns-derive",
    "planned": "correct",
    "question": "what does glm_universal.substrate.norm_family.completeness return?",
    "reason": "",
@@ -397,16 +400,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "prog-count",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "how many rungs does the norm family have?",
    "reason": "",
@@ -414,123 +417,123 @@
    "verdict": "answered"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1)\n  [frame prefix_code; computed by reasoning.derivation_planner.ask_prefix_code]\n  column 1: a prefix code with lengths 1, 2, 3, 3\n  column 2: canonical construction: lengths in increasing order, each codeword the previous one plus 1, shifted to its leng",
    "bare": "refused",
    "expect": [
     "kraft sum"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-prefix",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "construct prefix code with lengths 1, 2, 3, 3",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-canonical",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "uniquely decodable (a prefix code); Kraft sum over 2 symbols = 1 <= 1; a prefix code with the same lengths: 0, 10, 110, 111\n  [frame unique_decodability; computed by reasoning.derivation_planner.ask_unique_decodability]\n  column 1: is the code {0, 10, 110, 111} uniquely decodable?\n  column 2: Sardin",
    "bare": "refused",
    "expect": [
     "uniquely decodable"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-ud",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "decide unique decodability: 0, 10, 110, 111",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-canonical",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "unsolved: derive: no description derives 'maximum entropy density'; the described domains are comparison, harmonics, economics",
+   "answer": "f*(x) = 1/(5 - 1): h = ln(5 - 1) nats (= log2(5 - 1) bits), and every density on [1, 5] has h(f) = h(f*) - D(f || f*) <= h(f*), with equality only for f = f*\n  [frame maximum_entropy; computed by reasoning.derivation_planner.ask_maximum_entropy]\n  column 1: the density of greatest differential entro",
    "bare": "refused",
    "expect": [
     "f*(x) = 1/("
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-maxent",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "derive maximum entropy density on [1, 5]",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-canonical",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "QueryError: parse_query: 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0' -- 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0' holds 3 top-level '=' signs; a chained equality is not a single relation",
+   "answer": "lambda_n = (n*pi/L)^2, n = 1, 2, 3, ...; y = sqrt(2/L)*sin(n*pi*x/L)\n  [frame eigenvalue_problem; computed by reasoning.derivation_planner.ask_eigenvalue_problem]\n  column 1: the eigenvalues and normalised eigenfunctions of d2(y)/dx2 + lambda*y = 0 with y(0) = 0; y(L) = 0\n  column 2: lambda = -mu^2 ",
    "bare": "refused",
    "expect": [
     "lambda_n = (n*pi/l)^2"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-eigen",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-canonical",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "unsolved: derive: no description derives 'transmission coefficient'; the described domains are comparison, harmonics, economics",
+   "answer": "T = 4*k1*k2/(k1 + k2)^2, R = 1 - T (k1 = sqrt(2*m*E)/hbar, k2 = sqrt(2*m*(E - V0))/hbar)\n  [frame transmission; computed by reasoning.derivation_planner.ask_transmission]\n  column 1: the transmission coefficient of V(x) = V0*step(x)\n  column 2: -hbar^2/(2*m)*psi'' + V*psi = E*psi; psi = exp(i*k1*x) ",
    "bare": "refused",
    "expect": [
     "t = 4*k1*k2/"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-transmission",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "derive transmission coefficient for V(x) = V0*step(x), E > V0",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-canonical",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "unsolved: derive: no description derives 'decimation-in-frequency fft'; the described domains are comparison, harmonics, economics",
+   "answer": "X[2r] = sum_{n=0}^{N/2-1} (x[n] + x[n + N/2])*W_{N/2}^(r*n); X[2r+1] = sum_{n=0}^{N/2-1} (x[n] - x[n + N/2])*W_N^n*W_{N/2}^(r*n). 3 stages of 4 butterflies (12 in all), butterfly (a, b) -> (a + b, (a - b)*W_N^e); 5 multiplications by a twiddle other than W^0; inputs in natural order, outputs in bit-",
    "bare": "refused",
    "expect": [
     "3 stages of 4 butterflies"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-fft",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "derive decimation-in-frequency fft for N = 8",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-canonical",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "unsolved: derive: \"recipe: no description of a domain called 'n = 20 bits'\"",
+   "answer": "posterior density f(p | k, n) = 23940*p^3*(1 - p)^17 on [0, 1] (uniform prior: Beta(k + 1, n - k + 1)); mode 3/20; increasing on [0, 3/20] and decreasing after\n  [frame rate_posterior_derivation; computed by reasoning.derivation_planner.ask_rate_posterior]\n  column 1: the posterior of the bit-flip r",
    "bare": "refused",
    "expect": [
     "beta(k + 1, n - k + 1)"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-posterior",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "derive rate posterior for k = 3 errors in n = 20 bits",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-canonical",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
    "answer": "2(3x - 4) + 5x = 11x - 8 [exact, by the school form like-terms: the polynomial in x, descending]",
@@ -769,16 +772,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "prime_limit of perfect_fifth = 3 -- from the carrier:harmonics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "prime_limit(3/2) = 3 -- derived from perfect fifth's declared ratio 3/2: 3 is prime -- certificate: no integer from 2 to floor(sqrt(3)) divides it; 2 is prime -- certificate: no integer from 2 to floor(sqrt(2)) divides it; the largest prime dividing 3*2 is 3",
    "bare": "refused",
    "expect": [
     "3"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "prime-limit",
    "gained": true,
    "key": "math-ratio",
-   "plan": "field prime_limit of perfect fifth",
+   "plan": "prime-limit",
    "planned": "correct",
    "question": "the prime limit of a perfect fifth",
    "reason": "",
@@ -803,16 +806,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of force = L M T^-2 -- derived from its declared unit 'N': parsing the declared unit definitions gives EXT10 L M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "m"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "phys-dimension",
-   "plan": "field dimension_si7 of force",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "give the dimensional formula of force",
    "reason": "",
@@ -888,16 +891,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Cl = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "chlorine is Halogen -- derived from its declared atomic number z = 17 at period 3, group 17, block p by the periodic staircase rule; the element table agrees (group_block of chlorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "chem-group",
-   "plan": "field group_block of chlorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "what block does chlorine belong to?",
    "reason": "",
@@ -939,33 +942,33 @@
    "verdict": "answered"
   },
   {
-   "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
    "bare": "refused",
    "expect": [
     "norm_escalation"
    ],
-   "faculty": "table",
-   "frame": "field",
-   "gained": true,
+   "faculty": "",
+   "frame": "",
+   "gained": false,
    "key": "prog-python",
-   "plan": "field module of rung_audit",
-   "planned": "correct",
+   "plan": "",
+   "planned": "refused",
    "question": "where is rung_audit defined?",
-   "reason": "",
+   "reason": "no frame read the question",
    "set": "probe-paraphrase",
-   "verdict": "answered"
+   "verdict": "fallthrough"
   },
   {
-   "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
+   "answer": "glm_universal.substrate.norm_family.completeness returns 8 fields, derived from the return mapping keys written in its source: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
    "bare": "refused",
    "expect": [
     "complete"
    ],
-   "faculty": "table",
-   "frame": "returns",
+   "faculty": "derive",
+   "frame": "returns-derive",
    "gained": true,
    "key": "prog-behaviour",
-   "plan": "fields of glm_universal.substrate.norm_family.completeness",
+   "plan": "returns-derive",
    "planned": "correct",
    "question": "describe what completeness returns",
    "reason": "",
@@ -973,16 +976,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "prog-count",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "count the rungs of the norm family",
    "reason": "",
@@ -990,123 +993,123 @@
    "verdict": "answered"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "prefix code 0, 1, 20, 21 (Kraft sum 8/9 <= 1)\n  [frame prefix_code; computed by reasoning.derivation_planner.ask_prefix_code]\n  column 1: a prefix code with lengths 1, 1, 2, 2 over 3 symbols\n  column 2: canonical construction: lengths in increasing order, each codeword the previous one plus 1, shift",
    "bare": "refused",
    "expect": [
     "kraft sum"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-prefix",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "construct prefix code with lengths 1, 1, 2, 2 over 3 symbols",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-paraphrase",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "answer": "uniquely decodable (uniquely decodable but not prefix-free); Kraft sum over 2 symbols = 7/8 <= 1; a prefix code with the same lengths: 0, 10, 110\n  [frame unique_decodability; computed by reasoning.derivation_planner.ask_unique_decodability]\n  column 1: is the code {0, 01, 011} uniquely decodable?\n ",
    "bare": "refused",
    "expect": [
     "uniquely decodable"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-ud",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "decide unique decodability: 0, 01, 011",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-paraphrase",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "unsolved: derive: no description derives 'maximum entropy density'; the described domains are comparison, harmonics, economics",
+   "answer": "f*(x) = 1/(b - a): h = ln(b - a) nats (= log2(b - a) bits), and every density on [a, b] has h(f) = h(f*) - D(f || f*) <= h(f*), with equality only for f = f*\n  [frame maximum_entropy; computed by reasoning.derivation_planner.ask_maximum_entropy]\n  column 1: the density of greatest differential entro",
    "bare": "refused",
    "expect": [
     "f*(x) = 1/("
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-maxent",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "derive maximum entropy density on [a, b]",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-paraphrase",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "QueryError: parse_query: 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0' -- 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0' holds 3 top-level '=' signs; a chained equality is not a single relation",
+   "answer": "lambda_n = (n*pi/L)^2, n = 0, 1, 2, ...; y = 1/sqrt(L) for n = 0; sqrt(2/L)*cos(n*pi*x/L)\n  [frame eigenvalue_problem; computed by reasoning.derivation_planner.ask_eigenvalue_problem]\n  column 1: the eigenvalues and normalised eigenfunctions of d2(y)/dx2 + lambda*y = 0 with d(y)/dx(0) = 0; d(y)/dx(L",
    "bare": "refused",
    "expect": [
     "lambda_n = (n*pi/l)^2"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-eigen",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-paraphrase",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "unsolved: derive: no description derives 'transmission coefficient'; the described domains are comparison, harmonics, economics",
+   "answer": "T = 4*k1*k2/((k1 + k2)^2 + (2*m*alpha/hbar^2)^2), R = 1 - T (k1 = sqrt(2*m*E)/hbar, k2 = sqrt(2*m*(E - V0))/hbar, g = 2*m*alpha/hbar^2)\n  [frame transmission; computed by reasoning.derivation_planner.ask_transmission]\n  column 1: the transmission coefficient of V(x) = V0*step(x)+alpha*delta(x)\n  col",
    "bare": "refused",
    "expect": [
     "t = 4*k1*k2/"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-transmission",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "derive transmission coefficient for V(x) = V0*step(x) + alpha*delta(x), E > V0",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-paraphrase",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "unsolved: derive: no description derives 'decimation-in-time fft'; the described domains are comparison, harmonics, economics",
+   "answer": "X[k] = G[k] + W_N^k*H[k], X[k + N/2] = G[k] - W_N^k*H[k], with G, H the N/2-point DFTs of x[2n] and x[2n+1]. 3 stages of 4 butterflies (12 in all), butterfly (a, b) -> (a + W_N^e*b, a - W_N^e*b); 5 multiplications by a twiddle other than W^0; inputs in bit-reversed order [0, 4, 2, 6, 1, 5, 3, 7], ou",
    "bare": "refused",
    "expect": [
     "3 stages of 4 butterflies"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-fft",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "derive decimation-in-time fft for N = 8",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-paraphrase",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
-   "answer": "unsolved: derive: 'recipe: no description of a domain called \"n = 20 bits on the machine\\'s grid\"'",
+   "answer": "posterior density f(p | k, n) = 23940*p^3*(1 - p)^17 on [0, 1] (uniform prior: Beta(k + 1, n - k + 1)); mode 3/20; increasing on [0, 3/20] and decreasing after. On the machine's grid (uniform prior): 1/1000: 0.0000, 1/100: 0.0020, 1/50: 0.0139, 1/20: 0.1288, 1/10: 0.4110, 1/5: 0.4440; the peak is 1/",
    "bare": "refused",
    "expect": [
     "beta(k + 1, n - k + 1)"
    ],
-   "faculty": "",
-   "frame": "",
-   "gained": false,
+   "faculty": "derive",
+   "frame": "law-derivation",
+   "gained": true,
    "key": "law-posterior",
-   "plan": "",
-   "planned": "refused",
+   "plan": "law-derivation",
+   "planned": "correct",
    "question": "derive rate posterior for k = 3 errors in n = 20 bits on the machine's grid",
-   "reason": "no frame read the question",
+   "reason": "",
    "set": "probe-paraphrase",
-   "verdict": "fallthrough"
+   "verdict": "answered"
   },
   {
    "answer": "3(3x - 4) + 2x + 4 = 11x - 8 [exact, by the school form like-terms: the polynomial in x, descending]",
@@ -1579,16 +1582,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "prime_limit of perfect_fifth = 3 -- from the carrier:harmonics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "prime_limit(3/2) = 3 -- derived from 3/2: 3 is prime -- certificate: no integer from 2 to floor(sqrt(3)) divides it; 2 is prime -- certificate: no integer from 2 to floor(sqrt(2)) divides it; the largest prime dividing 3*2 is 3",
    "bare": "refused",
    "expect": [
     "3"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "prime-limit",
    "gained": true,
    "key": "p-math-ratio-1",
-   "plan": "field prime_limit of perfect_fifth",
+   "plan": "prime-limit",
    "planned": "correct",
    "question": "what is the prime limit of 3/2?",
    "reason": "",
@@ -1596,16 +1599,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "prime_limit of perfect_fifth = 3 -- from the carrier:harmonics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "prime_limit(3/2) = 3 -- derived from 3/2: 3 is prime -- certificate: no integer from 2 to floor(sqrt(3)) divides it; 2 is prime -- certificate: no integer from 2 to floor(sqrt(2)) divides it; the largest prime dividing 3*2 is 3",
    "bare": "refused",
    "expect": [
     "3"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "prime-limit",
    "gained": true,
    "key": "p-math-ratio-2",
-   "plan": "field prime_limit of perfect_fifth",
+   "plan": "prime-limit",
    "planned": "correct",
    "question": "what prime limit does the ratio 3/2 have?",
    "reason": "",
@@ -1613,16 +1616,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "prime_limit of perfect_fifth = 3 -- from the carrier:harmonics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "prime_limit(3/2) = 3 -- derived from perfect fifth's declared ratio 3/2: 3 is prime -- certificate: no integer from 2 to floor(sqrt(3)) divides it; 2 is prime -- certificate: no integer from 2 to floor(sqrt(2)) divides it; the largest prime dividing 3*2 is 3",
    "bare": "refused",
    "expect": [
     "3"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "prime-limit",
    "gained": true,
    "key": "p-math-ratio-3",
-   "plan": "field prime_limit of perfect fifth",
+   "plan": "prime-limit",
    "planned": "correct",
    "question": "give the prime limit of the perfect fifth",
    "reason": "",
@@ -1682,16 +1685,16 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of force = L M T^-2 -- derived from its declared unit 'N': parsing the declared unit definitions gives EXT10 L M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "l m t^-2"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "p-phys-dimension-1",
-   "plan": "field dimension_si7 of force",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "what is the dimension of force?",
    "reason": "",
@@ -1699,16 +1702,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of force = L M T^-2 -- derived from its declared unit 'N': parsing the declared unit definitions gives EXT10 L M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "l m t^-2"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "p-phys-dimension-2",
-   "plan": "field dimension_si7 of force",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "what dimensions does force have?",
    "reason": "",
@@ -1716,16 +1719,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of force = L M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of force = L M T^-2 -- derived from its declared unit 'N': parsing the declared unit definitions gives EXT10 L M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "l m t^-2"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "p-phys-dimension-3",
-   "plan": "field dimension_si7 of force",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "give me the dimensions of force",
    "reason": "",
@@ -1940,16 +1943,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Cl = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "chlorine is Halogen -- derived from its declared atomic number z = 17 at period 3, group 17, block p by the periodic staircase rule; the element table agrees (group_block of chlorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "p-chem-group-1",
-   "plan": "field group_block of chlorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "what block is chlorine in?",
    "reason": "",
@@ -1957,16 +1960,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Cl = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "chlorine is Halogen -- derived from its declared atomic number z = 17 at period 3, group 17, block p by the periodic staircase rule; the element table agrees (group_block of chlorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "p-chem-group-2",
-   "plan": "field group_block of chlorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "which group does chlorine belong to?",
    "reason": "",
@@ -1974,16 +1977,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Cl = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "chlorine is Halogen -- derived from its declared atomic number z = 17 at period 3, group 17, block p by the periodic staircase rule; the element table agrees (group_block of chlorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "p-chem-group-3",
-   "plan": "field group_block of chlorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "what kind of element is chlorine?",
    "reason": "",
@@ -2093,67 +2096,67 @@
    "verdict": "answered"
   },
   {
-   "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
    "bare": "refused",
    "expect": [
     "norm_escalation"
    ],
-   "faculty": "table",
-   "frame": "field",
-   "gained": true,
+   "faculty": "",
+   "frame": "",
+   "gained": false,
    "key": "p-prog-python-1",
-   "plan": "field module of rung_audit",
-   "planned": "correct",
+   "plan": "",
+   "planned": "refused",
    "question": "in which module is rung_audit defined?",
-   "reason": "",
+   "reason": "no frame read the question",
    "set": "paraphrases",
-   "verdict": "answered"
+   "verdict": "fallthrough"
   },
   {
-   "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
    "bare": "refused",
    "expect": [
     "norm_escalation"
    ],
-   "faculty": "table",
-   "frame": "field",
-   "gained": true,
+   "faculty": "",
+   "frame": "",
+   "gained": false,
    "key": "p-prog-python-2",
-   "plan": "field module of rung_audit",
-   "planned": "correct",
+   "plan": "",
+   "planned": "refused",
    "question": "what module is the function rung_audit in?",
-   "reason": "",
+   "reason": "no frame read the question",
    "set": "paraphrases",
-   "verdict": "answered"
+   "verdict": "fallthrough"
   },
   {
-   "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
    "bare": "refused",
    "expect": [
     "norm_escalation"
    ],
-   "faculty": "table",
-   "frame": "field",
-   "gained": true,
+   "faculty": "",
+   "frame": "",
+   "gained": false,
    "key": "p-prog-python-3",
-   "plan": "field module of rung_audit",
-   "planned": "correct",
+   "plan": "",
+   "planned": "refused",
    "question": "where does rung_audit live?",
-   "reason": "",
+   "reason": "no frame read the question",
    "set": "paraphrases",
-   "verdict": "answered"
+   "verdict": "fallthrough"
   },
   {
-   "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
+   "answer": "glm_universal.substrate.norm_family.completeness returns 8 fields, derived from the return mapping keys written in its source: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
    "bare": "refused",
    "expect": [
     "complete"
    ],
-   "faculty": "table",
-   "frame": "returns",
+   "faculty": "derive",
+   "frame": "returns-derive",
    "gained": true,
    "key": "p-prog-behaviour-1",
-   "plan": "fields of glm_universal.substrate.norm_family.completeness",
+   "plan": "returns-derive",
    "planned": "correct",
    "question": "what does completeness return?",
    "reason": "",
@@ -2161,16 +2164,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
+   "answer": "glm_universal.substrate.norm_family.completeness returns 8 fields, derived from the return mapping keys written in its source: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
    "bare": "refused",
    "expect": [
     "complete"
    ],
-   "faculty": "table",
-   "frame": "returns",
+   "faculty": "derive",
+   "frame": "returns-derive",
    "gained": true,
    "key": "p-prog-behaviour-2",
-   "plan": "fields of glm_universal.substrate.norm_family.completeness",
+   "plan": "returns-derive",
    "planned": "correct",
    "question": "what fields does glm_universal.substrate.norm_family.completeness return?",
    "reason": "",
@@ -2178,16 +2181,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
+   "answer": "glm_universal.substrate.norm_family.completeness returns 8 fields, derived from the return mapping keys written in its source: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
    "bare": "refused",
    "expect": [
     "complete"
    ],
-   "faculty": "table",
-   "frame": "returns",
+   "faculty": "derive",
+   "frame": "returns-derive",
    "gained": true,
    "key": "p-prog-behaviour-3",
-   "plan": "fields of glm_universal.substrate.norm_family.completeness",
+   "plan": "returns-derive",
    "planned": "correct",
    "question": "what is returned by glm_universal.substrate.norm_family.completeness?",
    "reason": "",
@@ -2195,16 +2198,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "p-prog-count-1",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "how many rungs are in the norm family?",
    "reason": "",
@@ -2212,16 +2215,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "p-prog-count-2",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "what is the number of rungs of the norm family?",
    "reason": "",
@@ -2229,16 +2232,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "p-prog-count-3",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "the norm family has how many rungs?",
    "reason": "",
@@ -2349,16 +2352,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Na = Alkali metal -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "sodium is Alkali metal -- derived from its declared atomic number z = 11 at period 3, group 1, block s by the periodic staircase rule; the element table agrees (group_block of sodium = Alkali metal)",
    "bare": "refused",
    "expect": [
     "alkali"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "c-block-sodium",
-   "plan": "field group_block of sodium",
+   "plan": "group-block",
    "planned": "correct",
    "question": "which block of the periodic table is sodium in?",
    "reason": "",
@@ -2366,16 +2369,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Ne = Noble gas -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "neon is Noble gas -- derived from its declared atomic number z = 10 at period 2, group 18, block p by the periodic staircase rule; the element table agrees (group_block of neon = Noble gas)",
    "bare": "refused",
    "expect": [
     "noble"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "c-block-neon",
-   "plan": "field group_block of neon",
+   "plan": "group-block",
    "planned": "correct",
    "question": "what group does neon belong to?",
    "reason": "",
@@ -2383,16 +2386,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of F = Halogen -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "fluorine is Halogen -- derived from its declared atomic number z = 9 at period 2, group 17, block p by the periodic staircase rule; the element table agrees (group_block of fluorine = Halogen)",
    "bare": "refused",
    "expect": [
     "halogen"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "c-block-fluorine",
-   "plan": "field group_block of fluorine",
+   "plan": "group-block",
    "planned": "correct",
    "question": "which block is fluorine in?",
    "reason": "",
@@ -2486,16 +2489,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of energy = L^2 M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of energy = L^2 M T^-2 -- derived from its declared unit 'J': parsing the declared unit definitions gives EXT10 L^2 M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L^2 M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "l^2 m t^-2"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "c-dim-energy",
-   "plan": "field dimension_si7 of energy",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "what are the dimensions of energy?",
    "reason": "",
@@ -2503,16 +2506,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "dimension_si7 of pressure = L^-1 M T^-2 -- from the carrier:physics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "dimension_si7 of pressure = L^-1 M T^-2 -- derived from its declared unit 'Pa': parsing the declared unit definitions gives EXT10 L^-1 M T^-2; the SI7 projection takes the first seven EXT10 axes (L M T I H N J) and gives L^-1 M T^-2; EXT10 carries no A, S or B exponent here",
    "bare": "refused",
    "expect": [
     "l^-1 m t^-2"
    ],
-   "faculty": "table",
-   "frame": "dimension",
+   "faculty": "derive",
+   "frame": "dimension-derive",
    "gained": true,
    "key": "c-dim-pressure",
-   "plan": "field dimension_si7 of pressure",
+   "plan": "dimension-derive",
    "planned": "correct",
    "question": "what are the dimensions of pressure?",
    "reason": "",
@@ -2726,16 +2729,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "prime_limit of major_third = 5 -- from the carrier:harmonics table (carrier), read as it is held; nothing on this path computes it",
+   "answer": "prime_limit(5/4) = 5 -- derived from 5/4: 5 is prime -- certificate: no integer from 2 to floor(sqrt(5)) divides it; 4 = 2^2 -- certificate: the product multiplies back to 4 and each factor is prime by trial division; the largest prime dividing 5*4 is 5",
    "bare": "refused",
    "expect": [
     "5"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "prime-limit",
    "gained": true,
    "key": "c-ratio-5-4",
-   "plan": "field prime_limit of major_third",
+   "plan": "prime-limit",
    "planned": "correct",
    "question": "what is the prime limit of 5/4?",
    "reason": "",
@@ -3407,16 +3410,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "group_block of Fe = Transition metal -- from the element table (source), read as it is held; nothing on this path computes it",
+   "answer": "iron is Transition metal -- derived from its declared atomic number z = 26 at period 4, group 8, block d by the periodic staircase rule; the element table agrees (group_block of iron = Transition metal)",
    "bare": "refused",
    "expect": [
     "transition"
    ],
-   "faculty": "table",
-   "frame": "field",
+   "faculty": "derive",
+   "frame": "group-block",
    "gained": true,
    "key": "s-block-iron",
-   "plan": "field group_block of iron",
+   "plan": "group-block",
    "planned": "correct",
    "question": "which block is iron in?",
    "reason": "",
@@ -3641,16 +3644,16 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "s-rungs-ladder",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "how many rungs does the norm family ladder have?",
    "reason": "",
@@ -3868,7 +3871,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "e53e2bf8b826031fb09c9b6ba6668805fd83d04c1904f56dc3637acf1dbc2510",
+ "source_digest": "4ecd1d2f5836223457043493c249dfeb1220611957ddaf0a57a37cf1c2c3f55e",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,
@@ -3912,9 +3915,9 @@
     "wrong": 0
    },
    "planned": {
-    "correct": 57,
+    "correct": 54,
     "correct-refusal": 3,
-    "refused": 0,
+    "refused": 3,
     "wrong": 0
    }
   },
@@ -3926,9 +3929,9 @@
     "wrong": 1
    },
    "planned": {
-    "correct": 26,
+    "correct": 32,
     "correct-refusal": 1,
-    "refused": 7,
+    "refused": 1,
     "wrong": 0
    }
   },
@@ -3940,9 +3943,9 @@
     "wrong": 0
    },
    "planned": {
-    "correct": 26,
+    "correct": 32,
     "correct-refusal": 1,
-    "refused": 7,
+    "refused": 1,
     "wrong": 0
    }
   },
@@ -3962,7 +3965,7 @@
   }
  },
  "units": 17,
- "verdict": "through the planner the frozen probe scores 26 correct, 0 wrong and 8 refused of 34 against the grammar's 2, 1 and 31, and passes the mark declared before the probe was first run; on the 110 held-out questions committed before the planner existed it gives 87 correct answers and 22 correct refusals with 1 wrong, against 4, 22 and 0 through the grammar.",
+ "verdict": "through the planner the frozen probe scores 32 correct, 0 wrong and 2 refused of 34 against the grammar's 2, 1 and 31, and passes the mark declared before the probe was first run; on the 110 held-out questions committed before the planner existed it gives 84 correct answers and 22 correct refusals with 1 wrong, against 4, 22 and 0 through the grammar.",
  "wrong_rows": [
   {
    "answer": "atomic_weight_u of Fe = 1396/25 (= 55.84) -- from the element table (source), read as it is held; nothing on this path computes it",

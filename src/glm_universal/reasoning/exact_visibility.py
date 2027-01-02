@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import ast
 import csv
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import json
 from collections import Counter
 from fractions import Fraction
@@ -181,7 +181,7 @@ def _png_header(data: bytes) -> Dict[str, object]:
 def folder_snapshot() -> Dict[str, object]:
     """Count files, bytes, suffixes, PNG headers and the folder digest."""
     pairs = _folder_pairs()
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     total = 0
     kinds = Counter()
     ds_store_bytes = 0
@@ -190,7 +190,7 @@ def folder_snapshot() -> Dict[str, object]:
         data = path.read_bytes()
         digest.update(relative.encode("utf-8"))
         digest.update(b"\0")
-        digest.update(hashlib.sha256(data).digest())
+        digest.update(integrity_stream.sha256(data).digest())
         total += len(data)
         suffix = path.suffix.lower()
         if suffix == ".py":

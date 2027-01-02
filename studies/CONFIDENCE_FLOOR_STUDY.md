@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** There is a working threshold at every declared rate up to 1/20 — 999/1000 at 1/20 and 9999/10000 below it, so both of the owner's candidates work there — and none at 1/10, where the complete decoder is the reading that binds; there the reading answers with its confidence instead of refusing. The one declared clause that missed was a wrong declaration about one program, not a wrong answer.
+
+
 ---
 
 ## 0. Where this comes from

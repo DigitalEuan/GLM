@@ -11,6 +11,23 @@ the path constructs a float.  The machine-checked counterparts are in
 
 The score is pinned only where it is a safety claim: no wrong answer on the
 adversarial set, and the stress set's first run frozen as it was taken.
+
+*Last altered 2 January 2027 (Phase 617, RUNG_COUNT_DERIVATION_STUDY: pin
+`rung-count`, derived from the generated norm-family family rungs through the
+declared bases and scaling rule with the existing `count` fields plan
+agreeing, its refusal and no-plan controls, and the unchanged non-rung
+questions).*
+
+*Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: pin
+`dimension-derive`, derived from the declared unit string through exact unit
+definitions with the existing field plan agreeing, its refusal and no-plan
+controls, and the unchanged non-dimension composition questions).*
+
+*Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: pin
+`prime-limit`, derived from the positive rational or an interval's declared
+ratio with the field plan agreeing, its non-positive refusals, and the seven
+answered derivation-law operations on the typed `law-derivation` plan with a
+refused law reading kept on the frames surface).*
 """
 
 from __future__ import annotations
@@ -21,7 +38,11 @@ from pathlib import Path
 import pytest
 
 from glm_universal.evaluation import heldout as HO
+from glm_universal.reasoning import blockers as BL
+from glm_universal.reasoning import derive_dashboard as DD
 from glm_universal.reasoning import typed_plans as TP
+from glm_universal.runtime import question_frames as QF
+from glm_universal.runtime import router as RT
 from glm_universal.runtime import semantic_plan as SP
 from glm_universal.runtime.session import GeometricSession
 
@@ -223,3 +244,444 @@ class TestTheMeasurement:
             1 for row in report["rows"]
             if row["gained"] and row["verdict"] == "answered")
         assert set(report["gains"]) == {"table", "address", "derive"}
+
+
+class TestOrdinaryDerivationPlans:
+
+    @pytest.mark.parametrize("question, value", [
+        ("what is the prime limit of 3/2?", "3"),
+        ("what prime limit does the ratio 3/2 have?", "3"),
+        ("give the prime limit of the perfect fifth", "3"),
+        ("what is the prime limit of the interval 3/2?", "3"),
+        ("what is the prime limit of 5/4?", "5"),
+        ("the prime limit of a perfect fifth", "3"),
+        ("what is the prime limit of 7/5?", "7"),
+        ("what is the prime limit of 14/9?", "7"),
+        ("what is the prime limit of 6/5?", "5"),
+        ("what is the prime limit of 1/1?", "1"),
+    ])
+    def test_prime_limit_derives_from_the_ratio(self, session, question, value):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "answered"
+        chosen = planned.chosen
+        assert chosen is not None
+        assert chosen.plan.frame == "prime-limit"
+        assert chosen.plan.compute == "prime-limit"
+        assert chosen.faculty == "derive"
+        assert chosen.value == value
+        routed = RT.route(session, question)
+        assert routed.answered and routed.surface == "planner"
+        assert DD.plan_of(routed.solution) == "prime-limit"
+        assert DD.faculty_of(routed.solution) == "derive"
+        assert DD.reader_of(routed.solution) == "typed planner"
+        assert routed.solution.expected["value"] == value
+        assert "derived from" in routed.text
+        if "perfect fifth" in question:
+            assert "declared ratio 3/2" in routed.text
+
+    @pytest.mark.parametrize("question, value", [
+        ("what is the prime limit of 3/2?", "3"),
+        ("what prime limit does the ratio 3/2 have?", "3"),
+        ("give the prime limit of the perfect fifth", "3"),
+        ("what is the prime limit of the interval 3/2?", "3"),
+        ("what is the prime limit of 5/4?", "5"),
+        ("the prime limit of a perfect fifth", "3"),
+    ])
+    def test_the_field_plan_agrees(self, session, question, value):
+        planned = SP.plan_question(session, question)
+        field = [o for o in planned.outcomes if o.plan.frame == "field"]
+        compute = [o for o in planned.outcomes
+                   if o.plan.frame == "prime-limit"]
+        assert field and compute
+        assert all(o.licensed and o.value == value for o in field)
+        assert all(o.licensed and o.value == value for o in compute)
+        assert planned.chosen.plan.frame == "prime-limit"
+
+    @pytest.mark.parametrize("question", [
+        "what is the prime limit of 0?",
+        "what is the prime limit of -3/2?",
+    ])
+    def test_non_positive_values_are_refused(self, session, question):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "refused"
+        solution = SP.ask_planned(session, question)
+        assert not solution.ok
+        assert "positive rational" in (solution.error or "") + solution.answer
+        routed = RT.route(session, question)
+        assert not routed.answered
+
+    def test_a_non_numeric_subject_has_no_prime_limit_plan(self, session):
+        text = "what is the prime limit of silence?"
+        assert SP.candidate_plans(text, SP.Grounder(session)) == ()
+        assert not RT.route(session, text).answered
+
+    def test_the_seven_answered_laws_get_a_typed_plan(self, session):
+        laws = [q for q in BL.PROBE if q.key.startswith("law-")]
+        assert len(laws) == 7
+        for item in laws:
+            for text in (item.question, item.paraphrase):
+                routed = RT.route(session, text)
+                assert routed.answered and routed.surface == "planner"
+                assert DD.plan_of(routed.solution) == "law-derivation"
+                assert DD.faculty_of(routed.solution) == "derive"
+                assert DD.reader_of(routed.solution) == "typed planner"
+                assert SP.plan_question(session, text).verdict == "answered"
+                assert routed.text == QF.read(text).body()
+
+    def test_a_refused_law_reading_stays_on_the_frames_surface(self, session):
+        text = "derive decimation-in-frequency fft for N = 6"
+        reading = QF.read(text)
+        assert not reading.answered
+        routed = RT.route(session, text)
+        assert routed.surface == "frames"
+        assert not routed.answered
+        assert routed.text == reading.body()
+        assert "law-derivation" not in routed.text
+
+
+class TestOrdinaryDimensionDerivation:
+
+    @pytest.mark.parametrize("question, value", [
+        ("what is the dimension of force?", "L M T^-2"),
+        ("what dimensions does force have?", "L M T^-2"),
+        ("give me the dimensions of force", "L M T^-2"),
+        ("what are the dimensions of energy?", "L^2 M T^-2"),
+        ("what are the dimensions of pressure?", "L^-1 M T^-2"),
+        ("what is the dimension of velocity?", "L T^-1"),
+        ("what is the dimension of acceleration?", "L T^-2"),
+        ("what is the dimension of power?", "L^2 M T^-3"),
+        ("what is the dimension of density?", "L^-3 M"),
+    ])
+    def test_dimension_derives_from_the_declared_unit(self, session, question,
+                                                       value):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "answered"
+        chosen = planned.chosen
+        assert chosen is not None
+        assert chosen.plan.frame == "dimension-derive"
+        assert chosen.plan.compute == "dimension-derive"
+        assert chosen.faculty == "derive"
+        assert chosen.value == value
+        field = [o for o in planned.outcomes if o.plan.frame == "dimension"]
+        compute = [o for o in planned.outcomes
+                   if o.plan.frame == "dimension-derive"]
+        assert field and compute
+        assert all(o.licensed and o.value == value for o in field)
+        assert all(o.licensed and o.value == value for o in compute)
+        routed = RT.route(session, question)
+        assert routed.answered and routed.surface == "planner"
+        assert DD.plan_of(routed.solution) == "dimension-derive"
+        assert DD.faculty_of(routed.solution) == "derive"
+        assert DD.reader_of(routed.solution) == "typed planner"
+        assert routed.solution.expected["value"] == value
+        assert "derived from its declared unit" in routed.text
+        assert f"EXT10 {value}" in routed.text
+
+    def test_both_probe_wordings_answer_with_the_derive_plan(self, session):
+        item = next(q for q in BL.PROBE if q.key == "phys-dimension")
+        for text in (item.question, item.paraphrase):
+            routed = RT.route(session, text)
+            assert routed.answered and routed.surface == "planner"
+            assert DD.plan_of(routed.solution) == "dimension-derive"
+            assert DD.faculty_of(routed.solution) == "derive"
+            assert DD.reader_of(routed.solution) == "typed planner"
+            assert routed.solution.expected["value"] == "L M T^-2"
+            assert "force" in routed.text and "L M T^-2" in routed.text
+
+    @pytest.mark.parametrize("question, reason", [
+        ("what is the dimension of silence?", "no harvested definition"),
+        ("what is the dimension of carbon?", "carbon has no harvested dimension"),
+    ])
+    def test_refusal_controls_keep_no_typed_plan(self, session, question,
+                                                 reason):
+        plans = SP.candidate_plans(question, SP.Grounder(session))
+        assert not any(p.frame == "dimension-derive" for p in plans)
+        assert SP.plan_question(session, question).chosen is None
+        routed = RT.route(session, question)
+        assert not routed.answered
+        assert DD.plan_of(routed.solution) in ("", None)
+        assert reason in routed.text
+
+    def test_an_unreadable_unit_is_refused_with_the_unit_named(self):
+        with pytest.raises(SP.Refusal) as caught:
+            SP._compute_dimension_derivation("force", "N/")
+        message = str(caught.value)
+        assert "cannot be read" in message and "N/" in message
+
+    def test_a_non_dimension_phrase_gets_no_dimension_plan(self, session):
+        text = "what does velocity mean?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "dimension-derive" for p in plans)
+        routed = RT.route(session, text)
+        assert routed.answered
+        assert DD.reader_of(routed.solution) == "nl composition"
+        assert DD.plan_of(routed.solution) == ""
+        assert "velocity vector" in routed.text
+
+
+class TestOrdinaryRungCountDerivation:
+
+    @pytest.mark.parametrize("question", [
+        "how many rungs does the norm family have?",
+        "count the rungs of the norm family",
+        "how many rungs are in the norm family?",
+        "what is the number of rungs of the norm family?",
+        "the norm family has how many rungs?",
+        "how many rungs does the norm family ladder have?",
+        "how many rungs are there in the norm family?",
+        "what is the number of rungs in the norm family?",
+        "count the rungs of the norm family ladder",
+        "the norm family ladder has how many rungs?",
+    ])
+    def test_rung_count_derives_from_generated_family_rungs(self, session,
+                                                              question):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "answered"
+        chosen = planned.chosen
+        assert chosen is not None
+        assert chosen.plan.frame == "rung-count"
+        assert chosen.plan.compute == "rung-count"
+        assert chosen.faculty == "derive"
+        assert chosen.value == "25"
+        field = [o for o in planned.outcomes if o.plan.frame == "count"]
+        compute = [o for o in planned.outcomes
+                   if o.plan.frame == "rung-count"]
+        assert field and compute
+        assert all(o.licensed and o.value == "25" for o in field)
+        assert all(o.licensed and o.value == "25" for o in compute)
+        routed = RT.route(session, question)
+        assert routed.answered and routed.surface == "planner"
+        assert DD.plan_of(routed.solution) == "rung-count"
+        assert DD.faculty_of(routed.solution) == "derive"
+        assert DD.reader_of(routed.solution) == "typed planner"
+        assert routed.solution.expected["value"] == "25"
+        assert "derived by counting the generated family_rungs() keys" in routed.text
+        assert "max_log2 11" in routed.text
+
+    def test_both_probe_wordings_answer_with_the_derive_plan(self, session):
+        item = next(q for q in BL.PROBE if q.key == "prog-count")
+        for text in (item.question, item.paraphrase):
+            routed = RT.route(session, text)
+            assert routed.answered and routed.surface == "planner"
+            assert DD.plan_of(routed.solution) == "rung-count"
+            assert DD.faculty_of(routed.solution) == "derive"
+            assert DD.reader_of(routed.solution) == "typed planner"
+            assert routed.solution.expected["value"] == "25"
+            assert "norm family has 25 rungs" in routed.text
+
+    @pytest.mark.parametrize("question", [
+        "how many rungs does the triangle have?",
+        "count the rungs of silence",
+    ])
+    def test_refusal_controls_keep_no_typed_plan(self, session, question):
+        plans = SP.candidate_plans(question, SP.Grounder(session))
+        assert not any(p.frame == "rung-count" for p in plans)
+        assert SP.plan_question(session, question).chosen is None
+        routed = RT.route(session, question)
+        assert not routed.answered
+        assert DD.plan_of(routed.solution) in ("", None)
+
+    def test_the_bound_qualified_control_keeps_no_rung_count_plan(self,
+                                                                   session):
+        text = "how many rungs does the norm family have at max_log2 5?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "rung-count" for p in plans)
+        routed = RT.route(session, text)
+        assert not routed.answered
+        assert "half read" in routed.text
+
+    def test_wrong_row_or_field_is_refused_by_name(self, session):
+        with pytest.raises(SP.Refusal) as bad_row:
+            SP._compute_rung_count(session, "silence", "rungs")
+        assert "silence" in str(bad_row.value)
+        with pytest.raises(SP.Refusal) as bad_field:
+            SP._compute_rung_count(
+                session, "glm_universal.substrate.norm_family.completeness",
+                "gaps")
+        assert "gaps" in str(bad_field.value)
+
+    def test_a_non_rung_question_gets_no_rung_count_plan(self, session):
+        text = "what is the atomic number of gold?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "rung-count" for p in plans)
+        routed = RT.route(session, text)
+        assert routed.answered
+        assert routed.solution.expected["value"] == "79"
+
+
+class TestOrdinaryReturnedFieldsDerivation:
+
+    COMPLETENESS = ("bases_used_by_the_chain, complete, filled, gaps, "
+                    "max_log2, norms, rungs, why_interleaving_is_needed")
+    MOLECULES = ("charged, collisions, coordinates, derived_fields, "
+                 "distinct_elements_used, elements_used, "
+                 "largest_by_atom_count, largest_by_mass, method, "
+                 "missing_by_field, molecules")
+    COVERAGE = ("complete_fields, counts, elements, filled_cells, "
+                "sparse_fields, sparsest, total_cells")
+
+    @pytest.mark.parametrize("question,expected", [
+        ("what does glm_universal.substrate.norm_family.completeness return?",
+         COMPLETENESS),
+        ("describe what completeness returns", COMPLETENESS),
+        ("what does completeness return?", COMPLETENESS),
+        ("what fields does glm_universal.substrate.norm_family.completeness return?",
+         COMPLETENESS),
+        ("what is returned by glm_universal.substrate.norm_family.completeness?",
+         COMPLETENESS),
+        ("what keys does completeness return?", COMPLETENESS),
+        ("what does molecules_report return?", MOLECULES),
+        ("what is returned by coverage_table?", COVERAGE),
+    ])
+    def test_returned_fields_derive_from_function_source(self, session,
+                                                         question, expected):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "answered"
+        chosen = planned.chosen
+        assert chosen is not None
+        assert chosen.plan.frame == "returns-derive"
+        assert chosen.plan.compute == "returns-derive"
+        assert chosen.faculty == "derive"
+        assert chosen.value == expected
+        field = [o for o in planned.outcomes if o.plan.frame == "returns"]
+        compute = [o for o in planned.outcomes
+                   if o.plan.frame == "returns-derive"]
+        assert field and compute
+        assert all(o.licensed and o.value == expected for o in field)
+        assert all(o.licensed and o.value == expected for o in compute)
+        routed = RT.route(session, question)
+        assert routed.answered and routed.surface == "planner"
+        assert DD.plan_of(routed.solution) == "returns-derive"
+        assert DD.faculty_of(routed.solution) == "derive"
+        assert DD.reader_of(routed.solution) == "typed planner"
+        assert routed.solution.expected["value"] == expected
+        assert "derived from the return mapping keys written in its source" in routed.text
+        assert expected in routed.text
+
+    def test_both_probe_wordings_answer_with_the_derive_plan(self, session):
+        item = next(q for q in BL.PROBE if q.key == "prog-behaviour")
+        for text in (item.question, item.paraphrase):
+            routed = RT.route(session, text)
+            assert routed.answered and routed.surface == "planner"
+            assert DD.plan_of(routed.solution) == "returns-derive"
+            assert DD.faculty_of(routed.solution) == "derive"
+            assert DD.reader_of(routed.solution) == "typed planner"
+            assert routed.solution.expected["value"] == self.COMPLETENESS
+            assert "complete" in routed.text
+
+    def test_refusal_control_keeps_no_typed_plan(self, session):
+        text = "what does silence return?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "returns-derive" for p in plans)
+        assert SP.plan_question(session, text).chosen is None
+        routed = RT.route(session, text)
+        assert not routed.answered
+        assert DD.plan_of(routed.solution) in ("", None)
+
+    def test_undeclared_row_is_refused_by_name(self, session):
+        for row in ("silence", "glm_universal.substrate.norm_family.silence"):
+            with pytest.raises(SP.Refusal) as bad:
+                SP._compute_returned_fields(row)
+            assert row in str(bad.value)
+
+    def test_a_non_returns_field_question_gets_no_returns_derive_plan(self,
+                                                                     session):
+        text = "what is the atomic weight of carbon?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "returns-derive" for p in plans)
+        routed = RT.route(session, text)
+        assert routed.answered
+        assert DD.plan_of(routed.solution) == "field"
+        assert DD.faculty_of(routed.solution) == "table"
+
+
+class TestOrdinaryGroupBlockDerivation:
+
+    @pytest.mark.parametrize("question,expected", [
+        ("which block of the periodic table is chlorine in?", "Halogen"),
+        ("what block does chlorine belong to?", "Halogen"),
+        ("what block is chlorine in?", "Halogen"),
+        ("which group does chlorine belong to?", "Halogen"),
+        ("what kind of element is chlorine?", "Halogen"),
+        ("which block of the periodic table is sodium in?", "Alkali metal"),
+        ("what group does neon belong to?", "Noble gas"),
+        ("which block is fluorine in?", "Halogen"),
+        ("which block is iron in?", "Transition metal"),
+        ("what is the block of iron?", "Transition metal"),
+        ("what is the family of neon?", "Noble gas"),
+        ("what block does carbon have?", "Nonmetal"),
+        ("sodium's group?", "Alkali metal"),
+    ])
+    def test_group_block_derives_from_atomic_number_and_position(self, session,
+                                                                  question,
+                                                                  expected):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "answered"
+        chosen = planned.chosen
+        assert chosen is not None
+        assert chosen.plan.frame == "group-block"
+        assert chosen.plan.compute == "group-block"
+        assert chosen.faculty == "derive"
+        assert chosen.value == expected
+        field = [o for o in planned.outcomes if o.plan.frame == "field"]
+        compute = [o for o in planned.outcomes
+                   if o.plan.frame == "group-block"]
+        assert field and compute
+        assert all(o.licensed and o.value == expected for o in field)
+        assert all(o.licensed and o.value == expected for o in compute)
+        routed = RT.route(session, question)
+        assert routed.answered and routed.surface == "planner"
+        assert DD.plan_of(routed.solution) == "group-block"
+        assert DD.faculty_of(routed.solution) == "derive"
+        assert DD.reader_of(routed.solution) == "typed planner"
+        assert routed.solution.expected["value"] == expected
+        assert "derived from its declared atomic number" in routed.text
+        assert expected in routed.text
+
+    def test_both_probe_wordings_answer_with_the_derive_plan(self, session):
+        item = next(q for q in BL.PROBE if q.key == "chem-group")
+        for text in (item.question, item.paraphrase):
+            routed = RT.route(session, text)
+            assert routed.answered and routed.surface == "planner"
+            assert DD.plan_of(routed.solution) == "group-block"
+            assert DD.faculty_of(routed.solution) == "derive"
+            assert DD.reader_of(routed.solution) == "typed planner"
+            assert routed.solution.expected["value"] == "Halogen"
+            assert "Halogen" in routed.text
+
+    @pytest.mark.parametrize("question", [
+        "which block is the triangle in?",
+        "what kind of element is silence?",
+    ])
+    def test_refusal_controls_keep_no_typed_plan(self, session, question):
+        plans = SP.candidate_plans(question, SP.Grounder(session))
+        assert not any(p.frame == "group-block" for p in plans)
+        assert SP.plan_question(session, question).chosen is None
+        routed = RT.route(session, question)
+        assert not routed.answered
+        assert DD.plan_of(routed.solution) in ("", None)
+
+    def test_wrong_row_or_field_is_refused_by_name(self, session):
+        with pytest.raises(SP.Refusal) as bad_row:
+            SP._compute_group_block(session, "silence", "group_block")
+        assert "silence" in str(bad_row.value)
+        with pytest.raises(SP.Refusal) as bad_field:
+            SP._compute_group_block(session, "chlorine", "atomic_weight_u")
+        assert "atomic_weight_u" in str(bad_field.value)
+
+    def test_the_rule_matches_all_118_element_categories(self):
+        from glm_universal.data_objects import elements as el
+        rows = el.load_element_register()
+        assert len(rows) == 118
+        assert all(SP._group_block_category(e.z) == e.group_block
+                   for e in rows)
+
+    def test_a_non_group_field_question_gets_no_group_block_plan(self,
+                                                                 session):
+        text = "what is the atomic weight of carbon?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "group-block" for p in plans)
+        routed = RT.route(session, text)
+        assert routed.answered
+        assert DD.plan_of(routed.solution) == "field"
+        assert DD.faculty_of(routed.solution) == "table"

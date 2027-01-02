@@ -21,6 +21,195 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 2 January 2027 (Phase 613: `reasoning/wider_derivation_tasks.py`
+and `reasoning/wider_derivation.py` are declared measurement-only in
+:data:`MEASUREMENT_ONLY` -- the declared wider derivation benchmark and its
+marks W1-W6 of `WIDER_DERIVATION_STUDY`, read by its test and study; no query
+asks them and no tool is added).
+
+Last altered 1 January 2027 (Phase 598: `reasoning/tax_medium.py` is declared
+measurement-only in :data:`MEASUREMENT_ONLY` -- the cold helper for rule R-M1
+and the 10-field material-data record of `TAX_MEDIUM_ASSIGNMENT_STUDY`, read
+by its tests and study; no query asks it and no tool is added).
+
+Last altered 1 January 2027 (Phase 596: `reasoning/tax_index.py` is declared
+measurement-only in :data:`MEASUREMENT_ONLY` -- the cold helper for the
+settled codeword-tax index law, read by its tests and
+`TAX_INDEX_LAW_STUDY`; no query asks it and no tool is added).
+
+Last altered 1 January 2027 (Phase 585: `tool prime checkpoint` reaches
+`reasoning/prime_checkpoint.py`, the help round of mark I3 of
+`studies/THERMAL_DRIFT_STUDY_V2_STUDY.md` -- the three declared questions on a
+computed prime set (self-verification, Wilson's theorem, the float64
+plausibility control) answered in exact integers and Fractions -- with four
+English phrase openings).
+
+Last altered 31 December 2026 (Phase 547: `tool mog cube` reaches the MOG
+cube 3D study `studies/MOG_CUBE_3D_STUDY.md` through `substrate/mog_cube.py`
+-- the I Ching hexagram read of a 24-bit word and the 18-face cube read --
+with five English phrase openings; the read-only module adds no reasoning
+module and no decoding gain).
+
+Last altered 31 December 2026 (Phase 537: more English openings and a
+question path reach `tool rule demos`; the arithmetic demonstration openings
+are placed before the colour `tool induce` opening, and `rule_demo_request`
+lets a question that carries arithmetic demonstrations and a `?` request reach
+the rule reader with no phrase opening).
+
+Last altered 30 December 2026 (Phase 536: when no declared rule fits the
+demonstrations, `rule_induction_demos.rank_near_misses` and the `law` refusal
+rank the declared operations by agreement count; `tool rule demos` reports
+`near_miss`, `near_miss_agrees`, `near_miss_disagrees` and `near_misses`).
+
+Last altered 30 December 2026 (Phase 535: `rule_induction_demos.py` gains a
+unary operation family `UNARY_OPERATIONS` -- eight one-input operations
+(double, halve, square, cube, negate, reciprocal, add one, subtract one) --
+read from one-input demonstrations (`2 -> 4 ; 3 -> 9 ? 5`), with exact answers,
+a proposed-answer check, a zero-divisor refusal, contradiction, `law` and
+`ambiguity` refusals, a separating input probe, the ask loop and unary
+hypotheses in `test_hypothesis`; `tool rule demos 2 -> 4 ; 3 -> 9 ? 5` reaches
+them and the usage lists the eight unary operations).
+
+Last altered 30 December 2026 (Phase 534: `rule_induction_demos.py` gains
+`test_hypothesis`, which tests one named rule hypothesis -- a declared
+operation, a compound rule or an affine rule `affine(p, q)` -- against the
+demonstrations and answers whether it holds, with the first demonstration it
+fails; `tool rule demos hypothesis <name> : <demonstrations>` reports
+`hypothesis`, `holds`, `checked`, `held`, `failed` and the failure line).
+
+Last altered 30 December 2026 (Phase 533: `rule_induction_demos.py` detects
+contradictions directly: two complete demonstrations with the same input pair
+and different stated answers give a `contradiction` refusal before any rule is
+tried, naming the input and every answer; `tool rule demos` reports
+`contradiction_input`, `contradiction_answers` and `contradictions`).
+
+Last altered 30 December 2026 (Phase 532: `rule_induction_demos.py` gains the
+rational-parameter affine rule family `p * a + q * b`, tried when neither a
+single operation nor a compound fits every demonstration; two demonstrations
+with non-proportional inputs fix exact rational `p` and `q`, the rule is named
+`affine(p, q)`, and `tool rule demos` reports `p`, `q`, applies, solves and
+checks it like a single operation).
+
+Last altered 30 December 2026 (Phase 531: `rule_induction_demos.py` gains 64
+compound rules of two declared operations (for example `multiply then add`,
+`a * b + b`), tried when no single operation fits every demonstration; `tool
+rule demos` reads, applies, checks, solves the first operand of, and reports
+compound ambiguities and their trees like single operations).
+
+Last altered 30 December 2026 (Phase 530: an ambiguous `tool rule demos` read
+reports the minimal decision tree of separating demonstrations for the tie --
+`tree_depth` (fewest worst-case demonstrations), `tree_questions` (all probe
+nodes) and `tree` (one line per probe input with each tied rule's answer), for
+example `1, 2: add gives 3, subtract gives -1, ...` for the tie left by
+`0, 0 -> 0`).
+
+Last altered 30 December 2026 (Phase 529: `tool rule demos` closes the ask
+loop -- a request may supply answers after `!` (`tool rule demos 2, 2 -> 4 ?
+3, 3 ! 1`), and the reader feeds the asked separating demonstration back in and
+reads again until the rule is unique or the supplied answers (the budget) run
+out; figures report `rounds`, `asked`, `fed`, `budget`, `stopped` and
+`budget_exhausted`).
+
+Last altered 30 December 2026 (Phase 528: `rule_induction_demos.py` gains an
+eighth declared operation, `harmonic mean` (`2 * a * b / (a + b)`), so
+`tool rule demos` lists 8 operations and reads, solves, checks, names and
+separates the harmonic mean exactly like the other operations).
+
+Last altered 30 December 2026 (Phase 527: when a false proposed answer fits
+another declared operation, `tool rule demos` also asks for the missing
+demonstration that separates the unique rule from that operation, in
+`separating` and in the text, with a separating input pair and the exact
+answer each rule gives on it; each failed record in `checks` carries its own
+`separating`).
+
+Last altered 30 December 2026 (Phase 526: for a proposed worked answer that
+does not hold, `tool rule demos` names any other declared operation that gives
+the stated answer on those inputs, in `other_rules` and `other_relations` and
+in the text, or says that none does; each failed record in `checks` carries
+its own `other_rules` and `other_relations`).
+
+Last altered 30 December 2026 (Phase 525: `tool rule demos` checks several
+proposed worked answers separated by `;` against the same unique rule in one
+call and reports `checks`, `checked`, `held` and `failed`, splitting the
+request from demonstrations even when the request contains semicolons).
+
+Last altered 30 December 2026 (Phase 524: `tool rule demos` also checks a new
+pair with two rational operands and a stated answer (`3, 5 -> 15`) against the
+unique rule and reports `holds`, `stated` and the exact rule answer, through
+the new public `check_answer` in `reasoning/rule_induction_demos.py`).
+
+Last altered 30 December 2026 (Phase 523: when a `law` refusal names a single
+conflicting demonstration and the remaining rule, `tool rule demos` also fills
+the pending holed demonstrations from that remaining rule and reports them in
+`filled` and `filled_missing`, while the refusal stays `law` and gives no
+answer to the new pair).
+
+Last altered 30 December 2026 (Phase 522: `tool rule demos` fills a
+demonstration with one missing input operand and a rational worked answer
+(`?, 5 -> 15`) from the unique rule, reports it in `filled` and
+`filled_missing`, and refuses `data` for an unfillable input hole).
+
+Last altered 30 December 2026 (Phase 521: `tool rule demos` reports the one
+conflicting demonstration a `law` refusal names (`outlier` and `outlier_rule`)
+and lists every possible conflict in `outlier_candidates` when more than one
+removal leaves a unique rule; the refusal never guesses a rule).
+
+Last altered 30 December 2026 (Phase 520: `tool rule demos` also solves for a
+missing input operand on a new pair when the pair states a worked answer --
+`?, 5 -> 15` or `3, ? -> 15` -- through `solve_for` in
+`reasoning/rule_induction_demos.py`, and refuses `data` when no unique rational
+operand gives that answer).
+
+Last altered 30 December 2026 (Phase 519: `tool rule demos` fills a worked
+answer given as a hole (`2, 3 -> ?` or `2, 3 -> hole`) from the unique rule
+that the complete demonstrations determine, and reports the filled lines in the
+`filled` figure; a hole in an input is still refused as `data`).
+
+Last altered 30 December 2026 (Phase 518: `tool rule demos` reports the missing
+demonstration an ambiguous read asks for (`ask_for_input` and
+`ask_for_answers`), from the new `ask_for` field of
+`reasoning/rule_induction_demos.py`; feeding that demonstration settles the
+tie).
+
+Last altered 30 December 2026 (Phase 517: the cold rule-induction demonstration
+reader `reasoning/rule_induction_demos.py` is wired as `tool rule demos a, b ->
+answer ; ... ? a, b` -- the unique declared operation that fits every worked
+demonstration is applied to the new pair, and the tool refuses `data`, `law` or
+`ambiguity` (naming every tied rule) rather than guess -- with five English
+phrase openings, so the module is reached by the answering path and its
+measurement-only declaration is removed; study
+`studies/RULE_INDUCTION_DEMOS_STUDY.md`).
+
+Last altered 30 December 2026 (Phase 516: `tool landauer` also takes `access`
+and `noise` and English phrase openings reach all three forms: the access model
+of reads, writes and deletes (marks A1–A4) and the noise-native report (marks
+N1–N4) are now reachable through the GLM as `tool landauer access` and
+`tool landauer noise`).
+
+Last altered 30 December 2026 (Phase 515: `tool landauer [optimal]` is wired
+from the supplied Landauer thermal study: erasure, Landauer heat and
+computational temperature for reversible against irreversible operations, and
+the thirteen optimal procedures).
+
+Last altered 30 December 2026 (Phase 514: eleven reasoning modules added since
+Phase 507 -- compute_thermo, compute_thermo_report, lorentzian_plurality,
+source_standing, lorentzian_holes, lorentzian_standing_measure,
+lorentzian_hole_geometry, lorentzian_query, lorentzian_address_census,
+lorentzian_tie_hints and rule_induction_demos -- are declared in
+MEASUREMENT_ONLY, so the wiring census is clean again).
+
+Last altered 30 December 2026 (T12(a) continued: the phrase reader also
+accepts `which module defines X`, `in which module is X defined`, `what module
+is X in` and `where does X live`, so Python names reach the program register).
+
+Last altered 30 December 2026 (T12(a): the phrase reader for `where is X`
+now accepts `proved` and `stated` as well as `written`, `defined` and
+`declared`, so Python names reach the program register).
+
+Last altered 29 December 2026 (T8 batch 34: `tool plan analogy <premises> at
+<question>` reaches the small analogy pilot of
+`reasoning/derivation_analogy.py`, and the English phrase "work out ... by
+analogy" routes to it).
 Last altered 23 December 2026 (Phase 486: `_colour_reason` names grids of
 different shapes for the routing rule of `COLOUR_ROUTE_STUDY.md`, so a
 shape-mixed task such as `enclosed_fill` seed 3008 goes to the colour solver).
@@ -390,8 +579,8 @@ from typing import Callable, Dict, List, Mapping, Optional, Tuple
 
 __all__ = ["Surface", "Tool", "ToolResult", "SURFACES", "TOOLS",
            "tool_named", "run_tool", "reads_tool", "catalogue_text",
-           "TOOL_PHRASES", "phrase_tool", "MEASUREMENT_ONLY",
-           "wiring_census"]
+           "TOOL_PHRASES", "phrase_tool", "rule_demo_request",
+           "MEASUREMENT_ONLY", "wiring_census"]
 
 
 @dataclass(frozen=True)
@@ -1684,10 +1873,13 @@ def _plan(arg: str) -> ToolResult:
     ``tool plan S1`` runs the plan of task S1 and answers with the composed
     value and the steps that reached it, or refuses at the first precondition
     that fails and names it.  ``tool plan`` gives the census of the thirty
-    tasks.  ``tool plan declared <premises> at <question>`` runs the same four
+    tasks.      ``tool plan declared <premises> at <question>`` runs the same four
     checks over premises the caller writes -- ``name=value unit`` items
     separated by ``;`` -- so a derivation is not limited to the thirty stored
-    tasks (11 December 2026).  Every figure is recomputed by
+    tasks (11 December 2026).  ``tool plan analogy <premises> at <question>``
+    answers a new question by the operation and units read from worked task
+    S1, through :mod:`glm_universal.reasoning.derivation_analogy` (29 December
+    2026).  Every figure is recomputed by
     :mod:`glm_universal.reasoning.derivation_planner`.
     """
     from ..reasoning import derivation_planner as dp
@@ -1695,6 +1887,8 @@ def _plan(arg: str) -> ToolResult:
     raw = arg.strip()
     if raw.lower().startswith("declared "):
         return _plan_declared(raw[len("declared "):].strip())
+    if raw.lower().startswith("analogy"):
+        return _plan_analogy(raw[len("analogy"):].strip())
     text = raw.upper()
     if not text:
         report = dp.planner_report()
@@ -1707,7 +1901,8 @@ def _plan(arg: str) -> ToolResult:
             f"first precondition -- and {declared['held']} of {declared['of']} with "
             f"the declared path. Name a task id for its plan, as `tool plan S1`, or "
             f"declare one: `tool plan declared distance=150 m; time=25 s at what is "
-            f"its speed`.",
+            f"its speed`, or work out a new word by analogy: `tool plan analogy "
+            f"distance=240 m; time=30 s at what is its quickness`.",
             {"tasks": len(dt.TASKS), "marks": dict(report),
              "declared_marks": dict(declared)})
     task = next((t for t in dt.TASKS if t.id == text), None)
@@ -1754,6 +1949,49 @@ def _plan_declared(body: str) -> ToolResult:
              "plan": list(dp.DECLARED_PLAN)})
     return ToolResult(
         True, f"declared: {body} Refused at the {got['precondition']} "
+        f"precondition -- {got['text']}.",
+        {"declared": body, "refused": True,
+         "precondition": got["precondition"], "witness": got["witness"]})
+
+
+def _plan_analogy(body: str) -> ToolResult:
+    """One new question answered by the operation of worked task S1.
+
+    ``tool plan analogy <premises> at <question>`` reads the operation and
+    units of worked task S1 and applies the same operation to the caller's
+    numbers.  A match that is not clear is refused with its precondition and
+    witness, as the planner refuses.
+    """
+    from ..reasoning import derivation_analogy as da
+    if not body:
+        worked = da.read_operation()
+        if not worked["ok"]:
+            return ToolResult(False, str(worked["text"]))
+        return ToolResult(
+            True,
+            f"analogy pilot: worked task {worked['source']} is read as "
+            f"{worked['operation']}, premises {', '.join(worked['inputs'])} "
+            f"in {' and '.join(worked['units'])}, answer unit "
+            f"{worked['output_unit']}. Ask `tool plan analogy distance=240 m; "
+            f"time=30 s at what is its quickness`.",
+            {"worked": worked["source"], "operation": worked["operation"],
+             "inputs": worked["inputs"], "units": worked["units"],
+             "output_unit": worked["output_unit"]})
+    got = da.plan_analogy(body)
+    if got["precondition"] == "declaration":
+        return ToolResult(False, str(got["text"]))
+    if got["ok"]:
+        return ToolResult(
+            True,
+            f"analogy: {body} Answer {got['answer']}, by analogy with worked "
+            f"task {got['source']} ({got['operation']}). The premise names and "
+            f"units were matched to the worked task, then the value was "
+            f"computed exactly.",
+            {"declared": body, "answer": got["answer"],
+             "value": got["value"], "operation": got["operation"],
+             "source": got["source"], "plan": got["plan"]})
+    return ToolResult(
+        True, f"analogy: {body} Refused at the {got['precondition']} "
         f"precondition -- {got['text']}.",
         {"declared": body, "refused": True,
          "precondition": got["precondition"], "witness": got["witness"]})
@@ -2675,6 +2913,17 @@ def _source(arg: str) -> ToolResult:
 
 
 MEASUREMENT_ONLY: Mapping[str, str] = {
+    "tax_medium": "the cold helper of TAX_MEDIUM_ASSIGNMENT_STUDY (Phase "
+                  "598): rule R-M1 (Golay weight from the periodic-table "
+                  "valence-electron count per neutral formula unit, weights "
+                  "8, 12, 16 and 24) and the 10-field material-data record, "
+                  "read by its tests and study; no query asks it and no "
+                  "TAX reading runs",
+    "tax_index": "the cold helper of TAX_INDEX_LAW_STUDY (Phase 596): the "
+                 "settled codeword-tax spectrum, anchor-free index values, "
+                 "ceiling and refusals under D-028 and D-029, read by its "
+                 "tests and study; no query asks it and no material index "
+                 "is read",
     "exact_arithmetic_study": "the §8 I3 measurement of "
                               "EXACT_ARITHMETIC_STUDY: the nine decisions of "
                               "its §4 answered by the exact engine, the "
@@ -2909,6 +3158,39 @@ MEASUREMENT_ONLY: Mapping[str, str] = {
     # native_parity ("the measuring half of `tool native parity`, whose
     # operation lives in native_ledger"), native_words ("the measuring half
     # of `tool native words`, whose operation lives in golay_words"),
+    "compute_thermo": "the exact five-operation cost and temperature model of "
+                      "Phase 507; read by its own tests and the report module, "
+                      "reached by no tool or query kind",
+    "compute_thermo_report": "the read-only heat-cost report of Phase 508; a "
+                             "command-line report, reached by no tool or query kind",
+    "lorentzian_plurality": "the plurality rule of T16; a cold rule read by "
+                            "its own tests and the standing measure, reached by "
+                            "no tool or query kind",
+    "source_standing": "the declared source-tier weights of T17; read by its "
+                       "own tests and the standing measure, reached by no tool "
+                       "or query kind",
+    "lorentzian_holes": "the lift and evidence-space rules of T18; read by its "
+                        "own tests, the geometry and census modules and the "
+                        "query, reached by no tool or query kind",
+    "lorentzian_standing_measure": "the standing-weight benchmark of T19; a "
+                                   "measurement module, reached by no tool or "
+                                   "query kind",
+    "lorentzian_hole_geometry": "the actual-geometry check of T20; it reads "
+                                "stored measurements and is reached by no tool "
+                                "or query kind",
+    "lorentzian_query": "the read-only address-tie and deep-hole query of T21; "
+                        "it has its own command line and no toolbox query kind",
+    "lorentzian_address_census": "the read-only whole-address-book tie census "
+                                 "of T22; reached by its tests and no tool or "
+                                 "query kind",
+    "lorentzian_tie_hints": "the hint-settling rule of T23; read by its own "
+                            "tests, reached by no tool or query kind",
+    "wider_derivation_tasks": "the declared 369 rows of WIDER_DERIVATION_STUDY "
+                              "(Phase 613), read by its measurement and tests; "
+                              "no query asks it",
+    "wider_derivation": "the measurement and marks W1-W6 of "
+                        "WIDER_DERIVATION_STUDY (Phase 613), read by its tests "
+                        "and study; no query asks it",
     # now_receipt ("an audit of a supplied study's claims"),
     # now_float_control ("the float control of the now-receipt audit"),
     # operation_escalation, second_reading and typed_plans ("measurements of
@@ -3440,6 +3722,11 @@ def _frame(arg: str) -> ToolResult:
         return ToolResult(False, "refused: a task on 3-component states "
                           "needs every state as E,px,py; "
                           + FRAME_PLANE_USAGE, {"dimensions": "1+2"})
+    from ..reasoning import frame_three_plus_one as f31
+    task4 = f31.parse_task(arg)
+    if task4 is not None:
+        ok, text, figures = f31.four_text(*task4)
+        return ToolResult(ok, text, figures)
     ok, text, figures = fo.frame_text(arg)
     return ToolResult(ok, text, figures)
 
@@ -6442,6 +6729,625 @@ def _bit_cost(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _landauer(arg: str) -> ToolResult:
+    """``tool landauer [optimal|access|noise]`` -- erasure, Landauer heat and
+    computational temperature for reversible against irreversible bit
+    operations, the derived optimal operational procedure, the read/write/delete
+    access model, and the noise-native report.
+
+    The marks of ``LANDAUER_THERMAL_STUDY``, each declared before the
+    instrument was run and each recomputed here from the substrate's own gates,
+    the package's own physical cost layer and the Golay code.  With ``optimal``
+    it returns the thirteen optimal operational procedures, each with the
+    measurement that licenses it; with ``access`` the ten priced accesses and
+    marks A1–A4; with ``noise`` the noise-native marks N1–N4.  About 1 s.
+    """
+    from fractions import Fraction as _F
+    from ..reasoning import landauer_thermal as lt
+    word = arg.strip().lower()
+    if word not in ("", "optimal", "access", "noise"):
+        return ToolResult(False, "refused: 'tool landauer' takes no argument, or one "
+                          "of 'optimal', 'access' or 'noise'; it measures the "
+                          "reversible and irreversible operations the substrate "
+                          "already has, e.g. tool landauer or tool landauer "
+                          "optimal", {})
+    if word == "access":
+        report = lt.access_report()
+        marks = "; ".join(f"{m['mark']} {m['figure']}" for m in report["marks"])
+        text = (f"landauer access: {report['marks_holding']} of "
+                f"{report['mark_count']} access marks hold; a non-destructive "
+                f"read into a clean register erases "
+                f"{'0' if report['non_destructive_read_erases_nothing'] else 'a positive number of'} "
+                f"bits, a destructive read erases {report['destructive_read_erases']}, "
+                f"an overwrite erases {report['overwrite_erases']} where an XOR write "
+                f"erases {report['xor_write_erases']}, and a delete erases "
+                f"{report['delete_erases']} bits; {marks}. {report['summary']}")
+        figures = {
+            "access_marks_holding": report["marks_holding"],
+            "access_mark_count": report["mark_count"],
+            "accesses_priced": report["counts"]["accesses_priced"],
+            "non_destructive_read_erases_nothing":
+                report["non_destructive_read_erases_nothing"],
+            "destructive_read_erases": report["destructive_read_erases"],
+            "overwrite_erases": report["overwrite_erases"],
+            "xor_write_erases": report["xor_write_erases"],
+            "delete_erases": report["delete_erases"],
+        }
+        return ToolResult(True, text, figures)
+    if word == "noise":
+        report = lt.noise_report()
+        nn = report["noise_native"]
+        marks = "; ".join(f"{m['mark']} {m['figure']}" for m in report["marks"])
+        text = (f"landauer noise: {report['marks_holding']} of "
+                f"{report['mark_count']} noise-native marks hold; initialising a "
+                f"24-bit carrier erases {nn['initialisation']['bits_erased']} bits "
+                f"exactly and a dirty ancilla erases "
+                f"{nn['dirty_ancilla']['bits_erased']}; computing from noise is "
+                f"{'cheaper' if nn['noise_native_is_cheaper'] else 'NOT cheaper'} "
+                f"at these constants: it saves "
+                f"{nn['bits_of_erasure_the_noise_native_route_saves']} bits of "
+                f"erasure and spends {nn['extra_operations_it_spends']} extra "
+                f"operations, and falls short of break even by a factor of "
+                f"{lt.decimal_string(_F(nn['the_saving_falls_short_by_a_factor_of']), 2)}; "
+                f"{marks}. {report['verdict']}")
+        figures = {
+            "noise_marks_holding": report["marks_holding"],
+            "noise_mark_count": report["mark_count"],
+            "noise_native_is_cheaper": nn["noise_native_is_cheaper"],
+            "extra_operations_it_spends": nn["extra_operations_it_spends"],
+            "bits_of_erasure_saved":
+                str(nn["bits_of_erasure_the_noise_native_route_saves"]),
+            "saving_falls_short_by_a_factor_of":
+                lt.decimal_string(_F(nn["the_saving_falls_short_by_a_factor_of"]), 2),
+            "initialisation_bits_erased": nn["initialisation"]["bits_erased"],
+            "dirty_ancilla_bits_erased": nn["dirty_ancilla"]["bits_erased"],
+            "samples_for_confidence":
+                nn["noise_native_route"]["samples_for_confidence"],
+        }
+        return ToolResult(True, text, figures)
+    if word == "optimal":
+        report = lt.optimality_report()
+        lines = "; ".join(f"{p['id']} {p['procedure'].rstrip('.')} "
+                           f"({p['figure']})" for p in report["procedures"])
+        reach = report["target_reach"]
+        decoders = report["decoders"]
+        text = (f"landauer optimal: minimise operations + bits erased / R, "
+                f"where R = E_switch / (k_B T ln 2) = "
+                f"{report['exchange_rate_rendered']}, so one gate operation "
+                f"costs the heat of erasing "
+                f"{lt.decimal_string(report['bits_worth_of_one_operation'], 2)} "
+                f"bits; {report['procedures_licensed']} of "
+                f"{report['procedure_count']} procedures licensed; {lines}; "
+                f"reaching a target is reversible-optimal only below "
+                f"{reach['threshold_rendered']} moves and this pair's least "
+                f"sequence is {reach['least_reversible_moves']}; and refusing "
+                f"rather than snapping costs "
+                f"{decoders['complete_decoder_popcount_calls']} popcount "
+                f"against {decoders['legacy_snap_popcount_calls']} and erases "
+                f"{decoders['complete_decoder_erases_bits']} bits against "
+                f"{decoders['legacy_snap_erases_bits']}")
+        figures = {
+            "R": str(report["exchange_rate"]["R"]),
+            "bits_worth_of_one_operation":
+                str(report["bits_worth_of_one_operation"]),
+            "procedure_count": report["procedure_count"],
+            "procedures_licensed": report["procedures_licensed"],
+            "all_procedures_licensed": report["all_procedures_licensed"],
+            "reversible_optimal_for_the_same_work":
+                report["same_work_decision"]["reversible_is_optimal"],
+            "refusal_dominates_on_both_axes":
+                decoders["refusal_dominates_on_both_axes"],
+            "target_reach_threshold_moves": reach["threshold_rendered"],
+        }
+        return ToolResult(True, text, figures)
+    report = lt.landauer_thermal_report()
+    same = report["same_work"]
+    counter = report["counter"]
+    normalisation = report["normalisation"]
+    break_even = report["break_even"]
+    per_bit = lt.scientific_string(report["landauer_per_bit_J_lower"])
+    switching = lt.scientific_string(report["constants"]["switching_per_op_J"])
+    text = (
+        f"landauer: k_B T ln 2 at "
+        f"{report['constants']['temperature_K']} K is {per_bit} J per bit "
+        f"erased; one CMOS switching event is {switching} J, "
+        f"{lt.decimal_string(_F(report['constants']['switching_per_op_J']) / _F(report['landauer_per_bit_J_lower']), 2)} "
+        f"times larger; of {report['mark_count']} declared marks "
+        f"{report['marks_holding']} hold; reversible gates erase exactly 0 bits "
+        f"and so force 0 J of Landauer heat, while the same work done "
+        f"irreversibly erases {same['irreversible']['bits_erased']} bits "
+        f"({lt.scientific_string(same['irreversible']['landauer_J_lower'])} J); "
+        f"but the reversible route needs {same['reversible']['operations']} "
+        f"operations against {same['irreversible']['operations']}, so its "
+        f"total heat is "
+        f"{'lower' if same['reversible_route_is_cooler_on_total_heat'] else 'HIGHER'} "
+        f"-- break even needs the switching energy per operation below "
+        f"{lt.scientific_string(break_even['switching_energy_per_op_that_would_break_even_J_lower'])} J, "
+        f"a factor of "
+        f"{lt.decimal_string(_F(break_even['stated_over_break_even_lower']), 2)} "
+        f"away; Gray and binary counting both erase 0 bits "
+        f"({counter['gray_flips']} flips against {counter['binary_flips']} "
+        f"over {counter['states']} states), so a flip is not an erasure; and "
+        f"holding a carrier in the Golay code costs "
+        f"{normalisation['syndrome_erases_bits']} bits of erasure at every "
+        f"normalisation, which the complete decoder avoids by refusing on "
+        f"{normalisation['syndromes_where_complete_decoder_refuses']} of "
+        f"{normalisation['syndromes_total']} syndromes")
+    figures = {
+        "marks_holding": report["marks_holding"],
+        "mark_count": report["mark_count"],
+        "landauer_per_bit_J": str(report["landauer_per_bit_J_lower"]),
+        "switching_per_op_J": str(report["constants"]["switching_per_op_J"]),
+        "reversible_bits_erased": same["reversible"]["bits_erased"],
+        "irreversible_bits_erased": same["irreversible"]["bits_erased"],
+        "landauer_ratio_reversible_over_irreversible":
+            str(same["landauer_ratio_reversible_over_irreversible"]),
+        "total_ratio_reversible_over_irreversible":
+            str(same["total_ratio_reversible_over_irreversible_lower"]),
+        "reversible_route_is_cooler_on_total_heat":
+            same["reversible_route_is_cooler_on_total_heat"],
+        "reversible_route_is_cooler_on_landauer_alone":
+            same["reversible_route_is_cooler_on_landauer_alone"],
+        "break_even_switching_J":
+            str(break_even["switching_energy_per_op_that_would_break_even_J_lower"]),
+        "flips_are_not_erasure": counter["flips_are_not_erasure"],
+        "normalisation_erases_bits": normalisation["syndrome_erases_bits"],
+        "gate_round_conserves_syndrome":
+            normalisation["gate_round_conserves_syndrome"],
+    }
+    return ToolResult(True, text, figures)
+
+
+def _mog_cube(arg: str) -> ToolResult:
+    """``tool mog cube [word]`` -- the MOG read as four I Ching hexagrams
+    and three cubes, from the read-only ``substrate/mog_cube.py``.
+
+    With no argument, report the five marks and key counts of
+    ``studies/MOG_CUBE_3D_STUDY.md``.  With a 24-bit word -- decimal, ``0x``
+    hex, ``0b`` binary, or four comma-separated I Ching hexagram values
+    (each 0-63, rows top to bottom) -- answer :func:`cube_text`: the four
+    hexagrams, the three validity checks, the brick profile, the 18 face
+    parities and the single-bit face location.  Exact integers only (D7).
+    """
+    from ..substrate import mog_cube as mc
+    raw = arg.strip()
+    if not raw:
+        report = mc.cube_report()
+        marks = report["marks"]
+        m1, m3, m4 = report["M1"], report["M3"], report["M4"]
+        text = (
+            f"mog cube: marks {marks['met_count']}/{marks['count']} met; "
+            f"3 cubes, {m3['faces']} faces, {m3['edges']} edges; "
+            f"hexagram rows uniform: {m1['row_values_each'][0]} values each; "
+            f"single-bit face signatures "
+            f"{m3['single_bit_distinct_signatures']}/24 distinct; "
+            f"weight-2 face signatures "
+            f"{m3['weight2_face_distinct']}/{m3['weight2_face_of']}; "
+            f"weight-3 face signatures "
+            f"{m3['weight3_face_distinct']}/{m3['weight3_face_of']}; "
+            f"syndrome distinct {m3['syndrome_distinct']['1']}/"
+            f"{m3['syndrome_distinct']['2']}/"
+            f"{m3['syndrome_distinct']['3']}; "
+            f"octads {m4['octads']} split {m4['brick_octads_800']}/"
+            f"{m4['split44_octads']}/{m4['mixed422_octads']}; "
+            "usage: tool mog cube <word>, where word is decimal, 0x hex, "
+            "0b binary, or h1,h2,h3,h4 (each 0-63)")
+        return ToolResult(True, text, {
+            "marks": marks,
+            "faces": m3["faces"],
+            "edges": m3["edges"],
+            "single_bit_distinct_signatures":
+                m3["single_bit_distinct_signatures"],
+            "weight2_face_distinct": m3["weight2_face_distinct"],
+            "weight3_face_distinct": m3["weight3_face_distinct"],
+            "octads": m4["octads"],
+        })
+    if "," in raw:
+        parts = [part.strip() for part in raw.split(",")]
+        if len(parts) != 4:
+            return ToolResult(False,
+                              "refused: an I Ching word needs four hexagram "
+                              "values h1,h2,h3,h4, each 0-63")
+        values: List[int] = []
+        for part in parts:
+            try:
+                value = int(part, 10)
+            except ValueError:
+                return ToolResult(False,
+                                  f"refused: '{part}' is not a hexagram "
+                                  "value 0-63")
+            if not 0 <= value < mc.HEXAGRAMS:
+                return ToolResult(False,
+                                  f"refused: hexagram value {value} is not "
+                                  "in 0-63")
+            values.append(value)
+        mask = mc.from_hexagram_rows(values)
+        label = f"hexagrams {values}"
+    else:
+        low = raw.lower()
+        try:
+            if low.startswith("0x"):
+                mask = int(low[2:], 16)
+            elif low.startswith("0b"):
+                mask = int(low[2:], 2)
+            elif low.startswith("0o"):
+                mask = int(low[2:], 8)
+            else:
+                mask = int(low, 10)
+        except ValueError:
+            return ToolResult(False,
+                              f"refused: '{raw}' is not a 24-bit word "
+                              "(decimal, 0x hex, 0b binary) or four "
+                              "hexagram values h1,h2,h3,h4")
+        if not 0 <= mask < (1 << mc.N):
+            return ToolResult(False,
+                              f"refused: word {mask} is outside 24 bits")
+        label = f"0x{mask:06x}"
+    check = mc.check_word(mask)
+    figures = {
+        "mask": mask,
+        "word": label,
+        "hexagrams": list(mc.hexagram_rows(mask)),
+        "row_parities": list(mc.row_parities(mask)),
+        "column_parities": list(mc.column_parities(mask)),
+        "codeword": check["accepted"],
+        "weight": check["weight"],
+        "hexacode_shadow": list(check["hexacode_shadow"]),
+        "brick_profile": list(mc.octad_profile(mask)),
+        "face_parities": list(mc.face_parity_signature(mask)),
+        "single_bit_face": mc.single_bit_location(mask),
+    }
+    return ToolResult(True, "mog cube: " + mc.cube_text(mask), figures)
+
+
+def _split_rule_demos(text: str) -> Optional[Tuple[str, str]]:
+    """Split demonstrations from the new request at the separator ``?``.
+
+    Walks demonstration slots from the left, so a hole marker in a
+    demonstration slot or in the new request cannot be mistaken for the
+    separator, and semicolons inside the new request (several proposed
+    answers) stay there.  Returns ``(demonstrations, new_input)`` or ``None``.
+    """
+    demonstrations: List[str] = []
+    pos = 0
+    n = len(text)
+    while True:
+        while pos < n and text[pos].isspace():
+            pos += 1
+        if pos >= n:
+            return None
+        start = pos
+        arrow = text.find("->", pos)
+        semi = text.find(";", pos)
+        if arrow == -1 or (semi != -1 and semi < arrow):
+            return None
+        pos = arrow + 2
+        while pos < n and text[pos].isspace():
+            pos += 1
+        if pos >= n:
+            return None
+        if text[pos] == "?":
+            pos += 1
+        else:
+            while (pos < n and not text[pos].isspace()
+                   and text[pos] not in ";?"):
+                pos += 1
+        answer_end = pos
+        while pos < n and text[pos].isspace():
+            pos += 1
+        if pos >= n:
+            return None
+        if text[pos] == ";":
+            demonstrations.append(text[start:answer_end].strip())
+            pos += 1
+            continue
+        if text[pos] != "?":
+            return None
+        demonstrations.append(text[start:answer_end].strip())
+        return " ; ".join(demonstrations), text[pos + 1:].strip()
+
+
+def _separating_words(records: object) -> List[str]:
+    """Format separating-demonstration records as short tool figure lines."""
+    if not isinstance(records, list):
+        return []
+    lines: List[str] = []
+    for item in records:
+        if not isinstance(item, dict):
+            continue
+        answers = item.get("answers") or {}
+        named = ", ".join(f"{rule} gives {value}"
+                           for rule, value in answers.items())
+        lines.append(f"{item.get('rule', '')}: {item.get('input', '')} "
+                     f"({named})")
+    return lines
+
+
+def _tree_words(node: object) -> List[str]:
+    """Flatten a decision tree into probe lines for tool figures."""
+    if not isinstance(node, dict):
+        return []
+    lines: List[str] = []
+    if "input" in node:
+        answers = node.get("answers") or {}
+        named = ", ".join(f"{rule} gives {value}"
+                           for rule, value in answers.items())
+        lines.append(f"{node.get('input', '')}: {named}")
+        branches = node.get("branches") or {}
+        if isinstance(branches, dict):
+            for branch in branches.values():
+                lines.extend(_tree_words(branch))
+    return lines
+
+
+def _rule_demos(arg: str) -> ToolResult:
+    """``tool rule demos a, b -> answer ; ... ? a, b`` -- read one exact binary
+    rule from worked demonstrations of an arithmetic operation on rational
+    numbers, apply the unique fitting operation to a new pair, and refuse
+    rather than guess when no rule fits or more than one rule fits.
+
+    The reader is ``reasoning/rule_induction_demos.py``: eight declared
+    operations (add, subtract, reverse subtract, multiply, divide, reverse
+    divide, average, harmonic mean), exact ``Fraction`` values throughout, no
+    float.  When no single operation fits every demonstration, the 64 compound
+    rules of two declared operations are tried (for example `multiply then
+    add`: `(a * b) + b`); a compound is applied, described, checked and solved
+    for its first operand like a single operation.  When neither fits, the
+    rational-parameter affine family `p * a + q * b` is tried: two
+    demonstrations with non-proportional inputs fix exact rational `p` and
+    `q`, the rule is named `affine(p, q)` and reported with `p` and `q`, and
+    is applied, solved for either operand and checked like a declared
+    operation; an inconsistent or undetermined affine system stays a `law`
+    refusal.  When two complete demonstrations give the same input pair with
+    different stated answers, the read is a `contradiction` refusal before any
+    rule is tried, reporting the input in `contradiction_input`, its answers
+    in `contradiction_answers` and every contradicted input in
+    `contradictions`.  A refusal
+    names its precondition (``data``, ``law`` or ``ambiguity``) and, for
+    ambiguity, every tied rule and the separating demonstration input it asks
+    for (what each tied rule would give on it).  A worked answer given as a hole
+    (`2, 3 -> ?` or `2, 3 -> hole`) is filled from the unique rule, and so is a
+    demonstration with one missing input operand (`?, 5 -> 15`); the tool
+    reports `filled_missing` for the filled input operands.  A new pair may
+    also state a missing input operand and a worked answer (`?, 5 -> 15` or
+    `3, ? -> 15`); the unique rational operand is solved for, and a pair with no
+    unique rational operand is a `data` refusal.  When no declared operation
+    fits every demonstration, a single demonstration whose removal leaves a
+    unique operation is reported as `outlier` with `outlier_rule`, every
+    possible conflict is listed in `outlier_candidates`, and the pending holed
+    demonstrations are filled under that remaining rule and reported in
+    `filled` and `filled_missing`.  A new pair with two rational operands and a
+    stated answer (`3, 5 -> 15`) is checked against the rule and reported with
+    `holds`, `stated` and the exact rule answer; several proposed answers
+    separated by `;` are checked in one call and reported in `checks`, with
+    `checked`, `held` and `failed`; a false answer also names in `other_rules`
+    and `other_relations` every other declared operation that gives the stated
+    answer on those inputs, or says none does, and asks in `separating` for
+    the missing demonstration that separates the unique rule from each such
+    operation (an input pair and the exact answer each rule gives on it).  A
+    request may also close the ask loop by supplying answers after `!`
+    (`tool rule demos 2, 2 -> 4 ? 3, 3 ! 1`, several answers separated by
+    `;`), with the number of supplied answers as the budget: the reader feeds
+    the asked separating demonstration back in and reads again until the rule
+    is unique or the budget runs out, reporting `rounds`, `asked`, `fed`,
+    `budget`, `stopped` and `budget_exhausted`.  On an ambiguous read the tool
+    also reports the minimal decision tree of separating demonstrations in
+    `tree_depth`, `tree_questions` and `tree` (one line per probe input).
+    `tool rule demos hypothesis <name> : a, b -> answer ; ...` tests one named
+    rule hypothesis (a declared operation, a compound rule or an affine rule
+    `affine(p, q)`) against the demonstrations and reports `hypothesis`,
+    `holds`, `checked`, `held`, `failed` and the first failed demonstration in
+    `failure`, `failure_stated`, `failure_answer` and `failure_relation`.
+    One-input demonstrations (`a -> answer`, for example `2 -> 4 ; 3 -> 9 ?
+    5`) reach the declared unary operation family (`UNARY_OPERATIONS`:
+    double, halve, square, cube, negate, reciprocal, add one, subtract one),
+    which reads, applies and checks a unary rule, and `hypothesis <unary
+    rule> : a -> answer ; ...` tests a unary hypothesis.  When no declared
+    rule fits every demonstration, the `law` refusal ranks the declared
+    operations of the family by agreement count and reports `near_miss`,
+    `near_miss_agrees`, `near_miss_disagrees` and `near_misses`; a single
+    closest operation is named when the top rank is not tied.  English
+    openings reach the tool, including `find the rule from the demonstrations
+    ...`, `which rule fits the examples ...` and `what is 3, 5 if 2, 3 -> 6 ;
+    4, 5 -> 20`, and a question carrying arithmetic demonstrations and a `?`
+    request reaches it through `rule_demo_request` even when no opening
+    matches.  About 1 ms.
+    """
+    from ..reasoning import rule_induction_demos as rid
+    usage = "tool rule demos a, b -> answer ; ... ? a, b"
+    unary_usage = "tool rule demos a -> answer ; ... ? a"
+    solve_usage = "tool rule demos a, b -> answer ; ... ? ?, b -> answer"
+    ask_usage = "tool rule demos a, b -> answer ; ... ? a, b ! answer ; ..."
+    hypothesis_usage = ("tool rule demos hypothesis <rule> : a, b -> answer ; ...")
+    text = arg.strip()
+    if not text:
+        names = ", ".join(f"{name} ({says})" for name, says, _d in rid.OPERATIONS)
+        unary_names = ", ".join(f"{name} ({says})"
+                                for name, says, _d in rid.UNARY_OPERATIONS)
+        return ToolResult(
+            True,
+            f"rule demos: {len(rid.OPERATIONS)} declared operations: {names}; "
+            f"give worked demonstrations and a new pair, e.g. "
+            f"`{usage}` or `tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5`; "
+            f"or solve a missing input operand with `{solve_usage}`, e.g. "
+            f"`tool rule demos 2, 3 -> 6 ; 4, 5 -> 20 ? ?, 5 -> 15`; "
+            f"closure of the ask loop with supplied answers, e.g. "
+            f"`{ask_usage}`; or read an affine rule p * a + q * b from two "
+            f"demonstrations with non-proportional inputs, e.g. "
+            f"`tool rule demos 2, 3 -> 7 ; 4, 5 -> 13 ? 6, 7`; or read one "
+            f"unary rule with `{unary_usage}`, e.g. "
+            f"`tool rule demos 2 -> 4 ; 3 -> 9 ? 5`; or test a named "
+            f"rule hypothesis with `{hypothesis_usage}`, e.g. "
+            f"`tool rule demos hypothesis multiply : 2, 3 -> 6 ; 4, 5 -> 21`; "
+            f"unary operations: {len(rid.UNARY_OPERATIONS)}: {unary_names}; "
+            "when no rule fits, the declared operations are ranked by "
+            "agreement count in `near_misses`; or ask in English, e.g. "
+            "`what is 3, 5 if 2, 3 -> 6 ; 4, 5 -> 20`",
+            # figures below keep the declared operation count and names
+            {"operations": len(rid.OPERATIONS),
+             "operation_names": [name for name, _s, _d in rid.OPERATIONS],
+             "unary_operations": len(rid.UNARY_OPERATIONS),
+             "unary_names": [name for name, _s, _d in rid.UNARY_OPERATIONS],
+             "takes": usage})
+    supplied_answers: Optional[List[str]] = None
+    if text.lower().startswith("hypothesis "):
+        body = text[len("hypothesis "):]
+        if ":" not in body:
+            return ToolResult(
+                False,
+                "refused: give a named rule, then ':' and the demonstrations, "
+                f"e.g. `{hypothesis_usage}`",
+                {"precondition": "data", "usage": hypothesis_usage})
+        name, rest = body.split(":", 1)
+        demonstrations = [part.strip() for part in rest.split(";")
+                          if part.strip()]
+        got = rid.test_hypothesis(demonstrations, name.strip())
+    else:
+        if "!" in text:
+            before_ask, after_ask = text.split("!", 1)
+            text = before_ask.strip()
+            supplied_answers = [part.strip() for part in after_ask.split(";")
+                                if part.strip()]
+        if "?" not in text:
+            return ToolResult(
+                False,
+                "refused: give demonstrations, then '?' and the new pair, e.g. "
+                f"{usage}", {"precondition": "data", "usage": usage})
+        split = _split_rule_demos(text)
+        if split is None:
+            return ToolResult(
+                False,
+                "refused: give demonstrations, then '?' and the new pair, e.g. "
+                f"{usage}", {"precondition": "data", "usage": usage})
+        left, right = split
+        demonstrations = [part.strip() for part in left.split(";")
+                          if part.strip()]
+        if supplied_answers is None:
+            got = rid.work_out(demonstrations, right)
+        else:
+            remaining = iter(supplied_answers)
+            got = rid.ask_until_unique(
+                demonstrations, right, lambda _ask: next(remaining),
+                budget=len(supplied_answers))
+    ask = got.get("ask_for") or {}
+    outlier = got.get("outlier") or {}
+    outliers = got.get("outlier_candidates") or []
+    contradiction = got.get("contradiction") or {}
+    contradictions = got.get("contradictions") or []
+    failure = got.get("failure") or {}
+    near_miss = got.get("near_miss") or {}
+    figures = {
+        "ok": bool(got["ok"]),
+        "rule": str(got["rule"]),
+        "says": str(got["says"]),
+        "p": str(got.get("p", "")),
+        "q": str(got.get("q", "")),
+        "answer": str(got["answer"]),
+        "value": str(got["value"]),
+        "tied": [str(name) for name in got["tied"]],
+        "precondition": str(got["precondition"]),
+        "witness": str(got["witness"]),
+        "ask_for_input": str(ask.get("input", "")),
+        "ask_for_answers": {str(name): str(value)
+                            for name, value in (ask.get("answers") or {}).items()},
+        "outlier": str(outlier.get("demonstration", "")),
+        "outlier_rule": str(outlier.get("rule", "")),
+        "outlier_candidates": [
+            f"{item['demonstration']} ({item['rule']})" for item in outliers],
+        "contradiction_input": str(contradiction.get("input", "")),
+        "contradiction_answers": [str(value)
+                                  for value in contradiction.get("answers", [])],
+        "contradictions": [
+            f"{item['input']}: " + ", ".join(str(value) for value in item["answers"])
+            for item in contradictions],
+        "filled": [str(item["line"]) for item in (got.get("filled") or [])],
+        "filled_missing": [
+            f"{item['demonstration']} ({item['missing']} = {item['solved']})"
+            for item in (got.get("filled") or []) if "missing" in item],
+        "holds": (bool(got["holds"]) if got.get("holds") is not None
+                  else None),
+        "family": str(got.get("family", "")),
+        "hypothesis": str(got.get("hypothesis", "")),
+        "failure": str(failure.get("demonstration", "")),
+        "failure_stated": str(failure.get("stated", "")),
+        "failure_answer": str(failure.get("answer", "")),
+        "failure_relation": str(failure.get("relation", "")),
+        "near_miss": str(near_miss.get("rule", "")),
+        "near_miss_agrees": int(near_miss.get("agrees", 0) or 0),
+        "near_miss_disagrees": [str(line) for line in
+                                (near_miss.get("disagrees") or [])],
+        "near_misses": [
+            f"{item['rule']}: {item['agrees']} of {item['total']}"
+            for item in (got.get("near_misses") or [])],
+        "stated": str(got.get("stated", "")),
+        "other_rules": [str(item["rule"])
+                        for item in (got.get("other_rules") or [])],
+        "other_relations": [str(item["relation"])
+                            for item in (got.get("other_rules") or [])],
+        "separating": _separating_words(got.get("separating")),
+        "tree_depth": int(got.get("tree_depth", 0)),
+        "tree_questions": int(got.get("tree_questions", 0)),
+        "tree": _tree_words(got.get("tree")),
+        "checks": [
+            {"proposed": str(item["proposed"]),
+             "holds": bool(item["holds"]),
+             "stated": str(item["stated"]),
+             "answer": str(item["answer"]),
+             "relation": str(item["relation"]),
+             "other_rules": [str(other["rule"])
+                             for other in (item.get("other_rules") or [])],
+             "other_relations": [str(other["relation"])
+                                 for other in (item.get("other_rules") or [])],
+             "separating": _separating_words(item.get("separating"))}
+            for item in (got.get("checks") or [])],
+        "checked": int(got.get("checked", 0)),
+        "held": int(got.get("held", 0)),
+        "failed": int(got.get("failed", 0)),
+        "missing": str(got.get("missing", "")),
+        "relation": str(got.get("relation", "")),
+        "rounds": int(got.get("rounds", 0)),
+        "asked": [
+            f"{item['input']} -> {item['answer']}"
+            for item in (got.get("asked") or [])],
+        "fed": [str(line) for line in (got.get("fed") or [])],
+        "budget": int(got.get("budget", 0)),
+        "stopped": str(got.get("stopped", "")),
+        "budget_exhausted": bool(got.get("budget_exhausted", False)),
+        "demonstrations": len(demonstrations),
+    }
+    if not got["ok"]:
+        return ToolResult(False, "rule demos: " + str(got["text"]), figures)
+    if "checks" in got or "holds" in got:
+        return ToolResult(True, "rule demos: " + str(got["text"]), figures)
+    described = str(got.get("described", ""))
+    filled = got.get("filled") or []
+    extra = ""
+    if filled:
+        extra = "; filled " + "; ".join(
+            f"{item['demonstration']} as {item['line']} "
+            f"({item['described']} = {item['answer']})" for item in filled)
+    asked_items = got.get("asked") or []
+    total = len(demonstrations) + len(asked_items)
+    if asked_items:
+        extra += ("; asked " + "; ".join(
+            f"{item['input']} -> {item['answer']}" for item in asked_items)
+            + " and fed in")
+    missing = str(got.get("missing", ""))
+    if missing:
+        label = "first" if missing == "a" else "second"
+        relation = str(got.get("relation", described))
+        return ToolResult(
+            True,
+            f"rule demos: the rule is {got['rule']}: {got['says']}; the missing "
+            f"{label} operand {missing} is {got['answer']}: {relation} "
+            f"(from {total} demonstrations){extra}", figures)
+    return ToolResult(
+        True,
+        f"rule demos: the rule is {got['rule']}: {got['says']}; "
+        f"{described} = {got['answer']} (from {total} "
+        f"demonstrations){extra}", figures)
+
+
 def _layer_escalation(arg: str) -> ToolResult:
     """``tool layer escalation A B`` -- the layer-escalation instrument.
 
@@ -6573,6 +7479,47 @@ def _idle(arg: str) -> ToolResult:
         "modules", "examples", "tools", "phrased", "idle_count", "pinned")}
     figures["marks met"] = f"{counts['met']}/{len(counts['marks'])}"
     return ToolResult(True, text, figures)
+
+
+def _prime_checkpoint(arg: str) -> ToolResult:
+    """``tool prime checkpoint [1|2|3]`` -- the three declared questions of the
+    thermal drift study v2's mark I3, from ``reasoning/prime_checkpoint.py``.
+
+    With no argument: all three answers on the frozen seed 20270101 -- single
+    bit-flips in the computed prime set (trial division and set order, with
+    the two ablations), Wilson's theorem on the first 40 primes below 2,000
+    with 40 injected flips, and the float64 plausibility control against a
+    stored bitwise reference, binary64 emulated exactly in integers and
+    Fractions.  ``1``, ``2`` or ``3`` asks one question; anything else is
+    refused by name.  Exact integers only (D7).
+    """
+    from ..reasoning import prime_checkpoint as pc
+    raw = arg.strip().lower()
+    report = pc.prime_checkpoint_report()
+    if raw in ("", "all", "report"):
+        text = pc.prime_checkpoint_text(report)
+        figures: Dict[str, object] = {
+            "q1_detected": report["question_1"]["detected_by_self_verification"],
+            "q1_trials": report["question_1"]["trials"],
+            "q1_trial_division_alone": report["question_1"]["trial_division_alone_detected"],
+            "q1_set_order_alone": report["question_1"]["set_order_alone_detected"],
+            "q2_wilson_holds": report["question_2"]["wilson_holds"],
+            "q2_breaks": report["question_2"]["breaks_after_flip"],
+            "q2_checked": report["question_2"]["primes_checked"],
+            "q3_plausibility": report["question_3"]["plausibility_detected"],
+            "q3_bitwise": report["question_3"]["bitwise_reference_detected"],
+            "q3_trials": report["question_3"]["trials"],
+            "seed": report["seed"],
+            "primes_below_limit": report["primes_below_limit"],
+            "exact_path": report["exact_path"],
+        }
+        return ToolResult(True, text, figures)
+    if raw in ("1", "2", "3"):
+        return ToolResult(True, pc.prime_checkpoint_text(report, raw),
+                          {"question": int(raw), "seed": report["seed"]})
+    return ToolResult(False, f"refused: '{arg.strip()}' is not a question of "
+                      "the prime checkpoint (answer 1, 2 or 3, or nothing "
+                      "for all three)")
 
 
 TOOLS: Tuple[Tool, ...] = (
@@ -7341,6 +8288,55 @@ TOOLS: Tuple[Tool, ...] = (
           "RequestProject/GLM/Escalation.lean"),
          "studies/ESCALATION_STUDY.md", _layer_escalation,
          takes="two carriers: physics names or bracketed exact coordinates"),
+    # 30 December 2026 (Phase 515): `tool landauer`, the supplied Landauer
+    # thermal study -- erasure, Landauer heat and computational temperature
+    # for reversible against irreversible operations, and the 13 procedures.
+    Tool("landauer", "reasoning.landauer_thermal", "whether reversible bit "
+         "operations reduce computational temperature: the bits erased, the "
+         "Landauer heat and the CMOS switching heat of every gate, the "
+         "break-even regime solved exactly, the Gray/binary correction and "
+         "the Golay normalisation tax, with 'optimal' the thirteen optimal "
+         "operational procedures, with 'access' the read/write/delete model "
+         "and with 'noise' the noise-native report", "derive, refuse", (),
+         "studies/LANDAUER_THERMAL_STUDY.md", _landauer,
+         takes="no argument, or 'optimal', 'access' or 'noise'"),
+    # 31 December 2026 (Phase 547): the MOG cube 3D study
+    # (`MOG_CUBE_3D_STUDY`) -- the I Ching hexagram read and the 18-face cube
+    # read reached directly from the read-only `substrate/mog_cube.py`.
+    Tool("mog cube", "substrate.mog_cube", "the Golay MOG read as four I "
+         "Ching hexagrams and three 2x2x2 cubes: the validity checks, the 18 "
+         "cube-face parities that locate a single-bit error, the octad "
+         "profiles and the five marks of the MOG cube 3D study",
+         "derive, refuse", (), "studies/MOG_CUBE_3D_STUDY.md", _mog_cube,
+         takes="no argument, or a 24-bit word as decimal, 0x hex, 0b "
+               "binary, or four comma-separated I Ching hexagram values 0-63"),
+    # 30 December 2026 (Phase 517): the rule-induction demonstration reader.
+    Tool("rule demos", "reasoning.rule_induction_demos", "read one exact "
+         "rule from several worked demonstrations of an operation on rational "
+         "numbers (`a, b -> answer`, or one input `a -> answer` for the unary "
+         "operation family), apply the unique fitting "
+         "operation to a new pair, solve a missing input operand that gives a "
+         "stated answer, check one or several proposed worked answers against "
+         "the same rule and report whether each holds with the exact rule "
+         "answer (for a false answer, name any other declared operation that "
+         "gives the stated answer, or say none does), fill a missing worked "
+         "answer or input operand in a "
+         "demonstration, name the one conflicting "
+         "demonstration when a `law` refusal has a single removal that leaves "
+         "a unique rule and fill the pending holed demonstrations under that "
+         "remaining rule, and refuse "
+         "`data`, `law` or `ambiguity` (naming every tied rule) rather than "
+         "guess; no float",
+         "derive, refusal", (), "studies/RULE_INDUCTION_DEMOS_STUDY.md",
+         _rule_demos, takes="a, b -> answer ; ... ? a, b, or a, b -> answer ; "
+         "c, d -> answer to check several proposals, or ? ?, b -> answer to "
+         "solve a missing operand, or ! answer ; ... to close the ask loop, "
+         "or a -> answer ; ... ? a to read a unary rule, or hypothesis <rule> : "
+         "a, b -> answer ; ... to test a named rule hypothesis (a declared "
+         "operation, a compound rule, an affine rule or a unary operation), "
+         "or nothing for the declared operations (single operations, then "
+         "compound rules such as multiply then add); an ambiguous read reports "
+         "the minimal decision tree for the tie"),
     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
     # instrument -- three declared questions about a 24-bit ordering, with the
     # three check values read exactly.
@@ -7385,8 +8381,26 @@ TOOLS: Tuple[Tool, ...] = (
          "address, refusal", (),
          "studies/WIRING_ROUND_STUDY.md", _wiring_availability,
          takes="nothing: the answer is the census itself"),
+    # 1 January 2027 (Phase 585): the I3 help round of thermal_drift_study_v2.
+    Tool("prime checkpoint", "reasoning.prime_checkpoint", "three declared "
+         "answers on a computed prime set, in exact integers: single "
+         "bit-flips caught by trial division and set order with no reference "
+         "copy (and either half ablated), Wilson's theorem on the first 40 "
+         "primes below 2,000 with 40 injected flips, and the float64 "
+         "plausibility control against a stored bitwise reference",
+         "verify", (), "studies/THERMAL_DRIFT_STUDY_V2_STUDY.md",
+         _prime_checkpoint,
+         takes="1, 2 or 3 for one question, or nothing for all three"),
 )
 
+
+#: The shape of arithmetic worked demonstrations: a binary pair `a, b -> c` or
+#: a unary `a -> c`, with no grid slash before the arrow unless a comma pair is
+#: present.  Grid strings such as `120/300 -> 340/500` keep `tool induce`.
+_RULE_DEMO_ARG = (r"((?=(?:[^?]*\d\s*,\s*-?\d[^?]*->|[^?/]*->))"
+                  r"[^?]*->[^?]*\?.*)")
+_RULE_DEMO_DEMOS = (r"((?=(?:[^?]*\d\s*,\s*-?\d[^?]*->|[^?/]*->))"
+                    r"[^?]*->[^?]+?)")
 
 #: English openings a tool answers when every surface has refused (Phase 136).
 #: Each is ``(pattern, template)``: a full-match pattern over the question
@@ -7562,6 +8576,31 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"bind (\S+ \S+ \S+ in \S+)", "tool bind {1}"),
     (r"(?:what (?:is|was) the fate of|what became of|what happened to) "
      r"(law_\w+)", "tool law register {1}"),
+    # 30 December 2026 (Phase 517; 31 December 2026, Phase 537: more verbs,
+    # nouns and question shapes, placed before the colour `tool induce`
+    # opening so arithmetic demonstrations reach `tool rule demos`).
+    (r"(?:read|work out|find|guess|discover|induce|infer|learn|apply|use|make|"
+     r"explain|test|check|solve)\s+(?:me\s+)?(?:the\s+)?rule\s+"
+     r"(?:from|of|in|for)\s+(?:the\s+|these\s+|those\s+)?(?:worked\s+)?"
+     r"(?:demonstrations?|examples?|pairs?)\s+" + _RULE_DEMO_ARG,
+     "tool rule demos {1}"),
+    (r"(?:find|guess|induce|infer|read|work out|discover)\s+(?:me\s+)?"
+     r"(?:the\s+)?rule\s+(?:from|of|in)\s+" + _RULE_DEMO_ARG,
+     "tool rule demos {1}"),
+    (r"(?:what is|what's|which is)\s+(?:the\s+)?rule\s+"
+     r"(?:from|of|in|for)\s+(?:the\s+|these\s+|those\s+)?(?:worked\s+)?"
+     r"(?:demonstrations?|examples?|pairs?)\s+" + _RULE_DEMO_ARG,
+     "tool rule demos {1}"),
+    (r"(?:which|what)\s+(?:rule|operation)\s+fits?\s+(?:the\s+|these\s+|"
+     r"those\s+)?(?:worked\s+)?(?:demonstrations?|examples?|pairs?)\s+"
+     + _RULE_DEMO_ARG, "tool rule demos {1}"),
+    (r"(?:what is|what's|find|give|work out)\s+(.+?)\s+(?:if|given|when)\s+"
+     r"((?=(?:[^?]*\d\s*,\s*-?\d[^?]*->|[^?/]*->))[^?]*->[^?]+)$",
+     "tool rule demos {2} ? {1}"),
+    (r"(?:given|from|if|with)\s+" + _RULE_DEMO_DEMOS +
+     r",?\s+(?:what is|what's|find|give|work out)\s+(.+)$",
+     "tool rule demos {1} ? {2}"),
+    (r"(?:rule demos|rule reader)\s+(.+\?.+)", "tool rule demos {1}"),
     (r"(?:induce|infer|find) the rule (?:from|of|in) (.+\?.+)",
      "tool induce {1}"),
     (r"which reasoning modules (?:can a query reach|are reached|are wired)",
@@ -7611,6 +8650,7 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"is (.+=.+) derivable(?: from the (?:formula )?wheels)?", "tool derive {1}"),
     (r"(?:can|could) (.+=.+) be derived(?: from the (?:formula )?wheels)?",
      "tool derive {1}"),
+    (r"(?:work out|answer) (.+=.+ at .+) by analogy", "tool plan analogy {1}"),
     (r"derive (?:from )?(.+=.+ at .+)", "tool plan declared {1}"),
     (r"derive (.+=.+)", "tool derive {1}"),
     (r"(?:which|what) (?:register )?(?:values|weights) are externally "
@@ -7622,7 +8662,13 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"what does the world say about (.+)", "tool world {1}"),
     (r"what does the world say", "tool world"),
     (r"is (.+) externally (?:supported|validated|consistent)", "tool world {1}"),
-    (r"where is ((?:\w+\.)*\w+) (?:written|defined|declared)", "tool source {1}"),
+    (r"where is ((?:\w+\.)*\w+) (?:written|defined|declared|proved|stated)",
+     "tool source {1}"),
+    (r"(?:which|what) module (?:defines|contains) (?:the function )?"
+     r"((?:\w+\.)*\w+)", "tool source {1}"),
+    (r"(?:in )?(?:which|what) module is (?:the function )?"
+     r"((?:\w+\.)*\w+)(?: defined)?(?: in)?", "tool source {1}"),
+    (r"where does ((?:\w+\.)*\w+) live", "tool source {1}"),
     (r"which file (?:defines|holds|writes) ((?:\w+\.)*\w+)", "tool source {1}"),
     # 13 December 2026: the three supplied readings, asked in English.  Each
     # pattern names the supplied item, so no declared question of another
@@ -7945,6 +8991,49 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"supply", "tool rgb working inputs"),
     (r"what does rgb working say about (?:the )?(?:supplied )?inputs",
      "tool rgb working inputs"),
+    # 30 December 2026 (Phase 516): the absorbed Landauer thermal study -- its
+    # optimal procedure, access model and noise-native report.
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?landauer optimal"
+     r"(?: procedures?| operational procedures?| route)?", "tool landauer optimal"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?(?:optimal|best) "
+     r"(?:operational )?procedures? (?:for landauer|for reversible (?:bit )?"
+     r"operations?)", "tool landauer optimal"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?landauer "
+     r"(?:access model|access|read write delete|read/write/delete)"
+     r"(?: marks?| costs?| report)?", "tool landauer access"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?landauer "
+     r"(?:noise|from noise|noise native)(?: marks?| report| study)?",
+     "tool landauer noise"),
+    (r"(?:is|are) computing from noise (?:cheaper|dearer|more expensive)",
+     "tool landauer noise"),
+    (r"does computing from noise (?:pay|cost less|win)", "tool landauer noise"),
+    (r"does reversibility cool a computer", "tool landauer"),
+    (r"do reversible (?:bit )?operations (?:cool|reduce) (?:a computer|"
+     r"computational temperature)", "tool landauer"),
+    (r"(?:what is |what's |show |read |give me )?(?:the )?landauer"
+     r"(?: thermal)?(?: study| report| instrument| heat)?", "tool landauer"),
+    # 31 December 2026 (Phase 547): the MOG cube 3D study -- the I Ching
+    # hexagram read and the cube-face read of a 24-bit word.
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?mog cube"
+     r"(?: study| read| report)?", "tool mog cube"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?mog cube "
+     r"(?:of|for) (.+)", "tool mog cube {1}"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?"
+     r"(?:i ching|iching) hexagrams? (?:of|for) (.+)", "tool mog cube {1}"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?"
+     r"(?:cube face read|cube face parities?|cube faces?) (?:of|for) (.+)",
+     "tool mog cube {1}"),
+    (r"(?:what (?:is|are) |show |read |give me )?(?:the )?face parities "
+     r"(?:of|for) (.+)", "tool mog cube {1}"),
+    (r"does a single[- ]bit[- ]flip in (?:a |the )?(?:computed )?prime set "
+     r"break (?:trial division or (?:set )?order)",
+     "tool prime checkpoint 1"),
+    (r"does wilson'?s? theorem hold (?:on|for) the first 40 primes"
+     r"(?: below 2,?000)?", "tool prime checkpoint 2"),
+    (r"what share of float64 flips does a plausibility check catch",
+     "tool prime checkpoint 3"),
+    (r"(?:run |show |read )?(?:the )?prime checkpoint(?: report| study)?",
+     "tool prime checkpoint"),
 )
 
 
@@ -7962,6 +9051,28 @@ def phrase_tool(text: str) -> Optional[str]:
             for i, g in enumerate(m.groups(), 1):
                 out = out.replace("{" + str(i) + "}", g.strip())
             return out
+    return None
+
+
+def rule_demo_request(text: str) -> Optional[str]:
+    """``tool rule demos ...`` for text that carries arithmetic worked
+    demonstrations and a ``?`` request, or ``None`` (Phase 537).
+
+    A question that names the demonstrations directly
+    (`2, 3 -> 6 ; 4, 5 -> 20 ? 3, 5`) reaches the rule reader even when no
+    phrase opening matches.  A grid string with a slash before the arrow
+    (`120/300 -> 340/500`) is not taken, so the colour `tool induce` surface
+    keeps it.
+    """
+    import re as _re
+    t = text.strip().rstrip("?.! ").strip()
+    for courtesy in ("please ", "could you ", "can you tell me "):
+        if t.lower().startswith(courtesy):
+            t = t[len(courtesy):]
+    if _re.fullmatch(
+            r"(?=(?:[^?]*\d\s*,\s*-?\d[^?]*->|[^?/]*->))[^?]*->[^?]*\?.*",
+            t, _re.IGNORECASE):
+        return "tool rule demos " + t
     return None
 
 

@@ -1,6 +1,11 @@
 """The program-text register: the source index, its file claims, and its marks.
 
 *Created 11 December 2026 (the roadmap's P6; ``PROGRAM_REGISTER_STUDY``).*
+*Last altered 30 December 2026 (T12(a): a focused test shows that ``where is X
+written/declared/proved/stated`` and ``which module defines X`` /
+``where does X live`` reach the program register for a Python name, refuse an
+ambiguous name with the files named, and keep a Lean declaration on the address
+book).*
 *Last altered 12 December 2026 (four tests: the 60 answers read again from the file text, the import each shared answer rests on read as text, and the ambiguous name asked in English showing the refusal that names the files; then Phase 222: the scope's two exclusions checked by name, because no sampled unique name is written in a second file any more).*
 
 The tests read the tree's own source, so they are slower than the arithmetic
@@ -254,3 +259,34 @@ def test_an_ambiguous_name_asked_in_english_shows_the_refusal(measured):
             assert got.answered and row["answer"] in got.text, row["name"]
             reached += 1
     assert reached > 0
+
+
+def test_the_where_is_question_reaches_the_program_register():
+    """T12(a): where is X written/declared goes to tool source, not one row."""
+    from glm_universal.runtime import router
+    from glm_universal.runtime.session import GeometricSession
+
+    session = GeometricSession()
+    written = router.route(session, "where is fit written")
+    assert written.answered and written.surface == "toolbox"
+    assert "reasoning/frame_operators.py" in written.text
+    ambiguous = router.route(session, "where is Interval written")
+    assert not ambiguous.answered and ambiguous.surface == "toolbox"
+    assert "reasoning/intervals.py" in ambiguous.text
+    assert "ambiguous" in ambiguous.text
+    declared = router.route(session, "where is Interval declared")
+    assert not declared.answered and declared.surface == "toolbox"
+    assert "ambiguous" in declared.text
+    lean = router.route(session, "where is GLM.NormFamily.family_tower declared?")
+    assert lean.answered and lean.surface == "planner"
+    assert "NormFamily.lean" in lean.text
+    module = router.route(session, "which module defines fit")
+    assert module.answered and module.surface == "toolbox"
+    assert "reasoning/frame_operators.py" in module.text
+    live = router.route(session, "where does Interval live")
+    assert not live.answered and live.surface == "toolbox"
+    assert "reasoning/intervals.py" in live.text
+    assert "ambiguous" in live.text
+    in_module = router.route(session, "in which module is rung_audit defined?")
+    assert in_module.answered and in_module.surface == "toolbox"
+    assert "norm_escalation" in in_module.text

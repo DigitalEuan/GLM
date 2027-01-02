@@ -19,7 +19,7 @@ module exists.  The result is reached by ``tool rgb scripts`` and
 from __future__ import annotations
 
 import ast
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import heapq
 import json
 import re
@@ -146,14 +146,14 @@ def folder_snapshot() -> Dict[str, object]:
             continue
         pairs.append((relative.as_posix(), path))
     pairs.sort()
-    digest = hashlib.sha256()
+    digest = integrity_stream.sha256()
     total = 0
     kinds = Counter()
     for relative, path in pairs:
         data = path.read_bytes()
         digest.update(relative.encode("utf-8"))
         digest.update(b"\0")
-        digest.update(hashlib.sha256(data).digest())
+        digest.update(integrity_stream.sha256(data).digest())
         total += len(data)
         kinds[path.suffix.lower() or "other"] += 1
     cache = _cache_files()

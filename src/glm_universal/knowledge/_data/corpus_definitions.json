@@ -10,9 +10,9 @@
  "amended_met": 2,
  "amended_taken": 6,
  "corpus": {
-  "digest": "28604b0a78f9c7ccaae61aa019721813f89d9eddf9b3f7e2263e707a2dc86e48",
-  "documents": 6661,
-  "sentences": 422293
+  "digest": "520ce87ee5e9ddc569b2f99bd241bfd16a3a12c2df3889766a912fd599bf5fd0",
+  "documents": 5718,
+  "sentences": 353729
  },
  "glossary": {
   "held_out": 2,
@@ -27,10 +27,10 @@
   "agree": 5,
   "agree_top": 9,
   "answered": 22,
-  "control_agree": 6,
-  "control_total": 36,
+  "control_agree": 4,
+  "control_total": 29,
   "leaks": 0,
-  "losses": 10,
+  "losses": 12,
   "mismatched_total": 1,
   "ranking": "pattern",
   "rows": [
@@ -38,7 +38,7 @@
     "address": "src/glm_universal/reasoning/README.md#p140.s0",
     "agrees": true,
     "answered": true,
-    "control": "BUILD_ORDER.md#p48.s4",
+    "control": "BUILD_ORDER.md#p54.s4",
     "control_grade": 1,
     "grade": 3,
     "mismatched_grade": 0,
@@ -56,8 +56,8 @@
     "address": "source_material/ToDo/catenary_hodge_package/02/dimension_projection_v3.py#p19.s0",
     "agrees": false,
     "answered": true,
-    "control": "DIGEST.md#p7.s10",
-    "control_grade": 7,
+    "control": "DIGEST.md#p7.s73",
+    "control_grade": 1,
     "grade": 0,
     "mismatched_grade": 0,
     "quality": {
@@ -71,7 +71,7 @@
     "top_agrees": false
    },
    {
-    "address": "MASTER_PLAN.md#p1507.s4",
+    "address": "MASTER_PLAN.md#p1508.s4",
     "agrees": false,
     "answered": true,
     "control": "DIGEST.md#p7.s56",
@@ -112,9 +112,9 @@
     "control": "source_material/ToDo/catenary_hodge_package/hodge/hodge_conjecture_results.json#p33.s1",
     "control_grade": 0,
     "grade": 0,
-    "mentions": 155,
+    "mentions": 157,
     "mismatched_grade": 0,
-    "refusal": "the corpus mentions 'TGIC' in 155 sentences of 67 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'TGIC' in 157 sentences of 68 documents but no sentence defines it by a declared pattern",
     "term": "TGIC",
     "top_agrees": false
    },
@@ -122,7 +122,7 @@
     "address": "source_material/done/Rule30_GLM_Study/GLM_Escalation_Boundaries_Exploration_ORIGINAL.md#p20.s7",
     "agrees": true,
     "answered": true,
-    "control": "CAPABILITY_MAP.md#p11.s7",
+    "control": "CAPABILITY_MAP.md#p17.s7",
     "control_grade": 0,
     "grade": 2,
     "mismatched_grade": 0,
@@ -140,8 +140,8 @@
     "address": "source_material/done/squares_in_squares/workspace/scripts/column3/02_known_results.py#p0.s9",
     "agrees": false,
     "answered": true,
-    "control": "DIGEST.md#p7.s10",
-    "control_grade": 0,
+    "control": "DIGEST.md#p7.s76",
+    "control_grade": 1,
     "grade": 0,
     "mismatched_grade": 0,
     "quality": {
@@ -158,7 +158,7 @@
     "address": "src/lean/RequestProject/GLM/Rule30/HISTORY.md#p402.s1",
     "agrees": false,
     "answered": true,
-    "control": "AGENTS.md#p18.s0",
+    "control": "AGENTS.md#p19.s0",
     "control_grade": 0,
     "grade": 0,
     "mismatched_grade": 0,
@@ -191,10 +191,10 @@
     "top_agrees": true
    },
    {
-    "address": "MASTER_PLAN.md#p1505.s3",
+    "address": "MASTER_PLAN.md#p1506.s3",
     "agrees": false,
     "answered": true,
-    "control": "DIGEST.md#p7.s10",
+    "control": "DIGEST.md#p7.s73",
     "control_grade": 3,
     "grade": 0,
     "mismatched_grade": 0,
@@ -247,12 +247,12 @@
    {
     "agrees": false,
     "answered": false,
-    "control": "MASTER_PLAN.md#p1457.s0",
+    "control": "MASTER_PLAN.md#p1458.s0",
     "control_grade": 1,
     "grade": 0,
-    "mentions": 34,
+    "mentions": 36,
     "mismatched_grade": 0,
-    "refusal": "the corpus mentions 'Construction A/B/C' in 34 sentences of 21 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Construction A/B/C' in 36 sentences of 22 documents but no sentence defines it by a declared pattern",
     "term": "Construction A/B/C",
     "top_agrees": false
    },
@@ -262,9 +262,9 @@
     "control": "source_material/ToDo/wobble/glm_study_findings_catalog.md#p22.s3",
     "control_grade": 5,
     "grade": 0,
-    "mentions": 42,
+    "mentions": 44,
     "mismatched_grade": 0,
-    "refusal": "the corpus mentions 'Hull certificate' in 42 sentences of 17 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Hull certificate' in 44 sentences of 18 documents but no sentence defines it by a declared pattern",
     "term": "Hull certificate",
     "top_agrees": false
    },
@@ -290,7 +290,7 @@
     "address": "src/lean/RequestProject/GLM/Escalation/MASTER_VIEW.md#p23.s0",
     "agrees": false,
     "answered": true,
-    "control": "AIM.md#p2.s4",
+    "control": "AIM.md#p8.s4",
     "control_grade": 1,
     "grade": 0,
     "mismatched_grade": 0,
@@ -326,8 +326,8 @@
     "address": "source_material/done/HISTORY_RECORDED_NOW_V3_STUDY.md#p85.s0",
     "agrees": false,
     "answered": true,
-    "control": "DIGEST.md#p7.s10",
-    "control_grade": 4,
+    "control": "DIGEST.md#p7.s70",
+    "control_grade": 1,
     "grade": 0,
     "mismatched_grade": 0,
     "quality": {
@@ -344,7 +344,7 @@
     "address": "studies/HIDDEN_MEMORY_STUDY.md#p3.s2",
     "agrees": false,
     "answered": true,
-    "control": ".venv/lib/python3.12/site-packages/_pytest/assertion/__init__.py#p1.s0",
+    "control": "AGENTS.md#p3.s0",
     "control_grade": 1,
     "grade": 1,
     "mismatched_grade": 0,
@@ -361,24 +361,24 @@
    {
     "agrees": false,
     "answered": false,
-    "control": "AGENTS.md#p20.s3",
+    "control": "AGENTS.md#p21.s3",
     "control_grade": 0,
     "grade": 0,
-    "mentions": 360,
+    "mentions": 362,
     "mismatched_grade": 0,
-    "refusal": "the corpus mentions 'Query kind' in 360 sentences of 138 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Query kind' in 362 sentences of 139 documents but no sentence defines it by a declared pattern",
     "term": "Query kind",
     "top_agrees": false
    },
    {
     "agrees": false,
     "answered": false,
-    "control": "BUILD_ORDER.md#p24.s0",
+    "control": "BUILD_ORDER.md#p30.s0",
     "control_grade": 1,
     "grade": 0,
-    "mentions": 154,
+    "mentions": 156,
     "mismatched_grade": 0,
-    "refusal": "the corpus mentions 'Licensing' in 154 sentences of 67 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Licensing' in 156 sentences of 68 documents but no sentence defines it by a declared pattern",
     "term": "Licensing",
     "top_agrees": false
    },
@@ -404,7 +404,7 @@
     "address": "studies/CARRIED_FORK_STUDY.md#p20.s4",
     "agrees": true,
     "answered": true,
-    "control": "AIM.md#p2.s3",
+    "control": "AIM.md#p4.s0",
     "control_grade": 0,
     "grade": 2,
     "mismatched_grade": 0,
@@ -422,8 +422,8 @@
     "address": "AGENTS.md#p1.s0",
     "agrees": false,
     "answered": true,
-    "control": "DIGEST.md#p1.s0",
-    "control_grade": 4,
+    "control": "AGENTS.md#p6.s0",
+    "control_grade": 1,
     "grade": 0,
     "mismatched_grade": 0,
     "quality": {
@@ -440,7 +440,7 @@
     "address": "src/glm_universal/corpus/render.py#p152.s0",
     "agrees": false,
     "answered": true,
-    "control": "ITERATE.md#p81.s0",
+    "control": "ITERATE.md#p82.s0",
     "control_grade": 0,
     "grade": 0,
     "mismatched_grade": 0,
@@ -458,7 +458,7 @@
     "address": "studies/ITERATION_COST_STUDY.md#p42.s0",
     "agrees": false,
     "answered": true,
-    "control": "AGENTS.md#p20.s5",
+    "control": "AGENTS.md#p21.s5",
     "control_grade": 1,
     "grade": 0,
     "mismatched_grade": 0,
@@ -476,8 +476,8 @@
     "address": "studies/REGISTER_MIX_STUDY.md#p11.s2",
     "agrees": false,
     "answered": true,
-    "control": ".venv/lib/python3.12/site-packages/pip/_vendor/pkg_resources/__init__.py#p71.s0",
-    "control_grade": 0,
+    "control": "DIGEST.md#p7.s31",
+    "control_grade": 4,
     "grade": 0,
     "mismatched_grade": 0,
     "quality": {
@@ -499,8 +499,8 @@
   "agree": 10,
   "agree_top": 11,
   "answered": 22,
-  "control_agree": 6,
-  "control_total": 36,
+  "control_agree": 4,
+  "control_total": 29,
   "leaks": 0,
   "losses": 10,
   "mismatched_total": 7,
@@ -510,7 +510,7 @@
     "address": "src/glm_universal/reasoning/information_loss.py#p22.s0",
     "agrees": true,
     "answered": true,
-    "control": "BUILD_ORDER.md#p48.s4",
+    "control": "BUILD_ORDER.md#p54.s4",
     "control_grade": 1,
     "grade": 3,
     "mismatched_grade": 0,
@@ -528,8 +528,8 @@
     "address": "source_material/ToDo/spatial_arithmetic_study/aristotle/06/MOG_GOLAY_LEECH.md#p3.s1",
     "agrees": false,
     "answered": true,
-    "control": "DIGEST.md#p7.s10",
-    "control_grade": 7,
+    "control": "DIGEST.md#p7.s73",
+    "control_grade": 1,
     "grade": 1,
     "mismatched_grade": 0,
     "quality": {
@@ -584,9 +584,9 @@
     "control": "source_material/ToDo/catenary_hodge_package/hodge/hodge_conjecture_results.json#p33.s1",
     "control_grade": 0,
     "grade": 0,
-    "mentions": 155,
+    "mentions": 157,
     "mismatched_grade": 0,
-    "refusal": "the corpus mentions 'TGIC' in 155 sentences of 67 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'TGIC' in 157 sentences of 68 documents but no sentence defines it by a declared pattern",
     "term": "TGIC",
     "top_agrees": false
    },
@@ -594,7 +594,7 @@
     "address": "source_material/done/Rule30_GLM_Study/GLM_Escalation_Boundaries_Exploration_ORIGINAL.md#p20.s7",
     "agrees": true,
     "answered": true,
-    "control": "CAPABILITY_MAP.md#p11.s7",
+    "control": "CAPABILITY_MAP.md#p17.s7",
     "control_grade": 0,
     "grade": 2,
     "mismatched_grade": 0,
@@ -612,8 +612,8 @@
     "address": "source_material/ToDo/catenary_hodge_package/hodge/hodge_conjecture_results.json#p32.s1",
     "agrees": false,
     "answered": true,
-    "control": "DIGEST.md#p7.s10",
-    "control_grade": 0,
+    "control": "DIGEST.md#p7.s76",
+    "control_grade": 1,
     "grade": 0,
     "mismatched_grade": 0,
     "quality": {
@@ -630,7 +630,7 @@
     "address": "studies/GLM_ACADEMIC_PAPER.md#p812.s0",
     "agrees": true,
     "answered": true,
-    "control": "AGENTS.md#p18.s0",
+    "control": "AGENTS.md#p19.s0",
     "control_grade": 0,
     "grade": 3,
     "mismatched_grade": 1,
@@ -666,7 +666,7 @@
     "address": "source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1",
     "agrees": true,
     "answered": true,
-    "control": "DIGEST.md#p7.s10",
+    "control": "DIGEST.md#p7.s73",
     "control_grade": 3,
     "grade": 2,
     "mismatched_grade": 1,
@@ -719,12 +719,12 @@
    {
     "agrees": false,
     "answered": false,
-    "control": "MASTER_PLAN.md#p1457.s0",
+    "control": "MASTER_PLAN.md#p1458.s0",
     "control_grade": 1,
     "grade": 0,
-    "mentions": 34,
+    "mentions": 36,
     "mismatched_grade": 0,
-    "refusal": "the corpus mentions 'Construction A/B/C' in 34 sentences of 21 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Construction A/B/C' in 36 sentences of 22 documents but no sentence defines it by a declared pattern",
     "term": "Construction A/B/C",
     "top_agrees": false
    },
@@ -734,9 +734,9 @@
     "control": "source_material/ToDo/wobble/glm_study_findings_catalog.md#p22.s3",
     "control_grade": 5,
     "grade": 0,
-    "mentions": 42,
+    "mentions": 44,
     "mismatched_grade": 0,
-    "refusal": "the corpus mentions 'Hull certificate' in 42 sentences of 17 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Hull certificate' in 44 sentences of 18 documents but no sentence defines it by a declared pattern",
     "term": "Hull certificate",
     "top_agrees": false
    },
@@ -762,7 +762,7 @@
     "address": "source_material/done/Rule30_GLM_Study/rounds/rule30_round45/out/engine_v17.json#p70.s0",
     "agrees": false,
     "answered": true,
-    "control": "AIM.md#p2.s4",
+    "control": "AIM.md#p8.s4",
     "control_grade": 1,
     "grade": 0,
     "mismatched_grade": 0,
@@ -798,8 +798,8 @@
     "address": "source_material/done/HISTORY_RECORDED_NOW_V3_STUDY.md#p85.s0",
     "agrees": false,
     "answered": true,
-    "control": "DIGEST.md#p7.s10",
-    "control_grade": 4,
+    "control": "DIGEST.md#p7.s70",
+    "control_grade": 1,
     "grade": 0,
     "mismatched_grade": 0,
     "quality": {
@@ -816,7 +816,7 @@
     "address": "src/glm_universal/tests/test_comparison_classes.py#p0.s1",
     "agrees": false,
     "answered": true,
-    "control": ".venv/lib/python3.12/site-packages/_pytest/assertion/__init__.py#p1.s0",
+    "control": "AGENTS.md#p3.s0",
     "control_grade": 1,
     "grade": 0,
     "mismatched_grade": 0,
@@ -833,24 +833,24 @@
    {
     "agrees": false,
     "answered": false,
-    "control": "AGENTS.md#p20.s3",
+    "control": "AGENTS.md#p21.s3",
     "control_grade": 0,
     "grade": 0,
-    "mentions": 360,
+    "mentions": 362,
     "mismatched_grade": 0,
-    "refusal": "the corpus mentions 'Query kind' in 360 sentences of 138 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Query kind' in 362 sentences of 139 documents but no sentence defines it by a declared pattern",
     "term": "Query kind",
     "top_agrees": false
    },
    {
     "agrees": false,
     "answered": false,
-    "control": "BUILD_ORDER.md#p24.s0",
+    "control": "BUILD_ORDER.md#p30.s0",
     "control_grade": 1,
     "grade": 0,
-    "mentions": 154,
+    "mentions": 156,
     "mismatched_grade": 0,
-    "refusal": "the corpus mentions 'Licensing' in 154 sentences of 67 documents but no sentence defines it by a declared pattern",
+    "refusal": "the corpus mentions 'Licensing' in 156 sentences of 68 documents but no sentence defines it by a declared pattern",
     "term": "Licensing",
     "top_agrees": false
    },
@@ -876,7 +876,7 @@
     "address": "studies/CARRIED_FORK_STUDY.md#p21.s1",
     "agrees": false,
     "answered": true,
-    "control": "AIM.md#p2.s3",
+    "control": "AIM.md#p4.s0",
     "control_grade": 0,
     "grade": 0,
     "mismatched_grade": 0,
@@ -894,8 +894,8 @@
     "address": "archive/DEVELOPMENT_NOTES_ARCHIVE.md#p223.s0",
     "agrees": true,
     "answered": true,
-    "control": "DIGEST.md#p1.s0",
-    "control_grade": 4,
+    "control": "AGENTS.md#p6.s0",
+    "control_grade": 1,
     "grade": 3,
     "mismatched_grade": 1,
     "quality": {
@@ -903,7 +903,7 @@
      "pattern": "copula:is",
      "source": "archive or supplied",
      "strength": 1,
-     "support": 6
+     "support": 4
     },
     "term": "Tier 0",
     "top_agrees": true
@@ -912,7 +912,7 @@
     "address": "src/glm_universal/corpus/render.py#p152.s0",
     "agrees": false,
     "answered": true,
-    "control": "ITERATE.md#p81.s0",
+    "control": "ITERATE.md#p82.s0",
     "control_grade": 0,
     "grade": 0,
     "mismatched_grade": 0,
@@ -930,7 +930,7 @@
     "address": "src/glm_universal/__init__.py#p0.s32",
     "agrees": true,
     "answered": true,
-    "control": "AGENTS.md#p20.s5",
+    "control": "AGENTS.md#p21.s5",
     "control_grade": 1,
     "grade": 4,
     "mismatched_grade": 0,
@@ -948,8 +948,8 @@
     "address": "studies/REGISTER_MIX_STUDY.md#p11.s2",
     "agrees": false,
     "answered": true,
-    "control": ".venv/lib/python3.12/site-packages/pip/_vendor/pkg_resources/__init__.py#p71.s0",
-    "control_grade": 0,
+    "control": "DIGEST.md#p7.s31",
+    "control_grade": 4,
     "grade": 0,
     "mismatched_grade": 0,
     "quality": {
@@ -965,7 +965,7 @@
   ],
   "terms": 27,
   "total_grade": 32,
-  "wins": 9
+  "wins": 10
  },
  "marks": {
   "G1": false,
@@ -978,7 +978,7 @@
   "W4": true
  },
  "met": 3,
- "source_digest": "6c339324a5e92846199e1c1813e39272bcb58b8f8608c3e38c86af472471861c",
+ "source_digest": "252a19c8e657fccae32ecfc51f7b320a4fa62727b4c19c4eea425573e1d8f0f1",
  "taken": 8,
  "words": {
   "anchors": [
@@ -986,30 +986,30 @@
    "exactly",
    "first",
    "read",
-   "code",
-   "check",
    "three",
    "phase",
-   "value",
+   "check",
    "never",
-   "none",
-   "class",
-   "number",
-   "true",
+   "code",
    "declared",
-   "test",
-   "order",
-   "nothing",
-   "table",
+   "value",
    "lean",
-   "integer",
-   "file",
+   "test",
+   "number",
+   "order",
+   "table",
    "answer",
-   "count"
+   "true",
+   "none",
+   "nothing",
+   "class",
+   "count",
+   "integer",
+   "round"
   ],
-  "chance": "10/20601",
-  "distinct_addresses": 7419,
-  "distinct_vectors": 7419,
+  "chance": "5/9837",
+  "distinct_addresses": 7260,
+  "distinct_vectors": 7260,
   "marks": {
    "W1": true,
    "W2": false,
@@ -1017,20 +1017,20 @@
    "W4": true
   },
   "met": 2,
-  "number_control_share": "1/20",
+  "number_control_share": "7/120",
   "number_rows": [
    {
     "neighbours": [
      "counts",
-     "whole",
-     "exactly",
+     "states",
      "still",
-     "outside",
-     "read",
-     "needs",
+     "whole",
      "two",
-     "inside",
-     "states"
+     "checked",
+     "outside",
+     "new",
+     "rule",
+     "names"
     ],
     "number_words": 1,
     "word": "one"
@@ -1038,31 +1038,31 @@
    {
     "neighbours": [
      "four",
-     "open",
-     "func",
+     "recorded",
+     "one",
+     "counts",
      "candidate",
+     "part",
+     "kept",
      "cost",
-     "grammar",
-     "need",
-     "five",
-     "state",
-     "counts"
+     "needs",
+     "open"
     ],
     "number_words": 2,
     "word": "two"
    },
    {
     "neighbours": [
-     "column",
      "four",
-     "values",
      "two",
-     "rules",
+     "one",
+     "shape",
+     "numbers",
+     "reading",
      "five",
-     "case",
-     "six",
-     "machine",
-     "round"
+     "line",
+     "used",
+     "case"
     ],
     "number_words": 4,
     "word": "three"
@@ -1071,14 +1071,14 @@
     "neighbours": [
      "two",
      "five",
-     "needs",
-     "six",
-     "set",
-     "query",
      "met",
-     "case",
-     "open",
-     "keep"
+     "needs",
+     "one",
+     "question",
+     "outside",
+     "candidate",
+     "names",
+     "new"
     ],
     "number_words": 3,
     "word": "four"
@@ -1086,79 +1086,79 @@
    {
     "neighbours": [
      "set",
-     "round",
-     "two",
      "four",
+     "two",
      "case",
-     "open",
-     "func",
-     "frame",
+     "met",
+     "round",
      "six",
-     "rule"
+     "still",
+     "one",
+     "module"
     ],
-    "number_words": 3,
+    "number_words": 4,
     "word": "five"
    },
    {
     "neighbours": [
      "met",
-     "case",
-     "four",
      "five",
-     "set",
      "column",
-     "grammar",
-     "open",
+     "four",
+     "set",
+     "case",
+     "numbers",
      "target",
-     "bound"
+     "still",
+     "cell"
     ],
     "number_words": 2,
     "word": "six"
    },
    {
     "neighbours": [
-     "complete",
      "hypothesis",
-     "tested",
      "search",
+     "tested",
      "found",
-     "exists",
-     "ten",
-     "five",
      "func",
-     "result"
+     "reading",
+     "ten",
+     "four",
+     "question",
+     "data"
     ],
     "number_words": 2,
     "word": "seven"
    },
    {
     "neighbours": [
-     "sentence",
+     "items",
+     "mark",
      "hand",
-     "machine",
      "loop",
-     "study",
-     "way",
      "numbers",
-     "checks",
-     "answers",
-     "column"
+     "sets",
+     "study",
+     "machine",
+     "reading",
+     "way"
     ],
     "number_words": 0,
     "word": "eight"
    },
    {
     "neighbours": [
-     "d1",
      "60",
+     "project",
      "34",
-     "owner",
-     "separating",
-     "criterion",
+     "sources",
+     "settled",
      "apply",
-     "truth",
-     "action",
-     "anchors"
+     "owner's",
+     "axioms",
+     "pins",
+     "cent"
     ],
     "number_words": 0,
     "word": "nine"
@@ -1167,56 +1167,60 @@
     "neighbours": [
      "seven",
      "reference",
-     "hypothesis",
      "agree",
      "using",
-     "python",
-     "complete",
-     "exists",
-     "glm_universal",
-     "five"
+     "hypothesis",
+     "system",
+     "question",
+     "hold",
+     "10",
+     "carry"
     ],
-    "number_words": 2,
+    "number_words": 1,
     "word": "ten"
    },
    {
     "neighbours": [
      "157",
-     "twenty",
-     "faces",
-     "domains",
      "45",
-     "compiler",
-     "thirteen",
      "subject",
-     "exceptions",
-     "comparable"
+     "october",
+     "domains",
+     "31",
+     "twenty",
+     "42",
+     "compiler",
+     "i4"
     ],
     "number_words": 0,
     "word": "eleven"
    },
    {
     "neighbours": [
-     "mechanism",
-     "tokens",
-     "corrected",
+     "parameters",
+     "cells",
+     "codewords",
      "98",
      "results",
-     "lines",
-     "cells",
-     "parameters",
-     "including",
-     "controls"
+     "mechanism",
+     "corrected",
+     "permutation",
+     "object",
+     "like"
     ],
     "number_words": 0,
     "word": "twelve"
    }
   ],
   "number_share": "19/120",
-  "pairs": 1703,
-  "plural_control_hits": 1,
-  "plural_control_rate": "1/1703",
+  "pairs": 1600,
+  "plural_control_hits": 0,
+  "plural_control_rate": "0",
   "plural_examples": [
+   {
+    "plural": "agrees",
+    "word": "agree"
+   },
    {
     "plural": "answers",
     "word": "answer"
@@ -1226,52 +1230,48 @@
     "word": "beat"
    },
    {
-    "plural": "carriers",
-    "word": "carrier"
+    "plural": "checks",
+    "word": "check"
    },
    {
     "plural": "coordinates",
     "word": "coordinate"
    },
    {
-    "plural": "counts",
-    "word": "count"
-   },
-   {
     "plural": "exponents",
     "word": "exponent"
-   },
-   {
-    "plural": "extracts",
-    "word": "extract"
-   },
-   {
-    "plural": "hides",
-    "word": "hide"
    },
    {
     "plural": "holds",
     "word": "hold"
    },
    {
-    "plural": "installs",
-    "word": "install"
+    "plural": "hubs",
+    "word": "hub"
    },
    {
     "plural": "invents",
     "word": "invent"
    },
    {
-    "plural": "keywords",
-    "word": "keyword"
+    "plural": "names",
+    "word": "name"
+   },
+   {
+    "plural": "needs",
+    "word": "need"
+   },
+   {
+    "plural": "paraphrases",
+    "word": "paraphrase"
    }
   ],
-  "plural_hits": 33,
-  "plural_rate": "33/1703",
-  "readback": 20601,
+  "plural_hits": 30,
+  "plural_rate": "3/160",
+  "readback": 19674,
   "scale": 9,
   "scheme": "window",
-  "words": 20601
+  "words": 19674
  },
  "words_positional": {
   "anchors": [
@@ -1280,17 +1280,17 @@
    "and",
    "is",
    "1",
-   "of",
    "0",
+   "of",
    "2",
    "in",
    "by",
-   "to",
-   "3"
+   "3",
+   "with"
   ],
-  "chance": "10/20601",
-  "distinct_addresses": 10201,
-  "distinct_vectors": 10201,
+  "chance": "5/9837",
+  "distinct_addresses": 9761,
+  "distinct_vectors": 9761,
   "marks": {
    "W1": true,
    "W2": true,
@@ -1298,7 +1298,7 @@
    "W4": true
   },
   "met": 3,
-  "number_control_share": "0",
+  "number_control_share": "1/60",
   "number_rows": [
    {
     "neighbours": [
@@ -1307,13 +1307,13 @@
      "three",
      "data",
      "seven",
-     "work",
      "status",
-     "class",
      "ten",
-     "wall"
+     "zero",
+     "five",
+     "shape"
     ],
-    "number_words": 5,
+    "number_words": 6,
     "word": "one"
    },
    {
@@ -1322,44 +1322,44 @@
      "four",
      "six",
      "five",
-     "one",
      "seven",
+     "one",
      "status",
-     "tool",
      "ten",
-     "glm"
+     "twelve",
+     "tool"
     ],
-    "number_words": 7,
+    "number_words": 8,
     "word": "two"
    },
    {
     "neighbours": [
      "two",
      "five",
-     "four",
      "six",
+     "four",
      "seven",
-     "tool",
      "one",
-     "nine",
+     "status",
+     "tool",
      "ten",
-     "status"
+     "mog"
     ],
-    "number_words": 8,
+    "number_words": 7,
     "word": "three"
    },
    {
     "neighbours": [
      "two",
      "three",
-     "six",
      "five",
+     "six",
      "seven",
      "ten",
-     "wall",
      "one",
+     "wall",
      "twelve",
-     "square"
+     "status"
     ],
     "number_words": 8,
     "word": "four"
@@ -1367,79 +1367,79 @@
    {
     "neighbours": [
      "three",
-     "six",
      "four",
-     "two",
+     "six",
      "seven",
-     "nine",
+     "two",
      "ten",
+     "nine",
      "work",
      "wall",
-     "source"
+     "submission"
     ],
     "number_words": 7,
     "word": "five"
    },
    {
     "neighbours": [
-     "four",
      "three",
-     "two",
      "five",
+     "four",
+     "two",
      "seven",
-     "tool",
-     "wall",
+     "ten",
      "nine",
+     "tool",
      "status",
-     "fifteen"
+     "source"
     ],
-    "number_words": 6,
+    "number_words": 7,
     "word": "six"
    },
    {
     "neighbours": [
-     "four",
-     "three",
      "five",
+     "four",
      "ten",
-     "two",
+     "three",
      "six",
+     "two",
      "one",
+     "twelve",
      "nine",
-     "work",
      "data"
     ],
-    "number_words": 8,
+    "number_words": 9,
     "word": "seven"
    },
    {
     "neighbours": [
      "three",
      "two",
-     "twenty",
-     "seven",
-     "five",
-     "nine",
      "six",
+     "seven",
+     "tools",
+     "five",
      "four",
-     "operations",
-     "tools"
+     "evaluation",
+     "nine",
+     "glm"
     ],
     "number_words": 7,
     "word": "eight"
    },
    {
     "neighbours": [
+     "discovery",
      "five",
      "three",
-     "ten",
-     "fifteen",
      "seven",
+     "ten",
      "six",
      "two",
+     "reverse",
      "four",
-     "working",
-     "whole"
+     "fifteen"
     ],
     "number_words": 7,
     "word": "nine"
@@ -1447,64 +1447,80 @@
    {
     "neighbours": [
      "seven",
-     "four",
      "five",
-     "two",
-     "nine",
+     "four",
      "three",
-     "truth",
+     "two",
      "data",
+     "submission",
+     "one",
      "work",
-     "wheel"
+     "corpus"
     ],
     "number_words": 6,
     "word": "ten"
    },
    {
     "neighbours": [
-     "five",
-     "nine",
      "d9",
-     "active",
-     "executable",
-     "eight",
-     "attributes",
-     "six",
-     "filters",
+     "exactness",
+     "extremal",
+     "438",
+     "x6",
+     "patches",
+     "upstream",
+     "overlay",
+     "covariance",
      "unrelated"
     ],
-    "number_words": 4,
+    "number_words": 0,
     "word": "eleven"
    },
    {
     "neighbours": [
      "four",
      "hodge",
-     "three",
-     "squared",
      "two",
      "seven",
-     "six",
+     "three",
      "five",
-     "literal",
-     "physics"
+     "squared",
+     "six",
+     "wall",
+     "reasoning"
     ],
     "number_words": 6,
     "word": "twelve"
    }
   ],
-  "number_share": "79/120",
-  "pairs": 1703,
+  "number_share": "13/20",
+  "pairs": 1600,
   "plural_control_hits": 2,
-  "plural_control_rate": "2/1703",
+  "plural_control_rate": "1/800",
   "plural_examples": [
    {
-    "plural": "belongs",
-    "word": "belong"
+    "plural": "adds",
+    "word": "add"
+   },
+   {
+    "plural": "balls",
+    "word": "ball"
+   },
+   {
+    "plural": "brings",
+    "word": "bring"
    },
    {
     "plural": "comes",
     "word": "come"
+   },
+   {
+    "plural": "connects",
+    "word": "connect"
+   },
+   {
+    "plural": "creates",
+    "word": "create"
    },
    {
     "plural": "differs",
@@ -1519,39 +1535,23 @@
     "word": "exit"
    },
    {
-    "plural": "falls",
-    "word": "fall"
+    "plural": "fails",
+    "word": "fail"
+   },
+   {
+    "plural": "gives",
+    "word": "give"
    },
    {
     "plural": "holds",
     "word": "hold"
-   },
-   {
-    "plural": "imports",
-    "word": "import"
-   },
-   {
-    "plural": "invalidates",
-    "word": "invalidate"
-   },
-   {
-    "plural": "needs",
-    "word": "need"
-   },
-   {
-    "plural": "normalises",
-    "word": "normalise"
-   },
-   {
-    "plural": "seems",
-    "word": "seem"
    }
   ],
-  "plural_hits": 15,
-  "plural_rate": "15/1703",
-  "readback": 20601,
+  "plural_hits": 21,
+  "plural_rate": "21/1600",
+  "readback": 19674,
   "scale": 9,
   "scheme": "positional",
-  "words": 20601
+  "words": 19674
  }
 }

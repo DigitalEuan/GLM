@@ -16,7 +16,7 @@ no measured RF validation claim.  The supplied files stay byte-identical.
 
 from __future__ import annotations
 
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 from fractions import Fraction
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -61,7 +61,7 @@ EXPECTED_OPTION = "# GHz S RI R 50.0"
 
 
 def _sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+    return integrity_stream.sha256(data).hexdigest()
 
 
 def _frac_obj(value: Fraction) -> Dict[str, int]:

@@ -1,0 +1,96 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 2 January 2027 (Phase 608: pre-registration written by hand; no sync).
+
+controls: []
+deciding_figure: '4 of 5 marks met (H1, H3, H4, H5); H2 missed: scores 0 for 1 term, 1 for 2,
+  2 for 7, 3 for 12, 4 for none; bands low 0 of 3, middle 3 of 7, top 7 of 12; top-minus-low
+  gap 58.3 points; control top-minus-low gap -19.6 points; 22 of 22 terms described; 0 float
+  sites; 4 tests pass in test_definition_grade_two.py.'
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - knowledge/definition_grade_two.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DEFINITION_GRADE_TWO_STUDY.md
+  test:
+  - test_definition_grade_two.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DEFINITION_GRADE_TWO_STUDY
+junctions: []
+last_altered: 2 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  met:
+  - H1
+  - H3
+  - H4
+  - H5
+  missed:
+  - H2
+perturbations: []
+phase: 608
+predecessors:
+- DEFINITION_GRADE_STUDY
+question: Can a definition-grade score that can reach its top band — built from the answer's
+  own declared parts of strength, source and context support — predict agreement with the
+  held-out glossary better than the equal-weight score of Phase 208?
+recomputed_by: '`glm_universal.knowledge.definition_grade_two.definition_grade_two_report`'
+related:
+- DEFINITION_GRADE_STUDY
+- CONFIDENCE_CURVE_STUDY
+- CORPUS_DEFINITIONS_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-measure
+  heading: 1. The measure
+- anchor: 2-the-score-declared-first
+  heading: 2. The score, declared first
+- anchor: 3-the-marks
+  heading: 3. The marks
+- anchor: 4-what-would-count-against
+  heading: 4. What would count against
+- anchor: 5-what-this-study-does-not-claim
+  heading: 5. What this study does not claim
+- anchor: 6-files-and-scope
+  heading: 6. Files and scope
+- anchor: 7-result
+  heading: 7. Result
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Definition grade, second pass — a score that can reach its top band
+verdict: Yes, it reaches its top band and orders agreement, with one mark missed. The 0–4
+  score puts 12 of the 22 answered terms in its top band (7 agree, 58.3%), 7 in the middle
+  (3 agree, 42.9%) and 3 in the low band (0 agree, 0.0%). H1, H3, H4 and H5 hold; H2 misses
+  because the top band agrees 7 of 12 (58.3%), below the declared two-thirds bar.
+wobble_deps: []

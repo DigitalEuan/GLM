@@ -9,6 +9,8 @@ import RequestProject.GLM.AlignmentPoints
 import RequestProject.GLM.Anonymous
 import RequestProject.GLM.AnsweringQuestion
 import RequestProject.GLM.AstIndex
+import RequestProject.GLM.Attention
+import RequestProject.GLM.Bounds
 import RequestProject.GLM.BudgetReading
 import RequestProject.GLM.Calibration
 import RequestProject.GLM.CarriedFork
@@ -98,6 +100,7 @@ import RequestProject.GLM.GhostAlignment
 import RequestProject.GLM.GhostCensusCount
 import RequestProject.GLM.GhostColumn
 import RequestProject.GLM.GhostDistance
+import RequestProject.GLM.Golay
 import RequestProject.GLM.Golay.Abstract
 import RequestProject.GLM.Golay.AbstractSteiner
 import RequestProject.GLM.Golay.Census
@@ -109,6 +112,7 @@ import RequestProject.GLM.Golay.Sextet
 import RequestProject.GLM.GolayBoundary
 import RequestProject.GLM.GolayDeepHole
 import RequestProject.GLM.GolayMOG
+import RequestProject.GLM.GolayOptimal
 import RequestProject.GLM.GolayWeightEnum
 import RequestProject.GLM.GrayJump
 import RequestProject.GLM.GridTension
@@ -116,6 +120,7 @@ import RequestProject.GLM.Harmony
 import RequestProject.GLM.Heisenberg
 import RequestProject.GLM.HeldPrecision
 import RequestProject.GLM.HexRung
+import RequestProject.GLM.HiddenMemory
 import RequestProject.GLM.HigherLattices
 import RequestProject.GLM.HoleBounds
 import RequestProject.GLM.HoleReportsL5
@@ -164,6 +169,7 @@ import RequestProject.GLM.MeasurandKinds
 import RequestProject.GLM.MeasurandRegister
 import RequestProject.GLM.MeasureView
 import RequestProject.GLM.MetaAnswers
+import RequestProject.GLM.Mirror
 import RequestProject.GLM.ModeAlgebra
 import RequestProject.GLM.NameCoordinate
 import RequestProject.GLM.NativeParity
@@ -437,7 +443,7 @@ import RequestProject.Main
 /-!
 # Whole-development axiom audit (Phase 176)
 
-*Created 21 October 2026. Last altered 6 December 2026 (`ExactArithmetic` added in the sorted place,
+*Created 21 October 2026. Last altered 31 December 2026 (the four supplied `dimensions_aristotle` modules `Bounds`, `Golay`, `GolayOptimal` and `Mirror` installed and imported in their sorted place, directive D22). Before that, 6 December 2026 (`ExactArithmetic` added in the sorted place,
 the Lean obligations of §5 of `studies/EXACT_ARITHMETIC_STUDY.md`, directive D22). Before that, 31 October 2026 (repository check: the import list is
 regenerated from the tree by `python3 -m glm_universal.lean_check --write-audit`; it now names the
 Rule 30 files, and the files held in `src/lean/awaiting_recovery/` are left out until what they

@@ -77,13 +77,20 @@ What is proved, and where
 Nothing here is a float: overlaps and rates are exact
 :class:`~fractions.Fraction` values and distances are integer squared
 distances, as everywhere else in the package (directive D7).
+
+*Last altered 28 December 2026 (T4: the three faculties keep their point
+tables, squared norms and token indexes per process -- every query used to
+rebuild them.  The rankings are unchanged: same scores and same tie-break by
+name, checked against the retrieval rankers.)*
 """
 
 from __future__ import annotations
 
+import heapq
 import re
 from dataclasses import dataclass
 from fractions import Fraction
+from operator import mul as _mul
 from typing import Dict, FrozenSet, List, Mapping, Sequence, Tuple
 
 from ..derived import memo
@@ -229,6 +236,146 @@ SCORED: Tuple[str, ...] = ("text", "lexical", "address", "name", "digest",
                            "random")
 
 
+#: Per-process caches of the three point tables and their squared norms.
+_point_rankers: Dict[str, Tuple[Dict[str, Tuple[int, ...]],
+                                Tuple[Tuple[str, Tuple[int, ...]], ...],
+                                Tuple[int, ...], int]] = {}
+
+
+def _table_and_norms(faculty: str):
+    entry = _point_rankers.get(faculty)
+    if entry is not None:
+        return entry
+    table = rt._point_table(faculty)
+    pairs = tuple(table.items())
+    dim = len(pairs[0][1]) if pairs else 24
+    norms = tuple(sum(map(_mul, point, point)) for _name, point in pairs)
+    entry = (table, pairs, norms, dim)
+    _point_rankers[faculty] = entry
+    return entry
+
+
+def _rank_by_point(faculty: str, point: Sequence[int], k: int,
+                   exclude: str) -> Tuple[rt.Candidate, ...]:
+    """``rt.rank_by_point`` over a cached table and cached norms.
+
+    A distance is ``|p|^2 + |q|^2 - 2 p.q``, exact integers, and the dot
+    product is one ``map`` over the coordinates.  Same scores and same
+    tie-break by name as the ranker it mirrors.
+    """
+    table, pairs, norms, dim = _table_and_norms(faculty)
+    files = rt.file_of()
+    if type(point) is tuple and len(point) == dim and pairs:
+        pn = sum(map(_mul, point, point))
+        scored = [(pn + nt - 2 * sum(map(_mul, point, value)), other)
+                  for (other, value), nt in zip(pairs, norms)
+                  if other != exclude]
+    else:
+        distance = la.squared_distance
+        scored = [(distance(point, table[other]), other) for other in table
+                  if other != exclude]
+    return tuple(rt.Candidate(name=other, file=files.get(other, ""),
+                              score=Fraction(value),
+                              metric="squared_distance")
+                 for value, other in heapq.nsmallest(k, scored))
+
+
+_text_data: Dict[str, object] = {}
+
+
+def _text_tables():
+    if _text_data:
+        return _text_data["index"], _text_data["table"], _text_data["allowed"]
+    table = rt.statement_tokens()
+    allowed = frozenset(rt.corpus())
+    index: Dict[str, List[str]] = {}
+    for other, tokens in table.items():
+        if other not in allowed:
+            continue
+        for token in tokens:
+            index.setdefault(token, []).append(other)
+    _text_data["index"] = {token: tuple(names)
+                           for token, names in index.items()}
+    _text_data["table"] = table
+    _text_data["allowed"] = allowed
+    _text_data["name_index"] = {}
+    return (_text_data["index"], table, allowed)
+
+
+def _rank_by_text(text: str, k: int, exclude: str
+                  ) -> Tuple[rt.Candidate, ...]:
+    """``rt.rank_by_text`` through a cached token index, exact fractions."""
+    files = rt.file_of()
+    query = rt.identifier_tokens(text)
+    index, table, allowed = _text_tables()
+    names = rt.corpus()
+    empty: FrozenSet[str] = frozenset()
+    counts: Dict[str, int] = {}
+    for token in query:
+        for other in index.get(token, ()):
+            counts[other] = counts.get(other, 0) + 1
+    lq = len(query)
+    top: List[Tuple[int, int, str]] = []
+    for other, shared in counts.items():
+        if other == exclude or other not in allowed:
+            continue
+        tokens = table.get(other)
+        union = lq + (len(tokens) if tokens is not None else 0) - shared
+        if len(top) < k:
+            top.append((shared, union, other))
+            top.sort(key=lambda row: (-Fraction(row[0], row[1]), row[2]))
+        else:
+            ws, wu, wname = top[-1]
+            left, right = shared * wu, ws * union
+            if left < right or (left == right and other >= wname):
+                continue
+            top.append((shared, union, other))
+            top.sort(key=lambda row: (-Fraction(row[0], row[1]), row[2]))
+            top.pop()
+    ranked = [(-Fraction(shared, union), other)
+              for shared, union, other in top]
+    if len(ranked) < k:
+        zeros = [other for other in names
+                 if other != exclude and not counts.get(other, 0)]
+        ranked += [(Fraction(0), other)
+                   for other in heapq.nsmallest(k - len(ranked), zeros)]
+    return tuple(rt.Candidate(name=other, file=files.get(other, ""),
+                              score=-overlap, metric="overlap")
+                 for overlap, other in ranked)
+
+
+def _rank_by_name(text: str, k: int, exclude: str
+                  ) -> Tuple[rt.Candidate, ...]:
+    """``rt.rank_by_name`` through a cached name-token index."""
+    files = rt.file_of()
+    query = rt.identifier_tokens(text)
+    names = rt.corpus()
+    _text_tables()
+    index = _text_data["name_index"]
+    if not index:
+        for other in names:
+            for token in rt.name_tokens(other):
+                index.setdefault(token, []).append(other)
+        folded = {token: tuple(entries) for token, entries in index.items()}
+        _text_data["name_index"] = folded
+        index = folded
+    counts: Dict[str, int] = {}
+    for token in query:
+        for other in index.get(token, ()):
+            counts[other] = counts.get(other, 0) + 1
+    scored = [(-shared, other) for other, shared in counts.items()
+              if other != exclude]
+    ranked = heapq.nsmallest(k, scored)
+    if len(ranked) < k:
+        zeros = [other for other in names
+                 if other != exclude and other not in counts]
+        ranked += [(0, other)
+                   for other in heapq.nsmallest(k - len(ranked), zeros)]
+    return tuple(rt.Candidate(name=other, file=files.get(other, ""),
+                              score=Fraction(-shared), metric="overlap")
+                 for shared, other in ranked)
+
+
 def answers_for(name: str, *, anonymous: bool, depth: int = DEPTH
                 ) -> Dict[str, sk.Answer]:
     """Every faculty's proposal for one declaration, read plainly or anonymously.
@@ -248,13 +395,12 @@ def answers_for(name: str, *, anonymous: bool, depth: int = DEPTH
         "digest": la.quantise(la.name_hash_vector(text)),
     }
     found = {
-        "text": rt.rank_by_text(text, depth, name),
-        "name": rt.rank_by_name(text, depth, name),
+        "text": _rank_by_text(text, depth, name),
+        "name": _rank_by_name(text, depth, name),
         "random": rt.rank_random(depth, name),
     }
     for faculty, point in points.items():
-        found[faculty] = rt.rank_by_point(rt._point_table(faculty), point,
-                                          depth, name)
+        found[faculty] = _rank_by_point(faculty, point, depth, name)
     return {faculty: sk.Answer(faculty=faculty,
                                names=tuple(c.name for c in ranked),
                                confidence=sk.confidence_of(ranked))

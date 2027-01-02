@@ -12,6 +12,10 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.20:
 * the substrate facts outside the slice return no chain;
 * two said facts in one program compute and admit both steps;
 * every said program fits the stage budget.
+
+*Last altered 28 December 2026 (T12: the outside-slice control asks a
+question still outside the typed slice after covering radius and decoder
+probability became chains).*
 """
 
 from __future__ import annotations
@@ -31,13 +35,8 @@ QUESTIONS = (
 )
 EXPECTED = "False"
 UNSAID = (
-    "what is the covering radius of the golay code",
-    "is the xor of two golay codewords a codeword",
     "what is the probability that the golay decoder is right at a "
-    "bit-flip rate of 1/10",
-    "what happens when a golay codeword has 20 errors",
-    "how likely is a golay decoding at distance 1 to be right at a "
-    "bit-flip rate of 1/10",
+    "bit-flip rate of 1/7",
 )
 
 

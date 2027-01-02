@@ -1,0 +1,96 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 1 January 2027 (Phase 569: measured result; marks E1-E4 met).
+
+controls:
+- description: 'Refused control: unknown-nonsense keeps the query-kind evidence with status refused, boundary refused and replayed None.'
+  kind: perturbation
+  margin: A refused answer runs no computation, so its evidence comes only from the query-kind fallback.
+- description: 'Plan-faculty control: describe-carbon runs the plan machine with faculty table and reads register, not lattice.'
+  kind: perturbation
+  margin: The expected values carry lattice coordinates but the executed plan is a table plan, so the rule reads faculty table.
+- description: 'Disagreement control: address-golay has query kind describe but its computation payload carries lattice_projection, so its primary evidence moves from register to lattice.'
+  kind: perturbation
+  margin: The computation reading may move the primary evidence kind and nothing else.
+deciding_figure: '4 of 4 marks E1-E4 met: 33 declared cases (31 answered planner, 1 refused, 1 toolbox); 31 answered planner rows carry the declared computation primary evidence (28 from the script template, 1 from plan faculty, 1 from a lattice projection product, 1 fallback); 30 agree with the query-kind baseline and 1 moves (`address-golay`: `register` to `lattice`); 0 other fields moved; the trilinear column-3 replay verifies; 0 float sites; 3 tests pass in `test_evidence_kind.py`.'
+directives:
+- D7
+- D13
+- D21
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - runtime/evidence.py
+  - runtime/evidence_kind.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: EVIDENCE_KIND_STUDY.md
+  test:
+  - test_evidence_kind.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: EVIDENCE_KIND_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - E1
+  - E2
+  - E3
+  - E4
+  met:
+  - E1
+  - E2
+  - E3
+  - E4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the result model's primary evidence kind be read from the computation an answered planner or grammar answer actually ran, rather than declared only by query kind, without moving any answer or any other result field?
+recomputed_by: '`glm_universal.runtime.evidence_kind.evidence_kind_report`'
+related:
+- EVIDENCE_CLI_RESULT_STUDY
+- EVIDENCE_COLUMN3_STUDY
+- EVIDENCE_IN_USE_STUDY
+- EVIDENCE_MODEL_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-declared-cases-and-expected-primary-evidence
+  heading: 2. Declared cases and expected primary evidence
+- anchor: 3-controls
+  heading: 3. Controls
+- anchor: 4-marks-declared-before-code
+  heading: 4. Marks declared before code
+- anchor: 5-what-this-study-does-not-claim
+  heading: 5. What this study does not claim
+- anchor: 6-files-and-status
+  heading: 6. Files and status
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Evidence kind from the computation — the primary evidence kind read from the computation the answer ran
+verdict: 'Yes. `runtime/evidence.py` now reads the primary evidence kind of answered planner and grammar results from the computation that ran: a lattice projection product, else the executed script template, else the plan faculty, else the query-kind fallback. All four declared marks E1-E4 are met: 33 declared cases run (31 answered planner rows, 1 refused row, 1 toolbox row); every row has all 16 keys and non-empty evidence; 30 answered rows agree with the query-kind baseline and `address of golay` moves from `register` to `lattice` from `payload:lattice_projection`; no field other than `evidence` moves; the refused control keeps its query-kind evidence with `boundary="refused"` and `replayed=None`; `describe carbon` reads `register` from faculty `table`; the existing result-model check holds and the changed path has 0 float sites.'
+wobble_deps: []

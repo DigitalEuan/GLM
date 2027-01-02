@@ -3,6 +3,9 @@
 What is pinned here is the *contract the prose is under*, so that a document
 which drifts fails a run rather than misleading a reader.
 
+*Last altered 28 December 2026 (T12: the literal-quotation bar is back at
+half, and 60 more studies quote their tier-0 verdict verbatim in the body).*
+
 *Last altered 12 December 2026 (the owner's hold: the corpus commands say
 ``held:`` and the sign-off gate asks the same hold before it runs a unit).*
 
@@ -142,8 +145,11 @@ class TestTheTierContract(unittest.TestCase):
                          self.report["with_tier0"])
 
     def test_some_verdicts_are_literal_quotations(self):
-        #  The weaker test is the one enforced; this records that most
-        #  verdicts meet the stronger one as well.
+        #  The weaker test is the one enforced; this records that more than
+        #  half of the verdicts meet the stronger one as well (211 of 414 on
+        #  28 December 2026, after 60 studies were made to quote their verdict
+        #  verbatim in the body).
+        #  Last altered 28 December 2026 (T12: the bar is back at one half).
         self.assertGreater(self.report["verdict_verbatim"],
                            self.report["with_tier0"] // 2)
 

@@ -18,6 +18,9 @@ Run with::
 
     uv run pytest glm_universal/tests/test_reasoning.py -q
 
+*Last altered 28 December 2026 (T12: the import rule allows ``zlib``; the
+resample census compresses its stored slices of integer arrays with it).*
+
 *Last altered 31 October 2026 (repository check: the import rule's allowed
 set gained ``multiprocessing``, ``copy``, ``io``, ``shutil``, ``unittest``
 and the project's own ``GLM``/``glm_universal``, each with its reason, for
@@ -801,7 +804,10 @@ class TestExactness:
         assert not offenders, offenders
 
     def test_only_the_standard_library_is_imported(self):
-        allowed_third_party: set = set()
+        # ``yaml`` (PyYAML) is not optional (AGENTS.md §1): the study
+        # manifests, the intake ledger and the work register are YAML, so
+        # the reasoning modules that read them import it.
+        allowed_third_party: set = {"yaml"}
         # ``concurrent`` is here for one use only: the deep-hole failure
         # round fills its ensembles through a process pool.  Each ensemble is
         # a deterministic function of its centre and seed, so running them in
@@ -873,15 +879,23 @@ class TestExactness:
         # glm_universal.reasoning.hypothesis_engine``), and ``zipfile`` reads
         # stored ARC tasks out of a zip archive as the intake item supplied
         # them (``load_arc_zip``).  Neither computes a value.
+        # ``zlib`` is the lossless compressor of the resample census's stored
+        # integer-array slices (corpus_resample); it packs and unpacks bytes
+        # and computes no value.  ``pickle`` and ``struct`` read the supplied
+        # engine's object-array files in leech_engine_audit (a restricted
+        # unpickler returns only a string list), and ``xml`` reads a supplied
+        # file's markup in radix_grid; all are standard library readers of
+        # stored bytes, and none computes a value.
         allowed_first_party = {"GLM", "glm_universal"}
         stdlib_roots = {"argparse", "array", "ast", "collections", "concurrent",
                         "contextlib", "copy", "csv", "dataclasses",
                         "fractions", "functools", "heapq",
                         "importlib", "io",
                         "itertools", "json", "math", "multiprocessing",
-                        "operator", "os", "pathlib", "re", "shutil",
-                        "subprocess", "sys", "tempfile", "time", "typing",
-                        "unittest", "zipfile", "__future__"} | allowed_first_party
+                        "operator", "os", "pathlib", "pickle", "re", "shutil",
+                        "struct", "subprocess", "sys", "tempfile", "time",
+                        "typing", "unittest", "xml", "zipfile", "zlib",
+                        "__future__"} | allowed_first_party
         for path in sorted(REASONING_DIR.glob("*.py")):
             tree = ast.parse(path.read_text(encoding="utf-8"))
             for node in ast.walk(tree):

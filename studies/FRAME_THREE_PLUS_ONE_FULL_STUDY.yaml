@@ -1,0 +1,94 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 1 January 2027 (Phase 593: closed result by hand; no sync).
+
+controls: []
+deciding_figure: '5 of 5 marks H1-H5 met: H1a-H1d improper answers 2,1,-1,-1 / -2,1,1,1 / -2,-1,-1,-1
+  / 2,1,1,-1; H2a-H2b units answers 28/3,26/3,0,0 and 4,-2,-2,0 with norm scale 4; H3a-H3b eigenvalue
+  -1 answers 2,-1,-1,0 and 2,1,-1,1; H2c, H3c, H4a-H4c refused; 0 wrong; Phase 590 report marks all met;
+  0 float sites; 5 focused tests pass.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/frame_three_plus_one.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: FRAME_THREE_PLUS_ONE_FULL_STUDY.md
+  test:
+  - test_frame_three_plus_one_full.py
+  - test_frame_three_plus_one.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: FRAME_THREE_PLUS_ONE_FULL_STUDY
+junctions: []
+last_altered: 1 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  met:
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  missed: []
+perturbations: []
+phase: 593
+predecessors:
+- FRAME_THREE_PLUS_ONE_STUDY
+question: Can `tool frame` in 3+1 dimensions on exact rational four-component states `E,px,py,pz` answer
+  improper Lorentz maps, maps times a change of units, and proper orthochronous maps with eigenvalue -1
+  (the full 13-family set of `frame_plane.py` carried to 3+1), with 0 wrong answers, without changing
+  any earlier 3+1, 1+2 or 1+1 answer, and refusing every task it cannot decide?
+recomputed_by: '`glm_universal.reasoning.frame_three_plus_one.full_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-declared-cases
+  heading: 2. Declared cases
+- anchor: 3-marks-declared-before-code
+  heading: 3. Marks declared before code
+- anchor: 4-what-this-study-does-not-claim
+  heading: 4. What this study does not claim
+- anchor: 5-files-and-status
+  heading: 5. Files and status
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Frame operators in 3+1 dimensions — the full family set: improper maps, units and eigenvalue -1
+  maps'
+verdict: 'Yes, within the declared full family set and on the declared cases. `tool frame` in 3+1 dimensions
+  now uses the 13 families of `frame_plane.py`: the four Lorentz components (`lorentz`, `lorentz_parity`,
+  `lorentz_time`, `lorentz_pt`), `reflection`, their unit scalings, plus identity, units, rotation and
+  boost. A proper factor `B` is fitted through four Cayley charts (identity and the three π rotations),
+  so proper orthochronous maps with eigenvalue -1 are answered. All declared cases H1a-H4c give the declared
+  answers with 0 wrong (H1a `2,1,-1,-1`; H1b `-2,1,1,1`; H1c `-2,-1,-1,-1`; H1d `2,1,1,-1`; H2a `28/3,26/3,0,0`;
+  H2b `4,-2,-2,0`; H3a `2,-1,-1,0`; H3b `2,1,-1,1`), the shear, outside-span, one-pair, irrational-scale
+  and two-pair sets are refused, the Phase 590 report is unchanged, and 5 focused tests pass.'
+wobble_deps: []

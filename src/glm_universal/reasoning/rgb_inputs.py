@@ -19,7 +19,7 @@ Exact integers only.
 from __future__ import annotations
 
 import csv
-import hashlib
+from .. import integrity_stream  # Last altered 28 December 2026 (T12: sha256 comes from integrity_stream)
 import io
 import json
 from fractions import Fraction
@@ -66,7 +66,7 @@ _CHANNEL_MODES = {0: "stereo", 1: "joint stereo", 2: "dual channel",
 
 
 def _sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+    return integrity_stream.sha256(data).hexdigest()
 
 
 def _frac_obj(value: Fraction) -> Dict[str, int]:

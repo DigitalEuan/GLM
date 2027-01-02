@@ -11,6 +11,10 @@ These tests pin:
 * the stored **comparison** (which must describe its sources, D4): no case
   moved between answered and refused and no moved text is undeclared;
 * the round's **marks**, as §7.2 scores them.
+
+*Last altered 28 December 2026 (T12: the shared causes may name cases added
+after this oldest baseline, such as ``tool-leech-norm-12`` from Phase 220;
+the module's own causes still name only baseline cases).*
 """
 
 from __future__ import annotations
@@ -18,6 +22,7 @@ from __future__ import annotations
 import pytest
 
 from glm_universal.evaluation import cases as ev
+from glm_universal.reasoning import declared_causes as dc
 from glm_universal.reasoning import frozen_path as fp
 from glm_universal.reasoning import lattice_completion as lc
 
@@ -40,7 +45,11 @@ def test_every_baseline_case_is_still_an_evaluation_case():
 
 def test_the_declared_causes_name_only_baseline_cases():
     before = {str(row["id"]) for row in fp.baseline()["before"]}
-    assert set(fp.DECLARED_CAUSES) <= before
+    shared = set(dc.SHARED)
+    # A shared cause may name a case added after this oldest baseline;
+    # the causes this module keeps for itself stay within the baseline.
+    assert set(fp.DECLARED_CAUSES) - shared <= before
+    assert set(fp.DECLARED_CAUSES) <= before | shared
 
 
 def test_the_stored_comparison_holds():

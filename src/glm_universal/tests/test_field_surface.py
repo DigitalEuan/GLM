@@ -11,6 +11,9 @@ oracle table is left alone, that the second table smuggles nothing, and that
 no question outside the ten the prediction was about changes class.
 
 Directive D7 -- no float anywhere -- is checked statically.
+
+*Last altered 30 December 2026 (T12(a): a focused test checks that ``fit``
+resolves to the python row ``fit`` and never to ``_fit``).*
 """
 
 from __future__ import annotations
@@ -86,6 +89,16 @@ class TestTheTables:
             held = {PA.normalise(str(row[name]))
                     for name in ("name", "symbol") if row.get(name)}
             assert alias in held | {PA.normalise(key), key.lower()}
+
+    def test_a_plain_name_never_resolves_to_a_differently_named_row(
+            self, surface):
+        """T12(a): the python table keeps ``fit`` and ``_fit`` apart."""
+        table = surface.table_by_name("python")
+        assert table.aliases()["fit"] == "fit"
+        assert table.aliases()["_fit"] == "_fit"
+        assert surface.matches("fit")[0][1] == "fit"
+        assert surface.matches("_fit")[0][1] == "_fit"
+        assert surface.field("module", "fit").row == "fit"
 
     def test_only_declared_functions_are_reachable(self, surface):
         table = surface.table_by_name("function")

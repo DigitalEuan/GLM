@@ -2,6 +2,9 @@
 
 *Created 18 December 2026 (Phase 341).*
 
+*Last altered 31 December 2026 (Phase 548: the two energy contexts are read
+through the described shape with the other eight).*
+
 *Last altered 18 December 2026 (Phase 342 review: every declared phrase is
 checked, the single-article boundary is tested, and the report field is read).*
 """
@@ -32,9 +35,9 @@ def test_domains_shape_is_described_with_a_context_slot():
     assert cl.context_language_report()["checks"]["described_ok"] is True
 
 
-def test_all_eight_contexts_are_read_through_the_description():
+def test_all_ten_contexts_are_read_through_the_description():
     spec = ld.DOMAINS_QUESTION
-    assert len(cf.CONTEXTS) == 8
+    assert len(cf.CONTEXTS) == 10
     for key, ctx in cf.CONTEXTS.items():
         for phrase in ctx.phrases:
             question = ("derive energy from power and time across domains "

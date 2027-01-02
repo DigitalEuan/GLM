@@ -1481,10 +1481,10 @@
   "caveat": "the held-out sets were written by the same author as the frames, an hour before them, so they measure phrasing the author anticipated as well as phrasing he did not; the stress set was written knowing the frames and is evidence of safety rather than of reach. Every gained answer is an operation the system already had, reached from English: the table gains are coverage, not reasoning.",
   "census": {
    "ambiguous": 0,
-   "answered": 178,
-   "candidates": 190,
-   "fallthrough": 35,
-   "licensed": 178,
+   "answered": 173,
+   "candidates": 185,
+   "fallthrough": 40,
+   "licensed": 173,
    "refused": 12,
    "unlicensed": 12
   },
@@ -1497,7 +1497,7 @@
    "describe": 8,
    "dimension": 7,
    "extremum": 2,
-   "field": 57,
+   "field": 52,
    "gcd-lcm": 9,
    "inverse-relation": 2,
    "meaning": 5,
@@ -1510,8 +1510,8 @@
    "widen": 4
   },
   "frozen_probe": {
-   "correct": 26,
-   "refused": 8,
+   "correct": 25,
+   "refused": 9,
    "wrong": 0
   },
   "frozen_probe_bare": {
@@ -1519,11 +1519,11 @@
    "refused": 31,
    "wrong": 1
   },
-  "gained_total": 170,
+  "gained_total": 165,
   "gains": {
    "address": 2,
    "derive": 90,
-   "table": 78
+   "table": 73
   },
   "held_bare": {
    "correct": 4,
@@ -1532,12 +1532,12 @@
    "wrong": 0
   },
   "held_planned": {
-   "correct": 87,
+   "correct": 84,
    "correct-refusal": 22,
-   "refused": 0,
+   "refused": 3,
    "wrong": 1
   },
-  "held_safe_coverage": "109/110",
+  "held_safe_coverage": "106/110",
   "held_total": 110,
   "pass_mark": {
    "correct_at_least": 17,
@@ -1841,21 +1841,21 @@
     "verdict": "answered"
    },
    {
-    "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+    "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
     "bare": "refused",
     "expect": [
      "norm_escalation"
     ],
-    "faculty": "table",
-    "frame": "field",
-    "gained": true,
+    "faculty": "",
+    "frame": "",
+    "gained": false,
     "key": "prog-python",
-    "plan": "field module of rung_audit",
-    "planned": "correct",
+    "plan": "",
+    "planned": "refused",
     "question": "which module defines the function rung_audit?",
-    "reason": "",
+    "reason": "no frame read the question",
     "set": "probe-canonical",
-    "verdict": "answered"
+    "verdict": "fallthrough"
    },
    {
     "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
@@ -2417,21 +2417,21 @@
     "verdict": "answered"
    },
    {
-    "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+    "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
     "bare": "refused",
     "expect": [
      "norm_escalation"
     ],
-    "faculty": "table",
-    "frame": "field",
-    "gained": true,
+    "faculty": "",
+    "frame": "",
+    "gained": false,
     "key": "prog-python",
-    "plan": "field module of rung_audit",
-    "planned": "correct",
+    "plan": "",
+    "planned": "refused",
     "question": "where is rung_audit defined?",
-    "reason": "",
+    "reason": "no frame read the question",
     "set": "probe-paraphrase",
-    "verdict": "answered"
+    "verdict": "fallthrough"
    },
    {
     "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
@@ -3571,55 +3571,55 @@
     "verdict": "answered"
    },
    {
-    "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+    "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
     "bare": "refused",
     "expect": [
      "norm_escalation"
     ],
-    "faculty": "table",
-    "frame": "field",
-    "gained": true,
+    "faculty": "",
+    "frame": "",
+    "gained": false,
     "key": "p-prog-python-1",
-    "plan": "field module of rung_audit",
-    "planned": "correct",
+    "plan": "",
+    "planned": "refused",
     "question": "in which module is rung_audit defined?",
-    "reason": "",
+    "reason": "no frame read the question",
     "set": "paraphrases",
-    "verdict": "answered"
+    "verdict": "fallthrough"
    },
    {
-    "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+    "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
     "bare": "refused",
     "expect": [
      "norm_escalation"
     ],
-    "faculty": "table",
-    "frame": "field",
-    "gained": true,
+    "faculty": "",
+    "frame": "",
+    "gained": false,
     "key": "p-prog-python-2",
-    "plan": "field module of rung_audit",
-    "planned": "correct",
+    "plan": "",
+    "planned": "refused",
     "question": "what module is the function rung_audit in?",
-    "reason": "",
+    "reason": "no frame read the question",
     "set": "paraphrases",
-    "verdict": "answered"
+    "verdict": "fallthrough"
    },
    {
-    "answer": "module of rung_audit = norm_escalation -- from the python table (code), read as it is held; nothing on this path computes it",
+    "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
     "bare": "refused",
     "expect": [
      "norm_escalation"
     ],
-    "faculty": "table",
-    "frame": "field",
-    "gained": true,
+    "faculty": "",
+    "frame": "",
+    "gained": false,
     "key": "p-prog-python-3",
-    "plan": "field module of rung_audit",
-    "planned": "correct",
+    "plan": "",
+    "planned": "refused",
     "question": "where does rung_audit live?",
-    "reason": "",
+    "reason": "no frame read the question",
     "set": "paraphrases",
-    "verdict": "answered"
+    "verdict": "fallthrough"
    },
    {
     "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
@@ -5389,9 +5389,9 @@
      "wrong": 0
     },
     "planned": {
-     "correct": 57,
+     "correct": 54,
      "correct-refusal": 3,
-     "refused": 0,
+     "refused": 3,
      "wrong": 0
     }
    },
@@ -5403,9 +5403,9 @@
      "wrong": 1
     },
     "planned": {
-     "correct": 26,
+     "correct": 25,
      "correct-refusal": 1,
-     "refused": 7,
+     "refused": 8,
      "wrong": 0
     }
    },
@@ -5417,9 +5417,9 @@
      "wrong": 0
     },
     "planned": {
-     "correct": 26,
+     "correct": 25,
      "correct-refusal": 1,
-     "refused": 7,
+     "refused": 8,
      "wrong": 0
     }
    },
@@ -5439,7 +5439,7 @@
    }
   },
   "units": 17,
-  "verdict": "through the planner the frozen probe scores 26 correct, 0 wrong and 8 refused of 34 against the grammar's 2, 1 and 31, and passes the mark declared before the probe was first run; on the 110 held-out questions committed before the planner existed it gives 87 correct answers and 22 correct refusals with 1 wrong, against 4, 22 and 0 through the grammar.",
+  "verdict": "through the planner the frozen probe scores 25 correct, 0 wrong and 9 refused of 34 against the grammar's 2, 1 and 31, and passes the mark declared before the probe was first run; on the 110 held-out questions committed before the planner existed it gives 84 correct answers and 22 correct refusals with 1 wrong, against 4, 22 and 0 through the grammar.",
   "wrong_rows": [
    {
     "answer": "atomic_weight_u of Fe = 1396/25 (= 55.84) -- from the element table (source), read as it is held; nothing on this path computes it",
@@ -5700,5 +5700,5 @@
    "is energy less abstract than water?"
   ]
  },
- "source_digest": "264a701a30277a6cef68cbc371e7bb7d36233f71861c6d617cb34efc6ca5a9a3"
+ "source_digest": "109daacefee22e9f5f26c2538a41d2b3ccf5e3e8e559df250ce699aba2cb9d43"
 }

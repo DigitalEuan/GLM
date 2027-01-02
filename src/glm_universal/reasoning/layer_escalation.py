@@ -31,6 +31,15 @@ theorems of ``RequestProject.GLM.Derivation.LayerEscalation``).*
 ``refinement_law`` certifies that on the cumulative stack the layers that
 measure zero form a prefix and the layers that separate form a suffix; its
 tests sit in ``test_layer_escalation.py``).*
+
+*Last altered 27 December 2026 (T8, Stage 1 batch 6: the top-layer law
+``top_layer_law`` certifies that the rational layer measures the whole squared
+distance and that the Griess and universal layers report the same measure,
+which is the rational measure plus the non-negative Griess semantic part; its
+tests sit in ``test_layer_escalation.py``).*
+
+*Last altered 28 December 2026 (T12: three Lean citations corrected to their
+namespaces ``GLM.Derivation`` and ``GLM.Info``).*
 """
 
 from __future__ import annotations
@@ -52,6 +61,7 @@ __all__ = [
     "resolve_carrier",
     "separation",
     "refinement_law",
+    "top_layer_law",
     "layer_escalation_report",
     "parse_operands",
     "layer_text",
@@ -144,14 +154,14 @@ def separation(left: Sequence, right: Sequence) -> Dict[str, object]:
             "all five layers measure 0 and distance2 = 0, so the carriers "
             "are equal; every layer's view is a function of the carrier, so "
             "no layer at any resolution separates them "
-            "(GLM.Derivation.LayerEscalation.no_layer_separates_of_eq; "
-            "GLM.Escalation.indist_of_carrier_eq)")
+            "(GLM.Derivation.no_layer_separates_of_eq; "
+            "GLM.Info.indist_of_carrier_eq)")
     else:
         proof = (
             f"every layer below {first} measures 0 and {first} measures "
             f"{first_measure}, so {first} is the first layer that separates "
             "the claim "
-            "(GLM.Derivation.LayerEscalation.facet_separates_of_ne)")
+            "(GLM.Derivation.facet_separates_of_ne)")
     parts = facets.facet_distance_breakdown(a, b)
     facet_sum = sum(parts.values(), Fraction(0))
     if facet_sum != whole:                   # pragma: no cover - facet gap
@@ -223,6 +233,50 @@ def refinement_law(left: Sequence, right: Sequence) -> Dict[str, object]:
         "zero_layers": zero_layers,
         "separating_layers": separating_layers,
         "first_layer": first,
+        "holds": holds,
+        "certificate": certificate,
+    }
+
+
+def top_layer_law(left: Sequence, right: Sequence) -> Dict[str, object]:
+    """The top-layer law for two carriers, certified on the layer walk.
+
+    The rational layer's view holds the carrier and measures
+    :func:`metric.distance2`, which is the whole squared distance.  The
+    Griess and universal views hold the same carrier and the same algebra
+    element, so they report one and the same measure: the whole squared
+    distance plus the Griess semantic part, which is non-negative.  The law
+    reads the measures from :func:`dimension_layers.escalate` and states the
+    three facts for this pair.
+    """
+    a = metric.as_exact_vector(left)
+    b = metric.as_exact_vector(right)
+    walked = dimension_layers.escalate(a, b)
+    measures: Dict[str, Fraction] = {}
+    views: Dict[str, Tuple[Dict[str, object], Dict[str, object]]] = {}
+    for name, view_a, view_b, measure in walked["all_views"]:
+        measures[name] = Fraction(measure)
+        views[name] = (view_a, view_b)
+    whole = metric.distance2(a, b)
+    semantic = dimension_layers.griess_semantic_component(*views["griess"])
+    rational_equals_whole = measures["rational"] == whole
+    top_layers_agree = measures["griess"] == measures["universal"]
+    spread = measures["griess"] - measures["rational"]
+    holds = rational_equals_whole and top_layers_agree and spread >= 0
+    values = ", ".join(f"{name} {value}" for name, value in
+                       measures.items())
+    certificate = (
+        "the rational layer measures the whole squared distance "
+        f"{whole} and the Griess and universal layers report one and the "
+        "same measure, which is the rational measure plus the non-negative "
+        f"Griess semantic part {semantic}; measures {values}")
+    return {
+        "measures": measures,
+        "whole": whole,
+        "semantic": semantic,
+        "spread": spread,
+        "rational_equals_whole": rational_equals_whole,
+        "top_layers_agree": top_layers_agree,
         "holds": holds,
         "certificate": certificate,
     }

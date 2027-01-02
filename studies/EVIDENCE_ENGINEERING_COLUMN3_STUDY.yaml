@@ -1,0 +1,87 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 31 December 2026 (Phase 552: the engineering surface column 3).
+
+controls: []
+deciding_figure: '4 of 4 marks G1-G4 met: 3 engineering frames carrying column 2 and a column-3 script
+  (domains, derive, phasor), 3 checkable plain results and 1 refused verdict, 3 replayed results verified
+  and certified, 2 failing mutant scripts, 0 moved answers, 0 float sites; 4 tests pass in `test_evidence_column3_engineering.py`.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - engineering/speak.py
+  - runtime/evidence.py
+  - runtime/evidence_column3_engineering.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: EVIDENCE_ENGINEERING_COLUMN3_STUDY.md
+  test:
+  - test_evidence_column3_engineering.py
+  - test_evidence_model.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: EVIDENCE_ENGINEERING_COLUMN3_STUDY
+junctions: []
+last_altered: 31 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - G1
+  - G2
+  - G3
+  - G4
+  met:
+  - G1
+  - G2
+  - G3
+  - G4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the engineering surface carry a column-3 replay script in its answer payload and let the
+  evidence model replay it, so its answered results are checkable without replay and certified with replay,
+  without moving any answer?
+recomputed_by: '`glm_universal.runtime.evidence_column3_engineering.engineering_column3_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-wired
+  heading: 1. What was wired
+- anchor: 2-what-the-report-shows
+  heading: 2. What the report shows
+- anchor: 3-the-marks
+  heading: 3. The marks
+- anchor: 4-the-closing-read-files-and-checks
+  heading: 4. The closing read, files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Evidence engineering column 3 — the engineering surface replays its own column 3
+verdict: Yes. An answered engineering solution now carries column 2 (its working) and a column-3 replay
+  script in its payload. `runtime/evidence.py` reads the script from that payload. Without replay, an
+  answered engineering result is `checkable` with `replayed` None; with replay, the script runs in a fresh
+  interpreter, verifies the frame, faculty, values and text, and the result is `certified` with `replayed`
+  True. The answer and every other field do not move, and a refused engineering answer stays `refused`
+  with `replayed` None. A mutated column-3 script fails replay, the old result-model check holds, and
+  the path has no float site.
+wobble_deps: []

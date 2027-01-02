@@ -1,5 +1,10 @@
 """``glm_universal.runtime.session`` -- stateful interactive reasoning.
 
+*Last altered 28 December 2026 (T9 Stage 2/3: the session holds one immutable
+`reasoning.typed_turns.TurnState`, records each `ask` and `ask_planned`
+outcome as a typed turn, and exposes the typed follow-up helpers the router
+consults first).*
+
 *Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 
 *Last altered 6 December 2026 (the exact-arithmetic round: `_solve_dynamics`
@@ -111,6 +116,7 @@ from ..reasoning import metric as me
 from ..reasoning import product as pr
 from ..reasoning import tasks as tk
 from ..reasoning import term_arithmetic as tar
+from ..reasoning import typed_turns
 from ..reasoning import valorani as va
 from ..reasoning import verifier as ve
 from ..substrate import digit_stack as ds
@@ -355,6 +361,8 @@ class GeometricSession(SubstrateReports, LatticeGeometryReports,
         self._history: List[InferenceRecord] = []
         self._field_surface: Optional["fl.FieldSurface"] = None
         self._lexicon_codec = None  # set when the lexicon register loads
+        self._typed_state = typed_turns.TurnState()
+        self._typed_depth = 0
 
     # -- configuration ------------------------------------------------------
 
@@ -466,6 +474,132 @@ class GeometricSession(SubstrateReports, LatticeGeometryReports,
         """Forget the inference history; registers stay loaded."""
         self._history = []
 
+    # -- typed turns --------------------------------------------------------
+
+    @property
+    def typed_state(self) -> "typed_turns.TurnState":
+        """The typed turns this session has recorded, newest last (read-only)."""
+        return self._typed_state
+
+    def _ask_typed(self, text: str, solve) -> Solution:
+        """Run one answer and record the outermost outcome as a typed turn."""
+        outer = self._typed_depth == 0
+        self._typed_depth += 1
+        try:
+            solution = solve()
+            if outer:
+                payload = getattr(solution, "payload", None)
+                members = None
+                if isinstance(payload, dict):
+                    for key in ("answer_rows", "members", "winners"):
+                        block = payload.get(key)
+                        if isinstance(block, (list, tuple)) and block:
+                            members = tuple(str(row) for row in block)
+                            break
+                self._typed_state = typed_turns.record_solution(
+                    self._typed_state, text, solution, members=members)
+            return solution
+        finally:
+            self._typed_depth -= 1
+
+    def record_routed_turn(self, text: str, routed) -> None:
+        """Record a router verdict as the next typed turn."""
+        self._typed_state = typed_turns.record_routed(
+            self._typed_state, text, routed)
+
+    def typed_choose(self, member: str) -> Optional[Dict[str, object]]:
+        """Resolve an open typed ask to one candidate, if one is open."""
+        last = self._typed_state.last
+        if last is None or last.outcome != "ask":
+            return None
+        new, result = self._typed_state.choose(member)
+        self._typed_state = new
+        return result
+
+    def _typed_field_table(self, field: str,
+                           members: Sequence[str]) -> Dict[str, Dict[str, object]]:
+        """The exact numeric values one field has over ``members``."""
+        table: Dict[str, Dict[str, object]] = {}
+        for row in members:
+            try:
+                found = self.field_surface.field(field, row)
+            except fl.FieldError:
+                continue
+            value = found.value
+            if isinstance(value, bool) or not isinstance(
+                    value, (int, Fraction, str)):
+                continue
+            if isinstance(value, str):
+                try:
+                    typed_turns.exact_value(value)
+                except TypeError:
+                    continue
+            table[row] = {field: value}
+        return table
+
+    def typed_follow_up(self, shape: str, text: str,
+                        argument: object = None
+                        ) -> Optional[Dict[str, object]]:
+        """Run one declared follow-up over the typed turns, if it applies.
+
+        The shapes are the router's: ``many`` (describe them all), ``field``
+        (field X of each of them), ``extremum`` ((end, field)) and ``sum``
+        (add the two answers).  Returns ``None`` when the typed state holds no
+        antecedent for the shape, so the caller's older route stays unchanged.
+        An open ask or a carried refusal keeps its verdict.  An answered
+        verdict is recorded as the next typed turn.
+        """
+        state = self._typed_state
+        last = state.last
+        if last is None:
+            return None
+        open_turn = last.outcome in ("ask", "refuse")
+        if not open_turn:
+            if shape in ("many", "field", "extremum"):
+                if last.outcome != "answer" or len(last.members) < 2:
+                    return None
+            elif shape == "sum":
+                numeric = [turn for turn in state.turns
+                           if turn.outcome == "answer"
+                           and turn.value is not None]
+                if len(numeric) < 2:
+                    return None
+            else:
+                return None
+        try:
+            if shape == "many":
+                new, result = state.describe_all()
+                names = tuple(result.get("members", ()))
+            elif shape == "field":
+                field = str(argument)
+                table = (self._typed_field_table(field, last.members)
+                         if last.outcome == "answer" else {})
+                new, result = state.field_of_each(field, table)
+                names = last.members if last.outcome == "answer" else ()
+            elif shape == "extremum":
+                end, field = argument  # type: ignore[misc]
+                table = (self._typed_field_table(field, last.members)
+                         if last.outcome == "answer" else {})
+                new, result = state.extremum_over_present(
+                    field, end, table)
+                names = tuple(result.get("winners", ()))
+            elif shape == "sum":
+                new, result = state.sum_answers()
+                names = ("total",)
+            else:
+                return None
+        except (TypeError, ValueError) as exc:
+            return {"ok": False, "outcome": "refuse", "reason": "unreadable",
+                    "detail": str(exc)}
+        if result.get("ok"):
+            if shape == "sum":
+                new = new.answer(text, names, value=result.get("value"),
+                                 scale=result.get("scale"))
+            else:
+                new = new.answer(text, names or ("whole",))
+        self._typed_state = new
+        return result
+
     def ask_escalated(self, text: str,
                       domain: Optional[str] = None) -> Solution:
         """Parse and answer one query through the escalation loop.
@@ -503,7 +637,8 @@ class GeometricSession(SubstrateReports, LatticeGeometryReports,
         exactly :meth:`ask`'s.
         """
         from . import semantic_plan
-        return semantic_plan.ask_planned(self, text)
+        return self._ask_typed(
+            text, lambda: semantic_plan.ask_planned(self, text))
 
     def ask_engineering(self, text: str) -> Solution:
         """Answer one question through the engineering surface.
@@ -550,12 +685,16 @@ class GeometricSession(SubstrateReports, LatticeGeometryReports,
             If the string is structurally malformed.
         """
         query = parse_query(text, self.index, domain)
-        solution = self.solve(query, raw=text)
-        if not solution.ok:
-            proposed = self._propose_methods(text, query)
-            if proposed is not None:
-                return proposed
-        return solution
+
+        def _solve() -> Solution:
+            solution = self.solve(query, raw=text)
+            if not solution.ok:
+                proposed = self._propose_methods(text, query)
+                if proposed is not None:
+                    return proposed
+            return solution
+
+        return self._ask_typed(text, _solve)
 
     def _propose_methods(self, text: str, query: Query) -> Optional[Solution]:
         """A refused question that asks for a computational method.

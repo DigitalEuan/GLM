@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 28 December 2026 (T12: the tier-0 verdict is quoted in the body, so the stronger tier contract holds).*
+
+**The answer, in short.** Yes, except where it is now named: every one of the 354 cells is decided, 24 ionization energies and one configuration are discrepant with the cited source, every atomic weight agrees (eleven only at the register's stated precision), and the register is not written; the completion gate now reads the nested holdout, so the covalent radius rule is demoted and the electron affinity rule is narrowed to the main group.
+
+
 *Last altered 17 December 2026 (owner decision: keep the report-only rule; do not write discrepancies back into the element register; leave the 24 ionization-energy discrepancies, 1 configuration discrepancy for Lr and 11 precision-only atomic weight differences as reported until verified against primary sources).*
 
 *Last altered 31 October 2026 (repository check: 5 links repointed to where the files now live after the October 2026 reorganisation — the package under `src/glm_universal/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*

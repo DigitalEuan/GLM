@@ -3,178 +3,178 @@
   "anchor": {
    "agree_hot": 0,
    "cold_off_leader": 0,
-   "folders": 501,
-   "hot_sentences": 388,
-   "hot_steps": 3996,
+   "folders": 419,
+   "hot_sentences": 349,
+   "hot_steps": 9792,
    "last_hot": {
-    "generated": 54,
-    "leader": 77,
-    "prompt": 15,
-    "sentences": 188
+    "generated": 40,
+    "leader": 60,
+    "prompt": 11,
+    "sentences": 150
    },
    "read": 1000,
    "readers": {
     "anchor": {
-     "final_correct": 255,
-     "hot_final_correct": 163,
-     "into_truth": 233,
-     "returns": 14,
-     "switches": 755
+     "final_correct": 249,
+     "hot_final_correct": 158,
+     "into_truth": 223,
+     "returns": 11,
+     "switches": 710
     },
     "frictionless": {
-     "final_correct": 256,
-     "hot_final_correct": 164,
-     "into_truth": 237,
-     "returns": 15,
-     "switches": 765
+     "final_correct": 250,
+     "hot_final_correct": 159,
+     "into_truth": 228,
+     "returns": 14,
+     "switches": 717
     },
     "mismatched anchor": {
-     "final_correct": 260,
-     "hot_final_correct": 168,
-     "into_truth": 278,
-     "returns": 97,
-     "switches": 884
+     "final_correct": 248,
+     "hot_final_correct": 157,
+     "into_truth": 258,
+     "returns": 77,
+     "switches": 807
     },
     "noise r/8": {
      "final_correct": 221,
-     "hot_final_correct": 155,
-     "into_truth": 175,
-     "returns": 2,
-     "switches": 561
+     "hot_final_correct": 147,
+     "into_truth": 173,
+     "returns": 1,
+     "switches": 505
     },
     "other-directory anchor": {
-     "final_correct": 239,
-     "hot_final_correct": 147,
-     "into_truth": 242,
-     "returns": 97,
-     "switches": 886
+     "final_correct": 237,
+     "hot_final_correct": 146,
+     "into_truth": 257,
+     "returns": 105,
+     "switches": 870
     },
     "stick 1/4": {
-     "final_correct": 213,
-     "hot_final_correct": 160,
-     "into_truth": 166,
-     "returns": 3,
-     "switches": 503
+     "final_correct": 195,
+     "hot_final_correct": 140,
+     "into_truth": 144,
+     "returns": 1,
+     "switches": 430
     }
    },
-   "same_directory_next": 772,
+   "same_directory_next": 820,
    "scale": "directory",
    "sentences": 1000,
-   "steps": 27156
+   "steps": 34007
   },
   "corpus": {
-   "digest": "0671cd372f9fe9fe571d71c47882535819b3b848d205dfe95ccfae09d0dfdd5d",
-   "documents": 6664,
-   "sentences": 422443
+   "digest": "edb358d8e2788a0380e2fe1d57d2019a90c772c5459f21fedf7814dfbdb08f10",
+   "documents": 5718,
+   "sentences": 353729
   },
   "governor": {
    "changed": {
-    "governor_overlap": 18,
-    "patch_overlap": 11,
-    "sentences": 13
+    "governor_overlap": 4,
+    "patch_overlap": 4,
+    "sentences": 6
    },
    "distinct": {
-    "contact": 704,
-    "contact_governor": 704,
-    "governor": 540,
-    "patch": 540,
-    "static": 540
+    "contact": 691,
+    "contact_governor": 691,
+    "governor": 551,
+    "patch": 551,
+    "static": 552
    },
    "most_frequent": {
     "contact": [
      "the two diagonals outside it exactly when white d 1 odd parity",
-     10
+     14
     ],
     "contact_governor": [
      "the two diagonals outside it exactly when white d 1 odd parity",
-     10
+     14
     ],
     "governor": [
      "the same way",
-     44
+     54
     ],
     "patch": [
      "the same way",
-     44
+     54
     ],
     "static": [
      "the same way",
-     44
+     54
     ]
    },
    "overlap": {
-    "contact": 694,
-    "contact_governor": 698,
-    "governor": 741,
-    "patch": 734,
-    "static": 742
+    "contact": 730,
+    "contact_governor": 730,
+    "governor": 737,
+    "patch": 737,
+    "static": 744
    },
    "position": {
     "contact": {
-     "answered": 24178,
-     "correct": 5864,
-     "positions": 25782
+     "answered": 31053,
+     "correct": 8349,
+     "positions": 32706
     },
     "contact_governor": {
-     "answered": 24180,
-     "correct": 5825,
-     "positions": 25782
+     "answered": 31059,
+     "correct": 8307,
+     "positions": 32706
     },
     "governor": {
-     "answered": 22739,
-     "correct": 6226,
-     "positions": 25782
+     "answered": 29107,
+     "correct": 9080,
+     "positions": 32706
     },
     "patch": {
-     "answered": 22739,
-     "correct": 6266,
-     "positions": 25782
+     "answered": 29101,
+     "correct": 9132,
+     "positions": 32706
     },
     "static": {
-     "answered": 22753,
-     "correct": 6233,
-     "positions": 25782
+     "answered": 29108,
+     "correct": 9103,
+     "positions": 32706
     }
    },
-   "positions": 25782,
+   "positions": 32706,
    "rows": {
-    "cold": 3011,
+    "cold": 2854,
     "cold_disagree": 0,
     "cold_repeating": 153,
-    "hot": 2060,
-    "hot_repeating": 37,
-    "moved": 17
+    "hot": 2119,
+    "hot_repeating": 24,
+    "moved": 6
    },
    "stops": {
     "contact": {
-     "cycle": 51,
-     "end": 340,
-     "limit": 265,
-     "refusal": 344
+     "cycle": 70,
+     "end": 341,
+     "limit": 266,
+     "refusal": 323
     },
     "contact_governor": {
-     "cycle": 43,
+     "cycle": 63,
      "end": 340,
-     "limit": 273,
-     "refusal": 344
+     "limit": 272,
+     "refusal": 325
     },
     "governor": {
-     "cycle": 61,
-     "end": 517,
-     "limit": 104,
-     "refusal": 318
+     "cycle": 32,
+     "end": 536,
+     "limit": 94,
+     "refusal": 338
     },
     "patch": {
-     "cycle": 72,
-     "end": 514,
-     "limit": 97,
-     "refusal": 317
+     "cycle": 35,
+     "end": 536,
+     "limit": 91,
+     "refusal": 338
     },
     "static": {
-     "cycle": 23,
-     "end": 516,
-     "limit": 142,
-     "refusal": 319
+     "cycle": 25,
+     "end": 541,
+     "limit": 97,
+     "refusal": 337
     }
    },
    "undeclared_stops": 0
@@ -476,5 +476,5 @@
    "typo_questions": 219
   }
  },
- "source_digest": "cf3a850dc8f78ee0e78b5c1f21d41ef66fd60633bb5c8339e80ef337b34e2a9d"
+ "source_digest": "259f71813b374b07b8c6edaeb95936f872fff26d127ccf2950a90d2efbd35a2c"
 }
