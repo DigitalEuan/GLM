@@ -507,3 +507,89 @@ class TestOrdinaryRungCountDerivation:
         routed = RT.route(session, text)
         assert routed.answered
         assert routed.solution.expected["value"] == "79"
+
+
+class TestOrdinaryReturnedFieldsDerivation:
+
+    COMPLETENESS = ("bases_used_by_the_chain, complete, filled, gaps, "
+                    "max_log2, norms, rungs, why_interleaving_is_needed")
+    MOLECULES = ("charged, collisions, coordinates, derived_fields, "
+                 "distinct_elements_used, elements_used, "
+                 "largest_by_atom_count, largest_by_mass, method, "
+                 "missing_by_field, molecules")
+    COVERAGE = ("complete_fields, counts, elements, filled_cells, "
+                "sparse_fields, sparsest, total_cells")
+
+    @pytest.mark.parametrize("question,expected", [
+        ("what does glm_universal.substrate.norm_family.completeness return?",
+         COMPLETENESS),
+        ("describe what completeness returns", COMPLETENESS),
+        ("what does completeness return?", COMPLETENESS),
+        ("what fields does glm_universal.substrate.norm_family.completeness return?",
+         COMPLETENESS),
+        ("what is returned by glm_universal.substrate.norm_family.completeness?",
+         COMPLETENESS),
+        ("what keys does completeness return?", COMPLETENESS),
+        ("what does molecules_report return?", MOLECULES),
+        ("what is returned by coverage_table?", COVERAGE),
+    ])
+    def test_returned_fields_derive_from_function_source(self, session,
+                                                         question, expected):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "answered"
+        chosen = planned.chosen
+        assert chosen is not None
+        assert chosen.plan.frame == "returns-derive"
+        assert chosen.plan.compute == "returns-derive"
+        assert chosen.faculty == "derive"
+        assert chosen.value == expected
+        field = [o for o in planned.outcomes if o.plan.frame == "returns"]
+        compute = [o for o in planned.outcomes
+                   if o.plan.frame == "returns-derive"]
+        assert field and compute
+        assert all(o.licensed and o.value == expected for o in field)
+        assert all(o.licensed and o.value == expected for o in compute)
+        routed = RT.route(session, question)
+        assert routed.answered and routed.surface == "planner"
+        assert DD.plan_of(routed.solution) == "returns-derive"
+        assert DD.faculty_of(routed.solution) == "derive"
+        assert DD.reader_of(routed.solution) == "typed planner"
+        assert routed.solution.expected["value"] == expected
+        assert "derived from the return mapping keys written in its source" in routed.text
+        assert expected in routed.text
+
+    def test_both_probe_wordings_answer_with_the_derive_plan(self, session):
+        item = next(q for q in BL.PROBE if q.key == "prog-behaviour")
+        for text in (item.question, item.paraphrase):
+            routed = RT.route(session, text)
+            assert routed.answered and routed.surface == "planner"
+            assert DD.plan_of(routed.solution) == "returns-derive"
+            assert DD.faculty_of(routed.solution) == "derive"
+            assert DD.reader_of(routed.solution) == "typed planner"
+            assert routed.solution.expected["value"] == self.COMPLETENESS
+            assert "complete" in routed.text
+
+    def test_refusal_control_keeps_no_typed_plan(self, session):
+        text = "what does silence return?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "returns-derive" for p in plans)
+        assert SP.plan_question(session, text).chosen is None
+        routed = RT.route(session, text)
+        assert not routed.answered
+        assert DD.plan_of(routed.solution) in ("", None)
+
+    def test_undeclared_row_is_refused_by_name(self, session):
+        for row in ("silence", "glm_universal.substrate.norm_family.silence"):
+            with pytest.raises(SP.Refusal) as bad:
+                SP._compute_returned_fields(row)
+            assert row in str(bad.value)
+
+    def test_a_non_returns_field_question_gets_no_returns_derive_plan(self,
+                                                                     session):
+        text = "what is the atomic weight of carbon?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "returns-derive" for p in plans)
+        routed = RT.route(session, text)
+        assert routed.answered
+        assert DD.plan_of(routed.solution) == "field"
+        assert DD.faculty_of(routed.solution) == "table"

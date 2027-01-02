@@ -2,11 +2,18 @@
 # Derived from the paired .md and the tree by
 # `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
 # prose, this YAML is the face the GLM reads.
-# Last altered 2 January 2027 (Phase 618 pre-registration: projected counts checked from the live baseline before any runtime edit or target measurement).
+# Last altered 2 January 2027 (Phase 618 measurement: returns-derive plan implemented and measured; all six marks R1-R6 met).
 
 controls: []
 deciding_figure: >-
-  Not yet measured.
+  6 of 6 marks met (R1-R6): live reach 33/34 correct, 0 wrong, 1 refused and 34/34 stable on both
+  sides; by_surface planner 33/0/1 both sides; by_reader typed planner 30 correct / 0 wrong / 1
+  refused, nl composition 2, grammar 1 both sides; by_faculty derive 25 / table 5 / 4 no plan both
+  sides; plans_named 31/31; by_frame returns 0 and returns-derive 1 both sides; five declared target
+  rows and three new wordings all exact with returns-derive/derive and the returns field plan
+  agreeing, 0 wrong; refusal control silence stays refused with no returns-derive plan; held-out
+  language live split 87 answers derive 54 / table 26 / no plan 7, 3 refused, 89/90 with only the
+  iron catch test wrong; focused tests 139 passed with 17 subtests and wiring availability 1 passed.
 directives:
 - D7
 - D13
@@ -46,7 +53,13 @@ marks:
   - R4
   - R5
   - R6
-  met: []
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
   missed: []
 perturbations: []
 phase: 618
@@ -86,11 +99,24 @@ sections:
   heading: 6. Files and scope
 - anchor: 7-result
   heading: 7. Result
-status: open
+status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: 'Typed planner ordinary returned-field questions: returned fields derived from the function source'
 verdict: >-
-  Pre-registered 2 January 2027 (Phase 618); not yet measured.
+  Measured 2 January 2027 (Phase 618): all six marks R1-R6 are met. The typed planner's
+  returns-derive plan derives the field names returned by each declared function surface from the
+  return mapping written in that function's source, without executing it. All five declared target
+  rows and three new wordings answer the exact returned field list with the first licensed plan
+  returns-derive, reader typed planner, faculty derive, 0 wrong, and the existing returns field
+  plan still licenses the same value on every target row. The silence control stays refused and
+  gets no returns-derive plan. Every count projected from the baseline before pre-registration
+  matched exactly: reach stays 33 correct, 0 wrong, 1 refused on both sides with 34/34 stable; the
+  reader split stays typed planner 30 correct / 0 wrong / 1 refused, nl composition 2, grammar 1
+  on both sides; by_faculty becomes derive 25 / table 5 on both sides; plans_named stays 31/31;
+  by_frame replaces returns 1 with returns-derive 1 on both sides; the held-out language live
+  split becomes 87 answers: derive 54, table 26, no plan 7, 3 refused, scoring 89/90 with only the
+  iron catch test wrong. The fixed 30-task key, derivation_tasks.py, derive_tasks.py, wider
+  benchmark rows and stored scored sets are unchanged.
 wobble_deps: []

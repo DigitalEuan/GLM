@@ -4,13 +4,13 @@
  "census": {
   "ambiguous": 0,
   "answered": 187,
-  "candidates": 218,
+  "candidates": 223,
   "fallthrough": 26,
-  "licensed": 206,
+  "licensed": 211,
   "refused": 12,
   "unlicensed": 12
  },
- "frames": 33,
+ "frames": 34,
  "frames_used": {
   "arithmetic": 9,
   "compare": 12,
@@ -26,7 +26,7 @@
   "prime": 11,
   "prime-limit": 6,
   "relation": 5,
-  "returns": 5,
+  "returns-derive": 5,
   "rung-count": 6,
   "school": 14,
   "verify": 8,
@@ -46,8 +46,8 @@
  "gained_total": 179,
  "gains": {
   "address": 2,
-  "derive": 123,
-  "table": 54
+  "derive": 128,
+  "table": 49
  },
  "held_bare": {
   "correct": 4,
@@ -382,16 +382,16 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
+   "answer": "glm_universal.substrate.norm_family.completeness returns 8 fields, derived from the return mapping keys written in its source: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
    "bare": "refused",
    "expect": [
     "complete"
    ],
-   "faculty": "table",
-   "frame": "returns",
+   "faculty": "derive",
+   "frame": "returns-derive",
    "gained": true,
    "key": "prog-behaviour",
-   "plan": "fields of glm_universal.substrate.norm_family.completeness",
+   "plan": "returns-derive",
    "planned": "correct",
    "question": "what does glm_universal.substrate.norm_family.completeness return?",
    "reason": "",
@@ -958,16 +958,16 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
+   "answer": "glm_universal.substrate.norm_family.completeness returns 8 fields, derived from the return mapping keys written in its source: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
    "bare": "refused",
    "expect": [
     "complete"
    ],
-   "faculty": "table",
-   "frame": "returns",
+   "faculty": "derive",
+   "frame": "returns-derive",
    "gained": true,
    "key": "prog-behaviour",
-   "plan": "fields of glm_universal.substrate.norm_family.completeness",
+   "plan": "returns-derive",
    "planned": "correct",
    "question": "describe what completeness returns",
    "reason": "",
@@ -2146,16 +2146,16 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
+   "answer": "glm_universal.substrate.norm_family.completeness returns 8 fields, derived from the return mapping keys written in its source: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
    "bare": "refused",
    "expect": [
     "complete"
    ],
-   "faculty": "table",
-   "frame": "returns",
+   "faculty": "derive",
+   "frame": "returns-derive",
    "gained": true,
    "key": "p-prog-behaviour-1",
-   "plan": "fields of glm_universal.substrate.norm_family.completeness",
+   "plan": "returns-derive",
    "planned": "correct",
    "question": "what does completeness return?",
    "reason": "",
@@ -2163,16 +2163,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
+   "answer": "glm_universal.substrate.norm_family.completeness returns 8 fields, derived from the return mapping keys written in its source: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
    "bare": "refused",
    "expect": [
     "complete"
    ],
-   "faculty": "table",
-   "frame": "returns",
+   "faculty": "derive",
+   "frame": "returns-derive",
    "gained": true,
    "key": "p-prog-behaviour-2",
-   "plan": "fields of glm_universal.substrate.norm_family.completeness",
+   "plan": "returns-derive",
    "planned": "correct",
    "question": "what fields does glm_universal.substrate.norm_family.completeness return?",
    "reason": "",
@@ -2180,16 +2180,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "glm_universal.substrate.norm_family.completeness answers to 8 fields, held by function: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
+   "answer": "glm_universal.substrate.norm_family.completeness returns 8 fields, derived from the return mapping keys written in its source: bases_used_by_the_chain, complete, filled, gaps, max_log2, norms, rungs, why_interleaving_is_needed",
    "bare": "refused",
    "expect": [
     "complete"
    ],
-   "faculty": "table",
-   "frame": "returns",
+   "faculty": "derive",
+   "frame": "returns-derive",
    "gained": true,
    "key": "p-prog-behaviour-3",
-   "plan": "fields of glm_universal.substrate.norm_family.completeness",
+   "plan": "returns-derive",
    "planned": "correct",
    "question": "what is returned by glm_universal.substrate.norm_family.completeness?",
    "reason": "",
@@ -3870,7 +3870,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "3822abf4129cb3adece6383fcb5c9935107da5007a9632dcecbaff7d450f531b",
+ "source_digest": "995f6224991558142beae3cc357c787f7441b6b2d095fb63c7f9d19d1e2a1bcf",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,

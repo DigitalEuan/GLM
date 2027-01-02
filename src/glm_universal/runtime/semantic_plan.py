@@ -1,5 +1,7 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 2 January 2027 (Phase 618, RETURNS_DERIVATION_STUDY: the `returns-derive` frame derives the field names returned by a declared function surface directly from the return mapping written in that function's source, placed before `returns` so its licensed `derive` plan is chosen while the existing `returns` field plan still agrees; undeclared rows and non-literal returns are refused with the row named).*
+
 *Last altered 2 January 2027 (Phase 617, RUNG_COUNT_DERIVATION_STUDY: the `rung-count` frame derives the number of the norm family's rungs from the generated `norm_family.family_rungs()` keys through the declared bases and scaling rule, placed before `field` so its licensed `derive` plan is chosen while the existing `count`/`rungs` field plan still agrees; rows or fields outside the norm family's rungs get no plan).*
 
 *Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: the `dimension-derive` frame derives the SI7 dimension of a named physical quantity from its declared `unit` string through the declared base-unit definitions and the exact unit parser, placed before `dimension` so its licensed `derive` plan is chosen while the field plan still agrees; an unreadable unit is refused with the unit named, and rows without a declared unit field keep no plan).*
@@ -2088,6 +2090,101 @@ def frame_dimension(t: str, g: Grounder) -> List[Plan]:
     return []
 
 
+def _compute_returned_fields(row: str) -> Tuple[str, str]:
+    """Derive the fields a declared function returns from its source (Phase 618).
+
+    Only a declared function surface is read.  The function's source is parsed
+    without executing it, every return statement must return a literal mapping
+    with string keys, and the sorted keys are the derived returned fields.  The
+    existing ``returns`` field plan is an independent check through licensing.
+    """
+    import ast
+    import importlib
+    import inspect
+    import textwrap
+    from .fields import FUNCTION_SURFACES
+
+    if row not in FUNCTION_SURFACES:
+        raise Refusal(f"{row} is not a declared function surface, so its "
+                      f"returned fields are not derived here")
+    module_name, _, func_name = row.rpartition(".")
+    if not module_name or not func_name:
+        raise Refusal(f"{row} is not a dotted module function name")
+    try:
+        module = importlib.import_module(module_name)
+        fn = getattr(module, func_name)
+    except (ImportError, AttributeError) as why:
+        raise Refusal(f"the declared function {row} cannot be read from its "
+                      f"module: {why}") from None
+    if not callable(fn):
+        raise Refusal(f"{row} is not a callable function")
+    try:
+        source = inspect.getsource(fn)
+        tree = ast.parse(textwrap.dedent(source))
+    except (OSError, TypeError, SyntaxError) as why:
+        raise Refusal(f"the source of {row} cannot be read: {why}") from None
+    functions = [node for node in tree.body
+                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                 and node.name == func_name]
+    if not functions:
+        raise Refusal(f"the function {func_name} is not defined in the "
+                      f"source of {row}")
+
+    def returns_in(node):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef,
+                                  ast.Lambda)):
+                continue
+            if isinstance(child, ast.Return):
+                yield child
+            else:
+                yield from returns_in(child)
+
+    returns = list(returns_in(functions[0]))
+    if not returns:
+        raise Refusal(f"{row} has no return statement in its source")
+    names: List[str] = []
+    for ret in returns:
+        if not isinstance(ret.value, ast.Dict):
+            raise Refusal(f"{row} does not return a literal mapping in its "
+                          f"source, so its returned fields are not derived "
+                          f"here")
+        for key_node in ret.value.keys:
+            if not (isinstance(key_node, ast.Constant)
+                    and isinstance(key_node.value, str)):
+                raise Refusal(f"{row} returns a mapping with a non-string "
+                              f"key, so its returned fields are not derived "
+                              f"here")
+            if key_node.value not in names:
+                names.append(key_node.value)
+    if not names:
+        raise Refusal(f"{row} returns an empty mapping, so it has no "
+                      f"returned fields to list")
+    ordered = sorted(names)
+    value = ", ".join(ordered)
+    return (value,
+            f"{row} returns {len(ordered)} fields, derived from the return "
+            f"mapping keys written in its source: {value}")
+
+
+def frame_returns_derive(t: str, g: Grounder) -> List[Plan]:
+    """What a declared function returns, derived from its source (Phase 618)."""
+    patterns = (
+        r"what (?:fields |keys )?does (.+?) return",
+        r"what is returned by (.+)",
+        r"describe what (.+?) returns",
+    )
+    for pattern in patterns:
+        m = re.fullmatch(pattern, t)
+        if m:
+            refs = g.function_row(m.group(1))
+            return [Plan("returns-derive", "fields",
+                         (Slot("row", ref.name, m.group(1), ref.rule),),
+                         compute="returns-derive", args=(ref.name,))
+                    for ref in refs]
+    return []
+
+
 def frame_returns(t: str, g: Grounder) -> List[Plan]:
     patterns = (
         r"what (?:fields |keys )?does (.+?) return",
@@ -2902,6 +2999,7 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("inverse-relation", frame_inverse_relation),
     ("dimension-derive", frame_dimension_derive),
     ("dimension", frame_dimension),
+    ("returns-derive", frame_returns_derive),
     ("returns", frame_returns),
     ("compare", frame_compare),
     ("missing-reference", frame_missing_reference),
@@ -3099,6 +3197,8 @@ def run_plan(session, plan: Plan) -> Outcome:
                 value, answer = _compute_prime_limit(*plan.args)  # type: ignore[arg-type]
             elif plan.compute == "dimension-derive":
                 value, answer = _compute_dimension_derivation(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "returns-derive":
+                value, answer = _compute_returned_fields(*plan.args)  # type: ignore[arg-type]
             elif plan.compute == "rung-count":
                 value, answer = _compute_rung_count(session, *plan.args)  # type: ignore[arg-type]
             elif plan.compute == "law-derivation":

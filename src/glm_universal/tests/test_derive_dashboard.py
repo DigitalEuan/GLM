@@ -2,6 +2,14 @@
 
 *Created 14 December 2026 (Phase 270, directive D24).*
 
+*Last altered 2 January 2027 (Phase 618, RETURNS_DERIVATION_STUDY: the
+`returns-derive` plan replaces the `returns` recall plan on both probe
+wordings of `prog-behaviour`, so the plan split is derive 25 / table 5 on
+both sides, the `returns` frame 1 is replaced by `returns-derive` 1 on both
+sides, plans are named 31 canonical and 31 paraphrased, and the reader split
+stays typed planner 30 correct / 1 refused, nl composition 2, grammar 1 on
+both sides; the reach totals stay 33 / 34 with 34 / 34 stable).*
+
 *Last altered 2 January 2027 (Phase 617, RUNG_COUNT_DERIVATION_STUDY: the
 `rung-count` plan replaces the `count` recall plan on both probe wordings of
 `prog-count`, so the plan split is derive 24 / table 6 on both sides, the
@@ -448,24 +456,32 @@ def test_the_question_path_says_whose_reading_each_verdict_is(reach):
         "arithmetic": 1, "compare": 1, "convert": 1,
         "describe": 2, "dimension-derive": 1, "field": 4, "gcd-lcm": 1,
         "law-derivation": 7, "prime": 1, "prime-limit": 1,
-        "returns": 1, "rung-count": 1, "school": 7,
+        "returns-derive": 1, "rung-count": 1, "school": 7,
         "source-refusal": 1, "verify": 1}
     assert got["by_frame"]["paraphrased"]["rung-count"] == 1
+    assert got["by_frame"]["paraphrased"]["returns-derive"] == 1
+    assert "returns" not in got["by_frame"]["canonical"]
+    assert "returns" not in got["by_frame"]["paraphrased"]
     assert "count" not in got["by_frame"]["canonical"]
     assert "count" not in got["by_frame"]["paraphrased"]
 
     #  The split `BUILD_ORDER.md` #3 asks for as a first-class figure: of the
-    #  34 answers, 24 carry the plan's own `derive` and 6 are recalled; the
+    #  34 answers, 25 carry the plan's own `derive` and 5 are recalled; the
     #  two meaning answers, one grammar answer and four no-plan answers
     #  (three no-plan and one refused source answer) carry no answered
     #  faculty.
-    assert got["by_faculty"]["canonical"] == {"derive": 24, "table": 6}
-    assert got["by_faculty"]["paraphrased"] == {"derive": 24, "table": 6}
+    assert got["by_faculty"]["canonical"] == {"derive": 25, "table": 5}
+    assert got["by_faculty"]["paraphrased"] == {"derive": 25, "table": 5}
     assert answers["prog-count"] == {
         "canonical": {"surface": "planner", "reader": "typed planner",
                       "plan": "rung-count", "faculty": "derive"},
         "paraphrased": {"surface": "planner", "reader": "typed planner",
                         "plan": "rung-count", "faculty": "derive"}}
+    assert answers["prog-behaviour"] == {
+        "canonical": {"surface": "planner", "reader": "typed planner",
+                      "plan": "returns-derive", "faculty": "derive"},
+        "paraphrased": {"surface": "planner", "reader": "typed planner",
+                        "plan": "returns-derive", "faculty": "derive"}}
     assert answers["chem-weight"]["canonical"]["faculty"] == "table"
     assert answers["nl-meaning"]["canonical"] == {
         "surface": "planner", "reader": "nl composition", "plan": "",
@@ -502,7 +518,7 @@ def test_the_report_prints_the_figures_and_writes_nothing(reach):
     assert "31 of 34 canonical, 31 of 34 paraphrased" in text
     assert "the plan that answered (canonical)" in text
     assert "derive or recall (canonical)" in text
-    assert "derive 24; table 6; 4 with no plan" in text
+    assert "derive 25; table 5; 4 with no plan" in text
     assert "cleanup round" in text
 
 
@@ -536,7 +552,7 @@ def test_the_json_form_carries_both_reach_figures(reach):
         "typed planner": {"correct": 30, "wrong": 0, "refused": 1},
         "nl composition": {"correct": 2, "wrong": 0, "refused": 0},
         "grammar": {"correct": 1, "wrong": 0, "refused": 0}}
-    assert path["by_faculty"]["canonical"] == {"derive": 24, "table": 6}
+    assert path["by_faculty"]["canonical"] == {"derive": 25, "table": 5}
     assert got["reach"]["targets"]["language_probe_wrong"] == "<= 1 / 34"
     #  The figures the other tests pin are untouched by the new form.
     assert got["ledger"] == {"table": 1, "addressed": 3, "derived": 95}

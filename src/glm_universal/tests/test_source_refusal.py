@@ -18,6 +18,13 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.48 part B:
   stays at 2 of 34 correct, 1 wrong and 31 refused canonical (2 correct,
   0 wrong and 32 refused paraphrased; 31 stable).
 
+*Last altered 2 January 2027 (Phase 618, RETURNS_DERIVATION_STUDY: the
+`returns-derive` derive plan moves `prog-behaviour` from table to derive on
+both sides, so `by_faculty` is derive 25 / table 5 on both sides while the
+reader split stays typed planner 30 correct / 1 refused, nl composition 2,
+grammar 1 on both sides, `plans_named` stays 31 and 31, and the reach totals
+and the named sky refusal are unchanged).*
+
 *Last altered 2 January 2027 (Phase 617, RUNG_COUNT_DERIVATION_STUDY: the
 `rung-count` derive plan moves `prog-count` from table to derive on both
 sides, so `by_faculty` is derive 24 / table 6 on both sides while the reader
@@ -159,8 +166,8 @@ def test_the_reach_figures_hold_with_the_named_refusal(session):
         "grammar": {"correct": 1, "wrong": 0, "refused": 0}}
     assert got["by_frame"]["canonical"].get("source-refusal") == 1
     assert got["by_frame"]["paraphrased"].get("source-refusal") == 1
-    assert got["by_faculty"]["canonical"] == {"derive": 24, "table": 6}
-    assert got["by_faculty"]["paraphrased"] == {"derive": 24, "table": 6}
+    assert got["by_faculty"]["canonical"] == {"derive": 25, "table": 5}
+    assert got["by_faculty"]["paraphrased"] == {"derive": 25, "table": 5}
     assert got["plans_named"] == {"canonical": 31, "paraphrased": 31}
 
 
