@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 1 January 2027
+last_altered: 2 January 2027
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: done/GLM_IMPROVEMENT_ROADMAP.md
@@ -11189,3 +11189,21 @@ items:
     no Lean against the closed study, and `intake advance thermal_drift_study_v2 absorbed` moved the
     record to absorbed (absorbed into `reasoning/prime_checkpoint` and `runtime/toolbox`); the item
     is filed in `done/thermal-drift-study-v2`; I1, I3 and I4 met; acceptance recorded'
+- id: hypostatic_abstraction_1
+  path: ToDo/hypostatic_abstraction_1.txt
+  kind: concept note
+  offers: 'Peirce''s hypostatic abstraction as a licensed move: turn a verified predicate or relation
+    over carriers into an addressable first-class subject or premise, with admission rules, an exact
+    encoding, a fresh-interpreter re-derivation and Lean existence obligations.'
+  glm_gain:
+    gives: a proposed licensed move turning a verified predicate or relation over carriers into an
+      addressable first-class subject or premise (proposal only, not yet implemented)
+    reaches: 'none yet: the note is in the intake, with no tool, query kind or code written'
+    shows: 'none yet: a later pre-registered study must measure formation, refusal and the effect
+      on derive and reach'
+  stage: triaged
+  last_action: '2 January 2027: advanced to triaged'
+  next_step: 'after the current set is finished, draft a pre-registered study: pick one verified geometric
+    predicate (for example 2A-axis membership or weight-4 cosets), declare the admission rule, exact
+    encoding and refusal contract before any code, then measure whether the typed planner can use
+    the abstract object as a premise'

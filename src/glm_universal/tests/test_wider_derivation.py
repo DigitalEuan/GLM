@@ -1,6 +1,9 @@
-"""Tests for the wider exact derivation benchmark (Phase 613).
+"""Tests for the wider exact derivation benchmark (Phase 613, re-measured in Phase 614).
 
-*Created 2 January 2027 (Phase 613 measurement of `WIDER_DERIVATION_STUDY`).*
+*Created 2 January 2027 (Phase 613 measurement of `WIDER_DERIVATION_STUDY`).
+Last altered 2 January 2027 (Phase 614: the planner refuses a repeated premise
+with a conflicting value at the data precondition, so W6 is met on the
+re-run and the fixed 30-task benchmark and recorded 369 rows are unchanged).*
 """
 from __future__ import annotations
 
@@ -35,10 +38,10 @@ def test_the_declared_benchmark_holds():
     assert all(task.plan for task in wt.TASKS)
 
 
-def test_the_report_records_marks_w1_to_w5_met_and_w6_missed():
+def test_the_report_records_all_six_marks_met_after_the_conflict_refusal():
     report = wd.wider_derivation_report()
-    assert report["marks_met"] == ["W1", "W2", "W3", "W4", "W5"]
-    assert report["marks_missed"] == ["W6"]
+    assert report["marks_met"] == ["W1", "W2", "W3", "W4", "W5", "W6"]
+    assert report["marks_missed"] == []
     marks = {mark["mark"]: mark for mark in report["marks"]}
     assert marks["W1"]["holds"] is True
     assert marks["W1"]["leaks"] == []
@@ -53,27 +56,27 @@ def test_the_report_records_marks_w1_to_w5_met_and_w6_missed():
     assert marks["W4"]["moved_preconditions"] == []
     assert marks["W5"]["unchanged"] == 82
     assert marks["W5"]["answered_controls"] == []
-    # W6 is declared likely to miss and the miss is kept.
-    assert marks["W6"]["holds"] is False
-    assert marks["W6"]["held"] == 0
+    assert marks["W6"]["holds"] is True
+    assert marks["W6"]["held"] == 41
     assert marks["W6"]["of"] == 41
-    assert len(marks["W6"]["answered"]) == 41
+    assert marks["W6"]["answered"] == []
     assert marks["W6"]["fresh_conflict_derived"] == 41
-    assert len(marks["W6"]["misses"]) == 41
+    assert marks["W6"]["misses"] == []
     assert report["fresh"] == {"derived": 164, "held": 205, "refused": 0,
                                "of": 369}
-    assert len(report["confident_wrong"]) == 41
-    assert report["benchmark_holds"] is False
+    assert report["confident_wrong"] == []
+    assert report["benchmark_holds"] is True
 
 
-def test_the_w6_miss_names_the_repeated_premise_and_the_overwritten_value():
-    report = wd.wider_derivation_report()
-    w6 = next(mark for mark in report["marks"] if mark["mark"] == "W6")
-    miss = next(row for row in w6["misses"] if row["id"] == "S01-con")
-    assert miss["repeated"] == "mass"
-    assert miss["answered"] is True
-    # mass 21 g -> 3 mol; the conflicting 22 g overwrites it to 22/7 mol.
-    assert miss["answer"] == "22/7 mol"
+def test_the_contradictory_rows_are_refused_at_data_naming_the_repeated_premise():
+    rows = {task.id: got for task, got in wd.rows()}
+    for task in wt.tasks_of("contradictory-given"):
+        got = rows[task.id]
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert got["witness"] == task.premises[0][0]
+    # The solvable base row keeps its exact answer.
+    assert rows["S01"]["answer"] == "3 mol"
 
 
 def test_the_new_modules_build_no_float():
@@ -94,8 +97,9 @@ def test_the_fresh_rule_refuses_a_changed_premise():
     assert "disagrees" in got.detail
 
 
-def test_a_contradictory_row_claimed_as_held_is_not_held_by_the_planner():
-    report = wd.wider_derivation_report()
-    w6 = next(mark for mark in report["marks"] if mark["mark"] == "W6")
-    assert all(row["answered"] for row in w6["misses"])
-    assert all(row["precondition"] != "data" for row in w6["misses"])
+def test_a_contradictory_row_is_held_by_a_fresh_interpreter():
+    checked = {item.id: item for item in wd.checked()}
+    for task in wt.tasks_of("contradictory-given"):
+        got = checked[f"wider-{task.id}"]
+        assert got.status == "held"
+        assert got.precondition == "data"

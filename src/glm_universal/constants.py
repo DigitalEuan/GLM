@@ -670,8 +670,11 @@ WORK_STAGES: Tuple[str, ...] = (
 #: 1 January 2027, Phase 585: lowered back to 2 when `thermal_drift_study_v2`
 #: was reached through the GLM (`tool prime checkpoint`, the I3 help round)
 #: and its use was recorded; only `lean_recovery` and `lean_to_add` remain
-#: never run again.)
-INTAKE_NEVER_RUN: int = 2
+#: never run again.  Last altered 2 January 2027, Phase 614: raised to 3 when
+#: the supplied Hypostatic abstraction proposal `hypostatic_abstraction_1` was
+#: filed in the intake and triaged, so it joins the never-run backlog until a
+#: round runs the GLM on it.)
+INTAKE_NEVER_RUN: int = 3
 
 #: How many parts of the machine nothing runs -- a package module no other
 #: file names, or a tool no test names and no English opening reaches

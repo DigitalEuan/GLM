@@ -1,0 +1,94 @@
+**Hypostatic abstraction maps onto GLM with unusual directness.** Peirce’s operation—taking a predicate or relational feature and turning it into a first-class subject that can itself be reasoned about—aligns with the core aims of the Geometric Language Machine: growing *derive* (answers that no register holds, composed from premises), widening *reach*, and never producing confident-wrong results. GLM already lives on an exact substrate (extended Golay code, Leech lattice, integer/`Fraction` arithmetic, no floats on result paths) with registers, query kinds, report subjects, a typed derivation planner, stepwise composition, Concept Relation Graph (CRG) edges, and a Lean layer with no `sorry`. Hypostatic abstraction supplies a precise logical move for turning observed or derived *features* of that substrate into new, addressable objects that can participate in further derivation.
+
+
+### 1. The natural correspondence
+
+
+In Peirce’s terms:
+
+
+- A concrete predication such as “this lattice point *is* a 2A-axis” or “these two codewords *stand in* distance-8 relation” or “the data *are* spread” becomes, after hypostasis, “the point *possesses* 2A-axis-ness” or “the pair *possesses* a distance-8 relation” or “the data *possess* spread.”
+- The new abstract subject (“2A-axis-ness,” “distance-8-relation,” “spread”) is an *ens rationis* whose mode of being is exhausted by the truth of the original predications, yet it can now serve as the subject of further predicates, relations, and derivations.
+
+
+GLM already performs versions of this move informally:
+
+
+- Lattice points, Golay codewords, syndromes, cosets, NRCI values, TAX measures, and CRG concepts are carriers in registers.
+- Query kinds and report subjects surface properties of those carriers.
+- The derivation planner and stepwise engine compose new results from premises rather than pure lookup.
+- Analogy and relation queries treat relational structure as something that can be inspected and compared.
+
+
+Hypostatic abstraction makes the move *explicit, controlled, and first-class*. It turns a feature that currently lives only as a predicate (or as an intermediate computation) into a register-addressable or derive-able object that can itself become a premise.
+
+
+### 2. Concrete application sites inside the current architecture
+
+
+**Registers and carriers.**  
+When a property of a Golay/Leech object is repeatedly useful (minimum distance 8, covering radius 4, weight-4 coset structure with exactly six nearest codewords, 2A-axis membership after reduction mod 2Λ, etc.), hypostatize it. Instead of only answering “is this a 2A-axis?”, admit a new carrier type or a new entry in an existing register that *is* the abstract property, linked back to the concrete points that instantiate it. The existence condition remains exact: the abstract object is licensed only by the verified geometric facts. This keeps the refusal contract intact while growing the set of objects that can appear in premises for further derivation.
+
+
+**CRG / concept graph.**  
+The Concept Relation Graph already encodes typed relations among concepts. Hypostatic abstraction is the natural generator of new nodes: given a cluster of edges that share a relational pattern (e.g., “A is_a B,” “A related_by_distance_d to C”), precipitate the pattern itself as a new concept node (“the is_a-ness,” “the distance-d-relation-class”). That new node can then receive its own edges, participate in analogy queries, and serve as a premise. Because GLM refuses when no derivation is licensed, the new node is admitted only after the supporting geometric or arithmetic facts are verified (Lean or exact computation). This is a controlled form of the crystallization already explored in earlier versions.
+
+
+**Derivation planner and stepwise engine.**  
+These are the places where “derive” lives. Hypostatic abstraction supplies a licensed inference rule:
+
+
+1. Observe or compute a predicate *P* holding of some carriers.
+2. Form the abstract subject *P-ness* (or the corresponding relation-as-object).
+3. Treat *P-ness* as a new premise that can be combined with other premises under the existing typed planner rules (law → data → unit → unknowns, exact Fraction arithmetic, refusal at the first failing precondition).
+
+
+Example: from concrete measurements of spread or coherence one can form the abstract object “spread” or “NRCI-coherence-class,” then derive higher-order statements about how that object behaves under lattice operations or under changes of basis. The planner already composes intermediates; hypostasis simply makes the intermediate an explicit, re-usable subject rather than a transient value.
+
+
+**Process objects and irrationals.**  
+GLM already treats certain irrationals and ongoing processes as first-class (the process, not a truncated carrier). This is itself a form of hypostasis: the infinite continued-fraction expansion or the limiting behaviour is abstracted into an object that can be added, multiplied, compared, refined, or refused. Extending the same discipline to geometric and relational features keeps the system uniform.
+
+
+**Lean formalization.**  
+Because the Lean development insists on zero `sorry` and machine-checked claims, any hypostatic step that is admitted into the formal layer must be accompanied by a precise existence theorem: the abstract object is defined by a property that is already proved of the concrete carriers, and every subsequent use is justified by that definition. This prevents the classic philosophical risk of “unintelligent hypostatization.” The formal statement is essentially:
+
+
+> Given a predicate *P* that has been proved of a set of carriers, there exists an abstract carrier *A_P* such that the truth of statements about *A_P* is equivalent to the corresponding statements about the instances of *P*.
+
+
+That is exactly Peirce’s condition, rendered in the language of the existing formal development.
+
+
+**Capability probes and the derive/reach ledger.**  
+New hypostatic objects become new test points. A probe can ask whether the machine can form the abstract object, whether it can derive further properties of it, and whether it correctly refuses when the supporting concrete facts are insufficient. Successful formation and derivation increase the `derived_count`; incorrect or unsupported formation is caught by the refusal contract or by the capability probes that already locate boundaries.
+
+
+### 3. Practical implementation sketch (keeping the existing contracts)
+
+
+- **Admission rule.** A candidate abstract object is admitted to a register or to the CRG only when:
+  - the supporting concrete predications are already verified (Lean or exact computation),
+  - a unique, deterministic encoding into the Golay/Leech substrate (or into an exact address space already used by the system) exists,
+  - the object can be re-derived from the concrete data in a fresh interpreter (the same discipline already applied to report subjects and derivation results).
+
+
+- **Query surface.** Extend the existing query kinds with a controlled “hypostatize” or “abstract” form that takes a verified predicate or relation and returns the new subject (or refuses). The stepwise planner and the typed derivation planner can then treat the result as an ordinary premise.
+
+
+- **No float, no guess.** The entire path remains exact. The abstract object inherits the refusal behaviour of its supporting facts.
+
+
+- **Measurement.** Every newly admitted abstract object is accompanied by a study (in the style of the existing studies directory) that records the concrete support, the encoding, the first derivations performed with it, and the effect on the derive/reach figures.
+
+
+### 4. Why this is especially powerful for GLM
+
+
+Peirce observed that hypostatic abstraction “gives mathematics half its power.” GLM is already a geometric-mathematical reasoning engine. Making the abstraction step itself a first-class, measurable, refuse-capable operation turns the system’s own intermediate results into new geometric objects that can be addressed, related, and further derived. It converts repeated computational patterns into stable, lattice-addressable carriers. It grows the set of things that can appear on the left-hand side of a derivation without ever relaxing the exactness or refusal contracts that define the project.
+
+
+In short: wherever GLM currently computes a useful property of Golay/Leech objects, CRG edges, coherence measures, or process behaviours and then discards the property after use, hypostatic abstraction licenses turning that property into a permanent, re-usable subject. The subject remains an *ens rationis* whose being is exhausted by the verified facts, yet it becomes available for the next round of derivation. That is precisely the move that expands *derive* while preserving the discipline that prevents confident-wrong answers.
+
+
+The cleanest next concrete step would be to pick one repeatedly useful geometric predicate that is already fully verified (for example, 2A-axis membership or the structure of weight-4 cosets), write the corresponding Lean existence statement, encode the abstract object, and measure whether the derivation planner can then use it as a premise. That single closed loop would demonstrate the fit and give a calibrated increment to the derive ledger.

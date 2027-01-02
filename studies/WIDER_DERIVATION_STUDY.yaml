@@ -4,15 +4,16 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 2 January 2027 (Phase 614 pre-registration: section 9 adds the repeated-premise follow-up; fields unchanged; no sync).
+# Last altered 2 January 2027 (Phase 614 measurement: the planner refuses a repeated premise with a conflicting value at the data precondition; W6 now met, W1-W6 all met; no sync).
 
 controls: []
 deciding_figure: >-
-  5 of 6 marks met (W1-W5), W6 missed: 369 rows (82 base, 164 paraphrase, 82 irrelevant-given, 41
+  6 of 6 marks met (W1-W6): 369 rows (82 base, 164 paraphrase, 82 irrelevant-given, 41
   contradictory-given), 41 solvable base answered exact, 41 controls held 41/41 with fresh refusals
-  41/41, 164 value rows freshly derived, 205 refusal rows freshly held, 0 records refused, 0 leaks,
-  0 float sites; W6 0 of 41 held and 41 answered with a value; 41 confident-wrong contradictory
-  rows; 6 tests pass in test_wider_derivation.py.
+  41/41, 164 value rows freshly derived, 205 refusal rows freshly held, 0 records refused, 0 leaks, 0
+  float sites; W6 41 of 41 contradictory rows refused at the data precondition with the repeated
+  premise named, 0 answered with a value, fresh conflict re-derived 41/41; 0 confident-wrong rows;
+  benchmark holds; Phase 613 miss kept in section 8; 6 tests pass in test_wider_derivation.py.
 directives:
 - D7
 - D13
@@ -55,8 +56,8 @@ marks:
   - W3
   - W4
   - W5
-  missed:
   - W6
+  missed: []
 perturbations: []
 phase: 613
 predecessors:
@@ -99,15 +100,16 @@ superseded_by: ''
 supersedes: []
 title: A wider held-out exact derivation benchmark with refusal and perturbation controls
 verdict: >-
-  Measured 2 January 2027: five of six marks are met (W1 to W5) and W6 is missed. The wider
-  benchmark holds 369 rows (41 solvable tasks over the 41 wider laws, 41 controls, 82 base tasks,
-  164 paraphrase rows, 82 irrelevant-given rows and 41 contradictory-given rows) with 0 leaks and
-  0 float sites; the planner answers all 41 solvable base tasks with the key's exact value, 0
-  wrong, refuses all 41 controls at their own first unmet precondition with the witness named,
-  keeps every verdict under both paraphrases and the irrelevant-given variant, and the fresh
-  interpreter re-derives 164 of 164 value rows while holding 205 refusal rows with 0 records
-  refused. W6 is missed: the planner answers all 41 contradictory-given rows with a value because
-  it does not detect the repeated premise, so 0 of 41 are held at the data precondition even
-  though the fresh interpreter re-derives the conflict in 41 of 41 rows. The benchmark fails as a
-  whole on the 41 confident-wrong contradictory rows.
+  Measured 2 January 2027 (re-measured in Phase 614 after the section 9 planner follow-up): all six
+  marks are met (W1 to W6). The wider benchmark holds 369 rows (41 solvable tasks over the 41 wider
+  laws, 41 controls, 82 base tasks, 164 paraphrase rows, 82 irrelevant-given rows and 41
+  contradictory-given rows) with 0 leaks and 0 float sites; the planner answers all 41 solvable
+  base tasks with the key's exact value, 0 wrong, refuses all 41 controls at their own first unmet
+  precondition with the witness named, keeps every verdict under both paraphrases and the
+  irrelevant-given variant, and refuses all 41 contradictory-given rows at the data precondition
+  with the repeated premise named, so 0 are answered with a value; the fresh interpreter
+  re-derives 164 of 164 value rows, re-derives the conflict in 41 of 41 contradictory rows and
+  holds 205 refusal rows with 0 records refused. The benchmark holds with 0 confident-wrong rows.
+  The Phase 613 measurement with W6 missed is kept in section 8; section 9 pre-registered the
+  planner change and section 10 records the re-run.
 wobble_deps: []

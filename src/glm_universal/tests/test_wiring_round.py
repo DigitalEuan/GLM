@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 2 January 2027 (Phase 614): the supplied Hypostatic abstraction proposal `hypostatic_abstraction_1` is filed in the intake and triaged, so the intake pins follow the live census (70 records, 39 GLM uses, 19 ToDo, 3 never run); no study, reasoning-module, tool, opening or code count changes.*
 *Last altered 2 January 2027 (Phase 613 measurement): `WIDER_DERIVATION_STUDY` gains a resolvable report name and the two new reasoning modules are declared measurement-only, so the pins follow the live census (398 manifests with 365 resolvable names and 33 no-name manifests; 405 reasoning modules with 315 reached and 90 declared); no tool, opening or intake count changes.*
 *Last altered 2 January 2027 (Phase 613): the new study manifest `WIDER_DERIVATION_STUDY.yaml` has a hand-written recomputed_by with no dotted report name, so the study pins follow the live census (397 manifests to 398, 364 resolvable names stays 364, 33 no-name manifests to 34); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 612): the new study manifest `DEFINITION_SHAPE_STUDY.yaml` adds one manifest and one resolvable name, so the study pins follow the live census (396 manifests to 397, 363 resolvable names to 364); no tool, opening, intake or reasoning-module count changes.*
@@ -390,15 +391,16 @@ def test_availability_census_and_tool_route():
     assert studies["no_dotted_name"] == 33
     assert studies["unresolved"] == []
     intake = report["intake"]
-    assert intake["records"] == 69
+    assert intake["records"] == 70
     assert intake["stages"] == {"absorbed": 37, "closed": 14,
                                "lean_written": 11, "study_drafted": 2,
-                               "tested": 1, "triaged": 4}
+                               "tested": 1, "triaged": 5}
     assert intake["glm_use_pass"] == 30
-    assert intake["glm_use_none"] == 39
+    assert intake["glm_use_none"] == 40
     assert intake["glm_use_fail"] == 0
-    assert intake["todo"] == 18
-    assert intake["todo_never_run"] == ["lean_recovery", "lean_to_add"]
+    assert intake["todo"] == 19
+    assert intake["todo_never_run"] == [
+        "hypostatic_abstraction_1", "lean_recovery", "lean_to_add"]
     reasoning = report["reasoning"]
     assert reasoning["reasoning"] == 405
     assert reasoning["reached"] == 315

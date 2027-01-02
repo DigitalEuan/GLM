@@ -22,6 +22,12 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 2 January 2027 (Phase 614, `WIDER_DERIVATION_STUDY` §9: the data
+precondition now refuses a task whose premises repeat the same name with a
+conflicting exact value, naming the repeated premise; an identical repeat is
+not a conflict, the four preconditions keep their order, and every other
+behaviour is unchanged).*
+
 *Last altered 30 December 2026 (Phase 512, T8 Stage 1 batch 48: the potential
 energy law -- ``potential energy = mass x gravity x height`` -- and the elastic
 energy law -- ``elastic energy = 1/2 spring constant x extension^2`` -- added in
@@ -904,6 +910,31 @@ def _premises_by_name(premises: Sequence[Tuple[str, str, str, str]]) -> Dict[str
     return {name: (name, value, unit, source) for name, value, unit, source in premises}
 
 
+def _conflicting_repeat(premises: Sequence[Tuple[str, str, str, str]]) -> Optional[str]:
+    """The first premise name repeated with a conflicting exact value, else ``None``.
+
+    A repeated name with the same exact value is not a conflict: the last
+    entry is the same value the first one gave.  A repeat with a different
+    value (or a value one of the two cannot read as the same exact rational)
+    is refused at the data precondition with the repeated name as witness.
+    """
+    first: Dict[str, str] = {}
+    for name, value, _unit, _source in premises:
+        if name not in first:
+            first[name] = value
+            continue
+        previous = first[name]
+        if previous == value:
+            continue
+        try:
+            same = Fraction(previous) == Fraction(value)
+        except (ValueError, ZeroDivisionError):
+            same = False
+        if not same:
+            return name
+    return None
+
+
 def _points(by_name: Dict[str, Tuple[str, str, str, str]]
             ) -> Tuple[Dict[int, Tuple[str, str]], Dict[int, Tuple[str, str]]]:
     """The two points a squared-distance plan reads.
@@ -1399,6 +1430,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                         "declared", "no claim", plan)
 
     #  -- 2. the data ------------------------------------------------------
+    repeated = _conflicting_repeat(premises)
+    if repeated is not None:
+        return _refusal("data", f"refused: {repeated} is repeated with a "
+                        "conflicting value", repeated, plan)
     for name, value, unit, _source in premises:
         if value == "hole":
             return _refusal("data", f"refused: {name} is a hole, so the plan "
@@ -3429,6 +3464,10 @@ def _fraction_row(task: Task) -> Dict[str, object]:
     if _named_law(task.question) is not None:
         return plan_task(task)
     by_name = _premises_by_name(task.premises)
+    repeated = _conflicting_repeat(task.premises)
+    if repeated is not None:
+        return _refusal("data", f"refused: {repeated} is repeated with a "
+                        "conflicting value", repeated, list(task.plan))
     for name, value, unit, _source in task.premises:
         if value == "hole":
             return _refusal("data", f"refused: {name} is a hole, so the plan "

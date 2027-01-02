@@ -5,6 +5,11 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 2 January 2027 (Phase 614, `WIDER_DERIVATION_STUDY` §9: two
+tests cover a premise name repeated with a conflicting value, refused at the
+data precondition with the name as witness, and an identical repeat, which is
+not a conflict and leaves the answer unchanged).*
+
 *Last altered 30 December 2026 (Phase 512, T8 Stage 1 batch 48: the potential
 energy law ``potential energy = mass x gravity x height`` and the elastic
 energy law ``elastic energy = 1/2 spring constant x extension^2`` are tested
@@ -4114,3 +4119,19 @@ class TestTheElasticEnergyLaw:
             "energy using the law elastic energy = 1/2 spring constant x "
             "extension^2")
         assert got["ok"] and got["law"] == "elastic energy"
+
+    def test_a_repeated_premise_with_a_conflicting_value_is_refused_at_data(self):
+        got = dp.plan_declared(
+            "mass=2 kg; gravity=10 m/s^2; height=3 m; mass=4 kg at what is "
+            "its potential energy")
+        assert not got["ok"]
+        assert got["precondition"] == "data"
+        assert got["witness"] == "mass"
+        assert dp._names(got["witness"],
+                         "the mass is repeated with a conflicting value")
+
+    def test_a_repeated_premise_with_the_same_value_is_not_a_conflict(self):
+        got = dp.plan_declared(
+            "mass=2 kg; gravity=10 m/s^2; height=3 m; mass=2 kg at what is "
+            "its potential energy")
+        assert got["ok"] and got["answer"] == "60 J"
