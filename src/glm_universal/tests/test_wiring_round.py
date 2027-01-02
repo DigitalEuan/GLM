@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 2 January 2027 (Phase 610): the new study manifest `GRADE_RANKED_DEFINE_STUDY.yaml` adds one manifest and one resolvable name, so the study pins follow the live census (394 manifests to 395, 361 resolvable names to 362); no tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 609): the new study manifest `WIDE_GLOSSARY_STUDY.yaml` adds one manifest and one resolvable name, so the study pins follow the live census (393 manifests to 394, 360 resolvable names to 361); no tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 608): the new study manifest `DEFINITION_GRADE_TWO_STUDY.yaml` adds one manifest and one resolvable name, so the study pins follow the live census (392 manifests to 393, 359 resolvable names to 360); no tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 607): the new study manifest `CONTEXT_JOIN_READING_STUDY.yaml` adds one manifest and one resolvable name, so the study pins follow the live census (391 manifests to 392, 358 resolvable names to 359); no tool, opening, intake or reasoning-module count changes.*
@@ -380,8 +381,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 89
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 394
-    assert studies["with_resolvable_names"] == 361
+    assert studies["manifests"] == 395
+    assert studies["with_resolvable_names"] == 362
     assert studies["no_dotted_name"] == 33
     assert studies["unresolved"] == []
     intake = report["intake"]

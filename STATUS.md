@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 2 January 2027 (Phase 610: §2.1 item 3 records `GRADE_RANKED_DEFINE_STUDY` — ordering `define` candidates on the wider 37-entry glossary by the Phase 608 0–4 score met 2 of 5 marks (R1, R2), missing R3, R4 and R5; agreement fell 10 to 9, own total 32 to 27, 7 first answers moved and the added terms stay 0 of 3 agreeing; 19 sentences held out, 0 leaks; no stored measurement edited; no held check, stored retake or Lean build).*
+
 *Last altered 2 January 2027 (Phase 609: §2.1 item 3 records `WIDE_GLOSSARY_STUDY` — the held-out definition glossary widens from 27 to 37 entries with ten supplied glossary entries; `define` answers 25 of 37 (old 22 kept plus `Heat`, `Rank`, `Observer`, all three adding no agreement), 5 of 5 marks met, 19 sentences held out, 0 leaks, 25 of 25 described; `glossary.py` and stored measurements unchanged; no held check, stored retake or Lean build).*
 
 *Last altered 2 January 2027 (Phase 608: §2.1 item 3 records `DEFINITION_GRADE_TWO_STUDY` — a declared 0–4 definition-grade score (two-way base 2 points, stronger pattern 1, written source 1) reaches its top band on the current fresh stored 22 rows (scores 0:1, 1:2, 2:7, 3:12, 4:0), with bands low 0/3, middle 3/7, top 7/12; H1, H3, H4 and H5 met, H2 missed at 7 of 12 (58.3%) below two thirds; top-minus-low gap 58.3 points; control gap −19.6 points; 22 of 22 described; no held check, stored retake or Lean build).*
@@ -660,6 +662,12 @@ that need deeper investigation and fixing/testing.
    answers 25 of 37, keeping the old 22 and adding `Heat`, `Rank` and
    `Observer` (all three grade 0, no agreement); 5 of 5 marks met, 19
    sentences held out, 0 leaks; agreement on the added terms stays open.
+   Phase 610 tests a score-ranked candidate ordering in
+   [`GRADE_RANKED_DEFINE_STUDY.md`](studies/GRADE_RANKED_DEFINE_STUDY.md):
+   2 of 5 marks met (R1, R2); agreement fell to 9 from 10, own total
+   to 27 from 32, 7 first answers moved and added terms stay 0 of 3;
+   the context ranking stays default, and agreement on the added terms
+   remains open.
    [`CONFIDENCE_CURVE_STUDY.md`](studies/CONFIDENCE_CURVE_STUDY.md) §7.4,
    [`CORPUS_DEFINITIONS_STUDY.md`](studies/CORPUS_DEFINITIONS_STUDY.md) §7.4,
    [`CORPUS_KNOWLEDGE_STUDY.md`](studies/CORPUS_KNOWLEDGE_STUDY.md) §7.5,

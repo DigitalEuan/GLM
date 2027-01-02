@@ -4,9 +4,9 @@
 
 **Question.** On the wider 37-entry held-out glossary, can ordering `define`'s defining candidates by the Phase 608 0–4 score make the first answer agree more often and make at least one added term agree?
 
-**Verdict.** Pre-registered only; no code or ranked measurement yet.
+**Verdict.** Only 2 of 5 marks are met (R1, R2). Ordering candidates by the Phase 608 score moved 7 of 25 first answers, but agreement is 9 against baseline 10 and the own-gloss total is 27 against baseline 32; all three added terms still agree 0. The ranked rule does not order candidates better than context ranking, and the declared miss is kept.
 
-**Deciding figure.** Pre-registered only: baseline from `WIDE_GLOSSARY_STUDY` is 25 answered and 10 agree of 37, own-gloss total 32, control 35, mismatched 7; R1–R5 declared, none met yet.
+**Deciding figure.** 2 of 5 marks met (R1, R2); R3, R4 and R5 missed: 37 rows, 25 answered, 19 sentences held out, 0 leaks; ranked agree 9 against baseline 10; ranked total 27 against baseline 32; moved 7; wins 10, losses 7; control 35; mismatched 7; added terms 0 of 3 agree; 0 float sites; 4 tests pass in `test_grade_ranked_define.py`.
 
 **Recomputed by.** `glm_universal.knowledge.grade_ranked_define.grade_ranked_define_report`
 
@@ -14,7 +14,7 @@
 
 ---
 
-*Created 2 January 2027 (Phase 610; pre-registered before any code or ranked measurement).*
+*Created 2 January 2027 (Phase 610; pre-registered in `d024b5f0`, wording corrected in `d9256f36` before any code or ranked measurement, then measured on the current corpus).*
 
 ## 1. The measure
 
@@ -59,4 +59,23 @@ The pre-registration touched only this study and its manifest. The later edit ad
 
 ## 7. Result
 
-Pending the measurement.
+Measured 2 January 2027 on the current corpus under the wider hold-out; no stored measurement was overwritten.
+
+| figure | baseline (context) | grade-ranked |
+|---|---:|---:|
+| answered | 25 | 25 |
+| agree | 10 | 9 |
+| own-gloss total | 32 | 27 |
+| mismatched total | 7 | 7 |
+| first-mention control total | 35 | 35 |
+| wins / losses | 10 / 12 | 10 / 7 |
+| top-three agree | 11 | 13 |
+
+* **R1 met.** All 37 entries have a row; 25 are answered and described, 12 are refused with names; 19 sentences are held out and leaks are 0.
+* **R2 met.** The answered set is the same 25 terms as the context baseline.
+* **R3 missed.** The ranked first answers agree 9 of 25, below the declared 11 of 25 and one less than the baseline 10.
+* **R4 missed.** None of the three added terms agrees: `Heat`, `Rank` and `Observer` all stay at grade 0 and are not moved by the score.
+* **R5 missed.** The ranked own-gloss total is 27, below the baseline 32 (it is still at least twice the mismatched total 7).
+* **Moves.** The score moved 7 first answers, all Appendix E terms: `Carrier`, `NRCI`, `Golay code`, `Leech lattice`, `Escalation`, `Register` and `Tier 0`. It lost two agreeing answers (`NRCI` 4 to 0, `Tier 0` 3 to 0) and gained one (`Escalation` 0 to 2); the other four kept their grade. The three added terms did not move.
+* **Reading.** The Phase 608 score does not order candidates better than context ranking on this wider list: it lowers agreement and the total, and leaves the added terms without agreement. The declared miss is kept; the default `define` stays on context ranking, and no file of the earlier scoring modules or stored measurements was edited.
+* **Scope.** No held check, stored retake or Lean build ran; `answer.py`, `glossary.py`, `wide_glossary.py`, `definition_grade_two.py` and the stored measurements were not edited. The pre-registration wording “last three” was corrected to “first three” before measurement in `d9256f36`.
