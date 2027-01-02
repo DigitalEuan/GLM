@@ -1,5 +1,7 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 2 January 2027 (Phase 617, RUNG_COUNT_DERIVATION_STUDY: the `rung-count` frame derives the number of the norm family's rungs from the generated `norm_family.family_rungs()` keys through the declared bases and scaling rule, placed before `field` so its licensed `derive` plan is chosen while the existing `count`/`rungs` field plan still agrees; rows or fields outside the norm family's rungs get no plan).*
+
 *Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: the `dimension-derive` frame derives the SI7 dimension of a named physical quantity from its declared `unit` string through the declared base-unit definitions and the exact unit parser, placed before `dimension` so its licensed `derive` plan is chosen while the field plan still agrees; an unreadable unit is refused with the unit named, and rows without a declared unit field keep no plan).*
 
 *Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: the `prime-limit` frame derives the largest prime dividing the numerator and denominator from the positive rational or a named interval's declared ratio, through the exact factorisation certificate, and is placed before `field` so its licensed `derive` plan is chosen while the field plan still agrees; the `law-derivation` frame gives the seven answered derivation-law operations a typed plan through the same question-frame reading and column-3 gate, with only answered readings routed to the planner).*
@@ -527,6 +529,39 @@ def _compute_dimension_derivation(row: str, unit_text: str) -> Tuple[str, str]:
     else:
         answer += "; EXT10 carries no A, S or B exponent here"
     return value, answer
+
+
+def _compute_rung_count(session, row: str, field_name: str) -> Tuple[str, str]:
+    """Derive the norm family's rung count from the generated family (Phase 617).
+
+    ``substrate.norm_family.family_rungs()`` generates the keys from the
+    declared bases and scaling rule rather than reading a stored table.  The
+    field surface's ``rungs`` value of the declared completeness row is an
+    independent check through licensing; the two must agree.
+    """
+    from ..substrate import norm_family as nf
+    expected = {ref.name
+                for ref in _grounder(session).function_row("completeness")}
+    if row not in expected or field_name != "rungs":
+        raise Refusal(f"{field_name} of {row} is not the rung count of the "
+                      f"norm family")
+    try:
+        held = session.field_surface.field(field_name, row)
+    except FieldError as error:
+        raise Refusal(str(error)) from None
+    keys = nf.family_rungs()
+    count = len(keys)
+    if not isinstance(held.value, int) or isinstance(held.value, bool) \
+            or held.value != count:
+        raise Refusal(f"the generated family has {count} rungs but the "
+                      f"field table holds {held.rendered}; the two disagree")
+    bases = ", ".join(nf.FAMILY_BASES)
+    answer = (
+        f"the norm family has {count} rungs -- derived by counting the "
+        f"generated family_rungs() keys of glm_universal.substrate.norm_family: "
+        f"bases {bases} scaled to max_log2 {nf.MAX_LOG2}; the function table "
+        f"agrees (rungs of {row} = {held.rendered})")
+    return str(count), answer
 
 
 def _compute_prime_limit(ratio: Fraction, label: str = "") -> Tuple[str, str]:
@@ -2140,6 +2175,47 @@ def dimension_derivation_answered(session, text: str) -> bool:
             and chosen.faculty == "derive")
 
 
+def frame_rung_count(t: str, g: Grounder) -> List[Plan]:
+    """The norm family's rung count, derived from the generated family (Phase 617)."""
+    patterns = (
+        (r"how many (rungs?) (?:are in|are there in|does|do) "
+         r"(.+?)(?: have)?", 1, 2),
+        (r"(?:what is )?the number of (rungs?) (?:of|in) (.+)", 1, 2),
+        (r"(.+?) has how many (rungs?)", 2, 1),
+        (r"count the (rungs?) of (.+)", 1, 2),
+    )
+    expected = {ref.name
+                for ref in g.function_row("completeness")}
+    if not expected:
+        return []
+    for pattern, ifield, irow in patterns:
+        m = re.fullmatch(pattern, t)
+        if not m:
+            continue
+        field_words_ = m.group(ifield).strip()
+        row_words = m.group(irow).strip()
+        changed = True
+        while changed:
+            changed = False
+            for tail in (" have", " ladder"):
+                if row_words.endswith(tail):
+                    row_words = row_words[:-len(tail)].strip()
+                    changed = True
+        plans: List[Plan] = []
+        for ref, row_slot in _row_slots(g, row_words):
+            if ref.name not in expected:
+                continue
+            fslot = g.field(field_words_, ref.name)
+            if fslot is None or fslot.value != "rungs":
+                continue
+            plans.append(Plan(
+                "rung-count", "count", (fslot, row_slot),
+                compute="rung-count", args=(ref.name, fslot.value)))
+        if plans:
+            return plans
+    return []
+
+
 def frame_field(t: str, g: Grounder) -> List[Plan]:
     """The field of a row, in the shapes English asks it."""
     out: List[Plan] = []
@@ -2832,6 +2908,7 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("extremum", frame_extremum),
     ("prime-limit", frame_prime_limit),
     ("law-derivation", frame_law_derivation),
+    ("rung-count", frame_rung_count),
     ("field", frame_field),
     ("describe", frame_describe),
     ("substrate", frame_substrate),
@@ -3022,6 +3099,8 @@ def run_plan(session, plan: Plan) -> Outcome:
                 value, answer = _compute_prime_limit(*plan.args)  # type: ignore[arg-type]
             elif plan.compute == "dimension-derive":
                 value, answer = _compute_dimension_derivation(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "rung-count":
+                value, answer = _compute_rung_count(session, *plan.args)  # type: ignore[arg-type]
             elif plan.compute == "law-derivation":
                 from . import question_frames as qf
                 reading = qf.read(str(plan.args[0]))

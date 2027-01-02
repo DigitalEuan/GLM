@@ -12,6 +12,12 @@ the path constructs a float.  The machine-checked counterparts are in
 The score is pinned only where it is a safety claim: no wrong answer on the
 adversarial set, and the stress set's first run frozen as it was taken.
 
+*Last altered 2 January 2027 (Phase 617, RUNG_COUNT_DERIVATION_STUDY: pin
+`rung-count`, derived from the generated norm-family family rungs through the
+declared bases and scaling rule with the existing `count` fields plan
+agreeing, its refusal and no-plan controls, and the unchanged non-rung
+questions).*
+
 *Last altered 2 January 2027 (Phase 616, DIMENSION_DERIVATION_STUDY: pin
 `dimension-derive`, derived from the declared unit string through exact unit
 definitions with the existing field plan agreeing, its refusal and no-plan
@@ -411,3 +417,93 @@ class TestOrdinaryDimensionDerivation:
         assert DD.reader_of(routed.solution) == "nl composition"
         assert DD.plan_of(routed.solution) == ""
         assert "velocity vector" in routed.text
+
+
+class TestOrdinaryRungCountDerivation:
+
+    @pytest.mark.parametrize("question", [
+        "how many rungs does the norm family have?",
+        "count the rungs of the norm family",
+        "how many rungs are in the norm family?",
+        "what is the number of rungs of the norm family?",
+        "the norm family has how many rungs?",
+        "how many rungs does the norm family ladder have?",
+        "how many rungs are there in the norm family?",
+        "what is the number of rungs in the norm family?",
+        "count the rungs of the norm family ladder",
+        "the norm family ladder has how many rungs?",
+    ])
+    def test_rung_count_derives_from_generated_family_rungs(self, session,
+                                                              question):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "answered"
+        chosen = planned.chosen
+        assert chosen is not None
+        assert chosen.plan.frame == "rung-count"
+        assert chosen.plan.compute == "rung-count"
+        assert chosen.faculty == "derive"
+        assert chosen.value == "25"
+        field = [o for o in planned.outcomes if o.plan.frame == "count"]
+        compute = [o for o in planned.outcomes
+                   if o.plan.frame == "rung-count"]
+        assert field and compute
+        assert all(o.licensed and o.value == "25" for o in field)
+        assert all(o.licensed and o.value == "25" for o in compute)
+        routed = RT.route(session, question)
+        assert routed.answered and routed.surface == "planner"
+        assert DD.plan_of(routed.solution) == "rung-count"
+        assert DD.faculty_of(routed.solution) == "derive"
+        assert DD.reader_of(routed.solution) == "typed planner"
+        assert routed.solution.expected["value"] == "25"
+        assert "derived by counting the generated family_rungs() keys" in routed.text
+        assert "max_log2 11" in routed.text
+
+    def test_both_probe_wordings_answer_with_the_derive_plan(self, session):
+        item = next(q for q in BL.PROBE if q.key == "prog-count")
+        for text in (item.question, item.paraphrase):
+            routed = RT.route(session, text)
+            assert routed.answered and routed.surface == "planner"
+            assert DD.plan_of(routed.solution) == "rung-count"
+            assert DD.faculty_of(routed.solution) == "derive"
+            assert DD.reader_of(routed.solution) == "typed planner"
+            assert routed.solution.expected["value"] == "25"
+            assert "norm family has 25 rungs" in routed.text
+
+    @pytest.mark.parametrize("question", [
+        "how many rungs does the triangle have?",
+        "count the rungs of silence",
+    ])
+    def test_refusal_controls_keep_no_typed_plan(self, session, question):
+        plans = SP.candidate_plans(question, SP.Grounder(session))
+        assert not any(p.frame == "rung-count" for p in plans)
+        assert SP.plan_question(session, question).chosen is None
+        routed = RT.route(session, question)
+        assert not routed.answered
+        assert DD.plan_of(routed.solution) in ("", None)
+
+    def test_the_bound_qualified_control_keeps_no_rung_count_plan(self,
+                                                                   session):
+        text = "how many rungs does the norm family have at max_log2 5?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "rung-count" for p in plans)
+        routed = RT.route(session, text)
+        assert not routed.answered
+        assert "half read" in routed.text
+
+    def test_wrong_row_or_field_is_refused_by_name(self, session):
+        with pytest.raises(SP.Refusal) as bad_row:
+            SP._compute_rung_count(session, "silence", "rungs")
+        assert "silence" in str(bad_row.value)
+        with pytest.raises(SP.Refusal) as bad_field:
+            SP._compute_rung_count(
+                session, "glm_universal.substrate.norm_family.completeness",
+                "gaps")
+        assert "gaps" in str(bad_field.value)
+
+    def test_a_non_rung_question_gets_no_rung_count_plan(self, session):
+        text = "what is the atomic number of gold?"
+        plans = SP.candidate_plans(text, SP.Grounder(session))
+        assert not any(p.frame == "rung-count" for p in plans)
+        routed = RT.route(session, text)
+        assert routed.answered
+        assert routed.solution.expected["value"] == "79"

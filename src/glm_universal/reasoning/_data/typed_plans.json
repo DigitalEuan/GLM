@@ -4,18 +4,17 @@
  "census": {
   "ambiguous": 0,
   "answered": 187,
-  "candidates": 212,
+  "candidates": 218,
   "fallthrough": 26,
-  "licensed": 200,
+  "licensed": 206,
   "refused": 12,
   "unlicensed": 12
  },
- "frames": 32,
+ "frames": 33,
  "frames_used": {
   "arithmetic": 9,
   "compare": 12,
   "convert": 13,
-  "count": 6,
   "describe": 8,
   "dimension-derive": 7,
   "extremum": 2,
@@ -28,6 +27,7 @@
   "prime-limit": 6,
   "relation": 5,
   "returns": 5,
+  "rung-count": 6,
   "school": 14,
   "verify": 8,
   "verify-si7": 1,
@@ -46,8 +46,8 @@
  "gained_total": 179,
  "gains": {
   "address": 2,
-  "derive": 117,
-  "table": 60
+  "derive": 123,
+  "table": 54
  },
  "held_bare": {
   "correct": 4,
@@ -399,16 +399,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "prog-count",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "how many rungs does the norm family have?",
    "reason": "",
@@ -975,16 +975,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "prog-count",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "count the rungs of the norm family",
    "reason": "",
@@ -2197,16 +2197,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "p-prog-count-1",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "how many rungs are in the norm family?",
    "reason": "",
@@ -2214,16 +2214,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "p-prog-count-2",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "what is the number of rungs of the norm family?",
    "reason": "",
@@ -2231,16 +2231,16 @@
    "verdict": "answered"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "p-prog-count-3",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "the norm family has how many rungs?",
    "reason": "",
@@ -3643,16 +3643,16 @@
    "verdict": "fallthrough"
   },
   {
-   "answer": "rungs of glm_universal.substrate.norm_family.completeness = 25 -- from the function table (function), read as it is held; nothing on this path computes it",
+   "answer": "the norm family has 25 rungs -- derived by counting the generated family_rungs() keys of glm_universal.substrate.norm_family: bases Z, D, A, B, C scaled to max_log2 11; the function table agrees (rungs of glm_universal.substrate.norm_family.completeness = 25)",
    "bare": "refused",
    "expect": [
     "25"
    ],
-   "faculty": "table",
-   "frame": "count",
+   "faculty": "derive",
+   "frame": "rung-count",
    "gained": true,
    "key": "s-rungs-ladder",
-   "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
+   "plan": "rung-count",
    "planned": "correct",
    "question": "how many rungs does the norm family ladder have?",
    "reason": "",
@@ -3870,7 +3870,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "99ed7d21b8a8367b82915443013bc37178c331bfd2c5e1a987ca8df78f8347cd",
+ "source_digest": "3822abf4129cb3adece6383fcb5c9935107da5007a9632dcecbaff7d450f531b",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,
