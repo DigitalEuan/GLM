@@ -5,6 +5,7 @@ GLM surfaces, the repaired reasoning wiring census and the availability
 census.  Supplied bytes are read only; mutations are made on temporary copies.
 
 *Created 23 December 2026 (Phase 479).*
+*Last altered 2 January 2027 (Phase 617 pre-registration): the new study manifest `RUNG_COUNT_DERIVATION_STUDY.yaml` adds one manifest with a resolvable report name, so the study pins follow the live census (400 manifests to 401, 367 resolvable names to 368, 33 no-name manifests stays 33); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 616 pre-registration): the new study manifest `DIMENSION_DERIVATION_STUDY.yaml` adds one manifest with a resolvable report name, so the study pins follow the live census (399 manifests to 400, 366 resolvable names to 367, 33 no-name manifests stays 33); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 615 pre-registration): the new study manifest `TYPED_PLANNER_ORDINARY_STUDY.yaml` adds one manifest with a resolvable report name, so the study pins follow the live census (398 manifests to 399, 365 resolvable names to 366, 33 no-name manifests stays 33); no code, tool, opening, intake or reasoning-module count changes.*
 *Last altered 2 January 2027 (Phase 614): the supplied Hypostatic abstraction proposal `hypostatic_abstraction_1` is filed in the intake and triaged, so the intake pins follow the live census (70 records, 39 GLM uses, 19 ToDo, 3 never run); no study, reasoning-module, tool, opening or code count changes.*
@@ -388,8 +389,8 @@ def test_availability_census_and_tool_route():
     assert tools_report["tools_with_opening"] == 89
     assert tools_report["unmatched_templates"] == []
     studies = report["studies"]
-    assert studies["manifests"] == 400
-    assert studies["with_resolvable_names"] == 367
+    assert studies["manifests"] == 401
+    assert studies["with_resolvable_names"] == 368
     assert studies["no_dotted_name"] == 33
     assert studies["unresolved"] == []
     intake = report["intake"]
