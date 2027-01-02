@@ -28,7 +28,7 @@ For each term of the wider glossary:
 
 1. Ask `define` under the context ranking and keep all its defining candidates in that order, with each candidate's `strength`, `source` and `support`.
 2. Score each candidate with the Phase 608 0–4 score: 2 points when `strength <= 2` and `support >= 2`; 1 point when `strength <= 1`; 1 point when `source` is written (`tier-0` or `state document`).
-3. Order the candidates by score high to low, keeping the context order on equal scores. The first answer is the highest, and the last three in that order are the top-three set for the top-three agreement count.
+3. Order the candidates by score high to low, keeping the context order on equal scores. The first answer is the highest, and the first three in that order are the top-three set for the top-three agreement count.
 4. Grade the first answer against its own gloss with the Phase 155 rule, and against the next term's gloss in the wider order.
 
 The ranking reads only the candidate's own description, never the gloss. A refused term stays refused and scores 0. Each row also records the baseline (context-ranked) first grade and whether the ranked first answer moved from the context first answer.
