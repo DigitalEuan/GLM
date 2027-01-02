@@ -1,5 +1,7 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: the `prime-limit` frame derives the largest prime dividing the numerator and denominator from the positive rational or a named interval's declared ratio, through the exact factorisation certificate, and is placed before `field` so its licensed `derive` plan is chosen while the field plan still agrees; the `law-derivation` frame gives the seven answered derivation-law operations a typed plan through the same question-frame reading and column-3 gate, with only answered readings routed to the planner).*
+
 *Last altered 30 December 2026 (T12(a) continued: the module phrasings
 ``which module defines X``, ``in which module is X defined`` and ``where does
 X live`` are left to the program register too, so a Python name reaches
@@ -489,6 +491,39 @@ def _compute_factorise(n: Fraction) -> Tuple[str, str]:
         raise Refusal(str(why)) from None
     return (",".join(f"{p}^{e}" for p, e in got.factors) or "1",
             _cert.render_factorisation(got))
+
+
+def _compute_prime_limit(ratio: Fraction, label: str = "") -> Tuple[str, str]:
+    """The largest prime dividing the numerator and denominator of a ratio.
+
+    Phase 615 (TYPED_PLANNER_ORDINARY_STUDY): the harmonic register declares
+    ``prime_limit`` as the largest prime dividing ``n*d`` and says every
+    coordinate is computed from ``n`` and ``d``.  This plan works it out from
+    the positive rational itself, through the exact factorisation certificate.
+    """
+    if ratio <= 0:
+        raise Refusal(f"the prime limit is defined for a positive rational, "
+                      f"and {ratio} is not positive")
+    n, d = ratio.numerator, ratio.denominator
+    try:
+        fn = _cert.factorise(n)
+        fd = _cert.factorise(d)
+    except _cert.CertificateRefusal as why:
+        raise Refusal(str(why)) from None
+    primes = [p for p, _e in fn.factors] + [p for p, _e in fd.factors]
+    limit = max(primes) if primes else 1
+    ratio_text = f"{n}/{d}" if d != 1 else str(n)
+    where = (f" from {label}'s declared ratio {ratio_text}" if label
+             else f" from {ratio_text}")
+    detail = (f"{_cert.render_factorisation(fn)}; "
+              f"{_cert.render_factorisation(fd)}")
+    if primes:
+        tail = f"the largest prime dividing {n}*{d} is {limit}"
+    else:
+        tail = "no prime divides 1, and the prime limit is 1"
+    answer = (f"prime_limit({ratio_text}) = {limit} -- derived{where}: "
+              f"{detail}; {tail}")
+    return str(limit), answer
 
 
 def _compute_recognise(text: str) -> Tuple[str, str]:
@@ -1966,6 +2001,64 @@ def frame_returns(t: str, g: Grounder) -> List[Plan]:
     return []
 
 
+def frame_prime_limit(t: str, g: Grounder) -> List[Plan]:
+    """*What is the prime limit of 3/2?* -- derived from the ratio (Phase 615)."""
+    subject: Optional[str] = None
+    m = re.fullmatch(
+        r"(?:(?:what is|what's|give(?: me)?|find|state)\s+)?(?:the\s+)?"
+        r"prime limit (?:of|for) (.+)", t)
+    if m:
+        subject = m.group(1)
+    else:
+        m = re.fullmatch(r"what prime limit does (.+?) have", t)
+        if m:
+            subject = m.group(1)
+    if subject is None:
+        return []
+    subject = re.sub(r"^(?:the\s+)?(?:ratio|interval)\s+", "", subject.strip())
+    number = parse_number(subject)
+    if number is not None:
+        return [Plan("prime-limit", "compute",
+                     (Slot("ratio", str(number), subject, "literal"),),
+                     compute="prime-limit", args=(number, ""))]
+    refs = g.rows(subject)
+    if len(refs) != 1:
+        return []
+    if "ratio" not in g.row_fields(refs[0].name):
+        return []
+    try:
+        held = g.surface.field("ratio", refs[0].name)
+    except FieldError:
+        return []
+    if not isinstance(held.value, Fraction):
+        return []
+    return [Plan("prime-limit", "compute",
+                 (Slot("row", refs[0].name, subject, refs[0].rule),
+                  Slot("ratio", str(held.value), str(held.value),
+                       "declared-ratio")),
+                 compute="prime-limit", args=(held.value, refs[0].name))]
+
+
+def frame_law_derivation(t: str, g: Grounder) -> List[Plan]:
+    """The seven answered derivation-law operations as a typed plan (Phase 615)."""
+    from . import derivation_two_frames as d2
+    if d2.match_raw(t) is None:
+        return []
+    return [Plan("law-derivation", "law",
+                 (Slot("operation", "derivation-law", t, "law-phrase"),),
+                 compute="law-derivation", args=(t,))]
+
+
+def law_question_answered(text: str) -> bool:
+    """Whether a derivation-law reading of ``text`` is answered and gated."""
+    from . import derivation_two_frames as d2
+    if d2.match_raw(text) is None:
+        return False
+    from . import question_frames as qf
+    reading = qf.read(text)
+    return bool(reading is not None and reading.answered)
+
+
 def frame_field(t: str, g: Grounder) -> List[Plan]:
     """The field of a row, in the shapes English asks it."""
     out: List[Plan] = []
@@ -2655,6 +2748,8 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("compare", frame_compare),
     ("missing-reference", frame_missing_reference),
     ("extremum", frame_extremum),
+    ("prime-limit", frame_prime_limit),
+    ("law-derivation", frame_law_derivation),
     ("field", frame_field),
     ("describe", frame_describe),
     ("substrate", frame_substrate),
@@ -2668,7 +2763,10 @@ def candidate_plans(text: str, grounder: Grounder) -> Tuple[Plan, ...]:
     seen: Dict[Tuple[Optional[str], Optional[str], Tuple[object, ...]],
                Plan] = {}
     for _name, frame in FRAMES:
-        for plan in frame(t, grounder):
+        #  The law phrases keep their case: their readings are the same
+        #  readings the frames surface asks for (Phase 615).
+        source = text if frame is frame_law_derivation else t
+        for plan in frame(source, grounder):
             key = (plan.query, plan.compute, tuple(map(str, plan.args)))
             seen.setdefault(key, plan)
     return tuple(seen.values())
@@ -2838,6 +2936,14 @@ def run_plan(session, plan: Plan) -> Outcome:
                 value, answer = _compute_nuclide_stability(*plan.args)  # type: ignore[arg-type]
             elif plan.compute == "molecule-mass":
                 value, answer = _compute_molecule_mass(session, *plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "prime-limit":
+                value, answer = _compute_prime_limit(*plan.args)  # type: ignore[arg-type]
+            elif plan.compute == "law-derivation":
+                from . import question_frames as qf
+                reading = qf.read(str(plan.args[0]))
+                if reading is None or not reading.answered:
+                    raise Refusal("the derivation-law reading is not answered")
+                value, answer = str(reading.value), reading.body()
             elif plan.compute == "linear":
                 value, answer = _compute_linear(*plan.args)      # type: ignore[arg-type]
             elif plan.compute == "bezout":

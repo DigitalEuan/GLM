@@ -11,6 +11,12 @@ the path constructs a float.  The machine-checked counterparts are in
 
 The score is pinned only where it is a safety claim: no wrong answer on the
 adversarial set, and the stress set's first run frozen as it was taken.
+
+*Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: pin
+`prime-limit`, derived from the positive rational or an interval's declared
+ratio with the field plan agreeing, its non-positive refusals, and the seven
+answered derivation-law operations on the typed `law-derivation` plan with a
+refused law reading kept on the frames surface).*
 """
 
 from __future__ import annotations
@@ -21,7 +27,11 @@ from pathlib import Path
 import pytest
 
 from glm_universal.evaluation import heldout as HO
+from glm_universal.reasoning import blockers as BL
+from glm_universal.reasoning import derive_dashboard as DD
 from glm_universal.reasoning import typed_plans as TP
+from glm_universal.runtime import question_frames as QF
+from glm_universal.runtime import router as RT
 from glm_universal.runtime import semantic_plan as SP
 from glm_universal.runtime.session import GeometricSession
 
@@ -223,3 +233,96 @@ class TestTheMeasurement:
             1 for row in report["rows"]
             if row["gained"] and row["verdict"] == "answered")
         assert set(report["gains"]) == {"table", "address", "derive"}
+
+
+class TestOrdinaryDerivationPlans:
+
+    @pytest.mark.parametrize("question, value", [
+        ("what is the prime limit of 3/2?", "3"),
+        ("what prime limit does the ratio 3/2 have?", "3"),
+        ("give the prime limit of the perfect fifth", "3"),
+        ("what is the prime limit of the interval 3/2?", "3"),
+        ("what is the prime limit of 5/4?", "5"),
+        ("the prime limit of a perfect fifth", "3"),
+        ("what is the prime limit of 7/5?", "7"),
+        ("what is the prime limit of 14/9?", "7"),
+        ("what is the prime limit of 6/5?", "5"),
+        ("what is the prime limit of 1/1?", "1"),
+    ])
+    def test_prime_limit_derives_from_the_ratio(self, session, question, value):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "answered"
+        chosen = planned.chosen
+        assert chosen is not None
+        assert chosen.plan.frame == "prime-limit"
+        assert chosen.plan.compute == "prime-limit"
+        assert chosen.faculty == "derive"
+        assert chosen.value == value
+        routed = RT.route(session, question)
+        assert routed.answered and routed.surface == "planner"
+        assert DD.plan_of(routed.solution) == "prime-limit"
+        assert DD.faculty_of(routed.solution) == "derive"
+        assert DD.reader_of(routed.solution) == "typed planner"
+        assert routed.solution.expected["value"] == value
+        assert "derived from" in routed.text
+        if "perfect fifth" in question:
+            assert "declared ratio 3/2" in routed.text
+
+    @pytest.mark.parametrize("question, value", [
+        ("what is the prime limit of 3/2?", "3"),
+        ("what prime limit does the ratio 3/2 have?", "3"),
+        ("give the prime limit of the perfect fifth", "3"),
+        ("what is the prime limit of the interval 3/2?", "3"),
+        ("what is the prime limit of 5/4?", "5"),
+        ("the prime limit of a perfect fifth", "3"),
+    ])
+    def test_the_field_plan_agrees(self, session, question, value):
+        planned = SP.plan_question(session, question)
+        field = [o for o in planned.outcomes if o.plan.frame == "field"]
+        compute = [o for o in planned.outcomes
+                   if o.plan.frame == "prime-limit"]
+        assert field and compute
+        assert all(o.licensed and o.value == value for o in field)
+        assert all(o.licensed and o.value == value for o in compute)
+        assert planned.chosen.plan.frame == "prime-limit"
+
+    @pytest.mark.parametrize("question", [
+        "what is the prime limit of 0?",
+        "what is the prime limit of -3/2?",
+    ])
+    def test_non_positive_values_are_refused(self, session, question):
+        planned = SP.plan_question(session, question)
+        assert planned.verdict == "refused"
+        solution = SP.ask_planned(session, question)
+        assert not solution.ok
+        assert "positive rational" in (solution.error or "") + solution.answer
+        routed = RT.route(session, question)
+        assert not routed.answered
+
+    def test_a_non_numeric_subject_has_no_prime_limit_plan(self, session):
+        text = "what is the prime limit of silence?"
+        assert SP.candidate_plans(text, SP.Grounder(session)) == ()
+        assert not RT.route(session, text).answered
+
+    def test_the_seven_answered_laws_get_a_typed_plan(self, session):
+        laws = [q for q in BL.PROBE if q.key.startswith("law-")]
+        assert len(laws) == 7
+        for item in laws:
+            for text in (item.question, item.paraphrase):
+                routed = RT.route(session, text)
+                assert routed.answered and routed.surface == "planner"
+                assert DD.plan_of(routed.solution) == "law-derivation"
+                assert DD.faculty_of(routed.solution) == "derive"
+                assert DD.reader_of(routed.solution) == "typed planner"
+                assert SP.plan_question(session, text).verdict == "answered"
+                assert routed.text == QF.read(text).body()
+
+    def test_a_refused_law_reading_stays_on_the_frames_surface(self, session):
+        text = "derive decimation-in-frequency fft for N = 6"
+        reading = QF.read(text)
+        assert not reading.answered
+        routed = RT.route(session, text)
+        assert routed.surface == "frames"
+        assert not routed.answered
+        assert routed.text == reading.body()
+        assert "law-derivation" not in routed.text

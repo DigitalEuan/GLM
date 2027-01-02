@@ -1,5 +1,7 @@
 """``glm_universal.runtime.router`` -- one question path to every surface.
 
+*Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY: an answered derivation-law reading goes to the typed planner before the frames surface, so the seven derivation-law operations carry a typed `law-derivation` plan and `derive` faculty; a refused law reading stays on the frames surface unchanged).*
+
 *Last altered 31 December 2026 (Phase 537: the phrased-tool path also consults
 `toolbox.rule_demo_request`, so a question that carries arithmetic worked
 demonstrations and a `?` request reaches `tool rule demos` with no phrase
@@ -198,6 +200,12 @@ def reader_of(text: str) -> str:
         from .planner_bridge import frame_of
         if frame_of(text) is not None:
             return "python"
+    #  Phase 615: an answered derivation-law reading belongs to the typed
+    #  planner's `law-derivation` frame (same reading, same gate, with a
+    #  plan); a refused law reading stays on the frames surface unchanged.
+    from . import semantic_plan as sp
+    if sp.law_question_answered(text):
+        return "planner"
     if QUESTION_FRAMES:
         from . import question_frames as qf
         if qf.reads(text):

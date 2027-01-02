@@ -4,9 +4,9 @@
 
 **Question.** On ordinary questions where a derivation is licensed — the prime limit of a positive rational or named interval and the seven derivation-law operations — can the typed planner answer with a typed plan and faculty `derive`, with exact values, unchanged refusals, no new wrong answers, and the reach probe, stored scored sets, fixed 30-task key and recorded wider benchmark rows unchanged?
 
-**Verdict.** Pre-registered only; no code edit and no measurement in this round.
+**Verdict.** Measured 2 January 2027 (Phase 615): all six marks are met (O1–O6). The typed planner's `prime-limit` plan derives the largest prime dividing the numerator and denominator from the positive rational or a named interval's declared ratio through the exact factorisation certificate, agreeing with the field plan and refusing non-positive values. The typed `law-derivation` plan answers the seven derivation-law operations through the same gated question-frame reading with an identical body, while a refused law reading stays on the frames surface. The reach probe stays 33 correct, 0 wrong and 1 refused of 34 on both sides with 34/34 stable; canonical `by_faculty` becomes derive 22 / table 7, paraphrased derive 22 / table 8, `plans_named` 30 and 31, and the held-out language live split reads 43 derive / 33 table / 11 no plan / 3 refused. The fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py`, wider benchmark rows and stored scored sets are unchanged.
 
-**Deciding figure.** Pre-registered: live reach baseline canonical `by_faculty` derive 14 / table 8, `plans_named` 23 canonical and 24 paraphrased, frames 7 no-plan; live held-out language split 87 answers: derive 39 / table 37 / no plan 11, 3 refused.
+**Deciding figure.** 6 of 6 marks met (O1–O6): live reach 33/34 correct, 0 wrong, 1 refused and 34/34 stable on both sides; canonical `by_surface` planner 33 correct / 0 wrong / 1 refused with no frames answers; canonical `by_reader` typed planner 29 correct / 1 refused, nl composition 3, grammar 1; paraphrased typed planner 30 correct / 1 refused, nl composition 2, grammar 1; canonical `by_faculty` derive 22 / table 7, paraphrased derive 22 / table 8; `plans_named` 30 canonical and 31 paraphrased; held-out language live split 87 answers: derive 43 / table 33 / no plan 11, 3 refused, 89/90 with the iron catch test the only wrong; prime-limit values 3, 3, 3, 5 held out and 7, 7, 5, 1 new exact, both non-positive refusals held; 14/14 derivation-law rows planner / typed planner / law-derivation / derive with identical bodies, refused law control still frames/refused; focused tests pass, stored scored sets untouched.
 
 **Recomputed by.** `glm_universal.reasoning.derive_dashboard.reach_on_the_question_path`
 
@@ -14,7 +14,7 @@
 
 ---
 
-*Created 2 January 2027 (Phase 615 pre-registration only, before any runtime edit or target measurement).*
+*Created 2 January 2027 (Phase 615 pre-registration only, before any runtime edit or target measurement). Last altered 2 January 2027 (Phase 615 measurement: `prime-limit` and `law-derivation` plans implemented, measured against O1–O6, all six marks met; focused tests pass; no stored retake, held check or Lean build).*
 
 ## 1. What this study pre-registers
 
@@ -78,4 +78,13 @@ The measurement round plans to edit `src/glm_universal/runtime/semantic_plan.py`
 
 ## 7. Result
 
-Not measured yet.
+Measured 2 January 2027 (Phase 615), after pre-registration commit `a6918c13` (D13).
+
+* **O1 — met.** This study and its manifest were committed with the census pins in `test_wiring_round.py` before any runtime edit or target measurement (commit `a6918c13`).
+* **O2 — met.** The four held-out language prime-limit rows answer with plan `prime-limit`, faculty `derive`, values 3, 3, 3 and 5 and 0 wrong: `p-math-ratio-1`, `p-math-ratio-2`, `p-math-ratio-3` and `c-ratio-5-4`. The four new positive-rational questions answer 7 for `7/5`, 7 for `14/9`, 5 for `6/5` and 1 for `1/1`, 0 wrong. The existing field plan still licenses the same value on all four held-out rows and on the new rows where a row is named, and the first licensed outcome is the `prime-limit` derive plan. No non-target answer changes.
+* **O3 — met.** `what is the prime limit of 0?` and `what is the prime limit of -3/2?` are refused with the reason `the prime limit is defined for a positive rational, and 0 / -3/2 is not positive`; 0 answered. `what is the prime limit of silence?` gets no prime-limit plan from the candidate frames and is refused by the grammar.
+* **O4 — met.** All 7 canonical and all 7 paraphrased derivation-law probe questions answer through surface `planner`, reader `typed planner`, plan `law-derivation`, faculty `derive`, with the same answer body, verdict and exact content as `question_frames.read(text).body()`; 14/14 correct, 0 wrong. The refused law reading `derive decimation-in-frequency fft for N = 6` stays on surface `frames`, refused, with the same body as before.
+* **O5 — met.** Reach is 33 correct, 0 wrong, 1 refused on both canonical and paraphrased sides, 34/34 stable; canonical `by_surface` is planner 33 correct / 0 wrong / 1 refused with no frames answers; canonical `by_reader` is typed planner 29 correct / 0 wrong / 1 refused, nl composition 3, grammar 1; paraphrased is typed planner 30 correct / 0 wrong / 1 refused, nl composition 2, grammar 1; canonical `by_faculty` is derive 22 / table 7 / 5 with no typed plan, paraphrased derive 22 / table 8 / 4 with no typed plan; `plans_named` is 30 canonical and 31 paraphrased. The held-out language live split is 87 answers: derive 43, table 33, no plan 11, 3 refused; scoring the live 90 items is 86 correct plus 3 correct refusals = 89/90, with only the iron catch test wrong (D-021).
+* **O6 — met.** The fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py`, `wider_derivation_tasks.py` and the recorded wider benchmark rows are unchanged; the stored scored sets are unchanged and not retaken (Q-002); no held check, cache census, pinned take, sign-off gate or Lean build was run. Focused tests pass: `test_semantic_plan.py`, `test_source_refusal.py`, `test_derivation_two.py`, `test_question_frames.py` (126 passed, 76 subtests passed), `test_derive_dashboard.py` (12 passed) and `test_wiring_round.py -k availability` (1 passed, 7 deselected); `tools dates`, `tools brief --check` and `git diff --check` exit 0. Study, manifest, `WORK.yaml`, `STATUS.md`, `SYSTEM.md`, paper, `MASTER_PLAN.md` and `DIGEST.md` are updated.
+
+The typed planner cache `reasoning/_data/typed_plans.json` was refreshed with `python3 -m glm_universal.tools plans --write` after the `semantic_plan.py` change, because it is a module cache keyed by the source digest; it is not a scored-set retake. The extension adds no float site (D7); both new computations use exact rational arithmetic and the factorisation certificate.

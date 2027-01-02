@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 2 January 2027 (Phase 615, TYPED_PLANNER_ORDINARY_STUDY measured: `runtime/semantic_plan.py` gains the `prime-limit` derive plan from a positive rational or a named interval's declared ratio through the exact factorisation certificate, with the field plan agreeing and non-positive values refused, and the `law-derivation` plan for the seven answered derivation-law operations through the same gated question-frame reading with an identical body; `runtime/router.py` sends only answered law readings to the planner and leaves refused law readings on frames; marks O1–O6 are met, live reach is 33/34 with 0 wrong and 34/34 stable on both sides, canonical `by_faculty` derive 22 / table 7 and paraphrased derive 22 / table 8, `plans_named` 30/31, held-out language live split 87 answers derive 43 / table 33 / no plan 11 / 3 refused (89/90 with the iron catch test the only wrong); stored scored sets, fixed 30-task key, `derivation_tasks.py`, `derive_tasks.py` and wider rows unchanged; the wiring-plan phases 1–325 above are unchanged).*
+
 *Last altered 25 December 2026 (repository check: tier-0 block made true against the body).*
 
 *Last altered 17 December 2026 (Phase 325: I5 met in DIMENSIONS_ARISTOTLE_STUDY §9, R2 met in RGB_STUDY §21, and CENT_OPEN_PARTS_STUDY evaluates the four unevaluated cent_compiler_v12 parts; census and full retake stay locked).*
