@@ -1,0 +1,101 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 2 January 2027 (Phase 613: pre-registered before any benchmark code, task item or measurement; no sync).
+
+controls: []
+deciding_figure: >-
+  Pre-registered only: 41 solvable tasks, 41 controls (10 underdetermined, 10 missing-data, 10
+  wrong-unit, 11 wrong-law), 82 base tasks, 369 rows (82 base + 164 paraphrase + 82 irrelevant-given
+  + 41 contradictory-given), 6 marks W1-W6, 0 rows measured; baseline fixed 30-task benchmark 6/6
+  solvable exact, 0 wrong, 24/24 controls held.
+directives:
+- D7
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code: []
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: WIDER_DERIVATION_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: WIDER_DERIVATION_STUDY
+junctions: []
+last_altered: 2 January 2027
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - W1
+  - W2
+  - W3
+  - W4
+  - W5
+  - W6
+  met: []
+  missed: []
+perturbations: []
+phase: 613
+predecessors:
+- DERIVATION_PLANNER_STUDY
+- GENERALIZATION_LAYER_STUDY
+question: >-
+  On a wider held-out exact derivation benchmark beyond the fixed 30 planner tasks - 41 solvable
+  tasks over 41 declared wider laws, 41 first-precondition controls, and paraphrase,
+  irrelevant-given and contradictory-given controls - does the typed derivation planner answer every
+  solvable task exactly with each value re-derived by a fresh interpreter, refuse every control at
+  its first unmet precondition, and keep each verdict under the three controls?
+recomputed_by: (hand-written argument; nothing to recompute)
+related:
+- DERIVATION_PLANNER_STUDY
+- GENERALIZATION_LAYER_STUDY
+- CAPABILITY_MAP
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-pre-registers
+  heading: 1. What this study pre-registers
+- anchor: 2-the-wider-benchmark-declared-first
+  heading: 2. The wider benchmark, declared first
+- anchor: 3-the-controls-declared-first
+  heading: 3. The controls, declared first
+- anchor: 4-the-marks
+  heading: 4. The marks
+- anchor: 5-what-would-count-against
+  heading: 5. What would count against
+- anchor: 6-what-this-study-does-not-claim
+  heading: 6. What this study does not claim
+- anchor: 7-files-and-scope
+  heading: 7. Files and scope
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: A wider held-out exact derivation benchmark with refusal and perturbation controls
+verdict: >-
+  Pre-registered only; no benchmark code written, no task item chosen and no row measured. The study
+  declares the wider benchmark and its marks before any code or run: 41 solvable tasks (one per
+  declared planner law beyond the original six), 41 controls (10 underdetermined, 10 missing-data,
+  10 wrong-unit, 11 wrong-law), 82 base tasks, two paraphrases per base task, one irrelevant-given
+  variant per base task and one contradictory-given variant per solvable task, 369 rows in all,
+  with fresh-interpreter re-derivation, the fixed precondition order law -> data -> unit ->
+  unknowns, and marks W1-W6. The baseline is the fixed 30-task benchmark: 6/6 solvable exact, 0
+  wrong, 24/24 controls refused at the first precondition, 6 values re-derived and 24 refusals held
+  by a fresh interpreter.
+wobble_deps: []
